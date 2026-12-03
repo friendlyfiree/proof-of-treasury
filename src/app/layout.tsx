@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://proof-of-treasury.vercel.app"),
   title: { default: "Proof of Treasury", template: "%s | Proof of Treasury" },
   description:
     "Public companies and ETFs say how much SOL they hold. Proof of Treasury shows how much of it can be seen on Solana right now, with every number linked to its source.",

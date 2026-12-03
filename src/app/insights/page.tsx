@@ -5,7 +5,7 @@ import { insights, validators as validatorFile } from "@/lib/data";
 import * as f from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "Insights | Proof of Treasury",
+  title: "Insights",
   description: "Which validators the SOL funds stake with, how much of their SOL is staked, and how many keys control it.",
 };
 
