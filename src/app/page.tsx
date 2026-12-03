@@ -77,13 +77,13 @@ export default function Overview() {
               ))}
             </ul>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/etfs" className="flex h-10 items-center bg-accent px-5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
+              <Link href="/etfs" className="flex h-10 items-center bg-accent px-4 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
                 SEE THE ETFs &rarr;
               </Link>
-              <Link href="/treasuries" className="flex h-10 items-center border border-border-strong bg-background/60 px-5 text-[12px] tracking-wider hover:border-accent hover:text-accent">
-                STRESS TEST TREASURIES
+              <Link href="/treasuries" className="flex h-10 items-center border border-border-strong bg-background/60 px-4 text-[12px] tracking-wider hover:border-accent hover:text-accent">
+                STRESS TEST
               </Link>
-              <Link href="#live" className="flex h-10 items-center border border-border-strong bg-background/60 px-5 text-[12px] tracking-wider hover:border-accent hover:text-accent">
+              <Link href="#live" className="flex h-10 items-center border border-border-strong bg-background/60 px-4 text-[12px] tracking-wider hover:border-accent hover:text-accent">
                 LIVE TRANSFERS
               </Link>
             </div>
@@ -136,7 +136,7 @@ export default function Overview() {
                       <Link href={`/entity/${r.id}`} className="font-semibold text-accent hover:underline">
                         {r.ticker}
                       </Link>
-                      <span className="ml-1.5 text-[11px] text-muted-foreground">{f.shortName(r.name)}</span>
+                      <span className="ml-1.5 hidden max-w-[16ch] truncate align-bottom text-[11px] text-muted-foreground 2xl:inline-block" title={r.name}>{f.shortName(r.name)}</span>
                     </td>
                     <td className={tdNum}>{f.sol(r.disclosed?.sol)}</td>
                     <td className={`${tdNum} ${vs === null ? "" : vs >= 0 ? "text-positive" : "text-negative"}`}>{f.pct(vs, { signed: true, decimals: 0 })}</td>

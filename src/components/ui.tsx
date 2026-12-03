@@ -46,14 +46,15 @@ export function coverageLevel(c: number | null): CoverageLevel {
 }
 
 const LEVEL = {
-  verified: { label: "Verified on-chain", cls: "border-verified/40 bg-verified-bg text-verified" },
-  partial: { label: "Partly verified", cls: "border-partial/40 bg-partial-bg text-partial" },
-  none: { label: "Not yet verified on-chain", cls: "border-border-strong bg-none-bg text-none" },
+  verified: { label: "Verified on-chain", short: "Verified", cls: "border-verified/40 bg-verified-bg text-verified" },
+  partial: { label: "Partly verified", short: "Partly verified", cls: "border-partial/40 bg-partial-bg text-partial" },
+  none: { label: "Not yet verified on-chain", short: "Not yet verified", cls: "border-border-strong bg-none-bg text-none" },
 } as const;
 
-export function CoverageBadge({ coverage }: { coverage: number | null }) {
+/** short: for a Status column, where the header already says what is verified */
+export function CoverageBadge({ coverage, short = false }: { coverage: number | null; short?: boolean }) {
   const l = LEVEL[coverageLevel(coverage)];
-  return <span className={`inline-flex items-center border px-1.5 py-px text-[10px] font-medium uppercase tracking-wider whitespace-nowrap ${l.cls}`}>{l.label}</span>;
+  return <span className={`inline-flex items-center border px-1.5 py-px text-[10px] font-medium uppercase tracking-wider whitespace-nowrap ${l.cls}`} title={l.label}>{short ? l.short : l.label}</span>;
 }
 
 export function CoverageBar({ coverage }: { coverage: number | null }) {
