@@ -51,7 +51,7 @@ export default async function EntityPage({ params }: Props) {
   return (
     <div className="space-y-10">
       <div>
-        <Link href="/" className="text-sm text-muted-foreground hover:text-foreground">
+        <Link href="/terminal" className="text-sm text-muted-foreground hover:text-foreground">
           &larr; All companies and funds
         </Link>
         <div className="mt-3 flex flex-wrap items-center gap-3">
