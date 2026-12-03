@@ -379,3 +379,39 @@ export function insights(): { validators: ValidatorInsight[]; custody: CustodyIn
     .sort((a, b) => b.tracked_sol - a.tracked_sol);
   return { validators: vals, custody: custody.sort((a, b) => b.onchain_sol - a.onchain_sol), fetched_at: vf?.fetched_at ?? null };
 }
+
+// ---------- daily flows ----------
+
+export type FlowRow = {
+  day: string;
+  disclosed_sol: number | null;
+  disclosed_change: number | null;
+  onchain_sol: number | null;
+  onchain_change: number | null;
+};
+
+/** One row per day with the issuer's figure and the on-chain total, newest first. */
+export function flows(r: Row): FlowRow[] {
+  const etf = r.kind === "etf" && r.ticker ? read<{ points: { as_of: string; sol_held: number }[] }>(`etf/history/${r.ticker}.json`) : null;
+  const chain = r.registry_id ? read<{ points: { date: string; total_sol: number }[] }>(`onchain/history/${r.registry_id}.json`) : null;
+  const days = new Map<string, { d: number | null; o: number | null }>();
+  for (const p of etf?.points ?? []) days.set(p.as_of, { d: p.sol_held, o: days.get(p.as_of)?.o ?? null });
+  for (const p of chain?.points ?? []) days.set(p.date, { d: days.get(p.date)?.d ?? null, o: p.total_sol });
+
+  const out: FlowRow[] = [];
+  let lastD: number | null = null;
+  let lastO: number | null = null;
+  for (const day of [...days.keys()].sort()) {
+    const { d, o } = days.get(day)!;
+    out.push({
+      day,
+      disclosed_sol: d,
+      disclosed_change: d !== null && lastD !== null ? d - lastD : null,
+      onchain_sol: o,
+      onchain_change: o !== null && lastO !== null ? o - lastO : null,
+    });
+    if (d !== null) lastD = d;
+    if (o !== null) lastO = o;
+  }
+  return out.reverse();
+}
