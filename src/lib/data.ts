@@ -81,7 +81,13 @@ type OnchainSummaryEntity = {
 
 type OnchainSummary = { slot: number; fetched_at: string; entities: OnchainSummaryEntity[] };
 
-export type OnchainEntity = OnchainSummaryEntity & {
+type OnchainTotals = Pick<OnchainSummaryEntity, "wallet_sol" | "stake_sol" | "lst_sol" | "total_sol" | "active_stake_sol" | "staked_share" | "stake_accounts_via_authority">;
+
+export type OnchainEntity = OnchainTotals & {
+  entity_id: string;
+  name: string;
+  address_kinds: Record<string, number>;
+  stake_account_count: number;
   slot: number;
   fetched_at: string;
   validators: { voter: string; delegated_sol: number }[];
@@ -147,7 +153,14 @@ export function company(id: string): CompanyFile | null {
 }
 
 export function onchainEntity(id: string): OnchainEntity | null {
-  return read<OnchainEntity>(`onchain/entities/${id}.json`);
+  // The file keeps its totals in a nested object; flatten them for the pages.
+  const raw = read<Omit<OnchainEntity, keyof OnchainTotals | "stake_account_count"> & { totals: OnchainTotals & { stake_accounts: number } }>(
+    `onchain/entities/${id}.json`,
+  );
+  if (!raw) return null;
+  const { totals, ...rest } = raw;
+  const { stake_accounts: stake_account_count, ...t } = totals;
+  return { ...rest, ...t, stake_account_count };
 }
 
 export function registryEntity(id: string): RegistryEntity | null {
@@ -275,4 +288,94 @@ export function rows(): Row[] {
 
 export function row(id: string): Row | null {
   return rows().find((r) => r.id === id) ?? null;
+}
+
+// ---------- insights ----------
+
+type ValidatorFile = {
+  fetched_at: string;
+  network_active_stake_sol: number;
+  validators: Record<string, { name: string | null; website: string | null; commission: number; activated_stake_sol: number; delinquent: boolean }>;
+};
+
+export function validators(): ValidatorFile | null {
+  return read<ValidatorFile>("onchain/validators.json");
+}
+
+export type ValidatorInsight = {
+  vote: string;
+  name: string | null;
+  website: string | null;
+  commission: number | null;
+  validator_stake_sol: number | null;
+  tracked_sol: number;
+  /** share of the validator's whole stake that comes from tracked entities */
+  tracked_share: number | null;
+  entities: { id: string; name: string; sol: number }[];
+};
+
+export type CustodyInsight = {
+  id: string;
+  name: string;
+  ticker: string | null;
+  onchain_sol: number;
+  staked_share: number;
+  controlling_keys: number;
+  largest_key_share: number;
+  validator_count: number;
+  top_validator_share: number;
+};
+
+export function insights(): { validators: ValidatorInsight[]; custody: CustodyInsight[]; fetched_at: string | null } {
+  const vf = validators();
+  const byVote = new Map<string, ValidatorInsight>();
+  const custody: CustodyInsight[] = [];
+
+  for (const r of rows()) {
+    if (!r.registry_id) continue;
+    const oc = onchainEntity(r.registry_id);
+    if (!oc || oc.total_sol <= 0) continue;
+
+    for (const v of oc.validators) {
+      const meta = vf?.validators[v.voter];
+      const cur =
+        byVote.get(v.voter) ??
+        ({
+          vote: v.voter,
+          name: meta?.name ?? null,
+          website: meta?.website ?? null,
+          commission: meta?.commission ?? null,
+          validator_stake_sol: meta?.activated_stake_sol ?? null,
+          tracked_sol: 0,
+          tracked_share: null,
+          entities: [],
+        } satisfies ValidatorInsight);
+      cur.tracked_sol += v.delegated_sol;
+      cur.entities.push({ id: r.id, name: r.ticker ?? r.name, sol: v.delegated_sol });
+      byVote.set(v.voter, cur);
+    }
+
+    // Who can move the SOL: a stake account is controlled by its withdraw authority, a wallet by itself.
+    const byKey = new Map<string, number>();
+    for (const s of oc.stake_accounts) byKey.set(s.withdrawer, (byKey.get(s.withdrawer) ?? 0) + s.sol);
+    for (const w of oc.wallets) if (w.kind === "wallet" && w.sol > 0) byKey.set(w.address, (byKey.get(w.address) ?? 0) + w.sol);
+    const largest = Math.max(0, ...byKey.values());
+    const topValidator = oc.validators[0]?.delegated_sol ?? 0;
+    custody.push({
+      id: r.id,
+      name: r.name,
+      ticker: r.ticker,
+      onchain_sol: oc.total_sol,
+      staked_share: oc.staked_share,
+      controlling_keys: [...byKey.values()].filter((x) => x >= 1).length,
+      largest_key_share: largest / oc.total_sol,
+      validator_count: oc.validators.length,
+      top_validator_share: oc.active_stake_sol > 0 ? topValidator / oc.active_stake_sol : 0,
+    });
+  }
+
+  const vals = [...byVote.values()]
+    .map((v) => ({ ...v, tracked_share: v.validator_stake_sol ? Math.min(v.tracked_sol / v.validator_stake_sol, 1) : null }))
+    .sort((a, b) => b.tracked_sol - a.tracked_sol);
+  return { validators: vals, custody: custody.sort((a, b) => b.onchain_sol - a.onchain_sol), fetched_at: vf?.fetched_at ?? null };
 }

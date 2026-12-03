@@ -17,9 +17,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="font-semibold tracking-tight">
               Proof of Treasury
             </Link>
-            <Link href="/methodology" className="text-sm text-muted-foreground hover:text-foreground">
-              Methodology
-            </Link>
+            <div className="flex items-center gap-4">
+              <Link href="/insights" className="text-sm text-muted-foreground hover:text-foreground">
+                Insights
+              </Link>
+              <Link href="/methodology" className="text-sm text-muted-foreground hover:text-foreground">
+                Methodology
+              </Link>
+            </div>
           </nav>
         </header>
         <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
