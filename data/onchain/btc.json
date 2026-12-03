@@ -1,8 +1,8 @@
 {
   "note": "Confirmed balances of attributed Bitcoin addresses, read through the public mempool.space API.",
   "source": "https://mempool.space/docs/api/rest",
-  "fetched_at": "2026-12-03T14:26:22.547Z",
-  "block_height": 978627,
+  "fetched_at": "2026-12-03T15:08:57.407Z",
+  "block_height": 978632,
   "entities": [
     {
       "id": "us-government",
@@ -657,9 +657,14 @@
       "kind": "etf",
       "ticker": "IBTC",
       "coingecko_entity_id": null,
-      "disclosed": null,
+      "disclosed": {
+        "btc": 1478.64,
+        "as_of": "2026-12-03",
+        "source": "issuer",
+        "source_url": "https://www.monochrome.au/products/monochrome-bitcoin-etf"
+      },
       "onchain_btc": 1479.88514009,
-      "coverage": null,
+      "coverage": 1.0008420846791646,
       "addresses": [
         {
           "address": "37UswEdhZuHDyknPN9FfH73qkZNR2cqnso",
@@ -795,9 +800,14 @@
       "kind": "etf",
       "ticker": "VIRBTC",
       "coingecko_entity_id": null,
-      "disclosed": null,
+      "disclosed": {
+        "btc": 991.23,
+        "as_of": "2026-12-02",
+        "source": "issuer",
+        "source_url": "https://www.virtune.com/en/product/bitcoin"
+      },
       "onchain_btc": 991.23189119,
-      "coverage": null,
+      "coverage": 1.0000019079224802,
       "addresses": [
         {
           "address": "bc1qwq6rnqtq9kt3yxzq2c0yaa04xxnwyh2huu0unc",
@@ -943,9 +953,14 @@
       "kind": "etf",
       "ticker": null,
       "coingecko_entity_id": null,
-      "disclosed": null,
+      "disclosed": {
+        "btc": 549.6971516299999,
+        "as_of": "2026-12-02",
+        "source": "issuer",
+        "source_url": "https://nxtassets.com/asset/de000nxta018/"
+      },
       "onchain_btc": 554.6589476900001,
-      "coverage": null,
+      "coverage": 1.0090264176288473,
       "addresses": [
         {
           "address": "1Bx46EnVyvXMeYYSTJ1MUrrskd4QAZQWMK",
@@ -987,9 +1002,14 @@
       "kind": "etf",
       "ticker": "BTXX",
       "coingecko_entity_id": null,
-      "disclosed": null,
+      "disclosed": {
+        "btc": 327.7633,
+        "as_of": "2026-12-03",
+        "source": "issuer",
+        "source_url": "https://www.digitalx.com/wp-content/uploads/2026/12/BTXX.ETF_.20261203.csv"
+      },
       "onchain_btc": 327.76332737,
-      "coverage": null,
+      "coverage": 1.0000000835053833,
       "addresses": [
         {
           "address": "bc1qnpc02m5wt8u2xdt9ecn8zmc3hfujyekypzy8jm",
