@@ -4,7 +4,8 @@ import { CountUp } from "@/components/terminal/count-up";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBar, ExtLink, RISK_NOTE, Risk, SolChange, coverageLevel } from "@/components/ui";
 import { type Prices, simulate } from "@/lib/mnav";
-import { constellation, flowsData, latestPurchases, mnavData, rows, solPrice, terminalStats } from "@/lib/data";
+import { constellation, flowsData, latestPurchases, liveFeed, mnavData, rows, solPrice, terminalStats } from "@/lib/data";
+import { LiveTransfers } from "@/components/live/live-transfers";
 import * as f from "@/lib/format";
 import { CgCredit } from "@/components/cg";
 
@@ -36,6 +37,7 @@ export default function Overview() {
   const riskById = new Map((md?.companies ?? []).map((c) => [c.id, simulate(c, px, px, { shocks: {}, beta: 1 })]));
   const belowOne = withMnav.filter((c) => c.m_nav! < 1).length;
   const fl = flowsData();
+  const feed = liveFeed();
   const move = fl?.funds
     .map((fund, i) => ({ fund, net: fl.totals["30"][i].in - fl.totals["30"][i].out }))
     .sort((a, b) => Math.abs(b.net) - Math.abs(a.net))[0];
@@ -97,6 +99,12 @@ export default function Overview() {
           Each line is real stake delegated by a fund to a validator, read on Solana. Hover a fund.
         </p>
       </section>
+
+      {feed ? (
+        <Panel id="live" code="LIVE" title="Latest transfers" meta={<>Prices: <CgCredit /></>} i={1}>
+          <LiveTransfers initial={feed.events} entities={feed.entities} prices={feed.prices} addresses={feed.addresses} hot={feed.hot} />
+        </Panel>
+      ) : null}
 
       <div className="grid gap-3 lg:grid-cols-3">
         <Panel code="VER" title="Disclosed vs on-chain" meta={<Link href="/etfs#etf" className="hover:text-foreground">All funds &rarr;</Link>} i={1}>

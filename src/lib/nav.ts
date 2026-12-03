@@ -15,5 +15,7 @@ export const COMMANDS = [
   ...SECTIONS,
   { cmd: "MNAV", name: "mNAV Lab: stress test treasury companies", href: "/treasuries" },
   { cmd: "SOLCO", name: "SOL treasury companies checked on Solana", href: "/treasuries#trsy" },
+  { cmd: "LIVE", name: "Latest transfers of ETFs, treasury companies and governments, live", href: "/#live" },
+  { cmd: "GOV", name: "Government wallets checked on Bitcoin and Ethereum", href: "/treasuries#chains-governments" },
   { cmd: "METHOD", name: "Methodology and sources", href: "/methodology" },
 ] as const;
