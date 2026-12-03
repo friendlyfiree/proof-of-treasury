@@ -6,7 +6,7 @@ import { join } from "node:path";
 // Reads the JSON the pipeline writes to data/. Runs at build time only.
 const DATA = join(process.cwd(), "data");
 
-function read<T>(rel: string): T | null {
+export function read<T>(rel: string): T | null {
   const p = join(DATA, rel);
   return existsSync(p) ? (JSON.parse(readFileSync(p, "utf8").replace(/^﻿/, "")) as T) : null;
 }
