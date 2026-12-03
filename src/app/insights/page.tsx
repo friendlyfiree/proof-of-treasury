@@ -1,127 +1,140 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExtLink, Num, Sol, Stat, solscan } from "@/components/ui";
+import { Panel } from "@/components/terminal/panel";
+import { ExtLink, solscan } from "@/components/ui";
 import { insights, validators as validatorFile } from "@/lib/data";
 import * as f from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "Insights",
+  title: "Validators",
   description: "Which validators the SOL funds stake with, how much of their SOL is staked, and how many keys control it.",
 };
 
-const th = "px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground";
+const th = "h-7 px-3 text-left text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
-const td = "px-3 py-3 align-top";
-const tdNum = `${td} text-right`;
+const td = "px-3 py-2 align-top";
+const tdNum = `${td} text-right tabular-nums whitespace-nowrap`;
+const tr = "border-t border-border transition-colors hover:bg-muted/60";
 
-export default function Insights() {
+export default function Validators() {
   const { validators, custody, fetched_at } = insights();
   const network = validatorFile()?.network_active_stake_sol ?? null;
   const trackedStake = validators.reduce((a, v) => a + v.tracked_sol, 0);
   const top3 = validators.slice(0, 3).reduce((a, v) => a + v.tracked_sol, 0);
   const named = validators.filter((v) => v.name).length;
+  const unnamedStake = validators.filter((v) => !v.name).reduce((a, v) => a + v.tracked_sol, 0);
+  const maxStake = validators[0]?.tracked_sol ?? 1;
+  const share = (n: number) => (trackedStake ? n / trackedStake : null);
+
+  const kpis = [
+    { l: "Staked by funds", v: `${f.sol(trackedStake)} SOL`, note: `across ${validators.length} validators` },
+    { l: "Top 3 validators", v: f.pct(share(top3)), note: "of the funds' stake" },
+    { l: "Share of Solana", v: f.pct(network ? trackedStake / network : null, { decimals: 2 }), note: `of ${f.sol(network)} SOL staked` },
+    { l: "Public name", v: `${named} of ${validators.length}`, note: "self-published on-chain" },
+    { l: "At unnamed validators", v: `${f.sol(unnamedStake)} SOL`, note: `${f.pct(share(unnamedStake))} of the funds' stake`, tone: unnamedStake ? "text-partial" : "" },
+  ];
 
   return (
-    <div className="space-y-10">
-      <section className="max-w-3xl">
-        <h1 className="text-3xl font-semibold tracking-tight text-balance">Insights</h1>
-        <p className="mt-3 text-muted-foreground text-pretty">
-          What the on-chain data says about the funds as a group: which validators they stake with, how much of their SOL earns staking rewards, and how
-          many keys control it. Only funds with attributed wallets are included.
-        </p>
-      </section>
-
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Summary">
-        <Stat label="Staked by tracked funds" value={<Sol n={trackedStake} />} note={`Across ${validators.length} validators`} />
-        <Stat
-          label="Share of the top 3 validators"
-          value={<Num value={trackedStake ? top3 / trackedStake : null}>{f.pct(trackedStake ? top3 / trackedStake : null)}</Num>}
-          note="Of all SOL the tracked funds stake"
-        />
-        <Stat
-          label="Share of network stake"
-          value={<Num value={network ? trackedStake / network : null}>{f.pct(network ? trackedStake / network : null)}</Num>}
-          note={<>Of <Sol n={network} /> SOL actively staked on Solana</>}
-        />
-        <Stat label="Validators with a public name" value={<Num value={named}>{`${named} of ${validators.length}`}</Num>} note="Self-published on-chain" />
-      </section>
-
-      <section aria-labelledby="validators">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="validators" className="text-xl font-semibold tracking-tight">Validator concentration</h2>
-          <p className="text-sm text-muted-foreground">Active delegations only, as of {f.day(fetched_at)}.</p>
+    <div className="space-y-3">
+      <header className="border border-border bg-card">
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-border px-4 py-3">
+          <h1 className="font-sans text-[20px] font-medium tracking-tight">Validators</h1>
+          <p className="font-sans text-[12px] text-muted-foreground">Who the SOL funds stake with, read on Solana. Active delegations as of {f.day(fetched_at)}.</p>
         </div>
+        <dl className="grid grid-cols-2 divide-border sm:grid-cols-5 sm:divide-x">
+          {kpis.map((k) => (
+            <div key={k.l} className="min-w-0 px-4 py-2.5">
+              <dt className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
+              <dd className={`mt-1 text-[20px] tabular-nums ${k.tone ?? ""}`}>{k.v}</dd>
+              <dd className="text-[11px] text-dim">{k.note}</dd>
+            </div>
+          ))}
+        </dl>
+      </header>
+
+      <Panel code="VAL" title="Where the funds stake" meta={`${validators.length} validators, Solana mainnet`} i={1}>
         {validators.length === 0 ? (
-          <p className="mt-3 rounded-lg border border-border p-4 text-sm text-muted-foreground">No delegations found yet for the tracked funds.</p>
+          <p className="px-3 py-3 text-[12px] text-muted-foreground">No delegations found yet for the tracked funds.</p>
         ) : (
-          <div className="mt-3 overflow-x-auto rounded-lg border border-border">
-            <table className="w-full min-w-[760px] text-sm">
-              <thead className="border-b border-border bg-muted/50">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[820px] text-[12px]">
+              <thead>
                 <tr>
                   <th className={th}>Validator</th>
                   <th className={th}>Funds</th>
                   <th className={thNum}>Fund stake</th>
-                  <th className={thNum}>Share of funds&apos; stake</th>
+                  <th className={thNum}>Share</th>
                   <th className={thNum}>Validator stake</th>
-                  <th className={thNum}>Commission</th>
+                  <th className={thNum}>Comm.</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
-                {validators.map((v) => (
-                  <tr key={v.vote}>
-                    <td className={td}>
-                      <div className="font-medium">{v.name ?? "No public name"}</div>
-                      <ExtLink href={solscan(v.vote)} className="font-mono text-xs text-muted-foreground">
-                        {f.shortAddress(v.vote)}
-                      </ExtLink>
-                    </td>
-                    <td className={td}>
-                      <ul className="space-y-0.5">
-                        {v.entities
-                          .sort((a, b) => b.sol - a.sol)
-                          .map((e) => (
-                            <li key={e.id}>
-                              <Link href={`/entity/${e.id}`} className="hover:underline">
-                                {e.name}
-                              </Link>{" "}
-                              <span className="text-muted-foreground">
-                                <Sol n={e.sol} />
-                              </span>
-                            </li>
-                          ))}
-                      </ul>
-                    </td>
-                    <td className={tdNum}>
-                      <Sol n={v.tracked_sol} />
-                    </td>
-                    <td className={tdNum}>
-                      <Num value={v.tracked_sol / trackedStake}>{f.pct(v.tracked_sol / trackedStake)}</Num>
-                    </td>
-                    <td className={tdNum}>
-                      <Sol n={v.validator_stake_sol} />
-                      {v.tracked_share !== null && (
-                        <div className="text-xs text-muted-foreground">{f.pct(v.tracked_share)} from these funds</div>
-                      )}
-                    </td>
-                    <td className={tdNum}>
-                      <Num value={v.commission}>{v.commission === null ? "--" : `${v.commission}%`}</Num>
-                    </td>
-                  </tr>
-                ))}
+              <tbody>
+                {validators.map((v) => {
+                  const top = [...v.entities].sort((a, b) => b.sol - a.sol)[0];
+                  const mostlyFunds = !v.name && v.tracked_share !== null && v.tracked_share >= 0.5 && top;
+                  return (
+                    <tr key={v.vote} className={tr}>
+                      <td className={td}>
+                        <div className={v.name ? "font-sans text-[13px] text-foreground" : "font-sans text-[13px] text-muted-foreground"}>
+                          {v.name ?? "No public name"}
+                          {v.name_source === "label" && v.label_source ? (
+                            <ExtLink href={v.label_source} className="ml-1.5 text-[10px] tracking-wider">
+                              LABEL
+                            </ExtLink>
+                          ) : null}
+                        </div>
+                        <ExtLink href={solscan(v.vote)} className="text-[11px] text-muted-foreground">
+                          {f.shortAddress(v.vote)}
+                        </ExtLink>
+                        {mostlyFunds ? (
+                          <div className="mt-0.5 text-[11px] text-partial">
+                            {f.pct(v.tracked_share, { decimals: 0 })} of its stake is from {v.entities.length > 2 ? "these funds" : v.entities.map((e) => e.name).join(" and ")}
+                          </div>
+                        ) : null}
+                      </td>
+                      <td className={td}>
+                        <ul className="flex max-w-[280px] flex-wrap gap-x-3 gap-y-0.5">
+                          {[...v.entities]
+                            .sort((a, b) => b.sol - a.sol)
+                            .map((e) => (
+                              <li key={e.id} className="whitespace-nowrap">
+                                <Link href={`/entity/${e.id}`} className="font-semibold text-accent hover:underline">
+                                  {e.name}
+                                </Link>{" "}
+                                <span className="text-muted-foreground tabular-nums">{f.sol(e.sol)}</span>
+                              </li>
+                            ))}
+                        </ul>
+                      </td>
+                      <td className={tdNum}>
+                        {f.sol(v.tracked_sol)}
+                        <div className="mt-1 ml-auto h-0.5 w-24 bg-border">
+                          <div className="ml-auto h-full bg-accent" style={{ width: `${Math.max(2, (v.tracked_sol / maxStake) * 100)}%` }} />
+                        </div>
+                      </td>
+                      <td className={tdNum}>{f.pct(share(v.tracked_sol))}</td>
+                      <td className={tdNum}>
+                        {f.sol(v.validator_stake_sol)}
+                        {v.tracked_share !== null && <div className="text-[11px] text-dim">{f.pct(v.tracked_share, { decimals: 0 })} from these funds</div>}
+                      </td>
+                      <td className={tdNum}>{v.commission === null ? "--" : `${v.commission}%`}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
         )}
-      </section>
+        <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
+          Names come from each validator&apos;s own on-chain validator info. A validator that publishes none stays unnamed here; most of these run almost only on one
+          fund&apos;s stake.
+        </p>
+      </Panel>
 
-      <section aria-labelledby="custody">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="custody" className="text-xl font-semibold tracking-tight">Staking and control per fund</h2>
-          <p className="text-sm text-muted-foreground">A stake account is controlled by its withdraw authority, a wallet by its own key.</p>
-        </div>
-        <div className="mt-3 overflow-x-auto rounded-lg border border-border">
-          <table className="w-full min-w-[760px] text-sm">
-            <thead className="border-b border-border bg-muted/50">
+      <Panel code="CTRL" title="Staking and control per fund" meta="A stake account is controlled by its withdraw authority" i={2}>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[760px] text-[12px]">
+            <thead>
               <tr>
                 <th className={th}>Fund</th>
                 <th className={thNum}>On-chain SOL</th>
@@ -132,43 +145,34 @@ export default function Insights() {
                 <th className={thNum}>Largest key</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody>
               {custody.map((c) => (
-                <tr key={c.id}>
-                  <td className={td}>
-                    <Link href={`/entity/${c.id}`} className="font-medium hover:underline">
-                      {c.name}
+                <tr key={c.id} className={tr}>
+                  <td className={`${td} whitespace-nowrap`}>
+                    <Link href={`/entity/${c.id}`} className="font-semibold text-accent hover:underline">
+                      {c.ticker ?? c.name}
                     </Link>
-                    {c.ticker && <div className="text-xs text-muted-foreground">{c.ticker}</div>}
+                    {c.ticker ? <span className="ml-1.5 text-[11px] text-muted-foreground">{f.shortName(c.name, "etf")}</span> : null}
                   </td>
-                  <td className={tdNum}>
-                    <Sol n={c.onchain_sol} />
-                  </td>
-                  <td className={tdNum}>
-                    <Num value={c.staked_share}>{f.pct(c.staked_share)}</Num>
-                  </td>
-                  <td className={tdNum}>
-                    <Num value={c.validator_count}>{c.validator_count}</Num>
-                  </td>
-                  <td className={tdNum}>
-                    <Num value={c.validator_count ? c.top_validator_share : null}>{c.validator_count ? f.pct(c.top_validator_share) : "--"}</Num>
-                  </td>
-                  <td className={tdNum}>
-                    <Num value={c.controlling_keys}>{c.controlling_keys}</Num>
-                  </td>
-                  <td className={tdNum}>
-                    <Num value={c.largest_key_share}>{f.pct(c.largest_key_share)}</Num>
-                  </td>
+                  <td className={tdNum}>{f.sol(c.onchain_sol)}</td>
+                  <td className={tdNum}>{f.pct(c.staked_share)}</td>
+                  <td className={tdNum}>{c.validator_count}</td>
+                  <td className={tdNum}>{c.validator_count ? f.pct(c.top_validator_share) : "--"}</td>
+                  <td className={tdNum}>{c.controlling_keys}</td>
+                  <td className={tdNum}>{f.pct(c.largest_key_share)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-sm text-muted-foreground text-pretty">
-          Few controlling keys is normal for a custodian and says nothing about how the keys are secured. These figures describe only the wallets
-          attributed so far; see the <Link href="/methodology" className="underline">methodology</Link>.
+        <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
+          Few controlling keys is normal for a custodian and says nothing about how the keys are secured. Only attributed wallets are counted; see the{" "}
+          <Link href="/methodology" className="underline">
+            methodology
+          </Link>
+          .
         </p>
-      </section>
+      </Panel>
     </div>
   );
 }

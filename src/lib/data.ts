@@ -306,6 +306,9 @@ export function validators(): ValidatorFile | null {
 export type ValidatorInsight = {
   vote: string;
   name: string | null;
+  /** onchain: self-published validator info; label: data/registry/validator-labels.json, with its source */
+  name_source: "onchain" | "label" | null;
+  label_source: string | null;
   website: string | null;
   commission: number | null;
   validator_stake_sol: number | null;
@@ -329,6 +332,7 @@ export type CustodyInsight = {
 
 export function insights(): { validators: ValidatorInsight[]; custody: CustodyInsight[]; fetched_at: string | null } {
   const vf = validators();
+  const labels = read<{ labels: Record<string, { name: string; source: string }> }>("registry/validator-labels.json")?.labels ?? {};
   const byVote = new Map<string, ValidatorInsight>();
   const custody: CustodyInsight[] = [];
 
@@ -343,7 +347,9 @@ export function insights(): { validators: ValidatorInsight[]; custody: CustodyIn
         byVote.get(v.voter) ??
         ({
           vote: v.voter,
-          name: meta?.name ?? null,
+          name: meta?.name ?? labels[v.voter]?.name ?? null,
+          name_source: meta?.name ? "onchain" : labels[v.voter] ? "label" : null,
+          label_source: meta?.name ? null : (labels[v.voter]?.source ?? null),
           website: meta?.website ?? null,
           commission: meta?.commission ?? null,
           validator_stake_sol: meta?.activated_stake_sol ?? null,
