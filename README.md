@@ -4,6 +4,14 @@ Public companies and ETFs say how much SOL they hold. Proof of Treasury shows ho
 
 Live site: https://proof-of-treasury.vercel.app
 
+## Screenshots
+
+| Every fund and company, disclosed vs on-chain | One fund, verified on-chain |
+| --- | --- |
+| ![Home page with the ETF table](docs/screenshots/home.png) | ![21Shares TSOL entity page](docs/screenshots/entity.png) |
+| **A gap, stated plainly** | **Insights: validators and control** |
+| ![Grayscale GSOL entity page, partly verified](docs/screenshots/partial.png) | ![Insights page](docs/screenshots/insights.png) |
+
 ## What it does
 
 - **Disclosed holdings.** SOL held by 24 public treasury companies (with every purchase and the filing behind it) and by the SOL ETFs and ETPs, read from the issuers.
