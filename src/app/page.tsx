@@ -1,13 +1,14 @@
 import Link from "next/link";
-import { Constellation } from "@/components/overview/constellation";
+import { ProofMap } from "@/components/overview/proof-map";
 import { CountUp } from "@/components/terminal/count-up";
 import { Panel } from "@/components/terminal/panel";
-import { CoverageBar, ExtLink, RISK_NOTE, Risk, SolChange, coverageLevel } from "@/components/ui";
+import { CoverageBar, ExtLink, RISK_NOTE, Risk, SolChange } from "@/components/ui";
 import { type Prices, simulate } from "@/lib/mnav";
-import { constellation, flowsData, latestPurchases, liveFeed, mnavData, rows, solPrice, terminalStats } from "@/lib/data";
+import { flowsData, latestPurchases, liveFeed, mnavData, rows, solPrice, terminalStats } from "@/lib/data";
 import { LiveTransfers } from "@/components/live/live-transfers";
 import * as f from "@/lib/format";
 import { CgCredit } from "@/components/cg";
+import { proofMap } from "@/lib/proof-map";
 
 const td = "px-3 py-1.5 whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
@@ -22,10 +23,7 @@ export default function Overview() {
   const all = rows();
   const stats = terminalStats();
   const price = solPrice();
-  const disclosed = all.reduce((a, r) => a + (r.disclosed?.sol ?? 0), 0);
-  const onchain = all.reduce((a, r) => a + (r.onchain_sol ?? 0), 0);
   const checked = all.filter((r) => r.disclosed && r.onchain_sol !== null).sort((a, b) => b.disclosed!.sol - a.disclosed!.sol);
-  const verified = checked.filter((r) => coverageLevel(r.coverage) === "verified").length;
   const companies = all
     .filter((r) => r.kind === "company" && r.disclosed)
     .sort((a, b) => b.disclosed!.sol - a.disclosed!.sol)
@@ -38,11 +36,13 @@ export default function Overview() {
   const belowOne = withMnav.filter((c) => c.m_nav! < 1).length;
   const fl = flowsData();
   const feed = liveFeed();
+  const map = proofMap();
+  const recent = (feed?.events ?? []).map((t) => ({ id: t.id, time: t.time, type: t.type }));
   const move = fl?.funds
     .map((fund, i) => ({ fund, net: fl.totals["30"][i].in - fl.totals["30"][i].out }))
     .sort((a, b) => Math.abs(b.net) - Math.abs(a.net))[0];
   const findings = [
-    { big: `${f.sol(onchain)} SOL`, cls: "text-positive", text: `found on Solana in ${stats.wallets} custody wallets we traced. ${verified} of ${checked.length} funds fully verified.`, href: "/etfs" },
+    { big: `${map.funds.verified} of ${map.funds.checked}`, cls: "text-positive", text: "ETFs and ETPs we trace hold 98% or more of what their issuer reports, at addresses we can show you.", href: "/etfs" },
     { big: `${belowOne} of ${withMnav.length}`, cls: "text-negative", text: "crypto treasury companies with an mNAV trade below the crypto they hold.", href: "/treasuries" },
     ...(move && Math.abs(move.net) >= 1
       ? [{ big: `${move.net < 0 ? "" : "+"}${f.sol(Math.abs(move.net))} SOL`, cls: move.net < 0 ? "text-negative" : "text-positive", text: `${move.net < 0 ? "left" : "went into"} ${move.fund.name} wallets in 30 days.`, href: "/flows" }]
@@ -51,53 +51,49 @@ export default function Overview() {
 
   return (
     <div className="space-y-3">
-      <section className="relative left-1/2 -mt-4 -ml-[50vw] h-[min(76vh,700px)] min-h-[540px] w-screen overflow-hidden border-b border-border">
-        <div className="absolute inset-0 opacity-40 lg:left-[32%] lg:opacity-100">
-          <Constellation data={constellation()} />
-        </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent lg:via-background/40" />
-        <div className="pointer-events-none relative mx-auto flex h-full max-w-[1480px] flex-col justify-center px-4 sm:px-6">
-          <p className="flex items-center gap-2 text-[11px] tracking-[0.2em] text-muted-foreground">
-            <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
-            LIVE FROM SOLANA MAINNET
-          </p>
-          <h1 className="mt-5">
-            <span className="block text-[44px] leading-none font-medium tracking-tight sm:text-[68px] lg:text-[84px]">
-              <CountUp to={disclosed} format="int" ms={1600} />
-              <span className="ml-3 text-[0.4em] tracking-wider text-accent">SOL</span>
-            </span>
-            <span className="mt-4 block font-sans text-[20px] leading-snug font-normal sm:text-[26px]">
-              held by public companies and ETFs.
-              <br />
-              <span className="text-muted-foreground">We check it on Solana, every day.</span>
-            </span>
-          </h1>
-          <ul className="pointer-events-auto mt-8 max-w-xl divide-y divide-border border-y border-border bg-background/50 backdrop-blur-[2px]">
-            {findings.map((x) => (
-              <li key={x.href}>
-                <Link href={x.href} className="group flex items-baseline gap-4 px-1 py-2.5 hover:bg-accent-soft">
-                  <span className={`w-[150px] shrink-0 text-right text-[22px] leading-none tabular-nums ${x.cls}`}>{x.big}</span>
-                  <span className="font-sans text-[14px] text-muted-foreground group-hover:text-foreground">{x.text}</span>
-                  <span className="ml-auto pr-2 text-dim group-hover:text-accent">&rarr;</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
-            <Link href="/etfs" className="flex h-10 items-center bg-accent px-5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
-              SEE THE ETFs &rarr;
-            </Link>
-            <Link href="/treasuries" className="flex h-10 items-center border border-border-strong bg-background/60 px-5 text-[12px] tracking-wider hover:border-accent hover:text-accent">
-              STRESS TEST TREASURIES
-            </Link>
-            <Link href="/flows" className="flex h-10 items-center border border-border-strong bg-background/60 px-5 text-[12px] tracking-wider hover:border-accent hover:text-accent">
-              LIVE FLOWS
-            </Link>
+      <section className="relative left-1/2 -mt-4 -ml-[50vw] w-screen overflow-hidden border-b border-border">
+        <div className="pm-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-[1480px] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:py-14">
+          <div>
+            <p className="flex items-center gap-2 text-[11px] tracking-[0.2em] text-muted-foreground">
+              <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
+              LIVE ON BITCOIN, ETHEREUM, SOLANA AND MORE
+            </p>
+            <h1 className="mt-5">
+              <span className="block text-[38px] leading-none font-medium tracking-tight tabular-nums sm:text-[56px] xl:text-[64px]">
+                <CountUp to={map.usd} format="usd" ms={1800} />
+              </span>
+              <span className="mt-4 block font-sans text-[22px] leading-snug font-normal sm:text-[28px]">in crypto, proven on-chain.</span>
+            </h1>
+            <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground">
+              Held by {map.holders} funds, companies and governments at {(feed?.addresses ?? stats.wallets).toLocaleString("en-US")} addresses we traced. Read on every chain
+              each day, checked against what they disclose, and watched live.
+            </p>
+            <ul className="mt-7 max-w-xl divide-y divide-border border-y border-border bg-background/60 backdrop-blur-[2px]">
+              {findings.map((x) => (
+                <li key={x.href}>
+                  <Link href={x.href} className="group flex items-baseline gap-4 px-1 py-2.5 hover:bg-accent-soft">
+                    <span className={`w-[150px] shrink-0 text-right text-[22px] leading-none tabular-nums ${x.cls}`}>{x.big}</span>
+                    <span className="font-sans text-[14px] text-muted-foreground group-hover:text-foreground">{x.text}</span>
+                    <span className="ml-auto pr-2 text-dim group-hover:text-accent">&rarr;</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/etfs" className="flex h-10 items-center bg-accent px-5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
+                SEE THE ETFs &rarr;
+              </Link>
+              <Link href="/treasuries" className="flex h-10 items-center border border-border-strong bg-background/60 px-5 text-[12px] tracking-wider hover:border-accent hover:text-accent">
+                STRESS TEST TREASURIES
+              </Link>
+              <Link href="#live" className="flex h-10 items-center border border-border-strong bg-background/60 px-5 text-[12px] tracking-wider hover:border-accent hover:text-accent">
+                LIVE TRANSFERS
+              </Link>
+            </div>
           </div>
+          <ProofMap map={map} recent={recent} />
         </div>
-        <p className="pointer-events-none absolute right-4 bottom-3 hidden max-w-xs text-right font-sans text-[11px] text-dim lg:block">
-          Each line is real stake delegated by a fund to a validator, read on Solana. Hover a fund.
-        </p>
       </section>
 
       {feed ? (

@@ -145,8 +145,34 @@ summary:focus-visible {
 }
 .arrive { animation: arrive 2.4s ease-out both; }
 
+/* proof map: tiles settle in, coverage bars fill, a tile flashes when its holder moves coins */
+@keyframes tile-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+.pm-tile { animation: tile-in 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 30ms + 120ms); }
+@keyframes fill-in { from { transform: scaleY(0); } }
+.pm-fill { transform-origin: bottom; animation: fill-in 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 30ms + 500ms); }
+[data-moved] .pm-dot { display: block; background: var(--positive); }
+[data-moved="OUT"] .pm-dot { background: var(--negative); }
+@keyframes flash-in {
+  20% { box-shadow: inset 0 0 0 2px var(--positive), 0 0 28px 2px color-mix(in oklab, var(--positive) 55%, transparent); }
+  100% { box-shadow: none; }
+}
+@keyframes flash-out {
+  20% { box-shadow: inset 0 0 0 2px var(--negative), 0 0 28px 2px color-mix(in oklab, var(--negative) 55%, transparent); }
+  100% { box-shadow: none; }
+}
+.pm-in > span { animation: flash-in 2.6s ease-out; }
+.pm-out > span { animation: flash-out 2.6s ease-out; }
+.pm-grid {
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 80% at 70% 50%, black, transparent 75%);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .tape-track, .rise, .live-dot, .arrive, .caret::after { animation: none; }
+  .tape-track, .rise, .live-dot, .arrive, .caret::after, .pm-tile, .pm-fill, .pm-in > span, .pm-out > span { animation: none; }
 }
 
 /* counters render the final value for no-JS, and stay hidden with JS until they start counting */

@@ -1,0 +1,98 @@
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { CgCredit } from "@/components/cg";
+import { ProofPulse } from "@/components/overview/proof-pulse";
+import * as f from "@/lib/format";
+import { coinLabel } from "@/lib/mnav";
+import type { ProofMap as Map, ProofTile } from "@/lib/proof-map";
+
+type Tone = { box: string; text: string; fill: string; label: string };
+const TONE = {
+  verified: { box: "border-verified/50", text: "text-verified", fill: "bg-verified/20 border-verified/70", label: "Verified, 98%+ of the disclosed figure" },
+  partial: { box: "border-partial/50", text: "text-partial", fill: "bg-partial/20 border-partial/70", label: "Partly verified" },
+  above: { box: "border-link/50", text: "text-link", fill: "bg-link/20 border-link/70", label: "More on-chain than disclosed" },
+  none: { box: "border-border-strong bg-none-bg", text: "text-foreground", fill: "", label: "No disclosed figure yet" },
+  government: { box: "border-dashed border-muted-foreground/45 bg-muted/40", text: "text-foreground", fill: "", label: "Government custody" },
+} satisfies Record<string, Tone>;
+
+function tone(t: ProofTile): Tone {
+  if (t.kind === "government") return TONE.government;
+  if (t.coverage === null) return TONE.none;
+  if (t.coverage > 1.1) return TONE.above;
+  return t.coverage >= 0.98 ? TONE.verified : TONE.partial;
+}
+
+/** How much text fits: 3 name and value, 2 value, 1 ticker, 0 color only. k scales the thresholds for the narrow phone map. */
+const fit = (t: { w: number; h: number }, k = 1) => (t.w >= 15 * k && t.h >= 19 * k ? 3 : t.w >= 8 * k && t.h >= 11 * k ? 2 : t.w >= 4.5 * k && t.h >= 6 * k ? 1 : 0);
+/** Shown from the level it needs: on phones (map about 340px wide) and from sm up (about 560px and more). */
+const show = (t: { w: number; h: number }, need: number, display: "block" | "flex" = "block") =>
+  fit(t, 2.6) >= need ? display : fit(t) >= need ? (display === "flex" ? "hidden sm:flex" : "hidden sm:block") : "hidden";
+
+const box = (t: { x: number; y: number; w: number; h: number }, i: number) =>
+  ({ left: `${t.x}%`, top: `${t.y}%`, width: `${t.w}%`, height: `${t.h}%`, "--i": i }) as CSSProperties;
+
+/** Every holder we read on-chain, sized by the value at its attributed addresses and colored by how much of its disclosed figure that covers. */
+export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time: number; type: "IN" | "OUT" }[] }) {
+  return (
+    <figure className="m-0">
+      <div className="relative aspect-[3/2] w-full" role="list" aria-label="Holdings proven on-chain, by holder">
+        {map.tiles.map((t, i) => {
+          const tn = tone(t);
+          const coins = t.coins.map(coinLabel).join(" ");
+          const cov = t.coverage === null ? null : f.pct(t.coverage, { decimals: 0 });
+          return (
+            <Link
+              key={t.id}
+              href={t.href}
+              role="listitem"
+              data-holder={t.id}
+              style={box(t, i)}
+              title={`${t.name}: ${f.usd(t.usd)} on-chain in ${coins}${cov ? `, ${cov} of the disclosed figure` : ""}`}
+              className="pm-tile group absolute p-[2px] outline-none"
+            >
+              <span className={`relative flex h-full w-full flex-col overflow-hidden border bg-background/70 px-2 py-1.5 transition-[filter] group-hover:brightness-150 group-focus-visible:ring-2 group-focus-visible:ring-ring ${tn.box}`}>
+                {t.coverage !== null && tn.fill ? (
+                  <span
+                    className={`pm-fill absolute inset-x-0 bottom-0 border-t ${tn.fill}`}
+                    style={{ height: `${Math.min(t.coverage, 1) * 100}%`, "--i": i } as CSSProperties}
+                    aria-hidden="true"
+                  />
+                ) : null}
+                <span className={`relative truncate leading-none font-semibold ${tn.text} ${fit(t) === 3 ? "text-[13px] sm:text-[15px]" : fit(t) === 2 ? "text-[11px] sm:text-[12px]" : "text-[10px]"} ${show(t, 1)}`}>{t.label}</span>
+                <span className={`relative mt-1 truncate font-sans text-[11px] text-muted-foreground ${show(t, 3)}`}>{t.name}</span>
+                <span className={`relative mt-auto items-baseline justify-between gap-2 text-[11px] tabular-nums ${show(t, 2, "flex")}`}>
+                  <span className="truncate">{f.usd(t.usd)}</span>
+                  <span className={`truncate text-[10px] text-dim ${show(t, 3)}`}>{cov ?? coins}</span>
+                </span>
+                <span className="pm-dot live-dot absolute top-1.5 right-1.5 hidden size-1.5" aria-hidden="true" />
+              </span>
+            </Link>
+          );
+        })}
+        {map.rest ? (
+          <div role="listitem" style={box(map.rest, map.tiles.length)} className="pm-tile absolute p-[2px]" title={`${map.rest.count} smaller holders, ${f.usd(map.rest.usd)} on-chain`}>
+            <span className="flex h-full w-full items-center justify-center border border-border bg-background/60 text-center text-[10px] leading-tight text-dim">
+              <span className={show(map.rest, 1)}>+{map.rest.count}</span>
+            </span>
+          </div>
+        ) : null}
+      </div>
+      <figcaption className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] tracking-wider text-muted-foreground uppercase">
+        {(["verified", "partial", "above", "none", "government"] as const).map((k) => (
+          <span key={k} className="flex items-center gap-1.5">
+            <span className={`size-2.5 border ${TONE[k].box} ${TONE[k].fill.split(" ")[0] ?? ""}`} aria-hidden="true" />
+            {TONE[k].label}
+          </span>
+        ))}
+        <span className="flex items-center gap-1.5">
+          <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
+          Moved coins in the last 24 h
+        </span>
+        <span className="w-full font-sans text-[11px] tracking-normal text-dim normal-case">
+          Each tile is a holder, sized by the value found at the addresses we attributed to it, on every chain we read, and filled up to the share of its disclosed holdings found there. Prices: <CgCredit />.
+        </span>
+      </figcaption>
+      <ProofPulse recent={recent} />
+    </figure>
+  );
+}
