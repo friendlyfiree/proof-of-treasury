@@ -1,0 +1,31 @@
+{
+  "entity_id": "hyperion-defi",
+  "name": "Hyperion DeFi",
+  "kind": "treasury_company",
+  "ticker": "HYPD",
+  "chain": "evm",
+  "coins": [
+    "hyperliquid"
+  ],
+  "coingecko_entity_id": "hyperion-defi",
+  "disclosure": {
+    "source": "coingecko",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "0x14a2cf7a40DA8dC1ef904615c0234e6ffcA880a1",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "added": "2026-12-03",
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Hyperion DeFi (treasury wallet) by the project analyst through their own on-chain research"
+        }
+      ]
+    }
+  ]
+}

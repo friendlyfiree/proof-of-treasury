@@ -1,0 +1,28 @@
+{
+  "entity_id": "german-government",
+  "name": "German Government (BKA, ZIT Frankfurt)",
+  "kind": "government",
+  "ticker": "DEU",
+  "chain": "bitcoin",
+  "coingecko_entity_id": "germany",
+  "disclosure": {
+    "source": "coingecko",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "bc1qcatv4gxq24z8hwt67sftjlnlm6dxnk04saz5zw",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "added": "2026-12-03",
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to the German Federal Criminal Police Office (BKA) and ZIT Frankfurt (eXch seizure wallet) by the project analyst through their own on-chain research"
+        }
+      ]
+    }
+  ]
+}
