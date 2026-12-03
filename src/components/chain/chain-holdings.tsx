@@ -23,7 +23,7 @@ export const WHERE: Record<string, string> = {
   "worldcoin-wld": "WLD on Ethereum, Optimism and World Chain.",
   "avalanche-2": "AVAX on the C-Chain. AVAX staked on the P-Chain is not read yet.",
   binancecoin: "BNB on BNB Chain.",
-  hyperliquid: "HYPE on Hyperliquid, spot and staked, and on HyperEVM.",
+  hyperliquid: "HYPE on Hyperliquid, spot and staked, and on HyperEVM, with kHYPE counted one for one.",
   rain: "RAIN on Arbitrum.",
   tether: "USDT on Ethereum.",
   "usd-coin": "USDC on Ethereum.",
