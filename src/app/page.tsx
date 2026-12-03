@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Constellation } from "@/components/overview/constellation";
 import { CountUp } from "@/components/terminal/count-up";
 import { Panel } from "@/components/terminal/panel";
-import { CoverageBar, ExtLink, SolChange, coverageLevel } from "@/components/ui";
+import { CoverageBar, ExtLink, RISK_NOTE, Risk, SolChange, coverageLevel } from "@/components/ui";
+import { type Prices, simulate } from "@/lib/mnav";
 import { constellation, flowsData, latestPurchases, mnavData, rows, solPrice, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 import { CgCredit } from "@/components/cg";
@@ -29,7 +30,10 @@ export default function Overview() {
     .sort((a, b) => b.disclosed!.sol - a.disclosed!.sol)
     .slice(0, 7);
   const buys = latestPurchases(6);
-  const withMnav = (mnavData()?.companies ?? []).filter((c) => c.m_nav !== null);
+  const md = mnavData();
+  const withMnav = (md?.companies ?? []).filter((c) => c.m_nav !== null);
+  const px: Prices = Object.fromEntries(Object.entries(md?.prices ?? {}).map(([k, v]) => [k, v.usd]));
+  const riskById = new Map((md?.companies ?? []).map((c) => [c.id, simulate(c, px, px, { shocks: {}, beta: 1 })]));
   const belowOne = withMnav.filter((c) => c.m_nav! < 1).length;
   const fl = flowsData();
   const move = fl?.funds
@@ -128,6 +132,9 @@ export default function Overview() {
                 <th className={`${td} text-right font-medium`}>SOL</th>
                 <th className={`${td} text-right font-medium`}>VS COST</th>
                 <th className={`${td} text-right font-medium`}>mNAV</th>
+                <th className={`${td} text-right font-medium`} title={RISK_NOTE}>
+                  RISK
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -143,6 +150,9 @@ export default function Overview() {
                     <td className={tdNum}>{f.sol(r.disclosed?.sol)}</td>
                     <td className={`${tdNum} ${vs === null ? "" : vs >= 0 ? "text-positive" : "text-negative"}`}>{f.pct(vs, { signed: true, decimals: 0 })}</td>
                     <td className={`${tdNum} ${r.m_nav !== null && r.m_nav < 1 ? "text-negative" : ""}`}>{f.ratio(r.m_nav)}</td>
+                    <td className={tdNum}>
+                      <Risk score={riskById.get(r.id)?.risk ?? null} partial={!!riskById.get(r.id) && Object.values(riskById.get(r.id)!.riskParts).includes(null)} />
+                    </td>
                   </tr>
                 );
               })}
