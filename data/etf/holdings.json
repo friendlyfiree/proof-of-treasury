@@ -1,10 +1,11 @@
 {
   "note": "SOL held as reported by each issuer. Not yet compared with on-chain balances.",
-  "updated_at": "2026-12-03T06:37:42.273Z",
+  "updated_at": "2026-12-03T06:40:36.372Z",
   "total_sol_held": 16434817.351089146,
   "funds": [
     {
       "ticker": "BSOL",
+      "registry_id": null,
       "name": "Bitwise Solana Staking ETF",
       "issuer": "Bitwise",
       "listing": "US",
@@ -16,10 +17,11 @@
       "shares_outstanding": 72150000,
       "source_url": "https://www.bitwiseetfs.com/single-asset/bsol",
       "status": "ok",
-      "fetched_at": "2026-12-03T06:37:41.599Z"
+      "fetched_at": "2026-12-03T06:40:35.700Z"
     },
     {
       "ticker": "GSOL",
+      "registry_id": "grayscale-gsol",
       "name": "Grayscale Solana Staking ETF",
       "issuer": "Grayscale",
       "listing": "US",
@@ -31,10 +33,11 @@
       "shares_outstanding": 17334135,
       "source_url": "https://etfs.grayscale.com/gsol",
       "status": "ok",
-      "fetched_at": "2026-12-03T06:37:41.600Z"
+      "fetched_at": "2026-12-03T06:40:35.701Z"
     },
     {
       "ticker": "MSOL",
+      "registry_id": "morgan-stanley-msol",
       "name": "Morgan Stanley Solana Trust",
       "issuer": "Morgan Stanley",
       "listing": "US",
@@ -46,10 +49,11 @@
       "shares_outstanding": null,
       "source_url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html",
       "status": "ok",
-      "fetched_at": "2026-12-03T06:37:41.601Z"
+      "fetched_at": "2026-12-03T06:40:35.702Z"
     },
     {
       "ticker": "SOEZ",
+      "registry_id": "franklin-soez",
       "name": "Franklin Solana ETF",
       "issuer": "Franklin Templeton",
       "listing": "US",
@@ -61,10 +65,11 @@
       "shares_outstanding": null,
       "source_url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/",
       "status": "ok",
-      "fetched_at": "2026-12-03T06:37:41.611Z"
+      "fetched_at": "2026-12-03T06:40:35.702Z"
     },
     {
       "ticker": "TSOL",
+      "registry_id": "21shares-tsol",
       "name": "21Shares Solana ETF",
       "issuer": "21Shares",
       "listing": "US",
@@ -76,10 +81,11 @@
       "shares_outstanding": 510000,
       "source_url": "https://www.21shares.com/en-us/products-us/tsol",
       "status": "ok",
-      "fetched_at": "2026-12-03T06:37:42.098Z"
+      "fetched_at": "2026-12-03T06:40:36.185Z"
     },
     {
       "ticker": "ASOL",
+      "registry_id": "21shares-asol",
       "name": "21Shares Solana Staking ETP",
       "issuer": "21Shares",
       "listing": "CH",
@@ -91,10 +97,11 @@
       "shares_outstanding": 6676000,
       "source_url": "https://www.21shares.com/en-eu/product/asol",
       "status": "ok",
-      "fetched_at": "2026-12-03T06:37:42.273Z"
+      "fetched_at": "2026-12-03T06:40:36.372Z"
     },
     {
       "ticker": "QSOL",
+      "registry_id": "invesco-qsol",
       "name": "Invesco Galaxy Solana ETF",
       "issuer": "Invesco",
       "listing": "US",
@@ -105,6 +112,7 @@
     },
     {
       "ticker": "SOLQ",
+      "registry_id": "3iq-solq",
       "name": "3iQ Solana Staking ETF",
       "issuer": "3iQ",
       "listing": "CA",
@@ -115,6 +123,7 @@
     },
     {
       "ticker": "SOLL",
+      "registry_id": "purpose-soll",
       "name": "Purpose Solana ETF",
       "issuer": "Purpose Investments",
       "listing": "CA",

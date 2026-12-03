@@ -6,6 +6,8 @@ export type EtfMethod = "21shares_api" | "bitwise_page" | "manual";
 
 export type EtfSource = {
   ticker: string;
+  /** Entity id in data/registry/entities, null until its wallets are attributed. */
+  registry_id: string | null;
   name: string;
   issuer: string;
   listing: "US" | "CA" | "CH";
@@ -18,6 +20,7 @@ export type EtfSource = {
 export const ETF_SOURCES: EtfSource[] = [
   {
     ticker: "BSOL",
+    registry_id: null,
     name: "Bitwise Solana Staking ETF",
     issuer: "Bitwise",
     listing: "US",
@@ -26,6 +29,7 @@ export const ETF_SOURCES: EtfSource[] = [
   },
   {
     ticker: "GSOL",
+    registry_id: "grayscale-gsol",
     name: "Grayscale Solana Staking ETF",
     issuer: "Grayscale",
     listing: "US",
@@ -34,6 +38,7 @@ export const ETF_SOURCES: EtfSource[] = [
   },
   {
     ticker: "MSOL",
+    registry_id: "morgan-stanley-msol",
     name: "Morgan Stanley Solana Trust",
     issuer: "Morgan Stanley",
     listing: "US",
@@ -42,6 +47,7 @@ export const ETF_SOURCES: EtfSource[] = [
   },
   {
     ticker: "SOEZ",
+    registry_id: "franklin-soez",
     name: "Franklin Solana ETF",
     issuer: "Franklin Templeton",
     listing: "US",
@@ -50,6 +56,7 @@ export const ETF_SOURCES: EtfSource[] = [
   },
   {
     ticker: "TSOL",
+    registry_id: "21shares-tsol",
     name: "21Shares Solana ETF",
     issuer: "21Shares",
     listing: "US",
@@ -59,6 +66,7 @@ export const ETF_SOURCES: EtfSource[] = [
   },
   {
     ticker: "ASOL",
+    registry_id: "21shares-asol",
     name: "21Shares Solana Staking ETP",
     issuer: "21Shares",
     listing: "CH",
@@ -68,6 +76,7 @@ export const ETF_SOURCES: EtfSource[] = [
   },
   {
     ticker: "QSOL",
+    registry_id: "invesco-qsol",
     name: "Invesco Galaxy Solana ETF",
     issuer: "Invesco",
     listing: "US",
@@ -76,6 +85,7 @@ export const ETF_SOURCES: EtfSource[] = [
   },
   {
     ticker: "SOLQ",
+    registry_id: "3iq-solq",
     name: "3iQ Solana Staking ETF",
     issuer: "3iQ",
     listing: "CA",
@@ -84,6 +94,7 @@ export const ETF_SOURCES: EtfSource[] = [
   },
   {
     ticker: "SOLL",
+    registry_id: "purpose-soll",
     name: "Purpose Solana ETF",
     issuer: "Purpose Investments",
     listing: "CA",
