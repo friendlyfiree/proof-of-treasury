@@ -82,6 +82,9 @@ export default function Overview() {
             <Link href="/insights" className="flex h-10 items-center border border-border-strong bg-background/60 px-5 text-[12px] tracking-wider hover:border-accent hover:text-accent">
               WHERE FUNDS STAKE
             </Link>
+            <Link href="/flows" className="flex h-10 items-center border border-border-strong bg-background/60 px-5 text-[12px] tracking-wider hover:border-accent hover:text-accent">
+              LIVE FLOWS
+            </Link>
           </div>
         </div>
         <p className="pointer-events-none absolute right-4 bottom-3 hidden max-w-xs text-right font-sans text-[11px] text-dim lg:block">

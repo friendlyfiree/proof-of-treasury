@@ -3,9 +3,10 @@ export const SECTIONS = [
   { k: "F1", cmd: "HOME", label: "OVERVIEW", name: "Overview", href: "/" },
   { k: "F2", cmd: "TERM", label: "TERMINAL", name: "Terminal: every fund and company", href: "/terminal" },
   { k: "F3", cmd: "MNAV", label: "mNAV LAB", name: "mNAV Lab: stress test treasury companies", href: "/mnav" },
-  { k: "F4", cmd: "VALID", label: "VALIDATORS", name: "Validators and custody concentration", href: "/insights" },
-  { k: "F5", cmd: "REPORT", label: "REPORT", name: "Weekly report", href: "/report" },
-  { k: "F6", cmd: "PROFILE", label: "PROFILE", name: "Your profile: watchlist and your stake", href: "/profile" },
+  { k: "F4", cmd: "FLOW", label: "FLOWS", name: "Flows: SOL moving in and out of funds", href: "/flows" },
+  { k: "F5", cmd: "VALID", label: "VALIDATORS", name: "Validators and custody concentration", href: "/insights" },
+  { k: "F6", cmd: "REPORT", label: "REPORT", name: "Weekly report", href: "/report" },
+  { k: "F7", cmd: "PROFILE", label: "PROFILE", name: "Your profile: watchlist and your stake", href: "/profile" },
 ] as const;
 
 /** Extra mnemonics that only the command line knows. */

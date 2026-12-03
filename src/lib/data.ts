@@ -645,3 +645,52 @@ export function mnavData(): MnavData | null {
     })),
   };
 }
+
+// ---------- flows ----------
+
+type FlowFileEvent = { sig: string; time: number; fund: string; type: "IN" | "OUT" | "STAKE" | "UNSTAKE"; sol: number; counterparty?: string; counterparty_fund?: string; validator?: string };
+export type FlowKind = FlowFileEvent["type"];
+/** compact event for the browser: time (ms), fund index, kind, SOL, counterparty label */
+export type FlowEv = { t: number; f: number; k: FlowKind; s: number; c: string | null; sig: string };
+export type FlowFund = { id: string; page: string | null; ticker: string; name: string };
+export type FlowTotals = { in: number; out: number; staked: number; unstaked: number; count: number; last: number | null };
+export type FlowsData = { fetched_at: string; window_days: number; funds: FlowFund[]; events: FlowEv[]; totals: Record<"1" | "7" | "30", FlowTotals[]> };
+
+/** Real fund flows from data/onchain/flows.json, trimmed for the browser. */
+export function flowsData(maxEvents = 1500): FlowsData | null {
+  const file = read<{ fetched_at: string; window_days: number; events: FlowFileEvent[] }>("onchain/flows.json");
+  if (!file) return null;
+  const byRegistry = new Map(rows().filter((r) => r.registry_id).map((r) => [r.registry_id!, r]));
+  const vnames = new Map(insights().validators.map((v) => [v.vote, v.name]));
+  const ids = [...new Set(file.events.map((e) => e.fund))];
+  const funds: FlowFund[] = ids.map((id) => {
+    const r = byRegistry.get(id);
+    const reg = registryEntity(id);
+    return { id, page: r?.id ?? null, ticker: r?.ticker ?? reg?.ticker ?? id.slice(0, 5).toUpperCase(), name: r?.name ?? reg?.name ?? id };
+  });
+  const idx = new Map(ids.map((id, i) => [id, i]));
+  const label = (e: FlowFileEvent): string | null => {
+    if (e.validator) return vnames.get(e.validator) ?? shortAddress(e.validator);
+    if (e.counterparty_fund) return byRegistry.get(e.counterparty_fund)?.ticker ?? e.counterparty_fund;
+    return e.counterparty ? shortAddress(e.counterparty) : null;
+  };
+  const events = file.events.slice(0, maxEvents).map((e) => ({ t: e.time, f: idx.get(e.fund)!, k: e.type, s: Math.round(e.sol * 10) / 10, c: label(e), sig: e.sig }));
+  const now = Date.parse(file.fetched_at);
+  const totals = Object.fromEntries(
+    (["1", "7", "30"] as const).map((d) => {
+      const t: FlowTotals[] = funds.map(() => ({ in: 0, out: 0, staked: 0, unstaked: 0, count: 0, last: null }));
+      for (const e of file.events) {
+        const x = t[idx.get(e.fund)!];
+        x.last = Math.max(x.last ?? 0, e.time);
+        if (e.time < now - Number(d) * 86_400_000) continue;
+        x.count++;
+        if (e.type === "IN") x.in += e.sol;
+        else if (e.type === "OUT") x.out += e.sol;
+        else if (e.type === "STAKE") x.staked += e.sol;
+        else x.unstaked += e.sol;
+      }
+      return [d, t];
+    }),
+  ) as FlowsData["totals"];
+  return { fetched_at: file.fetched_at, window_days: file.window_days, funds, events, totals };
+}
