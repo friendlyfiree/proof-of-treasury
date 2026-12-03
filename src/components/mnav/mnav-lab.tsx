@@ -8,6 +8,7 @@ import * as f from "@/lib/format";
 import { COINS, type Prices, type Result, type Scenario, coinLabel, riskLevel, simulate, stressCurve } from "@/lib/mnav";
 import { RISK_NOTE, Risk } from "@/components/ui";
 import { CgLogo } from "@/components/cg";
+import { PurchaseHistory } from "./purchase-history";
 
 type SortKey = "nav" | "risk" | "pnlPct" | "mnav" | "breakEven" | "mnavOne" | "name";
 type Row = { c: MnavCompany; r: Result; price: number | null };
@@ -60,7 +61,7 @@ function Curve({ c, base, live, s }: { c: MnavCompany; base: Prices; live: Price
     { x: (dist(r.mnavOneAt, price) ?? NaN) * 100, label: "mNAV 1", cls: "stroke-negative", text: "fill-negative" },
   ].filter((m) => Number.isFinite(m.x) && m.x >= -80 && m.x <= 200);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Risk score of ${c.name} as ${coinLabel(r.main)} moves`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-[560px]" role="img" aria-label={`Risk score of ${c.name} as ${coinLabel(r.main)} moves`}>
       <rect x={pad.l} y={ys(100)} width={W - pad.l - pad.r} height={ys(67) - ys(100)} className="fill-negative/10" />
       {[0, 34, 67, 100].map((v) => (
         <g key={v}>
@@ -440,6 +441,7 @@ export function MnavLab({ data }: { data: MnavData }) {
             <p className="px-1 pb-1 text-[10px] tracking-[0.14em] text-muted-foreground">RISK AS {coinLabel(selected.r.main)} MOVES</p>
             <Curve c={selected.c} base={base} live={live} s={scenario} />
           </div>
+          <PurchaseHistory id={selected.c.id} coin={selected.r.main} livePrice={live[selected.r.main] ?? null} />
           {selected.c.page ? (
             <Link href={`/entity/${selected.c.id}`} className="block border-t border-border px-3 py-2 text-[11px] tracking-wider text-accent hover:bg-accent-soft">
               FILINGS AND ON-CHAIN CHECK &rarr;
