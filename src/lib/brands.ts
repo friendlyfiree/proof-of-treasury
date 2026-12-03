@@ -1,0 +1,41 @@
+// Shared by the logo pipeline and the site: which issuer a fund belongs to, and which flag a government gets.
+
+/** Fund issuers, matched on the fund name in this order, with the site their logo is read from. */
+export const ISSUERS: { key: string; match: RegExp; site: string }[] = [
+  { key: "globalx", match: /global x/i, site: "https://www.globalxetfs.com.au" },
+  { key: "21shares", match: /21shares/i, site: "https://www.21shares.com" },
+  { key: "bitwise", match: /bitwise/i, site: "https://bitwiseinvestments.com" },
+  { key: "grayscale", match: /grayscale/i, site: "https://www.grayscale.com" },
+  { key: "3iq", match: /3iq/i, site: "https://www.3iq.io" },
+  { key: "amundi", match: /amundi/i, site: "https://www.amundi.com" },
+  { key: "coinshares", match: /coinshares/i, site: "https://coinshares.com" },
+  { key: "dda", match: /\bDDA\b|iconic/i, site: "https://www.deutschedigitalassets.com" },
+  { key: "digitalx", match: /digitalx/i, site: "https://www.digitalx.com" },
+  { key: "franklin", match: /franklin/i, site: "https://www.franklintempleton.com" },
+  { key: "hashdex", match: /hashdex/i, site: "https://www.hashdex.com" },
+  { key: "invesco", match: /invesco/i, site: "https://www.invesco.com" },
+  { key: "ishares", match: /ishares/i, site: "https://www.ishares.com" },
+  { key: "monochrome", match: /monochrome/i, site: "https://www.monochrome.au" },
+  { key: "morgan-stanley", match: /morgan stanley/i, site: "https://www.morganstanley.com" },
+  { key: "nxtassets", match: /nxtassets/i, site: "https://nxtassets.com" },
+  { key: "purpose", match: /purpose/i, site: "https://www.purposeinvest.com" },
+  { key: "virtune", match: /virtune/i, site: "https://www.virtune.com" },
+  { key: "xtrackers", match: /xtrackers/i, site: "https://www.dws.com" },
+];
+
+export const issuerOf = (name: string) => ISSUERS.find((b) => b.match.test(name))?.key ?? null;
+
+/** Country codes (ISO 3166-1 alpha-2) of each government we read, by registry or CoinGecko id. Two codes for a joint seizure. */
+export const GOV_FLAGS: Record<string, string[]> = {
+  "us-government": ["us"],
+  "united-states": ["us"],
+  "taiwan-moj": ["tw"],
+  "czech-moj": ["cz"],
+  "finnish-customs": ["fi"],
+  finland: ["fi"],
+  "agrasc-france": ["fr"],
+  "operation-olympia": ["ch", "de"],
+};
+
+export const flagKey = (codes: string[]) => `flag-${codes.join("-")}`;
+export const issuerKey = (key: string) => `issuer-${key}`;

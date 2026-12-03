@@ -2,7 +2,9 @@ import Link from "next/link";
 import { CgCredit } from "@/components/cg";
 import { EXPLORER, WHERE } from "@/components/chain/chain-holdings";
 import { Panel } from "@/components/terminal/panel";
+import { Logo } from "@/components/logo";
 import { CoverageBadge, CoverageBar, ExtLink } from "@/components/ui";
+import { logoOf } from "@/lib/logos";
 import * as f from "@/lib/format";
 import type { ChainHolder } from "@/lib/holder";
 import { coinLabel } from "@/lib/mnav";
@@ -102,6 +104,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
           <Link href={back.href} className="text-[11px] tracking-wider text-muted-foreground hover:text-accent">
             &larr; {back.label}
           </Link>
+          <Logo src={logoOf(h)} name={h.name} size={28} />
           {h.ticker && <span className="text-[22px] font-semibold tracking-tight text-accent">{h.ticker}</span>}
           <h1 className="font-sans text-[20px] font-medium tracking-tight">{h.name}</h1>
           {h.kind !== "government" ? <CoverageBadge coverage={h.coverage} /> : null}

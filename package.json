@@ -19,14 +19,15 @@
     "fetch:flows": "node pipeline/fetch-flows.ts",
     "fetch:validators": "node pipeline/fetch-validators.ts",
     "check:periods": "node pipeline/check-periods.ts",
-    "refresh": "npm run check:registry && npm run fetch:coingecko && npm run fetch:mnav && npm run fetch:purchases && npm run fetch:etps && npm run fetch:etfs && npm run fetch:onchain && npm run fetch:btc && npm run fetch:evm && npm run fetch:flows && npm run fetch:transfers && npm run fetch:validators && npm run check:periods",
+    "refresh": "npm run check:registry && npm run fetch:coingecko && npm run fetch:mnav && npm run fetch:logos && npm run fetch:purchases && npm run fetch:etps && npm run fetch:etfs && npm run fetch:onchain && npm run fetch:btc && npm run fetch:evm && npm run fetch:flows && npm run fetch:transfers && npm run fetch:validators && npm run check:periods",
     "check:registry": "node pipeline/check-registry.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc -p pipeline && tsc --noEmit",
     "fetch:transfers": "node pipeline/fetch-transfers.ts",
-    "fetch:etps": "node pipeline/fetch-etps.ts"
+    "fetch:etps": "node pipeline/fetch-etps.ts",
+    "fetch:logos": "node pipeline/fetch-logos.ts"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
@@ -34,6 +35,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.8.0"
   },

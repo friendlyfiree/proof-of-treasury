@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Logo } from "@/components/logo";
+import { rowLogo } from "@/lib/logos";
 import { CgCredit } from "@/components/cg";
 import { Panel } from "@/components/terminal/panel";
 import {
@@ -25,8 +27,9 @@ function Name({ r }: { r: Row }) {
     <td className={td}>
       <Link
         href={`/entity/${r.id}`}
-        className="group flex items-baseline gap-2.5"
+        className="group flex items-center gap-2.5"
       >
+        <Logo src={rowLogo(r)} name={r.name} size={16} />
         <span className="w-12 shrink-0 font-semibold text-accent">
           {r.ticker ?? "--"}
         </span>

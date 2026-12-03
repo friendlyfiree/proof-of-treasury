@@ -17,6 +17,7 @@ type Profile = {
   symbol: string;
   country: string;
   type?: string;
+  website_url?: string | null;
   m_nav?: number | null;
   total_treasury_value_usd?: number | null;
   total_asset_value_per_share_usd?: number | null;
@@ -76,6 +77,7 @@ async function main(): Promise<void> {
         name: p.name,
         symbol: p.symbol,
         country: p.country,
+        website: p.website_url || null,
         listed_under: coins,
         m_nav: typeof p.m_nav === "number" && p.m_nav > 0 ? p.m_nav : null,
         treasury_value_usd: p.total_treasury_value_usd ?? null,

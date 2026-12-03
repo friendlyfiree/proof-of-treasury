@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { Logo } from "@/components/logo";
 import { rows, solPrice } from "@/lib/data";
 import * as f from "@/lib/format";
+import { rowLogo } from "@/lib/logos";
 
-type Item = { key: string; href?: string; label: string; name?: string; value: string; delta?: { text: string; up: boolean } | null };
+type Item = { key: string; href?: string; logo?: string | null; label: string; name?: string; value: string; delta?: { text: string; up: boolean } | null };
 
 function items(): Item[] {
   const price = solPrice();
@@ -15,6 +17,7 @@ function items(): Item[] {
     out.push({
       key: r.id,
       href: `/entity/${r.id}`,
+      logo: rowLogo(r),
       label: r.ticker!,
       name: f.shortName(r.name, "etf"),
       value: `${f.sol(held)} SOL`,
@@ -26,6 +29,7 @@ function items(): Item[] {
     out.push({
       key: r.id,
       href: `/entity/${r.id}`,
+      logo: rowLogo(r),
       label: r.ticker ?? r.name,
       name: r.ticker ? f.shortName(r.name) : undefined,
       value: `${f.sol(r.disclosed!.sol)} SOL`,
@@ -41,6 +45,7 @@ function Row({ list, hidden }: { list: Item[]; hidden?: boolean }) {
       {list.map((it) => {
         const body = (
           <>
+            {it.href ? <Logo src={it.logo} name={it.name ?? it.label} size={14} /> : null}
             <span className="font-semibold text-accent">{it.label}</span>
             {it.name ? <span className="-ml-1 text-muted-foreground">{it.name}</span> : null}
             <span className="text-foreground tabular-nums">{it.value}</span>

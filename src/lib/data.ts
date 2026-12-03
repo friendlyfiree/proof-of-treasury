@@ -1,5 +1,6 @@
 import "server-only";
 import { shortAddress } from "./format";
+import { logoOf } from "./logos";
 import type { Transfer, TransferEntity } from "./transfers";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -621,6 +622,7 @@ export function constellation(maxValidators = 14): Constellation {
 
 export type MnavHolding = { coin: string; amount: number; avg_cost_usd: number | null; cost_usd: number | null; value_usd: number | null };
 export type MnavCompany = {
+  logo: string | null;
   id: string;
   name: string;
   symbol: string;
@@ -634,7 +636,7 @@ export type MnavCompany = {
 export type MnavData = { fetched_at: string; prices: Record<string, { usd: number | null; change_24h: number | null }>; companies: MnavCompany[] };
 
 export function mnavData(): MnavData | null {
-  const d = read<Omit<MnavData, "companies"> & { companies: Omit<MnavCompany, "page">[] }>("coingecko/mnav.json");
+  const d = read<Omit<MnavData, "companies"> & { companies: Omit<MnavCompany, "page" | "logo">[] }>("coingecko/mnav.json");
   if (!d) return null;
   const byId = new Map(rows().map((r) => [r.id, r]));
   const bought = read<PurchasesFile>("coingecko/purchases.json")?.companies ?? {};
@@ -655,6 +657,7 @@ export function mnavData(): MnavData | null {
         return { coin, amount, avg_cost_usd: avg_cost_usd ?? avg, cost_usd: cost_usd ?? (avg !== null ? avg * amount : null), value_usd };
       }),
       page: byId.has(id),
+      logo: logoOf({ id, name, kind: "treasury_company" }),
     })),
   };
 }
@@ -794,7 +797,7 @@ export function chainRows(): { rows: ChainRow[]; btc_block: number | null; fetch
 
 // ---------- Live feed: latest transfers across chains ----------
 
-export type LiveEntity = TransferEntity & { href: string };
+export type LiveEntity = TransferEntity & { href: string; logo: string | null };
 export type LiveFeed = {
   fetched_at: string;
   events: Transfer[];
@@ -810,11 +813,13 @@ export function liveFeed(max = 120): LiveFeed | null {
   if (!file) return null;
   const pages = new Map(rows().filter((r) => r.registry_id).map((r) => [r.registry_id!, `/entity/${r.id}`]));
   const panel = { etf: "/etfs#chains", treasury_company: "/treasuries#chains-companies", government: "/treasuries#chains-governments" } as const;
+  const chainIds = new Set(chainRows().rows.map((r) => r.id));
   const events = file.events.slice(0, max);
   const entities: Record<string, LiveEntity> = {};
   for (const [key, e] of Object.entries(file.entities)) {
     const [family, id] = key.split(":");
-    entities[key] = { ...e, href: (family === "solana" ? pages.get(id) : undefined) ?? panel[e.kind] };
+    const page = family === "solana" ? pages.get(id) : chainIds.has(id) ? `/entity/${id}` : undefined;
+    entities[key] = { ...e, href: page ?? panel[e.kind], logo: logoOf({ id, name: e.name, kind: e.kind }) };
   }
   const prices = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
   return {

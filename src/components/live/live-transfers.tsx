@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { Logo } from "@/components/logo";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as f from "@/lib/format";
 import { coinLabel } from "@/lib/mnav";
 import { LIVE_POLL_SECONDS, TX_URL, type Transfer, type TransferEntity, entityKey, transferKey } from "@/lib/transfers";
 
-type Entity = TransferEntity & { href: string };
+type Entity = TransferEntity & { href: string; logo?: string | null };
 type Filter = "all" | TransferEntity["kind"];
 const FILTERS: { k: Filter; label: string }[] = [
   { k: "all", label: "All" },
@@ -164,7 +165,8 @@ export function LiveTransfers(props: { initial: Transfer[]; entities: Record<str
                     {t.pending ? <span className="text-partial">pending</span> : now ? `${ago(now - t.time)} ago` : f.day(new Date(t.time).toISOString())}
                   </td>
                   <td className="max-w-[260px] px-3 py-1.5">
-                    <Link href={e?.href ?? "/"} className="flex min-w-0 items-baseline gap-2 hover:underline">
+                    <Link href={e?.href ?? "/"} className="flex min-w-0 items-center gap-2 hover:underline">
+                      <Logo src={e?.logo} name={e?.name ?? t.id} size={14} />
                       {e?.ticker ? <span className="shrink-0 font-semibold text-accent">{e.ticker}</span> : null}
                       <span className="truncate text-foreground">{f.shortName(e?.name ?? t.id, e?.kind)}</span>
                     </Link>
