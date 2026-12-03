@@ -6,7 +6,7 @@ import { FnNav } from "@/components/terminal/fn-nav";
 import { TickerTape } from "@/components/terminal/ticker-tape";
 import { ConnectButton } from "@/components/wallet/connect-button";
 import { Providers } from "@/components/wallet/providers";
-import { rows, terminalStats } from "@/lib/data";
+import { chainRows, rows, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COMMANDS } from "@/lib/nav";
 import "./globals.css";
@@ -40,6 +40,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       href: `/entity/${r.id}`,
       tag: r.kind === "etf" ? ("ETF" as const) : ("TRSY" as const),
     })),
+    // holders on Bitcoin and EVM chains that have no Solana row
+    ...[...new Map(chainRows().rows.filter((c) => !all.some((r) => r.id === c.id)).map((c) => [c.id, c])).values()].map((c) => ({
+      key: c.id,
+      label: c.ticker ?? c.name.replace(/^thes+/i, "").slice(0, 6).toUpperCase(),
+      name: c.name,
+      href: `/entity/${c.id}`,
+      tag: c.kind === "etf" ? ("ETF" as const) : c.kind === "government" ? ("GOV" as const) : ("TRSY" as const),
+    })),
   ];
 
   return (
@@ -69,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <ConnectButton />
               </div>
             </header>
-            <FnNav />
+            <FnNav sections={Object.fromEntries(entries.filter((e) => e.tag !== "CMD").map((e) => [e.key, e.tag === "ETF" ? "/etfs" : "/treasuries"]))} />
           </div>
           <main className="mx-auto max-w-[1480px] px-3 py-4 sm:px-4">{children}</main>
           <footer className="border-t border-border bg-card text-[10px] tracking-wider text-muted-foreground">

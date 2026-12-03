@@ -48,7 +48,7 @@ export function CoinTable({ h }: { h: ChainHolder }) {
             <tr key={r.key} className="border-b border-border last:border-0 align-top">
               <td className={td}>
                 <span className="font-semibold text-accent">{coinLabel(r.coin)}</span>
-                <span className="block max-w-[260px] font-sans text-[11px] whitespace-normal text-dim">{WHERE[r.coin]}</span>
+                <span className="hidden max-w-[260px] font-sans text-[11px] whitespace-normal text-dim sm:block">{WHERE[r.coin]}</span>
               </td>
               <td className={tdNum}>
                 {amt(r.onchain)}
@@ -57,7 +57,7 @@ export function CoinTable({ h }: { h: ChainHolder }) {
                 ) : null}
               </td>
               <td className={`${tdNum} text-muted-foreground`}>{f.usd(r.usd)}</td>
-              <td className={tdNum}>{r.disclosed ? amt(r.disclosed.amount) : <span className="text-dim">not sourced yet</span>}</td>
+              <td className={tdNum}>{r.disclosed ? amt(r.disclosed.amount) : <span className="text-dim">{gov ? "not tracked" : "not sourced yet"}</span>}</td>
               <td className={td}>{gov ? <span className="tabular-nums">{f.pct(r.coverage)}</span> : <CoverageBar coverage={r.coverage} />}</td>
               <td className={`${td} text-[11px]`}>
                 {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
