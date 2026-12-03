@@ -78,6 +78,8 @@ async function fromBitwise(src: EtfSource): Promise<Holding> {
 }
 
 const manual = readJson<ManualFile>(`${OUT}/manual.json`)?.entries ?? {};
+// Read by fetch-etps.ts from the issuer's page (run it first); key "<registry_id>:solana".
+const issuer = readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string; stale?: boolean }> }>(`${OUT}/crosschain-issuer.json`)?.entries ?? {};
 
 async function fetchOne(src: EtfSource): Promise<Holding | null> {
   switch (src.method) {
@@ -85,6 +87,11 @@ async function fetchOne(src: EtfSource): Promise<Holding | null> {
       return from21Shares(src);
     case "bitwise_page":
       return fromBitwise(src);
+    case "issuer_page": {
+      const e = issuer[`${src.registry_id}:solana`];
+      if (e?.stale) throw new Error("issuer page could not be read today");
+      return e ? { as_of: e.as_of, sol_held: e.amount, sol_per_share: null, shares_outstanding: null, source_url: e.source_url } : null;
+    }
     case "manual": {
       const m = manual[src.ticker];
       return m ? { as_of: m.as_of, sol_held: m.sol_held, sol_per_share: m.sol_per_share, shares_outstanding: m.shares_outstanding, source_url: m.source_url } : null;
