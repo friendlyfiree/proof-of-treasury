@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Constellation } from "@/components/overview/constellation";
 import { Panel } from "@/components/terminal/panel";
 import { ExtLink, solscan } from "@/components/ui";
-import { insights, validators as validatorFile } from "@/lib/data";
+import { constellation, insights, validators as validatorFile } from "@/lib/data";
 import * as f from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -51,6 +52,12 @@ export default function Validators() {
           ))}
         </dl>
       </header>
+
+      <Panel code="NET" title="Funds and the validators they stake with" meta="Each line is a fund's active stake at a validator, read on Solana" i={1}>
+        <div className="relative h-[360px] sm:h-[460px]">
+          <Constellation data={constellation()} />
+        </div>
+      </Panel>
 
       <Panel code="VAL" title="Where the funds stake" meta={`${validators.length} validators, Solana mainnet`} i={1}>
         {validators.length === 0 ? (
