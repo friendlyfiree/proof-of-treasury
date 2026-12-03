@@ -249,7 +249,7 @@ export default async function EntityPage({ params }: Props) {
             </Panel>
           ) : null}
 
-          {fl.length ? (
+          {fl.length >= 3 ? (
             <Panel code="SNAP" title="Daily snapshots" meta="Change from one recorded day to the next" i={3}>
               <div className="max-h-[320px] overflow-auto">
                 <table className="w-full text-[12px]">

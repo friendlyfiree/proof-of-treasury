@@ -15,20 +15,27 @@ export function HoldingChart({ points, onchain = [], label }: { points: Series; 
   const xs = all.map((p) => p[0]);
   const x0 = Math.min(...xs);
   const x1 = Math.max(...xs, Date.now());
-  const yMax = Math.max(...all.map((p) => p[1])) * 1.08;
+  // three grid lines at a clean step, the top one just above the highest value
+  const raw = Math.max(...all.map((p) => p[1])) * 1.05 || 1;
+  const mag = 10 ** Math.floor(Math.log10(raw / 3));
+  const step = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map((m) => m * mag).find((v) => v * 3 >= raw)!;
+  const yMax = step * 3;
   const x = (t: number) => pad.l + ((t - x0) / (x1 - x0 || 1)) * (W - pad.l - pad.r);
   const y = (v: number) => H - pad.b - (v / (yMax || 1)) * (H - pad.t - pad.b);
   const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
 
   let d = "";
   let area = "";
-  if (points.length) {
+  // one disclosed figure is a level to compare against, not a history: drawn as a dashed line across
+  const level = points.length === 1 ? points[0][1] : null;
+  if (points.length > 1) {
     d = `M ${x(points[0][0])} ${y(points[0][1])}`;
     for (let i = 1; i < points.length; i++) d += ` H ${x(points[i][0])} V ${y(points[i][1])}`;
     d += ` H ${x(x1)}`;
     area = `${d} V ${H - pad.b} H ${x(points[0][0])} Z`;
   }
   const line = onchain.map((p, i) => `${i ? "L" : "M"} ${x(p[0])} ${y(p[1])}`).join(" ");
+  const below = onchain.length > 1 ? `${line} V ${H - pad.b} H ${x(onchain[0][0])} Z` : "";
   const last = points.at(-1);
   const lastChain = onchain.at(-1);
   const summary = [
@@ -41,23 +48,47 @@ export function HoldingChart({ points, onchain = [], label }: { points: Series; 
   return (
     <figure className="p-3">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`${label}: ${summary}`}>
-        {area && <path d={area} className="fill-muted" />}
+        <defs>
+          <linearGradient id="hc-onchain" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" className="[stop-color:var(--link)]" stopOpacity={0.22} />
+            <stop offset="1" className="[stop-color:var(--link)]" stopOpacity={0} />
+          </linearGradient>
+        </defs>
+        {[0, 1, 2, 3].map((k) => (
+          <g key={k}>
+            <line x1={pad.l} x2={W - pad.r} y1={y(step * k)} y2={y(step * k)} className="stroke-border" strokeDasharray={k ? "2 4" : undefined} />
+            {k ? (
+              <text x={pad.l} y={y(step * k) - 4} className="fill-muted-foreground font-mono text-[9px]">
+                {f.sol(step * k)}
+              </text>
+            ) : null}
+          </g>
+        ))}
+        {area && <path d={area} className="fill-muted/60" />}
+        {below && <path d={below} fill="url(#hc-onchain)" />}
+        {level !== null && (
+          <g>
+            <line x1={pad.l} x2={W - pad.r} y1={y(level)} y2={y(level)} className="stroke-foreground" strokeWidth={1} strokeDasharray="5 4" />
+            <text x={W - pad.r} y={y(level) - 5} textAnchor="end" className="fill-foreground font-mono text-[9px]">
+              {`DISCLOSED ${f.sol(level)}`}
+            </text>
+          </g>
+        )}
         {d && <path d={d} fill="none" className="stroke-foreground" strokeWidth={1.5} />}
         {onchain.length > 1 && <path d={line} fill="none" className="stroke-link" strokeWidth={1.5} />}
         {onchain.length <= 12 &&
           onchain.map((p) => <circle key={p[0]} cx={x(p[0])} cy={y(p[1])} r={3} className="fill-link" />)}
-        <line x1={pad.l} x2={W - pad.r} y1={H - pad.b} y2={H - pad.b} className="stroke-border" />
-        <text x={pad.l} y={H - 6} className="fill-muted-foreground text-[11px]">
+        <text x={pad.l} y={H - 6} className="fill-muted-foreground font-mono text-[9px]">
           {f.day(iso(x0))}
         </text>
-        <text x={W - pad.r} y={H - 6} textAnchor="end" className="fill-muted-foreground text-[11px]">
+        <text x={W - pad.r} y={H - 6} textAnchor="end" className="fill-muted-foreground font-mono text-[9px]">
           {f.day(iso(x1))}
         </text>
       </svg>
       <figcaption className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
         {points.length > 0 && (
           <span className="flex items-center gap-1.5">
-            <span aria-hidden className="inline-block h-0.5 w-4 bg-foreground" />
+            <span aria-hidden className={`inline-block w-4 ${level !== null ? "border-t border-dashed border-foreground" : "h-0.5 bg-foreground"}`} />
             Disclosed{last ? <>, <span className="font-mono tabular-nums">{f.sol(last[1])}</span> SOL</> : null}
           </span>
         )}
