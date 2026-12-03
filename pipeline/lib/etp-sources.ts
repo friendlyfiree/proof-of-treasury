@@ -1,6 +1,6 @@
 // Issuer pages for ETFs and ETPs checked on Bitcoin and EVM chains (data/registry/btc, data/registry/evm).
 // Key: "<entity_id>:<coingecko coin id>", the same key as data/etf/crosschain-manual.json.
-export type EtpMethod = "21shares_api" | "bitwise_index" | "hashdex" | "ishares" | "virtune" | "3iq" | "digitalx" | "nxtassets" | "bitwise_eu";
+export type EtpMethod = "21shares_api" | "bitwise_index" | "hashdex" | "ishares" | "virtune" | "3iq" | "digitalx" | "nxtassets" | "bitwise_eu" | "dda";
 // data_url can list several product pages of one issuer: their holdings are added up (nxtAssets runs two Bitcoin products).
 export type EtpSource = { key: string; symbol: string; method: EtpMethod; data_url: string | string[]; page_url: string };
 
@@ -16,6 +16,8 @@ export const ETP_SOURCES: EtpSource[] = [
   { key: "3iq-qeth:ethereum", symbol: "ETH", method: "3iq", data_url: "https://www.3iq.io/our-funds/the-ether-fund", page_url: "https://www.3iq.io/our-funds/the-ether-fund" },
   { key: "3iq-ethq:ethereum", symbol: "ETH", method: "3iq", data_url: "https://www.3iq.io/our-funds/ether-staking-etf", page_url: "https://www.3iq.io/our-funds/ether-staking-etf" },
   { key: "digitalx-btxx:bitcoin", symbol: "BTC", method: "digitalx", data_url: "https://www.digitalx.com/bitcoin-etf", page_url: "https://www.digitalx.com/bitcoin-etf" },
+  // DDA's product page fills "Notes Outstanding" from this endpoint by ISIN
+  { key: "dda-bitcoin:bitcoin", symbol: "BTC", method: "dda", data_url: "https://6oynf94804.execute-api.eu-central-1.amazonaws.com/DE000A3GK2N1", page_url: "https://deutschedigitalassets.com/products/etp/xbti-dda-funds-physical-bitcoin-etp/" },
   { key: "nxtassets:bitcoin", symbol: "BTC", method: "nxtassets", data_url: ["https://nxtassets.com/asset/de000nxta018/", "https://nxtassets.com/asset/de000nxta042/"], page_url: "https://nxtassets.com/asset/de000nxta018/" },
   // SOL ETPs whose wallets are on Solana (data/registry/entities); fetch-etfs.ts picks these up by "<registry_id>:solana".
   { key: "3iq-solq:solana", symbol: "SOL", method: "3iq", data_url: "https://www.3iq.io/our-funds/3iq-solana-staking-etf", page_url: "https://www.3iq.io/our-funds/3iq-solana-staking-etf" },

@@ -112,6 +112,17 @@ async function read(src: EtpSource): Promise<Omit<Entry, "method">> {
       if (!row || !amount) throw new Error("no BITCOIN line in the portfolio file");
       return { amount, as_of: `${row[4].slice(0, 4)}-${row[4].slice(4, 6)}-${row[4].slice(6, 8)}`, source_url: files[0][0], note: "bitcoin line of the fund's daily portfolio file" };
     }
+    case "dda": {
+      // {"isin":"DE000A3GK2N1","date":"2026-12-03","nav":5.1645,"notesOutstanding":2145000.0,"totalAssets":11077832.2}
+      const j = JSON.parse(await page(one)) as { date?: string; nav?: number; notesOutstanding?: number };
+      if (!j.notesOutstanding || !j.nav || !j.date) throw new Error("notes outstanding or NAV missing (endpoint changed?)");
+      // Each note held 0.0001 BTC at launch (15 Apr 2021); the 0.95% yearly fee comes out of that entitlement.
+      const per = 0.0001 * (1 - 0.0095) ** ((Date.parse(j.date) - Date.parse("2021-04-15")) / (365.25 * 86_400_000));
+      // NAV = entitlement x bitcoin price: the implied price must be close to CoinGecko's, or the entitlement is off
+      const btc = readJson<{ prices: Record<string, { usd: number | null }> }>("data/coingecko/mnav.json")?.prices.bitcoin?.usd;
+      if (btc && Math.abs(j.nav / per / btc - 1) > 0.08) throw new Error(`NAV implies BTC at ${Math.round(j.nav / per)}, CoinGecko has ${btc}: entitlement formula is off`);
+      return { amount: j.notesOutstanding * per, as_of: j.date, source_url: src.page_url, note: "notes outstanding from the issuer's product page times the bitcoin per note (0.0001 at launch, less the 0.95% yearly fee), checked against the NAV" };
+    }
     case "nxtassets": {
       // German product page: "Anteile im Umlauf 541.701 ... Bezugswert 0,00098063 ... vom 02.12.2026"
       let amount = 0;

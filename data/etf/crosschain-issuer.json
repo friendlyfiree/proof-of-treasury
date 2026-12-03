@@ -1,6 +1,6 @@
 {
   "note": "Holdings reported by each issuer, read from its own page or API (pipeline/lib/etp-sources.ts). Key: <entity_id>:<coingecko coin id>.",
-  "fetched_at": "2026-12-03T16:07:47.089Z",
+  "fetched_at": "2026-12-03T17:09:24.787Z",
   "entries": {
     "globalx-ebtc:bitcoin": {
       "amount": 1364.611940461,
@@ -76,6 +76,13 @@
       "source_url": "https://www.digitalx.com/wp-content/uploads/2026/12/BTXX.ETF_.20261203.csv",
       "note": "bitcoin line of the fund's daily portfolio file",
       "method": "digitalx"
+    },
+    "dda-bitcoin:bitcoin": {
+      "amount": 203.26816946655453,
+      "as_of": "2026-12-03",
+      "source_url": "https://deutschedigitalassets.com/products/etp/xbti-dda-funds-physical-bitcoin-etp/",
+      "note": "notes outstanding from the issuer's product page times the bitcoin per note (0.0001 at launch, less the 0.95% yearly fee), checked against the NAV",
+      "method": "dda"
     },
     "nxtassets:bitcoin": {
       "amount": 549.6971516299999,
