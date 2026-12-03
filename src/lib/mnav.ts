@@ -34,7 +34,8 @@ export const TICKER: Record<string, string> = {
   zcash: "ZEC",
 };
 export const TREASURY_COINS = Object.keys(TICKER);
-export const coinLabel = (c: string) => (c === OTHERS ? "OTHER" : (TICKER[c] ?? c.split("-")[0].toUpperCase()));
+const STABLE: Record<string, string> = { tether: "USDT", "usd-coin": "USDC" }; // held by some government wallets, not treasury coins
+export const coinLabel = (c: string) => (c === OTHERS ? "OTHER" : (TICKER[c] ?? STABLE[c] ?? c.split("-")[0].toUpperCase()));
 const isMain = (coin: string) => (COINS as readonly string[]).includes(coin);
 /** Shock of a coin in a scenario: its own slider, or the OTHERS slider. */
 export const shockOf = (shocks: Record<string, number>, coin: string) => shocks[coin] ?? (isMain(coin) ? 0 : (shocks[OTHERS] ?? 0));

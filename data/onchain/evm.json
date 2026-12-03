@@ -1,6 +1,6 @@
 {
-  "note": "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
-  "fetched_at": "2026-12-03T12:25:55.959Z",
+  "note": "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM, RAIN on Arbitrum, USDT and USDC on Ethereum. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
+  "fetched_at": "2026-12-03T12:50:44.456Z",
   "entities": [
     {
       "id": "3iq-ethq",
@@ -156,6 +156,2217 @@
         },
         {
           "address": "0x16E4c1510F9673429C0996902FF537f3a27a16ED",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "id": "agrasc-france",
+      "name": "AGRASC, France (seized asset custody)",
+      "kind": "government",
+      "ticker": "FRA",
+      "coingecko_entity_id": null,
+      "coin": "ethereum",
+      "disclosed": null,
+      "onchain": 2444.1328680545143,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0x61372d4521889752eFC8219b995B3f72cAC33112",
+          "amount": 1178.7943142180422
+        },
+        {
+          "address": "0x5498439Dc72758111E2A731c56F427554d5CE702",
+          "amount": 274.033019493615
+        },
+        {
+          "address": "0xCf5A425EB7dee87e23E2226Db85B8161dc88e575",
+          "amount": 143.54504
+        },
+        {
+          "address": "0x84a4E9647C48e93B1a6B9834456F7980a9B85bEB",
+          "amount": 142.7683575746736
+        },
+        {
+          "address": "0x11f813C91b62725563F85b945CA680701A68Bc4f",
+          "amount": 80.2682213903829
+        },
+        {
+          "address": "0x8694Cf7CC049B044F4723942E8D2BE464109B3e0",
+          "amount": 73.70638591397507
+        },
+        {
+          "address": "0x8A0f94eDE50a12bB01c726fa6b688E3108B0Df0F",
+          "amount": 63.99829482
+        },
+        {
+          "address": "0x3E71f7efdE69A210641F697D31c5fdBaDCb45026",
+          "amount": 46.56418174379118
+        },
+        {
+          "address": "0x421e755F7314929a8e769f831Cb50f83E952999b",
+          "amount": 34.70285678874636
+        },
+        {
+          "address": "0x4951148966454b7b736021b2A1251396AcfCDa18",
+          "amount": 31.915823
+        },
+        {
+          "address": "0x27cd741fD4ACd864E475a59C616D67736B227eb6",
+          "amount": 31.051506651738826
+        },
+        {
+          "address": "0x4f0894033e21621EbB64d70E738558463622f105",
+          "amount": 28.6526511
+        },
+        {
+          "address": "0xD87Fb3f68F610c1f4de4dE77f351e3c9Ab7ec0C6",
+          "amount": 25.000168972429325
+        },
+        {
+          "address": "0x7D7629c8a99a730883EF194394450588974a532e",
+          "amount": 24.845796260195307
+        },
+        {
+          "address": "0x0e8D1579Bc56B9919e2AD6a062B82797150D35bf",
+          "amount": 23.84267654510804
+        },
+        {
+          "address": "0x86c77e6F9A0803fA8D1175e0F629c64D4922CCC6",
+          "amount": 23.02554657707887
+        },
+        {
+          "address": "0x30172FDD3dBfafFf1F3F9545A0333294E216028f",
+          "amount": 19.613865786720474
+        },
+        {
+          "address": "0xEd396528E548390b6A45AFA43F5f5C1DC61000C5",
+          "amount": 19.455245038183232
+        },
+        {
+          "address": "0x39102c346731672Cf013ccF96927bdD21C0419eF",
+          "amount": 18.956089313619927
+        },
+        {
+          "address": "0xFfD344f7F636dDAE0923a0192b3dcb03Cc26141D",
+          "amount": 16.19938108159549
+        },
+        {
+          "address": "0x96d8C6Ffe159f84B9b6Bc038dc88a8fb024f18fb",
+          "amount": 13.00022550567734
+        },
+        {
+          "address": "0xb71125df00a98A671f82c7b2e70E646eA2Fa5894",
+          "amount": 12.31925929998321
+        },
+        {
+          "address": "0x5B245Ac4C53BE51E9a7E0c3b513E2EF4876912Ad",
+          "amount": 11.206631177875675
+        },
+        {
+          "address": "0xd0B2edE0c3b9d7802D891A26F92269268b3A6976",
+          "amount": 8.17786655
+        },
+        {
+          "address": "0xB3c444bB4C59d8e7bF41BC78FBc7f3AE6A3AbE2d",
+          "amount": 6.569646337383977
+        },
+        {
+          "address": "0x16EA937DD6Bbde0B07eB1Cc12556643bB5271342",
+          "amount": 6.0385569135761505
+        },
+        {
+          "address": "0xFE7026A22f19B4ED8CaC3617e3163b2e25855340",
+          "amount": 5.153822203078249
+        },
+        {
+          "address": "0xA74c540c520f8Da8d701734e97B744395f45bEF4",
+          "amount": 4.667334794047312
+        },
+        {
+          "address": "0xC3e975057C629Ba59CD44F981c5d3F7e11165495",
+          "amount": 4.23924549
+        },
+        {
+          "address": "0x57284FE45f19C09dC8D262E52211109a5FB9dAE7",
+          "amount": 4.058387204571616
+        },
+        {
+          "address": "0x080aCf6e1Cab9A0806395bBd8Eb48850f442EA09",
+          "amount": 4.0012829
+        },
+        {
+          "address": "0xa55759261Ee12e3fc239261AaC107d56bE68Abca",
+          "amount": 3.88574116
+        },
+        {
+          "address": "0x0aF9e436D207c26bB4A3725A5D412499cC042730",
+          "amount": 3.77419675
+        },
+        {
+          "address": "0x82f772e6c4b6C47FEb6dD7A58658745F11F6cCd1",
+          "amount": 3.02415188
+        },
+        {
+          "address": "0xd029BB9641d215487d1E79176e219f007A9B3aEa",
+          "amount": 3.01981486
+        },
+        {
+          "address": "0xC5d888020877a8d3275EB678C154B3bA59691a26",
+          "amount": 2.9137760383426543
+        },
+        {
+          "address": "0xDAE498Fef7658202D9dd10657dEc4cf7c84dAe11",
+          "amount": 2.69446511
+        },
+        {
+          "address": "0xcE50042728285a28C4D1D14cc0fFc612B123bD3c",
+          "amount": 2.5929146
+        },
+        {
+          "address": "0x117b95d47f2F47313aCc4E4CC2E19E196bdC44FF",
+          "amount": 2.3896
+        },
+        {
+          "address": "0x93AC30c2DA157B882F43A585e3d00cb7B761992b",
+          "amount": 2.146990498300945
+        },
+        {
+          "address": "0xB023E95f42c3f9AE0c7DE18644a250069bfC532a",
+          "amount": 2.0877049938110783
+        },
+        {
+          "address": "0xAa24b615FD07aC5CCd2DC5d80126c0044abE832b",
+          "amount": 2.005219953459398
+        },
+        {
+          "address": "0x2CB52D16De1462ba53D71D14eEb2B77Da54dEb09",
+          "amount": 1.71367273
+        },
+        {
+          "address": "0x221f445B0cF78C958BF43fD5E93e47453aABb243",
+          "amount": 1.657146606651386
+        },
+        {
+          "address": "0x469eE3297B312CB9E00F93bdA82220F7fFc2aD6f",
+          "amount": 1.6021845410671163
+        },
+        {
+          "address": "0x8b6bd0316ec39894ae40c836Db6C973C3420E79b",
+          "amount": 1.4354928816285273
+        },
+        {
+          "address": "0x4E1DE9A5C25B03470f3aC58d46724522F163eec3",
+          "amount": 1.38864251
+        },
+        {
+          "address": "0xA7F0Dcaa0f35255226ae76b77C8E009cdb7C2499",
+          "amount": 1.319520774021402
+        },
+        {
+          "address": "0x09b07Ece2225E0A38BBA2ceE2f2a8e30d6887190",
+          "amount": 1.245749288995489
+        },
+        {
+          "address": "0xD342a91a4b6d068A604dCd1827D5F620C146A010",
+          "amount": 1.2087143070752386
+        },
+        {
+          "address": "0x68Cef4901a41E5602983AC3010d2C2432ED27E74",
+          "amount": 1.186988330921307
+        },
+        {
+          "address": "0x20092Fd7ee4e283772B2446c0d04C8918C40b334",
+          "amount": 1.1682307
+        },
+        {
+          "address": "0x3edaD7585E3Ab11061a3Bd14D74f32f42DdfD502",
+          "amount": 1.1619259
+        },
+        {
+          "address": "0xB8C5eE050bFEA90585742eADF476D9aB893FB13F",
+          "amount": 1.0847297691532465
+        },
+        {
+          "address": "0xafdF30c937d7726F0b199023E397920A2A9b03dA",
+          "amount": 1.002801504234616
+        },
+        {
+          "address": "0x5E317976202efB54248884AafBB77616D0f80cf2",
+          "amount": 0.9988301
+        },
+        {
+          "address": "0x16F9b4711425F9B285eFe1659ae7856DC017444f",
+          "amount": 0.960018788063299
+        },
+        {
+          "address": "0xeE68E4066055C815C09C3Ce48c2E1b512e2B329C",
+          "amount": 0.9558041507331435
+        },
+        {
+          "address": "0x6FA9b7079b14551dA86C46C656ccA60c1E0F9BF3",
+          "amount": 0.92791228
+        },
+        {
+          "address": "0x5b80Df291e6E864F25b41632415923474C77C49c",
+          "amount": 0.8941364289655582
+        },
+        {
+          "address": "0x20E52975C9f64F1c1136C64B770B1eC3C9F02F72",
+          "amount": 0.83867855
+        },
+        {
+          "address": "0xA89B74605e0ac68931cD7913C955a325b7633081",
+          "amount": 0.79778109
+        },
+        {
+          "address": "0xB2d514DE4B1A7Ba8768925731d9e37dC05C3E37a",
+          "amount": 0.76900017
+        },
+        {
+          "address": "0xbCf8Ec949C16B8d4F3777855F0c0Ac1A4CE3c3AA",
+          "amount": 0.66864453
+        },
+        {
+          "address": "0x1A1226EfdAaec96Cfac70F9aF3CAf54F024146B2",
+          "amount": 0.6210852431135021
+        },
+        {
+          "address": "0x151E53a880759101374628c3cC2e726526313751",
+          "amount": 0.59138253
+        },
+        {
+          "address": "0xbdeDd88EA51C2074C1ADC4C966C5DC6E547e2fd1",
+          "amount": 0.55303144
+        },
+        {
+          "address": "0x16b2c4dA2ae8DFa024b08519210187089ca9F8f0",
+          "amount": 0.53428729
+        },
+        {
+          "address": "0x7B9CBfEF0499f0C9a7Efd11899A0FB362B18E32D",
+          "amount": 0.530432
+        },
+        {
+          "address": "0x68A45fa8a7Ce69cF27Ee7E614CA7081BCcEda08A",
+          "amount": 0.4974363138098697
+        },
+        {
+          "address": "0x1e01E935b9e7217a72a1BC8c8C4267984b1072C8",
+          "amount": 0.4941588651926764
+        },
+        {
+          "address": "0x3b72D4Fcf14b44bDd06185f0Dc7877f5aad2B3fA",
+          "amount": 0.453249879470907
+        },
+        {
+          "address": "0x32ee8A132774d4E9b3De1B23a3fd3B060944C1A0",
+          "amount": 0.45302380218663
+        },
+        {
+          "address": "0x6862C91c515314303537d29D5220b05E2b344e85",
+          "amount": 0.43436685741199543
+        },
+        {
+          "address": "0x53f220D829B8b10f916CDdB1Ce2f2480Fbe15601",
+          "amount": 0.41788971
+        },
+        {
+          "address": "0xBCAb85901014798fFaC466F754157B55ef3bFf16",
+          "amount": 0.38510596
+        },
+        {
+          "address": "0x0a7d52EaF5f67e0170e3EdeF0D17a2A0e02990C1",
+          "amount": 0.28065101667871556
+        },
+        {
+          "address": "0xA3BB4024416D1ef7e7D35eb904a4Ba4Ec4cbDcf3",
+          "amount": 0.26415111
+        },
+        {
+          "address": "0xBe6501Ca7784D0686bC371a17bB1fa383F7209CD",
+          "amount": 0.25127749
+        },
+        {
+          "address": "0x8CF0B58d56Ef1C7985C954d7559114171da0be8D",
+          "amount": 0.22299101470143226
+        },
+        {
+          "address": "0x696bB9AeD49775a6AeabdC12Fceb0f22be061Fa3",
+          "amount": 0.1933164341877808
+        },
+        {
+          "address": "0x6aF22856E34202B6657108AB8194275616d8bEaF",
+          "amount": 0.18026546847814084
+        },
+        {
+          "address": "0xF56EB5350306233247aA7D477E1A1116dD2C29ca",
+          "amount": 0.16393842377823709
+        },
+        {
+          "address": "0x9d2073DEa56C3395ef4E4adCFd45b7C3fdCe0618",
+          "amount": 0.1265861346697802
+        },
+        {
+          "address": "0x026E3E35cf95c2E9bf8A89eEEB4516931377C0f1",
+          "amount": 0.12593132358664247
+        },
+        {
+          "address": "0xb34b26555133211Af82D8AdC97330770B978d830",
+          "amount": 0.112623278531555
+        },
+        {
+          "address": "0xF5C843438FE32A1C571750d7d4549d293e06D570",
+          "amount": 0.099091649856328
+        },
+        {
+          "address": "0xe288df007D0bC063c68fe21EAFBD1ab7043ee46c",
+          "amount": 0.08568938628260518
+        },
+        {
+          "address": "0xb4fab164c030618C0CAf20107d35FD9f404a4F99",
+          "amount": 0.05351583088839088
+        },
+        {
+          "address": "0xEEDbceaD79297F4Fa76eC8f8F03aC2332Df1446b",
+          "amount": 0.034347179630667475
+        },
+        {
+          "address": "0x44019382d56d0145f8B593670e96bD3A3Ed12F31",
+          "amount": 0.020626615443511635
+        },
+        {
+          "address": "0xb9Ab1257A1CD8Ec6305A6106A89571712312eE35",
+          "amount": 0.012654918752848486
+        },
+        {
+          "address": "0xFA505B144a1DC721576A063E9b66F525480095D2",
+          "amount": 0.012548789462294336
+        },
+        {
+          "address": "0x65E70f8281756473a6884569B28dadaa1Be3c265",
+          "amount": 0.01253111644119092
+        },
+        {
+          "address": "0xFd8DfffDCc97A42DD92d42F87B897e975A3b9aD0",
+          "amount": 0.0116346933608468
+        },
+        {
+          "address": "0xCe4bEcC3759CAc97e736462250aB79C5CCc306F3",
+          "amount": 0.009678158272845874
+        },
+        {
+          "address": "0x3AEf57fAE6e096929E1D5Fc61Ab31494B8CE2161",
+          "amount": 0.00044
+        },
+        {
+          "address": "0x5a2297aB25A5d629382B1B3218a25b989c1A1707",
+          "amount": 0.000057108811052296
+        },
+        {
+          "address": "0x23D7746eEFc96431768aed91d5a48cDFbcc4FBAA",
+          "amount": 0.000002
+        },
+        {
+          "address": "0x77bBf1FCfDbD0f98fF839f30B9078B8CFdF1E74D",
+          "amount": 0.000002
+        },
+        {
+          "address": "0x854f7cDE88796008f703407083c25a0a6A7589D7",
+          "amount": 0.000002
+        },
+        {
+          "address": "0xC11F023aeDcA3AE14041e31AE744E9a36d31B062",
+          "amount": 0.000001
+        },
+        {
+          "address": "0xc7E915d8408FB5fcEECf403177A5296b48538826",
+          "amount": 0.000001
+        },
+        {
+          "address": "0xA78ebE211FeDe7Fcc96B0d09DB0Ce45483EB4BE6",
+          "amount": 1.0000000117999999e-7
+        },
+        {
+          "address": "0xab0a97DcB25BF6564a38E9eB42411724B6D61fb4",
+          "amount": 1.00000000267e-7
+        },
+        {
+          "address": "0xabdA37BebE9af4891E8bF795A2D731eBF9B9e445",
+          "amount": 1.00000000198e-7
+        },
+        {
+          "address": "0x1ea9B9318D761066ea0Af085ac0Ed70938C3b72A",
+          "amount": 1e-7
+        },
+        {
+          "address": "0x99DcC8Ae004992BC39b8934FD8440D7335816f4a",
+          "amount": 1e-7
+        },
+        {
+          "address": "0xb5fB64004ADD01F615911B76A1d75D91728d581D",
+          "amount": 1e-7
+        },
+        {
+          "address": "0xf819b6a3954cfC25406483075b7C11DDF51b24c4",
+          "amount": 8.6e-17
+        },
+        {
+          "address": "0x026a877981588C909DfE9f7Fb94BA58c7E03fe20",
+          "amount": 0
+        },
+        {
+          "address": "0x042A559435f1dE7d65c70832DC17753CE4895429",
+          "amount": 0
+        },
+        {
+          "address": "0x068D66ea92a6F4D360647bAA74f5a917af310542",
+          "amount": 0
+        },
+        {
+          "address": "0x0a7D189bb7C2bBB397096b6baa875FF664E0c065",
+          "amount": 0
+        },
+        {
+          "address": "0x109D4Cb4C56d96EBe294b24a01Ab4c4080eC2365",
+          "amount": 0
+        },
+        {
+          "address": "0x19b9289c9A3580f2b214AD8b8Ae2a8530bADa592",
+          "amount": 0
+        },
+        {
+          "address": "0x23EfBd67e16939e98339e7CD8699082af8d156F3",
+          "amount": 0
+        },
+        {
+          "address": "0x28bB1c86824FD88A2936ef5CA1b619ca51eb2c35",
+          "amount": 0
+        },
+        {
+          "address": "0x298DF90e12FEaE4A197AC7DE1d9123f1eE7bA99B",
+          "amount": 0
+        },
+        {
+          "address": "0x2D5bfe04bcca81AB3ceC3fde72ab71810f1d8FF7",
+          "amount": 0
+        },
+        {
+          "address": "0x2E67d85faE8FC13fC41468D87E96a642D8DDb229",
+          "amount": 0
+        },
+        {
+          "address": "0x2F69CCE874441F2cd161278241714E79152C9d58",
+          "amount": 0
+        },
+        {
+          "address": "0x32eBAca3395c319B1c2Dc56a48252bd79572e5E6",
+          "amount": 0
+        },
+        {
+          "address": "0x3C490CC781df1aA8B77B3b67B6afB9cC5752810e",
+          "amount": 0
+        },
+        {
+          "address": "0x3D71fAC8455f0dA150f840c03B3DD96A1a1Dbd70",
+          "amount": 0
+        },
+        {
+          "address": "0x3e68eCccf918a3f7b10BC77351518cC9D5515c04",
+          "amount": 0
+        },
+        {
+          "address": "0x4066D7b14B6851cB0Ce5aEa662A04f965352a368",
+          "amount": 0
+        },
+        {
+          "address": "0x4731807bDA53aC489041C7b352F4969389cE0804",
+          "amount": 0
+        },
+        {
+          "address": "0x48E0137BA13d991a7540c4D8890F014Ae964e056",
+          "amount": 0
+        },
+        {
+          "address": "0x4b10cf7aA2dc5F1e98d59e444F91CAeFd82659C5",
+          "amount": 0
+        },
+        {
+          "address": "0x4CDf3bb2Ac152909cdB9E56679AD484b0923112F",
+          "amount": 0
+        },
+        {
+          "address": "0x4f3a473f0dC79fd06CfFbF431d1319971fCde39c",
+          "amount": 0
+        },
+        {
+          "address": "0x50598424083296B81Cd4D5B5F80637AA5FB21570",
+          "amount": 0
+        },
+        {
+          "address": "0x510dD4aCC8D2D51A16d482A78584C99244b25F3c",
+          "amount": 0
+        },
+        {
+          "address": "0x555C8c9141b8c930B6e05D93d8d0a5929a8847F4",
+          "amount": 0
+        },
+        {
+          "address": "0x55606EA0C212E6e48a1F8354F1faca84B5263cb4",
+          "amount": 0
+        },
+        {
+          "address": "0x5E77fb1B48747641323eB4B5624EEc5A329DFc9f",
+          "amount": 0
+        },
+        {
+          "address": "0x679F69f55F208c625eB058Db490c8864c759FBC8",
+          "amount": 0
+        },
+        {
+          "address": "0x69ED10aCCb8dc99559169c206DE37A7B1078A59d",
+          "amount": 0
+        },
+        {
+          "address": "0x73c3269b994A5681E35CA6971cCEBA98eBf6E522",
+          "amount": 0
+        },
+        {
+          "address": "0x791AFAa0aa76291ee27fb56b0fe5Ec14668522f0",
+          "amount": 0
+        },
+        {
+          "address": "0x7a0e31b47d03284c6AdC5b67A8C68CDe69Ce60cc",
+          "amount": 0
+        },
+        {
+          "address": "0x813405bE3b0e28cb52994770F84ECAAe2c4785f6",
+          "amount": 0
+        },
+        {
+          "address": "0x8176c6af7FAdEbA57eCA08F042F7dBe8Dd4CEA82",
+          "amount": 0
+        },
+        {
+          "address": "0x87d5B3C37f07d8CA588623F5F6eDF3b11398768A",
+          "amount": 0
+        },
+        {
+          "address": "0x8Dce2E31c13BE551fbF4890ecFB7B6815029B613",
+          "amount": 0
+        },
+        {
+          "address": "0x8F046ba6505d68cfC4114Da46d9A79F5683D477c",
+          "amount": 0
+        },
+        {
+          "address": "0x92Df43eF921d758518b9019E2e44200c73AeC24B",
+          "amount": 0
+        },
+        {
+          "address": "0x9e70CC6819a9d1F74Ae8d8b6E0e043d19510bBd4",
+          "amount": 0
+        },
+        {
+          "address": "0x9ea573B36B05d6ebf5d0774D336032D8A62d500C",
+          "amount": 0
+        },
+        {
+          "address": "0xa3B98f0AdB86663baFE2186F5cCc57113Da9cC5f",
+          "amount": 0
+        },
+        {
+          "address": "0xa3D0C2Db5f4d9515e30Ee79Ea3311C18536e278D",
+          "amount": 0
+        },
+        {
+          "address": "0xA69d9c4A01f3030aE00514616De6408Fab9507be",
+          "amount": 0
+        },
+        {
+          "address": "0xa917f5F4c7baE3F21b0b0A3Eb2E7A5f15d38B069",
+          "amount": 0
+        },
+        {
+          "address": "0xb7D6318627C793C03ee9C5e5787E10a054863D53",
+          "amount": 0
+        },
+        {
+          "address": "0xBfE6e15C5d8Bf73A381a9047B8abcAcEee9BFef2",
+          "amount": 0
+        },
+        {
+          "address": "0xc26Dd2d6810dC4412B3058CB95fcAe1842d04508",
+          "amount": 0
+        },
+        {
+          "address": "0xc2a61FE73aE1542194027D0F6948A03898f7D0d6",
+          "amount": 0
+        },
+        {
+          "address": "0xc6A8A51a9344a43686fC7FEEc0823E4817A66124",
+          "amount": 0
+        },
+        {
+          "address": "0xCA882D7756f6aBf404735BC974dd475396c5DFD2",
+          "amount": 0
+        },
+        {
+          "address": "0xcbb5B0F12fdf50B94e30D09dc93139c5228C93FE",
+          "amount": 0
+        },
+        {
+          "address": "0xCd74909D160A2b88B47Ad24bBa7079aaB6bB7A90",
+          "amount": 0
+        },
+        {
+          "address": "0xd006B322Cc0559377e38d817aBb8ac90b5401794",
+          "amount": 0
+        },
+        {
+          "address": "0xd021E503a2631ba028703c01E387d545b49946Dd",
+          "amount": 0
+        },
+        {
+          "address": "0xd5383e17a31f7Fbbf161d4e927bea347121D11d4",
+          "amount": 0
+        },
+        {
+          "address": "0xdcbaaB0cBFB5F29d93c0897fB20f825f7C6559E1",
+          "amount": 0
+        },
+        {
+          "address": "0xDe64f8A87191bf8C0Dc8d74f836E114f01F9D203",
+          "amount": 0
+        },
+        {
+          "address": "0xdF63C853e92cFcA8cf48E3012ff0980018376cA4",
+          "amount": 0
+        },
+        {
+          "address": "0xE08E3439972e38108Ea0558b29BdDAb0fed97301",
+          "amount": 0
+        },
+        {
+          "address": "0xE148e4D81cB16B9d980cBbFed873E6200121a357",
+          "amount": 0
+        },
+        {
+          "address": "0xE60e3bb0C21f736f74982F3d9d9E40e7EdF244bD",
+          "amount": 0
+        },
+        {
+          "address": "0xe6A25266653d1Bf476658A90424C6b6706A7726f",
+          "amount": 0
+        },
+        {
+          "address": "0xEB1E309Dbc14EC139d4F5235a2bEdC34C98000b6",
+          "amount": 0
+        },
+        {
+          "address": "0xEE8fBf372b54ea50c77E3F443f6e338d0A874Ab5",
+          "amount": 0
+        },
+        {
+          "address": "0xEEEA98202ee17f72D28DA1C4A0A1888093700cBe",
+          "amount": 0
+        },
+        {
+          "address": "0xf0c232c8087Bb20874923bf67928D63791F8b797",
+          "amount": 0
+        },
+        {
+          "address": "0xF120044F842C6bD996c8Fa9df3983A8105240136",
+          "amount": 0
+        },
+        {
+          "address": "0xf573e238C22f850F2af416A125F6d7E0Cc2cD953",
+          "amount": 0
+        },
+        {
+          "address": "0xF9bf2a5Db970ccceCD9400D3e4a4D2b271d8C9A9",
+          "amount": 0
+        },
+        {
+          "address": "0xfA14e25848F25505157Fb8b7864cFa8620848750",
+          "amount": 0
+        },
+        {
+          "address": "0xFacB52A5620EC92ab16b049ADEe0F238b3B93040",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "id": "agrasc-france",
+      "name": "AGRASC, France (seized asset custody)",
+      "kind": "government",
+      "ticker": "FRA",
+      "coingecko_entity_id": null,
+      "coin": "tether",
+      "disclosed": null,
+      "onchain": 36685757.127553985,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0xF56EB5350306233247aA7D477E1A1116dD2C29ca",
+          "amount": 14296063.441976
+        },
+        {
+          "address": "0x4f0894033e21621EbB64d70E738558463622f105",
+          "amount": 13967068.338552
+        },
+        {
+          "address": "0x23D7746eEFc96431768aed91d5a48cDFbcc4FBAA",
+          "amount": 3026387.907968
+        },
+        {
+          "address": "0xE60e3bb0C21f736f74982F3d9d9E40e7EdF244bD",
+          "amount": 889549.4
+        },
+        {
+          "address": "0x854f7cDE88796008f703407083c25a0a6A7589D7",
+          "amount": 700006.632287
+        },
+        {
+          "address": "0x77bBf1FCfDbD0f98fF839f30B9078B8CFdF1E74D",
+          "amount": 650517.200851
+        },
+        {
+          "address": "0xc26Dd2d6810dC4412B3058CB95fcAe1842d04508",
+          "amount": 499697.952092
+        },
+        {
+          "address": "0xc6A8A51a9344a43686fC7FEEc0823E4817A66124",
+          "amount": 455597.929368
+        },
+        {
+          "address": "0xCf5A425EB7dee87e23E2226Db85B8161dc88e575",
+          "amount": 325111.83
+        },
+        {
+          "address": "0x11f813C91b62725563F85b945CA680701A68Bc4f",
+          "amount": 269331.260229
+        },
+        {
+          "address": "0x0e8D1579Bc56B9919e2AD6a062B82797150D35bf",
+          "amount": 258301.927556
+        },
+        {
+          "address": "0x5498439Dc72758111E2A731c56F427554d5CE702",
+          "amount": 211647.442048
+        },
+        {
+          "address": "0xC11F023aeDcA3AE14041e31AE744E9a36d31B062",
+          "amount": 193964.340715
+        },
+        {
+          "address": "0xCd74909D160A2b88B47Ad24bBa7079aaB6bB7A90",
+          "amount": 166544.3
+        },
+        {
+          "address": "0xf819b6a3954cfC25406483075b7C11DDF51b24c4",
+          "amount": 111257.101241
+        },
+        {
+          "address": "0xa917f5F4c7baE3F21b0b0A3Eb2E7A5f15d38B069",
+          "amount": 79269.43453
+        },
+        {
+          "address": "0xEd396528E548390b6A45AFA43F5f5C1DC61000C5",
+          "amount": 78316.216523
+        },
+        {
+          "address": "0x32eBAca3395c319B1c2Dc56a48252bd79572e5E6",
+          "amount": 71000
+        },
+        {
+          "address": "0x20E52975C9f64F1c1136C64B770B1eC3C9F02F72",
+          "amount": 70480.90443
+        },
+        {
+          "address": "0x9e70CC6819a9d1F74Ae8d8b6E0e043d19510bBd4",
+          "amount": 51825.985896
+        },
+        {
+          "address": "0x7D7629c8a99a730883EF194394450588974a532e",
+          "amount": 51599.055728
+        },
+        {
+          "address": "0x5E317976202efB54248884AafBB77616D0f80cf2",
+          "amount": 46379.850826
+        },
+        {
+          "address": "0xab0a97DcB25BF6564a38E9eB42411724B6D61fb4",
+          "amount": 32207.518004
+        },
+        {
+          "address": "0x30172FDD3dBfafFf1F3F9545A0333294E216028f",
+          "amount": 26705.422399
+        },
+        {
+          "address": "0x1A1226EfdAaec96Cfac70F9aF3CAf54F024146B2",
+          "amount": 25380.745285
+        },
+        {
+          "address": "0x151E53a880759101374628c3cC2e726526313751",
+          "amount": 24505.299081
+        },
+        {
+          "address": "0x696bB9AeD49775a6AeabdC12Fceb0f22be061Fa3",
+          "amount": 14910.330994
+        },
+        {
+          "address": "0x4b10cf7aA2dc5F1e98d59e444F91CAeFd82659C5",
+          "amount": 12141.581025
+        },
+        {
+          "address": "0xb4fab164c030618C0CAf20107d35FD9f404a4F99",
+          "amount": 11388.679996
+        },
+        {
+          "address": "0xFd8DfffDCc97A42DD92d42F87B897e975A3b9aD0",
+          "amount": 10027.131321
+        },
+        {
+          "address": "0xf573e238C22f850F2af416A125F6d7E0Cc2cD953",
+          "amount": 8120.646184
+        },
+        {
+          "address": "0x2D5bfe04bcca81AB3ceC3fde72ab71810f1d8FF7",
+          "amount": 6524
+        },
+        {
+          "address": "0x2E67d85faE8FC13fC41468D87E96a642D8DDb229",
+          "amount": 5422.21787
+        },
+        {
+          "address": "0xBfE6e15C5d8Bf73A381a9047B8abcAcEee9BFef2",
+          "amount": 5159.830492
+        },
+        {
+          "address": "0x4731807bDA53aC489041C7b352F4969389cE0804",
+          "amount": 4571.500349
+        },
+        {
+          "address": "0x679F69f55F208c625eB058Db490c8864c759FBC8",
+          "amount": 3934.682769
+        },
+        {
+          "address": "0xFA505B144a1DC721576A063E9b66F525480095D2",
+          "amount": 3587.274394
+        },
+        {
+          "address": "0x9ea573B36B05d6ebf5d0774D336032D8A62d500C",
+          "amount": 3375.284286
+        },
+        {
+          "address": "0x8Dce2E31c13BE551fbF4890ecFB7B6815029B613",
+          "amount": 2844.231486
+        },
+        {
+          "address": "0x7a0e31b47d03284c6AdC5b67A8C68CDe69Ce60cc",
+          "amount": 2754.2523
+        },
+        {
+          "address": "0xafdF30c937d7726F0b199023E397920A2A9b03dA",
+          "amount": 2377.363521
+        },
+        {
+          "address": "0xabdA37BebE9af4891E8bF795A2D731eBF9B9e445",
+          "amount": 2298.5
+        },
+        {
+          "address": "0xD342a91a4b6d068A604dCd1827D5F620C146A010",
+          "amount": 2150.926006
+        },
+        {
+          "address": "0x55606EA0C212E6e48a1F8354F1faca84B5263cb4",
+          "amount": 1577.526713
+        },
+        {
+          "address": "0x92Df43eF921d758518b9019E2e44200c73AeC24B",
+          "amount": 1112.345125
+        },
+        {
+          "address": "0xF5C843438FE32A1C571750d7d4549d293e06D570",
+          "amount": 1009.918153
+        },
+        {
+          "address": "0x44019382d56d0145f8B593670e96bD3A3Ed12F31",
+          "amount": 770.585972
+        },
+        {
+          "address": "0x6862C91c515314303537d29D5220b05E2b344e85",
+          "amount": 670.831013
+        },
+        {
+          "address": "0xAa24b615FD07aC5CCd2DC5d80126c0044abE832b",
+          "amount": 310.05
+        },
+        {
+          "address": "0x026a877981588C909DfE9f7Fb94BA58c7E03fe20",
+          "amount": 0
+        },
+        {
+          "address": "0x026E3E35cf95c2E9bf8A89eEEB4516931377C0f1",
+          "amount": 0
+        },
+        {
+          "address": "0x042A559435f1dE7d65c70832DC17753CE4895429",
+          "amount": 0
+        },
+        {
+          "address": "0x068D66ea92a6F4D360647bAA74f5a917af310542",
+          "amount": 0
+        },
+        {
+          "address": "0x080aCf6e1Cab9A0806395bBd8Eb48850f442EA09",
+          "amount": 0
+        },
+        {
+          "address": "0x09b07Ece2225E0A38BBA2ceE2f2a8e30d6887190",
+          "amount": 0
+        },
+        {
+          "address": "0x0a7D189bb7C2bBB397096b6baa875FF664E0c065",
+          "amount": 0
+        },
+        {
+          "address": "0x0a7d52EaF5f67e0170e3EdeF0D17a2A0e02990C1",
+          "amount": 0
+        },
+        {
+          "address": "0x0aF9e436D207c26bB4A3725A5D412499cC042730",
+          "amount": 0
+        },
+        {
+          "address": "0x109D4Cb4C56d96EBe294b24a01Ab4c4080eC2365",
+          "amount": 0
+        },
+        {
+          "address": "0x117b95d47f2F47313aCc4E4CC2E19E196bdC44FF",
+          "amount": 0
+        },
+        {
+          "address": "0x16b2c4dA2ae8DFa024b08519210187089ca9F8f0",
+          "amount": 0
+        },
+        {
+          "address": "0x16EA937DD6Bbde0B07eB1Cc12556643bB5271342",
+          "amount": 0
+        },
+        {
+          "address": "0x16F9b4711425F9B285eFe1659ae7856DC017444f",
+          "amount": 0
+        },
+        {
+          "address": "0x19b9289c9A3580f2b214AD8b8Ae2a8530bADa592",
+          "amount": 0
+        },
+        {
+          "address": "0x1e01E935b9e7217a72a1BC8c8C4267984b1072C8",
+          "amount": 0
+        },
+        {
+          "address": "0x1ea9B9318D761066ea0Af085ac0Ed70938C3b72A",
+          "amount": 0
+        },
+        {
+          "address": "0x20092Fd7ee4e283772B2446c0d04C8918C40b334",
+          "amount": 0
+        },
+        {
+          "address": "0x221f445B0cF78C958BF43fD5E93e47453aABb243",
+          "amount": 0
+        },
+        {
+          "address": "0x23EfBd67e16939e98339e7CD8699082af8d156F3",
+          "amount": 0
+        },
+        {
+          "address": "0x27cd741fD4ACd864E475a59C616D67736B227eb6",
+          "amount": 0
+        },
+        {
+          "address": "0x28bB1c86824FD88A2936ef5CA1b619ca51eb2c35",
+          "amount": 0
+        },
+        {
+          "address": "0x298DF90e12FEaE4A197AC7DE1d9123f1eE7bA99B",
+          "amount": 0
+        },
+        {
+          "address": "0x2CB52D16De1462ba53D71D14eEb2B77Da54dEb09",
+          "amount": 0
+        },
+        {
+          "address": "0x2F69CCE874441F2cd161278241714E79152C9d58",
+          "amount": 0
+        },
+        {
+          "address": "0x32ee8A132774d4E9b3De1B23a3fd3B060944C1A0",
+          "amount": 0
+        },
+        {
+          "address": "0x39102c346731672Cf013ccF96927bdD21C0419eF",
+          "amount": 0
+        },
+        {
+          "address": "0x3AEf57fAE6e096929E1D5Fc61Ab31494B8CE2161",
+          "amount": 0
+        },
+        {
+          "address": "0x3b72D4Fcf14b44bDd06185f0Dc7877f5aad2B3fA",
+          "amount": 0
+        },
+        {
+          "address": "0x3C490CC781df1aA8B77B3b67B6afB9cC5752810e",
+          "amount": 0
+        },
+        {
+          "address": "0x3D71fAC8455f0dA150f840c03B3DD96A1a1Dbd70",
+          "amount": 0
+        },
+        {
+          "address": "0x3e68eCccf918a3f7b10BC77351518cC9D5515c04",
+          "amount": 0
+        },
+        {
+          "address": "0x3E71f7efdE69A210641F697D31c5fdBaDCb45026",
+          "amount": 0
+        },
+        {
+          "address": "0x3edaD7585E3Ab11061a3Bd14D74f32f42DdfD502",
+          "amount": 0
+        },
+        {
+          "address": "0x4066D7b14B6851cB0Ce5aEa662A04f965352a368",
+          "amount": 0
+        },
+        {
+          "address": "0x421e755F7314929a8e769f831Cb50f83E952999b",
+          "amount": 0
+        },
+        {
+          "address": "0x469eE3297B312CB9E00F93bdA82220F7fFc2aD6f",
+          "amount": 0
+        },
+        {
+          "address": "0x48E0137BA13d991a7540c4D8890F014Ae964e056",
+          "amount": 0
+        },
+        {
+          "address": "0x4951148966454b7b736021b2A1251396AcfCDa18",
+          "amount": 0
+        },
+        {
+          "address": "0x4CDf3bb2Ac152909cdB9E56679AD484b0923112F",
+          "amount": 0
+        },
+        {
+          "address": "0x4E1DE9A5C25B03470f3aC58d46724522F163eec3",
+          "amount": 0
+        },
+        {
+          "address": "0x4f3a473f0dC79fd06CfFbF431d1319971fCde39c",
+          "amount": 0
+        },
+        {
+          "address": "0x50598424083296B81Cd4D5B5F80637AA5FB21570",
+          "amount": 0
+        },
+        {
+          "address": "0x510dD4aCC8D2D51A16d482A78584C99244b25F3c",
+          "amount": 0
+        },
+        {
+          "address": "0x53f220D829B8b10f916CDdB1Ce2f2480Fbe15601",
+          "amount": 0
+        },
+        {
+          "address": "0x555C8c9141b8c930B6e05D93d8d0a5929a8847F4",
+          "amount": 0
+        },
+        {
+          "address": "0x57284FE45f19C09dC8D262E52211109a5FB9dAE7",
+          "amount": 0
+        },
+        {
+          "address": "0x5a2297aB25A5d629382B1B3218a25b989c1A1707",
+          "amount": 0
+        },
+        {
+          "address": "0x5B245Ac4C53BE51E9a7E0c3b513E2EF4876912Ad",
+          "amount": 0
+        },
+        {
+          "address": "0x5b80Df291e6E864F25b41632415923474C77C49c",
+          "amount": 0
+        },
+        {
+          "address": "0x5E77fb1B48747641323eB4B5624EEc5A329DFc9f",
+          "amount": 0
+        },
+        {
+          "address": "0x61372d4521889752eFC8219b995B3f72cAC33112",
+          "amount": 0
+        },
+        {
+          "address": "0x65E70f8281756473a6884569B28dadaa1Be3c265",
+          "amount": 0
+        },
+        {
+          "address": "0x68A45fa8a7Ce69cF27Ee7E614CA7081BCcEda08A",
+          "amount": 0
+        },
+        {
+          "address": "0x68Cef4901a41E5602983AC3010d2C2432ED27E74",
+          "amount": 0
+        },
+        {
+          "address": "0x69ED10aCCb8dc99559169c206DE37A7B1078A59d",
+          "amount": 0
+        },
+        {
+          "address": "0x6aF22856E34202B6657108AB8194275616d8bEaF",
+          "amount": 0
+        },
+        {
+          "address": "0x6FA9b7079b14551dA86C46C656ccA60c1E0F9BF3",
+          "amount": 0
+        },
+        {
+          "address": "0x73c3269b994A5681E35CA6971cCEBA98eBf6E522",
+          "amount": 0
+        },
+        {
+          "address": "0x791AFAa0aa76291ee27fb56b0fe5Ec14668522f0",
+          "amount": 0
+        },
+        {
+          "address": "0x7B9CBfEF0499f0C9a7Efd11899A0FB362B18E32D",
+          "amount": 0
+        },
+        {
+          "address": "0x813405bE3b0e28cb52994770F84ECAAe2c4785f6",
+          "amount": 0
+        },
+        {
+          "address": "0x8176c6af7FAdEbA57eCA08F042F7dBe8Dd4CEA82",
+          "amount": 0
+        },
+        {
+          "address": "0x82f772e6c4b6C47FEb6dD7A58658745F11F6cCd1",
+          "amount": 0
+        },
+        {
+          "address": "0x84a4E9647C48e93B1a6B9834456F7980a9B85bEB",
+          "amount": 0
+        },
+        {
+          "address": "0x8694Cf7CC049B044F4723942E8D2BE464109B3e0",
+          "amount": 0
+        },
+        {
+          "address": "0x86c77e6F9A0803fA8D1175e0F629c64D4922CCC6",
+          "amount": 0
+        },
+        {
+          "address": "0x87d5B3C37f07d8CA588623F5F6eDF3b11398768A",
+          "amount": 0
+        },
+        {
+          "address": "0x8A0f94eDE50a12bB01c726fa6b688E3108B0Df0F",
+          "amount": 0
+        },
+        {
+          "address": "0x8b6bd0316ec39894ae40c836Db6C973C3420E79b",
+          "amount": 0
+        },
+        {
+          "address": "0x8CF0B58d56Ef1C7985C954d7559114171da0be8D",
+          "amount": 0
+        },
+        {
+          "address": "0x8F046ba6505d68cfC4114Da46d9A79F5683D477c",
+          "amount": 0
+        },
+        {
+          "address": "0x93AC30c2DA157B882F43A585e3d00cb7B761992b",
+          "amount": 0
+        },
+        {
+          "address": "0x96d8C6Ffe159f84B9b6Bc038dc88a8fb024f18fb",
+          "amount": 0
+        },
+        {
+          "address": "0x99DcC8Ae004992BC39b8934FD8440D7335816f4a",
+          "amount": 0
+        },
+        {
+          "address": "0x9d2073DEa56C3395ef4E4adCFd45b7C3fdCe0618",
+          "amount": 0
+        },
+        {
+          "address": "0xa3B98f0AdB86663baFE2186F5cCc57113Da9cC5f",
+          "amount": 0
+        },
+        {
+          "address": "0xA3BB4024416D1ef7e7D35eb904a4Ba4Ec4cbDcf3",
+          "amount": 0
+        },
+        {
+          "address": "0xa3D0C2Db5f4d9515e30Ee79Ea3311C18536e278D",
+          "amount": 0
+        },
+        {
+          "address": "0xa55759261Ee12e3fc239261AaC107d56bE68Abca",
+          "amount": 0
+        },
+        {
+          "address": "0xA69d9c4A01f3030aE00514616De6408Fab9507be",
+          "amount": 0
+        },
+        {
+          "address": "0xA74c540c520f8Da8d701734e97B744395f45bEF4",
+          "amount": 0
+        },
+        {
+          "address": "0xA78ebE211FeDe7Fcc96B0d09DB0Ce45483EB4BE6",
+          "amount": 0
+        },
+        {
+          "address": "0xA7F0Dcaa0f35255226ae76b77C8E009cdb7C2499",
+          "amount": 0
+        },
+        {
+          "address": "0xA89B74605e0ac68931cD7913C955a325b7633081",
+          "amount": 0
+        },
+        {
+          "address": "0xB023E95f42c3f9AE0c7DE18644a250069bfC532a",
+          "amount": 0
+        },
+        {
+          "address": "0xB2d514DE4B1A7Ba8768925731d9e37dC05C3E37a",
+          "amount": 0
+        },
+        {
+          "address": "0xb34b26555133211Af82D8AdC97330770B978d830",
+          "amount": 0
+        },
+        {
+          "address": "0xB3c444bB4C59d8e7bF41BC78FBc7f3AE6A3AbE2d",
+          "amount": 0
+        },
+        {
+          "address": "0xb5fB64004ADD01F615911B76A1d75D91728d581D",
+          "amount": 0
+        },
+        {
+          "address": "0xb71125df00a98A671f82c7b2e70E646eA2Fa5894",
+          "amount": 0
+        },
+        {
+          "address": "0xb7D6318627C793C03ee9C5e5787E10a054863D53",
+          "amount": 0
+        },
+        {
+          "address": "0xB8C5eE050bFEA90585742eADF476D9aB893FB13F",
+          "amount": 0
+        },
+        {
+          "address": "0xb9Ab1257A1CD8Ec6305A6106A89571712312eE35",
+          "amount": 0
+        },
+        {
+          "address": "0xBCAb85901014798fFaC466F754157B55ef3bFf16",
+          "amount": 0
+        },
+        {
+          "address": "0xbCf8Ec949C16B8d4F3777855F0c0Ac1A4CE3c3AA",
+          "amount": 0
+        },
+        {
+          "address": "0xbdeDd88EA51C2074C1ADC4C966C5DC6E547e2fd1",
+          "amount": 0
+        },
+        {
+          "address": "0xBe6501Ca7784D0686bC371a17bB1fa383F7209CD",
+          "amount": 0
+        },
+        {
+          "address": "0xc2a61FE73aE1542194027D0F6948A03898f7D0d6",
+          "amount": 0
+        },
+        {
+          "address": "0xC3e975057C629Ba59CD44F981c5d3F7e11165495",
+          "amount": 0
+        },
+        {
+          "address": "0xC5d888020877a8d3275EB678C154B3bA59691a26",
+          "amount": 0
+        },
+        {
+          "address": "0xc7E915d8408FB5fcEECf403177A5296b48538826",
+          "amount": 0
+        },
+        {
+          "address": "0xCA882D7756f6aBf404735BC974dd475396c5DFD2",
+          "amount": 0
+        },
+        {
+          "address": "0xcbb5B0F12fdf50B94e30D09dc93139c5228C93FE",
+          "amount": 0
+        },
+        {
+          "address": "0xCe4bEcC3759CAc97e736462250aB79C5CCc306F3",
+          "amount": 0
+        },
+        {
+          "address": "0xcE50042728285a28C4D1D14cc0fFc612B123bD3c",
+          "amount": 0
+        },
+        {
+          "address": "0xd006B322Cc0559377e38d817aBb8ac90b5401794",
+          "amount": 0
+        },
+        {
+          "address": "0xd021E503a2631ba028703c01E387d545b49946Dd",
+          "amount": 0
+        },
+        {
+          "address": "0xd029BB9641d215487d1E79176e219f007A9B3aEa",
+          "amount": 0
+        },
+        {
+          "address": "0xd0B2edE0c3b9d7802D891A26F92269268b3A6976",
+          "amount": 0
+        },
+        {
+          "address": "0xd5383e17a31f7Fbbf161d4e927bea347121D11d4",
+          "amount": 0
+        },
+        {
+          "address": "0xD87Fb3f68F610c1f4de4dE77f351e3c9Ab7ec0C6",
+          "amount": 0
+        },
+        {
+          "address": "0xDAE498Fef7658202D9dd10657dEc4cf7c84dAe11",
+          "amount": 0
+        },
+        {
+          "address": "0xdcbaaB0cBFB5F29d93c0897fB20f825f7C6559E1",
+          "amount": 0
+        },
+        {
+          "address": "0xDe64f8A87191bf8C0Dc8d74f836E114f01F9D203",
+          "amount": 0
+        },
+        {
+          "address": "0xdF63C853e92cFcA8cf48E3012ff0980018376cA4",
+          "amount": 0
+        },
+        {
+          "address": "0xE08E3439972e38108Ea0558b29BdDAb0fed97301",
+          "amount": 0
+        },
+        {
+          "address": "0xE148e4D81cB16B9d980cBbFed873E6200121a357",
+          "amount": 0
+        },
+        {
+          "address": "0xe288df007D0bC063c68fe21EAFBD1ab7043ee46c",
+          "amount": 0
+        },
+        {
+          "address": "0xe6A25266653d1Bf476658A90424C6b6706A7726f",
+          "amount": 0
+        },
+        {
+          "address": "0xEB1E309Dbc14EC139d4F5235a2bEdC34C98000b6",
+          "amount": 0
+        },
+        {
+          "address": "0xeE68E4066055C815C09C3Ce48c2E1b512e2B329C",
+          "amount": 0
+        },
+        {
+          "address": "0xEE8fBf372b54ea50c77E3F443f6e338d0A874Ab5",
+          "amount": 0
+        },
+        {
+          "address": "0xEEDbceaD79297F4Fa76eC8f8F03aC2332Df1446b",
+          "amount": 0
+        },
+        {
+          "address": "0xEEEA98202ee17f72D28DA1C4A0A1888093700cBe",
+          "amount": 0
+        },
+        {
+          "address": "0xf0c232c8087Bb20874923bf67928D63791F8b797",
+          "amount": 0
+        },
+        {
+          "address": "0xF120044F842C6bD996c8Fa9df3983A8105240136",
+          "amount": 0
+        },
+        {
+          "address": "0xF9bf2a5Db970ccceCD9400D3e4a4D2b271d8C9A9",
+          "amount": 0
+        },
+        {
+          "address": "0xfA14e25848F25505157Fb8b7864cFa8620848750",
+          "amount": 0
+        },
+        {
+          "address": "0xFacB52A5620EC92ab16b049ADEe0F238b3B93040",
+          "amount": 0
+        },
+        {
+          "address": "0xFE7026A22f19B4ED8CaC3617e3163b2e25855340",
+          "amount": 0
+        },
+        {
+          "address": "0xFfD344f7F636dDAE0923a0192b3dcb03Cc26141D",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "id": "agrasc-france",
+      "name": "AGRASC, France (seized asset custody)",
+      "kind": "government",
+      "ticker": "FRA",
+      "coingecko_entity_id": null,
+      "coin": "usd-coin",
+      "disclosed": null,
+      "onchain": 739783.2536359999,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0x0e8D1579Bc56B9919e2AD6a062B82797150D35bf",
+          "amount": 374281.739034
+        },
+        {
+          "address": "0x96d8C6Ffe159f84B9b6Bc038dc88a8fb024f18fb",
+          "amount": 228839.875336
+        },
+        {
+          "address": "0xE08E3439972e38108Ea0558b29BdDAb0fed97301",
+          "amount": 35795.347798
+        },
+        {
+          "address": "0xa3B98f0AdB86663baFE2186F5cCc57113Da9cC5f",
+          "amount": 19482.6
+        },
+        {
+          "address": "0x7a0e31b47d03284c6AdC5b67A8C68CDe69Ce60cc",
+          "amount": 12536
+        },
+        {
+          "address": "0x32eBAca3395c319B1c2Dc56a48252bd79572e5E6",
+          "amount": 11000
+        },
+        {
+          "address": "0x042A559435f1dE7d65c70832DC17753CE4895429",
+          "amount": 9817.0001
+        },
+        {
+          "address": "0xF56EB5350306233247aA7D477E1A1116dD2C29ca",
+          "amount": 6716.533969
+        },
+        {
+          "address": "0x5E317976202efB54248884AafBB77616D0f80cf2",
+          "amount": 6630.91992
+        },
+        {
+          "address": "0x791AFAa0aa76291ee27fb56b0fe5Ec14668522f0",
+          "amount": 5888.938034
+        },
+        {
+          "address": "0xA3BB4024416D1ef7e7D35eb904a4Ba4Ec4cbDcf3",
+          "amount": 5340.567119
+        },
+        {
+          "address": "0xb71125df00a98A671f82c7b2e70E646eA2Fa5894",
+          "amount": 4723.825259
+        },
+        {
+          "address": "0x510dD4aCC8D2D51A16d482A78584C99244b25F3c",
+          "amount": 4096.619899
+        },
+        {
+          "address": "0xCe4bEcC3759CAc97e736462250aB79C5CCc306F3",
+          "amount": 3943.004818
+        },
+        {
+          "address": "0xafdF30c937d7726F0b199023E397920A2A9b03dA",
+          "amount": 2278
+        },
+        {
+          "address": "0xFA505B144a1DC721576A063E9b66F525480095D2",
+          "amount": 2108.358299
+        },
+        {
+          "address": "0x5498439Dc72758111E2A731c56F427554d5CE702",
+          "amount": 1688.869373
+        },
+        {
+          "address": "0xD342a91a4b6d068A604dCd1827D5F620C146A010",
+          "amount": 1331.759407
+        },
+        {
+          "address": "0x9ea573B36B05d6ebf5d0774D336032D8A62d500C",
+          "amount": 1124.133992
+        },
+        {
+          "address": "0x7D7629c8a99a730883EF194394450588974a532e",
+          "amount": 991.09667
+        },
+        {
+          "address": "0x6862C91c515314303537d29D5220b05E2b344e85",
+          "amount": 700.469368
+        },
+        {
+          "address": "0xEd396528E548390b6A45AFA43F5f5C1DC61000C5",
+          "amount": 467.595241
+        },
+        {
+          "address": "0x026a877981588C909DfE9f7Fb94BA58c7E03fe20",
+          "amount": 0
+        },
+        {
+          "address": "0x026E3E35cf95c2E9bf8A89eEEB4516931377C0f1",
+          "amount": 0
+        },
+        {
+          "address": "0x068D66ea92a6F4D360647bAA74f5a917af310542",
+          "amount": 0
+        },
+        {
+          "address": "0x080aCf6e1Cab9A0806395bBd8Eb48850f442EA09",
+          "amount": 0
+        },
+        {
+          "address": "0x09b07Ece2225E0A38BBA2ceE2f2a8e30d6887190",
+          "amount": 0
+        },
+        {
+          "address": "0x0a7D189bb7C2bBB397096b6baa875FF664E0c065",
+          "amount": 0
+        },
+        {
+          "address": "0x0a7d52EaF5f67e0170e3EdeF0D17a2A0e02990C1",
+          "amount": 0
+        },
+        {
+          "address": "0x0aF9e436D207c26bB4A3725A5D412499cC042730",
+          "amount": 0
+        },
+        {
+          "address": "0x109D4Cb4C56d96EBe294b24a01Ab4c4080eC2365",
+          "amount": 0
+        },
+        {
+          "address": "0x117b95d47f2F47313aCc4E4CC2E19E196bdC44FF",
+          "amount": 0
+        },
+        {
+          "address": "0x11f813C91b62725563F85b945CA680701A68Bc4f",
+          "amount": 0
+        },
+        {
+          "address": "0x151E53a880759101374628c3cC2e726526313751",
+          "amount": 0
+        },
+        {
+          "address": "0x16b2c4dA2ae8DFa024b08519210187089ca9F8f0",
+          "amount": 0
+        },
+        {
+          "address": "0x16EA937DD6Bbde0B07eB1Cc12556643bB5271342",
+          "amount": 0
+        },
+        {
+          "address": "0x16F9b4711425F9B285eFe1659ae7856DC017444f",
+          "amount": 0
+        },
+        {
+          "address": "0x19b9289c9A3580f2b214AD8b8Ae2a8530bADa592",
+          "amount": 0
+        },
+        {
+          "address": "0x1A1226EfdAaec96Cfac70F9aF3CAf54F024146B2",
+          "amount": 0
+        },
+        {
+          "address": "0x1e01E935b9e7217a72a1BC8c8C4267984b1072C8",
+          "amount": 0
+        },
+        {
+          "address": "0x1ea9B9318D761066ea0Af085ac0Ed70938C3b72A",
+          "amount": 0
+        },
+        {
+          "address": "0x20092Fd7ee4e283772B2446c0d04C8918C40b334",
+          "amount": 0
+        },
+        {
+          "address": "0x20E52975C9f64F1c1136C64B770B1eC3C9F02F72",
+          "amount": 0
+        },
+        {
+          "address": "0x221f445B0cF78C958BF43fD5E93e47453aABb243",
+          "amount": 0
+        },
+        {
+          "address": "0x23D7746eEFc96431768aed91d5a48cDFbcc4FBAA",
+          "amount": 0
+        },
+        {
+          "address": "0x23EfBd67e16939e98339e7CD8699082af8d156F3",
+          "amount": 0
+        },
+        {
+          "address": "0x27cd741fD4ACd864E475a59C616D67736B227eb6",
+          "amount": 0
+        },
+        {
+          "address": "0x28bB1c86824FD88A2936ef5CA1b619ca51eb2c35",
+          "amount": 0
+        },
+        {
+          "address": "0x298DF90e12FEaE4A197AC7DE1d9123f1eE7bA99B",
+          "amount": 0
+        },
+        {
+          "address": "0x2CB52D16De1462ba53D71D14eEb2B77Da54dEb09",
+          "amount": 0
+        },
+        {
+          "address": "0x2D5bfe04bcca81AB3ceC3fde72ab71810f1d8FF7",
+          "amount": 0
+        },
+        {
+          "address": "0x2E67d85faE8FC13fC41468D87E96a642D8DDb229",
+          "amount": 0
+        },
+        {
+          "address": "0x2F69CCE874441F2cd161278241714E79152C9d58",
+          "amount": 0
+        },
+        {
+          "address": "0x30172FDD3dBfafFf1F3F9545A0333294E216028f",
+          "amount": 0
+        },
+        {
+          "address": "0x32ee8A132774d4E9b3De1B23a3fd3B060944C1A0",
+          "amount": 0
+        },
+        {
+          "address": "0x39102c346731672Cf013ccF96927bdD21C0419eF",
+          "amount": 0
+        },
+        {
+          "address": "0x3AEf57fAE6e096929E1D5Fc61Ab31494B8CE2161",
+          "amount": 0
+        },
+        {
+          "address": "0x3b72D4Fcf14b44bDd06185f0Dc7877f5aad2B3fA",
+          "amount": 0
+        },
+        {
+          "address": "0x3C490CC781df1aA8B77B3b67B6afB9cC5752810e",
+          "amount": 0
+        },
+        {
+          "address": "0x3D71fAC8455f0dA150f840c03B3DD96A1a1Dbd70",
+          "amount": 0
+        },
+        {
+          "address": "0x3e68eCccf918a3f7b10BC77351518cC9D5515c04",
+          "amount": 0
+        },
+        {
+          "address": "0x3E71f7efdE69A210641F697D31c5fdBaDCb45026",
+          "amount": 0
+        },
+        {
+          "address": "0x3edaD7585E3Ab11061a3Bd14D74f32f42DdfD502",
+          "amount": 0
+        },
+        {
+          "address": "0x4066D7b14B6851cB0Ce5aEa662A04f965352a368",
+          "amount": 0
+        },
+        {
+          "address": "0x421e755F7314929a8e769f831Cb50f83E952999b",
+          "amount": 0
+        },
+        {
+          "address": "0x44019382d56d0145f8B593670e96bD3A3Ed12F31",
+          "amount": 0
+        },
+        {
+          "address": "0x469eE3297B312CB9E00F93bdA82220F7fFc2aD6f",
+          "amount": 0
+        },
+        {
+          "address": "0x4731807bDA53aC489041C7b352F4969389cE0804",
+          "amount": 0
+        },
+        {
+          "address": "0x48E0137BA13d991a7540c4D8890F014Ae964e056",
+          "amount": 0
+        },
+        {
+          "address": "0x4951148966454b7b736021b2A1251396AcfCDa18",
+          "amount": 0
+        },
+        {
+          "address": "0x4b10cf7aA2dc5F1e98d59e444F91CAeFd82659C5",
+          "amount": 0
+        },
+        {
+          "address": "0x4CDf3bb2Ac152909cdB9E56679AD484b0923112F",
+          "amount": 0
+        },
+        {
+          "address": "0x4E1DE9A5C25B03470f3aC58d46724522F163eec3",
+          "amount": 0
+        },
+        {
+          "address": "0x4f0894033e21621EbB64d70E738558463622f105",
+          "amount": 0
+        },
+        {
+          "address": "0x4f3a473f0dC79fd06CfFbF431d1319971fCde39c",
+          "amount": 0
+        },
+        {
+          "address": "0x50598424083296B81Cd4D5B5F80637AA5FB21570",
+          "amount": 0
+        },
+        {
+          "address": "0x53f220D829B8b10f916CDdB1Ce2f2480Fbe15601",
+          "amount": 0
+        },
+        {
+          "address": "0x555C8c9141b8c930B6e05D93d8d0a5929a8847F4",
+          "amount": 0
+        },
+        {
+          "address": "0x55606EA0C212E6e48a1F8354F1faca84B5263cb4",
+          "amount": 0
+        },
+        {
+          "address": "0x57284FE45f19C09dC8D262E52211109a5FB9dAE7",
+          "amount": 0
+        },
+        {
+          "address": "0x5a2297aB25A5d629382B1B3218a25b989c1A1707",
+          "amount": 0
+        },
+        {
+          "address": "0x5B245Ac4C53BE51E9a7E0c3b513E2EF4876912Ad",
+          "amount": 0
+        },
+        {
+          "address": "0x5b80Df291e6E864F25b41632415923474C77C49c",
+          "amount": 0
+        },
+        {
+          "address": "0x5E77fb1B48747641323eB4B5624EEc5A329DFc9f",
+          "amount": 0
+        },
+        {
+          "address": "0x61372d4521889752eFC8219b995B3f72cAC33112",
+          "amount": 0
+        },
+        {
+          "address": "0x65E70f8281756473a6884569B28dadaa1Be3c265",
+          "amount": 0
+        },
+        {
+          "address": "0x679F69f55F208c625eB058Db490c8864c759FBC8",
+          "amount": 0
+        },
+        {
+          "address": "0x68A45fa8a7Ce69cF27Ee7E614CA7081BCcEda08A",
+          "amount": 0
+        },
+        {
+          "address": "0x68Cef4901a41E5602983AC3010d2C2432ED27E74",
+          "amount": 0
+        },
+        {
+          "address": "0x696bB9AeD49775a6AeabdC12Fceb0f22be061Fa3",
+          "amount": 0
+        },
+        {
+          "address": "0x69ED10aCCb8dc99559169c206DE37A7B1078A59d",
+          "amount": 0
+        },
+        {
+          "address": "0x6aF22856E34202B6657108AB8194275616d8bEaF",
+          "amount": 0
+        },
+        {
+          "address": "0x6FA9b7079b14551dA86C46C656ccA60c1E0F9BF3",
+          "amount": 0
+        },
+        {
+          "address": "0x73c3269b994A5681E35CA6971cCEBA98eBf6E522",
+          "amount": 0
+        },
+        {
+          "address": "0x77bBf1FCfDbD0f98fF839f30B9078B8CFdF1E74D",
+          "amount": 0
+        },
+        {
+          "address": "0x7B9CBfEF0499f0C9a7Efd11899A0FB362B18E32D",
+          "amount": 0
+        },
+        {
+          "address": "0x813405bE3b0e28cb52994770F84ECAAe2c4785f6",
+          "amount": 0
+        },
+        {
+          "address": "0x8176c6af7FAdEbA57eCA08F042F7dBe8Dd4CEA82",
+          "amount": 0
+        },
+        {
+          "address": "0x82f772e6c4b6C47FEb6dD7A58658745F11F6cCd1",
+          "amount": 0
+        },
+        {
+          "address": "0x84a4E9647C48e93B1a6B9834456F7980a9B85bEB",
+          "amount": 0
+        },
+        {
+          "address": "0x854f7cDE88796008f703407083c25a0a6A7589D7",
+          "amount": 0
+        },
+        {
+          "address": "0x8694Cf7CC049B044F4723942E8D2BE464109B3e0",
+          "amount": 0
+        },
+        {
+          "address": "0x86c77e6F9A0803fA8D1175e0F629c64D4922CCC6",
+          "amount": 0
+        },
+        {
+          "address": "0x87d5B3C37f07d8CA588623F5F6eDF3b11398768A",
+          "amount": 0
+        },
+        {
+          "address": "0x8A0f94eDE50a12bB01c726fa6b688E3108B0Df0F",
+          "amount": 0
+        },
+        {
+          "address": "0x8b6bd0316ec39894ae40c836Db6C973C3420E79b",
+          "amount": 0
+        },
+        {
+          "address": "0x8CF0B58d56Ef1C7985C954d7559114171da0be8D",
+          "amount": 0
+        },
+        {
+          "address": "0x8Dce2E31c13BE551fbF4890ecFB7B6815029B613",
+          "amount": 0
+        },
+        {
+          "address": "0x8F046ba6505d68cfC4114Da46d9A79F5683D477c",
+          "amount": 0
+        },
+        {
+          "address": "0x92Df43eF921d758518b9019E2e44200c73AeC24B",
+          "amount": 0
+        },
+        {
+          "address": "0x93AC30c2DA157B882F43A585e3d00cb7B761992b",
+          "amount": 0
+        },
+        {
+          "address": "0x99DcC8Ae004992BC39b8934FD8440D7335816f4a",
+          "amount": 0
+        },
+        {
+          "address": "0x9d2073DEa56C3395ef4E4adCFd45b7C3fdCe0618",
+          "amount": 0
+        },
+        {
+          "address": "0x9e70CC6819a9d1F74Ae8d8b6E0e043d19510bBd4",
+          "amount": 0
+        },
+        {
+          "address": "0xa3D0C2Db5f4d9515e30Ee79Ea3311C18536e278D",
+          "amount": 0
+        },
+        {
+          "address": "0xa55759261Ee12e3fc239261AaC107d56bE68Abca",
+          "amount": 0
+        },
+        {
+          "address": "0xA69d9c4A01f3030aE00514616De6408Fab9507be",
+          "amount": 0
+        },
+        {
+          "address": "0xA74c540c520f8Da8d701734e97B744395f45bEF4",
+          "amount": 0
+        },
+        {
+          "address": "0xA78ebE211FeDe7Fcc96B0d09DB0Ce45483EB4BE6",
+          "amount": 0
+        },
+        {
+          "address": "0xA7F0Dcaa0f35255226ae76b77C8E009cdb7C2499",
+          "amount": 0
+        },
+        {
+          "address": "0xA89B74605e0ac68931cD7913C955a325b7633081",
+          "amount": 0
+        },
+        {
+          "address": "0xa917f5F4c7baE3F21b0b0A3Eb2E7A5f15d38B069",
+          "amount": 0
+        },
+        {
+          "address": "0xAa24b615FD07aC5CCd2DC5d80126c0044abE832b",
+          "amount": 0
+        },
+        {
+          "address": "0xab0a97DcB25BF6564a38E9eB42411724B6D61fb4",
+          "amount": 0
+        },
+        {
+          "address": "0xabdA37BebE9af4891E8bF795A2D731eBF9B9e445",
+          "amount": 0
+        },
+        {
+          "address": "0xB023E95f42c3f9AE0c7DE18644a250069bfC532a",
+          "amount": 0
+        },
+        {
+          "address": "0xB2d514DE4B1A7Ba8768925731d9e37dC05C3E37a",
+          "amount": 0
+        },
+        {
+          "address": "0xb34b26555133211Af82D8AdC97330770B978d830",
+          "amount": 0
+        },
+        {
+          "address": "0xB3c444bB4C59d8e7bF41BC78FBc7f3AE6A3AbE2d",
+          "amount": 0
+        },
+        {
+          "address": "0xb4fab164c030618C0CAf20107d35FD9f404a4F99",
+          "amount": 0
+        },
+        {
+          "address": "0xb5fB64004ADD01F615911B76A1d75D91728d581D",
+          "amount": 0
+        },
+        {
+          "address": "0xb7D6318627C793C03ee9C5e5787E10a054863D53",
+          "amount": 0
+        },
+        {
+          "address": "0xB8C5eE050bFEA90585742eADF476D9aB893FB13F",
+          "amount": 0
+        },
+        {
+          "address": "0xb9Ab1257A1CD8Ec6305A6106A89571712312eE35",
+          "amount": 0
+        },
+        {
+          "address": "0xBCAb85901014798fFaC466F754157B55ef3bFf16",
+          "amount": 0
+        },
+        {
+          "address": "0xbCf8Ec949C16B8d4F3777855F0c0Ac1A4CE3c3AA",
+          "amount": 0
+        },
+        {
+          "address": "0xbdeDd88EA51C2074C1ADC4C966C5DC6E547e2fd1",
+          "amount": 0
+        },
+        {
+          "address": "0xBe6501Ca7784D0686bC371a17bB1fa383F7209CD",
+          "amount": 0
+        },
+        {
+          "address": "0xBfE6e15C5d8Bf73A381a9047B8abcAcEee9BFef2",
+          "amount": 0
+        },
+        {
+          "address": "0xC11F023aeDcA3AE14041e31AE744E9a36d31B062",
+          "amount": 0
+        },
+        {
+          "address": "0xc26Dd2d6810dC4412B3058CB95fcAe1842d04508",
+          "amount": 0
+        },
+        {
+          "address": "0xc2a61FE73aE1542194027D0F6948A03898f7D0d6",
+          "amount": 0
+        },
+        {
+          "address": "0xC3e975057C629Ba59CD44F981c5d3F7e11165495",
+          "amount": 0
+        },
+        {
+          "address": "0xC5d888020877a8d3275EB678C154B3bA59691a26",
+          "amount": 0
+        },
+        {
+          "address": "0xc6A8A51a9344a43686fC7FEEc0823E4817A66124",
+          "amount": 0
+        },
+        {
+          "address": "0xc7E915d8408FB5fcEECf403177A5296b48538826",
+          "amount": 0
+        },
+        {
+          "address": "0xCA882D7756f6aBf404735BC974dd475396c5DFD2",
+          "amount": 0
+        },
+        {
+          "address": "0xcbb5B0F12fdf50B94e30D09dc93139c5228C93FE",
+          "amount": 0
+        },
+        {
+          "address": "0xCd74909D160A2b88B47Ad24bBa7079aaB6bB7A90",
+          "amount": 0
+        },
+        {
+          "address": "0xcE50042728285a28C4D1D14cc0fFc612B123bD3c",
+          "amount": 0
+        },
+        {
+          "address": "0xCf5A425EB7dee87e23E2226Db85B8161dc88e575",
+          "amount": 0
+        },
+        {
+          "address": "0xd006B322Cc0559377e38d817aBb8ac90b5401794",
+          "amount": 0
+        },
+        {
+          "address": "0xd021E503a2631ba028703c01E387d545b49946Dd",
+          "amount": 0
+        },
+        {
+          "address": "0xd029BB9641d215487d1E79176e219f007A9B3aEa",
+          "amount": 0
+        },
+        {
+          "address": "0xd0B2edE0c3b9d7802D891A26F92269268b3A6976",
+          "amount": 0
+        },
+        {
+          "address": "0xd5383e17a31f7Fbbf161d4e927bea347121D11d4",
+          "amount": 0
+        },
+        {
+          "address": "0xD87Fb3f68F610c1f4de4dE77f351e3c9Ab7ec0C6",
+          "amount": 0
+        },
+        {
+          "address": "0xDAE498Fef7658202D9dd10657dEc4cf7c84dAe11",
+          "amount": 0
+        },
+        {
+          "address": "0xdcbaaB0cBFB5F29d93c0897fB20f825f7C6559E1",
+          "amount": 0
+        },
+        {
+          "address": "0xDe64f8A87191bf8C0Dc8d74f836E114f01F9D203",
+          "amount": 0
+        },
+        {
+          "address": "0xdF63C853e92cFcA8cf48E3012ff0980018376cA4",
+          "amount": 0
+        },
+        {
+          "address": "0xE148e4D81cB16B9d980cBbFed873E6200121a357",
+          "amount": 0
+        },
+        {
+          "address": "0xe288df007D0bC063c68fe21EAFBD1ab7043ee46c",
+          "amount": 0
+        },
+        {
+          "address": "0xE60e3bb0C21f736f74982F3d9d9E40e7EdF244bD",
+          "amount": 0
+        },
+        {
+          "address": "0xe6A25266653d1Bf476658A90424C6b6706A7726f",
+          "amount": 0
+        },
+        {
+          "address": "0xEB1E309Dbc14EC139d4F5235a2bEdC34C98000b6",
+          "amount": 0
+        },
+        {
+          "address": "0xeE68E4066055C815C09C3Ce48c2E1b512e2B329C",
+          "amount": 0
+        },
+        {
+          "address": "0xEE8fBf372b54ea50c77E3F443f6e338d0A874Ab5",
+          "amount": 0
+        },
+        {
+          "address": "0xEEDbceaD79297F4Fa76eC8f8F03aC2332Df1446b",
+          "amount": 0
+        },
+        {
+          "address": "0xEEEA98202ee17f72D28DA1C4A0A1888093700cBe",
+          "amount": 0
+        },
+        {
+          "address": "0xf0c232c8087Bb20874923bf67928D63791F8b797",
+          "amount": 0
+        },
+        {
+          "address": "0xF120044F842C6bD996c8Fa9df3983A8105240136",
+          "amount": 0
+        },
+        {
+          "address": "0xf573e238C22f850F2af416A125F6d7E0Cc2cD953",
+          "amount": 0
+        },
+        {
+          "address": "0xF5C843438FE32A1C571750d7d4549d293e06D570",
+          "amount": 0
+        },
+        {
+          "address": "0xf819b6a3954cfC25406483075b7C11DDF51b24c4",
+          "amount": 0
+        },
+        {
+          "address": "0xF9bf2a5Db970ccceCD9400D3e4a4D2b271d8C9A9",
+          "amount": 0
+        },
+        {
+          "address": "0xfA14e25848F25505157Fb8b7864cFa8620848750",
+          "amount": 0
+        },
+        {
+          "address": "0xFacB52A5620EC92ab16b049ADEe0F238b3B93040",
+          "amount": 0
+        },
+        {
+          "address": "0xFd8DfffDCc97A42DD92d42F87B897e975A3b9aD0",
+          "amount": 0
+        },
+        {
+          "address": "0xFE7026A22f19B4ED8CaC3617e3163b2e25855340",
+          "amount": 0
+        },
+        {
+          "address": "0xFfD344f7F636dDAE0923a0192b3dcb03Cc26141D",
           "amount": 0
         }
       ]
@@ -739,6 +2950,72 @@
       ]
     },
     {
+      "id": "enlivex",
+      "name": "Enlivex Therapeutics",
+      "kind": "treasury_company",
+      "ticker": "ENLV",
+      "coingecko_entity_id": "enlivex",
+      "coin": "rain",
+      "disclosed": {
+        "amount": 78819756062,
+        "as_of": "2026-12-03",
+        "source": "coingecko",
+        "source_url": null
+      },
+      "onchain": 79546193021.66437,
+      "coverage": 1.009216432477829,
+      "addresses": [
+        {
+          "address": "0x569d407185d56B7cdC430d3F93e6DF9526cEEbC5",
+          "amount": 15789588433.351793
+        },
+        {
+          "address": "0x0dfa27721205B73B363F55F367Ae8F0186ef6945",
+          "amount": 7424238326.687208
+        },
+        {
+          "address": "0x54FD139E709EFf1E115C5163B9ad449bEC2A09D0",
+          "amount": 7121209547.730967
+        },
+        {
+          "address": "0xdAA24e672077a089A072fC15AD78ef644ADD06C4",
+          "amount": 6969695744.640828
+        },
+        {
+          "address": "0xaB675ec35AAE0B93D38364f52739a14A0fAcd64e",
+          "amount": 6969695689.2395315
+        },
+        {
+          "address": "0x05195b8Bd66D8306c3Dc01df6401E5826FEf76A5",
+          "amount": 6666665418.406266
+        },
+        {
+          "address": "0xac2856951ab04FBD79b0FD7Ea426989CbfBF7752",
+          "amount": 6363635102.07351
+        },
+        {
+          "address": "0xD804C416664F9E638D6A07417fCA6119b0CD0f88",
+          "amount": 6363635097.151243
+        },
+        {
+          "address": "0xE12131C2334449F1e605B34bF7876480A06D3cB2",
+          "amount": 5454544830.996408
+        },
+        {
+          "address": "0xFf027fF0Fcd426DcB8EA648430f1588f9C976bAe",
+          "amount": 4064051890.3976555
+        },
+        {
+          "address": "0x7B72bE69F99c0C9D9832Ed6c88e4397E44673Af8",
+          "amount": 3328930533.842854
+        },
+        {
+          "address": "0xA49f84688F6b9600A9fCf0C8D3A6a1F1593E1AD3",
+          "amount": 3030302407.146094
+        }
+      ]
+    },
+    {
       "id": "globalx-eeth",
       "name": "Global X 21Shares Ethereum ETF",
       "kind": "etf",
@@ -904,6 +3181,285 @@
         {
           "address": "0x2Ae4C9EB368389662b4B0Ce9b25bE9A38c00B50E",
           "amount": 87.76348802712658
+        }
+      ]
+    },
+    {
+      "id": "taiwan-moj",
+      "name": "Taiwan Ministry of Justice",
+      "kind": "government",
+      "ticker": "TWN",
+      "coingecko_entity_id": null,
+      "coin": "ethereum",
+      "disclosed": null,
+      "onchain": 2650.5980483545595,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0x3ba18a810f44B6c12FAD0B16B932E20ca567BF4F",
+          "amount": 2362.521696269413
+        },
+        {
+          "address": "0xe181bf09A54Db70d91D0027E642057ad2BAed723",
+          "amount": 116.48135370704023
+        },
+        {
+          "address": "0x5936ACa9729cE5cB096BfBB9247667BCF7eE1f72",
+          "amount": 52.18908017252614
+        },
+        {
+          "address": "0xD61eF15192739095E7d9c0E9391A376BEc241697",
+          "amount": 27.227613745712006
+        },
+        {
+          "address": "0x3896397c53CF830f26C448128A04481a1fD2df26",
+          "amount": 20.984261381892004
+        },
+        {
+          "address": "0x71127663D7F5499D82D8bc381EE00Ed7037cb3c8",
+          "amount": 18.22048514
+        },
+        {
+          "address": "0xb2b1A40626A50a71Ddc69Bc7015fb9a95BA3cA03",
+          "amount": 11.575598549258094
+        },
+        {
+          "address": "0x6376657f879fF247aB6289Ec293984Dc460CD3aB",
+          "amount": 11.131125483
+        },
+        {
+          "address": "0x60bc7e72995D4761d9c14AC634Fa6B60f9cac703",
+          "amount": 9.887506703181586
+        },
+        {
+          "address": "0x18dAFa74d3F9d390d89c586F0f0e1fD968c54d05",
+          "amount": 8.52497341
+        },
+        {
+          "address": "0xC208781F3fD2a84A71F9Ecfb7C0a3545641d09e4",
+          "amount": 5.479892388796999
+        },
+        {
+          "address": "0x293A211E721b8d6C81E187Eafb9BCD0fc7d973d2",
+          "amount": 3.511451538233481
+        },
+        {
+          "address": "0x2a85dd345E5d001D3450eB46270252E7004D347f",
+          "amount": 1.9474889247392273
+        },
+        {
+          "address": "0xd08CA5047fc2FDE96C6527eE472dc1957ED77B79",
+          "amount": 0.8838809407660999
+        },
+        {
+          "address": "0x48D76131239f36f2700B839d2a51B2Ab513BA642",
+          "amount": 0.03164
+        },
+        {
+          "address": "0x3EBc6e7D99965b06B4d9c57ff0946e6881e03350",
+          "amount": 0
+        },
+        {
+          "address": "0x42cA36fb4C9D481c6eB9e4fb3d271ccb34Ee1930",
+          "amount": 0
+        },
+        {
+          "address": "0x83406b17d1849a37783A8EE20b7F5821e0156633",
+          "amount": 0
+        },
+        {
+          "address": "0xA7190722477F292803bBa07caEBC84d306356A30",
+          "amount": 0
+        },
+        {
+          "address": "0xddEfc0647dC8ff1146Bd07839bEafb49eeD036c5",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "id": "taiwan-moj",
+      "name": "Taiwan Ministry of Justice",
+      "kind": "government",
+      "ticker": "TWN",
+      "coingecko_entity_id": null,
+      "coin": "tether",
+      "disclosed": null,
+      "onchain": 2015964.640415,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0xD61eF15192739095E7d9c0E9391A376BEc241697",
+          "amount": 953212.908322
+        },
+        {
+          "address": "0x3ba18a810f44B6c12FAD0B16B932E20ca567BF4F",
+          "amount": 525447.99578
+        },
+        {
+          "address": "0x293A211E721b8d6C81E187Eafb9BCD0fc7d973d2",
+          "amount": 211065.3814
+        },
+        {
+          "address": "0xb2b1A40626A50a71Ddc69Bc7015fb9a95BA3cA03",
+          "amount": 193771.148687
+        },
+        {
+          "address": "0xe181bf09A54Db70d91D0027E642057ad2BAed723",
+          "amount": 101080.720191
+        },
+        {
+          "address": "0x3EBc6e7D99965b06B4d9c57ff0946e6881e03350",
+          "amount": 27957.029006
+        },
+        {
+          "address": "0x60bc7e72995D4761d9c14AC634Fa6B60f9cac703",
+          "amount": 1981
+        },
+        {
+          "address": "0xC208781F3fD2a84A71F9Ecfb7C0a3545641d09e4",
+          "amount": 1147.787069
+        },
+        {
+          "address": "0x5936ACa9729cE5cB096BfBB9247667BCF7eE1f72",
+          "amount": 300.658686
+        },
+        {
+          "address": "0x2a85dd345E5d001D3450eB46270252E7004D347f",
+          "amount": 0.011274
+        },
+        {
+          "address": "0x18dAFa74d3F9d390d89c586F0f0e1fD968c54d05",
+          "amount": 0
+        },
+        {
+          "address": "0x3896397c53CF830f26C448128A04481a1fD2df26",
+          "amount": 0
+        },
+        {
+          "address": "0x42cA36fb4C9D481c6eB9e4fb3d271ccb34Ee1930",
+          "amount": 0
+        },
+        {
+          "address": "0x48D76131239f36f2700B839d2a51B2Ab513BA642",
+          "amount": 0
+        },
+        {
+          "address": "0x6376657f879fF247aB6289Ec293984Dc460CD3aB",
+          "amount": 0
+        },
+        {
+          "address": "0x71127663D7F5499D82D8bc381EE00Ed7037cb3c8",
+          "amount": 0
+        },
+        {
+          "address": "0x83406b17d1849a37783A8EE20b7F5821e0156633",
+          "amount": 0
+        },
+        {
+          "address": "0xA7190722477F292803bBa07caEBC84d306356A30",
+          "amount": 0
+        },
+        {
+          "address": "0xd08CA5047fc2FDE96C6527eE472dc1957ED77B79",
+          "amount": 0
+        },
+        {
+          "address": "0xddEfc0647dC8ff1146Bd07839bEafb49eeD036c5",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "id": "taiwan-moj",
+      "name": "Taiwan Ministry of Justice",
+      "kind": "government",
+      "ticker": "TWN",
+      "coingecko_entity_id": null,
+      "coin": "usd-coin",
+      "disclosed": null,
+      "onchain": 4969.24,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0xe181bf09A54Db70d91D0027E642057ad2BAed723",
+          "amount": 4969.24
+        },
+        {
+          "address": "0x18dAFa74d3F9d390d89c586F0f0e1fD968c54d05",
+          "amount": 0
+        },
+        {
+          "address": "0x293A211E721b8d6C81E187Eafb9BCD0fc7d973d2",
+          "amount": 0
+        },
+        {
+          "address": "0x2a85dd345E5d001D3450eB46270252E7004D347f",
+          "amount": 0
+        },
+        {
+          "address": "0x3896397c53CF830f26C448128A04481a1fD2df26",
+          "amount": 0
+        },
+        {
+          "address": "0x3ba18a810f44B6c12FAD0B16B932E20ca567BF4F",
+          "amount": 0
+        },
+        {
+          "address": "0x3EBc6e7D99965b06B4d9c57ff0946e6881e03350",
+          "amount": 0
+        },
+        {
+          "address": "0x42cA36fb4C9D481c6eB9e4fb3d271ccb34Ee1930",
+          "amount": 0
+        },
+        {
+          "address": "0x48D76131239f36f2700B839d2a51B2Ab513BA642",
+          "amount": 0
+        },
+        {
+          "address": "0x5936ACa9729cE5cB096BfBB9247667BCF7eE1f72",
+          "amount": 0
+        },
+        {
+          "address": "0x60bc7e72995D4761d9c14AC634Fa6B60f9cac703",
+          "amount": 0
+        },
+        {
+          "address": "0x6376657f879fF247aB6289Ec293984Dc460CD3aB",
+          "amount": 0
+        },
+        {
+          "address": "0x71127663D7F5499D82D8bc381EE00Ed7037cb3c8",
+          "amount": 0
+        },
+        {
+          "address": "0x83406b17d1849a37783A8EE20b7F5821e0156633",
+          "amount": 0
+        },
+        {
+          "address": "0xA7190722477F292803bBa07caEBC84d306356A30",
+          "amount": 0
+        },
+        {
+          "address": "0xb2b1A40626A50a71Ddc69Bc7015fb9a95BA3cA03",
+          "amount": 0
+        },
+        {
+          "address": "0xC208781F3fD2a84A71F9Ecfb7C0a3545641d09e4",
+          "amount": 0
+        },
+        {
+          "address": "0xd08CA5047fc2FDE96C6527eE472dc1957ED77B79",
+          "amount": 0
+        },
+        {
+          "address": "0xD61eF15192739095E7d9c0E9391A376BEc241697",
+          "amount": 0
+        },
+        {
+          "address": "0xddEfc0647dC8ff1146Bd07839bEafb49eeD036c5",
+          "amount": 0
         }
       ]
     },

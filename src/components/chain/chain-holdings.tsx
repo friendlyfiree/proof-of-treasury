@@ -12,6 +12,7 @@ const EXPLORER: Record<string, (a: string) => string> = {
   "avalanche-2": (a) => `https://snowtrace.io/address/${a}`,
   binancecoin: (a) => `https://bscscan.com/address/${a}`,
   hyperliquid: (a) => `https://hypurrscan.io/address/${a}`,
+  rain: (a) => `https://arbiscan.io/address/${a}`,
 };
 const WHERE: Record<string, string> = {
   bitcoin: "Confirmed BTC balances on Bitcoin.",
@@ -20,6 +21,15 @@ const WHERE: Record<string, string> = {
   "avalanche-2": "AVAX on the C-Chain. AVAX staked on the P-Chain is not read yet.",
   binancecoin: "BNB on BNB Chain.",
   hyperliquid: "HYPE on Hyperliquid, spot and staked, and on HyperEVM.",
+  rain: "RAIN on Arbitrum.",
+  tether: "USDT on Ethereum.",
+  "usd-coin": "USDC on Ethereum.",
+};
+type Kind = "etf" | "treasury_company" | "government";
+const COPY: Record<Kind, { id: string; title: string; who: string; figure: string; none: string }> = {
+  etf: { id: "chains", title: "Crypto ETFs on their own chains", who: "Fund", figure: "Issuer figure", none: "Issuer figure not sourced yet" },
+  treasury_company: { id: "chains-companies", title: "Treasury companies on their own chains", who: "Company", figure: "Disclosed (CoinGecko)", none: "No disclosed figure" },
+  government: { id: "chains-governments", title: "Government wallets on Bitcoin and Ethereum", who: "Government", figure: "CoinGecko figure", none: "No CoinGecko figure" },
 };
 
 const amt = (n: number | null | undefined) => (n === null || n === undefined ? "--" : f.sol(n));
@@ -29,7 +39,7 @@ function Status({ r }: { r: ChainRow }) {
   const c = r.coverage;
   const [label, cls] =
     c === null
-      ? [r.kind === "etf" ? "Issuer figure not sourced yet" : "No disclosed figure", "border-border-strong bg-none-bg text-none"]
+      ? [COPY[r.kind as Kind]?.none ?? "No disclosed figure", "border-border-strong bg-none-bg text-none"]
       : c < 0.01
         ? ["Not yet verified on-chain", "border-border-strong bg-none-bg text-none"]
         : c > 1.1
@@ -40,8 +50,8 @@ function Status({ r }: { r: ChainRow }) {
   return <span className={`inline-flex border px-1.5 py-px text-[10px] font-medium uppercase tracking-wider whitespace-nowrap ${cls}`}>{label}</span>;
 }
 
-/** ETFs or treasury companies checked on Bitcoin and EVM chains: attributed addresses next to the disclosed figure. */
-export function ChainHoldings({ kind, i = 0 }: { kind: "etf" | "treasury_company"; i?: number }) {
+/** ETFs, treasury companies or governments checked on Bitcoin and EVM chains: attributed addresses next to the disclosed figure. */
+export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
   const { rows, btc_block } = chainRows();
   const prices = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
   const usd = (r: ChainRow) => (prices[r.coin]?.usd ? r.onchain * prices[r.coin].usd! : null);
@@ -49,22 +59,22 @@ export function ChainHoldings({ kind, i = 0 }: { kind: "etf" | "treasury_company
   if (!list.length) return null;
   const total = list.reduce((a, r) => a + (usd(r) ?? 0), 0);
   const coins = [...new Set(list.map((r) => coinLabel(r.coin)))];
-  const etf = kind === "etf";
+  const copy = COPY[kind];
 
   return (
     <Panel
-      id={etf ? "chains" : "chains-companies"}
-      code="XCH"
-      title={etf ? "Crypto ETFs on their own chains" : "Treasury companies on their own chains"}
+      id={copy.id}
+      code={kind === "government" ? "GOV" : "XCH"}
+      title={copy.title}
       meta={`${f.usd(total)} in ${coins.join(", ")}${btc_block ? `, BTC block ${btc_block.toLocaleString("en-US")}` : ""}`}
       i={i}
     >
       <div className={`${grid} h-7 px-3 text-[10px] uppercase tracking-[0.12em] text-muted-foreground`}>
-        <span>{etf ? "Fund" : "Company"}</span>
+        <span>{copy.who}</span>
         <span>Coin</span>
         <span className="text-right">On-chain</span>
         <span className="text-right">Value</span>
-        <span className="hidden text-right sm:block">{etf ? "Issuer figure" : "Disclosed (CoinGecko)"}</span>
+        <span className="hidden text-right sm:block">{copy.figure}</span>
         <span className="hidden text-right sm:block">Addr.</span>
       </div>
       {list.map((r) => (
@@ -84,7 +94,7 @@ export function ChainHoldings({ kind, i = 0 }: { kind: "etf" | "treasury_company
                   {r.coverage !== null && r.coverage > 1.1 ? <span className="w-[72px] text-link">{f.pct(r.coverage, { decimals: 0 })}</span> : <CoverageBar coverage={r.coverage} />}
                 </span>
               ) : (
-                <span className="text-dim">not sourced yet</span>
+                <span className="text-dim">{kind === "government" ? "not tracked" : "not sourced yet"}</span>
               )}
             </span>
             <span className="hidden text-right text-muted-foreground tabular-nums sm:block">
@@ -95,9 +105,11 @@ export function ChainHoldings({ kind, i = 0 }: { kind: "etf" | "treasury_company
           <div className="border-t border-border bg-background/40 px-3 py-2">
             <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
               <Status r={r} />
-              {r.coverage !== null && <span className="tabular-nums">{f.pct(r.coverage)} of the disclosed figure found.</span>}
+              {r.coverage !== null && <span className="tabular-nums">{f.pct(r.coverage)} of the {kind === "government" ? "CoinGecko" : "disclosed"} figure found.</span>}
               <span>{WHERE[r.coin]}</span>
               {r.coverage !== null && r.coverage > 1.1 ? <span>More on-chain than disclosed: the disclosed figure may be older than the latest purchases, or part of the coins may be held for others.</span> : null}
+              {kind === "government" && r.disclosed ? <span>CoinGecko&apos;s figure covers all known holdings of this government; these wallets are one part of it.</span> : null}
+              {r.onchain === 0 || (r.coverage !== null && r.coverage < 0.01) ? <span>The attributed addresses hold {r.onchain === 0 ? "none" : "almost none"} of it now.</span> : null}
             </div>
             <ul className="grid gap-x-6 sm:grid-cols-2">
               {r.addresses.slice(0, 12).map((a) => (
@@ -117,7 +129,8 @@ export function ChainHoldings({ kind, i = 0 }: { kind: "etf" | "treasury_company
       ))}
       <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
         Addresses attributed by our analyst, read on each chain: Bitcoin through mempool.space or blockstream.info, EVM chains through public RPC nodes, Hyperliquid through its
-        API. {etf ? "Issuer figures for these funds are being added." : <>Disclosed holdings: <CgCredit />.</>} Click a row for its addresses.
+        API. {kind === "etf" ? "Issuer figures for these funds are being added." : <>{kind === "government" ? "Government figures" : "Disclosed holdings"}: <CgCredit />.</>}{" "}
+        {kind === "government" ? "Mostly seized coins held in custody; Tron balances are not read yet. " : null}Click a row for its addresses.
       </p>
     </Panel>
   );

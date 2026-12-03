@@ -1,0 +1,28 @@
+{
+  "entity_id": "taiwan-moj",
+  "name": "Taiwan Ministry of Justice",
+  "kind": "government",
+  "ticker": "TWN",
+  "chain": "bitcoin",
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "1AM12zLWZdjkHq3MR3X3w8oKEHB4n2mEXg",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "added": "2026-12-03",
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to the Taiwan Ministry of Justice (seized virtual asset custody platform) by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ]
+    }
+  ]
+}

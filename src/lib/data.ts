@@ -1,5 +1,6 @@
 import "server-only";
 import { shortAddress } from "./format";
+import type { Transfer, TransferEntity } from "./transfers";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -67,7 +68,7 @@ type EtfFund = {
 type OnchainSummaryEntity = {
   entity_id: string;
   name: string;
-  kind: "etf" | "treasury_company";
+  kind: "etf" | "treasury_company" | "government";
   ticker: string | null;
   wallet_sol: number;
   stake_sol: number;
@@ -99,7 +100,7 @@ export type OnchainEntity = OnchainTotals & {
 export type RegistryEntity = {
   entity_id: string;
   name: string;
-  kind: "etf" | "treasury_company";
+  kind: "etf" | "treasury_company" | "government";
   ticker: string | null;
   wallets: {
     address: string;
@@ -787,4 +788,39 @@ export function chainRows(): { rows: ChainRow[]; btc_block: number | null; fetch
     ...(evm?.entities ?? []).map((e) => ({ ...e, key: `${e.id}:${e.coin}` })),
   ];
   return { rows, btc_block: btc?.block_height ?? null, fetched_at: evm?.fetched_at ?? btc?.fetched_at ?? null };
+}
+
+// ---------- Live feed: latest transfers across chains ----------
+
+export type LiveEntity = TransferEntity & { href: string };
+export type LiveFeed = {
+  fetched_at: string;
+  events: Transfer[];
+  entities: Record<string, LiveEntity>;
+  prices: Record<string, number | null>;
+  addresses: number;
+  hot: number;
+};
+
+/** The daily transfers file, with a page link per entity, for the live feed's first render. */
+export function liveFeed(max = 120): LiveFeed | null {
+  const file = read<{ fetched_at: string; entities: Record<string, TransferEntity>; hot: Record<string, unknown[]>; keys: Record<string, Record<string, string[]>>; events: Transfer[] }>("onchain/transfers.json");
+  if (!file) return null;
+  const pages = new Map(rows().filter((r) => r.registry_id).map((r) => [r.registry_id!, `/entity/${r.id}`]));
+  const panel = { etf: "/etfs#chains", treasury_company: "/treasuries#chains-companies", government: "/treasuries#chains-governments" } as const;
+  const events = file.events.slice(0, max);
+  const entities: Record<string, LiveEntity> = {};
+  for (const [key, e] of Object.entries(file.entities)) {
+    const [family, id] = key.split(":");
+    entities[key] = { ...e, href: (family === "solana" ? pages.get(id) : undefined) ?? panel[e.kind] };
+  }
+  const prices = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
+  return {
+    fetched_at: file.fetched_at,
+    events,
+    entities,
+    prices: Object.fromEntries(Object.entries(prices).map(([c, p]) => [c, p.usd])),
+    addresses: Object.values(file.keys).reduce((a, g) => a + Object.values(g).reduce((b, l) => b + l.length, 0), 0),
+    hot: Object.values(file.hot).reduce((a, l) => a + l.length, 0),
+  };
 }

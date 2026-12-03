@@ -7,7 +7,7 @@ import { mnavData } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Treasury companies",
-  description: "Move BTC, ETH, SOL and 17 other coin prices and see every crypto treasury company's mNAV, profit or loss, and how far it is from cost and from mNAV 1.",
+  description: "Move BTC, ETH, SOL and 17 other coin prices and see every crypto treasury company's mNAV, profit or loss, and how far it is from cost and from mNAV 1. Plus treasury companies and governments checked on their own chains.",
 };
 
 export default function MnavPage() {
@@ -18,6 +18,7 @@ export default function MnavPage() {
       <MnavLab data={data} />
       <SolCompanies />
       <ChainHoldings kind="treasury_company" i={4} />
+      <ChainHoldings kind="government" i={5} />
     </div>
   );
 }

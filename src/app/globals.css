@@ -138,8 +138,15 @@ summary:focus-visible {
 }
 .live-dot { animation: pulse-dot 2s ease-in-out infinite; }
 
+/* a transfer that just arrived in the live feed */
+@keyframes arrive {
+  from { background: var(--accent-soft); }
+  to { background: transparent; }
+}
+.arrive { animation: arrive 2.4s ease-out both; }
+
 @media (prefers-reduced-motion: reduce) {
-  .tape-track, .rise, .live-dot, .caret::after { animation: none; }
+  .tape-track, .rise, .live-dot, .arrive, .caret::after { animation: none; }
 }
 
 /* counters render the final value for no-JS, and stay hidden with JS until they start counting */

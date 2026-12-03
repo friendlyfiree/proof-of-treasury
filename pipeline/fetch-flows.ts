@@ -1,14 +1,11 @@
 // Real SOL flows of attributed funds: every transaction that touches a fund address in the last
 // WINDOW_DAYS, reduced to events. Writes data/onchain/flows.json.
-//
-// For each transaction and fund, the SOL balance changes of the fund's own accounts are summed:
-// registry addresses, known stake accounts and their withdraw authorities, plus stake accounts
-// created or split in the same transaction for one of those authorities. Net in = IN, net out = OUT;
-// moves inside the fund cancel out. Stake delegations and deactivations are kept as STAKE and UNSTAKE.
+// Each transaction is reduced to events by src/lib/sol-events.ts.
 // Runs incrementally: it remembers the newest signature per address and only reads newer ones.
 import { readdirSync } from "node:fs";
 import { readJson, writeJson } from "./lib/io.ts";
-import { LAMPORTS_PER_SOL, STAKE_PROGRAM, rpc, rpcCalls } from "./lib/solana.ts";
+import { rpc, rpcCalls } from "./lib/solana.ts";
+import { type FlowEvent, type SolTx, solEvents } from "../src/lib/sol-events.ts";
 
 const OUT = "data/onchain/flows.json";
 const WINDOW_DAYS = 32;
@@ -19,23 +16,6 @@ const FOREVER = 365 * 86_400_000;
 type Registry = { entity_id: string; name: string; ticker: string | null; wallets: { address: string }[] };
 type OnchainEntity = { stake_accounts: { address: string; withdrawer: string }[]; wallets: { address: string }[] };
 type Sig = { signature: string; blockTime: number | null; err: unknown };
-type Ix = { programId: string; program?: string; parsed?: { type: string; info: Record<string, any> } };
-type Tx = {
-  blockTime: number | null;
-  meta: { err: unknown; preBalances: number[]; postBalances: number[]; innerInstructions?: { instructions: Ix[] }[] } | null;
-  transaction: { message: { accountKeys: { pubkey: string }[]; instructions: Ix[] } };
-};
-
-export type FlowEvent = {
-  sig: string;
-  time: number;
-  fund: string;
-  type: "IN" | "OUT" | "STAKE" | "UNSTAKE";
-  sol: number;
-  counterparty?: string;
-  counterparty_fund?: string;
-  validator?: string;
-};
 type FlowFile = { fetched_at: string; window_days: number; cursors: Record<string, string>; events: FlowEvent[] };
 
 const funds = readdirSync("data/registry/entities")
@@ -73,51 +53,6 @@ async function signatures(address: string): Promise<Sig[]> {
   return out;
 }
 
-function instructions(tx: Tx): Ix[] {
-  return [...tx.transaction.message.instructions, ...(tx.meta?.innerInstructions ?? []).flatMap((i) => i.instructions)];
-}
-
-function events(sig: string, tx: Tx): FlowEvent[] {
-  if (!tx.meta || tx.meta.err || !tx.blockTime) return [];
-  const keys = tx.transaction.message.accountKeys.map((k) => k.pubkey);
-  const delta = keys.map((_, i) => (tx.meta!.postBalances[i] - tx.meta!.preBalances[i]) / LAMPORTS_PER_SOL);
-  const post = (k: string) => tx.meta!.postBalances[keys.indexOf(k)] / LAMPORTS_PER_SOL;
-  const ixs = instructions(tx).filter((i) => i.programId === STAKE_PROGRAM && i.parsed);
-  const out: FlowEvent[] = [];
-
-  for (const f of funds) {
-    const mine = new Set([...keysOf.get(f.entity_id)!].filter((k) => keys.includes(k)));
-    if (!mine.size) continue;
-    // stake accounts born in this transaction for one of the fund's authorities
-    for (const i of ixs) {
-      const { type, info } = i.parsed!;
-      const withdrawer = info.authorized?.withdrawer ?? info.withdrawer;
-      if ((type === "initialize" || type === "initializeChecked") && withdrawer && keysOf.get(f.entity_id)!.has(withdrawer)) mine.add(info.stakeAccount);
-      if (type === "split" && mine.has(info.stakeAccount)) mine.add(info.newSplitAccount);
-    }
-    const time = tx.blockTime * 1000;
-    const net = keys.reduce((a, k, i) => a + (mine.has(k) ? delta[i] : 0), 0);
-    if (Math.abs(net) >= MIN_SOL) {
-      // counterparty: the outside account that moved most the other way
-      let best = -1;
-      keys.forEach((k, i) => {
-        if (mine.has(k)) return;
-        if (best === -1 || (net > 0 ? delta[i] < delta[best] : delta[i] > delta[best])) best = i;
-      });
-      const cp = best >= 0 && Math.abs(delta[best]) >= MIN_SOL / 2 ? keys[best] : undefined;
-      const cpFund = cp ? owner.get(cp) : undefined;
-      out.push({ sig, time, fund: f.entity_id, type: net > 0 ? "IN" : "OUT", sol: Math.abs(net), counterparty: cp, counterparty_fund: cpFund && cpFund !== f.entity_id ? cpFund : undefined });
-    }
-    for (const i of ixs) {
-      const { type, info } = i.parsed!;
-      if (!mine.has(info.stakeAccount)) continue;
-      if (type === "delegate") out.push({ sig, time, fund: f.entity_id, type: "STAKE", sol: post(info.stakeAccount), validator: info.voteAccount });
-      if (type === "deactivate") out.push({ sig, time, fund: f.entity_id, type: "UNSTAKE", sol: post(info.stakeAccount) });
-    }
-  }
-  return out.filter((e) => e.sol >= MIN_SOL);
-}
-
 async function main(): Promise<void> {
   const addresses = [...owner.keys()];
   const seen = new Set((prev?.events ?? []).map((e) => e.sig));
@@ -131,8 +66,8 @@ async function main(): Promise<void> {
 
   const fresh: FlowEvent[] = [];
   for (const sig of sigs.keys()) {
-    const tx = await rpc<Tx | null>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "finalized" }], FOREVER);
-    if (tx) fresh.push(...events(sig, tx));
+    const tx = await rpc<SolTx | null>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "finalized" }], FOREVER);
+    if (tx) fresh.push(...solEvents(sig, tx, keysOf, owner, MIN_SOL));
   }
 
   const keep = (prev?.events ?? []).filter((e) => e.time >= cutoff * 1000);

@@ -86,7 +86,8 @@ const LEGAL = /,?\s+(Inc\.?|Corp\.?|Corporation|Ltd\.?|Limited|PLC|S\.A\.|AG|SE|
 export function shortName(name: string | null | undefined, kind?: string): string {
   if (!name) return "";
   let s = name.replace(/\s*\((formerly|previously|acquired|filed)[^)]*\)/gi, "").replace(/\s*\([^)]*\)\s*$/, "").trim();
-  if (kind === "etf") s = s.match(/^(.+?)\s+(Solana|Physical|Nasdaq|Bitcoin|Ethereum|Ether)\b/i)?.[1] ?? s;
+  if (kind === "etf") s = (s.match(/^(.+?)\s+(Solana|Physical|Nasdaq|Bitcoin|Ethereum|Ether)\b/i)?.[1] ?? s).replace(/\s+The$/i, "");
   for (let i = 0; i < 2; i++) s = s.replace(LEGAL, "").trim();
+  if (kind === "government") return s; // ministries and agencies read badly cut short
   return s.length > 20 ? `${s.slice(0, 19).trimEnd()}.` : s;
 }

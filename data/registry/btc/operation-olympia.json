@@ -1,0 +1,28 @@
+{
+  "entity_id": "operation-olympia",
+  "name": "Swiss and German authorities (Cryptomixer seizure)",
+  "kind": "government",
+  "ticker": "CH/DE",
+  "chain": "bitcoin",
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "15vhADTkEZUGSZh2DNG49aJ777MpkBX37A",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "added": "2026-12-03",
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Swiss and German authorities (Operation Olympia, Cryptomixer seizure) by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ]
+    }
+  ]
+}

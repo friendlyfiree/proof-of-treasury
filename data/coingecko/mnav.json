@@ -5,87 +5,95 @@
     "/public_treasury/{entity_id}",
     "/simple/price"
   ],
-  "fetched_at": "2026-12-03T11:50:39.815Z",
+  "fetched_at": "2026-12-03T12:48:08.419Z",
   "prices": {
     "bitcoin": {
-      "usd": 52775,
-      "change_24h": -12.013660997528849
+      "usd": 51342,
+      "change_24h": -14.34373545996997
     },
     "ethereum": {
-      "usd": 1525.09,
-      "change_24h": -9.217971885819372
+      "usd": 1506.28,
+      "change_24h": -10.50060003373915
     },
     "solana": {
-      "usd": 64.55,
-      "change_24h": -10.974002867693198
+      "usd": 63.12,
+      "change_24h": -12.707460307186416
     },
     "avalanche-2": {
-      "usd": 6,
-      "change_24h": -7.815158831993167
+      "usd": 5.9,
+      "change_24h": -9.459164240756063
     },
     "binancecoin": {
-      "usd": 512.73,
-      "change_24h": -9.207754157940531
+      "usd": 503.67,
+      "change_24h": -10.699600732855387
     },
     "hyperliquid": {
-      "usd": 59.85,
-      "change_24h": -10.298954193086317
+      "usd": 57.61,
+      "change_24h": -13.694386173793124
     },
     "ripple": {
-      "usd": 0.873713,
-      "change_24h": -7.229135134731002
+      "usd": 0.857553,
+      "change_24h": -8.725903652371054
     },
     "dogecoin": {
-      "usd": 0.054191,
-      "change_24h": -8.27992712875965
+      "usd": 0.053397,
+      "change_24h": -9.67983257717706
     },
     "sui": {
-      "usd": 0.613293,
-      "change_24h": -8.76909891400204
+      "usd": 0.60078,
+      "change_24h": -10.7903067646415
     },
     "litecoin": {
-      "usd": 39.55,
-      "change_24h": -6.746073271059762
+      "usd": 38.89,
+      "change_24h": -8.65772686953215
     },
     "tron": {
-      "usd": 0.28515,
-      "change_24h": -3.1108981798635793
+      "usd": 0.283181,
+      "change_24h": -3.3326722884285336
     },
     "worldcoin-wld": {
-      "usd": 0.227217,
-      "change_24h": -6.124303804749822
+      "usd": 0.222041,
+      "change_24h": -8.567160109090445
     },
     "rain": {
-      "usd": 0.00192804,
-      "change_24h": -8.748986434439475
+      "usd": 0.0019013,
+      "change_24h": -10.425580770661346
     },
     "the-open-network": {
-      "usd": 0.885487,
-      "change_24h": -11.346775892132149
+      "usd": 0.866635,
+      "change_24h": -11.070319577982012
     },
     "bittensor": {
-      "usd": 168.85,
-      "change_24h": -7.257631914288661
+      "usd": 164.4,
+      "change_24h": -9.790230769570286
     },
     "ethena": {
-      "usd": 0.096151,
-      "change_24h": -9.04246360222248
+      "usd": 0.093606,
+      "change_24h": -11.870292936611742
     },
     "chainlink": {
-      "usd": 8.38,
-      "change_24h": -6.706999577971621
+      "usd": 8.31,
+      "change_24h": -7.429320761443135
     },
     "near": {
-      "usd": 3.14,
-      "change_24h": 0.6066161742728172
+      "usd": 3.08,
+      "change_24h": -1.4244036212570559
     },
     "pump-fun": {
-      "usd": 0.0026042,
-      "change_24h": -10.646715080602306
+      "usd": 0.00254411,
+      "change_24h": -13.014029206596561
     },
     "zcash": {
-      "usd": 705.48,
-      "change_24h": -12.437609634367478
+      "usd": 695.22,
+      "change_24h": -13.73886325435948
+    },
+    "tether": {
+      "usd": 0.998445,
+      "change_24h": -0.06150203339872496
+    },
+    "usd-coin": {
+      "usd": 0.999071,
+      "change_24h": -0.04171199930993328
     }
   },
   "companies": [
@@ -252,54 +260,6 @@
       ]
     },
     {
-      "id": "galaxy-digital-holdings-ltd",
-      "name": "Galaxy Digital Holdings Ltd",
-      "symbol": "GLXY.US",
-      "country": "US",
-      "listed_under": [
-        "bitcoin",
-        "ethereum",
-        "solana",
-        "hyperliquid",
-        "ripple",
-        "near"
-      ],
-      "m_nav": 5.43,
-      "treasury_value_usd": 1486868669.6148658,
-      "nav_per_share_usd": 3.821302157838257,
-      "unrealized_pnl_usd": -158017330.38513422,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 21084,
-          "avg_cost_usd": 62030.82906469361,
-          "cost_usd": 1307858000,
-          "value_usd": 1203826645.660723
-        },
-        {
-          "coin": "ethereum",
-          "amount": 97764,
-          "avg_cost_usd": 1618.0086739495111,
-          "cost_usd": 158183000,
-          "value_usd": 156252541.47593543
-        },
-        {
-          "coin": "hyperliquid",
-          "amount": 1212527,
-          "avg_cost_usd": 67.6067419529627,
-          "cost_usd": 81975000,
-          "value_usd": 74975699.76738225
-        },
-        {
-          "coin": "solana",
-          "amount": 760835,
-          "avg_cost_usd": 127.3206411376974,
-          "cost_usd": 96870000,
-          "value_usd": 51813782.71082515
-        }
-      ]
-    },
-    {
       "id": "sharplink",
       "name": "SharpLink",
       "symbol": "SBET.US",
@@ -348,6 +308,54 @@
           "avg_cost_usd": null,
           "cost_usd": null,
           "value_usd": 18286636.96849959
+        }
+      ]
+    },
+    {
+      "id": "galaxy-digital-holdings-ltd",
+      "name": "Galaxy Digital Holdings Ltd",
+      "symbol": "GLXY.US",
+      "country": "US",
+      "listed_under": [
+        "bitcoin",
+        "ethereum",
+        "solana",
+        "hyperliquid",
+        "ripple",
+        "near"
+      ],
+      "m_nav": 5.99,
+      "treasury_value_usd": 1346835952.524509,
+      "nav_per_share_usd": 3.4614133963621407,
+      "unrealized_pnl_usd": -298050047.47549105,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 21084,
+          "avg_cost_usd": 62030.82906469361,
+          "cost_usd": 1307858000,
+          "value_usd": 1081815788.390488
+        },
+        {
+          "coin": "ethereum",
+          "amount": 97764,
+          "avg_cost_usd": 1618.0086739495111,
+          "cost_usd": 158183000,
+          "value_usd": 147192862.28864783
+        },
+        {
+          "coin": "hyperliquid",
+          "amount": 1212527,
+          "avg_cost_usd": 67.6067419529627,
+          "cost_usd": 81975000,
+          "value_usd": 69861405.73269503
+        },
+        {
+          "coin": "solana",
+          "amount": 760835,
+          "avg_cost_usd": 127.3206411376974,
+          "cost_usd": 96870000,
+          "value_usd": 47965896.11267829
         }
       ]
     },
@@ -514,28 +522,6 @@
       ]
     },
     {
-      "id": "forward-industries",
-      "name": "Forward Industries",
-      "symbol": "FWDI.US",
-      "country": "US",
-      "listed_under": [
-        "solana"
-      ],
-      "m_nav": 0.47,
-      "treasury_value_usd": 594366505.855504,
-      "nav_per_share_usd": 7.790883547719282,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "solana",
-          "amount": 8727694,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 594366505.855504
-        }
-      ]
-    },
-    {
       "id": "trump-media-technology-group-corp",
       "name": "Trump Media & Technology Group Corp.",
       "symbol": "DJT.US",
@@ -561,6 +547,28 @@
           "avg_cost_usd": 0.15071073416704608,
           "cost_usd": 113949300,
           "value_usd": 27194758.577398032
+        }
+      ]
+    },
+    {
+      "id": "forward-industries",
+      "name": "Forward Industries",
+      "symbol": "FWDI.US",
+      "country": "US",
+      "listed_under": [
+        "solana"
+      ],
+      "m_nav": 0.51,
+      "treasury_value_usd": 550226611.1670016,
+      "nav_per_share_usd": 7.212303200511228,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "solana",
+          "amount": 8727694,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 550226611.1670016
         }
       ]
     },
@@ -771,36 +779,6 @@
       ]
     },
     {
-      "id": "bitgo-holdings",
-      "name": "BitGo Holdings",
-      "symbol": "BTGO.US",
-      "country": "US",
-      "listed_under": [
-        "bitcoin",
-        "solana"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 241732371.5683563,
-      "nav_per_share_usd": 2.0564217062386754,
-      "unrealized_pnl_usd": -50524628.431643695,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 3854,
-          "avg_cost_usd": 66793.98028022834,
-          "cost_usd": 257424000,
-          "value_usd": 220050649.4202441
-        },
-        {
-          "coin": "solana",
-          "amount": 318375,
-          "avg_cost_usd": 109.40871613663133,
-          "cost_usd": 34833000,
-          "value_usd": 21681722.148112215
-        }
-      ]
-    },
-    {
       "id": "boyaa-interactive-international-limited",
       "name": "Boyaa Interactive International Limited",
       "symbol": "434.HK",
@@ -841,6 +819,36 @@
           "avg_cost_usd": 103217.38465696201,
           "cost_usd": 407708669.3949999,
           "value_usd": 221710816.8691792
+        }
+      ]
+    },
+    {
+      "id": "bitgo-holdings",
+      "name": "BitGo Holdings",
+      "symbol": "BTGO.US",
+      "country": "US",
+      "listed_under": [
+        "bitcoin",
+        "solana"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 217882521.91206688,
+      "nav_per_share_usd": 1.8535305989967408,
+      "unrealized_pnl_usd": -74374478.08793312,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 3854,
+          "avg_cost_usd": 66793.98028022834,
+          "cost_usd": 257424000,
+          "value_usd": 197804823.62472662
+        },
+        {
+          "coin": "solana",
+          "amount": 318375,
+          "avg_cost_usd": 109.40871613663133,
+          "cost_usd": 34833000,
+          "value_usd": 20077698.287340242
         }
       ]
     },
@@ -992,9 +1000,9 @@
       "listed_under": [
         "solana"
       ],
-      "m_nav": 0.77,
-      "treasury_value_usd": 177127701.16274258,
-      "nav_per_share_usd": 5.430033923751579,
+      "m_nav": 0.83,
+      "treasury_value_usd": 163973531.13681465,
+      "nav_per_share_usd": 5.026779158908456,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1002,7 +1010,7 @@
           "amount": 2600948,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 177127701.16274258
+          "value_usd": 163973531.13681465
         }
       ]
     },
@@ -1073,60 +1081,6 @@
       ]
     },
     {
-      "id": "defi-technologies",
-      "name": "DeFi Technologies",
-      "symbol": "DEFI.NE",
-      "country": "CA",
-      "listed_under": [
-        "bitcoin",
-        "ethereum",
-        "solana",
-        "sui",
-        "litecoin"
-      ],
-      "m_nav": 1.2,
-      "treasury_value_usd": 155875282.8690833,
-      "nav_per_share_usd": 0.4014093604992874,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 2596.9563,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 148277612.95562902
-        },
-        {
-          "coin": "coredaoorg",
-          "amount": 7100000,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 51381.97564456947
-        },
-        {
-          "coin": "litecoin",
-          "amount": 6233.43,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 252491.57270479857
-        },
-        {
-          "coin": "solana",
-          "amount": 61000,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 4154173.697792996
-        },
-        {
-          "coin": "sui",
-          "amount": 4913918,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 3139622.667311891
-        }
-      ]
-    },
-    {
       "id": "the-smarter-web-company-plc",
       "name": "The Smarter Web Company PLC",
       "symbol": "SWC.L",
@@ -1171,6 +1125,60 @@
       ]
     },
     {
+      "id": "defi-technologies",
+      "name": "DeFi Technologies",
+      "symbol": "DEFI.NE",
+      "country": "CA",
+      "listed_under": [
+        "bitcoin",
+        "ethereum",
+        "solana",
+        "sui",
+        "litecoin"
+      ],
+      "m_nav": 1.28,
+      "treasury_value_usd": 140335982.6176354,
+      "nav_per_share_usd": 0.36139262107961323,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 2596.9563,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 133249304.07418631
+        },
+        {
+          "coin": "coredaoorg",
+          "amount": 7100000,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 49063.68305391051
+        },
+        {
+          "coin": "litecoin",
+          "amount": 6233.43,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 242338.1258287745
+        },
+        {
+          "coin": "solana",
+          "amount": 61000,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 3845669.117316338
+        },
+        {
+          "coin": "sui",
+          "amount": 4913918,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 2949607.617250079
+        }
+      ]
+    },
+    {
       "id": "upexi",
       "name": "Upexi",
       "symbol": "UPXI.US",
@@ -1178,39 +1186,17 @@
       "listed_under": [
         "solana"
       ],
-      "m_nav": 1.62,
-      "treasury_value_usd": 148094089.36341625,
-      "nav_per_share_usd": 1.679452136124022,
-      "unrealized_pnl_usd": -177247128.63658375,
+      "m_nav": 1.75,
+      "treasury_value_usd": 137006942.76112023,
+      "nav_per_share_usd": 1.5537190152088936,
+      "unrealized_pnl_usd": -188334275.23887977,
       "holdings": [
         {
           "coin": "solana",
           "amount": 2173204,
           "avg_cost_usd": 149.7057883199184,
           "cost_usd": 325341218,
-          "value_usd": 148094089.36341625
-        }
-      ]
-    },
-    {
-      "id": "solana-company",
-      "name": "Solana Company",
-      "symbol": "HSDT.US",
-      "country": "US",
-      "listed_under": [
-        "solana"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 140609722.20960757,
-      "nav_per_share_usd": 2.159903600146101,
-      "unrealized_pnl_usd": -314539277.7903924,
-      "holdings": [
-        {
-          "coin": "solana",
-          "amount": 2064717,
-          "avg_cost_usd": 220.44134862065843,
-          "cost_usd": 455149000,
-          "value_usd": 140609722.20960757
+          "value_usd": 137006942.76112023
         }
       ]
     },
@@ -1259,40 +1245,24 @@
       ]
     },
     {
-      "id": "yueda-digital-holding",
-      "name": "Yueda Digital Holding",
-      "symbol": "YDKG.US",
-      "country": "KY",
+      "id": "solana-company",
+      "name": "Solana Company",
+      "symbol": "HSDT.US",
+      "country": "US",
       "listed_under": [
-        "bitcoin",
-        "ethereum",
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 129691340.59440723,
-      "nav_per_share_usd": 23.409989276968815,
-      "unrealized_pnl_usd": null,
+      "treasury_value_usd": 130167514.80160716,
+      "nav_per_share_usd": 1.999501026130694,
+      "unrealized_pnl_usd": -324981485.19839287,
       "holdings": [
         {
-          "coin": "bitcoin",
-          "amount": 819.07,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 46766187.18750372
-        },
-        {
-          "coin": "ethereum",
-          "amount": 19928.91,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 31851630.82878344
-        },
-        {
           "coin": "solana",
-          "amount": 749965,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 51073522.578120075
+          "amount": 2064717,
+          "avg_cost_usd": 220.44134862065843,
+          "cost_usd": 455149000,
+          "value_usd": 130167514.80160716
         }
       ]
     },
@@ -1323,6 +1293,44 @@
           "avg_cost_usd": null,
           "cost_usd": null,
           "value_usd": 56130197.74638305
+        }
+      ]
+    },
+    {
+      "id": "yueda-digital-holding",
+      "name": "Yueda Digital Holding",
+      "symbol": "YDKG.US",
+      "country": "KY",
+      "listed_under": [
+        "bitcoin",
+        "ethereum",
+        "solana"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 119311768.32192008,
+      "nav_per_share_usd": 21.536420274714818,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 819.07,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 42026316.53372211
+        },
+        {
+          "coin": "ethereum",
+          "amount": 19928.91,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 30004841.303474247
+        },
+        {
+          "coin": "solana",
+          "amount": 749965,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 47280610.484723724
         }
       ]
     },
@@ -1467,32 +1475,6 @@
       ]
     },
     {
-      "id": "remixpoint",
-      "name": "Remixpoint",
-      "symbol": "3825.T",
-      "country": "JP",
-      "listed_under": [
-        "bitcoin",
-        "ethereum",
-        "solana",
-        "ripple",
-        "dogecoin"
-      ],
-      "m_nav": 1.64,
-      "treasury_value_usd": 85676572.16260205,
-      "nav_per_share_usd": 0.5748176595947806,
-      "unrealized_pnl_usd": -71994668.58739795,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 1501.2708680499998,
-          "avg_cost_usd": 98103.68223643892,
-          "cost_usd": 147280200.19,
-          "value_usd": 85676572.16260205
-        }
-      ]
-    },
-    {
       "id": "avax-one",
       "name": "AVAX One",
       "symbol": "AVX.US",
@@ -1589,32 +1571,28 @@
       ]
     },
     {
-      "id": "phoenix-group-plc",
-      "name": "Phoenix Group PLC",
-      "symbol": "PHX.AD",
-      "country": "AE",
+      "id": "remixpoint",
+      "name": "Remixpoint",
+      "symbol": "3825.T",
+      "country": "JP",
       "listed_under": [
         "bitcoin",
-        "solana"
+        "ethereum",
+        "solana",
+        "ripple",
+        "dogecoin"
       ],
-      "m_nav": null,
-      "treasury_value_usd": 71199432.54953481,
-      "nav_per_share_usd": 0.011770797039676303,
-      "unrealized_pnl_usd": null,
+      "m_nav": 1.78,
+      "treasury_value_usd": 77029905.50688592,
+      "nav_per_share_usd": 0.5168058068224483,
+      "unrealized_pnl_usd": -80641335.24311408,
       "holdings": [
         {
           "coin": "bitcoin",
-          "amount": 641,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 36598979.31457614
-        },
-        {
-          "coin": "solana",
-          "amount": 508074,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 34600453.23495867
+          "amount": 1501.2708680499998,
+          "avg_cost_usd": 98103.68223643892,
+          "cost_usd": 147280200.19,
+          "value_usd": 77029905.50688592
         }
       ]
     },
@@ -1637,6 +1615,36 @@
           "avg_cost_usd": null,
           "cost_usd": null,
           "value_usd": 66523778.76032108
+        }
+      ]
+    },
+    {
+      "id": "phoenix-group-plc",
+      "name": "Phoenix Group PLC",
+      "symbol": "PHX.AD",
+      "country": "AE",
+      "listed_under": [
+        "bitcoin",
+        "solana"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 64920474.03862211,
+      "nav_per_share_usd": 0.010732750195678183,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 641,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 32889580.741714228
+        },
+        {
+          "coin": "solana",
+          "amount": 508074,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 32030893.296907883
         }
       ]
     },
@@ -2001,44 +2009,6 @@
       ]
     },
     {
-      "id": "exodus-movement",
-      "name": "Exodus Movement",
-      "symbol": "EXOD.US",
-      "country": "US",
-      "listed_under": [
-        "bitcoin",
-        "ethereum",
-        "solana"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 41133887.554654084,
-      "nav_per_share_usd": 1.3620492567766254,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 656,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 37437527.97974877
-        },
-        {
-          "coin": "ethereum",
-          "amount": 1433,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 2288623.9374810867
-        },
-        {
-          "coin": "solana",
-          "amount": 20673,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 1407735.6374242285
-        }
-      ]
-    },
-    {
       "id": "cimg",
       "name": "CIMG",
       "symbol": "CIMG",
@@ -2083,6 +2053,44 @@
       ]
     },
     {
+      "id": "exodus-movement",
+      "name": "Exodus Movement",
+      "symbol": "EXOD.US",
+      "country": "US",
+      "listed_under": [
+        "bitcoin",
+        "ethereum",
+        "solana"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 37120047.054378994,
+      "nav_per_share_usd": 1.2291406309397017,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 656,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 33659227.71694935
+        },
+        {
+          "coin": "ethereum",
+          "amount": 1433,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 2157515.769195535
+        },
+        {
+          "coin": "solana",
+          "amount": 20673,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 1303303.568234109
+        }
+      ]
+    },
+    {
       "id": "lite-strategy",
       "name": "Lite Strategy",
       "symbol": "LITS.US",
@@ -2105,74 +2113,6 @@
       ]
     },
     {
-      "id": "sol-strategies",
-      "name": "SOL Strategies",
-      "symbol": "HODL.CN",
-      "country": "CA",
-      "listed_under": [
-        "solana"
-      ],
-      "m_nav": 2.07,
-      "treasury_value_usd": 36300667.997894734,
-      "nav_per_share_usd": 0.9192369713318495,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "solana",
-          "amount": 533040,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 36300667.997894734
-        }
-      ]
-    },
-    {
-      "id": "the-brooker-group",
-      "name": "The Brooker Group",
-      "symbol": "BTC.BK",
-      "country": "TH",
-      "listed_under": [
-        "bitcoin",
-        "ethereum",
-        "solana",
-        "binancecoin"
-      ],
-      "m_nav": 2.02,
-      "treasury_value_usd": 36138231.32413498,
-      "nav_per_share_usd": 0.0033458784910900268,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "binancecoin",
-          "amount": 43022.4,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 23430978.8999629
-        },
-        {
-          "coin": "bitcoin",
-          "amount": 164.7,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 9399330.5766229
-        },
-        {
-          "coin": "ethereum",
-          "amount": 1444.2,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 2306511.2983323
-        },
-        {
-          "coin": "solana",
-          "amount": 14706,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 1001410.549216887
-        }
-      ]
-    },
-    {
       "id": "meliuz",
       "name": "Méliuz",
       "symbol": "CASH3.SA",
@@ -2191,6 +2131,74 @@
           "avg_cost_usd": 103322.99999999999,
           "cost_usd": 62478384.87,
           "value_usd": 33941369.27526037
+        }
+      ]
+    },
+    {
+      "id": "sol-strategies",
+      "name": "SOL Strategies",
+      "symbol": "HODL.CN",
+      "country": "CA",
+      "listed_under": [
+        "solana"
+      ],
+      "m_nav": 2.23,
+      "treasury_value_usd": 33604843.709742635,
+      "nav_per_share_usd": 0.8509709726447869,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "solana",
+          "amount": 533040,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 33604843.709742635
+        }
+      ]
+    },
+    {
+      "id": "the-brooker-group",
+      "name": "The Brooker Group",
+      "symbol": "BTC.BK",
+      "country": "TH",
+      "listed_under": [
+        "bitcoin",
+        "ethereum",
+        "solana",
+        "binancecoin"
+      ],
+      "m_nav": 2.2,
+      "treasury_value_usd": 33212919.963783894,
+      "nav_per_share_usd": 0.0030750368919937464,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "binancecoin",
+          "amount": 43022.4,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 21660696.28103607
+        },
+        {
+          "coin": "bitcoin",
+          "amount": 164.7,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 8450723.788081642
+        },
+        {
+          "coin": "ethereum",
+          "amount": 1444.2,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 2174378.418612835
+        },
+        {
+          "coin": "solana",
+          "amount": 14706,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 927121.4760533452
         }
       ]
     },
@@ -2350,36 +2358,6 @@
       ]
     },
     {
-      "id": "neptune-digital-assets",
-      "name": "Neptune Digital Assets",
-      "symbol": "NDA.V",
-      "country": "CA",
-      "listed_under": [
-        "bitcoin",
-        "solana"
-      ],
-      "m_nav": 1.55,
-      "treasury_value_usd": 26066333.85571053,
-      "nav_per_share_usd": 0.2031987360127107,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 417,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 23797940.80420006
-        },
-        {
-          "coin": "solana",
-          "amount": 33312,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 2268393.0515104677
-        }
-      ]
-    },
-    {
       "id": "3u-holding-ag",
       "name": "3U Holding AG",
       "symbol": "UUU.DE",
@@ -2398,6 +2376,36 @@
           "avg_cost_usd": null,
           "cost_usd": null,
           "value_usd": 23973207.4574802
+        }
+      ]
+    },
+    {
+      "id": "neptune-digital-assets",
+      "name": "Neptune Digital Assets",
+      "symbol": "NDA.V",
+      "country": "CA",
+      "listed_under": [
+        "bitcoin",
+        "solana"
+      ],
+      "m_nav": 1.72,
+      "treasury_value_usd": 23496299.51212725,
+      "nav_per_share_usd": 0.1831641683202935,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 417,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 21396185.9115364
+        },
+        {
+          "coin": "solana",
+          "amount": 33312,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 2100113.6005908498
         }
       ]
     },
@@ -2542,75 +2550,6 @@
       ]
     },
     {
-      "id": "lion-group-holding",
-      "name": "Lion Group Holding",
-      "symbol": "LGHL.US",
-      "country": "SG",
-      "listed_under": [
-        "bitcoin",
-        "solana",
-        "hyperliquid",
-        "sui"
-      ],
-      "m_nav": 74.97,
-      "treasury_value_usd": 17813093.408734687,
-      "nav_per_share_usd": 0.011877929564130139,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 88.49,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 5050071.419097514
-        },
-        {
-          "coin": "hyperliquid",
-          "amount": 194727,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 12026230.058280805
-        },
-        {
-          "coin": "solana",
-          "amount": 10820,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 736791.9313563659
-        }
-      ]
-    },
-    {
-      "id": "digitalx",
-      "name": "DigitalX",
-      "symbol": "DCC.AX",
-      "country": "AU",
-      "listed_under": [
-        "bitcoin",
-        "solana"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 17598422.078193914,
-      "nav_per_share_usd": 0.012859549494116896,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 284,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 16207710.283915628
-        },
-        {
-          "coin": "solana",
-          "amount": 20423,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 1390711.7942782866
-        }
-      ]
-    },
-    {
       "id": "angel-studios-inc",
       "name": "Angel Studios Inc",
       "symbol": "ANGX.US",
@@ -2699,6 +2638,45 @@
       ]
     },
     {
+      "id": "lion-group-holding",
+      "name": "Lion Group Holding",
+      "symbol": "LGHL.US",
+      "country": "SG",
+      "listed_under": [
+        "bitcoin",
+        "solana",
+        "hyperliquid",
+        "sui"
+      ],
+      "m_nav": 81.22,
+      "treasury_value_usd": 16442000.612433601,
+      "nav_per_share_usd": 0.010963672658456205,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 88.49,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 4540404.055903731
+        },
+        {
+          "coin": "hyperliquid",
+          "amount": 194727,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 11219463.116376381
+        },
+        {
+          "coin": "solana",
+          "amount": 10820,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 682133.4401534881
+        }
+      ]
+    },
+    {
       "id": "the9-limited",
       "name": "The9 Limited",
       "symbol": "NCTY.US",
@@ -2717,6 +2695,36 @@
           "avg_cost_usd": null,
           "cost_usd": null,
           "value_usd": 15997106.357719168
+        }
+      ]
+    },
+    {
+      "id": "digitalx",
+      "name": "DigitalX",
+      "symbol": "DCC.AX",
+      "country": "AU",
+      "listed_under": [
+        "bitcoin",
+        "solana"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 15859525.36034703,
+      "nav_per_share_usd": 0.011588899869454392,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 284,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 14571982.731118316
+        },
+        {
+          "coin": "solana",
+          "amount": 20423,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 1287542.6292287142
         }
       ]
     },
@@ -3621,28 +3629,6 @@
       ]
     },
     {
-      "id": "classover-holdings",
-      "name": "KIDZ AI Inc (formerly Classover Holdings)",
-      "symbol": "KIDZ.US",
-      "country": "US",
-      "listed_under": [
-        "solana"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 3935773.1232221415,
-      "nav_per_share_usd": 4.741895329183303,
-      "unrealized_pnl_usd": -4614226.8767778585,
-      "holdings": [
-        {
-          "coin": "solana",
-          "amount": 57793,
-          "avg_cost_usd": 147.94179225857803,
-          "cost_usd": 8550000,
-          "value_usd": 3935773.1232221415
-        }
-      ]
-    },
-    {
       "id": "thumzup-media",
       "name": "Datacentrex (formerly Thumzup Media)",
       "symbol": "DTCX.US",
@@ -3747,36 +3733,6 @@
       ]
     },
     {
-      "id": "linekong-interactive-group-co-ltd",
-      "name": "Linekong Interactive Group Co., Ltd",
-      "symbol": "8267.HK",
-      "country": "CN",
-      "listed_under": [
-        "bitcoin",
-        "solana"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 3762143.84432788,
-      "nav_per_share_usd": 0.010181990972226258,
-      "unrealized_pnl_usd": -481681.21567212045,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 44.2,
-          "avg_cost_usd": 28054.3,
-          "cost_usd": 1240000.06,
-          "value_usd": 2522467.58644039
-        },
-        {
-          "coin": "solana",
-          "amount": 18205,
-          "avg_cost_usd": 165,
-          "cost_usd": 3003825,
-          "value_usd": 1239676.2578874899
-        }
-      ]
-    },
-    {
       "id": "sbc-medical-group-holdings",
       "name": "SBC Medical Group Holdings",
       "symbol": "SBC.US",
@@ -3821,6 +3777,28 @@
       ]
     },
     {
+      "id": "classover-holdings",
+      "name": "KIDZ AI Inc (formerly Classover Holdings)",
+      "symbol": "KIDZ.US",
+      "country": "US",
+      "listed_under": [
+        "solana"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 3643487.791755133,
+      "nav_per_share_usd": 4.389744327415823,
+      "unrealized_pnl_usd": -4906512.208244868,
+      "holdings": [
+        {
+          "coin": "solana",
+          "amount": 57793,
+          "avg_cost_usd": 147.94179225857803,
+          "cost_usd": 8550000,
+          "value_usd": 3643487.791755133
+        }
+      ]
+    },
+    {
       "id": "xce-connecting-excellence-group",
       "name": "XCE Connecting Excellence Group",
       "symbol": "XCE.AQ",
@@ -3843,24 +3821,32 @@
       ]
     },
     {
-      "id": "mobcast-holdings-inc",
-      "name": "WIZE Inc (formerly Mobcast Holdings Inc.)",
-      "symbol": "3664.T",
-      "country": "JP",
+      "id": "linekong-interactive-group-co-ltd",
+      "name": "Linekong Interactive Group Co., Ltd",
+      "symbol": "8267.HK",
+      "country": "CN",
       "listed_under": [
+        "bitcoin",
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 3460336.115654712,
-      "nav_per_share_usd": 0.029203613095237675,
-      "unrealized_pnl_usd": -2335854.544345288,
+      "treasury_value_usd": 3415604.665399012,
+      "nav_per_share_usd": 0.009244105836149862,
+      "unrealized_pnl_usd": -828220.3946009884,
       "holdings": [
         {
+          "coin": "bitcoin",
+          "amount": 44.2,
+          "avg_cost_usd": 28054.3,
+          "cost_usd": 1240000.06,
+          "value_usd": 2267893.0870261607
+        },
+        {
           "coin": "solana",
-          "amount": 50811.67,
-          "avg_cost_usd": 114.0720362074303,
-          "cost_usd": 5796190.66,
-          "value_usd": 3460336.115654712
+          "amount": 18205,
+          "avg_cost_usd": 165,
+          "cost_usd": 3003825,
+          "value_usd": 1147711.5783728512
         }
       ]
     },
@@ -3917,24 +3903,24 @@
       ]
     },
     {
-      "id": "bit-mining",
-      "name": "SOLAI Limited (formerly BIT Mining)",
-      "symbol": "SLAI.US",
-      "country": "US",
+      "id": "mobcast-holdings-inc",
+      "name": "WIZE Inc (formerly Mobcast Holdings Inc.)",
+      "symbol": "3664.T",
+      "country": "JP",
       "listed_under": [
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 3024251.6871902887,
-      "nav_per_share_usd": 0.00674123241761466,
-      "unrealized_pnl_usd": null,
+      "treasury_value_usd": 3203358.5265290006,
+      "nav_per_share_usd": 0.027034842826643604,
+      "unrealized_pnl_usd": -2592832.1334709995,
       "holdings": [
         {
           "coin": "solana",
-          "amount": 44412,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 3024251.6871902887
+          "amount": 50811.67,
+          "avg_cost_usd": 114.0720362074303,
+          "cost_usd": 5796190.66,
+          "value_usd": 3203358.5265290006
         }
       ]
     },
@@ -3961,6 +3947,28 @@
       ]
     },
     {
+      "id": "bit-mining",
+      "name": "SOLAI Limited (formerly BIT Mining)",
+      "symbol": "SLAI.US",
+      "country": "US",
+      "listed_under": [
+        "solana"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 2799899.29243038,
+      "nav_per_share_usd": 0.006241137917235923,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "solana",
+          "amount": 44412,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 2799899.29243038
+        }
+      ]
+    },
+    {
       "id": "torrent-capital",
       "name": "Torrent Capital",
       "symbol": "TORR.V",
@@ -3969,16 +3977,16 @@
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 2726470.6228814726,
-      "nav_per_share_usd": 0.07157969605884675,
-      "unrealized_pnl_usd": -3757455.3271185276,
+      "treasury_value_usd": 2524208.947348014,
+      "nav_per_share_usd": 0.06626959693746427,
+      "unrealized_pnl_usd": -3959717.002651986,
       "holdings": [
         {
           "coin": "solana",
           "amount": 40039,
           "avg_cost_usd": 161.94025699942557,
           "cost_usd": 6483925.95,
-          "value_usd": 2726470.6228814726
+          "value_usd": 2524208.947348014
         }
       ]
     },
@@ -4124,8 +4132,8 @@
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 2094431.9104926505,
-      "nav_per_share_usd": 0.043807402436574994,
+      "treasury_value_usd": 1905137.4847776482,
+      "nav_per_share_usd": 0.03984809631411103,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4133,14 +4141,14 @@
           "amount": 22.229,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1268595.7461308467
+          "value_usd": 1140565.5075001023
         },
         {
           "coin": "solana",
           "amount": 12127.64,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 825836.1643618038
+          "value_usd": 764571.977277546
         }
       ]
     },
@@ -5027,36 +5035,6 @@
       ]
     },
     {
-      "id": "pioneer-ai-foundry-inc",
-      "name": "Pioneer AI Foundry Inc",
-      "symbol": "JPEG.NE",
-      "country": "CA",
-      "listed_under": [
-        "bitcoin",
-        "solana"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 377017.84797225066,
-      "nav_per_share_usd": 0.00401638274179451,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 5.03,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 287059.0941130127
-        },
-        {
-          "coin": "solana",
-          "amount": 1321.0700000000002,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 89958.75385923793
-        }
-      ]
-    },
-    {
       "id": "greenmerc",
       "name": "GreenMerc",
       "symbol": "GMERCB.SE",
@@ -5075,6 +5053,36 @@
           "avg_cost_usd": null,
           "cost_usd": null,
           "value_usd": 347843.903389164
+        }
+      ]
+    },
+    {
+      "id": "pioneer-ai-foundry-inc",
+      "name": "Pioneer AI Foundry Inc",
+      "symbol": "JPEG.NE",
+      "country": "CA",
+      "listed_under": [
+        "bitcoin",
+        "solana"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 341373.5004629388,
+      "nav_per_share_usd": 0.003636662410386053,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 5.03,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 258088.28569551103
+        },
+        {
+          "coin": "solana",
+          "amount": 1321.0700000000002,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 83285.21476742778
         }
       ]
     },
@@ -5303,6 +5311,28 @@
           "avg_cost_usd": null,
           "cost_usd": null,
           "value_usd": 3224.794262756566
+        }
+      ]
+    }
+  ],
+  "governments": [
+    {
+      "id": "finland",
+      "name": "Finland",
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 90
+        }
+      ]
+    },
+    {
+      "id": "united-states",
+      "name": "United States",
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 329693
         }
       ]
     }
