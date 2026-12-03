@@ -5,10 +5,11 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Panel } from "@/components/terminal/panel";
 import type { MnavCompany, MnavData } from "@/lib/data";
 import * as f from "@/lib/format";
-import { COINS, type Prices, type Result, type Scenario, coinLabel, simulate, stressCurve } from "@/lib/mnav";
+import { COINS, type Prices, type Result, type Scenario, coinLabel, riskLevel, simulate, stressCurve } from "@/lib/mnav";
+import { RISK_NOTE, Risk } from "@/components/ui";
 import { CgLogo } from "@/components/cg";
 
-type SortKey = "nav" | "pnlPct" | "mnav" | "breakEven" | "mnavOne" | "name";
+type SortKey = "nav" | "risk" | "pnlPct" | "mnav" | "breakEven" | "mnavOne" | "name";
 type Row = { c: MnavCompany; r: Result; price: number | null };
 
 const PRESETS = [
@@ -35,8 +36,9 @@ function readUrl(): { shocks: Record<string, number>; beta: number; coin: string
     const v = Number(q.get(coinLabel(c).toLowerCase()));
     if (Number.isFinite(v) && v !== 0) shocks[c] = Math.max(-90, Math.min(300, v));
   }
-  const beta = Number(q.get("beta"));
-  return { shocks, beta: Number.isFinite(beta) ? Math.max(0, Math.min(2, beta)) : 0, coin: q.get("coin") ?? "all", sel: q.get("sel") };
+  const raw = q.get("beta");
+  const beta = raw === null ? 1 : Number(raw); // default: the share price follows its main coin
+  return { shocks, beta: Number.isFinite(beta) ? Math.max(0, Math.min(2, beta)) : 1, coin: q.get("coin") ?? "all", sel: q.get("sel") };
 }
 
 function Curve({ c, base, live, s }: { c: MnavCompany; base: Prices; live: Prices; s: Scenario }) {
@@ -46,13 +48,11 @@ function Curve({ c, base, live, s }: { c: MnavCompany; base: Prices; live: Price
   const H = 150;
   const pad = { l: 30, r: 8, t: 10, b: 20 };
   const xs = (x: number) => pad.l + ((x + 80) / 280) * (W - pad.l - pad.r);
-  const vals = pts.map((p) => p.mnav).filter((v): v is number => v !== null);
-  if (!vals.length) {
-    return <p className="px-3 py-4 font-sans text-[12px] text-muted-foreground">CoinGecko has no mNAV for this company, so only holdings and cost are simulated.</p>;
+  if (!pts.some((p) => p.risk !== null)) {
+    return <p className="px-3 py-4 font-sans text-[12px] text-muted-foreground">CoinGecko has neither cost nor mNAV for this company, so there is no risk score.</p>;
   }
-  const top = Math.min(Math.max(2, ...vals) * 1.1, 6);
-  const ys = (y: number) => pad.t + (1 - Math.min(y, top) / top) * (H - pad.t - pad.b);
-  const path = pts.filter((p) => p.mnav !== null).map((p, i) => `${i ? "L" : "M"}${xs(p.shock).toFixed(1)},${ys(p.mnav!).toFixed(1)}`).join(" ");
+  const ys = (y: number) => pad.t + (1 - y / 100) * (H - pad.t - pad.b);
+  const path = pts.filter((p) => p.risk !== null).map((p, i) => `${i ? "L" : "M"}${xs(p.shock).toFixed(1)},${ys(p.risk!).toFixed(1)}`).join(" ");
   const price = live[r.main] ?? null;
   const marks = [
     { x: s.shocks[r.main] ?? 0, label: "SCENARIO", cls: "stroke-accent", text: "fill-accent" },
@@ -60,22 +60,26 @@ function Curve({ c, base, live, s }: { c: MnavCompany; base: Prices; live: Price
     { x: (dist(r.mnavOneAt, price) ?? NaN) * 100, label: "mNAV 1", cls: "stroke-negative", text: "fill-negative" },
   ].filter((m) => Number.isFinite(m.x) && m.x >= -80 && m.x <= 200);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`mNAV of ${c.name} as ${coinLabel(r.main)} moves`}>
-      <rect x={pad.l} y={ys(1)} width={W - pad.l - pad.r} height={H - pad.b - ys(1)} className="fill-negative/10" />
-      {[0, 1, 2, 4].filter((v) => v <= top).map((v) => (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Risk score of ${c.name} as ${coinLabel(r.main)} moves`}>
+      <rect x={pad.l} y={ys(100)} width={W - pad.l - pad.r} height={ys(67) - ys(100)} className="fill-negative/10" />
+      {[0, 34, 67, 100].map((v) => (
         <g key={v}>
-          <line x1={pad.l} x2={W - pad.r} y1={ys(v)} y2={ys(v)} className={v === 1 ? "stroke-negative/60" : "stroke-border"} strokeDasharray={v === 1 ? "3 3" : undefined} />
+          <line x1={pad.l} x2={W - pad.r} y1={ys(v)} y2={ys(v)} className={v === 67 ? "stroke-negative/60" : "stroke-border"} strokeDasharray={v === 67 ? "3 3" : undefined} />
           <text x={pad.l - 4} y={ys(v) + 3} textAnchor="end" className="fill-muted-foreground text-[8px]">
-            {v}x
+            {v}
           </text>
         </g>
       ))}
+      <text x={W - pad.r - 2} y={ys(67) - 3} textAnchor="end" className="fill-negative text-[7px]">
+        HIGH RISK
+      </text>
       {[-80, -40, 0, 50, 100, 200].map((x) => (
         <text key={x} x={xs(x)} y={H - 6} textAnchor="middle" className="fill-muted-foreground text-[8px]">
           {x > 0 ? `+${x}` : x}%
         </text>
       ))}
       <path d={path} fill="none" className="stroke-foreground" strokeWidth={1.5} />
+      {r.risk !== null && Number.isFinite(marks[0]?.x) && <circle cx={xs(s.shocks[r.main] ?? 0)} cy={ys(r.risk)} r={3} className="fill-accent" />}
       {marks.map((m, i) => (
         <g key={m.label}>
           <line x1={xs(m.x)} x2={xs(m.x)} y1={pad.t} y2={H - pad.b} className={m.cls} strokeDasharray={m.label === "SCENARIO" ? undefined : "2 3"} />
@@ -94,7 +98,7 @@ export function MnavLab({ data }: { data: MnavData }) {
   const [change, setChange] = useState<Record<string, number | null>>(() => Object.fromEntries(Object.entries(data.prices).map(([k, v]) => [k, v.change_24h])));
   const [liveAt, setLiveAt] = useState<string | null>(null);
   const [shocks, setShocks] = useState<Record<string, number>>({});
-  const [beta, setBeta] = useState(0);
+  const [beta, setBeta] = useState(1);
   const [coin, setCoin] = useState("all");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: "nav", desc: true });
@@ -139,7 +143,7 @@ export function MnavLab({ data }: { data: MnavData }) {
     if (!ready) return; // do not overwrite a shared link before it has been read
     const q = new URLSearchParams();
     for (const c of COINS) if (shocks[c]) q.set(coinLabel(c).toLowerCase(), String(shocks[c]));
-    if (beta) q.set("beta", String(beta));
+    if (beta !== 1) q.set("beta", String(beta));
     if (coin !== "all") q.set("coin", coin);
     if (sel) q.set("sel", sel);
     const s = q.toString();
@@ -160,6 +164,8 @@ export function MnavLab({ data }: { data: MnavData }) {
           return x.c.name;
         case "nav":
           return x.r.nav;
+        case "risk":
+          return x.r.risk;
         case "pnlPct":
           return x.r.pnlPct;
         case "mnav":
@@ -201,9 +207,9 @@ export function MnavLab({ data }: { data: MnavData }) {
   const sortBy = (key: SortKey) => setSort((s) => ({ key, desc: s.key === key ? !s.desc : key !== "name" }));
 
   const exportCsv = useCallback(() => {
-    const head = ["company", "symbol", "country", "main_coin", "holdings", "avg_cost_usd", "nav_now_usd", "nav_scenario_usd", "pnl_scenario_usd", "mnav_now", "mnav_scenario", "break_even_price", "mnav_1_price"];
+    const head = ["company", "symbol", "country", "main_coin", "holdings", "avg_cost_usd", "nav_now_usd", "nav_scenario_usd", "pnl_scenario_usd", "mnav_now", "mnav_scenario", "break_even_price", "mnav_1_price", "risk_score"];
     const lines = rows.map(({ c, r }) =>
-      [c.name, c.symbol, c.country, coinLabel(r.main), r.mainAmount, c.holdings.find((h) => h.coin === r.main)?.avg_cost_usd ?? "", r.navNow.toFixed(0), r.nav.toFixed(0), r.pnl?.toFixed(0) ?? "", r.mnavNow?.toFixed(3) ?? "", r.mnav?.toFixed(3) ?? "", r.breakEven?.toFixed(2) ?? "", r.mnavOneAt?.toFixed(2) ?? ""]
+      [c.name, c.symbol, c.country, coinLabel(r.main), r.mainAmount, c.holdings.find((h) => h.coin === r.main)?.avg_cost_usd ?? "", r.navNow.toFixed(0), r.nav.toFixed(0), r.pnl?.toFixed(0) ?? "", r.mnavNow?.toFixed(3) ?? "", r.mnav?.toFixed(3) ?? "", r.breakEven?.toFixed(2) ?? "", r.mnavOneAt?.toFixed(2) ?? "", r.risk ?? ""]
         .map((v) => `"${String(v).replace(/"/g, '""')}"`)
         .join(","),
     );
@@ -357,6 +363,7 @@ export function MnavLab({ data }: { data: MnavData }) {
                 </Sort>
                 <th className={`${th} text-right`}>Holdings</th>
                 <Sort k="nav">Value</Sort>
+                <Sort k="risk">Risk</Sort>
                 <Sort k="pnlPct">P&amp;L</Sort>
                 <Sort k="mnav">mNAV</Sort>
                 <Sort k="breakEven">To cost</Sort>
@@ -384,6 +391,9 @@ export function MnavLab({ data }: { data: MnavData }) {
                       {f.sol(r.mainAmount)} <span className="text-muted-foreground">{coinLabel(r.main)}</span>
                     </td>
                     <td className={tdNum}>{f.usd(r.nav)}</td>
+                    <td className={tdNum}>
+                      <Risk score={r.risk} partial={r.riskParts.cost === null || r.riskParts.valuation === null} />
+                    </td>
                     <td className={`${tdNum} ${tone(r.pnlPct)}`}>{f.pct(r.pnlPct, { signed: true, decimals: 0 })}</td>
                     <td className={`${tdNum} ${mnavTone(r.mnav)}`}>{f.ratio(r.mnav)}</td>
                     <td className={`${tdNum} ${toCost === null ? "" : toCost > 0 ? "text-negative" : "text-muted-foreground"}`}>{f.pct(toCost, { signed: true, decimals: 0 })}</td>
@@ -395,7 +405,7 @@ export function MnavLab({ data }: { data: MnavData }) {
           </table>
         </div>
         <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
-          To cost: how far the main coin can move before holdings are worth what was paid. To mNAV 1: how far it can move before the company is valued at its crypto, share
+          {RISK_NOTE} To cost: how far the main coin can move before holdings are worth what was paid. To mNAV 1: how far it can move before the company is valued at its crypto, share
           price unchanged. Red means that line is already crossed.
         </p>
       </Panel>
@@ -408,6 +418,15 @@ export function MnavLab({ data }: { data: MnavData }) {
               { l: "In scenario", v: f.ratio(selected.r.mnav), cls: mnavTone(selected.r.mnav) },
               { l: `Cost per ${coinLabel(selected.r.main)}`, v: f.usd(selected.r.breakEven, "detailed") },
               { l: "mNAV 1 at", v: f.usd(selected.r.mnavOneAt, "detailed") },
+              {
+                l: "Risk score",
+                v: selected.r.risk === null ? "--" : `${selected.r.risk} ${riskLevel(selected.r.risk)}`,
+                cls: selected.r.risk === null ? "" : selected.r.risk >= 67 ? "text-negative" : selected.r.risk >= 34 ? "text-accent" : "text-positive",
+              },
+              {
+                l: "From cost / valuation",
+                v: [selected.r.riskParts.cost, selected.r.riskParts.valuation].map((x) => (x === null ? "--" : Math.round(x * 100))).join(" / "),
+              },
               { l: "Holdings value", v: f.usd(selected.r.nav) },
               { l: "Unrealized P&L", v: f.usd(selected.r.pnl), cls: tone(selected.r.pnl) },
             ].map((k, i) => (
@@ -418,7 +437,7 @@ export function MnavLab({ data }: { data: MnavData }) {
             ))}
           </dl>
           <div className="px-2 py-2">
-            <p className="px-1 pb-1 text-[10px] tracking-[0.14em] text-muted-foreground">mNAV AS {coinLabel(selected.r.main)} MOVES</p>
+            <p className="px-1 pb-1 text-[10px] tracking-[0.14em] text-muted-foreground">RISK AS {coinLabel(selected.r.main)} MOVES</p>
             <Curve c={selected.c} base={base} live={live} s={scenario} />
           </div>
           {selected.c.page ? (
