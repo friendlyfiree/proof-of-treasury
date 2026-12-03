@@ -5,7 +5,7 @@ import { type ChainRow, chainRows, read } from "@/lib/data";
 import * as f from "@/lib/format";
 import { coinLabel } from "@/lib/mnav";
 
-const EXPLORER: Record<string, (a: string) => string> = {
+export const EXPLORER: Record<string, (a: string) => string> = {
   bitcoin: (a) => `https://mempool.space/address/${a}`,
   ethereum: (a) => `https://etherscan.io/address/${a}`,
   "worldcoin-wld": (a) => `https://etherscan.io/address/${a}`,
@@ -14,7 +14,7 @@ const EXPLORER: Record<string, (a: string) => string> = {
   hyperliquid: (a) => `https://hypurrscan.io/address/${a}`,
   rain: (a) => `https://arbiscan.io/address/${a}`,
 };
-const WHERE: Record<string, string> = {
+export const WHERE: Record<string, string> = {
   bitcoin: "Confirmed BTC balances on Bitcoin.",
   ethereum: "ETH, stETH, wstETH and WETH on Ethereum. ETH staked on the beacon chain is not read yet.",
   "worldcoin-wld": "WLD on Ethereum, Optimism and World Chain.",
