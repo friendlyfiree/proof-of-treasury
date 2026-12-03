@@ -7,13 +7,13 @@ import * as f from "@/lib/format";
 import { coinLabel } from "@/lib/mnav";
 import type { ProofMap as Map, ProofTile } from "@/lib/proof-map";
 
-type Tone = { box: string; text: string; fill: string; label: string };
+type Tone = { box: string; text: string; fill: string; swatch: string; label: string };
 const TONE = {
-  verified: { box: "border-verified/50", text: "text-verified", fill: "bg-verified/20 border-verified/70", label: "Verified, 98%+ of the disclosed figure" },
-  partial: { box: "border-partial/50", text: "text-partial", fill: "bg-partial/20 border-partial/70", label: "Partly verified" },
-  above: { box: "border-link/50", text: "text-link", fill: "bg-link/20 border-link/70", label: "More on-chain than disclosed" },
-  none: { box: "border-border-strong bg-none-bg", text: "text-foreground", fill: "", label: "No disclosed figure yet" },
-  government: { box: "border-dashed border-muted-foreground/45 bg-muted/40", text: "text-foreground", fill: "", label: "Government custody" },
+  verified: { box: "border-verified/50", text: "text-verified", fill: "verified", swatch: "bg-verified/30", label: "Verified, 98%+ of the disclosed figure" },
+  partial: { box: "border-partial/50", text: "text-partial", fill: "partial", swatch: "bg-partial/30", label: "Partly verified" },
+  above: { box: "border-link/50", text: "text-link", fill: "link", swatch: "bg-link/30", label: "More on-chain than disclosed" },
+  none: { box: "border-border-strong bg-none-bg", text: "text-foreground", fill: "", swatch: "", label: "No disclosed figure yet" },
+  government: { box: "border-dashed border-muted-foreground/45 bg-muted/40", text: "text-foreground", fill: "", swatch: "", label: "Government custody" },
 } satisfies Record<string, Tone>;
 
 function tone(t: ProofTile): Tone {
@@ -54,7 +54,8 @@ export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time
               <span className={`relative flex h-full w-full flex-col overflow-hidden border bg-background/70 px-2 py-1.5 transition-[filter] group-hover:brightness-150 group-focus-visible:ring-2 group-focus-visible:ring-ring ${tn.box}`}>
                 {t.coverage !== null && tn.fill ? (
                   <span
-                    className={`pm-fill absolute inset-x-0 bottom-0 border-t ${tn.fill}`}
+                    data-tone={tn.fill}
+                    className="pm-fill absolute inset-x-0 bottom-0"
                     style={{ height: `${Math.min(t.coverage, 1) * 100}%`, "--i": i } as CSSProperties}
                     aria-hidden="true"
                   />
@@ -86,7 +87,7 @@ export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time
       <figcaption className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] tracking-wider text-muted-foreground uppercase">
         {(["verified", "partial", "above", "none", "government"] as const).map((k) => (
           <span key={k} className="flex items-center gap-1.5">
-            <span className={`size-2.5 border ${TONE[k].box} ${TONE[k].fill.split(" ")[0] ?? ""}`} aria-hidden="true" />
+            <span className={`size-2.5 border ${TONE[k].box} ${TONE[k].swatch}`} aria-hidden="true" />
             {TONE[k].label}
           </span>
         ))}

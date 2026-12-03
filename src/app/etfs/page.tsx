@@ -10,9 +10,9 @@ import { CoverageBadge, CoverageBar, ExtLink, Sol, coverageLevel } from "@/compo
 import { type Row, insights, rows, solPrice, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 
-const th = "h-7 px-3 text-left text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
+const th = "h-7 px-2.5 text-left text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
-const td = "px-3 py-1.5 align-middle whitespace-nowrap";
+const td = "px-2.5 py-1.5 align-middle whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
 const tr = "border-t border-border transition-colors hover:bg-muted/60";
 
@@ -22,7 +22,7 @@ function Name({ r }: { r: Row }) {
       <Link href={`/entity/${r.id}`} className="group flex items-center gap-2.5">
         <Logo src={rowLogo(r)} name={r.name} size={16} />
         <span className="w-12 shrink-0 font-semibold text-accent">{r.ticker ?? "--"}</span>
-        <span className="max-w-[260px] truncate text-foreground group-hover:underline">{r.name}</span>
+        <span className="max-w-[120px] truncate text-foreground group-hover:underline 2xl:max-w-[260px]" title={r.name}>{r.name}</span>
       </Link>
     </td>
   );
@@ -30,7 +30,7 @@ function Name({ r }: { r: Row }) {
 
 function AsOf({ r }: { r: Row }) {
   if (!r.disclosed) return <td className={`${td} text-dim`}>--</td>;
-  const d = f.day(r.disclosed.as_of).toUpperCase();
+  const d = f.day(r.disclosed.as_of).replace(/ \d{4}$/, "").toUpperCase();
   return <td className={`${td} text-muted-foreground`}>{r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{d}</ExtLink> : d}</td>;
 }
 
@@ -120,7 +120,7 @@ export default function Etfs() {
                   </td>
                   <td className={tdNum}>{f.pct(r.staked_share, { decimals: 0 })}</td>
                   <td className={td}>
-                    <CoverageBadge coverage={r.coverage} />
+                    <CoverageBadge coverage={r.coverage} short />
                   </td>
                 </tr>
               ))}
@@ -130,7 +130,7 @@ export default function Etfs() {
       </Panel>
 
       <div className="grid gap-3 xl:col-span-4">
-        <Panel code="CUST" title="Custody concentration" meta="Keys controlling each fund" i={2}>
+        <Panel code="CUST" title="Custody concentration" meta="Keys per fund" i={2}>
           <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
             <thead>
@@ -148,7 +148,7 @@ export default function Etfs() {
                     <Link href={`/entity/${c.id}`} className="font-semibold text-accent hover:underline">
                       {c.ticker ?? c.name}
                     </Link>
-                    {c.ticker ? <span className="ml-1.5 text-[11px] text-muted-foreground">{f.shortName(c.name, "etf")}</span> : null}
+                    {c.ticker ? <span className="ml-1.5 hidden text-[11px] text-muted-foreground min-[1340px]:inline">{f.shortName(c.name, "etf")}</span> : null}
                   </td>
                   <td className={tdNum}>{c.controlling_keys}</td>
                   <td className={tdNum}>{f.pct(c.largest_key_share, { decimals: 0 })}</td>

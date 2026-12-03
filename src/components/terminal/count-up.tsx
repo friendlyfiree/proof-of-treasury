@@ -22,7 +22,8 @@ export function CountUp({ to, format, ms = 1200, afterBoot = false }: { to: numb
   const [pending, setPending] = useState(true);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // reduced motion, or the script arrived late and the CSS fallback already shows the final value
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || performance.now() > 1400) {
       setPending(false);
       return;
     }

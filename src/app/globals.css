@@ -152,6 +152,15 @@ summary:focus-visible {
 }
 .pm-tile { animation: tile-in 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 30ms + 120ms); }
 @keyframes fill-in { from { transform: scaleY(0); } }
+/* Filled like a gauge: bright level line, color fading toward the bottom, so a big partly verified tile reads as a level, not a block */
+.pm-fill {
+  --c: var(--partial);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--c) 24%, transparent), color-mix(in srgb, var(--c) 9%, transparent) 45%, color-mix(in srgb, var(--c) 3%, transparent));
+  border-top: 1px solid var(--c);
+  box-shadow: 0 -6px 14px -10px var(--c);
+}
+.pm-fill[data-tone="verified"] { --c: var(--verified); }
+.pm-fill[data-tone="link"] { --c: var(--link); }
 .pm-fill { transform-origin: bottom; animation: fill-in 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 30ms + 500ms); }
 [data-moved] .pm-dot { display: block; background: var(--positive); }
 [data-moved="OUT"] .pm-dot { background: var(--negative); }
@@ -176,4 +185,6 @@ summary:focus-visible {
 }
 
 /* counters render the final value for no-JS, and stay hidden with JS until they start counting */
-html[data-js] [data-countup="pending"] { visibility: hidden; }
+/* Hidden until the count starts; shown anyway after 1.5 s if the page script is slow, so the headline never stays blank */
+html[data-js] [data-countup="pending"] { visibility: hidden; animation: countup-show 0s linear 1.5s forwards; }
+@keyframes countup-show { to { visibility: visible; } }

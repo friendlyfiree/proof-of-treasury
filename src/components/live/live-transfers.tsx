@@ -16,7 +16,7 @@ const FILTERS: { k: Filter; label: string }[] = [
   { k: "government", label: "Governments" },
 ];
 const CHAIN: Record<Transfer["chain"], string> = { solana: "Solana", bitcoin: "Bitcoin", ethereum: "Ethereum", arbitrum: "Arbitrum", avalanche: "Avalanche" };
-const PAGE = 20;
+const PAGE = 10;
 const WEEK = 7 * 86_400_000;
 
 function ago(ms: number): string {
