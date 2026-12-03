@@ -12,6 +12,8 @@
     "fetch:coingecko": "node pipeline/fetch-coingecko.ts",
     "fetch:etfs": "node pipeline/fetch-etfs.ts",
     "fetch:onchain": "node pipeline/fetch-onchain.ts",
+    "check:periods": "node pipeline/check-periods.ts",
+    "refresh": "npm run check:registry && npm run fetch:coingecko && npm run fetch:etfs && npm run fetch:onchain && npm run check:periods",
     "check:registry": "node pipeline/check-registry.ts",
     "typecheck": "tsc --noEmit"
   },

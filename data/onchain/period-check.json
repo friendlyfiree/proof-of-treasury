@@ -1,0 +1,90 @@
+{
+  "note": "Change in disclosed holdings between two disclosures vs change in the on-chain total over the same period. Needs an on-chain snapshot within 2 days after each disclosure, so it fills in as daily snapshots accumulate.",
+  "max_lag_days": 2,
+  "entities": [
+    {
+      "entity_id": "21shares-asol",
+      "disclosure_source": "data/etf/history/ASOL.json",
+      "disclosures": 1,
+      "onchain_snapshots": 1,
+      "periods": []
+    },
+    {
+      "entity_id": "21shares-tsol",
+      "disclosure_source": "data/etf/history/TSOL.json",
+      "disclosures": 1,
+      "onchain_snapshots": 1,
+      "periods": []
+    },
+    {
+      "entity_id": "3iq-solq",
+      "disclosure_source": "data/etf/history/SOLQ.json",
+      "disclosures": 0,
+      "onchain_snapshots": 1,
+      "periods": []
+    },
+    {
+      "entity_id": "bitwise-bsol-eu",
+      "disclosure_source": "",
+      "disclosures": 0,
+      "onchain_snapshots": 1,
+      "periods": []
+    },
+    {
+      "entity_id": "bitwise-esol",
+      "disclosure_source": "",
+      "disclosures": 0,
+      "onchain_snapshots": 1,
+      "periods": []
+    },
+    {
+      "entity_id": "franklin-soez",
+      "disclosure_source": "data/etf/history/SOEZ.json",
+      "disclosures": 1,
+      "onchain_snapshots": 1,
+      "periods": []
+    },
+    {
+      "entity_id": "grayscale-gsol",
+      "disclosure_source": "data/etf/history/GSOL.json",
+      "disclosures": 1,
+      "onchain_snapshots": 1,
+      "periods": []
+    },
+    {
+      "entity_id": "hashdex-nciq",
+      "disclosure_source": "",
+      "disclosures": 0,
+      "onchain_snapshots": 1,
+      "periods": []
+    },
+    {
+      "entity_id": "invesco-qsol",
+      "disclosure_source": "data/etf/history/QSOL.json",
+      "disclosures": 0,
+      "onchain_snapshots": 1,
+      "periods": []
+    },
+    {
+      "entity_id": "morgan-stanley-msol",
+      "disclosure_source": "data/etf/history/MSOL.json",
+      "disclosures": 1,
+      "onchain_snapshots": 1,
+      "periods": []
+    },
+    {
+      "entity_id": "purpose-soll",
+      "disclosure_source": "data/etf/history/SOLL.json",
+      "disclosures": 0,
+      "onchain_snapshots": 1,
+      "periods": []
+    },
+    {
+      "entity_id": "virtune",
+      "disclosure_source": "",
+      "disclosures": 0,
+      "onchain_snapshots": 1,
+      "periods": []
+    }
+  ]
+}

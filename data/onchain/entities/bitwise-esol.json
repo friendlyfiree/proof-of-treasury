@@ -2,7 +2,7 @@
   "entity_id": "bitwise-esol",
   "name": "Bitwise Physical Solana ETP",
   "slot": 476874532,
-  "fetched_at": "2026-12-03T06:44:32.196Z",
+  "fetched_at": "2026-12-03T06:47:33.635Z",
   "address_kinds": {
     "wallet": 2,
     "stake_account": 2
@@ -10,6 +10,8 @@
   "totals": {
     "wallet_sol": 0.0996,
     "stake_sol": 143773.4294,
+    "lst_sol": 0,
+    "lst_unvalued": [],
     "total_sol": 143773.529,
     "active_stake_sol": 0,
     "staked_share": 0,
@@ -75,5 +77,7 @@
       "found_via": "registry",
       "sol": 0.05
     }
-  ]
+  ],
+  "lst_holdings": [],
+  "lst_valuation": null
 }

@@ -2,7 +2,7 @@
   "entity_id": "purpose-soll",
   "name": "Purpose Solana ETF",
   "slot": 476874532,
-  "fetched_at": "2026-12-03T06:44:32.196Z",
+  "fetched_at": "2026-12-03T06:47:33.635Z",
   "address_kinds": {
     "stake_account": 9,
     "wallet": 11
@@ -10,6 +10,8 @@
   "totals": {
     "wallet_sol": 6553.0903,
     "stake_sol": 264998.9625,
+    "lst_sol": 0,
+    "lst_unvalued": [],
     "total_sol": 271552.0528,
     "active_stake_sol": 225729.6214,
     "staked_share": 0.8313,
@@ -283,5 +285,7 @@
       "found_via": "registry",
       "sol": 12350.504
     }
-  ]
+  ],
+  "lst_holdings": [],
+  "lst_valuation": null
 }

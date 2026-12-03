@@ -2,13 +2,15 @@
   "entity_id": "21shares-asol",
   "name": "21Shares Solana Staking ETP",
   "slot": 476874532,
-  "fetched_at": "2026-12-03T06:44:32.196Z",
+  "fetched_at": "2026-12-03T06:47:33.635Z",
   "address_kinds": {
     "stake_account": 71
   },
   "totals": {
     "wallet_sol": 0,
     "stake_sol": 4468209.5094,
+    "lst_sol": 0,
+    "lst_unvalued": [],
     "total_sol": 4468209.5094,
     "active_stake_sol": 4423052.2177,
     "staked_share": 0.9899,
@@ -1466,5 +1468,7 @@
       "found_via": "registry",
       "sol": 0.05
     }
-  ]
+  ],
+  "lst_holdings": [],
+  "lst_valuation": null
 }

@@ -2,7 +2,7 @@
   "entity_id": "grayscale-gsol",
   "name": "Grayscale Solana Staking ETF",
   "slot": 476874532,
-  "fetched_at": "2026-12-03T06:44:32.196Z",
+  "fetched_at": "2026-12-03T06:47:33.635Z",
   "address_kinds": {
     "stake_account": 13,
     "wallet": 10
@@ -10,6 +10,8 @@
   "totals": {
     "wallet_sol": 0.4998,
     "stake_sol": 378312.3811,
+    "lst_sol": 0,
+    "lst_unvalued": [],
     "total_sol": 378312.881,
     "active_stake_sol": 378216.7496,
     "staked_share": 0.9997,
@@ -365,5 +367,7 @@
       "found_via": "registry",
       "sol": 0.05
     }
-  ]
+  ],
+  "lst_holdings": [],
+  "lst_valuation": null
 }

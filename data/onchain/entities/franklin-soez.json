@@ -2,7 +2,7 @@
   "entity_id": "franklin-soez",
   "name": "Franklin Solana ETF",
   "slot": 476874532,
-  "fetched_at": "2026-12-03T06:44:32.196Z",
+  "fetched_at": "2026-12-03T06:47:33.635Z",
   "address_kinds": {
     "stake_account": 14,
     "wallet": 15,
@@ -11,6 +11,8 @@
   "totals": {
     "wallet_sol": 1.3691,
     "stake_sol": 138240.1122,
+    "lst_sol": 0,
+    "lst_unvalued": [],
     "total_sol": 138241.4814,
     "active_stake_sol": 138216.8632,
     "staked_share": 0.9998,
@@ -424,5 +426,7 @@
       "found_via": "registry",
       "sol": 0.05
     }
-  ]
+  ],
+  "lst_holdings": [],
+  "lst_valuation": null
 }
