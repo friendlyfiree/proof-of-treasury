@@ -1,0 +1,983 @@
+{
+  "entity_id": "avax-one",
+  "name": "AVAX One",
+  "kind": "treasury_company",
+  "ticker": "AVX",
+  "chain": "evm",
+  "coins": [
+    "avalanche-2"
+  ],
+  "coingecko_entity_id": "avax-one",
+  "disclosure": {
+    "source": "coingecko",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "0x012b92232dbaf20F3757859A55BFbc30fBcAa60F",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x17BC90cbaBce92270c40b07e0831DFC2141EBc7b",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x1EafcEC4C50E55340292837eF8610d063dc8ae08",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x5ae7412e090277AA8454392Adb3A6873936CB277",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x5b1D680F96Bbd29fD2829FFA7B092D27334Dc754",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x6aC3641b5e689020474624802902C45aE54E396C",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x8EE64c38B49Cac3759ba5E17f9fDD39446cC3357",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x96DB212427Df84F063ecED34D5031817885447EC",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x970d26646dec01908A4EbFA1ca449bb3CfdA121e",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x99de4Fd3731F84e6051Dc481a5F1cae980cA5C5F",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x9dE6Ba075BB844cb97E791CBb63F5376a576997B",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xb1C4BF95B39a70B0173c1540C294184d8819970a",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xd10ab3Ca731b4A1521209AB9caa6294969b442E6",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xDB29ee7a1c0Aa196e06Cb8D8Ca2796373287f270",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xe3402612C34B2a1c58aFA9bfe23fa2F93e94A9ec",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xEB8793E85C863A7Da1390b863E66F820Ae27Fa63",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x0214fb92594C9f51d92Fc0ebC44E6917A6127740",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x0359FB71e8E71063Eec52E0036F538Bc95a16313",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x113fA347a0d926eC5774e449c497a474bc89fddd",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x1928A631fF2e7D8041E5E9718a87D35939032C39",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x24708fC3572616Ef61629d3F15982c396c23F853",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x27D3CF6c08994a8B2ef17Eb218CD2817D6A8CB5c",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x2f9DD3cD348D2952Aa8C349C278D236ef898e908",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x325a966C5D714A37cb86224E9b2F87F58C2B3096",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x34f70eE1fB3BfBd7Fb234f14DA64FBDCbE254bf2",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x35754790bF50112C338613634E694fDa5322068B",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x378Be3AEA5Bb86E328C84C4cF2e46ff20bBA5625",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x38D23672aF6ce556d617a455DBE962634D39b3B1",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x40989Deb8bFb044D6b1Efcfaa046fdC43A9443F4",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x413FA1C084bB009f05405989B5675BA7829f8f72",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x456F9C911a6017bC011d7A5c930e12fe7EEbCAa1",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x4843599a5310afd021b8c67e8AC1E6a75FfD9b9d",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x50b75E7684281Ff407D47A4Cc873796E6FBCa0Dd",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x524991a8074FCfD7DC237aa93044AD61F934a4b4",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x5f0F16Fcfb0696c98c59106198275C8fC583528c",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x68820F2C85C9DB3853ef588fC45A6Ccd565d3dEf",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x6fcF5873416F9A0c6A3760298Be3214c4Be7Ea55",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x7276CB61F2CE111C1934a7EFD08659AbA82F187c",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x786A7C978451e5F4b71b3585563e2EC31326c174",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x7d3b1f4e9DC8b6f35D1F27fe66c228c629b9967D",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x8893Bf1946703Dc6d0e9eaf10b1244f2252A5d87",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x8962A93Ea548894cd5893666CF07d2F38C480408",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x8a4102c388Bb67C7E179B78ed6E3216eb2684c13",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x8e35903f212A608B4C5159Aed6B7209779927d94",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x94026c9Ce94CC25067a252453f2A3f01d303d3Ee",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x956935209FdD2FEEfd5eD810f3A7A58B99839a23",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x9758F9Ff0b1fE530604662991b45fb5a95b717c7",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x9819A1b21E5263fa5aBdE75fe0846E708A330053",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x9ee5e8fB2434daC611692aC4e17F1f363bBe00eE",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x9f848c50B9eE8d41184B7a3cB83b651CD24476F1",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xA436b87F9348CCF5574bd302FD28dA34DfD0Cdb4",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xA90885FF9b9B20eF49487e941d4b46FA567E45E3",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xb35c62c921F2c4Dd4396E74142fE055249686748",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xbEd8F8A09f60b005089fBD7bA7D155A1c1bF84d9",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xC5f9AD96B9583970711F701D99E448a626b17A17",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xd50B1Bf1fF33e3c296Ffc5d0A22ADcB02De402b0",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xD865d23132f4465f481073F112F16A600d639d87",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xdAa1408913EDC328eAC07F799d62d81C4D68ea11",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xdc071d378aB2A6536772FD38053A5cCAB931b2Bf",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xe98bc0003a07A8E89e1b5786F94b642feDA75f01",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xeD9B72B1598592D6082bC3727b956e35fe0AdB77",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xEDe4D02E707E6cCcD57043A98AeCEd1F091f75A4",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xefBF376d404cf56723e83833df0829a4b9d42B15",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xf2614B91f6988c6F9914050dA270814806ea5ed4",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xf2b8D1534B19d6397ace4711e087643DCb280374",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xf6d39D69c1a5Ad4Eed3396030E63f19c6aFd3046",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xf8adCd7767c6Aa5a3478eF37A1aA79F3F826BFe3",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xFbbB39fEC94DB8EBD5E4383Fbe72bD02ea73906E",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xFD2E158c11955a8147D28862D07EaE3C743D4Db4",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to AVAX One by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}

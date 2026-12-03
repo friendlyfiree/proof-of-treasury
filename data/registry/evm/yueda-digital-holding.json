@@ -1,0 +1,87 @@
+{
+  "entity_id": "yueda-digital-holding",
+  "name": "Yueda Digital Holding",
+  "kind": "treasury_company",
+  "ticker": "YDKG",
+  "chain": "evm",
+  "coins": [
+    "ethereum"
+  ],
+  "coingecko_entity_id": "yueda-digital-holding",
+  "disclosure": {
+    "source": "coingecko",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "0x15A8472cc9eFD2Add0d69cf43FDa7978070d1673",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Yueda Digital Holding by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x47506C86c83a16a8f0C8530fff4A629C8cAe3099",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Yueda Digital Holding by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xD0491320c1d5894ea23DC2102C72B7cdfDfF54B4",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Yueda Digital Holding by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xd40643A5c3f2c1AbF8936915E54e4E26E28c7290",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Yueda Digital Holding by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xfA6aF69Ea1F0172314aBc152eCc0238c58ad7416",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Yueda Digital Holding by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}

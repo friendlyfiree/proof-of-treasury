@@ -1,0 +1,98 @@
+{
+  "entity_id": "coinshares-bitc",
+  "name": "CoinShares Physical Bitcoin",
+  "kind": "etf",
+  "ticker": "BITC",
+  "chain": "bitcoin",
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "3Ax76kUSvsPB3Yk4HdAvVErZ3yaH4TM5Xd",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to CoinShares Physical Bitcoin by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "3GdKseQ2SXYc6KmW8D73UUEWod12oQ9F7a",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to CoinShares Physical Bitcoin by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "bc1q0dfgg0phamhxyntrenylv98epwn69fq9mwmaz0",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to CoinShares Physical Bitcoin by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "bc1q7ramrn7krmgl8ja8vjm9g25a5t98l6kfyqgewe",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to CoinShares Physical Bitcoin by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "bc1q8zahckk73g4qlxmp75e8axm3r22wj25a4pufa4",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to CoinShares Physical Bitcoin by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to CoinShares Physical Bitcoin by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}

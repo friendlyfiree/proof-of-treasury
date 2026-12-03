@@ -1,10 +1,10 @@
-// Validates every file in data/registry/entities/ (Solana) and data/registry/btc/ (Bitcoin)
+// Validates every file in data/registry/entities/ (Solana), btc/ (Bitcoin) and evm/ (EVM chains)
 // and flags wallets claimed by more than one entity.
 import { existsSync, readdirSync } from "node:fs";
 import { readJson } from "./lib/io.ts";
 import { type RegistryEntity, validateEntity } from "./lib/registry.ts";
 
-const DIRS = ["data/registry/entities", "data/registry/btc"];
+const DIRS = ["data/registry/entities", "data/registry/btc", "data/registry/evm"];
 const files = DIRS.flatMap((d) => (existsSync(d) ? readdirSync(d).filter((f) => f.endsWith(".json")).map((f) => `${d}/${f}`) : []));
 const problems: string[] = [];
 const owners = new Map<string, string[]>();

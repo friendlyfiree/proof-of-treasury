@@ -1,0 +1,59 @@
+{
+  "entity_id": "bitwise-bitw",
+  "name": "Bitwise 10 Crypto Index ETF",
+  "kind": "etf",
+  "ticker": "BITW",
+  "chain": "evm",
+  "coins": [
+    "ethereum"
+  ],
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "0x3876cdDB1575bF9D4071D921dF8f5437889FAE23",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise 10 Crypto Index ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x6195aa5017b72a9d5b03E602e377aeaC12a24Cbc",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise 10 Crypto Index ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x8cEB3A194731a9F9E592E093398Afc430E825F3A",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise 10 Crypto Index ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}

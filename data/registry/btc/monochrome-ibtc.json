@@ -1,0 +1,28 @@
+{
+  "entity_id": "monochrome-ibtc",
+  "name": "Monochrome Bitcoin ETF",
+  "kind": "etf",
+  "ticker": "IBTC",
+  "chain": "bitcoin",
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "37UswEdhZuHDyknPN9FfH73qkZNR2cqnso",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Monochrome Bitcoin ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}
