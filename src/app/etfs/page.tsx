@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BtcHoldings } from "@/components/btc/btc-holdings";
+import { ChainHoldings } from "@/components/chain/chain-holdings";
 import { Boot } from "@/components/terminal/boot";
 import { CountUp } from "@/components/terminal/count-up";
 import { Kpi, Panel } from "@/components/terminal/panel";
@@ -180,7 +180,7 @@ export default function Etfs() {
         </Panel>
       </div>
       <div className="xl:col-span-12">
-        <BtcHoldings kind="etf" i={4} />
+        <ChainHoldings kind="etf" i={4} />
       </div>
     </div>
   );

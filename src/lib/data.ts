@@ -750,3 +750,41 @@ export type BtcData = { fetched_at: string; block_height: number; entities: BtcE
 export function btcData(): BtcData | null {
   return read<BtcData>("onchain/btc.json");
 }
+
+// ---------- Other chains (Bitcoin and EVM) ----------
+
+export type ChainRow = {
+  key: string;
+  id: string;
+  name: string;
+  kind: "etf" | "treasury_company";
+  ticker: string | null;
+  coin: string;
+  onchain: number;
+  disclosed: { amount: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null } | null;
+  coverage: number | null;
+  addresses: { address: string; amount: number }[];
+};
+type EvmFile = { fetched_at: string; entities: Omit<ChainRow, "key">[] };
+
+/** Every entity and coin checked on Bitcoin or an EVM chain, in one shape. */
+export function chainRows(): { rows: ChainRow[]; btc_block: number | null; fetched_at: string | null } {
+  const btc = btcData();
+  const evm = read<EvmFile>("onchain/evm.json");
+  const rows: ChainRow[] = [
+    ...(btc?.entities ?? []).map((e) => ({
+      key: `${e.id}:bitcoin`,
+      id: e.id,
+      name: e.name,
+      kind: e.kind,
+      ticker: e.ticker,
+      coin: "bitcoin",
+      onchain: e.onchain_btc,
+      disclosed: e.disclosed ? { ...e.disclosed, amount: e.disclosed.btc } : null,
+      coverage: e.coverage,
+      addresses: e.addresses.map((a) => ({ address: a.address, amount: a.btc })),
+    })),
+    ...(evm?.entities ?? []).map((e) => ({ ...e, key: `${e.id}:${e.coin}` })),
+  ];
+  return { rows, btc_block: btc?.block_height ?? null, fetched_at: evm?.fetched_at ?? btc?.fetched_at ?? null };
+}

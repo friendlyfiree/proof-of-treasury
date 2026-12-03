@@ -55,9 +55,14 @@ In the site (built from 3 Dec):
 - **Your stake vs the funds.** For a signed-in wallet the profile reads its stake accounts on mainnet and shows which of its validators also hold stake from tracked ETFs and treasury companies.
 - The browser talks to Solana through `/api/rpc`, a small proxy that allows only the methods the wallet flow needs, so the Helius key never reaches the browser.
 
-## Beyond Solana: Bitcoin
+## Beyond Solana: Bitcoin and EVM chains
 
-The same check runs on Bitcoin for funds and companies whose BTC addresses our analyst has attributed (`data/registry/btc/`). `npm run fetch:btc` reads each address's confirmed balance through the public [mempool.space API](https://mempool.space/docs/api/rest) and compares the total with the disclosed figure: CoinGecko `/public_treasury` holdings for companies, the issuer's figure for ETFs where it is sourced. Results are in `data/onchain/btc.json`, with one point per day in `data/onchain/btc-history.json`.
+The same check runs on other chains for funds and companies whose addresses our analyst has attributed: `data/registry/btc/` for Bitcoin, `data/registry/evm/` for EVM chains (each entity lists the coins to read).
+
+- `npm run fetch:btc` reads confirmed balances through the public Esplora API ([mempool.space](https://mempool.space/docs/api/rest), blockstream.info as fallback).
+- `npm run fetch:evm` reads ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain and WLD on Ethereum, Optimism and World Chain through public RPC nodes, and HYPE (spot, staked and on HyperEVM) through the Hyperliquid API. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.
+
+Each total is compared with the disclosed figure: CoinGecko `/public_treasury` holdings for companies, the issuer's figure for ETFs where it is sourced (`data/etf/crosschain-manual.json`). Results are in `data/onchain/btc.json` and `data/onchain/evm.json`, with one point per day in the matching `-history.json` files.
 
 ## Setup
 

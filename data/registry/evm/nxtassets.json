@@ -1,0 +1,45 @@
+{
+  "entity_id": "nxtassets",
+  "name": "nxtAssets (all ETPs)",
+  "kind": "etf",
+  "ticker": null,
+  "chain": "evm",
+  "coins": [
+    "ethereum"
+  ],
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "0x2Ae4C9EB368389662b4B0Ce9b25bE9A38c00B50E",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to nxtAssets (all ETPs) by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xFB295c64D91F91596CaDDf0bBc58AeF36865038e",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to nxtAssets (all ETPs) by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}

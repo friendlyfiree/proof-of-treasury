@@ -1,0 +1,59 @@
+{
+  "entity_id": "xtrackers-xeth",
+  "name": "Xtrackers Galaxy Physical Ethereum ETC",
+  "kind": "etf",
+  "ticker": "XETH",
+  "chain": "evm",
+  "coins": [
+    "ethereum"
+  ],
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "0x5cb64FFeCeD08FFFC7AB8e280d0Fc389d1fA156F",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Xtrackers Galaxy Physical Ethereum ETC by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x7F1b1cB4c15d36B27F0a21079d4E577066BD7d69",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Xtrackers Galaxy Physical Ethereum ETC by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x8d7F141b771dC5251B6657434DdC5FDe7904Ae8e",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Xtrackers Galaxy Physical Ethereum ETC by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}

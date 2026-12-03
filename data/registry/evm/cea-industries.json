@@ -1,0 +1,45 @@
+{
+  "entity_id": "cea-industries",
+  "name": "BNB Standard Corporation (formerly CEA Industries)",
+  "kind": "treasury_company",
+  "ticker": "BNC",
+  "chain": "evm",
+  "coins": [
+    "binancecoin"
+  ],
+  "coingecko_entity_id": "cea-industries",
+  "disclosure": {
+    "source": "coingecko",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "0x523a03Cc01E887e5f0EA38Cb45fB4643F33899FF",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to BNB Standard Corporation (formerly CEA Industries) by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x99369aE9bf72886a45b47ccD3Fa20E3F1014a825",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to BNB Standard Corporation (formerly CEA Industries) by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}

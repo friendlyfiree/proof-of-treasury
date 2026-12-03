@@ -1,14 +1,14 @@
 // Bitcoin held by the ETFs and treasury companies in data/registry/btc/, read from the chain
-// through the public mempool.space API, next to what each one discloses. Writes data/onchain/btc.json
+// through the public Esplora API (mempool.space, blockstream.info as fallback), next to what each one discloses. Writes data/onchain/btc.json
 // and appends one point per day to data/onchain/btc-history.json.
 // Disclosed: CoinGecko /public_treasury holdings (from data/coingecko/mnav.json) for companies,
-// issuer figures copied by hand into data/etf/btc-manual.json for ETFs.
+// issuer figures copied by hand into data/etf/crosschain-manual.json ("<entity_id>:bitcoin") for ETFs.
 import { existsSync, readdirSync } from "node:fs";
 import { isoDay, readJson, writeJson } from "./lib/io.ts";
 import type { RegistryEntity } from "./lib/registry.ts";
 
 const DIR = "data/registry/btc";
-const API = "https://mempool.space/api";
+const APIS = ["https://mempool.space/api", "https://blockstream.info/api"];
 const OUT = "data/onchain/btc.json";
 const HISTORY = "data/onchain/btc-history.json";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -16,26 +16,32 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 type Stats = { funded_txo_sum: number; spent_txo_sum: number; tx_count: number };
 type Disclosed = { btc: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null };
 
+/** GET from the first Esplora host that answers; a host that fails is skipped for the rest of the run. */
+let host = 0;
 async function get<T>(path: string): Promise<T> {
   for (let attempt = 0; ; attempt++) {
-    const res = await fetch(`${API}${path}`, { headers: { "user-agent": "proof-of-treasury" } }).catch((err: Error) => err);
+    const res = await fetch(`${APIS[host]}${path}`, { headers: { "user-agent": "proof-of-treasury" }, signal: AbortSignal.timeout(15_000) }).catch((err: Error) => err);
     if (!(res instanceof Error) && res.ok) return (path.endsWith("/height") ? Number(await res.text()) : await res.json()) as T;
     const status = res instanceof Error ? 0 : res.status;
+    if (status === 0 && host < APIS.length - 1) {
+      host++; // host unreachable: switch for good
+      continue;
+    }
     if (attempt >= 4 || (status !== 0 && status !== 429 && status < 500)) throw new Error(res instanceof Error ? res.message : `HTTP ${status} for ${path}`);
     await sleep(2000 * (attempt + 1));
   }
 }
 
 const mnav = readJson<{ fetched_at: string; companies: { id: string; holdings: { coin: string; amount: number }[] }[] }>("data/coingecko/mnav.json");
-const manual = readJson<{ entries: Record<string, { btc: number; as_of: string; source_url: string }> }>("data/etf/btc-manual.json")?.entries ?? {};
+const manual = readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string }> }>("data/etf/crosschain-manual.json")?.entries ?? {};
 
 function disclosed(e: RegistryEntity): Disclosed | null {
   if (e.coingecko_entity_id) {
     const btc = mnav?.companies.find((c) => c.id === e.coingecko_entity_id)?.holdings.find((h) => h.coin === "bitcoin")?.amount;
     if (btc) return { btc, as_of: mnav!.fetched_at.slice(0, 10), source: "coingecko", source_url: null };
   }
-  const m = manual[e.entity_id];
-  return m ? { btc: m.btc, as_of: m.as_of, source: "issuer", source_url: m.source_url } : null;
+  const m = manual[`${e.entity_id}:bitcoin`];
+  return m ? { btc: m.amount, as_of: m.as_of, source: "issuer", source_url: m.source_url } : null;
 }
 
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];

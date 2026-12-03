@@ -1,0 +1,59 @@
+{
+  "entity_id": "globalx-eeth",
+  "name": "Global X 21Shares Ethereum ETF",
+  "kind": "etf",
+  "ticker": "EETH",
+  "chain": "evm",
+  "coins": [
+    "ethereum"
+  ],
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "0x0963D95ae1360AcC5d74FaC983B53760a6B886B8",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Global X 21Shares Ethereum ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0x7Ace13989a8b0b1AD84e22D6fF480E2A43BDD16F",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Global X 21Shares Ethereum ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "0xf7Eb579ece18Fce70150875AE3EA9439541E9268",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Global X 21Shares Ethereum ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}
