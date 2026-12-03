@@ -35,6 +35,9 @@ export const GOV_FLAGS: Record<string, string[]> = {
   finland: ["fi"],
   "agrasc-france": ["fr"],
   "operation-olympia": ["ch", "de"],
+  "german-government": ["de"],
+  germany: ["de"],
+  "roswell-new-mexico": ["us"],
 };
 
 export const flagKey = (codes: string[]) => `flag-${codes.join("-")}`;

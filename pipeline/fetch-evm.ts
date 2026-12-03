@@ -33,6 +33,7 @@ const TOKENS = {
   USDT: "0xdAC17F958D2ee523a2206206994597C13D831ec7",
   USDC: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
   RAIN_ARB: "0x25118290e6a5f4139381d072181157035864099d",
+  kHYPE: "0xfd739d4e423301ce9385c1fb8850539d657c296d",
 };
 
 type Call = { method: string; params: unknown[] };
@@ -60,8 +61,8 @@ async function rpcBatch(chain: string, calls: Call[], size = 20): Promise<(strin
 
 const units = (hex: string | null, decimals = 18) => (hex && hex !== "0x" ? Number(BigInt(hex)) / 10 ** decimals : 0);
 const balances = async (chain: string, addrs: string[], size?: number) => (await rpcBatch(chain, addrs.map((a) => ({ method: "eth_getBalance", params: [a, "latest"] })), size)).map((h) => units(h));
-const tokenBalances = async (chain: string, token: string, addrs: string[], decimals = 18) =>
-  (await rpcBatch(chain, addrs.map((a) => ({ method: "eth_call", params: [{ to: token, data: `0x70a08231${a.slice(2).toLowerCase().padStart(64, "0")}` }, "latest"] })))).map((h) => units(h, decimals));
+const tokenBalances = async (chain: string, token: string, addrs: string[], decimals = 18, size?: number) =>
+  (await rpcBatch(chain, addrs.map((a) => ({ method: "eth_call", params: [{ to: token, data: `0x70a08231${a.slice(2).toLowerCase().padStart(64, "0")}` }, "latest"] })), size)).map((h) => units(h, decimals));
 
 async function hyperliquid(user: string): Promise<number> {
   const info = async (type: string) =>
@@ -98,7 +99,8 @@ async function read(coin: string, addrs: string[]): Promise<number[]> {
         core.push(await hyperliquid(a));
         await sleep(200);
       }
-      return sum(core, await balances("hyperevm", addrs, 1));
+      // kHYPE (Kinetiq staked HYPE) counted one for one: it redeems for a little more, so this is a floor
+      return sum(core, await balances("hyperevm", addrs, 1), await tokenBalances("hyperevm", TOKENS.kHYPE, addrs, 18, 1));
     }
     default:
       throw new Error(`no on-chain source for ${coin}`);
@@ -214,7 +216,7 @@ const prev = readJson<{ entities: (typeof rows)[number][] }>(OUT);
 for (const p of prev?.entities ?? []) if (!rows.some((r) => key(r) === key(p))) rows.push(p);
 
 writeJson(OUT, {
-  note: "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM, RAIN on Arbitrum, USDT and USDC on Ethereum. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
+  note: "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM (with kHYPE counted one for one), RAIN on Arbitrum, USDT and USDC on Ethereum. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
   fetched_at: new Date().toISOString(),
   entities: rows,
 });
