@@ -50,7 +50,10 @@ export function LiveTransfers(props: { initial: Transfer[]; entities: Record<str
         const body = (await res.json()) as { checked_at: string; polled: Record<string, number>; prices: Record<string, number | null>; events: Transfer[] };
         if (stop) return;
         const added = body.events.filter((t) => !known.current.has(transferKey(t)));
-        for (const t of added) known.current.add(transferKey(t));
+        for (const t of added) {
+          known.current.add(transferKey(t));
+          window.dispatchEvent(new CustomEvent("pot:transfer", { detail: { id: t.id, type: t.type } })); // flashes the holder on the proof map
+        }
         setEvents((list) => {
           const map = new Map(list.map((t) => [transferKey(t), t]));
           for (const t of body.events) {
