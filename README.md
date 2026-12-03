@@ -1,0 +1,52 @@
+# Proof of Treasury
+
+Public companies and ETFs say how much SOL they hold. Proof of Treasury shows how much of it can be seen on Solana right now, with every number linked to its source.
+
+Live site: https://proof-of-treasury.vercel.app
+
+## What it does
+
+- **Disclosed holdings.** SOL held by 24 public treasury companies (with every purchase and the filing behind it) and by the SOL ETFs and ETPs, read from the issuers.
+- **On-chain holdings.** Wallets attributed to each company or fund by an on-chain analyst, with evidence and confidence, read on Solana mainnet: native SOL, stake accounts (including those found through their withdraw authority) and liquid staking tokens.
+- **Coverage.** On-chain SOL divided by disclosed SOL. Four funds verify at about 100% today.
+- **Time series.** A daily job refreshes everything and commits the data, so the git history is the record.
+
+## How CoinGecko API is used
+
+- `/companies/public_treasury/solana`, `/entities/list`: the list of SOL treasury companies and their ids.
+- `/public_treasury/{entity_id}`: holdings, cost basis, unrealized PnL and mNAV per company.
+- `/public_treasury/{entity_id}/transaction_history`: every purchase with its filing link, which the site shows as a timeline.
+- `/public_treasury/{entity_id}/solana/holding_chart`: holding history for the charts.
+- `/coins/solana/market_chart` and `/simple/price`: SOL price history, used to value purchases that CoinGecko reports without a USD value and to estimate cost basis.
+- `/onchain/networks/solana/tokens/multi`: prices of liquid staking tokens, used to convert them to SOL.
+
+The client switches between a Pro and a Demo key (`COINGECKO_API_PLAN`) and caches every response, so the site keeps working on a free Demo key.
+
+## How Solana is used
+
+Through Helius RPC on mainnet:
+
+- `getMultipleAccounts` classifies every attributed address (wallet, stake account, token account).
+- `getProgramAccounts` on the Stake program, filtered by withdraw authority, finds the stake accounts each wallet controls, with their validator and status.
+- `getTokenAccountsByOwner` finds liquid staking token balances.
+
+## Setup
+
+Requires Node 24.
+
+```bash
+npm install
+cp .env.example .env    # add your CoinGecko and Helius keys
+npm run refresh         # fetch CoinGecko, issuer and on-chain data into data/
+npm run dev             # site on http://localhost:3000
+```
+
+`.env.example` lists the three variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY`, `HELIUS_API_KEY`. The repository already contains the latest data, so `npm run dev` works without keys.
+
+## Layout
+
+- `pipeline/`: scripts that fetch data and write JSON to `data/`.
+- `data/registry/`: attributed wallets with evidence (`npm run check:registry` validates them).
+- `src/`: the Next.js site, generated at build time from `data/`.
+
+Data by CoinGecko API.
