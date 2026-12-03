@@ -9,6 +9,7 @@ import { Providers } from "@/components/wallet/providers";
 import { chainRows, rows, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COMMANDS } from "@/lib/nav";
+import { receiptIds } from "@/lib/receipt";
 import "./globals.css";
 import { CgLogo } from "@/components/cg";
 
@@ -30,22 +31,26 @@ const utc = (iso: string | null) => (iso ? `${f.day(iso).toUpperCase()} ${iso.sl
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const all = rows();
   const stats = terminalStats();
+  const rcpt = new Set(receiptIds());
 
   const entries: Entry[] = [
+    { key: "VERIFY", label: "VERIFY", name: "VERIFY <TICKER>: print a proof receipt and re-check it live", href: "", fill: "VERIFY ", tag: "CMD" as const },
     ...COMMANDS.map((s) => ({ key: s.cmd, label: s.cmd, name: s.name, href: s.href, tag: "CMD" as const })),
     ...all.map((r) => ({
       key: r.id,
       label: r.ticker ?? r.name.slice(0, 6).toUpperCase(),
       name: r.name,
       href: `/entity/${r.id}`,
+      receipt: rcpt.has(r.id),
       tag: r.kind === "etf" ? ("ETF" as const) : ("TRSY" as const),
     })),
     // holders on Bitcoin and EVM chains that have no Solana row
     ...[...new Map(chainRows().rows.filter((c) => !all.some((r) => r.id === c.id)).map((c) => [c.id, c])).values()].map((c) => ({
       key: c.id,
-      label: c.ticker ?? c.name.replace(/^thes+/i, "").slice(0, 6).toUpperCase(),
+      label: c.ticker ?? c.name.replace(/^the\s+/i, "").slice(0, 6).toUpperCase(),
       name: c.name,
       href: `/entity/${c.id}`,
+      receipt: rcpt.has(c.id),
       tag: c.kind === "etf" ? ("ETF" as const) : c.kind === "government" ? ("GOV" as const) : ("TRSY" as const),
     })),
   ];

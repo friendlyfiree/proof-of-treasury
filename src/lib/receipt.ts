@@ -161,9 +161,12 @@ export function receipt(id: string): Receipt | null {
 }
 
 /** Every holder with addresses we read: Solana funds and companies with a registry entry, and every Bitcoin and EVM holder. */
+let ids: string[] | null = null;
 export function receiptIds(): string[] {
+  if (ids) return ids;
   const sol = rows()
     .filter((r) => r.registry_id && onchainEntity(r.registry_id))
     .map((r) => r.id);
-  return [...new Set([...sol, ...chainHolderIds()])];
+  ids = [...new Set([...sol, ...chainHolderIds()])];
+  return ids;
 }

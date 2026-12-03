@@ -3,7 +3,27 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-export type Entry = { key: string; label: string; name: string; href: string; tag: "ETF" | "TRSY" | "GOV" | "CMD" };
+export type Entry = { key: string; label: string; name: string; href: string; tag: "ETF" | "TRSY" | "GOV" | "CMD"; receipt?: boolean; fill?: string };
+
+// Function words, before or after the ticker: VERIFY ASOL, ASOL VERIFY, RCPT IB1T
+const VERBS: Record<string, { label: string; what: string; query: string }> = {
+  VERIFY: { label: "VERIFY", what: "print the proof receipt and re-check it live", query: "?verify=1" },
+  RCPT: { label: "RCPT", what: "print the proof receipt", query: "" },
+  RECEIPT: { label: "RCPT", what: "print the proof receipt", query: "" },
+  PROOF: { label: "RCPT", what: "print the proof receipt", query: "" },
+};
+
+/** A verb and a holder in the query: the receipt commands for the holders that match the rest. */
+function verbResults(entries: Entry[], query: string): Entry[] | null {
+  const words = query.split(" ").filter(Boolean);
+  const at = words.findIndex((w) => VERBS[w]);
+  if (at < 0) return null;
+  const v = VERBS[words[at]];
+  const rest = words.filter((_, i) => i !== at).join(" ");
+  const holders = entries.filter((e) => e.receipt);
+  const hits = rest ? holders.map((e) => ({ e, s: score(e, rest) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).map((x) => x.e) : holders;
+  return hits.slice(0, 8).map((e) => ({ key: `${v.label}-${e.key}`, label: `${v.label} ${e.label}`, name: `${e.name}: ${v.what}`, href: `/receipt/${e.key}${v.query}`, tag: e.tag }));
+}
 
 function score(e: Entry, q: string): number {
   const label = e.label.toUpperCase();
@@ -27,6 +47,8 @@ export function CommandLine({ entries }: { entries: Entry[] }) {
   const query = q.toUpperCase().replace(/<?\s*GO\s*>?\s*$/, "").trim();
   const results = useMemo(() => {
     if (!query) return entries.filter((e) => e.tag === "CMD").slice(0, 8);
+    const verb = verbResults(entries, query);
+    if (verb) return verb;
     return entries
       .map((e) => ({ e, s: score(e, query) }))
       .filter((x) => x.s > 0)
@@ -50,6 +72,12 @@ export function CommandLine({ entries }: { entries: Entry[] }) {
 
   const go = (e: Entry | undefined) => {
     if (!e) return;
+    if (e.fill) {
+      setQ(e.fill);
+      setSel(0);
+      input.current?.focus();
+      return;
+    }
     setQ("");
     setOpen(false);
     input.current?.blur();
@@ -87,7 +115,7 @@ export function CommandLine({ entries }: { entries: Entry[] }) {
               input.current?.blur();
             }
           }}
-          placeholder="TICKER OR COMMAND, e.g. GSOL <GO>"
+          placeholder="TICKER OR COMMAND, e.g. VERIFY ASOL <GO>"
           aria-label="Ticker or command"
           role="combobox"
           aria-expanded={open && results.length > 0}
@@ -117,7 +145,7 @@ export function CommandLine({ entries }: { entries: Entry[] }) {
                 onClick={() => go(e)}
                 className={`flex w-full items-center gap-3 px-3 py-1.5 text-left text-[12px] ${i === sel ? "bg-accent-soft" : ""}`}
               >
-                <span className="w-16 shrink-0 font-semibold text-accent">{e.label}</span>
+                <span className="w-24 shrink-0 truncate font-semibold text-accent">{e.label}</span>
                 <span className="min-w-0 flex-1 truncate text-foreground">{e.name}</span>
                 <span className="text-[10px] tracking-wider text-muted-foreground">{e.tag}</span>
               </button>
