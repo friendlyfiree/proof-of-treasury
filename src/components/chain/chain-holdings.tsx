@@ -50,6 +50,17 @@ function Status({ r }: { r: ChainRow }) {
   return <span className={`inline-flex border px-1.5 py-px text-[10px] font-medium uppercase tracking-wider whitespace-nowrap ${cls}`}>{label}</span>;
 }
 
+/** Our RPC reading next to CoinGecko's on-chain wallet balances API for the same addresses. */
+function CgCheck({ ours, theirs, coin }: { ours: number; theirs: number; coin: string }) {
+  const same = Math.abs(theirs - ours) <= Math.max(ours, theirs) * 0.01;
+  return (
+    <span className={same ? "text-verified" : ""}>
+      CoinGecko wallet API: {amt(theirs)} {coin}
+      {same ? ", matches our reading" : `, ${f.pct(ours ? theirs / ours : null)} of our reading`}.
+    </span>
+  );
+}
+
 /** ETFs, treasury companies or governments checked on Bitcoin and EVM chains: attributed addresses next to the disclosed figure. */
 export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
   const { rows, btc_block } = chainRows();
@@ -106,7 +117,11 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
             <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
               <Status r={r} />
               {r.coverage !== null && <span className="tabular-nums">{f.pct(r.coverage)} of the {kind === "government" ? "CoinGecko" : "disclosed"} figure found.</span>}
+              {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
+                <ExtLink href={r.disclosed.source_url}>Issuer figure as of {f.day(r.disclosed.as_of)}</ExtLink>
+              ) : null}
               <span>{WHERE[r.coin]}</span>
+              {r.coingecko_wallets != null ? <CgCheck ours={r.onchain} theirs={r.coingecko_wallets} coin={coinLabel(r.coin)} /> : null}
               {r.coverage !== null && r.coverage > 1.1 ? <span>More on-chain than disclosed: the disclosed figure may be older than the latest purchases, or part of the coins may be held for others.</span> : null}
               {kind === "government" && r.disclosed ? <span>CoinGecko&apos;s figure covers all known holdings of this government; these wallets are one part of it.</span> : null}
               {r.onchain === 0 || (r.coverage !== null && r.coverage < 0.01) ? <span>The attributed addresses hold {r.onchain === 0 ? "none" : "almost none"} of it now.</span> : null}
@@ -128,8 +143,8 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
         </details>
       ))}
       <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
-        Addresses attributed by our analyst, read on each chain: Bitcoin through mempool.space or blockstream.info, EVM chains through public RPC nodes, Hyperliquid through its
-        API. {kind === "etf" ? "Issuer figures for these funds are being added." : <>{kind === "government" ? "Government figures" : "Disclosed holdings"}: <CgCredit />.</>}{" "}
+        Addresses attributed by our analyst, read on each chain: Bitcoin through mempool.space or blockstream.info, EVM chains through public RPC nodes (cross-checked with
+        CoinGecko&apos;s on-chain wallet balances API), Hyperliquid through its API. {kind === "etf" ? "Issuer figures are read from each issuer's own page or API; the rest are being added." : <>{kind === "government" ? "Government figures" : "Disclosed holdings"}: <CgCredit />.</>}{" "}
         {kind === "government" ? "Mostly seized coins held in custody; Tron balances are not read yet. " : null}Click a row for its addresses.
       </p>
     </Panel>

@@ -7,6 +7,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { isoDay, readJson, writeJson } from "./lib/io.ts";
 import type { RegistryEntity } from "./lib/registry.ts";
+import { cg } from "./lib/coingecko.ts";
 
 const DIR = "data/registry/evm";
 const OUT = "data/onchain/evm.json";
@@ -104,9 +105,65 @@ async function read(coin: string, addrs: string[]): Promise<number[]> {
   }
 }
 
+// Second source: CoinGecko's on-chain wallet balances API (/onchain/wallets/{address}/balances), summed the
+// same way per coin and shown next to our own RPC reading. Skipped quietly if the plan does not include it.
+type CgBalance = { network: string; address: string; token_type: string; balance: string };
+const NATIVE = "native";
+const CG_READ: Record<string, { network: string; token: string; factor?: "wst" }[]> = {
+  ethereum: [
+    { network: "eth", token: NATIVE },
+    { network: "eth", token: TOKENS.stETH },
+    { network: "eth", token: TOKENS.WETH },
+    { network: "eth", token: TOKENS.wstETH, factor: "wst" },
+  ],
+  tether: [{ network: "eth", token: TOKENS.USDT }],
+  "usd-coin": [{ network: "eth", token: TOKENS.USDC }],
+  "worldcoin-wld": [
+    { network: "eth", token: TOKENS.WLD_ETH },
+    { network: "optimism", token: TOKENS.WLD_OP },
+    { network: "world-chain", token: TOKENS.WLD_WORLD },
+  ],
+  binancecoin: [{ network: "bsc", token: NATIVE }],
+  "avalanche-2": [{ network: "avax", token: NATIVE }],
+  rain: [{ network: "arbitrum", token: TOKENS.RAIN_ARB }],
+};
+let cgOff = false;
+const cgWallets = new Map<string, CgBalance[] | null>();
+async function cgWallet(address: string, networks: string[]): Promise<CgBalance[] | null> {
+  if (cgOff) return null;
+  if (!cgWallets.has(address)) {
+    try {
+      const { body } = await cg<{ data: { attributes: { balances: CgBalance[] } } }>(`/onchain/wallets/${address}/balances`, { networks: networks.join(",") }, 6 * 3_600_000);
+      cgWallets.set(address, body.data.attributes.balances);
+    } catch (err) {
+      if (/40[134]/.test((err as Error).message)) cgOff = true; // endpoint not in this plan
+      cgWallets.set(address, null);
+    }
+  }
+  return cgWallets.get(address)!;
+}
+async function cgCheck(coin: string, addrs: string[], networks: string[], wstRate: number): Promise<number | null> {
+  const want = CG_READ[coin];
+  if (!want) return null;
+  let total = 0;
+  for (const a of addrs) {
+    const list = await cgWallet(a, networks);
+    if (!list) return null;
+    for (const w of want) {
+      const hit = list.find((b) => b.network === w.network && (w.token === NATIVE ? b.token_type === "native" : b.address.toLowerCase() === w.token.toLowerCase()));
+      if (hit) total += Number(hit.balance) * (w.factor === "wst" ? wstRate : 1);
+    }
+  }
+  return total;
+}
+
 const mnav = readJson<{ fetched_at: string; companies: { id: string; holdings: { coin: string; amount: number }[] }[]; governments?: { id: string; holdings: { coin: string; amount: number }[] }[] }>("data/coingecko/mnav.json");
 const cgEntities = [...(mnav?.companies ?? []), ...(mnav?.governments ?? [])];
-const manual = readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string }> }>("data/etf/crosschain-manual.json")?.entries ?? {};
+// issuer figures: read automatically (fetch-etps.ts) or copied by hand; the automatic one wins when both exist
+const manual = {
+  ...(readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string }> }>("data/etf/crosschain-manual.json")?.entries ?? {}),
+  ...(readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string }> }>("data/etf/crosschain-issuer.json")?.entries ?? {}),
+};
 
 function disclosed(e: RegistryEntity, coin: string) {
   const amount = e.coingecko_entity_id ? cgEntities.find((c) => c.id === e.coingecko_entity_id)?.holdings.find((h) => h.coin === coin)?.amount : undefined;
@@ -117,6 +174,8 @@ function disclosed(e: RegistryEntity, coin: string) {
 
 const rows = [];
 const problems: string[] = [];
+const [wstHex] = await rpcBatch("ethereum", [{ method: "eth_call", params: [{ to: TOKENS.wstETH, data: "0x035faf82" }, "latest"] }]);
+const wstRate = units(wstHex);
 for (const f of existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".json")) : []) {
   const e = readJson<RegistryEntity>(`${DIR}/${f}`)!;
   const addrs = e.wallets.map((w) => w.address);
@@ -125,6 +184,8 @@ for (const f of existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".js
       const amounts = await read(coin, addrs);
       const onchain = amounts.reduce((a, b) => a + b, 0);
       const d = disclosed(e, coin);
+      const networks = [...new Set((e.coins ?? []).flatMap((c) => (CG_READ[c] ?? []).map((w) => w.network)))];
+      const cgAmount = networks.length ? await cgCheck(coin, addrs, networks, wstRate) : null;
       rows.push({
         id: e.entity_id,
         name: e.name,
@@ -136,6 +197,7 @@ for (const f of existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".js
         onchain,
         coverage: d ? onchain / d.amount : null,
         addresses: addrs.map((address, i) => ({ address, amount: amounts[i] })).sort((a, b) => b.amount - a.amount),
+        coingecko_wallets: cgAmount,
       });
     } catch (err) {
       problems.push(`${e.entity_id} ${coin}: ${(err as Error).message}`);
@@ -167,5 +229,5 @@ for (const r of rows) {
 writeJson(HISTORY, history);
 
 console.log(`EVM: ${rows.length} entity and coin rows.`);
-for (const r of rows) console.log(`- ${r.id} ${r.coin}: ${Math.round(r.onchain).toLocaleString("en-US")} on-chain${r.disclosed ? `, ${Math.round(r.disclosed.amount).toLocaleString("en-US")} disclosed (${((r.coverage ?? 0) * 100).toFixed(1)}%)` : ""}`);
+for (const r of rows) console.log(`- ${r.id} ${r.coin}: ${Math.round(r.onchain).toLocaleString("en-US")} on-chain${r.coingecko_wallets != null ? ` (CoinGecko wallets ${Math.round(r.coingecko_wallets).toLocaleString("en-US")})` : ""}${r.disclosed ? `, ${Math.round(r.disclosed.amount).toLocaleString("en-US")} disclosed (${((r.coverage ?? 0) * 100).toFixed(1)}%)` : ""}`);
 if (problems.length) console.log(`Problems (${problems.length}):\n- ${problems.join("\n- ")}`);
