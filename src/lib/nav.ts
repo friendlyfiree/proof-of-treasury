@@ -7,6 +7,7 @@ export const SECTIONS = [
   { k: "F5", cmd: "VALID", label: "VALIDATORS", name: "Validators and custody concentration", href: "/insights" },
   { k: "F6", cmd: "REPORT", label: "REPORT", name: "Weekly report", href: "/report" },
   { k: "F7", cmd: "PROFILE", label: "PROFILE", name: "Your profile: watchlist and your stake", href: "/profile" },
+  { k: "F8", cmd: "PRO", label: "PRO", name: "Pro pass: pay with Solana Pay, download everything", href: "/pro" },
 ] as const;
 
 /** Extra mnemonics that only the command line knows. */

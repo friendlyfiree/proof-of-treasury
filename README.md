@@ -21,6 +21,7 @@ Live site: https://proof-of-treasury.vercel.app
 - **Insights and weekly report.** Validator concentration, staked share and controlling keys across funds, and a weekly report generated from the same data.
 - **mNAV Lab.** Move BTC, ETH, SOL and AVAX prices and see, for about 200 treasury companies, the value of their holdings, profit or loss, mNAV, and how far each coin can fall before a company is below cost or valued at less than its crypto. Scenarios are shareable links and export to CSV.
 - **Flows.** Every transaction that moves SOL into or out of an attributed fund, read from Solana: deposits, withdrawals, new delegations and unstakes, with net flows per fund for 24 hours, 7 and 30 days, a time-lapse replay and a link to each transaction. Moves between a fund's own wallet and stake accounts cancel out and are not counted.
+- **Pro pass.** 1 USDC or 0.015 SOL for 30 days, paid with Solana Pay from a connected wallet or a phone. Pages stay free and every address stays public; Pro adds bulk downloads (every attributed wallet and stake account, every flow, the mNAV table) as CSV or JSON.
 
 ## How CoinGecko API is used
 
@@ -48,6 +49,7 @@ Through Helius RPC on mainnet:
 In the site (built from 3 Dec):
 
 - **Wallet connect.** Any Wallet Standard wallet (Phantom, Solflare, Backpack and others) is detected and can connect.
+- **Solana Pay.** The Pro pass is a Solana Pay transfer request (USDC via `spl-token`, or SOL) with a reference key derived from the signed-in wallet: `sha256("proof-of-treasury:pro:v1:" + address)`. The server finds payments with `getSignaturesForAddress(reference)`, reads each with `getTransaction` and counts it if it succeeded and moved at least the price to the recipient. No database: anyone can recompute a reference and audit its payments.
 - **Sign In With Solana.** The site issues a nonce, the wallet signs a SIWS message (or a plain signed message for wallets without `signIn`), and the server checks the Ed25519 signature before starting a session in a signed, httpOnly cookie. No password, no email, no transaction.
 - **Your stake vs the funds.** For a signed-in wallet the profile reads its stake accounts on mainnet and shows which of its validators also hold stake from tracked ETFs and treasury companies.
 - The browser talks to Solana through `/api/rpc`, a small proxy that allows only the methods the wallet flow needs, so the Helius key never reaches the browser.
