@@ -18,6 +18,7 @@ Live site: https://proof-of-treasury.vercel.app
 - **On-chain holdings.** Wallets attributed to each company or fund by an on-chain analyst, with evidence and confidence, read on Solana mainnet: native SOL, stake accounts (including those found through their withdraw authority) and liquid staking tokens.
 - **Coverage.** On-chain SOL divided by disclosed SOL. Four funds verify at about 100% today.
 - **Time series.** A daily job refreshes everything and commits the data, so the git history is the record.
+- **Insights and weekly report.** Validator concentration, staked share and controlling keys across funds, and a weekly report generated from the same data.
 
 ## How CoinGecko API is used
 

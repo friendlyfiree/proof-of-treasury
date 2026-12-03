@@ -22,6 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/insights" className="text-sm text-muted-foreground hover:text-foreground">
                 Insights
               </Link>
+              <Link href="/report" className="text-sm text-muted-foreground hover:text-foreground">
+                Weekly report
+              </Link>
               <Link href="/methodology" className="text-sm text-muted-foreground hover:text-foreground">
                 Methodology
               </Link>

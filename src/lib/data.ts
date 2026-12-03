@@ -1,4 +1,5 @@
 import "server-only";
+import { shortAddress } from "./format";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -392,7 +393,7 @@ export type FlowRow = {
 
 /** One row per day with the issuer's figure and the on-chain total, newest first. */
 export function flows(r: Row): FlowRow[] {
-  const etf = r.kind === "etf" && r.ticker ? read<{ points: { as_of: string; sol_held: number }[] }>(`etf/history/${r.ticker}.json`) : null;
+  const etf = r.kind === "etf" && r.ticker && r.disclosed ? read<{ points: { as_of: string; sol_held: number }[] }>(`etf/history/${r.ticker}.json`) : null;
   const chain = r.registry_id ? read<{ points: { date: string; total_sol: number }[] }>(`onchain/history/${r.registry_id}.json`) : null;
   const days = new Map<string, { d: number | null; o: number | null }>();
   for (const p of etf?.points ?? []) days.set(p.as_of, { d: p.sol_held, o: days.get(p.as_of)?.o ?? null });
@@ -415,3 +416,109 @@ export function flows(r: Row): FlowRow[] {
   }
   return out.reverse();
 }
+
+// ---------- weekly report ----------
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const shiftDay = (d: string, days: number) => new Date(Date.parse(`${d}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
+
+export type SeriesChange = { id: string; name: string; start: number | null; end: number; change: number | null };
+
+export type WeeklyReport = {
+  /** Baseline day for week-on-week changes; the period covers the seven days after it. */
+  start: string;
+  period_start: string;
+  end: string;
+  price_start: number | null;
+  price_end: number | null;
+  disclosed_total: number;
+  onchain_total: number;
+  verified: { id: string; name: string; coverage: number }[];
+  partial: { id: string; name: string; coverage: number; missing_sol: number }[];
+  no_wallets: { id: string; name: string; disclosed_sol: number }[];
+  /** First day any daily series was recorded; weekly changes need a point on or before `start`. */
+  history_since: string | null;
+  /** First day on which a week-on-week change can be computed. */
+  weekly_from: string | null;
+  disclosed_changes: SeriesChange[];
+  onchain_changes: SeriesChange[];
+  purchases: { id: string; name: string; day: string; sol: number; usd: number | null; source_url: string }[];
+  top_validators: { name: string; share: number }[];
+  tracked_stake_sol: number;
+};
+
+/** Value of a newest-first series on or before `day`, or null when the series starts later. */
+function valueAt(points: { day: string; v: number | null }[], day: string): number | null {
+  return points.find((p) => p.day <= day && p.v !== null)?.v ?? null;
+}
+
+/** The last seven days, every figure computed from the committed data. */
+export function weeklyReport(): WeeklyReport {
+  const prices = read<{ prices: [string, number][] }>("coingecko/sol-price-daily.json")?.prices ?? [];
+  const end = prices.at(-1)?.[0] ?? new Date().toISOString().slice(0, 10);
+  const start = shiftDay(end, -7);
+  const priceOn = (d: string) => [...prices].reverse().find((p) => p[0] <= d)?.[1] ?? null;
+
+  const all = rows();
+  const both = all.filter((r) => r.disclosed && r.onchain_sol !== null && r.coverage !== null);
+  const disclosedChanges: SeriesChange[] = [];
+  const onchainChanges: SeriesChange[] = [];
+  let historySince: string | null = null;
+  const purchases: WeeklyReport["purchases"] = [];
+
+  for (const r of all) {
+    const fl = flows(r);
+    const first = fl.at(-1)?.day;
+    if (first && (!historySince || first < historySince)) historySince = first;
+    const label = r.ticker && all.filter((x) => x.ticker === r.ticker).length === 1 ? r.ticker : r.name;
+    const d = fl.map((x) => ({ day: x.day, v: x.disclosed_sol }));
+    const o = fl.map((x) => ({ day: x.day, v: x.onchain_sol }));
+    const dEnd = valueAt(d, end);
+    const oEnd = valueAt(o, end);
+    if (r.kind === "etf" && dEnd !== null) {
+      const s = valueAt(d, start);
+      disclosedChanges.push({ id: r.id, name: label, start: s, end: dEnd, change: s === null ? null : dEnd - s });
+    }
+    if (oEnd !== null) {
+      const s = valueAt(o, start);
+      onchainChanges.push({ id: r.id, name: label, start: s, end: oEnd, change: s === null ? null : oEnd - s });
+    }
+    if (r.kind === "company" && r.coingecko_id) {
+      for (const t of company(r.coingecko_id)?.transactions ?? []) {
+        if (t.day > start && t.day <= end && t.holding_net_change !== 0) {
+          purchases.push({ id: r.id, name: r.name, day: t.day, sol: t.holding_net_change, usd: t.value_usd, source_url: t.source_url });
+        }
+      }
+    }
+  }
+
+  const ins = insights();
+  const tracked = ins.validators.reduce((a, v) => a + v.tracked_sol, 0);
+  const byChange = (a: SeriesChange, b: SeriesChange) => Math.abs(b.change ?? 0) - Math.abs(a.change ?? 0) || b.end - a.end;
+
+  return {
+    start,
+    period_start: shiftDay(start, 1),
+    end,
+    price_start: priceOn(start),
+    price_end: priceOn(end),
+    disclosed_total: all.reduce((a, r) => a + (r.disclosed?.sol ?? 0), 0),
+    onchain_total: all.reduce((a, r) => a + (r.onchain_sol ?? 0), 0),
+    verified: both.filter((r) => r.coverage! >= 0.98).map((r) => ({ id: r.id, name: r.ticker ?? r.name, coverage: r.coverage! })),
+    partial: both
+      .filter((r) => r.coverage! < 0.98)
+      .map((r) => ({ id: r.id, name: r.ticker ?? r.name, coverage: r.coverage!, missing_sol: r.disclosed!.sol - r.onchain_sol! })),
+    no_wallets: all
+      .filter((r) => r.disclosed && r.onchain_sol === null)
+      .sort((a, b) => b.disclosed!.sol - a.disclosed!.sol)
+      .map((r) => ({ id: r.id, name: r.ticker ?? r.name, disclosed_sol: r.disclosed!.sol })),
+    history_since: historySince,
+    weekly_from: historySince ? shiftDay(historySince, 7) : null,
+    disclosed_changes: disclosedChanges.sort(byChange),
+    onchain_changes: onchainChanges.sort(byChange),
+    purchases: purchases.sort((a, b) => b.day.localeCompare(a.day)),
+    top_validators: ins.validators.slice(0, 3).map((v) => ({ name: v.name ?? shortAddress(v.vote), share: tracked ? v.tracked_sol / tracked : 0 })),
+    tracked_stake_sol: tracked,
+  };
+}
+

@@ -42,6 +42,9 @@ export default async function EntityPage({ params }: Props) {
   const names = Object.fromEntries(Object.entries(validators()?.validators ?? {}).map(([vote, v]) => [vote, v.name]).filter((e): e is [string, string] => !!e[1]));
   const reg = r.registry_id ? registryEntity(r.registry_id) : null;
   const fl = flows(r);
+  const ts = (d: string) => Date.parse(`${d}T00:00:00Z`);
+  const chainSeries: [number, number][] = fl.filter((x) => x.onchain_sol !== null).map((x) => [ts(x.day), x.onchain_sol!] as [number, number]).reverse();
+  const disclosedSeries: [number, number][] = fl.filter((x) => x.disclosed_sol !== null).map((x) => [ts(x.day), x.disclosed_sol!] as [number, number]).reverse();
   const evidence = new Map(reg?.wallets.map((w) => [w.address, w]) ?? []);
 
   return (
@@ -105,7 +108,7 @@ export default async function EntityPage({ params }: Props) {
           <h2 id="purchases" className="text-xl font-semibold tracking-tight">
             Holdings and purchases
           </h2>
-          <HoldingChart points={c.holding_chart.holdings} label="SOL held, from company filings. Data by CoinGecko API." />
+          <HoldingChart points={c.holding_chart.holdings} onchain={chainSeries} label="Disclosed: company filings, data by CoinGecko API. On-chain: attributed wallets, daily." />
           <div className="overflow-x-auto rounded-lg border border-border">
             <table className="w-full min-w-[640px] text-sm">
               <thead className="border-b border-border bg-muted/50">
@@ -271,6 +274,7 @@ export default async function EntityPage({ params }: Props) {
             <h2 id="flows" className="text-xl font-semibold tracking-tight">Daily flows</h2>
             <p className="text-sm text-muted-foreground">Change in SOL from one recorded day to the next.</p>
           </div>
+          {!c ? <HoldingChart points={disclosedSeries} onchain={chainSeries} label="Disclosed: issuer figure. On-chain: attributed wallets, daily." /> : null}
           <div className="overflow-x-auto rounded-lg border border-border">
             <table className="w-full min-w-[560px] text-sm">
               <thead className="border-b border-border bg-muted/50">
