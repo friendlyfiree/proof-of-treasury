@@ -1,6 +1,6 @@
 {
   "note": "Holdings reported by each issuer, read from its own page or API (pipeline/lib/etp-sources.ts). Key: <entity_id>:<coingecko coin id>.",
-  "fetched_at": "2026-12-03T14:24:42.486Z",
+  "fetched_at": "2026-12-03T15:06:37.489Z",
   "entries": {
     "globalx-ebtc:bitcoin": {
       "amount": 1364.611940461,
@@ -48,6 +48,48 @@
       "source_url": "https://www.ishares.com/uk/individual/en/products/337088/ishares-bitcoin-etp-ib1t",
       "note": "series value divided by the index level (CME CF Bitcoin Reference Rate), both from the issuer's page",
       "method": "ishares"
+    },
+    "virtune-virbtc:bitcoin": {
+      "amount": 991.23,
+      "as_of": "2026-12-02",
+      "source_url": "https://www.virtune.com/en/product/bitcoin",
+      "note": "collateral in custody, from the issuer's product page",
+      "method": "virtune"
+    },
+    "3iq-qeth:ethereum": {
+      "amount": 38104.639050599995,
+      "as_of": "2026-11-30",
+      "source_url": "https://www.3iq.io/our-funds/the-ether-fund",
+      "note": "units outstanding times ETH per unit, both from the issuer's fund page",
+      "method": "3iq"
+    },
+    "3iq-ethq:ethereum": {
+      "amount": 12877.21149915,
+      "as_of": "2026-11-30",
+      "source_url": "https://www.3iq.io/our-funds/ether-staking-etf",
+      "note": "units outstanding times ETH per unit, both from the issuer's fund page",
+      "method": "3iq"
+    },
+    "digitalx-btxx:bitcoin": {
+      "amount": 327.7633,
+      "as_of": "2026-12-03",
+      "source_url": "https://www.digitalx.com/wp-content/uploads/2026/12/BTXX.ETF_.20261203.csv",
+      "note": "bitcoin line of the fund's daily portfolio file",
+      "method": "digitalx"
+    },
+    "nxtassets:bitcoin": {
+      "amount": 549.6971516299999,
+      "as_of": "2026-12-02",
+      "source_url": "https://nxtassets.com/asset/de000nxta018/",
+      "note": "units outstanding times the coin entitlement (Bezugswert), added up over the issuer's 2 BTC products",
+      "method": "nxtassets"
+    },
+    "nxtassets:ethereum": {
+      "amount": 8580.75961312,
+      "as_of": "2026-12-02",
+      "source_url": "https://nxtassets.com/asset/de000nxta026/",
+      "note": "units outstanding times the coin entitlement (Bezugswert), from the issuer's page",
+      "method": "nxtassets"
     }
   }
 }

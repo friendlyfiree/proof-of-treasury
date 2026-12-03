@@ -1,6 +1,6 @@
 {
   "note": "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM, RAIN on Arbitrum, USDT and USDC on Ethereum. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
-  "fetched_at": "2026-12-03T14:33:18.199Z",
+  "fetched_at": "2026-12-03T15:09:35.725Z",
   "entities": [
     {
       "id": "3iq-ethq",
@@ -9,13 +9,18 @@
       "ticker": "ETHQ",
       "coingecko_entity_id": null,
       "coin": "ethereum",
-      "disclosed": null,
-      "onchain": 6332.117202279363,
-      "coverage": null,
+      "disclosed": {
+        "amount": 12877.21149915,
+        "as_of": "2026-11-30",
+        "source": "issuer",
+        "source_url": "https://www.3iq.io/our-funds/ether-staking-etf"
+      },
+      "onchain": 6720.181629499362,
+      "coverage": 0.5218662153637027,
       "addresses": [
         {
           "address": "0xa9fb11b6030eb7ce6d10cFe911A996b92F1f5252",
-          "amount": 6327.302337130909
+          "amount": 6715.366764350909
         },
         {
           "address": "0x044DEBB5dDBcDd0aefF89a86a5CA1C82F1E33Bb1",
@@ -95,9 +100,14 @@
       "ticker": "QETH",
       "coingecko_entity_id": null,
       "coin": "ethereum",
-      "disclosed": null,
+      "disclosed": {
+        "amount": 38104.639050599995,
+        "as_of": "2026-11-30",
+        "source": "issuer",
+        "source_url": "https://www.3iq.io/our-funds/the-ether-fund"
+      },
       "onchain": 264.88117053970916,
-      "coverage": null,
+      "coverage": 0.006951415290615076,
       "addresses": [
         {
           "address": "0xEE34fcaA27E5F9b6AeC5cc193ada26FD0389587a",
@@ -3200,9 +3210,14 @@
       "ticker": null,
       "coingecko_entity_id": null,
       "coin": "ethereum",
-      "disclosed": null,
+      "disclosed": {
+        "amount": 8580.75961312,
+        "as_of": "2026-12-02",
+        "source": "issuer",
+        "source_url": "https://nxtassets.com/asset/de000nxta026/"
+      },
       "onchain": 8676.473152827515,
-      "coverage": null,
+      "coverage": 1.011154436672619,
       "addresses": [
         {
           "address": "0xFB295c64D91F91596CaDDf0bBc58AeF36865038e",
