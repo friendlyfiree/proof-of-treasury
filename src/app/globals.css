@@ -141,3 +141,6 @@ summary:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .tape-track, .rise, .live-dot, .caret::after { animation: none; }
 }
+
+/* counters render the final value for no-JS, and stay hidden with JS until they start counting */
+html[data-js] [data-countup="pending"] { visibility: hidden; }

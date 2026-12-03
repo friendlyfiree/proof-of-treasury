@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import Link from "next/link";
-import { Boot } from "@/components/terminal/boot";
 import { CommandLine, type Entry } from "@/components/terminal/command-line";
 import { FnNav } from "@/components/terminal/fn-nav";
 import { TickerTape } from "@/components/terminal/ticker-tape";
-import { coverageLevel } from "@/components/ui";
 import { ConnectButton } from "@/components/wallet/connect-button";
 import { Providers } from "@/components/wallet/providers";
 import { rows, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
-import { SECTIONS } from "@/lib/nav";
+import { COMMANDS } from "@/lib/nav";
 import "./globals.css";
 
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
@@ -23,19 +21,17 @@ export const metadata: Metadata = {
     "Public companies and ETFs say how much SOL they hold. Proof of Treasury shows how much of it can be seen on Solana right now, with every number linked to its source.",
 };
 
-// Returning visitors in the same tab session skip the boot sequence.
-const BOOT_SCRIPT = `try{var s=sessionStorage;if(s.getItem('pot-boot'))document.documentElement.dataset.booted='1';else s.setItem('pot-boot','1')}catch(e){document.documentElement.dataset.booted='1'}`;
+// Runs before paint: marks JS (counters start hidden, then count up) and skips the boot sequence once seen in this tab.
+const HEAD_SCRIPT = `var d=document.documentElement;d.dataset.js='1';try{if(sessionStorage.getItem('pot-boot'))d.dataset.booted='1'}catch(e){d.dataset.booted='1'}`;
 
 const utc = (iso: string | null) => (iso ? `${f.day(iso).toUpperCase()} ${iso.slice(11, 16)} UTC` : "--");
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const all = rows();
   const stats = terminalStats();
-  const withBoth = all.filter((r) => r.disclosed && r.onchain_sol !== null);
-  const verified = withBoth.filter((r) => coverageLevel(r.coverage) === "verified").length;
 
   const entries: Entry[] = [
-    ...SECTIONS.map((s) => ({ key: s.cmd, label: s.cmd, name: s.name, href: s.href, tag: "CMD" as const })),
+    ...COMMANDS.map((s) => ({ key: s.cmd, label: s.cmd, name: s.name, href: s.href, tag: "CMD" as const })),
     ...all.map((r) => ({
       key: r.id,
       label: r.ticker ?? r.name.slice(0, 6).toUpperCase(),
@@ -45,22 +41,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     })),
   ];
 
-  const boot = [
-    { text: "CONNECTING SOLANA MAINNET", value: stats.slot ? `SLOT ${stats.slot.toLocaleString("en-US")}` : "OK" },
-    { text: "COINGECKO PUBLIC TREASURY API", value: `${stats.companies} COMPANIES` },
-    { text: "ISSUER DISCLOSURES", value: `${stats.funds} FUNDS` },
-    { text: "RESOLVING CUSTODY ACCOUNTS", value: `${stats.wallets} WALLETS, ${stats.stake_accounts} STAKE` },
-    { text: "VERIFYING DISCLOSED VS ON-CHAIN", value: `${verified} OF ${withBoth.length} AT 98%+` },
-  ];
-
   return (
     <html lang="en" className={`${mono.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
         <style>{`html[data-booted] .boot{display:none}@media (prefers-reduced-motion: reduce){.boot{display:none}}`}</style>
       </head>
-      <body className="min-h-screen font-mono text-[13px] antialiased">
-        <Boot lines={boot} />
+      <body className="min-h-screen overflow-x-clip font-mono text-[13px] antialiased">
         <Providers>
           <div className="z-40 bg-background lg:sticky lg:top-0">
             <TickerTape />
