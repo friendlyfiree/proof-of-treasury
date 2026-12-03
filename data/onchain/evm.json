@@ -1,6 +1,6 @@
 {
-  "note": "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM, RAIN on Arbitrum, USDT and USDC on Ethereum. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
-  "fetched_at": "2026-12-03T15:09:35.725Z",
+  "note": "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM (with kHYPE counted one for one), RAIN on Arbitrum, USDT and USDC on Ethereum. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
+  "fetched_at": "2026-12-03T17:40:10.964Z",
   "entities": [
     {
       "id": "3iq-ethq",
@@ -15,8 +15,8 @@
         "source": "issuer",
         "source_url": "https://www.3iq.io/our-funds/ether-staking-etf"
       },
-      "onchain": 6720.181629499362,
-      "coverage": 0.5218662153637027,
+      "onchain": 6720.270010687279,
+      "coverage": 0.5218730787430859,
       "addresses": [
         {
           "address": "0xa9fb11b6030eb7ce6d10cFe911A996b92F1f5252",
@@ -44,7 +44,7 @@
         },
         {
           "address": "0x62a5fB989C40f2426019E73cB154d0E280dE37Ab",
-          "amount": 0.008518249813800746
+          "amount": 0.09689943773058883
         },
         {
           "address": "0x0C329C0566476e4c3dc7692842EEeFB580e6d368",
@@ -106,12 +106,12 @@
         "source": "issuer",
         "source_url": "https://www.3iq.io/our-funds/the-ether-fund"
       },
-      "onchain": 264.88117053970916,
-      "coverage": 0.006951415290615076,
+      "onchain": 264.87118154110914,
+      "coverage": 0.006951153144093054,
       "addresses": [
         {
           "address": "0xEE34fcaA27E5F9b6AeC5cc193ada26FD0389587a",
-          "amount": 248.63490785276727
+          "amount": 248.62491885416728
         },
         {
           "address": "0x61E357744B26CCF94C97FEA1ae89BB260a72121C",
@@ -180,7 +180,7 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": null,
-      "onchain": 2444.1328680545143,
+      "onchain": 2444.1350152597493,
       "coverage": null,
       "addresses": [
         {
@@ -572,8 +572,72 @@
           "amount": 0.00044
         },
         {
+          "address": "0xD60692D125b6de277f5be9912aE655Fd29c1152F",
+          "amount": 0.000414135128211
+        },
+        {
+          "address": "0xe729e9Cc75F37791a723948173aaF5C52C1D7E08",
+          "amount": 0.000347705819181
+        },
+        {
+          "address": "0x370fc141c1dBa3A17A03f1f8E24f115424dA2409",
+          "amount": 0.000328734720405
+        },
+        {
+          "address": "0x4c39593B208c519953ED6D6c25CC941aC16FB893",
+          "amount": 0.000321097409556
+        },
+        {
+          "address": "0xb02b799Cc2bF173577e87b4CBaba3821690203Ba",
+          "amount": 0.000248656963191
+        },
+        {
+          "address": "0x2A2516d71E5726c4d7f161d6BCfDBD6C680495DF",
+          "amount": 0.000189771089697
+        },
+        {
+          "address": "0x1f17AF5A646D87632be3aD3e200F7c0A3bD152b0",
+          "amount": 0.000136861354077
+        },
+        {
           "address": "0x5a2297aB25A5d629382B1B3218a25b989c1A1707",
           "amount": 0.000057108811052296
+        },
+        {
+          "address": "0x25EEfe4Ef86988144ea95a7A5B433FCcC032759F",
+          "amount": 0.000044174527090475
+        },
+        {
+          "address": "0x597260Ef6eaF7326dfFBc6cB848811845a332826",
+          "amount": 0.000032507226092569
+        },
+        {
+          "address": "0xD2c7A18267a3d08B5c3AFbe4e587a1BCc2ecFb38",
+          "amount": 0.000022338595663275
+        },
+        {
+          "address": "0xF1Ec95566f73d2Ed032E826514385e4F5b29fE57",
+          "amount": 0.000012836420184
+        },
+        {
+          "address": "0xCf2435DC69201d9160DDE6Cde808dF7E6174fe00",
+          "amount": 0.000010909797591
+        },
+        {
+          "address": "0x9598F07D8eBdd2fDf7E8D13e316c90bC0cE1525D",
+          "amount": 0.000009442591494
+        },
+        {
+          "address": "0x27a85a2E01511B9898cfB27543b8f109513e04D1",
+          "amount": 0.000008833322463
+        },
+        {
+          "address": "0xa0Bb284cAF873508BB205F77a2817731D1FD89c5",
+          "amount": 0.000006948658899
+        },
+        {
+          "address": "0x7C8dcE9CA4D7a0Ef5090e059551279cF10876bd8",
+          "amount": 0.000004350086622
         },
         {
           "address": "0x23D7746eEFc96431768aed91d5a48cDFbcc4FBAA",
@@ -594,6 +658,130 @@
         {
           "address": "0xc7E915d8408FB5fcEECf403177A5296b48538826",
           "amount": 0.000001
+        },
+        {
+          "address": "0x75Ce18C1AedaC29B9F3Cb1d6FEA425FA9A0B9EE2",
+          "amount": 3.8002643199999997e-7
+        },
+        {
+          "address": "0xdC0221C5F6c24F0f6E9FE68fAbB9A1b47F9C2b2c",
+          "amount": 3.75450889e-7
+        },
+        {
+          "address": "0x46c301dAb907d39727379313f2e5264F99f2f054",
+          "amount": 3.73595623e-7
+        },
+        {
+          "address": "0xf9Cd2a0E259F450B22942A4AD657d10a32c02C27",
+          "amount": 3.51594049e-7
+        },
+        {
+          "address": "0xE152dB1f46E878A76733230F80530dcd2A5eA8E0",
+          "amount": 3.40038736e-7
+        },
+        {
+          "address": "0x5a203e8a5181896B60ce3967AdBF87A70dB5aC74",
+          "amount": 3.3102165099999996e-7
+        },
+        {
+          "address": "0x95A3cac9d1e0946BD98717e89DE28C9ff46ec42f",
+          "amount": 3.22721233e-7
+        },
+        {
+          "address": "0x2d874ACD70f4dB405E9B2654De1D9C574bF9b59f",
+          "amount": 2.91712654e-7
+        },
+        {
+          "address": "0x0934B365e1cd854A3aceE4d8F421eE02C75e45BF",
+          "amount": 2.89186228e-7
+        },
+        {
+          "address": "0xf73975e3d12DcF0f39Ae55B2A72764B3BBcDfe46",
+          "amount": 2.88018003e-7
+        },
+        {
+          "address": "0x8eBc735191045860285482388Ec22CE1A3a8BA51",
+          "amount": 2.83285669e-7
+        },
+        {
+          "address": "0x279Aea951646B6d267185b783c95AF7Fc1e44c25",
+          "amount": 2.80846335e-7
+        },
+        {
+          "address": "0x16d1E8af243961848fC1EDF18Cd77F337Cf5659A",
+          "amount": 2.64845427e-7
+        },
+        {
+          "address": "0x4FBcFbe2d74Acb0809507A85B4bafFA362849C9E",
+          "amount": 2.5676802399999997e-7
+        },
+        {
+          "address": "0xBf9813476Acd4db5686b2BfE839439E8F78979B1",
+          "amount": 2.5577517e-7
+        },
+        {
+          "address": "0x15a324F3F4159EB633267D45B18993c1Eaa0c756",
+          "amount": 2.44797357e-7
+        },
+        {
+          "address": "0xD8FD95a7988c737ECfE0eF15825318d0e0BF983D",
+          "amount": 2.420208e-7
+        },
+        {
+          "address": "0x746269E02290C7C2A0d43EF0922B168E2733cC4A",
+          "amount": 2.37300394e-7
+        },
+        {
+          "address": "0xEa375D38053B696f6779586fc090fdaa33fDbFDc",
+          "amount": 2.32905708e-7
+        },
+        {
+          "address": "0x035701Ba00979cb88Ac96515f754d6eBFCd5a56A",
+          "amount": 2.18896125e-7
+        },
+        {
+          "address": "0x4bC0b8cb67942bf54d0760748e78dd486fCb164F",
+          "amount": 2.17006629e-7
+        },
+        {
+          "address": "0x3E3CeDc05ABA43e544939c77e71200C593cCa56f",
+          "amount": 2.10376357e-7
+        },
+        {
+          "address": "0x1FDFfD549d16Bf05Ba548D97114334D7371Eeb54",
+          "amount": 2.09690875e-7
+        },
+        {
+          "address": "0x45cD6e66C38014fceeD646bb241160AB33E8C1C0",
+          "amount": 2.07547326e-7
+        },
+        {
+          "address": "0xF60dC0c8E465BF15f2a19E8Df78a76Da6118a9E0",
+          "amount": 2.07185601e-7
+        },
+        {
+          "address": "0x7d7a201B667335fe94E09A097A26E6E264eF9832",
+          "amount": 2.01949524e-7
+        },
+        {
+          "address": "0xfC729808ADdC8B1Bc85Aaa20A908dC75367E8DEE",
+          "amount": 1.86536742e-7
+        },
+        {
+          "address": "0xa7601e43C64F00f06c9b1331a631aA4b7187483F",
+          "amount": 1.50783843e-7
+        },
+        {
+          "address": "0x5Ca625b27185212Ea6140639Fd04b048d413faBA",
+          "amount": 1.43513769e-7
+        },
+        {
+          "address": "0x9A2fa476814f734B1707BA7468Fa68993A3Fc259",
+          "amount": 1.08848922e-7
+        },
+        {
+          "address": "0xc3f3Ca75B3c45E5Eec7a847dC44c9d6B8B347fea",
+          "amount": 1.07501751e-7
         },
         {
           "address": "0xA78ebE211FeDe7Fcc96B0d09DB0Ce45483EB4BE6",
@@ -618,6 +806,10 @@
         {
           "address": "0xb5fB64004ADD01F615911B76A1d75D91728d581D",
           "amount": 1e-7
+        },
+        {
+          "address": "0x7ae98F47b553eA639a7EFF8081edc10D06d3ca6E",
+          "amount": 8.9777163e-8
         },
         {
           "address": "0xf819b6a3954cfC25406483075b7C11DDF51b24c4",
@@ -908,7 +1100,7 @@
           "amount": 0
         }
       ],
-      "coingecko_wallets": 2444.1328680545107
+      "coingecko_wallets": 2444.1350152597447
     },
     {
       "id": "agrasc-france",
@@ -918,7 +1110,7 @@
       "coingecko_entity_id": null,
       "coin": "tether",
       "disclosed": null,
-      "onchain": 36685757.127553985,
+      "onchain": 36685757.22703799,
       "coverage": null,
       "addresses": [
         {
@@ -1118,6 +1310,22 @@
           "amount": 310.05
         },
         {
+          "address": "0x2d874ACD70f4dB405E9B2654De1D9C574bF9b59f",
+          "amount": 0.063422
+        },
+        {
+          "address": "0x597260Ef6eaF7326dfFBc6cB848811845a332826",
+          "amount": 0.02328
+        },
+        {
+          "address": "0xD2c7A18267a3d08B5c3AFbe4e587a1BCc2ecFb38",
+          "amount": 0.011001
+        },
+        {
+          "address": "0x25EEfe4Ef86988144ea95a7A5B433FCcC032759F",
+          "amount": 0.001781
+        },
+        {
           "address": "0x026a877981588C909DfE9f7Fb94BA58c7E03fe20",
           "amount": 0
         },
@@ -1644,9 +1852,185 @@
         {
           "address": "0xFfD344f7F636dDAE0923a0192b3dcb03Cc26141D",
           "amount": 0
+        },
+        {
+          "address": "0x035701Ba00979cb88Ac96515f754d6eBFCd5a56A",
+          "amount": 0
+        },
+        {
+          "address": "0x0934B365e1cd854A3aceE4d8F421eE02C75e45BF",
+          "amount": 0
+        },
+        {
+          "address": "0x15a324F3F4159EB633267D45B18993c1Eaa0c756",
+          "amount": 0
+        },
+        {
+          "address": "0x16d1E8af243961848fC1EDF18Cd77F337Cf5659A",
+          "amount": 0
+        },
+        {
+          "address": "0x1f17AF5A646D87632be3aD3e200F7c0A3bD152b0",
+          "amount": 0
+        },
+        {
+          "address": "0x1FDFfD549d16Bf05Ba548D97114334D7371Eeb54",
+          "amount": 0
+        },
+        {
+          "address": "0x279Aea951646B6d267185b783c95AF7Fc1e44c25",
+          "amount": 0
+        },
+        {
+          "address": "0x27a85a2E01511B9898cfB27543b8f109513e04D1",
+          "amount": 0
+        },
+        {
+          "address": "0x2A2516d71E5726c4d7f161d6BCfDBD6C680495DF",
+          "amount": 0
+        },
+        {
+          "address": "0x370fc141c1dBa3A17A03f1f8E24f115424dA2409",
+          "amount": 0
+        },
+        {
+          "address": "0x3E3CeDc05ABA43e544939c77e71200C593cCa56f",
+          "amount": 0
+        },
+        {
+          "address": "0x45cD6e66C38014fceeD646bb241160AB33E8C1C0",
+          "amount": 0
+        },
+        {
+          "address": "0x46c301dAb907d39727379313f2e5264F99f2f054",
+          "amount": 0
+        },
+        {
+          "address": "0x4bC0b8cb67942bf54d0760748e78dd486fCb164F",
+          "amount": 0
+        },
+        {
+          "address": "0x4c39593B208c519953ED6D6c25CC941aC16FB893",
+          "amount": 0
+        },
+        {
+          "address": "0x4FBcFbe2d74Acb0809507A85B4bafFA362849C9E",
+          "amount": 0
+        },
+        {
+          "address": "0x5a203e8a5181896B60ce3967AdBF87A70dB5aC74",
+          "amount": 0
+        },
+        {
+          "address": "0x5Ca625b27185212Ea6140639Fd04b048d413faBA",
+          "amount": 0
+        },
+        {
+          "address": "0x746269E02290C7C2A0d43EF0922B168E2733cC4A",
+          "amount": 0
+        },
+        {
+          "address": "0x75Ce18C1AedaC29B9F3Cb1d6FEA425FA9A0B9EE2",
+          "amount": 0
+        },
+        {
+          "address": "0x7ae98F47b553eA639a7EFF8081edc10D06d3ca6E",
+          "amount": 0
+        },
+        {
+          "address": "0x7C8dcE9CA4D7a0Ef5090e059551279cF10876bd8",
+          "amount": 0
+        },
+        {
+          "address": "0x7d7a201B667335fe94E09A097A26E6E264eF9832",
+          "amount": 0
+        },
+        {
+          "address": "0x8eBc735191045860285482388Ec22CE1A3a8BA51",
+          "amount": 0
+        },
+        {
+          "address": "0x9598F07D8eBdd2fDf7E8D13e316c90bC0cE1525D",
+          "amount": 0
+        },
+        {
+          "address": "0x95A3cac9d1e0946BD98717e89DE28C9ff46ec42f",
+          "amount": 0
+        },
+        {
+          "address": "0x9A2fa476814f734B1707BA7468Fa68993A3Fc259",
+          "amount": 0
+        },
+        {
+          "address": "0xa0Bb284cAF873508BB205F77a2817731D1FD89c5",
+          "amount": 0
+        },
+        {
+          "address": "0xa7601e43C64F00f06c9b1331a631aA4b7187483F",
+          "amount": 0
+        },
+        {
+          "address": "0xb02b799Cc2bF173577e87b4CBaba3821690203Ba",
+          "amount": 0
+        },
+        {
+          "address": "0xBf9813476Acd4db5686b2BfE839439E8F78979B1",
+          "amount": 0
+        },
+        {
+          "address": "0xc3f3Ca75B3c45E5Eec7a847dC44c9d6B8B347fea",
+          "amount": 0
+        },
+        {
+          "address": "0xCf2435DC69201d9160DDE6Cde808dF7E6174fe00",
+          "amount": 0
+        },
+        {
+          "address": "0xD60692D125b6de277f5be9912aE655Fd29c1152F",
+          "amount": 0
+        },
+        {
+          "address": "0xD8FD95a7988c737ECfE0eF15825318d0e0BF983D",
+          "amount": 0
+        },
+        {
+          "address": "0xdC0221C5F6c24F0f6E9FE68fAbB9A1b47F9C2b2c",
+          "amount": 0
+        },
+        {
+          "address": "0xE152dB1f46E878A76733230F80530dcd2A5eA8E0",
+          "amount": 0
+        },
+        {
+          "address": "0xe729e9Cc75F37791a723948173aaF5C52C1D7E08",
+          "amount": 0
+        },
+        {
+          "address": "0xEa375D38053B696f6779586fc090fdaa33fDbFDc",
+          "amount": 0
+        },
+        {
+          "address": "0xF1Ec95566f73d2Ed032E826514385e4F5b29fE57",
+          "amount": 0
+        },
+        {
+          "address": "0xF60dC0c8E465BF15f2a19E8Df78a76Da6118a9E0",
+          "amount": 0
+        },
+        {
+          "address": "0xf73975e3d12DcF0f39Ae55B2A72764B3BBcDfe46",
+          "amount": 0
+        },
+        {
+          "address": "0xf9Cd2a0E259F450B22942A4AD657d10a32c02C27",
+          "amount": 0
+        },
+        {
+          "address": "0xfC729808ADdC8B1Bc85Aaa20A908dC75367E8DEE",
+          "amount": 0
         }
       ],
-      "coingecko_wallets": 36685757.127553985
+      "coingecko_wallets": 36685757.22703799
     },
     {
       "id": "agrasc-france",
@@ -1656,7 +2040,7 @@
       "coingecko_entity_id": null,
       "coin": "usd-coin",
       "disclosed": null,
-      "onchain": 739783.2536359999,
+      "onchain": 739783.2622399998,
       "coverage": null,
       "addresses": [
         {
@@ -1746,6 +2130,22 @@
         {
           "address": "0xEd396528E548390b6A45AFA43F5f5C1DC61000C5",
           "amount": 467.595241
+        },
+        {
+          "address": "0xD2c7A18267a3d08B5c3AFbe4e587a1BCc2ecFb38",
+          "amount": 0.006716
+        },
+        {
+          "address": "0x597260Ef6eaF7326dfFBc6cB848811845a332826",
+          "amount": 0.001688
+        },
+        {
+          "address": "0x9A2fa476814f734B1707BA7468Fa68993A3Fc259",
+          "amount": 0.0001
+        },
+        {
+          "address": "0xE152dB1f46E878A76733230F80530dcd2A5eA8E0",
+          "amount": 0.0001
         },
         {
           "address": "0x026a877981588C909DfE9f7Fb94BA58c7E03fe20",
@@ -2382,9 +2782,185 @@
         {
           "address": "0xFfD344f7F636dDAE0923a0192b3dcb03Cc26141D",
           "amount": 0
+        },
+        {
+          "address": "0x035701Ba00979cb88Ac96515f754d6eBFCd5a56A",
+          "amount": 0
+        },
+        {
+          "address": "0x0934B365e1cd854A3aceE4d8F421eE02C75e45BF",
+          "amount": 0
+        },
+        {
+          "address": "0x15a324F3F4159EB633267D45B18993c1Eaa0c756",
+          "amount": 0
+        },
+        {
+          "address": "0x16d1E8af243961848fC1EDF18Cd77F337Cf5659A",
+          "amount": 0
+        },
+        {
+          "address": "0x1f17AF5A646D87632be3aD3e200F7c0A3bD152b0",
+          "amount": 0
+        },
+        {
+          "address": "0x1FDFfD549d16Bf05Ba548D97114334D7371Eeb54",
+          "amount": 0
+        },
+        {
+          "address": "0x25EEfe4Ef86988144ea95a7A5B433FCcC032759F",
+          "amount": 0
+        },
+        {
+          "address": "0x279Aea951646B6d267185b783c95AF7Fc1e44c25",
+          "amount": 0
+        },
+        {
+          "address": "0x27a85a2E01511B9898cfB27543b8f109513e04D1",
+          "amount": 0
+        },
+        {
+          "address": "0x2A2516d71E5726c4d7f161d6BCfDBD6C680495DF",
+          "amount": 0
+        },
+        {
+          "address": "0x2d874ACD70f4dB405E9B2654De1D9C574bF9b59f",
+          "amount": 0
+        },
+        {
+          "address": "0x370fc141c1dBa3A17A03f1f8E24f115424dA2409",
+          "amount": 0
+        },
+        {
+          "address": "0x3E3CeDc05ABA43e544939c77e71200C593cCa56f",
+          "amount": 0
+        },
+        {
+          "address": "0x45cD6e66C38014fceeD646bb241160AB33E8C1C0",
+          "amount": 0
+        },
+        {
+          "address": "0x46c301dAb907d39727379313f2e5264F99f2f054",
+          "amount": 0
+        },
+        {
+          "address": "0x4bC0b8cb67942bf54d0760748e78dd486fCb164F",
+          "amount": 0
+        },
+        {
+          "address": "0x4c39593B208c519953ED6D6c25CC941aC16FB893",
+          "amount": 0
+        },
+        {
+          "address": "0x4FBcFbe2d74Acb0809507A85B4bafFA362849C9E",
+          "amount": 0
+        },
+        {
+          "address": "0x5a203e8a5181896B60ce3967AdBF87A70dB5aC74",
+          "amount": 0
+        },
+        {
+          "address": "0x5Ca625b27185212Ea6140639Fd04b048d413faBA",
+          "amount": 0
+        },
+        {
+          "address": "0x746269E02290C7C2A0d43EF0922B168E2733cC4A",
+          "amount": 0
+        },
+        {
+          "address": "0x75Ce18C1AedaC29B9F3Cb1d6FEA425FA9A0B9EE2",
+          "amount": 0
+        },
+        {
+          "address": "0x7ae98F47b553eA639a7EFF8081edc10D06d3ca6E",
+          "amount": 0
+        },
+        {
+          "address": "0x7C8dcE9CA4D7a0Ef5090e059551279cF10876bd8",
+          "amount": 0
+        },
+        {
+          "address": "0x7d7a201B667335fe94E09A097A26E6E264eF9832",
+          "amount": 0
+        },
+        {
+          "address": "0x8eBc735191045860285482388Ec22CE1A3a8BA51",
+          "amount": 0
+        },
+        {
+          "address": "0x9598F07D8eBdd2fDf7E8D13e316c90bC0cE1525D",
+          "amount": 0
+        },
+        {
+          "address": "0x95A3cac9d1e0946BD98717e89DE28C9ff46ec42f",
+          "amount": 0
+        },
+        {
+          "address": "0xa0Bb284cAF873508BB205F77a2817731D1FD89c5",
+          "amount": 0
+        },
+        {
+          "address": "0xa7601e43C64F00f06c9b1331a631aA4b7187483F",
+          "amount": 0
+        },
+        {
+          "address": "0xb02b799Cc2bF173577e87b4CBaba3821690203Ba",
+          "amount": 0
+        },
+        {
+          "address": "0xBf9813476Acd4db5686b2BfE839439E8F78979B1",
+          "amount": 0
+        },
+        {
+          "address": "0xc3f3Ca75B3c45E5Eec7a847dC44c9d6B8B347fea",
+          "amount": 0
+        },
+        {
+          "address": "0xCf2435DC69201d9160DDE6Cde808dF7E6174fe00",
+          "amount": 0
+        },
+        {
+          "address": "0xD60692D125b6de277f5be9912aE655Fd29c1152F",
+          "amount": 0
+        },
+        {
+          "address": "0xD8FD95a7988c737ECfE0eF15825318d0e0BF983D",
+          "amount": 0
+        },
+        {
+          "address": "0xdC0221C5F6c24F0f6E9FE68fAbB9A1b47F9C2b2c",
+          "amount": 0
+        },
+        {
+          "address": "0xe729e9Cc75F37791a723948173aaF5C52C1D7E08",
+          "amount": 0
+        },
+        {
+          "address": "0xEa375D38053B696f6779586fc090fdaa33fDbFDc",
+          "amount": 0
+        },
+        {
+          "address": "0xF1Ec95566f73d2Ed032E826514385e4F5b29fE57",
+          "amount": 0
+        },
+        {
+          "address": "0xF60dC0c8E465BF15f2a19E8Df78a76Da6118a9E0",
+          "amount": 0
+        },
+        {
+          "address": "0xf73975e3d12DcF0f39Ae55B2A72764B3BBcDfe46",
+          "amount": 0
+        },
+        {
+          "address": "0xf9Cd2a0E259F450B22942A4AD657d10a32c02C27",
+          "amount": 0
+        },
+        {
+          "address": "0xfC729808ADdC8B1Bc85Aaa20A908dC75367E8DEE",
+          "amount": 0
         }
       ],
-      "coingecko_wallets": 739783.2536359999
+      "coingecko_wallets": 739783.2622399998
     },
     {
       "id": "avalanche-treasury-corp",
@@ -2812,8 +3388,8 @@
         "source": "issuer",
         "source_url": "https://bitwiseinvestments.com/crypto-funds/bitw"
       },
-      "onchain": 5735.114820234869,
-      "coverage": 0.14451359299764757,
+      "onchain": 5824.7457695348685,
+      "coverage": 0.14677211631115333,
       "addresses": [
         {
           "address": "0x3876cdDB1575bF9D4071D921dF8f5437889FAE23",
@@ -2821,7 +3397,7 @@
         },
         {
           "address": "0x8cEB3A194731a9F9E592E093398Afc430E825F3A",
-          "amount": 2087.7051835712095
+          "amount": 2177.3361328712094
         },
         {
           "address": "0x6195aa5017b72a9d5b03E602e377aeaC12a24Cbc",
@@ -3121,6 +3697,29 @@
       "coingecko_wallets": 3088.8209919490187
     },
     {
+      "id": "hyperion-defi",
+      "name": "Hyperion DeFi",
+      "kind": "treasury_company",
+      "ticker": "HYPD",
+      "coingecko_entity_id": "hyperion-defi",
+      "coin": "hyperliquid",
+      "disclosed": {
+        "amount": 1930000,
+        "as_of": "2026-12-03",
+        "source": "coingecko",
+        "source_url": null
+      },
+      "onchain": 101529.34628524953,
+      "coverage": 0.052605878904274365,
+      "addresses": [
+        {
+          "address": "0x14a2cf7a40DA8dC1ef904615c0234e6ffcA880a1",
+          "amount": 101529.34628524953
+        }
+      ],
+      "coingecko_wallets": null
+    },
+    {
       "id": "hyperliquid-strategies-inc",
       "name": "Hyperliquid Strategies Inc.",
       "kind": "treasury_company",
@@ -3238,7 +3837,7 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": null,
-      "onchain": 2650.5980483545595,
+      "onchain": 2650.6011431811858,
       "coverage": null,
       "addresses": [
         {
@@ -3302,6 +3901,14 @@
           "amount": 0.03164
         },
         {
+          "address": "0x504bCbc470410cf494c27ba8698bDD0FC22AC13A",
+          "amount": 0.003094232
+        },
+        {
+          "address": "0xAee9bd12BDcBdD22926aFf22b4f3905343854171",
+          "amount": 5.94626449985e-7
+        },
+        {
           "address": "0x3EBc6e7D99965b06B4d9c57ff0946e6881e03350",
           "amount": 0
         },
@@ -3320,9 +3927,13 @@
         {
           "address": "0xddEfc0647dC8ff1146Bd07839bEafb49eeD036c5",
           "amount": 0
+        },
+        {
+          "address": "0xe6a0976FAFc003f612002f0d75CF7ef23D763f49",
+          "amount": 0
         }
       ],
-      "coingecko_wallets": 2650.5980483545572
+      "coingecko_wallets": 2650.6011431811835
     },
     {
       "id": "taiwan-moj",
@@ -3332,7 +3943,7 @@
       "coingecko_entity_id": null,
       "coin": "tether",
       "disclosed": null,
-      "onchain": 2015964.640415,
+      "onchain": 2015965.386277,
       "coverage": null,
       "addresses": [
         {
@@ -3370,6 +3981,10 @@
         {
           "address": "0x5936ACa9729cE5cB096BfBB9247667BCF7eE1f72",
           "amount": 300.658686
+        },
+        {
+          "address": "0x504bCbc470410cf494c27ba8698bDD0FC22AC13A",
+          "amount": 0.745862
         },
         {
           "address": "0x2a85dd345E5d001D3450eB46270252E7004D347f",
@@ -3414,9 +4029,17 @@
         {
           "address": "0xddEfc0647dC8ff1146Bd07839bEafb49eeD036c5",
           "amount": 0
+        },
+        {
+          "address": "0xAee9bd12BDcBdD22926aFf22b4f3905343854171",
+          "amount": 0
+        },
+        {
+          "address": "0xe6a0976FAFc003f612002f0d75CF7ef23D763f49",
+          "amount": 0
         }
       ],
-      "coingecko_wallets": 2015964.640415
+      "coingecko_wallets": 2015965.386277
     },
     {
       "id": "taiwan-moj",
@@ -3507,6 +4130,18 @@
         },
         {
           "address": "0xddEfc0647dC8ff1146Bd07839bEafb49eeD036c5",
+          "amount": 0
+        },
+        {
+          "address": "0x504bCbc470410cf494c27ba8698bDD0FC22AC13A",
+          "amount": 0
+        },
+        {
+          "address": "0xAee9bd12BDcBdD22926aFf22b4f3905343854171",
+          "amount": 0
+        },
+        {
+          "address": "0xe6a0976FAFc003f612002f0d75CF7ef23D763f49",
           "amount": 0
         }
       ],
