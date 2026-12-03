@@ -630,6 +630,7 @@ export function mnavData(): MnavData | null {
   const d = read<Omit<MnavData, "companies"> & { companies: Omit<MnavCompany, "page">[] }>("coingecko/mnav.json");
   if (!d) return null;
   const byId = new Map(rows().map((r) => [r.id, r]));
+  const bought = read<PurchasesFile>("coingecko/purchases.json")?.companies ?? {};
   return {
     fetched_at: d.fetched_at,
     prices: d.prices,
@@ -642,7 +643,8 @@ export function mnavData(): MnavData | null {
       treasury_value_usd,
       // where the CoinGecko profile has no SOL cost, use the average cost from the company's own purchase history
       holdings: holdings.map(({ coin, amount, avg_cost_usd, cost_usd, value_usd }) => {
-        const avg = coin === "solana" && cost_usd === null ? (byId.get(id)?.avg_cost_usd ?? null) : null;
+        // otherwise the average price of the reported purchases (CoinGecko transaction history)
+        const avg = cost_usd !== null ? null : coin === "solana" && byId.get(id)?.avg_cost_usd ? byId.get(id)!.avg_cost_usd : averageBuy(bought[id], coin);
         return { coin, amount, avg_cost_usd: avg_cost_usd ?? avg, cost_usd: cost_usd ?? (avg !== null ? avg * amount : null), value_usd };
       }),
       page: byId.has(id),
@@ -697,4 +699,28 @@ export function flowsData(maxEvents = 1500): FlowsData | null {
     }),
   ) as FlowsData["totals"];
   return { fetched_at: file.fetched_at, window_days: file.window_days, funds, events, totals };
+}
+
+// ---------- purchase history (all coins) ----------
+
+/** [day, coin, type, amount (+ buy, - sell), balance after, value USD, price USD, value source, source URL] */
+export type PurchaseRow = [string, string, string, number, number, number | null, number | null, "cg" | "price" | null, string];
+type PurchasesFile = { fetched_at: string; companies: Record<string, PurchaseRow[]>; weekly_prices: Record<string, [string, number][]> };
+
+/** Average price paid for a coin over all reported purchases, if every purchase has a USD value. */
+function averageBuy(list: PurchaseRow[] | undefined, coin: string): number | null {
+  const buys = (list ?? []).filter((r) => r[1] === coin && r[3] > 0);
+  if (!buys.length || buys.some((r) => r[5] === null)) return null;
+  const amount = buys.reduce((a, r) => a + r[3], 0);
+  return amount > 0 ? buys.reduce((a, r) => a + r[5]!, 0) / amount : null;
+}
+
+/** One company's purchases and sales, with weekly prices of its coins from its first transaction. */
+export function purchases(id: string): { fetched_at: string; rows: PurchaseRow[]; prices: Record<string, [string, number][]> } | null {
+  const f = read<PurchasesFile>("coingecko/purchases.json");
+  const list = f?.companies[id];
+  if (!f || !list?.length) return null;
+  const from = list[0][0];
+  const coins = [...new Set(list.map((r) => r[1]))];
+  return { fetched_at: f.fetched_at, rows: list, prices: Object.fromEntries(coins.map((c) => [c, (f.weekly_prices[c] ?? []).filter(([d]) => d >= from)])) };
 }
