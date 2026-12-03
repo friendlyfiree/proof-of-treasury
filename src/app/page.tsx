@@ -3,7 +3,7 @@ import { Constellation } from "@/components/overview/constellation";
 import { CountUp } from "@/components/terminal/count-up";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBar, ExtLink, SolChange, coverageLevel } from "@/components/ui";
-import { constellation, latestPurchases, rows, solPrice, terminalStats } from "@/lib/data";
+import { constellation, latestPurchases, mnavData, rows, solPrice, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 
 const td = "px-3 py-1.5 whitespace-nowrap";
@@ -28,6 +28,8 @@ export default function Overview() {
     .sort((a, b) => b.disclosed!.sol - a.disclosed!.sol)
     .slice(0, 7);
   const buys = latestPurchases(6);
+  const withMnav = (mnavData()?.companies ?? []).filter((c) => c.m_nav !== null);
+  const belowOne = withMnav.filter((c) => c.m_nav! < 1).length;
 
   return (
     <div className="space-y-3">
@@ -108,7 +110,12 @@ export default function Overview() {
           </table>
         </Panel>
 
-        <Panel code="MNAV" title="Treasury companies" meta="Data by CoinGecko API" i={2}>
+        <Panel code="MNAV" title="Treasury companies" meta={<Link href="/mnav" className="hover:text-foreground">Stress test &rarr;</Link>} i={2}>
+          <Link href="/mnav" className="block border-b border-border px-3 py-2 text-[12px] hover:bg-accent-soft">
+            <span className="text-negative tabular-nums">{belowOne}</span>
+            <span className="text-muted-foreground"> of {withMnav.length} BTC, ETH and SOL treasury companies trade below the crypto they hold (mNAV under 1). </span>
+            <span className="text-accent">Open mNAV Lab</span>
+          </Link>
           <table className="w-full text-[12px]">
             <thead>
               <tr className="text-[10px] tracking-[0.12em] text-muted-foreground">

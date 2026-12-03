@@ -609,3 +609,39 @@ export function constellation(maxValidators = 14): Constellation {
   });
   return { funds, validators, links };
 }
+
+// ---------- mNAV lab ----------
+
+export type MnavHolding = { coin: string; amount: number; avg_cost_usd: number | null; cost_usd: number | null; value_usd: number | null };
+export type MnavCompany = {
+  id: string;
+  name: string;
+  symbol: string;
+  country: string;
+  m_nav: number | null;
+  treasury_value_usd: number | null;
+  holdings: MnavHolding[];
+  /** this company has its own page here (SOL treasuries) */
+  page: boolean;
+};
+export type MnavData = { fetched_at: string; prices: Record<string, { usd: number | null; change_24h: number | null }>; companies: MnavCompany[] };
+
+export function mnavData(): MnavData | null {
+  const d = read<Omit<MnavData, "companies"> & { companies: Omit<MnavCompany, "page">[] }>("coingecko/mnav.json");
+  if (!d) return null;
+  const pages = new Set(rows().map((r) => r.id));
+  return {
+    fetched_at: d.fetched_at,
+    prices: d.prices,
+    companies: d.companies.map(({ id, name, symbol, country, m_nav, treasury_value_usd, holdings }) => ({
+      id,
+      name,
+      symbol,
+      country,
+      m_nav,
+      treasury_value_usd,
+      holdings: holdings.map(({ coin, amount, avg_cost_usd, cost_usd, value_usd }) => ({ coin, amount, avg_cost_usd, cost_usd, value_usd })),
+      page: pages.has(id),
+    })),
+  };
+}

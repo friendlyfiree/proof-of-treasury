@@ -19,6 +19,7 @@ Live site: https://proof-of-treasury.vercel.app
 - **Coverage.** On-chain SOL divided by disclosed SOL. Four funds verify at about 100% today.
 - **Time series.** A daily job refreshes everything and commits the data, so the git history is the record.
 - **Insights and weekly report.** Validator concentration, staked share and controlling keys across funds, and a weekly report generated from the same data.
+- **mNAV Lab.** Move BTC, ETH, SOL and AVAX prices and see, for about 200 treasury companies, the value of their holdings, profit or loss, mNAV, and how far each coin can fall before a company is below cost or valued at less than its crypto. Scenarios are shareable links and export to CSV.
 
 ## How CoinGecko API is used
 
@@ -28,6 +29,8 @@ Live site: https://proof-of-treasury.vercel.app
 - `/public_treasury/{entity_id}/solana/holding_chart`: holding history for the charts.
 - `/coins/solana/market_chart` and `/simple/price`: SOL price history, used to value purchases that CoinGecko reports without a USD value and to estimate cost basis.
 - `/onchain/networks/solana/tokens/multi`: prices of liquid staking tokens, used to convert them to SOL.
+- `/companies/public_treasury/{bitcoin,ethereum,solana,avalanche-2}` and `/public_treasury/{entity_id}`: about 200 treasury companies with their holdings, cost and mNAV, for the mNAV Lab.
+- `/simple/price` from the server every minute (`/api/prices`, cached for 60 seconds): live BTC, ETH, SOL and AVAX prices that drive the mNAV Lab scenarios.
 
 The client switches between a Pro and a Demo key (`COINGECKO_API_PLAN`) and caches every response, so the site keeps working on a free Demo key.
 
