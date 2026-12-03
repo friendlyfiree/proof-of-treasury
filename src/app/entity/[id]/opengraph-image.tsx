@@ -6,11 +6,11 @@ import * as f from "@/lib/format";
 
 // Share card for each entity. Images cannot read the site's CSS variables,
 // so the neutral theme colors are written out here.
-const BG = "#fafafa";
-const FG = "#171717";
-const MUTED = "#6b6b6b";
-const BORDER = "#e5e5e5";
-const TONE = { verified: "#15803d", partial: "#b45309", none: "#6b6b6b" };
+const BG = "#07080a";
+const FG = "#d9dde3";
+const MUTED = "#7f8794";
+const BORDER = "#1e232a";
+const TONE = { verified: "#3ddc97", partial: "#ffb224", none: "#8b93a0" };
 
 export const alt = "Disclosed SOL compared with SOL seen on Solana";
 export const size = { width: 1200, height: 630 };

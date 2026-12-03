@@ -1,0 +1,70 @@
+import { ImageResponse } from "next/og";
+import * as f from "@/lib/format";
+import { proofMap } from "@/lib/proof-map";
+
+// Share card for the homepage: the headline figure next to the proof map. Theme colors are written out, images cannot read CSS variables.
+const BG = "#07080a";
+const FG = "#d9dde3";
+const MUTED = "#7f8794";
+const ACCENT = "#ffb224";
+const TONE = {
+  verified: { line: "#3ddc97", fill: "rgba(61,220,151,0.22)" },
+  partial: { line: "#ffb224", fill: "rgba(255,178,36,0.22)" },
+  above: { line: "#6cb6ff", fill: "rgba(108,182,255,0.22)" },
+  none: { line: "#4c535e", fill: "rgba(139,147,160,0.10)" },
+};
+
+export const alt = "Crypto held by funds, companies and governments, proven on-chain";
+export const size = { width: 1200, height: 630 };
+export const contentType = "image/png";
+
+export default function Image() {
+  const map = proofMap(1.15);
+  const W = 560;
+  const H = 522;
+  const tone = (c: number | null) => (c === null ? TONE.none : c > 1.1 ? TONE.above : c >= 0.98 ? TONE.verified : TONE.partial);
+
+  return new ImageResponse(
+    (
+      <div style={{ display: "flex", width: "100%", height: "100%", padding: 54, background: BG, color: FG, fontFamily: "sans-serif" }}>
+        <div style={{ display: "flex", flexDirection: "column", width: 480, paddingRight: 32 }}>
+          <div style={{ display: "flex", alignItems: "center", fontSize: 22, letterSpacing: 4, color: FG }}>
+            <div style={{ display: "flex", background: ACCENT, color: BG, padding: "2px 10px", marginRight: 14, fontWeight: 700 }}>POT</div>
+            PROOF OF TREASURY
+          </div>
+          <div style={{ display: "flex", fontSize: 92, fontWeight: 700, marginTop: 52, letterSpacing: -2 }}>{f.usd(map.usd)}</div>
+          <div style={{ display: "flex", fontSize: 32, marginTop: 4 }}>in crypto, proven on-chain.</div>
+          <div style={{ display: "flex", fontSize: 22, color: MUTED, marginTop: 18, lineHeight: 1.35 }}>
+            {`${map.holders} funds, companies and governments, read on every chain each day.`}
+          </div>
+          <div style={{ display: "flex", alignItems: "baseline", marginTop: "auto" }}>
+            <div style={{ display: "flex", fontSize: 46, fontWeight: 700, color: TONE.verified.line, whiteSpace: "nowrap" }}>{`${map.funds.verified} of ${map.funds.checked}`}</div>
+            <div style={{ display: "flex", fontSize: 21, color: MUTED, marginLeft: 16, width: 240 }}>funds hold 98%+ of what they report</div>
+          </div>
+          <div style={{ display: "flex", fontSize: 18, color: MUTED, marginTop: 18 }}>Prices: Data by CoinGecko API</div>
+        </div>
+        <div style={{ display: "flex", position: "relative", width: W, height: H }}>
+          {map.tiles.map((t) => {
+            const c = tone(t.kind === "government" ? null : t.coverage);
+            const w = (t.w / 100) * W;
+            const h = (t.h / 100) * H;
+            return (
+              <div
+                key={t.id}
+                style={{ display: "flex", position: "absolute", left: (t.x / 100) * W + 2, top: (t.y / 100) * H + 2, width: w - 4, height: h - 4, border: `2px solid ${c.line}`, background: c.fill, padding: 8, overflow: "hidden" }}
+              >
+                {w > 70 && h > 34 ? <div style={{ display: "flex", fontSize: w > 160 && h > 90 ? 24 : 15, fontWeight: 700, color: c.line }}>{t.label}</div> : null}
+              </div>
+            );
+          })}
+          {map.rest ? (
+            <div
+              style={{ display: "flex", position: "absolute", left: (map.rest.x / 100) * W + 2, top: (map.rest.y / 100) * H + 2, width: (map.rest.w / 100) * W - 4, height: (map.rest.h / 100) * H - 4, border: `2px solid ${TONE.none.line}` }}
+            />
+          ) : null}
+        </div>
+      </div>
+    ),
+    size,
+  );
+}
