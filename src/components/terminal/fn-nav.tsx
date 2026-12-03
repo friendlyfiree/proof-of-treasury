@@ -4,12 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SECTIONS } from "@/lib/nav";
 
-export function FnNav() {
+/** sections: the nav item each holder page belongs under, by entity id */
+export function FnNav({ sections }: { sections: Record<string, string> }) {
   const path = usePathname();
+  const entity = path.startsWith("/entity/") ? (sections[path.split("/")[2]] ?? "/etfs") : null;
   return (
     <nav aria-label="Sections" className="flex h-8 items-stretch overflow-x-auto border-b border-border bg-card text-[11px] [scrollbar-width:none]">
       {SECTIONS.map((it) => {
-        const active = it.href === path || (it.href !== "/" && path.startsWith(it.href)) || (it.href === "/etfs" && path.startsWith("/entity"));
+        const active = it.href === path || (it.href !== "/" && path.startsWith(it.href)) || it.href === entity;
         return (
           <Link
             key={it.k}

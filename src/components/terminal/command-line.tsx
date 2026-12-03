@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-export type Entry = { key: string; label: string; name: string; href: string; tag: "ETF" | "TRSY" | "CMD" };
+export type Entry = { key: string; label: string; name: string; href: string; tag: "ETF" | "TRSY" | "GOV" | "CMD" };
 
 function score(e: Entry, q: string): number {
   const label = e.label.toUpperCase();
