@@ -1,8 +1,11 @@
+import Link from "next/link";
 import { CgCredit } from "@/components/cg";
+import { Logo } from "@/components/logo";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBar, ExtLink } from "@/components/ui";
 import { type ChainRow, chainRows, read } from "@/lib/data";
 import * as f from "@/lib/format";
+import { logoOf } from "@/lib/logos";
 import { coinLabel } from "@/lib/mnav";
 
 export const EXPLORER: Record<string, (a: string) => string> = {
@@ -102,10 +105,11 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
                 &#8627;
               </span>
             ) : (
-              <span className="flex min-w-0 items-baseline gap-2.5">
+              <Link href={`/entity/${r.id}`} className="group/n flex min-w-0 items-center gap-2.5">
+                <Logo src={logoOf(r)} name={r.name} size={16} />
                 <span className="w-14 shrink-0 font-semibold text-accent">{r.ticker ?? "--"}</span>
-                <span className="truncate">{r.name}</span>
-              </span>
+                <span className="truncate group-hover/n:underline">{r.name}</span>
+              </Link>
             )}
             <span className="text-muted-foreground">{coinLabel(r.coin)}</span>
             <span className="text-right tabular-nums">{amt(r.onchain)}</span>

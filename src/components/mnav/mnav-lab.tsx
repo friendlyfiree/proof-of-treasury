@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { Logo } from "@/components/logo";
 import { Panel } from "@/components/terminal/panel";
 import type { MnavCompany, MnavData } from "@/lib/data";
 import * as f from "@/lib/format";
@@ -385,7 +386,8 @@ export function MnavLab({ data }: { data: MnavData }) {
                     className={`cursor-pointer border-t border-border transition-colors ${active ? "bg-accent-soft" : "hover:bg-muted/60"}`}
                   >
                     <td className={`${td} max-w-[240px]`}>
-                      <span className="flex items-baseline gap-2">
+                      <span className="flex items-center gap-2">
+                        <Logo src={c.logo} name={c.name} size={16} />
                         <span className="w-[72px] shrink-0 truncate font-semibold text-accent">{c.symbol.replace(/\.US$/, "")}</span>
                         <span className="truncate">{c.name}</span>
                       </span>

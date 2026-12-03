@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { Logo } from "@/components/logo";
 import * as f from "@/lib/format";
 import { coinLabel } from "@/lib/mnav";
 import type { HolderSummary, ProofMap } from "@/lib/proof-map";
@@ -45,6 +46,7 @@ function Row({ h, right, tone }: { h: HolderSummary; right: ReactNode; tone: "ve
     <li>
       <Link href={h.href} className="group relative flex items-center gap-3 overflow-hidden border-t border-border px-3 py-2 text-[12px] hover:bg-muted/60">
         <span className={`absolute inset-y-0 left-0 ${tone === "verified" ? "bg-verified/10" : "bg-partial/10"}`} style={{ width: `${fill}%` }} aria-hidden="true" />
+        <Logo src={h.logo} name={h.name} size={16} className="relative" />
         <span className={`relative w-16 shrink-0 truncate font-semibold ${tone === "verified" ? "text-verified" : "text-partial"}`}>{h.label}</span>
         <span className="relative min-w-0 flex-1 truncate font-sans text-[12px] text-muted-foreground group-hover:text-foreground">{short === h.label ? h.name : short}</span>
         <span className="relative hidden gap-1 sm:flex">
@@ -103,6 +105,7 @@ export function GovernmentList({ list }: { list: HolderSummary[] }) {
       {gov.map((h) => (
         <li key={h.id}>
           <Link href={h.href} className="flex items-baseline gap-3 border-t border-border px-3 py-1.5 text-[12px] first:border-t-0 hover:bg-muted/60">
+            <Logo src={h.logo} name={h.name} size={14} className="self-center" />
             <span className="w-12 shrink-0 font-semibold text-accent">{h.label}</span>
             <span className="min-w-0 flex-1 truncate font-sans text-muted-foreground">{f.shortName(h.name, "government")}</span>
             <span className="text-[10px] text-dim">{h.coins.map(coinLabel).join(" ")}</span>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { CgCredit } from "@/components/cg";
+import { Logo } from "@/components/logo";
 import { ProofPulse } from "@/components/overview/proof-pulse";
 import * as f from "@/lib/format";
 import { coinLabel } from "@/lib/mnav";
@@ -58,7 +59,12 @@ export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time
                     aria-hidden="true"
                   />
                 ) : null}
-                <span className={`relative truncate leading-none font-semibold ${tn.text} ${fit(t) === 3 ? "text-[13px] sm:text-[15px]" : fit(t) === 2 ? "text-[11px] sm:text-[12px]" : "text-[10px]"} ${show(t, 1)}`}>{t.label}</span>
+                <span className={`relative min-w-0 items-center gap-1.5 leading-none font-semibold ${tn.text} ${fit(t) === 3 ? "text-[13px] sm:text-[15px]" : fit(t) === 2 ? "text-[11px] sm:text-[12px]" : "text-[10px]"} ${show(t, 1, "flex")}`}>
+                  <span className={show(t, 2)}>
+                    <Logo src={t.logo} name={t.name} size={fit(t) === 3 ? 18 : 14} />
+                  </span>
+                  <span className="truncate">{t.label}</span>
+                </span>
                 <span className={`relative mt-1 truncate font-sans text-[11px] text-muted-foreground ${show(t, 3)}`}>{t.name}</span>
                 <span className={`relative mt-auto items-baseline justify-between gap-2 text-[11px] tabular-nums ${show(t, 2, "flex")}`}>
                   <span className="truncate">{f.usd(t.usd)}</span>

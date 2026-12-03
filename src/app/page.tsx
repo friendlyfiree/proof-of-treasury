@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Logo } from "@/components/logo";
+import { logoOf, rowLogo } from "@/lib/logos";
 import { ProofMap } from "@/components/overview/proof-map";
 import { GovernmentList, MethodBand, ProofBoard } from "@/components/overview/proof-board";
 import { CountUp } from "@/components/terminal/count-up";
@@ -129,6 +131,7 @@ export default function Overview() {
                 return (
                   <tr key={r.id} className="border-t border-border hover:bg-muted/60">
                     <td className={td}>
+                      <Logo src={rowLogo(r)} name={r.name} size={14} className="mr-1.5 -mt-0.5" />
                       <Link href={`/entity/${r.id}`} className="font-semibold text-accent hover:underline">
                         {r.ticker}
                       </Link>
@@ -155,6 +158,7 @@ export default function Overview() {
               <li key={`${b.id}-${b.day}-${i}`} className="flex items-baseline justify-between gap-3 border-t border-border px-3 py-1.5 text-[12px] first:border-t-0 hover:bg-muted/60">
                 <span className="min-w-0 truncate">
                   <span className="text-muted-foreground tabular-nums">{b.day.slice(5)}</span>{" "}
+                  <Logo src={logoOf({ id: b.id, name: b.name, kind: "treasury_company" })} name={b.name} size={14} className="mx-1 -mt-0.5" />
                   <Link href={`/entity/${b.id}`} className="font-semibold text-accent hover:underline">
                     {b.ticker}
                   </Link>{" "}

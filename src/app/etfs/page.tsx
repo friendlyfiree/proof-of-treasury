@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Logo } from "@/components/logo";
+import { rowLogo } from "@/lib/logos";
 import Link from "next/link";
 import { ChainHoldings } from "@/components/chain/chain-holdings";
 import { Boot } from "@/components/terminal/boot";
@@ -17,7 +19,8 @@ const tr = "border-t border-border transition-colors hover:bg-muted/60";
 function Name({ r }: { r: Row }) {
   return (
     <td className={td}>
-      <Link href={`/entity/${r.id}`} className="group flex items-baseline gap-2.5">
+      <Link href={`/entity/${r.id}`} className="group flex items-center gap-2.5">
+        <Logo src={rowLogo(r)} name={r.name} size={16} />
         <span className="w-12 shrink-0 font-semibold text-accent">{r.ticker ?? "--"}</span>
         <span className="max-w-[260px] truncate text-foreground group-hover:underline">{r.name}</span>
       </Link>

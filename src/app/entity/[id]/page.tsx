@@ -8,6 +8,8 @@ import { Panel } from "@/components/terminal/panel";
 import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, solscan } from "@/components/ui";
 import { WatchStar } from "@/components/wallet/watchlist";
 import { ChainHolderPage, CoinTable } from "@/components/entity/chain-holder";
+import { Logo } from "@/components/logo";
+import { rowLogo } from "@/lib/logos";
 import { chainHolder, chainHolderIds } from "@/lib/holder";
 import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, row, rows, solPrice, validators } from "@/lib/data";
 import * as f from "@/lib/format";
@@ -117,6 +119,7 @@ export default async function EntityPage({ params }: Props) {
           <Link href={r.kind === "etf" ? "/etfs" : "/treasuries#trsy"} className="text-[11px] tracking-wider text-muted-foreground hover:text-accent">
             &larr; {r.kind === "etf" ? "ETFs" : "TREASURIES"}
           </Link>
+          <Logo src={rowLogo(r)} name={r.name} size={28} />
           {r.ticker && <span className="text-[22px] font-semibold tracking-tight text-accent">{r.ticker}</span>}
           <h1 className="font-sans text-[20px] font-medium tracking-tight">{r.name}</h1>
           <CoverageBadge coverage={r.coverage} />

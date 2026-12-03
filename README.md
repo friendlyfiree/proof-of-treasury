@@ -28,7 +28,7 @@ Live site: https://proof-of-treasury.vercel.app
 ## How CoinGecko API is used
 
 - `/companies/public_treasury/solana`, `/entities/list`: the list of SOL treasury companies and their ids.
-- `/public_treasury/{entity_id}`: holdings, cost basis, unrealized PnL and mNAV per company.
+- `/public_treasury/{entity_id}`: holdings, cost basis, unrealized PnL and mNAV per company, and the company website, which is where each company logo on the site is read from.
 - `/public_treasury/{entity_id}/transaction_history`: every purchase with its filing link, which the site shows as a timeline.
 - `/public_treasury/{entity_id}/solana/holding_chart`: holding history for the charts.
 - `/coins/solana/market_chart` and `/simple/price`: SOL price history, used to value purchases that CoinGecko reports without a USD value and to estimate cost basis.
