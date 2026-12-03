@@ -89,3 +89,22 @@ export function ExtLink({ href, children, className = "" }: { href: string; chil
 }
 
 export const solscan = (address: string) => `https://solscan.io/account/${address}`;
+
+export const RISK_NOTE = "Risk 0-100: half how close the holdings are to their cost, half how far the stock trades below the crypto it holds.";
+
+/** Treasury risk score 0-100 as a short bar and number: red 67+, amber 34-66, green below. */
+export function Risk({ score, partial = false }: { score: number | null; partial?: boolean }) {
+  if (score === null) return <span className="text-dim">--</span>;
+  const [bg, fg] = score >= 67 ? ["bg-negative", "text-negative"] : score >= 34 ? ["bg-accent", "text-accent"] : ["bg-positive", "text-positive"];
+  return (
+    <span className="inline-flex items-center justify-end gap-2" title={partial ? `${RISK_NOTE} Only one half is known for this company.` : RISK_NOTE}>
+      <span className="h-1 w-10 bg-border">
+        <span className={`block h-full ${bg}`} style={{ width: `${score}%` }} />
+      </span>
+      <span className={`w-8 text-right tabular-nums ${fg}`}>
+        {score}
+        <span className="text-dim">{partial ? "*" : " "}</span>
+      </span>
+    </span>
+  );
+}
