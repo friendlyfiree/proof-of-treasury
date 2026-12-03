@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ReceiptActions } from "@/components/receipt/receipt-actions";
 import { ReceiptPaper } from "@/components/receipt/receipt-paper";
+import { type LiveCheck, VerifyLive } from "@/components/receipt/verify-live";
 import * as f from "@/lib/format";
 import { type Receipt, receipt, receiptIds } from "@/lib/receipt";
 
@@ -43,6 +44,7 @@ export default async function ReceiptPage({ params }: Props) {
   if (!r) notFound();
   const url = `${SITE}/receipt/${r.id}`;
   const chains = [...new Set(r.sections.map((s) => s.chain))];
+  const checks: LiveCheck[] = r.sections.flatMap((s) => (s.check ? [{ coin: s.coin, unit: s.unit, ...s.check, receipt: s.total }] : []));
   return (
     <section className="relative left-1/2 -mt-4 -ml-[50vw] w-screen overflow-hidden">
       <div className="pm-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
@@ -60,7 +62,12 @@ export default async function ReceiptPage({ params }: Props) {
               <span className="ml-3 align-middle font-sans text-[15px] tracking-normal text-muted-foreground">of what it reports, found on-chain</span>
             </p>
           ) : null}
-          <div className="mt-8">
+          {checks.length ? (
+            <div className="mt-8 max-w-xl">
+              <VerifyLive checks={checks} />
+            </div>
+          ) : null}
+          <div className="mt-6">
             <ReceiptActions url={url} text={headline(r)} card={`/receipt/${r.id}/opengraph-image`} back={`/entity/${r.id}`} />
           </div>
           <ol className="mt-10 grid max-w-xl gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">

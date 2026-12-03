@@ -25,6 +25,8 @@ export type ReceiptSection = {
   price: number | null;
   read_at: string;
   at: string | null;
+  /** what the browser re-reads for VERIFY LIVE: every address of the section, and what it cannot re-read (LSTs) */
+  check: { chain: "solana" | "bitcoin"; addresses: string[]; fixed: number } | null;
 };
 export type Verdict = "verified" | "partial" | "above" | "none" | "custody";
 export type Receipt = {
@@ -94,6 +96,7 @@ function solSection(id: string): ReceiptSection | null {
     price: solPrice()?.usd ?? null,
     read_at: `Solana slot ${oc.slot.toLocaleString("en-US")}`,
     at: oc.fetched_at,
+    check: { chain: "solana", addresses: [...new Set([...oc.stake_accounts.map((a) => a.address), ...plain.map((w) => w.address)])], fixed: oc.lst_sol },
   };
 }
 
@@ -120,6 +123,7 @@ function chainSections(id: string): ReceiptSection[] {
       price: c.price,
       read_at: c.coin === "bitcoin" && meta.btc_block ? `Bitcoin block ${meta.btc_block.toLocaleString("en-US")}` : `${CHAIN[c.coin] ?? c.coin}, daily read`,
       at: meta.fetched_at,
+      check: c.coin === "bitcoin" ? { chain: "bitcoin" as const, addresses: c.addresses.map((a) => a.address), fixed: 0 } : null,
     };
   });
 }

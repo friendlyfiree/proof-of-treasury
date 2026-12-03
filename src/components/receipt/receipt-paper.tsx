@@ -104,7 +104,8 @@ export function ReceiptPaper({ r }: { r: Receipt }) {
         <span className="rc-led size-1.5 rounded-full bg-positive" aria-hidden="true" />
       </div>
       <div className="rc-drop mx-3 -mt-1">
-        <div className="rc-paper px-5 pt-6 pb-10 font-mono text-[12px] leading-[1.55] sm:px-6">
+        <div className="rc-paper relative px-5 pt-6 pb-10 font-mono text-[12px] leading-[1.55] sm:px-6">
+          <div data-live-stamp className="pointer-events-none absolute top-[74px] right-3 z-10" />
           <div className="text-center">
             <div className="flex items-center justify-center gap-2 text-[11px] font-semibold tracking-[0.22em]">
               <span className="bg-[#17191d] px-1.5 text-[#f1eee6]">POT</span>

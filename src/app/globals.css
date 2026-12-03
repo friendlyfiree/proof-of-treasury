@@ -213,3 +213,10 @@ html[data-js] [data-countup="pending"] { visibility: hidden; animation: countup-
 @media (prefers-reduced-motion: reduce) {
   .rc-print .rc-paper, .rc-print .rc-stamp, .rc-print .rc-led { animation: none; }
 }
+.rc-stamp-live { transform: rotate(6deg); opacity: 0.9; animation: rc-stamp-live 460ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes rc-stamp-live {
+  0% { opacity: 0; transform: rotate(16deg) scale(2.6); }
+  55% { opacity: 1; }
+  100% { opacity: 0.9; transform: rotate(6deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .rc-stamp-live { animation: none; } }
