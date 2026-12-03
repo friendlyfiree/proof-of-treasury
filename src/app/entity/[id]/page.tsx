@@ -303,9 +303,9 @@ export default async function EntityPage({ params }: Props) {
               </tbody>
             </table>
           </div>
-          {fl.length < 2 ? (
+          {fl.every((x) => x.disclosed_change === null && x.onchain_change === null) ? (
             <p className="text-sm text-muted-foreground">
-              The first snapshot was recorded on {f.day(fl[fl.length - 1].day)}. Changes appear once the daily job has recorded a second day.
+              The first snapshot was recorded on {f.day(fl[fl.length - 1].day)}. Changes appear once the daily job has recorded a second day for each figure.
             </p>
           ) : null}
         </section>
