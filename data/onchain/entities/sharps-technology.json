@@ -1,0 +1,133 @@
+{
+  "entity_id": "sharps-technology",
+  "name": "SkyAI (formerly Sharps Technology)",
+  "slot": 477000731,
+  "fetched_at": "2026-12-03T14:15:05.498Z",
+  "address_kinds": {
+    "wallet": 8,
+    "stake_account": 1,
+    "not_found": 2
+  },
+  "totals": {
+    "wallet_sol": 0.3472,
+    "stake_sol": 0.1,
+    "lst_sol": 0,
+    "lst_unvalued": [],
+    "total_sol": 0.4472,
+    "active_stake_sol": 0,
+    "staked_share": 0,
+    "stake_accounts": 2,
+    "stake_accounts_via_authority": 1
+  },
+  "comparison": null,
+  "validators": [],
+  "wallets": [
+    {
+      "address": "8t3K8brANN7QuQXW5WnuFb9CdbbaqeUCx9SQRvJ9uviM",
+      "kind": "wallet",
+      "owner_program": "11111111111111111111111111111111",
+      "lamports": 2447136,
+      "sol": 0.0024
+    },
+    {
+      "address": "GbEYfaoitFe22Xqd4xVz8wN9J66tmk9UXVernk6TrZv",
+      "kind": "stake_account",
+      "owner_program": "Stake11111111111111111111111111111111111111",
+      "lamports": 50000000,
+      "sol": 0.05
+    },
+    {
+      "address": "9i8p3anUUcDcaKijgQD715mGxWUSTbDg5sLNqqyf2zgV",
+      "kind": "wallet",
+      "owner_program": "11111111111111111111111111111111",
+      "lamports": 2457136,
+      "sol": 0.0025
+    },
+    {
+      "address": "AqyRvpjjSN6jWYPxijoJwhmKwJFk6fRYDh9fQZHcJ2o7",
+      "kind": "wallet",
+      "owner_program": "11111111111111111111111111111111",
+      "lamports": 100005000,
+      "sol": 0.1
+    },
+    {
+      "address": "4rVJZPPcJ3xtvGAe9cEzBkaMvqrxNssvcbpXAsBjmqqk",
+      "kind": "wallet",
+      "owner_program": "11111111111111111111111111111111",
+      "lamports": 1281225,
+      "sol": 0.0013
+    },
+    {
+      "address": "4vvMe3mYNHrNb3rwZiqCWh3QCbTi6DaLN2NHbDxgSHM5",
+      "kind": "wallet",
+      "owner_program": "11111111111111111111111111111111",
+      "lamports": 188384385,
+      "sol": 0.1884
+    },
+    {
+      "address": "DGVxn3q4TNFvDUXDHzM8gSTcYDNaqNmZ1vBkTiU4zCoX",
+      "kind": "wallet",
+      "owner_program": "11111111111111111111111111111111",
+      "lamports": 1147433,
+      "sol": 0.0011
+    },
+    {
+      "address": "5tfHZEKdQFTEfYCNoGYbV8Sq6vfmCS83sVADFUSrTBE",
+      "kind": "wallet",
+      "owner_program": "11111111111111111111111111111111",
+      "lamports": 49985000,
+      "sol": 0.05
+    },
+    {
+      "address": "8xDxbsa5A3iqckKU315QJ9AfptXFH8pbeQJ2aYLG7EmD",
+      "kind": "not_found",
+      "owner_program": null,
+      "lamports": 0,
+      "sol": 0
+    },
+    {
+      "address": "32pFKBpp9LDXRqJizAM96XkvFnNDH1W8AEssqY9Zuaws",
+      "kind": "not_found",
+      "owner_program": null,
+      "lamports": 0,
+      "sol": 0
+    },
+    {
+      "address": "72aSNbcPea1QN7NbxmEuQqDmBVowZpvFi1AvNdUekX5C",
+      "kind": "wallet",
+      "owner_program": "11111111111111111111111111111111",
+      "lamports": 1460338,
+      "sol": 0.0015
+    }
+  ],
+  "stake_accounts": [
+    {
+      "address": "GbEYfaoitFe22Xqd4xVz8wN9J66tmk9UXVernk6TrZv",
+      "lamports": 50000000,
+      "staker": "HHSNLApE2Txh6U2p2QsmfocE2fzoBk9fY5Vir9ndHM23",
+      "withdrawer": "HHSNLApE2Txh6U2p2QsmfocE2fzoBk9fY5Vir9ndHM23",
+      "voter": "EeitHdhXPu3pYMb5oPHvLjkaKQMUPzdNnxvrXc3EEHxj",
+      "status": "deactivated",
+      "delegated_lamports": 0,
+      "activation_epoch": "888",
+      "deactivation_epoch": "1052",
+      "found_via": "registry",
+      "sol": 0.05
+    },
+    {
+      "address": "2GyX8DstiunfrMHVT78yWwqRoSraeaHpnUXAzC8fT1aX",
+      "lamports": 50000000,
+      "staker": "5tfHZEKdQFTEfYCNoGYbV8Sq6vfmCS83sVADFUSrTBE",
+      "withdrawer": "5tfHZEKdQFTEfYCNoGYbV8Sq6vfmCS83sVADFUSrTBE",
+      "voter": "CatzoSMUkTRidT5DwBxAC2pEtnwMBTpkCepHkFgZDiqb",
+      "status": "deactivated",
+      "delegated_lamports": 0,
+      "activation_epoch": "863",
+      "deactivation_epoch": "1053",
+      "found_via": "withdraw_authority",
+      "sol": 0.05
+    }
+  ],
+  "lst_holdings": [],
+  "lst_valuation": null
+}
