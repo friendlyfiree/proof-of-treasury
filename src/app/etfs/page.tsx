@@ -131,6 +131,7 @@ export default function Etfs() {
 
       <div className="grid gap-3 xl:col-span-4">
         <Panel code="CUST" title="Custody concentration" meta="Keys controlling each fund" i={2}>
+          <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
             <thead>
               <tr>
@@ -156,6 +157,7 @@ export default function Etfs() {
               ))}
             </tbody>
           </table>
+          </div>
         </Panel>
         <Panel code="VAL" title="Where funds stake" meta={<Link href="/insights" className="hover:text-foreground">All validators &rarr;</Link>} i={3}>
           <table className="w-full text-[12px]">

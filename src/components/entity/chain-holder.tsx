@@ -48,7 +48,7 @@ export function CoinTable({ h }: { h: ChainHolder }) {
             <tr key={r.key} className="border-b border-border last:border-0 align-top">
               <td className={td}>
                 <span className="font-semibold text-accent">{coinLabel(r.coin)}</span>
-                <span className="block max-w-[260px] font-sans text-[11px] whitespace-normal text-dim">{WHERE[r.coin]}</span>
+                <span className="hidden max-w-[260px] font-sans text-[11px] whitespace-normal text-dim sm:block">{WHERE[r.coin]}</span>
               </td>
               <td className={tdNum}>
                 {amt(r.onchain)}

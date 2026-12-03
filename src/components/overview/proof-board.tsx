@@ -70,10 +70,10 @@ export function ProofBoard({ list }: { list: HolderSummary[] }) {
     .filter((h) => h.coverage! < 0.98)
     .map((h) => ({ h, gap: h.disclosed_usd - h.found_usd }))
     .sort((a, b) => b.gap - a.gap);
-  const head = "flex items-baseline justify-between px-3 py-2 text-[10px] tracking-[0.14em] uppercase";
+  const head = "flex flex-wrap items-baseline justify-between gap-x-3 px-3 py-2 text-[10px] tracking-[0.14em] uppercase";
   return (
     <div className="grid md:grid-cols-2 md:divide-x md:divide-border">
-      <div>
+      <div className="min-w-0">
         <p className={`${head} text-verified`}>
           Verified on-chain <span className="text-muted-foreground">{verified.length} holders, by value</span>
         </p>
@@ -83,7 +83,7 @@ export function ProofBoard({ list }: { list: HolderSummary[] }) {
           ))}
         </ul>
       </div>
-      <div className="border-t border-border md:border-t-0">
+      <div className="min-w-0 border-t border-border md:border-t-0">
         <p className={`${head} text-partial`}>
           Not yet verified <span className="text-muted-foreground">largest amounts first</span>
         </p>

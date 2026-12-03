@@ -101,7 +101,7 @@ export default function Overview() {
       ) : null}
 
       <div className="grid gap-3 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           <Panel code="PROOF" title="Proof leaderboard" meta={<Link href="/etfs" className="hover:text-foreground">All ETFs &rarr;</Link>} i={1}>
             <ProofBoard list={map.list} />
           </Panel>
@@ -113,6 +113,7 @@ export default function Overview() {
             <span className="text-muted-foreground"> of {withMnav.length} crypto treasury companies trade below the crypto they hold (mNAV under 1). </span>
             <span className="text-accent">Open mNAV Lab</span>
           </Link>
+          <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
             <thead>
               <tr className="text-[10px] tracking-[0.12em] text-muted-foreground">
@@ -148,6 +149,7 @@ export default function Overview() {
               })}
             </tbody>
           </table>
+          </div>
         </Panel>
       </div>
 
