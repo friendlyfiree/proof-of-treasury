@@ -8,10 +8,10 @@ const FG = "#d9dde3";
 const MUTED = "#7f8794";
 const ACCENT = "#ffb224";
 const TONE = {
-  verified: { line: "#3ddc97", fill: "rgba(61,220,151,0.22)" },
-  partial: { line: "#ffb224", fill: "rgba(255,178,36,0.22)" },
-  above: { line: "#6cb6ff", fill: "rgba(108,182,255,0.22)" },
-  none: { line: "#4c535e", fill: "rgba(139,147,160,0.10)" },
+  verified: { line: "#3ddc97", rgb: "61,220,151" },
+  partial: { line: "#ffb224", rgb: "255,178,36" },
+  above: { line: "#6cb6ff", rgb: "108,182,255" },
+  none: { line: "#4c535e", rgb: "139,147,160" },
 };
 
 export const alt = "Crypto held by funds, companies and governments, proven on-chain";
@@ -45,15 +45,21 @@ export default function Image() {
         </div>
         <div style={{ display: "flex", position: "relative", width: W, height: H }}>
           {map.tiles.map((t) => {
-            const c = tone(t.kind === "government" ? null : t.coverage);
+            const cov = t.kind === "government" ? null : t.coverage;
+            const c = tone(cov);
             const w = (t.w / 100) * W;
             const h = (t.h / 100) * H;
             return (
               <div
                 key={t.id}
-                style={{ display: "flex", position: "absolute", left: (t.x / 100) * W + 2, top: (t.y / 100) * H + 2, width: w - 4, height: h - 4, border: `2px solid ${c.line}`, background: c.fill, padding: 8, overflow: "hidden" }}
+                style={{ display: "flex", position: "absolute", left: (t.x / 100) * W + 2, top: (t.y / 100) * H + 2, width: w - 4, height: h - 4, border: `2px solid ${c.line}`, background: BG, padding: 8, overflow: "hidden" }}
               >
-                {w > 70 && h > 34 ? <div style={{ display: "flex", fontSize: w > 160 && h > 90 ? 24 : 15, fontWeight: 700, color: c.line }}>{t.label}</div> : null}
+                {cov !== null ? (
+                  <div
+                    style={{ display: "flex", position: "absolute", left: 0, right: 0, bottom: 0, height: `${Math.min(cov, 1) * 100}%`, borderTop: `2px solid ${c.line}`, backgroundImage: `linear-gradient(to bottom, rgba(${c.rgb},0.30), rgba(${c.rgb},0.05))` }}
+                  />
+                ) : null}
+                {w > 70 && h > 34 ? <div style={{ display: "flex", fontSize: w > 160 && h > 90 ? 24 : 15, fontWeight: 700, color: c.line, background: BG, padding: "0 4px", marginLeft: -4 }}>{t.label}</div> : null}
               </div>
             );
           })}
