@@ -1,0 +1,105 @@
+// Treasury companies holding BTC, ETH, SOL or AVAX, with mNAV, cost and holdings, for the mNAV Lab.
+// Writes data/coingecko/mnav.json. Keeps the previous file if the list endpoints fail.
+import { ATTRIBUTION, cg } from "./lib/coingecko.ts";
+import { readJson, writeJson } from "./lib/io.ts";
+
+const OUT = "data/coingecko/mnav.json";
+export const COINS = ["bitcoin", "ethereum", "solana", "avalanche-2"] as const;
+
+type ListCompany = { name: string; symbol: string; country: string; total_holdings: number };
+type EntityRef = { id: string; symbol: string; name: string; country: string };
+type Holding = { coin_id: string; amount: number; average_entry_value_usd?: number; total_entry_value_usd?: number; current_value_usd?: number };
+type Profile = {
+  name: string;
+  symbol: string;
+  country: string;
+  type?: string;
+  m_nav?: number | null;
+  total_treasury_value_usd?: number | null;
+  total_asset_value_per_share_usd?: number | null;
+  unrealized_pnl?: number | null;
+  holdings?: Holding[];
+};
+
+async function entityRefs(): Promise<Map<string, EntityRef>> {
+  const out = new Map<string, EntityRef>();
+  for (let page = 1; page < 10; page++) {
+    const { body } = await cg<EntityRef[]>("/entities/list", { per_page: 250, page });
+    for (const r of body) if (!out.has(r.symbol)) out.set(r.symbol, r);
+    if (body.length < 250) break;
+  }
+  return out;
+}
+
+async function main(): Promise<void> {
+  const refs = await entityRefs();
+  const ids = new Map<string, string[]>(); // entity id -> coins it appears under
+  const problems: string[] = [];
+
+  for (const coin of COINS) {
+    const { body } = await cg<{ companies: ListCompany[] }>(`/companies/public_treasury/${coin}`);
+    for (const c of body.companies) {
+      const ref = refs.get(c.symbol);
+      if (!ref) {
+        problems.push(`${coin}: no entity id for ${c.name} (${c.symbol})`);
+        continue;
+      }
+      ids.set(ref.id, [...(ids.get(ref.id) ?? []), coin]);
+    }
+  }
+
+  const priceRes = await cg<Record<string, { usd: number; usd_24h_change?: number }>>("/simple/price", {
+    ids: COINS.join(","),
+    vs_currencies: "usd",
+    include_24hr_change: "true",
+  }, 10 * 60_000);
+
+  const companies = [];
+  for (const [id, coins] of ids) {
+    try {
+      const { body: p } = await cg<Profile>(`/public_treasury/${id}`);
+      const holdings = (p.holdings ?? [])
+        .filter((h) => h.amount > 0)
+        .map((h) => ({
+          coin: h.coin_id,
+          amount: h.amount,
+          avg_cost_usd: h.average_entry_value_usd || null,
+          cost_usd: h.total_entry_value_usd || null,
+          value_usd: h.current_value_usd ?? null,
+        }));
+      if (!holdings.length) continue;
+      companies.push({
+        id,
+        name: p.name,
+        symbol: p.symbol,
+        country: p.country,
+        listed_under: coins,
+        m_nav: typeof p.m_nav === "number" && p.m_nav > 0 ? p.m_nav : null,
+        treasury_value_usd: p.total_treasury_value_usd ?? null,
+        nav_per_share_usd: p.total_asset_value_per_share_usd ?? null,
+        unrealized_pnl_usd: p.unrealized_pnl ?? null,
+        holdings,
+      });
+    } catch (e) {
+      problems.push(`${id}: ${(e as Error).message}`);
+    }
+  }
+
+  if (!companies.length) {
+    console.log("No companies fetched, keeping the previous file.");
+    return;
+  }
+  companies.sort((a, b) => (b.treasury_value_usd ?? 0) - (a.treasury_value_usd ?? 0));
+  const prev = readJson<{ companies: unknown[] }>(OUT);
+  writeJson(OUT, {
+    attribution: ATTRIBUTION,
+    sources: ["/companies/public_treasury/{coin_id}", "/public_treasury/{entity_id}", "/simple/price"],
+    fetched_at: priceRes.fetched_at,
+    prices: Object.fromEntries(COINS.map((c) => [c, { usd: priceRes.body[c]?.usd ?? null, change_24h: priceRes.body[c]?.usd_24h_change ?? null }])),
+    companies,
+  });
+  console.log(`mNAV: ${companies.length} companies (was ${prev?.companies.length ?? 0}), ${companies.filter((c) => c.m_nav).length} with mNAV.`);
+  if (problems.length) console.log(`Problems (${problems.length}):\n- ${problems.slice(0, 15).join("\n- ")}`);
+}
+
+await main();
