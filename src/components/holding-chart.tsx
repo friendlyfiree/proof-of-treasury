@@ -39,14 +39,13 @@ export function HoldingChart({ points, onchain = [], label }: { points: Series; 
     .join(", ");
 
   return (
-    <figure className="rounded-lg border border-border bg-card p-4">
+    <figure className="p-3">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`${label}: ${summary}`}>
         {area && <path d={area} className="fill-muted" />}
         {d && <path d={d} fill="none" className="stroke-foreground" strokeWidth={1.5} />}
         {onchain.length > 1 && <path d={line} fill="none" className="stroke-link" strokeWidth={1.5} />}
-        {onchain.map((p) => (
-          <circle key={p[0]} cx={x(p[0])} cy={y(p[1])} r={3} className="fill-link" />
-        ))}
+        {onchain.length <= 12 &&
+          onchain.map((p) => <circle key={p[0]} cx={x(p[0])} cy={y(p[1])} r={3} className="fill-link" />)}
         <line x1={pad.l} x2={W - pad.r} y1={H - pad.b} y2={H - pad.b} className="stroke-border" />
         <text x={pad.l} y={H - 6} className="fill-muted-foreground text-[11px]">
           {f.day(iso(x0))}

@@ -9,7 +9,7 @@ import { coinLabel } from "@/lib/mnav";
 type Data = { rows: PurchaseRow[]; prices: Record<string, [string, number][]> };
 
 /** Every reported purchase of a company's main coin: price line, one dot per purchase, running average cost. */
-export function PurchaseHistory({ id, coin, livePrice }: { id: string; coin: string; livePrice: number | null }) {
+export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: string; coin: string; livePrice: number | null; heading?: boolean }) {
   const [data, setData] = useState<Data | null | "none">(null);
 
   useEffect(() => {
@@ -60,8 +60,8 @@ export function PurchaseHistory({ id, coin, livePrice }: { id: string; coin: str
   const estimated = rows.some((r) => r[7] === "price");
 
   return (
-    <div className="border-t border-border">
-      <p className="px-3 pt-2 text-[10px] tracking-[0.14em] text-muted-foreground">EVERY {coinLabel(coin)} PURCHASE</p>
+    <div className={heading ? "border-t border-border" : ""}>
+      {heading && <p className="px-3 pt-2 text-[10px] tracking-[0.14em] text-muted-foreground">EVERY {coinLabel(coin)} PURCHASE</p>}
       <p className="px-3 pt-1 font-sans text-[12px]">
         {buys.length} buys{sells.length ? `, ${sells.length} sells` : ""} since {rows[0][0].slice(0, 4)}. Average cost <span className="text-positive">{f.usd(avg, "detailed")}</span>, now{" "}
         <span className={vsAvg !== null && vsAvg < 0 ? "text-negative" : "text-foreground"}>{f.usd(livePrice, "detailed")}</span>
