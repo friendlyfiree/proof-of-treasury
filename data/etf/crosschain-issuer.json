@@ -1,0 +1,53 @@
+{
+  "note": "Holdings reported by each issuer, read from its own page or API (pipeline/lib/etp-sources.ts). Key: <entity_id>:<coingecko coin id>.",
+  "fetched_at": "2026-12-03T14:24:42.486Z",
+  "entries": {
+    "globalx-ebtc:bitcoin": {
+      "amount": 1364.611940461,
+      "as_of": "2026-12-02",
+      "source_url": "https://www.globalxetfs.com.au/funds/ebtc/",
+      "note": "coin per share times shares outstanding",
+      "method": "21shares_api"
+    },
+    "globalx-eeth:ethereum": {
+      "amount": 12801.719442789392,
+      "as_of": "2026-12-02",
+      "source_url": "https://www.globalxetfs.com.au/funds/eeth/",
+      "note": "coin per share times shares outstanding",
+      "method": "21shares_api"
+    },
+    "hashdex-nciq:bitcoin": {
+      "amount": 4123.9,
+      "as_of": "2026-12-02",
+      "source_url": "https://www.hashdex-etfs.com/nciq",
+      "method": "hashdex"
+    },
+    "hashdex-nciq:ethereum": {
+      "amount": 21053.33,
+      "as_of": "2026-12-02",
+      "source_url": "https://www.hashdex-etfs.com/nciq",
+      "method": "hashdex"
+    },
+    "bitwise-bitw:bitcoin": {
+      "amount": 6527.558398971905,
+      "as_of": "2026-12-02",
+      "source_url": "https://bitwiseinvestments.com/crypto-funds/bitw",
+      "note": "market value divided by price, both from the issuer's holdings table",
+      "method": "bitwise_index"
+    },
+    "bitwise-bitw:ethereum": {
+      "amount": 39685.642722399316,
+      "as_of": "2026-12-02",
+      "source_url": "https://bitwiseinvestments.com/crypto-funds/bitw",
+      "note": "market value divided by price, both from the issuer's holdings table",
+      "method": "bitwise_index"
+    },
+    "ishares-ib1t:bitcoin": {
+      "amount": 20661.12345094326,
+      "as_of": "2026-12-02",
+      "source_url": "https://www.ishares.com/uk/individual/en/products/337088/ishares-bitcoin-etp-ib1t",
+      "note": "series value divided by the index level (CME CF Bitcoin Reference Rate), both from the issuer's page",
+      "method": "ishares"
+    }
+  }
+}
