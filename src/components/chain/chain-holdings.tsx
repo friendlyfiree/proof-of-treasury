@@ -1,0 +1,124 @@
+import { CgCredit } from "@/components/cg";
+import { Panel } from "@/components/terminal/panel";
+import { CoverageBar, ExtLink } from "@/components/ui";
+import { type ChainRow, chainRows, read } from "@/lib/data";
+import * as f from "@/lib/format";
+import { coinLabel } from "@/lib/mnav";
+
+const EXPLORER: Record<string, (a: string) => string> = {
+  bitcoin: (a) => `https://mempool.space/address/${a}`,
+  ethereum: (a) => `https://etherscan.io/address/${a}`,
+  "worldcoin-wld": (a) => `https://etherscan.io/address/${a}`,
+  "avalanche-2": (a) => `https://snowtrace.io/address/${a}`,
+  binancecoin: (a) => `https://bscscan.com/address/${a}`,
+  hyperliquid: (a) => `https://hypurrscan.io/address/${a}`,
+};
+const WHERE: Record<string, string> = {
+  bitcoin: "Confirmed BTC balances on Bitcoin.",
+  ethereum: "ETH, stETH, wstETH and WETH on Ethereum. ETH staked on the beacon chain is not read yet.",
+  "worldcoin-wld": "WLD on Ethereum, Optimism and World Chain.",
+  "avalanche-2": "AVAX on the C-Chain. AVAX staked on the P-Chain is not read yet.",
+  binancecoin: "BNB on BNB Chain.",
+  hyperliquid: "HYPE on Hyperliquid, spot and staked, and on HyperEVM.",
+};
+
+const amt = (n: number | null | undefined) => (n === null || n === undefined ? "--" : f.sol(n));
+const grid = "grid grid-cols-[minmax(0,1fr)_40px_72px_70px] items-baseline gap-x-3 sm:grid-cols-[minmax(0,1fr)_44px_88px_80px_160px_44px]";
+
+function Status({ r }: { r: ChainRow }) {
+  const c = r.coverage;
+  const [label, cls] =
+    c === null
+      ? [r.kind === "etf" ? "Issuer figure not sourced yet" : "No disclosed figure", "border-border-strong bg-none-bg text-none"]
+      : c < 0.01
+        ? ["Not yet verified on-chain", "border-border-strong bg-none-bg text-none"]
+        : c > 1.1
+          ? ["Above disclosed", "border-link/40 text-link"]
+          : c >= 0.98
+            ? ["Verified on-chain", "border-verified/40 bg-verified-bg text-verified"]
+            : ["Partly verified", "border-partial/40 bg-partial-bg text-partial"];
+  return <span className={`inline-flex border px-1.5 py-px text-[10px] font-medium uppercase tracking-wider whitespace-nowrap ${cls}`}>{label}</span>;
+}
+
+/** ETFs or treasury companies checked on Bitcoin and EVM chains: attributed addresses next to the disclosed figure. */
+export function ChainHoldings({ kind, i = 0 }: { kind: "etf" | "treasury_company"; i?: number }) {
+  const { rows, btc_block } = chainRows();
+  const prices = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
+  const usd = (r: ChainRow) => (prices[r.coin]?.usd ? r.onchain * prices[r.coin].usd! : null);
+  const list = rows.filter((r) => r.kind === kind).sort((a, b) => (usd(b) ?? 0) - (usd(a) ?? 0));
+  if (!list.length) return null;
+  const total = list.reduce((a, r) => a + (usd(r) ?? 0), 0);
+  const coins = [...new Set(list.map((r) => coinLabel(r.coin)))];
+  const etf = kind === "etf";
+
+  return (
+    <Panel
+      id={etf ? "chains" : "chains-companies"}
+      code="XCH"
+      title={etf ? "Crypto ETFs on their own chains" : "Treasury companies on their own chains"}
+      meta={`${f.usd(total)} in ${coins.join(", ")}${btc_block ? `, BTC block ${btc_block.toLocaleString("en-US")}` : ""}`}
+      i={i}
+    >
+      <div className={`${grid} h-7 px-3 text-[10px] uppercase tracking-[0.12em] text-muted-foreground`}>
+        <span>{etf ? "Fund" : "Company"}</span>
+        <span>Coin</span>
+        <span className="text-right">On-chain</span>
+        <span className="text-right">Value</span>
+        <span className="hidden text-right sm:block">{etf ? "Issuer figure" : "Disclosed (CoinGecko)"}</span>
+        <span className="hidden text-right sm:block">Addr.</span>
+      </div>
+      {list.map((r) => (
+        <details key={r.key} className="group border-t border-border">
+          <summary className={`${grid} cursor-pointer list-none px-3 py-1.5 text-[12px] hover:bg-muted/60 [&::-webkit-details-marker]:hidden`}>
+            <span className="flex min-w-0 items-baseline gap-2.5">
+              <span className="w-14 shrink-0 font-semibold text-accent">{r.ticker ?? "--"}</span>
+              <span className="truncate">{r.name}</span>
+            </span>
+            <span className="text-muted-foreground">{coinLabel(r.coin)}</span>
+            <span className="text-right tabular-nums">{amt(r.onchain)}</span>
+            <span className="text-right text-muted-foreground tabular-nums">{f.usd(usd(r))}</span>
+            <span className="hidden text-right tabular-nums sm:block">
+              {r.disclosed ? (
+                <span className="flex items-center justify-end gap-2">
+                  {amt(r.disclosed.amount)}
+                  {r.coverage !== null && r.coverage > 1.1 ? <span className="w-[72px] text-link">{f.pct(r.coverage, { decimals: 0 })}</span> : <CoverageBar coverage={r.coverage} />}
+                </span>
+              ) : (
+                <span className="text-dim">not sourced yet</span>
+              )}
+            </span>
+            <span className="hidden text-right text-muted-foreground tabular-nums sm:block">
+              {r.addresses.length}
+              <span className="ml-1 inline-block transition-transform group-open:rotate-90">&rsaquo;</span>
+            </span>
+          </summary>
+          <div className="border-t border-border bg-background/40 px-3 py-2">
+            <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+              <Status r={r} />
+              {r.coverage !== null && <span className="tabular-nums">{f.pct(r.coverage)} of the disclosed figure found.</span>}
+              <span>{WHERE[r.coin]}</span>
+              {r.coverage !== null && r.coverage > 1.1 ? <span>More on-chain than disclosed: the disclosed figure may be older than the latest purchases, or part of the coins may be held for others.</span> : null}
+            </div>
+            <ul className="grid gap-x-6 sm:grid-cols-2">
+              {r.addresses.slice(0, 12).map((a) => (
+                <li key={a.address} className="flex items-baseline justify-between gap-3 text-[11px]">
+                  <ExtLink href={(EXPLORER[r.coin] ?? EXPLORER.ethereum)(a.address)} className="truncate">
+                    {f.shortAddress(a.address)}
+                  </ExtLink>
+                  <span className={`tabular-nums ${a.amount ? "" : "text-dim"}`}>
+                    {amt(a.amount)} {coinLabel(r.coin)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {r.addresses.length > 12 && <p className="mt-1 text-[11px] text-dim">and {r.addresses.length - 12} more addresses</p>}
+          </div>
+        </details>
+      ))}
+      <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
+        Addresses attributed by our analyst, read on each chain: Bitcoin through mempool.space or blockstream.info, EVM chains through public RPC nodes, Hyperliquid through its
+        API. {etf ? "Issuer figures for these funds are being added." : <>Disclosed holdings: <CgCredit />.</>} Click a row for its addresses.
+      </p>
+    </Panel>
+  );
+}
