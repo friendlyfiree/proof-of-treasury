@@ -1,0 +1,48 @@
+name: Daily refresh
+
+# Runs the full pipeline once a day and commits the new data. Each data commit
+# triggers a site rebuild on Vercel, and the git history becomes the time series.
+on:
+  schedule:
+    - cron: "0 6 * * *" # 06:00 UTC, after US issuers publish the previous day's holdings
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run pipeline
+        run: npm run refresh
+        env:
+          COINGECKO_API_PLAN: ${{ secrets.COINGECKO_API_PLAN }}
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No data changes"
+          else
+            git commit -m "Update data $(date -u +%Y-%m-%d)"
+            git push
+          fi
