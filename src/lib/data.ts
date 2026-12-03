@@ -569,3 +569,43 @@ export function terminalStats(): TerminalStats {
     stake_accounts: stake,
   };
 }
+
+// ---------- overview ----------
+
+export type Constellation = {
+  funds: { id: string; ticker: string; sol: number }[];
+  validators: { vote: string; name: string; sol: number }[];
+  /** delegated SOL from fund f to validator v (indexes into the arrays above) */
+  links: { f: number; v: number; sol: number }[];
+};
+
+/** Real delegated stake from attributed funds to validators, for the overview visual. */
+export function constellation(maxValidators = 14): Constellation {
+  const names = new Map(insights().validators.map((v) => [v.vote, v.name]));
+  const funds: Constellation["funds"] = [];
+  const raw: { f: number; voter: string; sol: number }[] = [];
+  for (const r of rows()) {
+    if (!r.registry_id || !r.onchain_sol) continue;
+    const oc = onchainEntity(r.registry_id);
+    if (!oc?.validators.length) continue;
+    const f = funds.push({ id: r.id, ticker: r.ticker ?? r.name.slice(0, 5).toUpperCase(), sol: r.onchain_sol }) - 1;
+    for (const v of oc.validators) raw.push({ f, voter: v.voter, sol: v.delegated_sol });
+  }
+  const totals = new Map<string, number>();
+  for (const l of raw) totals.set(l.voter, (totals.get(l.voter) ?? 0) + l.sol);
+  const top = [...totals.entries()].sort((a, b) => b[1] - a[1]).slice(0, maxValidators);
+  const validators: Constellation["validators"] = top.map(([vote, sol]) => ({ vote, name: names.get(vote) ?? shortAddress(vote), sol }));
+  const idx = new Map(top.map(([vote], i) => [vote, i]));
+  const otherSol = [...totals.entries()].filter(([v]) => !idx.has(v)).reduce((a, [, s]) => a + s, 0);
+  if (otherSol > 0) validators.push({ vote: "other", name: `${totals.size - top.length} OTHERS`, sol: otherSol });
+  const merged = new Map<string, number>();
+  for (const l of raw) {
+    const v = idx.get(l.voter) ?? validators.length - 1;
+    merged.set(`${l.f}:${v}`, (merged.get(`${l.f}:${v}`) ?? 0) + l.sol);
+  }
+  const links = [...merged.entries()].map(([k, sol]) => {
+    const [f, v] = k.split(":").map(Number);
+    return { f, v, sol };
+  });
+  return { funds, validators, links };
+}

@@ -1,0 +1,177 @@
+import Link from "next/link";
+import { Constellation } from "@/components/overview/constellation";
+import { CountUp } from "@/components/terminal/count-up";
+import { Panel } from "@/components/terminal/panel";
+import { CoverageBar, ExtLink, SolChange, coverageLevel } from "@/components/ui";
+import { constellation, latestPurchases, rows, solPrice, terminalStats } from "@/lib/data";
+import * as f from "@/lib/format";
+
+const td = "px-3 py-1.5 whitespace-nowrap";
+const tdNum = `${td} text-right tabular-nums`;
+
+const STEPS = [
+  { n: "01", title: "Disclosed", text: "Company filings through the CoinGecko API, fund holdings from each issuer." },
+  { n: "02", title: "Attributed", text: "Custody wallets traced by an on-chain analyst, each with its evidence." },
+  { n: "03", title: "Verified", text: "Wallets, stake accounts and LSTs read on Solana mainnet every day." },
+];
+
+export default function Overview() {
+  const all = rows();
+  const stats = terminalStats();
+  const price = solPrice();
+  const disclosed = all.reduce((a, r) => a + (r.disclosed?.sol ?? 0), 0);
+  const onchain = all.reduce((a, r) => a + (r.onchain_sol ?? 0), 0);
+  const checked = all.filter((r) => r.disclosed && r.onchain_sol !== null).sort((a, b) => b.disclosed!.sol - a.disclosed!.sol);
+  const verified = checked.filter((r) => coverageLevel(r.coverage) === "verified").length;
+  const companies = all
+    .filter((r) => r.kind === "company" && r.disclosed)
+    .sort((a, b) => b.disclosed!.sol - a.disclosed!.sol)
+    .slice(0, 7);
+  const buys = latestPurchases(6);
+
+  return (
+    <div className="space-y-3">
+      <section className="relative left-1/2 -mt-4 -ml-[50vw] h-[min(76vh,700px)] min-h-[540px] w-screen overflow-hidden border-b border-border">
+        <div className="absolute inset-0 opacity-40 lg:left-[32%] lg:opacity-100">
+          <Constellation data={constellation()} />
+        </div>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent lg:via-background/40" />
+        <div className="pointer-events-none relative mx-auto flex h-full max-w-[1480px] flex-col justify-center px-4 sm:px-6">
+          <p className="flex items-center gap-2 text-[11px] tracking-[0.2em] text-muted-foreground">
+            <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
+            LIVE FROM SOLANA MAINNET
+          </p>
+          <h1 className="mt-5">
+            <span className="block text-[44px] leading-none font-medium tracking-tight sm:text-[68px] lg:text-[84px]">
+              <CountUp to={disclosed} format="int" ms={1600} />
+              <span className="ml-3 text-[0.4em] tracking-wider text-accent">SOL</span>
+            </span>
+            <span className="mt-4 block font-sans text-[20px] leading-snug font-normal sm:text-[26px]">
+              held by public companies and ETFs.
+              <br />
+              <span className="text-muted-foreground">We check it on Solana, every day.</span>
+            </span>
+          </h1>
+          <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[11px] tracking-wider text-muted-foreground">
+            <div>
+              <dt>FUNDS VERIFIED</dt>
+              <dd className="mt-1 text-[20px] text-positive tabular-nums">
+                {verified}
+                <span className="text-dim">/{checked.length}</span>
+              </dd>
+            </div>
+            <div>
+              <dt>SEEN ON-CHAIN</dt>
+              <dd className="mt-1 text-[20px] text-foreground tabular-nums">{f.sol(onchain)} SOL</dd>
+            </div>
+            <div>
+              <dt>CUSTODY WALLETS</dt>
+              <dd className="mt-1 text-[20px] text-foreground tabular-nums">{stats.wallets}</dd>
+            </div>
+            <div>
+              <dt>SOL / USD</dt>
+              <dd className="mt-1 text-[20px] text-foreground tabular-nums">{f.usd(price?.usd, "detailed")}</dd>
+            </div>
+          </dl>
+          <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
+            <Link href="/terminal" className="flex h-10 items-center bg-accent px-5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
+              OPEN TERMINAL &rarr;
+            </Link>
+            <Link href="/insights" className="flex h-10 items-center border border-border-strong bg-background/60 px-5 text-[12px] tracking-wider hover:border-accent hover:text-accent">
+              WHERE FUNDS STAKE
+            </Link>
+          </div>
+        </div>
+        <p className="pointer-events-none absolute right-4 bottom-3 hidden max-w-xs text-right font-sans text-[11px] text-dim lg:block">
+          Each line is real stake delegated by a fund to a validator, read on Solana. Hover a fund.
+        </p>
+      </section>
+
+      <div className="grid gap-3 lg:grid-cols-3">
+        <Panel code="VER" title="Disclosed vs on-chain" meta={<Link href="/terminal#etf" className="hover:text-foreground">All funds &rarr;</Link>} i={1}>
+          <table className="w-full text-[12px]">
+            <tbody>
+              {checked.map((r) => (
+                <tr key={r.id} className="border-t border-border first:border-t-0 hover:bg-muted/60">
+                  <td className={td}>
+                    <Link href={`/entity/${r.id}`} className="font-semibold text-accent hover:underline">
+                      {r.ticker}
+                    </Link>
+                  </td>
+                  <td className={`${tdNum} text-muted-foreground`}>{f.sol(r.disclosed?.sol)}</td>
+                  <td className={tdNum}>
+                    <CoverageBar coverage={r.coverage} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Panel>
+
+        <Panel code="MNAV" title="Treasury companies" meta="Data by CoinGecko API" i={2}>
+          <table className="w-full text-[12px]">
+            <thead>
+              <tr className="text-[10px] tracking-[0.12em] text-muted-foreground">
+                <th className={`${td} text-left font-medium`}>CO.</th>
+                <th className={`${td} text-right font-medium`}>SOL</th>
+                <th className={`${td} text-right font-medium`}>VS COST</th>
+                <th className={`${td} text-right font-medium`}>mNAV</th>
+              </tr>
+            </thead>
+            <tbody>
+              {companies.map((r) => {
+                const vs = r.avg_cost_usd && price ? price.usd / r.avg_cost_usd - 1 : null;
+                return (
+                  <tr key={r.id} className="border-t border-border hover:bg-muted/60">
+                    <td className={td}>
+                      <Link href={`/entity/${r.id}`} className="font-semibold text-accent hover:underline">
+                        {r.ticker}
+                      </Link>
+                    </td>
+                    <td className={tdNum}>{f.sol(r.disclosed?.sol)}</td>
+                    <td className={`${tdNum} ${vs === null ? "" : vs >= 0 ? "text-positive" : "text-negative"}`}>{f.pct(vs, { signed: true, decimals: 0 })}</td>
+                    <td className={`${tdNum} ${r.m_nav !== null && r.m_nav < 1 ? "text-negative" : ""}`}>{f.ratio(r.m_nav)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </Panel>
+
+        <Panel code="FILE" title="Latest filings" meta="Data by CoinGecko API" i={3}>
+          <ul>
+            {buys.map((b, i) => (
+              <li key={`${b.id}-${b.day}-${i}`} className="flex items-baseline justify-between gap-3 border-t border-border px-3 py-1.5 text-[12px] first:border-t-0 hover:bg-muted/60">
+                <span className="min-w-0 truncate">
+                  <span className="text-muted-foreground tabular-nums">{b.day.slice(5)}</span>{" "}
+                  <Link href={`/entity/${b.id}`} className="font-semibold text-accent hover:underline">
+                    {b.ticker}
+                  </Link>
+                </span>
+                <span className="flex items-baseline gap-3">
+                  <SolChange n={b.holding_net_change} />
+                  {b.source_url ? (
+                    <ExtLink href={b.source_url} className="text-[10px]">
+                      SRC
+                    </ExtLink>
+                  ) : null}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      </div>
+
+      <section aria-label="How it works" className="grid border border-border bg-card sm:grid-cols-3">
+        {STEPS.map((s, i) => (
+          <div key={s.n} className={`px-4 py-4 ${i > 0 ? "border-t border-border sm:border-t-0 sm:border-l" : ""}`}>
+            <p className="text-[11px] tracking-[0.2em] text-accent">
+              {s.n} <span className="text-foreground">{s.title.toUpperCase()}</span>
+            </p>
+            <p className="mt-1.5 font-sans text-[13px] text-muted-foreground">{s.text}</p>
+          </div>
+        ))}
+      </section>
+    </div>
+  );
+}
