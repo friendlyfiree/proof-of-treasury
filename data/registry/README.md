@@ -7,7 +7,7 @@ One file per entity: `entities/<entity_id>.json`. Check it with `npm run check:r
 - `kind`: `treasury_company` or `etf`.
 - `disclosure.source`: `coingecko` (company holdings from CoinGecko) or `issuer` (ETF holdings published by the issuer, with `url`).
 - `wallets[]`:
-  - `role`: `custody`, `stake_authority`, `withdraw_authority`, `deposit` or `other`. Stake accounts are found through their authorities, so authority wallets count.
+  - `role`: `custody`, `stake_authority`, `withdraw_authority`, `deposit`, `other`, or `unclassified` (attributed to the entity, role not yet determined on-chain). Stake accounts are found through their authorities, so authority wallets count.
   - `custodian`: the custody provider, if known.
   - `label_status`: `manual_verified` (checked by an analyst) or `algorithm_found` (found by a heuristic, not yet checked).
   - `confidence`: 0 to 1.
