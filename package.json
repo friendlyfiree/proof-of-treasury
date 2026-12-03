@@ -11,6 +11,7 @@
   "scripts": {
     "fetch:coingecko": "node pipeline/fetch-coingecko.ts",
     "fetch:etfs": "node pipeline/fetch-etfs.ts",
+    "fetch:onchain": "node pipeline/fetch-onchain.ts",
     "check:registry": "node pipeline/check-registry.ts",
     "typecheck": "tsc --noEmit"
   },
