@@ -73,7 +73,7 @@ export function BtcHoldings({ kind, i = 0 }: { kind: "etf" | "treasury_company";
             <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
               <Status e={e} />
               {e.coverage !== null && <span className="tabular-nums">{f.pct(e.coverage)} of the disclosed figure found</span>}
-              {e.coverage !== null && e.coverage > 1.1 ? <span>Some attributed addresses may hold coins that are not the company&apos;s own, or the disclosure is older.</span> : null}
+              {e.coverage !== null && e.coverage > 1.1 ? <span>More BTC on-chain than disclosed: the disclosed figure may be older than the latest purchases, or part of the coins may be held for others.</span> : null}
             </div>
             <ul className="grid gap-x-6 sm:grid-cols-2">
               {e.addresses.slice(0, 12).map((a) => (
