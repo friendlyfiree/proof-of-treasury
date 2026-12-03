@@ -2,7 +2,7 @@
 // moves between an entity's own addresses cancel out. Shared by pipeline/fetch-transfers.ts (every
 // address, daily), /api/live (the most active addresses, every few seconds) and the live feed.
 
-export type Chain = "solana" | "bitcoin" | "ethereum" | "arbitrum";
+export type Chain = "solana" | "bitcoin" | "ethereum" | "arbitrum" | "avalanche";
 export type Transfer = { chain: Chain; coin: string; id: string; type: "IN" | "OUT"; amount: number; time: number; tx: string; pending?: boolean };
 export type TransferEntity = { name: string; ticker: string | null; kind: "etf" | "treasury_company" | "government" };
 
@@ -15,6 +15,7 @@ export const TX_URL: Record<Chain, (tx: string) => string> = {
   bitcoin: (t) => `https://mempool.space/tx/${t}`,
   ethereum: (t) => `https://etherscan.io/tx/${t}`,
   arbitrum: (t) => `https://arbiscan.io/tx/${t}`,
+  avalanche: (t) => `https://snowtrace.io/tx/${t}`,
 };
 export const transferKey = (t: Transfer) => `${t.chain}:${t.tx}:${t.id}:${t.coin}`;
 /** Registry ids are unique per registry (Solana, Bitcoin, EVM), so entity details are keyed by both. */
@@ -56,9 +57,12 @@ export function btcTransfers(tx: BtcTx, owner: Map<string, string>, now = Date.n
 
 // EVM chains: the Blockscout API (no key needed).
 export const BLOCKSCOUT = { ethereum: "https://eth.blockscout.com/api/v2", arbitrum: "https://arbitrum.blockscout.com/api/v2" } as const;
-export type EvmChain = keyof typeof BLOCKSCOUT;
+/** Avalanche C-Chain through Routescan's free Etherscan-style API (native AVAX). */
+export const ROUTESCAN_AVAX = "https://api.routescan.io/v2/network/mainnet/evm/43114/etherscan/api";
+export type EvmChain = keyof typeof BLOCKSCOUT | "avalanche";
+const NATIVE_COIN: Record<EvmChain, string | null> = { ethereum: "ethereum", avalanche: "avalanche-2", arbitrum: null };
 /** Tokens counted per chain (lowercase address); anything else, such as airdropped spam, is ignored. wstETH counts as ETH at its stETH rate. */
-export const EVM_TOKENS: Record<EvmChain, Record<string, { coin: string; decimals: number; wst?: boolean }>> = {
+export const EVM_TOKENS: Partial<Record<EvmChain, Record<string, { coin: string; decimals: number; wst?: boolean }>>> = {
   ethereum: {
     "0xae7ab96520de3a18e5e111b5eaab095312d7fe84": { coin: "ethereum", decimals: 18 }, // stETH
     "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": { coin: "ethereum", decimals: 18 }, // WETH
@@ -70,7 +74,7 @@ export const EVM_TOKENS: Record<EvmChain, Record<string, { coin: string; decimal
   arbitrum: { "0x25118290e6a5f4139381d072181157035864099d": { coin: "rain", decimals: 18 } },
 };
 /** Which chain an entity's EVM addresses are read on for transfers, from the coins it holds. */
-export const EVM_CHAIN_OF: Record<string, EvmChain> = { ethereum: "ethereum", tether: "ethereum", "usd-coin": "ethereum", "worldcoin-wld": "ethereum", rain: "arbitrum" };
+export const EVM_CHAIN_OF: Record<string, EvmChain> = { ethereum: "ethereum", tether: "ethereum", "usd-coin": "ethereum", "worldcoin-wld": "ethereum", rain: "arbitrum", "avalanche-2": "avalanche" };
 
 export type BsTx = { hash: string; timestamp: string; from: { hash: string }; to: { hash: string } | null; value: string; result?: string; status?: string };
 export type BsTokenTransfer = {
@@ -94,10 +98,11 @@ export function evmTransfers(chain: EvmChain, txs: BsTx[], tokens: BsTokenTransf
     if (b) add(net, `${b}|${coin}|${hash}`, amount);
     time.set(hash, Date.parse(ts));
   };
-  if (chain === "ethereum")
-    for (const t of txs) if (t.value !== "0" && (t.result ?? "success") === "success") leg(t.hash, t.timestamp, t.from.hash, t.to?.hash, "ethereum", units(t.value, 18));
+  const native = NATIVE_COIN[chain];
+  if (native)
+    for (const t of txs) if (t.value !== "0" && (t.result ?? "success") === "success") leg(t.hash, t.timestamp, t.from.hash, t.to?.hash, native, units(t.value, 18));
   for (const t of tokens) {
-    const tok = EVM_TOKENS[chain][(t.token.address_hash ?? t.token.address ?? "").toLowerCase()];
+    const tok = EVM_TOKENS[chain]?.[(t.token.address_hash ?? t.token.address ?? "").toLowerCase()];
     if (!tok || !t.total?.value) continue;
     leg(t.transaction_hash, t.timestamp, t.from.hash, t.to?.hash, tok.coin, units(t.total.value, tok.decimals) * (tok.wst ? wstRate : 1));
   }

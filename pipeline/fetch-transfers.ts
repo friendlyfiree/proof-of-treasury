@@ -3,9 +3,9 @@
 // - Solana: IN and OUT events from data/onchain/flows.json (run fetch-flows.ts first).
 // - Bitcoin: the latest transactions of each address, through Esplora (mempool.space, blockstream.info).
 // - Ethereum: native ETH and known tokens (stETH, wstETH, WETH, USDT, USDC, WLD), through Blockscout.
-// - Arbitrum: RAIN, through Blockscout.
+// - Arbitrum: RAIN, through Blockscout. Avalanche C-Chain: native AVAX, through Routescan.
 // Also writes, per chain, the most recently active addresses ("hot"), which /api/live polls every few
-// seconds, and the keys it needs to net new transactions the same way. AVAX, BNB and HYPE are not read yet.
+// seconds, and the keys it needs to net new transactions the same way. BNB and HYPE are not read yet.
 import { existsSync, readdirSync } from "node:fs";
 import { readJson, writeJson } from "./lib/io.ts";
 import { esplora } from "./lib/esplora.ts";
@@ -13,6 +13,7 @@ import type { RegistryEntity } from "./lib/registry.ts";
 import type { FlowEvent } from "../src/lib/sol-events.ts";
 import {
   BLOCKSCOUT,
+  ROUTESCAN_AVAX,
   type BsTokenTransfer,
   type BsTx,
   type BtcTx,
@@ -97,7 +98,7 @@ const wstRate = await fetch("https://ethereum-rpc.publicnode.com", {
   .then((j) => Number(BigInt(j.result)) / 1e18)
   .catch(() => 1);
 
-async function blockscout<T>(chain: EvmChain, path: string): Promise<T[]> {
+async function blockscout<T>(chain: Exclude<EvmChain, "avalanche">, path: string): Promise<T[]> {
   for (let attempt = 0; ; attempt++) {
     const res = await fetch(`${BLOCKSCOUT[chain]}${path}`, { signal: AbortSignal.timeout(20_000) }).catch((err: Error) => err);
     if (!(res instanceof Error) && res.ok) return ((await res.json()) as { items: T[] }).items ?? [];
@@ -106,12 +107,19 @@ async function blockscout<T>(chain: EvmChain, path: string): Promise<T[]> {
   }
 }
 const jobs = evm.flatMap((e) => chainsOf(e).flatMap((chain) => e.wallets.map((w) => ({ e, chain, a: w.address }))));
-const evmBy: Record<EvmChain, { txs: BsTx[]; tokens: BsTokenTransfer[] }> = { ethereum: { txs: [], tokens: [] }, arbitrum: { txs: [], tokens: [] } };
+const evmBy: Record<EvmChain, { txs: BsTx[]; tokens: BsTokenTransfer[] }> = { ethereum: { txs: [], tokens: [] }, arbitrum: { txs: [], tokens: [] }, avalanche: { txs: [], tokens: [] } };
+type RsTx = { hash: string; timeStamp: string; from: string; to: string; value: string; isError: string };
+async function routescan(address: string): Promise<BsTx[]> {
+  const res = await fetch(`${ROUTESCAN_AVAX}?module=account&action=txlist&address=${address}&page=1&offset=50&sort=desc`, { signal: AbortSignal.timeout(20_000) });
+  const body = (await res.json()) as { result: RsTx[] | string };
+  if (!Array.isArray(body.result)) return [];
+  return body.result.map((t) => ({ hash: t.hash, timestamp: new Date(Number(t.timeStamp) * 1000).toISOString(), from: { hash: t.from }, to: { hash: t.to }, value: t.value, result: t.isError === "0" ? "success" : "error" }));
+}
 await pool(jobs, 2, async ({ e, chain, a }) => {
   await sleep(400);
   try {
-    const txs = chain === "ethereum" ? await blockscout<BsTx>(chain, `/addresses/${a}/transactions`) : [];
-    const tokens = await blockscout<BsTokenTransfer>(chain, `/addresses/${a}/token-transfers?type=ERC-20`);
+    const txs = chain === "avalanche" ? await routescan(a) : chain === "ethereum" ? await blockscout<BsTx>(chain, `/addresses/${a}/transactions`) : [];
+    const tokens = chain === "avalanche" ? [] : await blockscout<BsTokenTransfer>(chain, `/addresses/${a}/token-transfers?type=ERC-20`);
     for (const t of [...txs.map((x) => x.timestamp), ...tokens.map((x) => x.timestamp)]) seen(a.toLowerCase(), Date.parse(t));
     evmBy[chain].txs.push(...txs);
     evmBy[chain].tokens.push(...tokens);
@@ -119,7 +127,7 @@ await pool(jobs, 2, async ({ e, chain, a }) => {
     problems.push(`${chain} ${e.entity_id} ${a}: ${(err as Error).message}`);
   }
 });
-for (const chain of ["ethereum", "arbitrum"] as const) {
+for (const chain of ["ethereum", "arbitrum", "avalanche"] as const) {
   const uniq = <T>(list: T[], k: (x: T) => string) => [...new Map(list.map((x) => [k(x), x])).values()];
   const txs = uniq(evmBy[chain].txs, (t) => t.hash);
   const tokens = uniq(evmBy[chain].tokens, (t) => `${t.transaction_hash}:${t.from.hash}:${t.to?.hash}:${t.total?.value}:${t.token.address_hash ?? t.token.address}`);
@@ -157,7 +165,7 @@ const group = (owner: Map<string, string>) => {
 };
 
 writeJson(OUT, {
-  note: `Transfers of attributed ETFs, treasury companies and governments over the last ${WINDOW_DAYS} days, worth ${MIN_USD} USD or more at the current CoinGecko price, netted per entity. Solana from fetch-flows.ts, Bitcoin through Esplora, Ethereum and Arbitrum through Blockscout. AVAX, BNB and HYPE are not read yet.`,
+  note: `Transfers of attributed ETFs, treasury companies and governments over the last ${WINDOW_DAYS} days, worth ${MIN_USD} USD or more at the current CoinGecko price, netted per entity. Solana from fetch-flows.ts, Bitcoin through Esplora, Ethereum and Arbitrum through Blockscout, Avalanche through Routescan. BNB and HYPE are not read yet.`,
   fetched_at: new Date().toISOString(),
   window_days: WINDOW_DAYS,
   entities,
