@@ -5,6 +5,7 @@ import { HoldingChart } from "@/components/holding-chart";
 import { Change, CoverageBadge, CoverageBar, ExtLink, Num, Sol, SolChange, Stat, Usd, solscan } from "@/components/ui";
 import { company, onchainEntity, registryEntity, row, rows, flows, solPrice, validators } from "@/lib/data";
 import * as f from "@/lib/format";
+import { WatchStar } from "@/components/wallet/watchlist";
 
 export const dynamicParams = false;
 
@@ -56,6 +57,7 @@ export default async function EntityPage({ params }: Props) {
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <h1 className="text-3xl font-semibold tracking-tight">{r.name}</h1>
           <CoverageBadge coverage={r.coverage} />
+          <WatchStar id={r.id} label />
         </div>
         <p className="mt-1 text-muted-foreground">{[r.ticker, r.issuer, r.country, r.kind === "etf" ? "ETF / ETP" : "Treasury company"].filter(Boolean).join(" · ")}</p>
       </div>
