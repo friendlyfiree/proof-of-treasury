@@ -1,0 +1,118 @@
+import { chainRows, read, rows, solPrice } from "@/lib/data";
+import { shortName } from "@/lib/format";
+
+export type HolderKind = "etf" | "treasury_company" | "government";
+export type ProofTile = {
+  id: string;
+  label: string;
+  name: string;
+  kind: HolderKind;
+  coins: string[];
+  /** USD value found at the holder's attributed addresses */
+  usd: number;
+  /** on-chain value over the disclosed value, for the coins that have a disclosed figure; null for governments and when none */
+  coverage: number | null;
+  href: string;
+  /** position and size in percent of the map box */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+};
+export type ProofMap = { tiles: ProofTile[]; usd: number; holders: number; coins: number; funds: { checked: number; verified: number }; rest: { count: number; usd: number; x: number; y: number; w: number; h: number } | null };
+
+type Rect = { x: number; y: number; w: number; h: number };
+
+/** Squarified treemap (Bruls, Huizing, van Wijk): values sorted large to small, laid out in rows that keep tiles close to square. */
+function squarify(values: number[], box: Rect): Rect[] {
+  const total = values.reduce((a, b) => a + b, 0);
+  const areas = values.map((v) => (v / total) * box.w * box.h);
+  const out: Rect[] = [];
+  let rect = { ...box };
+  const worst = (row: number[], side: number) => {
+    const s = row.reduce((a, b) => a + b, 0);
+    return Math.max((side * side * Math.max(...row)) / (s * s), (s * s) / (side * side * Math.min(...row)));
+  };
+  const place = (row: number[]) => {
+    const s = row.reduce((a, b) => a + b, 0);
+    if (rect.w >= rect.h) {
+      const cw = s / rect.h;
+      let y = rect.y;
+      for (const a of row) out.push({ x: rect.x, y, w: cw, h: a / cw }), (y += a / cw);
+      rect = { x: rect.x + cw, y: rect.y, w: rect.w - cw, h: rect.h };
+    } else {
+      const rh = s / rect.w;
+      let x = rect.x;
+      for (const a of row) out.push({ x, y: rect.y, w: a / rh, h: rh }), (x += a / rh);
+      rect = { x: rect.x, y: rect.y + rh, w: rect.w, h: rect.h - rh };
+    }
+  };
+  let row: number[] = [];
+  for (const a of areas) {
+    const side = Math.min(rect.w, rect.h);
+    if (!row.length || worst([...row, a], side) <= worst(row, side)) row.push(a);
+    else place(row), (row = [a]);
+  }
+  if (row.length) place(row);
+  return out;
+}
+
+const ANCHOR: Record<HolderKind, string> = { etf: "/etfs#chains", treasury_company: "/treasuries#chains-companies", government: "/treasuries#chains-governments" };
+
+/**
+ * Every holder whose addresses we read, on every chain, sized by the USD value found there.
+ * Holders under `minShare` of the total are folded into one "smaller holders" tile.
+ */
+export function proofMap(aspect = 1.5, minShare = 0.004): ProofMap {
+  const prices = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
+  const price = (coin: string) => (coin === "solana" ? (solPrice()?.usd ?? prices.solana?.usd ?? null) : (prices[coin]?.usd ?? null));
+  type Acc = { id: string; label: string; name: string; kind: HolderKind; coins: Set<string>; usd: number; found: number; disclosed: number; href: string };
+  const by = new Map<string, Acc>();
+  const add = (id: string, init: () => Omit<Acc, "coins" | "usd" | "found" | "disclosed">, coin: string, usd: number, disclosedUsd: number | null) => {
+    const a = by.get(id) ?? { ...init(), coins: new Set<string>(), usd: 0, found: 0, disclosed: 0 };
+    a.coins.add(coin);
+    a.usd += usd;
+    if (disclosedUsd) (a.found += usd), (a.disclosed += disclosedUsd);
+    by.set(id, a);
+  };
+
+  const sol = price("solana");
+  for (const r of rows()) {
+    if (!r.registry_id || r.onchain_sol === null || !sol) continue;
+    const kind: HolderKind = r.kind === "etf" ? "etf" : "treasury_company";
+    add(r.registry_id, () => ({ id: r.registry_id!, label: r.ticker ?? shortName(r.name, kind), name: r.name, kind, href: `/entity/${r.id}` }), "solana", r.onchain_sol * sol, r.disclosed ? r.disclosed.sol * sol : null);
+  }
+  for (const r of chainRows().rows) {
+    const p = price(r.coin);
+    if (!p) continue;
+    add(r.id, () => ({ id: r.id, label: r.ticker ?? shortName(r.name, r.kind), name: r.name, kind: r.kind, href: ANCHOR[r.kind] }), r.coin, r.onchain * p, r.kind !== "government" && r.disclosed ? r.disclosed.amount * p : null);
+  }
+
+  const all = [...by.values()].filter((a) => a.usd >= 1).sort((a, b) => b.usd - a.usd);
+  const total = all.reduce((s, a) => s + a.usd, 0);
+  const funds = all.filter((a) => a.kind === "etf" && a.disclosed > 0);
+  const big = all.filter((a) => a.usd >= total * minShare);
+  const small = all.slice(big.length);
+  const values = [...big.map((a) => a.usd), ...(small.length ? [small.reduce((s, a) => s + a.usd, 0)] : [])];
+  const rects = squarify(values, { x: 0, y: 0, w: aspect, h: 1 });
+  const pct = (r: Rect) => ({ x: (r.x / aspect) * 100, y: r.y * 100, w: (r.w / aspect) * 100, h: r.h * 100 });
+  const tiles: ProofTile[] = big.map((a, i) => ({
+    id: a.id,
+    label: a.label,
+    name: a.name,
+    kind: a.kind,
+    coins: [...a.coins],
+    usd: a.usd,
+    coverage: a.disclosed ? a.found / a.disclosed : null,
+    href: a.href,
+    ...pct(rects[i]),
+  }));
+  return {
+    tiles,
+    usd: total,
+    holders: all.length,
+    coins: new Set(all.flatMap((a) => [...a.coins])).size,
+    funds: { checked: funds.length, verified: funds.filter((a) => a.found / a.disclosed >= 0.98).length },
+    rest: small.length ? { count: small.length, usd: values.at(-1)!, ...pct(rects.at(-1)!) } : null,
+  };
+}
