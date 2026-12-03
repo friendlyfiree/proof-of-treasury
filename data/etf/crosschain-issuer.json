@@ -1,6 +1,6 @@
 {
   "note": "Holdings reported by each issuer, read from its own page or API (pipeline/lib/etp-sources.ts). Key: <entity_id>:<coingecko coin id>.",
-  "fetched_at": "2026-12-03T15:06:37.489Z",
+  "fetched_at": "2026-12-03T16:07:47.089Z",
   "entries": {
     "globalx-ebtc:bitcoin": {
       "amount": 1364.611940461,
@@ -83,6 +83,40 @@
       "source_url": "https://nxtassets.com/asset/de000nxta018/",
       "note": "units outstanding times the coin entitlement (Bezugswert), added up over the issuer's 2 BTC products",
       "method": "nxtassets"
+    },
+    "3iq-solq:solana": {
+      "amount": 983956.7999999999,
+      "as_of": "2026-11-30",
+      "source_url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf",
+      "note": "units outstanding times SOL per unit, both from the issuer's fund page",
+      "method": "3iq"
+    },
+    "hashdex-nciq:solana": {
+      "amount": 142832.23,
+      "as_of": "2026-12-02",
+      "source_url": "https://www.hashdex-etfs.com/nciq",
+      "method": "hashdex"
+    },
+    "virtune:solana": {
+      "amount": 306441.22488,
+      "as_of": "2026-12-02",
+      "source_url": "https://www.virtune.com/en/product/solana",
+      "note": "ETPs outstanding times SOL per ETP, both from the issuer's product page",
+      "method": "virtune"
+    },
+    "bitwise-bsol-eu:solana": {
+      "amount": 89402.61,
+      "as_of": "2026-12-03",
+      "source_url": "https://bitwiseinvestments.eu/products/bitwise-solana-staking-etp/",
+      "note": "assets in cold storage, from the issuer's product page",
+      "method": "bitwise_eu"
+    },
+    "bitwise-esol:solana": {
+      "amount": 142495.41,
+      "as_of": "2026-12-03",
+      "source_url": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/",
+      "note": "assets in cold storage, from the issuer's product page",
+      "method": "bitwise_eu"
     },
     "nxtassets:ethereum": {
       "amount": 8580.75961312,
