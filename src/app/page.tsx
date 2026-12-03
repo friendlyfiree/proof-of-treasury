@@ -3,8 +3,9 @@ import { Constellation } from "@/components/overview/constellation";
 import { CountUp } from "@/components/terminal/count-up";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBar, ExtLink, SolChange, coverageLevel } from "@/components/ui";
-import { constellation, latestPurchases, mnavData, rows, solPrice, terminalStats } from "@/lib/data";
+import { constellation, flowsData, latestPurchases, mnavData, rows, solPrice, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
+import { CgCredit } from "@/components/cg";
 
 const td = "px-3 py-1.5 whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
@@ -30,6 +31,17 @@ export default function Overview() {
   const buys = latestPurchases(6);
   const withMnav = (mnavData()?.companies ?? []).filter((c) => c.m_nav !== null);
   const belowOne = withMnav.filter((c) => c.m_nav! < 1).length;
+  const fl = flowsData();
+  const move = fl?.funds
+    .map((fund, i) => ({ fund, net: fl.totals["30"][i].in - fl.totals["30"][i].out }))
+    .sort((a, b) => Math.abs(b.net) - Math.abs(a.net))[0];
+  const findings = [
+    { big: `${f.sol(onchain)} SOL`, cls: "text-positive", text: `found on Solana in ${stats.wallets} custody wallets we traced. ${verified} of ${checked.length} funds fully verified.`, href: "/terminal" },
+    { big: `${belowOne} of ${withMnav.length}`, cls: "text-negative", text: "BTC, ETH and SOL treasury companies trade below the crypto they hold.", href: "/mnav" },
+    ...(move && Math.abs(move.net) >= 1
+      ? [{ big: `${move.net < 0 ? "" : "+"}${f.sol(Math.abs(move.net))} SOL`, cls: move.net < 0 ? "text-negative" : "text-positive", text: `${move.net < 0 ? "left" : "went into"} ${move.fund.name} wallets in 30 days.`, href: "/flows" }]
+      : []),
+  ];
 
   return (
     <div className="space-y-3">
@@ -54,27 +66,17 @@ export default function Overview() {
               <span className="text-muted-foreground">We check it on Solana, every day.</span>
             </span>
           </h1>
-          <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[11px] tracking-wider text-muted-foreground">
-            <div>
-              <dt>FUNDS VERIFIED</dt>
-              <dd className="mt-1 text-[20px] text-positive tabular-nums">
-                {verified}
-                <span className="text-dim">/{checked.length}</span>
-              </dd>
-            </div>
-            <div>
-              <dt>SEEN ON-CHAIN</dt>
-              <dd className="mt-1 text-[20px] text-foreground tabular-nums">{f.sol(onchain)} SOL</dd>
-            </div>
-            <div>
-              <dt>CUSTODY WALLETS</dt>
-              <dd className="mt-1 text-[20px] text-foreground tabular-nums">{stats.wallets}</dd>
-            </div>
-            <div>
-              <dt>SOL / USD</dt>
-              <dd className="mt-1 text-[20px] text-foreground tabular-nums">{f.usd(price?.usd, "detailed")}</dd>
-            </div>
-          </dl>
+          <ul className="pointer-events-auto mt-8 max-w-xl divide-y divide-border border-y border-border bg-background/50 backdrop-blur-[2px]">
+            {findings.map((x) => (
+              <li key={x.href}>
+                <Link href={x.href} className="group flex items-baseline gap-4 px-1 py-2.5 hover:bg-accent-soft">
+                  <span className={`w-[150px] shrink-0 text-right text-[22px] leading-none tabular-nums ${x.cls}`}>{x.big}</span>
+                  <span className="font-sans text-[14px] text-muted-foreground group-hover:text-foreground">{x.text}</span>
+                  <span className="ml-auto pr-2 text-dim group-hover:text-accent">&rarr;</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
           <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
             <Link href="/terminal" className="flex h-10 items-center bg-accent px-5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
               OPEN TERMINAL &rarr;
@@ -148,7 +150,7 @@ export default function Overview() {
           </table>
         </Panel>
 
-        <Panel code="FILE" title="Latest filings" meta="Data by CoinGecko API" i={3}>
+        <Panel code="FILE" title="Latest filings" meta={<CgCredit />} i={3}>
           <ul>
             {buys.map((b, i) => (
               <li key={`${b.id}-${b.day}-${i}`} className="flex items-baseline justify-between gap-3 border-t border-border px-3 py-1.5 text-[12px] first:border-t-0 hover:bg-muted/60">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ExtLink, Num, Sol, SolChange, Usd } from "@/components/ui";
 import { type SeriesChange, weeklyReport } from "@/lib/data";
 import * as f from "@/lib/format";
+import { CgCredit } from "@/components/cg";
 
 export const metadata: Metadata = {
   title: "Weekly report",
@@ -116,7 +117,7 @@ export default function Report() {
                 (<Num value={priceChange}>{f.pct(priceChange, { signed: true })}</Num>)
               </>
             ) : null}
-            . Data by CoinGecko API.
+            . <CgCredit />.
           </li>
         </ul>
       </section>
@@ -164,10 +165,10 @@ export default function Report() {
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-muted-foreground">Data by CoinGecko API, linked to each filing.</p>
+            <p className="text-xs text-muted-foreground"><CgCredit />, linked to each filing.</p>
           </>
         ) : (
-          <p className="text-muted-foreground">No treasury company reported a change in SOL holdings this week. Data by CoinGecko API.</p>
+          <p className="text-muted-foreground">No treasury company reported a change in SOL holdings this week. <CgCredit />.</p>
         )}
       </section>
 

@@ -6,6 +6,7 @@ import { Kpi, Panel } from "@/components/terminal/panel";
 import { CoverageBadge, CoverageBar, Change, ExtLink, Num, Sol, SolChange, Usd, coverageLevel } from "@/components/ui";
 import { type Row, insights, latestPurchases, rows, solPrice, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
+import { CgCredit } from "@/components/cg";
 
 const th = "h-7 px-3 text-left text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
@@ -177,7 +178,7 @@ export default function Terminal() {
         </Panel>
       </div>
 
-      <Panel id="trsy" code="TRSY" title="Treasury companies" meta="Holdings and purchases from filings, data by CoinGecko API" className="xl:col-span-8" i={4}>
+      <Panel id="trsy" code="TRSY" title="Treasury companies" meta={<>Holdings and purchases from filings. <CgCredit /></>} className="xl:col-span-8" i={4}>
         <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
             <thead>
@@ -226,7 +227,7 @@ export default function Terminal() {
         </p>
       </Panel>
 
-      <Panel code="FILE" title="Latest treasury filings" meta="Data by CoinGecko API" className="xl:col-span-4" i={5}>
+      <Panel code="FILE" title="Latest treasury filings" meta={<CgCredit />} className="xl:col-span-4" i={5}>
         <ul>
           {buys.map((b, i) => (
             <li key={`${b.id}-${b.day}-${i}`} className="border-t border-border px-3 py-2 first:border-t-0 hover:bg-muted/60">

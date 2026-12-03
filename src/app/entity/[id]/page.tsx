@@ -6,6 +6,7 @@ import { Change, CoverageBadge, CoverageBar, ExtLink, Num, Sol, SolChange, Stat,
 import { company, onchainEntity, registryEntity, row, rows, flows, solPrice, validators } from "@/lib/data";
 import * as f from "@/lib/format";
 import { WatchStar } from "@/components/wallet/watchlist";
+import { CgCredit } from "@/components/cg";
 
 export const dynamicParams = false;
 
@@ -110,7 +111,7 @@ export default async function EntityPage({ params }: Props) {
           <h2 id="purchases" className="text-xl font-semibold tracking-tight">
             Holdings and purchases
           </h2>
-          <HoldingChart points={c.holding_chart.holdings} onchain={chainSeries} label="Disclosed: company filings, data by CoinGecko API. On-chain: attributed wallets, daily." />
+          <HoldingChart points={c.holding_chart.holdings} onchain={chainSeries} label="Disclosed: company filings, data provided by CoinGecko. On-chain: attributed wallets, daily." />
           <div className="overflow-x-auto rounded-lg border border-border">
             <table className="w-full min-w-[640px] text-sm">
               <thead className="border-b border-border bg-muted/50">
@@ -144,7 +145,7 @@ export default async function EntityPage({ params }: Props) {
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-muted-foreground">Data by CoinGecko API. Each row links to the filing or press release it comes from.</p>
+          <p className="text-xs text-muted-foreground"><CgCredit />. Each row links to the filing or press release it comes from.</p>
         </section>
       ) : null}
 
