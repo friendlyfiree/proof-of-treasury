@@ -20,5 +20,5 @@ export async function GET() {
   if (!res?.ok) return NextResponse.json({ error: "CoinGecko API unavailable" }, { status: 502 });
   const body = (await res.json()) as Record<string, { usd: number; usd_24h_change?: number }>;
   const prices = Object.fromEntries(COINS.map((c) => [c, { usd: body[c]?.usd ?? null, change_24h: body[c]?.usd_24h_change ?? null }]));
-  return NextResponse.json({ attribution: "Data by CoinGecko API", at: new Date().toISOString(), prices });
+  return NextResponse.json({ attribution: "Data provided by CoinGecko", at: new Date().toISOString(), prices });
 }

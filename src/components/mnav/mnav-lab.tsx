@@ -6,6 +6,7 @@ import { Panel } from "@/components/terminal/panel";
 import type { MnavCompany, MnavData } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COINS, type Prices, type Result, type Scenario, coinLabel, simulate, stressCurve } from "@/lib/mnav";
+import { CgCredit } from "@/components/cg";
 
 type SortKey = "nav" | "pnlPct" | "mnav" | "breakEven" | "mnavOne" | "name";
 type Row = { c: MnavCompany; r: Result; price: number | null };
@@ -206,7 +207,7 @@ export function MnavLab({ data }: { data: MnavData }) {
         .map((v) => `"${String(v).replace(/"/g, '""')}"`)
         .join(","),
     );
-    const blob = new Blob([[head.join(","), ...lines, "", '"Data by CoinGecko API"'].join("\n")], { type: "text/csv" });
+    const blob = new Blob([[head.join(","), ...lines, "", '"Data provided by CoinGecko, https://www.coingecko.com/en/api"'].join("\n")], { type: "text/csv" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "mnav-scenario.csv";
@@ -231,7 +232,7 @@ export function MnavLab({ data }: { data: MnavData }) {
         meta={
           <span className="flex items-center gap-1.5">
             <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
-            {liveAt ? `PRICES LIVE, ${liveAt.slice(11, 16)} UTC` : "PRICES"} &middot; DATA BY COINGECKO API
+            {liveAt ? `PRICES LIVE, ${liveAt.slice(11, 16)} UTC` : "PRICES"} &middot; <CgCredit upper />
           </span>
         }
         className="xl:col-span-12"

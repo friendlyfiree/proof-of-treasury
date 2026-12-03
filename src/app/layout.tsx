@@ -10,6 +10,7 @@ import { rows, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COMMANDS } from "@/lib/nav";
 import "./globals.css";
+import { CgCredit } from "@/components/cg";
 
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
 const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans", display: "swap" });
@@ -74,10 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <footer className="border-t border-border bg-card text-[10px] tracking-wider text-muted-foreground">
             <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-5 gap-y-1 px-3 py-2 sm:px-4">
               <span>
-                DATA BY{" "}
-                <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
-                  COINGECKO API
-                </a>
+                <CgCredit upper className="text-accent" />
                 , ISSUER WEBSITES AND SOLANA MAINNET
               </span>
               <span className="tabular-nums">TREASURY SNAPSHOT {utc(stats.treasury_at)}</span>
