@@ -40,6 +40,13 @@ Through Helius RPC on mainnet:
 - `getTokenAccountsByOwner` finds liquid staking token balances.
 - `getVoteAccounts` and the validator info that validators publish through the Config program give each validator's name, stake and commission, used on the insights page.
 
+In the site (built from 3 Dec):
+
+- **Wallet connect.** Any Wallet Standard wallet (Phantom, Solflare, Backpack and others) is detected and can connect.
+- **Sign In With Solana.** The site issues a nonce, the wallet signs a SIWS message (or a plain signed message for wallets without `signIn`), and the server checks the Ed25519 signature before starting a session in a signed, httpOnly cookie. No password, no email, no transaction.
+- **Your stake vs the funds.** For a signed-in wallet the profile reads its stake accounts on mainnet and shows which of its validators also hold stake from tracked ETFs and treasury companies.
+- The browser talks to Solana through `/api/rpc`, a small proxy that allows only the methods the wallet flow needs, so the Helius key never reaches the browser.
+
 ## Setup
 
 Requires Node 24.
@@ -51,7 +58,7 @@ npm run refresh         # fetch CoinGecko, issuer and on-chain data into data/
 npm run dev             # site on http://localhost:3000
 ```
 
-`.env.example` lists the three variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY`, `HELIUS_API_KEY`. The repository already contains the latest data, so `npm run dev` works without keys.
+`.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY`, `HELIUS_API_KEY` and `AUTH_SECRET` (signs sign-in sessions, only required in production). The repository already contains the latest data, so `npm run dev` works without keys.
 
 ## Layout
 
