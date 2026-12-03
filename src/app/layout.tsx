@@ -6,6 +6,8 @@ import { CommandLine, type Entry } from "@/components/terminal/command-line";
 import { FnNav } from "@/components/terminal/fn-nav";
 import { TickerTape } from "@/components/terminal/ticker-tape";
 import { coverageLevel } from "@/components/ui";
+import { ConnectButton } from "@/components/wallet/connect-button";
+import { Providers } from "@/components/wallet/providers";
 import { rows, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 import { SECTIONS } from "@/lib/nav";
@@ -59,43 +61,46 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen font-mono text-[13px] antialiased">
         <Boot lines={boot} />
-        <div className="z-40 bg-background lg:sticky lg:top-0">
-          <TickerTape />
-          <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-3 py-2 sm:px-4">
-            <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Proof of Treasury, home">
-              <span className="bg-accent px-1.5 text-[12px] font-semibold tracking-wider text-accent-foreground">POT</span>
-              <span className="text-[12px] font-medium tracking-[0.18em]">PROOF OF TREASURY</span>
-            </Link>
-            <div className="order-last w-full md:order-none md:w-auto md:flex-1">
-              <CommandLine entries={entries} />
-            </div>
-            <div className="ml-auto flex items-center gap-3 text-[10px] tracking-wider text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
-                <span className="text-foreground">SOLANA MAINNET</span>
-              </span>
-              <span className="hidden tabular-nums lg:inline">SLOT {stats.slot?.toLocaleString("en-US") ?? "--"}</span>
-            </div>
-          </header>
-          <FnNav />
-        </div>
-        <main className="mx-auto max-w-[1480px] px-3 py-4 sm:px-4">{children}</main>
-        <footer className="border-t border-border bg-card text-[10px] tracking-wider text-muted-foreground">
-          <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-5 gap-y-1 px-3 py-2 sm:px-4">
-            <span>
-              DATA BY{" "}
-              <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
-                COINGECKO API
-              </a>
-              , ISSUER WEBSITES AND SOLANA MAINNET
-            </span>
-            <span className="tabular-nums">TREASURY SNAPSHOT {utc(stats.treasury_at)}</span>
-            <span className="tabular-nums">CHAIN SNAPSHOT {utc(stats.onchain_at)}</span>
-            <a href="https://github.com/friendlyfiree/proof-of-treasury" target="_blank" rel="noopener noreferrer" className="ml-auto hover:text-foreground">
-              SOURCE ON GITHUB
-            </a>
+        <Providers>
+          <div className="z-40 bg-background lg:sticky lg:top-0">
+            <TickerTape />
+            <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-3 py-2 sm:px-4">
+              <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Proof of Treasury, home">
+                <span className="bg-accent px-1.5 text-[12px] font-semibold tracking-wider text-accent-foreground">POT</span>
+                <span className="text-[12px] font-medium tracking-[0.18em]">PROOF OF TREASURY</span>
+              </Link>
+              <div className="order-last w-full md:order-none md:w-auto md:flex-1">
+                <CommandLine entries={entries} />
+              </div>
+              <div className="ml-auto flex items-center gap-3 text-[10px] tracking-wider text-muted-foreground">
+                <span className="flex items-center gap-1.5">
+                  <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
+                  <span className="text-foreground">SOLANA MAINNET</span>
+                </span>
+                <span className="hidden tabular-nums xl:inline">SLOT {stats.slot?.toLocaleString("en-US") ?? "--"}</span>
+                <ConnectButton />
+              </div>
+            </header>
+            <FnNav />
           </div>
-        </footer>
+          <main className="mx-auto max-w-[1480px] px-3 py-4 sm:px-4">{children}</main>
+          <footer className="border-t border-border bg-card text-[10px] tracking-wider text-muted-foreground">
+            <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-5 gap-y-1 px-3 py-2 sm:px-4">
+              <span>
+                DATA BY{" "}
+                <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  COINGECKO API
+                </a>
+                , ISSUER WEBSITES AND SOLANA MAINNET
+              </span>
+              <span className="tabular-nums">TREASURY SNAPSHOT {utc(stats.treasury_at)}</span>
+              <span className="tabular-nums">CHAIN SNAPSHOT {utc(stats.onchain_at)}</span>
+              <a href="https://github.com/friendlyfiree/proof-of-treasury" target="_blank" rel="noopener noreferrer" className="ml-auto hover:text-foreground">
+                SOURCE ON GITHUB
+              </a>
+            </div>
+          </footer>
+        </Providers>
       </body>
     </html>
   );
