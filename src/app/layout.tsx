@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://proof-of-treasury.vercel.app"),
   title: { default: "Proof of Treasury", template: "%s | Proof of Treasury" },
   description:
     "Public companies and ETFs say how much SOL they hold. Proof of Treasury shows how much of it can be seen on Solana right now, with every number linked to its source.",
@@ -17,9 +18,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="font-semibold tracking-tight">
               Proof of Treasury
             </Link>
-            <Link href="/methodology" className="text-sm text-muted-foreground hover:text-foreground">
-              Methodology
-            </Link>
+            <div className="flex items-center gap-4">
+              <Link href="/insights" className="text-sm text-muted-foreground hover:text-foreground">
+                Insights
+              </Link>
+              <Link href="/methodology" className="text-sm text-muted-foreground hover:text-foreground">
+                Methodology
+              </Link>
+            </div>
           </nav>
         </header>
         <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>

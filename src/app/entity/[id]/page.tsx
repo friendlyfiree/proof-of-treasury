@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HoldingChart } from "@/components/holding-chart";
-import { Change, CoverageBadge, CoverageBar, ExtLink, Num, Sol, Stat, Usd, solscan } from "@/components/ui";
-import { company, onchainEntity, registryEntity, row, rows, solPrice } from "@/lib/data";
+import { Change, CoverageBadge, CoverageBar, ExtLink, Num, Sol, SolChange, Stat, Usd, solscan } from "@/components/ui";
+import { company, onchainEntity, registryEntity, row, rows, flows, solPrice, validators } from "@/lib/data";
 import * as f from "@/lib/format";
 
 export const dynamicParams = false;
@@ -39,7 +39,9 @@ export default async function EntityPage({ params }: Props) {
   const price = solPrice();
   const c = r.coingecko_id ? company(r.coingecko_id) : null;
   const oc = r.registry_id ? onchainEntity(r.registry_id) : null;
+  const names = Object.fromEntries(Object.entries(validators()?.validators ?? {}).map(([vote, v]) => [vote, v.name]).filter((e): e is [string, string] => !!e[1]));
   const reg = r.registry_id ? registryEntity(r.registry_id) : null;
+  const fl = flows(r);
   const evidence = new Map(reg?.wallets.map((w) => [w.address, w]) ?? []);
 
   return (
@@ -148,7 +150,7 @@ export default async function EntityPage({ params }: Props) {
           </h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Stat label="In wallets" value={<Sol n={oc.wallet_sol} />} />
-            <Stat label="In stake accounts" value={<Sol n={oc.stake_sol} />} note={`${oc.stake_accounts} accounts, ${oc.stake_accounts_via_authority} found through withdraw authority`} />
+            <Stat label="In stake accounts" value={<Sol n={oc.stake_sol} />} note={`${oc.stake_account_count} accounts, ${oc.stake_accounts_via_authority} found through withdraw authority`} />
             <Stat label="In liquid staking tokens" value={<Sol n={oc.lst_sol} />} note="Valued at the CoinGecko price ratio to SOL" />
           </div>
 
@@ -158,9 +160,12 @@ export default async function EntityPage({ params }: Props) {
               <ul className="mt-2 divide-y divide-border rounded-lg border border-border text-sm">
                 {oc.validators.slice(0, 10).map((v) => (
                   <li key={v.voter} className="flex items-center justify-between gap-3 px-3 py-2">
-                    <ExtLink href={solscan(v.voter)} className="font-mono">
-                      {f.shortAddress(v.voter)}
-                    </ExtLink>
+                    <span>
+                      {names[v.voter] && <span className="mr-2 font-medium">{names[v.voter]}</span>}
+                      <ExtLink href={solscan(v.voter)} className="font-mono text-muted-foreground">
+                        {f.shortAddress(v.voter)}
+                      </ExtLink>
+                    </span>
                     <span>
                       <Sol n={v.delegated_sol} /> SOL, <Num value={v.delegated_sol / (oc.active_stake_sol || 1)}>{f.pct(v.delegated_sol / (oc.active_stake_sol || 1))}</Num>
                     </span>
@@ -244,7 +249,7 @@ export default async function EntityPage({ params }: Props) {
                           <Sol n={s.sol} />
                         </td>
                         <td className={td}>{s.status}</td>
-                        <td className={td}>{s.voter ? <span className="font-mono">{f.shortAddress(s.voter)}</span> : "--"}</td>
+                        <td className={td}>{s.voter ? (names[s.voter] ?? <span className="font-mono">{f.shortAddress(s.voter)}</span>) : "--"}</td>
                         <td className={td}>{s.found_via === "registry" ? "Attributed directly" : "Withdraw authority"}</td>
                       </tr>
                     ))}
@@ -259,6 +264,52 @@ export default async function EntityPage({ params }: Props) {
           No wallets are attributed to this {r.kind === "etf" ? "fund" : "company"} yet, so its holdings are not yet verified on-chain.
         </section>
       )}
+
+      {fl.length ? (
+        <section aria-labelledby="flows" className="space-y-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="flows" className="text-xl font-semibold tracking-tight">Daily flows</h2>
+            <p className="text-sm text-muted-foreground">Change in SOL from one recorded day to the next.</p>
+          </div>
+          <div className="overflow-x-auto rounded-lg border border-border">
+            <table className="w-full min-w-[560px] text-sm">
+              <thead className="border-b border-border bg-muted/50">
+                <tr>
+                  <th className={th}>Day</th>
+                  <th className={thNum}>Disclosed SOL</th>
+                  <th className={thNum}>Change</th>
+                  <th className={thNum}>On-chain SOL</th>
+                  <th className={thNum}>Change</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {fl.slice(0, 60).map((x) => (
+                  <tr key={x.day}>
+                    <td className={td}>{f.day(x.day)}</td>
+                    <td className={tdNum}>
+                      <Sol n={x.disclosed_sol} mode="detailed" />
+                    </td>
+                    <td className={tdNum}>
+                      <SolChange n={x.disclosed_change} />
+                    </td>
+                    <td className={tdNum}>
+                      <Sol n={x.onchain_sol} mode="detailed" />
+                    </td>
+                    <td className={tdNum}>
+                      <SolChange n={x.onchain_change} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {fl.length < 2 ? (
+            <p className="text-sm text-muted-foreground">
+              The first snapshot was recorded on {f.day(fl[fl.length - 1].day)}. Changes appear once the daily job has recorded a second day.
+            </p>
+          ) : null}
+        </section>
+      ) : null}
     </div>
   );
 }

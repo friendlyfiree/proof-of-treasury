@@ -1,0 +1,56 @@
+// Names and stake of the validators our entities delegate to, from Solana itself:
+// getVoteAccounts (stake, commission, identity) and the on-chain validator info
+// published through the Config program (name, website).
+import { existsSync, readdirSync } from "node:fs";
+import { readJson, writeJson } from "./lib/io.ts";
+import { LAMPORTS_PER_SOL, rpc } from "./lib/solana.ts";
+
+const CONFIG_PROGRAM = "Config1111111111111111111111111111111111111";
+
+type Vote = { votePubkey: string; nodePubkey: string; activatedStake: number; commission: number };
+type InfoAccount = {
+  account: { data: { parsed?: { type: string; info: { keys: { pubkey: string; signer: boolean }[]; configData: Record<string, string> } } } };
+};
+
+const ENT = "data/onchain/entities";
+const used = new Set<string>();
+for (const f of existsSync(ENT) ? readdirSync(ENT) : []) {
+  for (const v of readJson<{ validators: { voter: string }[] }>(`${ENT}/${f}`)?.validators ?? []) used.add(v.voter);
+}
+
+const votes = await rpc<{ current: Vote[]; delinquent: Vote[] }>("getVoteAccounts", [{ commitment: "finalized" }], 6 * 60 * 60 * 1000);
+const infos = await rpc<InfoAccount[]>("getProgramAccounts", [CONFIG_PROGRAM, { encoding: "jsonParsed" }], 24 * 60 * 60 * 1000);
+
+// Validator info is keyed by the validator identity (the signer key).
+const byIdentity = new Map<string, Record<string, string>>();
+for (const a of infos) {
+  const p = a.account.data.parsed;
+  if (p?.type !== "validatorInfo") continue;
+  const identity = p.info.keys.find((k) => k.signer)?.pubkey;
+  if (identity) byIdentity.set(identity, p.info.configData);
+}
+
+const all = [...votes.current.map((v) => ({ ...v, delinquent: false })), ...votes.delinquent.map((v) => ({ ...v, delinquent: true }))];
+const totalStake = all.reduce((a, v) => a + v.activatedStake, 0);
+const validators: Record<string, unknown> = {};
+for (const v of all) {
+  if (!used.has(v.votePubkey)) continue;
+  const info = byIdentity.get(v.nodePubkey);
+  validators[v.votePubkey] = {
+    name: info?.name?.trim() || null,
+    website: info?.website?.trim() || null,
+    identity: v.nodePubkey,
+    commission: v.commission,
+    activated_stake_sol: Math.round(v.activatedStake / LAMPORTS_PER_SOL),
+    delinquent: v.delinquent,
+  };
+}
+
+writeJson("data/onchain/validators.json", {
+  note: "Validators that tracked entities delegate to. Names are self-published by each validator on-chain (Config program validator info).",
+  fetched_at: new Date().toISOString(),
+  network_active_stake_sol: Math.round(totalStake / LAMPORTS_PER_SOL),
+  validators,
+});
+const named = Object.values(validators).filter((v) => (v as { name: string | null }).name).length;
+console.log(`Validators: ${Object.keys(validators).length} of ${used.size} used found, ${named} with a published name.`);

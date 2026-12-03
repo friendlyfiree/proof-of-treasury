@@ -1,0 +1,56 @@
+import { ImageResponse } from "next/og";
+import { row, rows } from "@/lib/data";
+import * as f from "@/lib/format";
+
+// Share card for each entity. Images cannot read the site's CSS variables,
+// so the neutral theme colors are written out here.
+const BG = "#fafafa";
+const FG = "#171717";
+const MUTED = "#6b6b6b";
+const BORDER = "#e5e5e5";
+const TONE = { verified: "#15803d", partial: "#b45309", none: "#6b6b6b" };
+
+export const alt = "Disclosed SOL compared with SOL seen on Solana";
+export const size = { width: 1200, height: 630 };
+export const contentType = "image/png";
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return rows().map((r) => ({ id: r.id }));
+}
+
+export default async function Image({ params }: { params: Promise<{ id: string }> }) {
+  const r = row((await params).id);
+  const level = r?.coverage === null || r?.coverage === undefined ? "none" : r.coverage >= 0.98 ? "verified" : "partial";
+  const status =
+    level === "verified" ? "Verified on-chain" : level === "partial" ? "Partly verified on-chain" : r?.onchain_sol ? "No disclosed figure yet" : "Not yet verified on-chain";
+
+  const stat = (label: string, value: string) => (
+    <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "28px 32px", border: `2px solid ${BORDER}`, borderRadius: 16 }}>
+      <div style={{ fontSize: 26, color: MUTED }}>{label}</div>
+      <div style={{ fontSize: 60, fontWeight: 700, marginTop: 8 }}>{value}</div>
+    </div>
+  );
+
+  return new ImageResponse(
+    (
+      <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", padding: 64, background: BG, color: FG, fontFamily: "sans-serif" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: MUTED }}>
+          <div>Proof of Treasury</div>
+          <div>{r?.ticker ?? (r?.kind === "etf" ? "ETF" : "Company")}</div>
+        </div>
+        <div style={{ display: "flex", fontSize: 64, fontWeight: 700, marginTop: 40, lineHeight: 1.1 }}>{r?.name ?? "Unknown entity"}</div>
+        <div style={{ display: "flex", alignItems: "center", marginTop: 20, fontSize: 32, color: TONE[level] }}>
+          <div style={{ width: 18, height: 18, borderRadius: 9, background: TONE[level], marginRight: 14 }} />
+          {status}
+        </div>
+        <div style={{ display: "flex", gap: 24, marginTop: "auto" }}>
+          {stat("Disclosed SOL", f.sol(r?.disclosed?.sol))}
+          {stat("On-chain SOL", f.sol(r?.onchain_sol))}
+          {stat("Coverage", f.pct(r?.coverage))}
+        </div>
+      </div>
+    ),
+    size,
+  );
+}

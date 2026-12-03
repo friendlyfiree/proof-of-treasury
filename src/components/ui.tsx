@@ -27,6 +27,17 @@ export function Change({ r }: { r: number | null | undefined }) {
   );
 }
 
+/** Signed change in SOL: +1,250.00 or -300.50, "--" when unknown. */
+export function SolChange({ n }: { n: number | null | undefined }) {
+  const tone = n === null || n === undefined || n === 0 ? "" : n > 0 ? "text-positive" : "text-negative";
+  const text = f.sol(n, "detailed");
+  return (
+    <Num value={n} className={tone}>
+      {n !== null && n !== undefined && n > 0 ? `+${text}` : text}
+    </Num>
+  );
+}
+
 export type CoverageLevel = "verified" | "partial" | "none";
 
 export function coverageLevel(c: number | null): CoverageLevel {
