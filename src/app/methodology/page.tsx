@@ -32,6 +32,22 @@ export default function Methodology() {
         attributed yet. It is never a finding about the company or fund.
       </p>
 
+      <h2 className={H2}>Other chains and governments</h2>
+      <p className={P}>
+        The same check runs for ETFs, treasury companies and governments whose Bitcoin and EVM addresses are attributed: confirmed BTC through the
+        public Esplora API, ETH (with stETH, wstETH and WETH), USDT, USDC, AVAX, BNB, WLD and RAIN through public RPC nodes, and HYPE through the
+        Hyperliquid API. Companies and governments are compared with CoinGecko&apos;s figure. A government figure covers all its known holdings, so
+        one set of seized-coin wallets usually covers only part of it.
+      </p>
+
+      <h2 className={H2}>Latest transfers</h2>
+      <p className={P}>
+        Each transaction is netted per holder: what reached its attributed addresses minus what left them, so moves between its own addresses cancel
+        out. Transfers under $1,000 are left out. All attributed addresses are re-read daily; the most recently active ones are checked again every
+        few seconds, so new transfers show up as they land. An OUT is coins leaving the attributed addresses, for a sale, a redemption or a move to an
+        address not attributed yet.
+      </p>
+
       <h2 className={H2}>Timing</h2>
       <p className={P}>
         Disclosures are as of the end of their date; on-chain balances are read at a specific slot, shown on each page. Small differences are expected
