@@ -36,7 +36,9 @@ export default function Methodology() {
       <p className={P}>
         The same check runs for ETFs, treasury companies and governments whose Bitcoin and EVM addresses are attributed: confirmed BTC through the
         public Esplora API, ETH (with stETH, wstETH and WETH), USDT, USDC, AVAX, BNB, WLD and RAIN through public RPC nodes, and HYPE through the
-        Hyperliquid API. Companies and governments are compared with CoinGecko&apos;s figure. A government figure covers all its known holdings, so
+        Hyperliquid API. Every EVM reading is checked a second time against CoinGecko&apos;s on-chain wallet balances API for the same addresses. Funds
+        are compared with the issuer&apos;s own figure, read daily from its page or API where it publishes one; companies and governments with
+        CoinGecko&apos;s figure. A government figure covers all its known holdings, so
         one set of seized-coin wallets usually covers only part of it.
       </p>
 

@@ -1,6 +1,6 @@
 {
   "note": "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM, RAIN on Arbitrum, USDT and USDC on Ethereum. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
-  "fetched_at": "2026-12-03T12:50:44.456Z",
+  "fetched_at": "2026-12-03T14:33:18.199Z",
   "entities": [
     {
       "id": "3iq-ethq",
@@ -85,7 +85,8 @@
           "address": "0x653520601413e2B313a76a208Cc79829D08B4b36",
           "amount": 1.00001e-10
         }
-      ]
+      ],
+      "coingecko_wallets": 6332.117202279363
     },
     {
       "id": "3iq-qeth",
@@ -158,7 +159,8 @@
           "address": "0x16E4c1510F9673429C0996902FF537f3a27a16ED",
           "amount": 0
         }
-      ]
+      ],
+      "coingecko_wallets": 264.88117053970916
     },
     {
       "id": "agrasc-france",
@@ -895,7 +897,8 @@
           "address": "0xFacB52A5620EC92ab16b049ADEe0F238b3B93040",
           "amount": 0
         }
-      ]
+      ],
+      "coingecko_wallets": 2444.1328680545107
     },
     {
       "id": "agrasc-france",
@@ -1632,7 +1635,8 @@
           "address": "0xFfD344f7F636dDAE0923a0192b3dcb03Cc26141D",
           "amount": 0
         }
-      ]
+      ],
+      "coingecko_wallets": 36685757.127553985
     },
     {
       "id": "agrasc-france",
@@ -2369,7 +2373,8 @@
           "address": "0xFfD344f7F636dDAE0923a0192b3dcb03Cc26141D",
           "amount": 0
         }
-      ]
+      ],
+      "coingecko_wallets": 739783.2536359999
     },
     {
       "id": "avalanche-treasury-corp",
@@ -2486,7 +2491,8 @@
           "address": "0xC0FfFdc89A5d0E2E6f50CBE375e710057B2F3865",
           "amount": 0
         }
-      ]
+      ],
+      "coingecko_wallets": 3274779.8198153693
     },
     {
       "id": "avax-one",
@@ -2780,7 +2786,8 @@
           "address": "0xf8adCd7767c6Aa5a3478eF37A1aA79F3F826BFe3",
           "amount": 0
         }
-      ]
+      ],
+      "coingecko_wallets": 857.4318109142077
     },
     {
       "id": "bitwise-bitw",
@@ -2789,9 +2796,14 @@
       "ticker": "BITW",
       "coingecko_entity_id": null,
       "coin": "ethereum",
-      "disclosed": null,
+      "disclosed": {
+        "amount": 39685.642722399316,
+        "as_of": "2026-12-02",
+        "source": "issuer",
+        "source_url": "https://bitwiseinvestments.com/crypto-funds/bitw"
+      },
       "onchain": 5735.114820234869,
-      "coverage": null,
+      "coverage": 0.14451359299764757,
       "addresses": [
         {
           "address": "0x3876cdDB1575bF9D4071D921dF8f5437889FAE23",
@@ -2805,7 +2817,8 @@
           "address": "0x6195aa5017b72a9d5b03E602e377aeaC12a24Cbc",
           "amount": 686.087571958575
         }
-      ]
+      ],
+      "coingecko_wallets": 5735.114820234868
     },
     {
       "id": "cea-industries",
@@ -2831,7 +2844,8 @@
           "address": "0x99369aE9bf72886a45b47ccD3Fa20E3F1014a825",
           "amount": 0
         }
-      ]
+      ],
+      "coingecko_wallets": 64498.119031002
     },
     {
       "id": "eightco-holdings",
@@ -2889,7 +2903,8 @@
           "address": "0x6B71F27B465e78923597b390967575e39166121e",
           "amount": 0
         }
-      ]
+      ],
+      "coingecko_wallets": 237097091.3293179
     },
     {
       "id": "eightco-holdings",
@@ -2947,7 +2962,8 @@
           "address": "0x9747d86364d997F8AA2105C7F93AA2aab783F529",
           "amount": 0
         }
-      ]
+      ],
+      "coingecko_wallets": 22.013794236173332
     },
     {
       "id": "enlivex",
@@ -3013,7 +3029,8 @@
           "address": "0xA49f84688F6b9600A9fCf0C8D3A6a1F1593E1AD3",
           "amount": 3030302407.146094
         }
-      ]
+      ],
+      "coingecko_wallets": 79546193021.66437
     },
     {
       "id": "globalx-eeth",
@@ -3022,9 +3039,14 @@
       "ticker": "EETH",
       "coingecko_entity_id": null,
       "coin": "ethereum",
-      "disclosed": null,
+      "disclosed": {
+        "amount": 12801.719442789392,
+        "as_of": "2026-12-02",
+        "source": "issuer",
+        "source_url": "https://www.globalxetfs.com.au/funds/eeth/"
+      },
       "onchain": 12790.02591268669,
-      "coverage": null,
+      "coverage": 0.9990865656637016,
       "addresses": [
         {
           "address": "0x0963D95ae1360AcC5d74FaC983B53760a6B886B8",
@@ -3038,7 +3060,8 @@
           "address": "0x7Ace13989a8b0b1AD84e22D6fF480E2A43BDD16F",
           "amount": 1.00001e-10
         }
-      ]
+      ],
+      "coingecko_wallets": 12790.025912686691
     },
     {
       "id": "hashdex-nciq",
@@ -3047,9 +3070,14 @@
       "ticker": "NCIQ",
       "coingecko_entity_id": null,
       "coin": "ethereum",
-      "disclosed": null,
+      "disclosed": {
+        "amount": 21053.33,
+        "as_of": "2026-12-02",
+        "source": "issuer",
+        "source_url": "https://www.hashdex-etfs.com/nciq"
+      },
       "onchain": 3088.8209919490187,
-      "coverage": null,
+      "coverage": 0.14671412987631974,
       "addresses": [
         {
           "address": "0xEda11f473Ed3a422EbdbE2093e1d775Ddc1551Fc",
@@ -3079,7 +3107,8 @@
           "address": "0x69E9244cA0ad36A46205206B41D5FC8747Ea2e70",
           "amount": 10.204929956452931
         }
-      ]
+      ],
+      "coingecko_wallets": 3088.8209919490187
     },
     {
       "id": "hyperliquid-strategies-inc",
@@ -3161,7 +3190,8 @@
           "address": "0xa8B0C0E877D7d6f51E988Ff4A2c2Fc89506E1e8C",
           "amount": 127639.81167786587
         }
-      ]
+      ],
+      "coingecko_wallets": null
     },
     {
       "id": "nxtassets",
@@ -3182,7 +3212,8 @@
           "address": "0x2Ae4C9EB368389662b4B0Ce9b25bE9A38c00B50E",
           "amount": 87.76348802712658
         }
-      ]
+      ],
+      "coingecko_wallets": 8676.473152827515
     },
     {
       "id": "taiwan-moj",
@@ -3275,7 +3306,8 @@
           "address": "0xddEfc0647dC8ff1146Bd07839bEafb49eeD036c5",
           "amount": 0
         }
-      ]
+      ],
+      "coingecko_wallets": 2650.5980483545572
     },
     {
       "id": "taiwan-moj",
@@ -3368,7 +3400,8 @@
           "address": "0xddEfc0647dC8ff1146Bd07839bEafb49eeD036c5",
           "amount": 0
         }
-      ]
+      ],
+      "coingecko_wallets": 2015964.640415
     },
     {
       "id": "taiwan-moj",
@@ -3461,7 +3494,8 @@
           "address": "0xddEfc0647dC8ff1146Bd07839bEafb49eeD036c5",
           "amount": 0
         }
-      ]
+      ],
+      "coingecko_wallets": 4969.24
     },
     {
       "id": "virtune",
@@ -3586,7 +3620,8 @@
           "address": "0x6deb8a36611793f522E033eE9E02a36304cbe139",
           "amount": 0
         }
-      ]
+      ],
+      "coingecko_wallets": 6032.717035625103
     },
     {
       "id": "virtune",
@@ -3711,7 +3746,8 @@
           "address": "0xfF6C74719b505f8A29F970E131DC2880Da40F05d",
           "amount": 0
         }
-      ]
+      ],
+      "coingecko_wallets": 39224.832455221665
     },
     {
       "id": "xtrackers-xeth",
@@ -3736,7 +3772,8 @@
           "address": "0x8d7F141b771dC5251B6657434DdC5FDe7904Ae8e",
           "amount": 1.05400001e-7
         }
-      ]
+      ],
+      "coingecko_wallets": 9931.725324082592
     },
     {
       "id": "yueda-digital-holding",
@@ -3774,7 +3811,8 @@
           "address": "0x15A8472cc9eFD2Add0d69cf43FDa7978070d1673",
           "amount": 1e-14
         }
-      ]
+      ],
+      "coingecko_wallets": 2.370141737e-7
     }
   ]
 }

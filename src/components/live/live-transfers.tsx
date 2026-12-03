@@ -14,7 +14,7 @@ const FILTERS: { k: Filter; label: string }[] = [
   { k: "treasury_company", label: "Treasuries" },
   { k: "government", label: "Governments" },
 ];
-const CHAIN: Record<Transfer["chain"], string> = { solana: "Solana", bitcoin: "Bitcoin", ethereum: "Ethereum", arbitrum: "Arbitrum" };
+const CHAIN: Record<Transfer["chain"], string> = { solana: "Solana", bitcoin: "Bitcoin", ethereum: "Ethereum", arbitrum: "Arbitrum", avalanche: "Avalanche" };
 const PAGE = 20;
 const WEEK = 7 * 86_400_000;
 
@@ -190,7 +190,7 @@ export function LiveTransfers(props: { initial: Transfer[]; entities: Record<str
       <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
         Transfers of $1,000 or more by attributed addresses over the last 30 days, netted per holder: moves between a holder&apos;s own addresses cancel out. The {polled}{" "}
         most recently active addresses are checked every {LIVE_POLL_SECONDS} s on Bitcoin (mempool.space), Ethereum (Blockscout) and Solana; all {props.addresses.toLocaleString("en-US")} are
-        re-read daily. Values at the current price. AVAX, BNB and HYPE transfers are not read yet.
+        re-read daily (Arbitrum and Avalanche too). Values at the current price. BNB and HYPE transfers are not read yet.
       </p>
     </div>
   );

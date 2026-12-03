@@ -1,4 +1,11 @@
 {
   "note": "Issuer holdings for ETFs checked on Bitcoin and EVM chains, copied by hand from issuer pages. Key: <entity_id>:<coingecko coin id>. Each entry keeps the issuer's as-of date and the page it was read from.",
-  "entries": {}
+  "entries": {
+    "coinshares-bitc:bitcoin": {
+      "amount": 22127.06,
+      "as_of": "2026-12-02",
+      "source_url": "https://coinshares.com/de/etp/physical-bitcoin/",
+      "note": "assets under management (USD 1,314,189,386) times the coin entitlement (0.0009619 BTC) divided by the price per security (USD 57.13), all from the issuer's page, data as of 02/12/2026"
+    }
+  }
 }

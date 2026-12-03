@@ -196,7 +196,7 @@ export function rows(): Row[] {
     return {
       ...base,
       onchain_sol: oc ? oc.total_sol : null,
-      coverage: oc && base.disclosed ? oc.total_sol / base.disclosed.sol : null,
+      coverage: oc && base.disclosed?.sol ? oc.total_sol / base.disclosed.sol : null, // a disclosed 0 has no ratio
       staked_share: oc && oc.total_sol > 0 ? oc.staked_share : null,
     };
   };
@@ -758,10 +758,12 @@ export type ChainRow = {
   key: string;
   id: string;
   name: string;
-  kind: "etf" | "treasury_company";
+  kind: "etf" | "treasury_company" | "government";
   ticker: string | null;
   coin: string;
   onchain: number;
+  /** EVM only: the same addresses summed from CoinGecko's on-chain wallet balances API, as a second source. */
+  coingecko_wallets?: number | null;
   disclosed: { amount: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null } | null;
   coverage: number | null;
   addresses: { address: string; amount: number }[];

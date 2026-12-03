@@ -18,7 +18,11 @@ type Disclosed = { btc: number; as_of: string | null; source: "coingecko" | "iss
 
 const mnav = readJson<{ fetched_at: string; companies: { id: string; holdings: { coin: string; amount: number }[] }[]; governments?: { id: string; holdings: { coin: string; amount: number }[] }[] }>("data/coingecko/mnav.json");
 const cgEntities = [...(mnav?.companies ?? []), ...(mnav?.governments ?? [])];
-const manual = readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string }> }>("data/etf/crosschain-manual.json")?.entries ?? {};
+// issuer figures: read automatically (fetch-etps.ts) or copied by hand; the automatic one wins when both exist
+const manual = {
+  ...(readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string }> }>("data/etf/crosschain-manual.json")?.entries ?? {}),
+  ...(readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string }> }>("data/etf/crosschain-issuer.json")?.entries ?? {}),
+};
 
 function disclosed(e: RegistryEntity): Disclosed | null {
   if (e.coingecko_entity_id) {
