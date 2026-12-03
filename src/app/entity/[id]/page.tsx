@@ -131,6 +131,11 @@ export default async function EntityPage({ params }: Props) {
                 STRESS TEST &rarr;
               </Link>
             )}
+            {oc ? (
+              <Link href={`/receipt/${r.id}`} className="flex h-7 items-center bg-accent px-2.5 text-[11px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
+              PRINT PROOF RECEIPT
+            </Link>
+            ) : null}
             <WatchStar id={r.id} label />
           </span>
         </div>

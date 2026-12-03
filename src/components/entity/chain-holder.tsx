@@ -110,6 +110,11 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
           {h.kind !== "government" ? <CoverageBadge coverage={h.coverage} /> : null}
           <span className="border border-border-strong px-1.5 text-[10px] tracking-wider text-muted-foreground">{back.tag}</span>
           {h.country ? <span className="text-[11px] text-muted-foreground">{h.country}</span> : null}
+          <span className="ml-auto">
+            <Link href={`/receipt/${h.id}`} className="flex h-7 items-center bg-accent px-2.5 text-[11px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
+              PRINT PROOF RECEIPT
+            </Link>
+          </span>
         </div>
         <dl className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
           {kpis.map((k) => (
