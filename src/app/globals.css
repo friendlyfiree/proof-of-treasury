@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* Neutral theme (brand deferred). All colors live here; components use the tokens only. */
+:root {
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.2 0 0);
+  --card: oklch(1 0 0);
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --border: oklch(0.9 0 0);
+  --ring: oklch(0.55 0 0);
+  --link: oklch(0.45 0.12 255);
+  --verified: oklch(0.5 0.13 150);
+  --verified-bg: oklch(0.95 0.04 150);
+  --partial: oklch(0.52 0.12 70);
+  --partial-bg: oklch(0.95 0.05 85);
+  --none: oklch(0.45 0 0);
+  --none-bg: oklch(0.95 0 0);
+  --negative: oklch(0.5 0.17 25);
+  --positive: oklch(0.5 0.13 150);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.16 0 0);
+    --foreground: oklch(0.94 0 0);
+    --card: oklch(0.2 0 0);
+    --muted: oklch(0.24 0 0);
+    --muted-foreground: oklch(0.72 0 0);
+    --border: oklch(0.3 0 0);
+    --ring: oklch(0.7 0 0);
+    --link: oklch(0.75 0.11 255);
+    --verified: oklch(0.78 0.13 150);
+    --verified-bg: oklch(0.3 0.05 150);
+    --partial: oklch(0.82 0.12 80);
+    --partial-bg: oklch(0.32 0.05 80);
+    --none: oklch(0.75 0 0);
+    --none-bg: oklch(0.27 0 0);
+    --negative: oklch(0.75 0.14 25);
+    --positive: oklch(0.78 0.13 150);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-verified: var(--verified);
+  --color-verified-bg: var(--verified-bg);
+  --color-partial: var(--partial);
+  --color-partial-bg: var(--partial-bg);
+  --color-none: var(--none);
+  --color-none-bg: var(--none-bg);
+  --color-negative: var(--negative);
+  --color-positive: var(--positive);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, monospace;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

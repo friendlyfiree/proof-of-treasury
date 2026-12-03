@@ -1,0 +1,81 @@
+// Number display rules: null/NaN shows "--", never -0, never scientific notation,
+// compact values abbreviate (K/M/B/T), detailed values show the full number.
+
+const DASH = "--";
+const ok = (n: number | null | undefined): n is number => typeof n === "number" && Number.isFinite(n);
+const noNegZero = (s: string) => (/^-[0.,%x$]*$/.test(s.replace(/[A-Z]/g, "")) ? s.slice(1) : s);
+
+const SUFFIX = [
+  { v: 1e12, s: "T" },
+  { v: 1e9, s: "B" },
+  { v: 1e6, s: "M" },
+  { v: 1e3, s: "K" },
+];
+
+function abbreviate(n: number, digits: number): string {
+  const a = Math.abs(n);
+  for (let i = SUFFIX.length - 1; i >= 0; i--) {
+    const { v, s } = SUFFIX[i];
+    const next = SUFFIX[i - 1];
+    if (a >= v && (!next || a < next.v)) {
+      const x = n / v;
+      const fixed = x.toFixed(Math.abs(x) >= 100 ? Math.max(0, digits - 1) : digits);
+      // 999,999 would round to "1000K": show it in the next unit instead
+      if (next && Math.abs(Number(fixed)) >= 1000) return `${(n / next.v).toFixed(digits).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "")}${next.s}`;
+      return `${fixed.replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "")}${s}`;
+    }
+  }
+  return n.toFixed(digits);
+}
+
+const grouped = (n: number, decimals: number) =>
+  n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+
+/** SOL amount. Compact: 10.02M. Detailed: 10,020,373.21 */
+export function sol(n: number | null | undefined, mode: "compact" | "detailed" = "compact"): string {
+  if (!ok(n)) return DASH;
+  if (n === 0) return "0";
+  const a = Math.abs(n);
+  if (a < 0.0001) return n > 0 ? "<0.0001" : ">-0.0001";
+  if (mode === "compact" && a >= 1000) return noNegZero(abbreviate(n, 2));
+  return noNegZero(grouped(n, a >= 1 ? 2 : 4));
+}
+
+/** USD value. Compact: $594.8M. Detailed: $594,753,136 */
+export function usd(n: number | null | undefined, mode: "compact" | "detailed" = "compact"): string {
+  if (!ok(n)) return DASH;
+  if (n === 0) return "$0.00";
+  const a = Math.abs(n);
+  if (a < 0.01) return n > 0 ? "<$0.01" : ">-$0.01";
+  const sign = n < 0 ? "-" : "";
+  if (mode === "compact" && a >= 1000) return `${sign}$${abbreviate(a, 1)}`;
+  return `${sign}$${grouped(a, a >= 1000 ? 0 : 2)}`;
+}
+
+/** Ratio as percent: 1.001 -> 100.1% */
+export function pct(r: number | null | undefined, opts: { signed?: boolean; decimals?: number } = {}): string {
+  if (!ok(r)) return DASH;
+  const d = opts.decimals ?? 1;
+  const v = r * 100;
+  if (v === 0) return `${(0).toFixed(d)}%`;
+  if (Math.abs(v) < 10 ** -d) return `${v > 0 ? "<" : ">-"}${(10 ** -d).toFixed(d)}%`;
+  const s = v.toFixed(d);
+  const out = noNegZero(s);
+  return `${opts.signed && v > 0 && !/^0\.0*$/.test(out) ? "+" : ""}${out}%`;
+}
+
+/** Multiple: 1.62x */
+export function ratio(n: number | null | undefined): string {
+  if (!ok(n)) return DASH;
+  if (n === 0) return "0x";
+  return `${n.toFixed(2)}x`;
+}
+
+/** 2026-12-02 -> 2 Dec 2026 */
+export function day(iso: string | null | undefined): string {
+  if (!iso) return DASH;
+  const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+  return Number.isNaN(d.getTime()) ? DASH : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+export const shortAddress = (a: string) => `${a.slice(0, 4)}...${a.slice(-4)}`;
