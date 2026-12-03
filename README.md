@@ -29,6 +29,7 @@ Through Helius RPC on mainnet:
 - `getMultipleAccounts` classifies every attributed address (wallet, stake account, token account).
 - `getProgramAccounts` on the Stake program, filtered by withdraw authority, finds the stake accounts each wallet controls, with their validator and status.
 - `getTokenAccountsByOwner` finds liquid staking token balances.
+- `getVoteAccounts` and the validator info that validators publish through the Config program give each validator's name, stake and commission, used on the insights page.
 
 ## Setup
 
