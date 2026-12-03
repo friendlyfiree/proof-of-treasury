@@ -1,0 +1,160 @@
+// ETH, AVAX, BNB, WLD and HYPE held by the ETFs and treasury companies in data/registry/evm/,
+// read from public RPC endpoints and the Hyperliquid API, next to what each one discloses.
+// Writes data/onchain/evm.json (one row per entity and coin) and appends to data/onchain/evm-history.json.
+// Disclosed: CoinGecko /public_treasury holdings (data/coingecko/mnav.json) for companies, issuer
+// figures copied by hand into data/etf/crosschain-manual.json ("<entity_id>:<coin>") for ETFs.
+// Not read yet: ETH staked on the beacon chain and AVAX staked on the P-Chain.
+import { existsSync, readdirSync } from "node:fs";
+import { isoDay, readJson, writeJson } from "./lib/io.ts";
+import type { RegistryEntity } from "./lib/registry.ts";
+
+const DIR = "data/registry/evm";
+const OUT = "data/onchain/evm.json";
+const HISTORY = "data/onchain/evm-history.json";
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+const RPC: Record<string, string> = {
+  ethereum: "https://ethereum-rpc.publicnode.com",
+  avalanche: "https://avalanche-c-chain-rpc.publicnode.com",
+  bnb: "https://bsc-rpc.publicnode.com",
+  optimism: "https://optimism-rpc.publicnode.com",
+  worldchain: "https://worldchain-mainnet.g.alchemy.com/public",
+  hyperevm: "https://rpc.hyperliquid.xyz/evm",
+};
+const TOKENS = {
+  stETH: "0xae7ab96520DE3A18E5e111B5EaAB095312D7fE84",
+  wstETH: "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+  WETH: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+  WLD_ETH: "0x163f8C2467924be0ae7B5347228CABF260318753",
+  WLD_OP: "0xdC6fF44d5d932Cbd77B52E5612Ba0529DC6226F1",
+  WLD_WORLD: "0x2cFc85d8E48F8EAB294be644d9E25C3030863003",
+};
+
+type Call = { method: string; params: unknown[] };
+
+async function rpcBatch(chain: string, calls: Call[], size = 20): Promise<(string | null)[]> {
+  const out: (string | null)[] = [];
+  for (let i = 0; i < calls.length; i += size) {
+    const body = calls.slice(i, i + size).map((c, j) => ({ jsonrpc: "2.0", id: j, ...c }));
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const res = await fetch(RPC[chain], { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body.length === 1 ? body[0] : body) });
+        const json = (await res.json()) as { id: number; result?: string; error?: unknown } | { id: number; result?: string; error?: unknown }[];
+        const list = Array.isArray(json) ? json : [json];
+        if (list.some((r) => r.error) || list.length !== body.length) throw new Error(`${chain}: ${JSON.stringify(list.find((r) => r.error)?.error ?? "short batch").slice(0, 120)}`);
+        out.push(...list.sort((a, b) => a.id - b.id).map((r) => r.result ?? null));
+        break;
+      } catch (err) {
+        if (attempt >= 3) throw err;
+        await sleep(1500 * (attempt + 1));
+      }
+    }
+  }
+  return out;
+}
+
+const units = (hex: string | null, decimals = 18) => (hex && hex !== "0x" ? Number(BigInt(hex)) / 10 ** decimals : 0);
+const balances = async (chain: string, addrs: string[], size?: number) => (await rpcBatch(chain, addrs.map((a) => ({ method: "eth_getBalance", params: [a, "latest"] })), size)).map((h) => units(h));
+const tokenBalances = async (chain: string, token: string, addrs: string[]) =>
+  (await rpcBatch(chain, addrs.map((a) => ({ method: "eth_call", params: [{ to: token, data: `0x70a08231${a.slice(2).toLowerCase().padStart(64, "0")}` }, "latest"] })))).map((h) => units(h));
+
+async function hyperliquid(user: string): Promise<number> {
+  const info = async (type: string) =>
+    (await (await fetch("https://api.hyperliquid.xyz/info", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type, user }) })).json()) as Record<string, unknown>;
+  const spot = (await info("spotClearinghouseState")) as { balances?: { coin: string; total: string }[] };
+  const stake = (await info("delegatorSummary")) as { delegated?: string; undelegated?: string; totalPendingWithdrawal?: string };
+  return Number(spot.balances?.find((b) => b.coin === "HYPE")?.total ?? 0) + Number(stake.delegated ?? 0) + Number(stake.undelegated ?? 0) + Number(stake.totalPendingWithdrawal ?? 0);
+}
+
+/** Amount of a coin held by each address, summed over the places it can sit. */
+async function read(coin: string, addrs: string[]): Promise<number[]> {
+  const sum = (...lists: number[][]) => addrs.map((_, i) => lists.reduce((a, l) => a + l[i], 0));
+  switch (coin) {
+    case "ethereum": {
+      const [rate] = await rpcBatch("ethereum", [{ method: "eth_call", params: [{ to: TOKENS.wstETH, data: "0x035faf82" }, "latest"] }]);
+      const wst = await tokenBalances("ethereum", TOKENS.wstETH, addrs);
+      return sum(await balances("ethereum", addrs), await tokenBalances("ethereum", TOKENS.stETH, addrs), await tokenBalances("ethereum", TOKENS.WETH, addrs), wst.map((w) => w * units(rate)));
+    }
+    case "avalanche-2":
+      return balances("avalanche", addrs);
+    case "binancecoin":
+      return balances("bnb", addrs);
+    case "worldcoin-wld":
+      return sum(await tokenBalances("ethereum", TOKENS.WLD_ETH, addrs), await tokenBalances("optimism", TOKENS.WLD_OP, addrs), await tokenBalances("worldchain", TOKENS.WLD_WORLD, addrs));
+    case "hyperliquid": {
+      const core: number[] = [];
+      for (const a of addrs) {
+        core.push(await hyperliquid(a));
+        await sleep(200);
+      }
+      return sum(core, await balances("hyperevm", addrs, 1));
+    }
+    default:
+      throw new Error(`no on-chain source for ${coin}`);
+  }
+}
+
+const mnav = readJson<{ fetched_at: string; companies: { id: string; holdings: { coin: string; amount: number }[] }[] }>("data/coingecko/mnav.json");
+const manual = readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string }> }>("data/etf/crosschain-manual.json")?.entries ?? {};
+
+function disclosed(e: RegistryEntity, coin: string) {
+  const amount = e.coingecko_entity_id ? mnav?.companies.find((c) => c.id === e.coingecko_entity_id)?.holdings.find((h) => h.coin === coin)?.amount : undefined;
+  if (amount) return { amount, as_of: mnav!.fetched_at.slice(0, 10), source: "coingecko" as const, source_url: null };
+  const m = manual[`${e.entity_id}:${coin}`];
+  return m ? { amount: m.amount, as_of: m.as_of, source: "issuer" as const, source_url: m.source_url } : null;
+}
+
+const rows = [];
+const problems: string[] = [];
+for (const f of existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".json")) : []) {
+  const e = readJson<RegistryEntity>(`${DIR}/${f}`)!;
+  const addrs = e.wallets.map((w) => w.address);
+  for (const coin of e.coins ?? []) {
+    try {
+      const amounts = await read(coin, addrs);
+      const onchain = amounts.reduce((a, b) => a + b, 0);
+      const d = disclosed(e, coin);
+      rows.push({
+        id: e.entity_id,
+        name: e.name,
+        kind: e.kind,
+        ticker: e.ticker,
+        coingecko_entity_id: e.coingecko_entity_id,
+        coin,
+        disclosed: d,
+        onchain,
+        coverage: d ? onchain / d.amount : null,
+        addresses: addrs.map((address, i) => ({ address, amount: amounts[i] })).sort((a, b) => b.amount - a.amount),
+      });
+    } catch (err) {
+      problems.push(`${e.entity_id} ${coin}: ${(err as Error).message}`);
+    }
+  }
+}
+
+if (!rows.length) {
+  console.log("No EVM balances fetched, keeping the previous file.");
+  process.exit(0);
+}
+const key = (r: { id: string; coin: string }) => `${r.id}:${r.coin}`;
+const prev = readJson<{ entities: (typeof rows)[number][] }>(OUT);
+for (const p of prev?.entities ?? []) if (!rows.some((r) => key(r) === key(p))) rows.push(p);
+
+writeJson(OUT, {
+  note: "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
+  fetched_at: new Date().toISOString(),
+  entities: rows,
+});
+
+const day = isoDay(Date.now());
+const history = readJson<Record<string, [string, number, number | null][]>>(HISTORY) ?? {};
+for (const r of rows) {
+  const points = (history[key(r)] ?? []).filter((p) => p[0] !== day);
+  points.push([day, Math.round(r.onchain * 1e6) / 1e6, r.disclosed?.amount ?? null]);
+  history[key(r)] = points;
+}
+writeJson(HISTORY, history);
+
+console.log(`EVM: ${rows.length} entity and coin rows.`);
+for (const r of rows) console.log(`- ${r.id} ${r.coin}: ${Math.round(r.onchain).toLocaleString("en-US")} on-chain${r.disclosed ? `, ${Math.round(r.disclosed.amount).toLocaleString("en-US")} disclosed (${((r.coverage ?? 0) * 100).toFixed(1)}%)` : ""}`);
+if (problems.length) console.log(`Problems (${problems.length}):\n- ${problems.join("\n- ")}`);

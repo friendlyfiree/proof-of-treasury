@@ -1,0 +1,1224 @@
+{
+  "note": "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
+  "fetched_at": "2026-12-03T12:25:55.959Z",
+  "entities": [
+    {
+      "id": "3iq-ethq",
+      "name": "3iQ Ether Staking ETF",
+      "kind": "etf",
+      "ticker": "ETHQ",
+      "coingecko_entity_id": null,
+      "coin": "ethereum",
+      "disclosed": null,
+      "onchain": 6332.117202279363,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0xa9fb11b6030eb7ce6d10cFe911A996b92F1f5252",
+          "amount": 6327.302337130909
+        },
+        {
+          "address": "0x044DEBB5dDBcDd0aefF89a86a5CA1C82F1E33Bb1",
+          "amount": 3.9845956255042165
+        },
+        {
+          "address": "0xa24e91aB76Eb40991006415FB6de816a81de8575",
+          "amount": 0.233218913000001
+        },
+        {
+          "address": "0x562FceE4A5Ec5e7E440d08E743acaa414f140401",
+          "amount": 0.232017225295499
+        },
+        {
+          "address": "0x1160ee9D0CBc19DD3EfEC42A83a4945e44110B27",
+          "amount": 0.178310586000001
+        },
+        {
+          "address": "0x7Ca48447B7B1561d21741a3619bE8926971761c1",
+          "amount": 0.178192398839921
+        },
+        {
+          "address": "0x62a5fB989C40f2426019E73cB154d0E280dE37Ab",
+          "amount": 0.008518249813800746
+        },
+        {
+          "address": "0x0C329C0566476e4c3dc7692842EEeFB580e6d368",
+          "amount": 0.000011118000001000001
+        },
+        {
+          "address": "0x31276633624a441252f226F8Cfe529d9D023a504",
+          "amount": 2.03500001e-7
+        },
+        {
+          "address": "0x0e891Ab59883481Fc7d6286D1077Cac20163448C",
+          "amount": 1.13500001e-7
+        },
+        {
+          "address": "0x91ED3f17d8339016a1d0De59f9Bd7C2E7B6B57e8",
+          "amount": 1.11300001e-7
+        },
+        {
+          "address": "0x224c6e560cC94F5207c4f164AA8eDe46Ffa820C6",
+          "amount": 1.01200001e-7
+        },
+        {
+          "address": "0x6D4f2d543318141496A2F6ff80315Fd6c0E98fb9",
+          "amount": 1.01200001e-7
+        },
+        {
+          "address": "0x170B4022F9B390349440277A53a3aE06F3F11e2E",
+          "amount": 1.01000002e-7
+        },
+        {
+          "address": "0x235c65cf42Ef2928c6150354163D04dBc6A79776",
+          "amount": 1.00100002e-7
+        },
+        {
+          "address": "0x57e51D342d15199e404444CA5AF28035D6453072",
+          "amount": 1.00100002e-7
+        },
+        {
+          "address": "0x9313e63A692F6B3A0D7Be51C4F4BA99f3A1854f3",
+          "amount": 1.0000000199999999e-7
+        },
+        {
+          "address": "0x653520601413e2B313a76a208Cc79829D08B4b36",
+          "amount": 1.00001e-10
+        }
+      ]
+    },
+    {
+      "id": "3iq-qeth",
+      "name": "3iQ The Ether Fund",
+      "kind": "etf",
+      "ticker": "QETH",
+      "coingecko_entity_id": null,
+      "coin": "ethereum",
+      "disclosed": null,
+      "onchain": 264.88117053970916,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0xEE34fcaA27E5F9b6AeC5cc193ada26FD0389587a",
+          "amount": 248.63490785276727
+        },
+        {
+          "address": "0x61E357744B26CCF94C97FEA1ae89BB260a72121C",
+          "amount": 1.5490016335355261
+        },
+        {
+          "address": "0x77B5aAF23E46e0DafD041623133518da1195428d",
+          "amount": 1.450875704583855
+        },
+        {
+          "address": "0xb8F514006b07226c70551acd33eF0C8c49f1aFb9",
+          "amount": 1.450276030262265
+        },
+        {
+          "address": "0xe405606F7b34b7d2C18EE58891F8A96fcBD02FC2",
+          "amount": 1.3998550687289528
+        },
+        {
+          "address": "0x77dD200d68f5C1BcD4aC070454c1d8E1CB27E648",
+          "amount": 1.398491966002584
+        },
+        {
+          "address": "0x1a3489fF8893a1EAc3Bb39B9cc39daCe629676a6",
+          "amount": 1.3978505368673602
+        },
+        {
+          "address": "0x7FaA6bc18e0fB44Dad6ef4a7Ae1E82E981CF073A",
+          "amount": 1.3911045526754928
+        },
+        {
+          "address": "0xA66dd9b78c0216c88afD7cd0804bC43A66b9d06D",
+          "amount": 1.2942614837682518
+        },
+        {
+          "address": "0x98DD835e0b0164CCEC4dF512F999AE6CCcC4d43C",
+          "amount": 1.2908499718146302
+        },
+        {
+          "address": "0xE99D0c8A5a294bB8d9DE5e363088BDBD05E93410",
+          "amount": 1.239969061888085
+        },
+        {
+          "address": "0xd2eb07b6c70b5802864A45a8DA6c977877dD2e3c",
+          "amount": 1.226355508492925
+        },
+        {
+          "address": "0x3e51333158eD1768668aC5dC6AC75fE1E3074fa8",
+          "amount": 1.1573597528219481
+        },
+        {
+          "address": "0x66Aa8a0d8C13C2e016f073CBD1FfB7927C7701C4",
+          "amount": 0.000011415500001000001
+        },
+        {
+          "address": "0x16E4c1510F9673429C0996902FF537f3a27a16ED",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "id": "avalanche-treasury-corp",
+      "name": "Avalanche Treasury Corporation",
+      "kind": "treasury_company",
+      "ticker": "AVAT",
+      "coingecko_entity_id": null,
+      "coin": "avalanche-2",
+      "disclosed": null,
+      "onchain": 3274779.8198153684,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0xEFe6e5574C0C8b4199264a42DeedE219A5d256c9",
+          "amount": 2206624.775208815
+        },
+        {
+          "address": "0x720EfA4a6193f1D25234674F8B041009C2608f35",
+          "amount": 626822.6011120584
+        },
+        {
+          "address": "0x88C358C345Dc7CA89dBB8301cdaEF674Cd6987C0",
+          "amount": 397501.999861132
+        },
+        {
+          "address": "0x97387b9b292Add0317c615d97F1f15dD408Ee2F9",
+          "amount": 30915.720015001
+        },
+        {
+          "address": "0x8Da8C161A493E957C0A3e44A3cE920b8ab0a2C45",
+          "amount": 12903.738579963001
+        },
+        {
+          "address": "0x1705500d222D24E9DC6754F6Ce1D3b6802aEEFE8",
+          "amount": 10.98499062425748
+        },
+        {
+          "address": "0x8de2cf20044bcef9067D38dd086410334616A142",
+          "amount": 0.000019886500002625
+        },
+        {
+          "address": "0x98a90680f275ee23BA7b4b5f5f3917448550e9e6",
+          "amount": 0.000013197288631
+        },
+        {
+          "address": "0x4d8708374a1Dc42126534Ba989C796313c0fD0cc",
+          "amount": 0.00001193000001575
+        },
+        {
+          "address": "0x03fF64055443b1228549793E9e49391b07101751",
+          "amount": 0.00000100000001575
+        },
+        {
+          "address": "0x2444CE0428Ac2aEd55B663E664966D942eF3Ca62",
+          "amount": 0.000001000000002625
+        },
+        {
+          "address": "0xB5244A69813FFA75f8218011C582B9B88a923EB7",
+          "amount": 4.3000001575e-7
+        },
+        {
+          "address": "0x8CADa8839c830e6f67a5E6837CBD0477E9c2384E",
+          "amount": 2.30000018375e-7
+        },
+        {
+          "address": "0x628eEF4DE1B5d6Db3Fa183B6CE9d3a5f28C4a791",
+          "amount": 1.000000105e-7
+        },
+        {
+          "address": "0x1c90D5440c0E768CF7Ed984770E0D51A6fe8E417",
+          "amount": 5.45108375e-10
+        },
+        {
+          "address": "0x75B0870CE99Bb97cA5313C75c3fCDad062aeE82c",
+          "amount": 3.40007875e-10
+        },
+        {
+          "address": "0xC9CEDe653245689928AE513209F2215138E5aE53",
+          "amount": 2.625e-15
+        },
+        {
+          "address": "0xf9059a012fA69b3e8d7D0488B30D0c7dB36A84ef",
+          "amount": 0
+        },
+        {
+          "address": "0x028811ddC744ebeC8C9c98e6F3ca1a30C5bF70Ea",
+          "amount": 0
+        },
+        {
+          "address": "0x273C7127C9051620E7fEDA011567F1cc53264864",
+          "amount": 0
+        },
+        {
+          "address": "0x5D78decDE0d344c329C427905EF2789437bC2266",
+          "amount": 0
+        },
+        {
+          "address": "0x9862A32092c7bf61DF1d36CbEAa2243C3c4A6802",
+          "amount": 0
+        },
+        {
+          "address": "0xa5aE8253F1315ac627cBec4edbD9C82db4c3CF07",
+          "amount": 0
+        },
+        {
+          "address": "0xB061CCf0289d63696FE939457B7fD9e68200D5ef",
+          "amount": 0
+        },
+        {
+          "address": "0xB66B4CA8714f60B9dcA1586055EA57659b2E1220",
+          "amount": 0
+        },
+        {
+          "address": "0xC0FfFdc89A5d0E2E6f50CBE375e710057B2F3865",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "id": "avax-one",
+      "name": "AVAX One",
+      "kind": "treasury_company",
+      "ticker": "AVX",
+      "coingecko_entity_id": "avax-one",
+      "coin": "avalanche-2",
+      "disclosed": {
+        "amount": 13800000,
+        "as_of": "2026-12-03",
+        "source": "coingecko",
+        "source_url": null
+      },
+      "onchain": 857.4318109142077,
+      "coverage": 0.0000621327399213194,
+      "addresses": [
+        {
+          "address": "0xeD9B72B1598592D6082bC3727b956e35fe0AdB77",
+          "amount": 846.46
+        },
+        {
+          "address": "0x9ee5e8fB2434daC611692aC4e17F1f363bBe00eE",
+          "amount": 1.8938171867650466
+        },
+        {
+          "address": "0x27D3CF6c08994a8B2ef17Eb218CD2817D6A8CB5c",
+          "amount": 1.1234
+        },
+        {
+          "address": "0x9758F9Ff0b1fE530604662991b45fb5a95b717c7",
+          "amount": 0.999931276286936
+        },
+        {
+          "address": "0x24708fC3572616Ef61629d3F15982c396c23F853",
+          "amount": 0.9987490459529237
+        },
+        {
+          "address": "0x113fA347a0d926eC5774e449c497a474bc89fddd",
+          "amount": 0.993562783
+        },
+        {
+          "address": "0xFbbB39fEC94DB8EBD5E4383Fbe72bD02ea73906E",
+          "amount": 0.992781842
+        },
+        {
+          "address": "0x786A7C978451e5F4b71b3585563e2EC31326c174",
+          "amount": 0.9379494069935465
+        },
+        {
+          "address": "0x378Be3AEA5Bb86E328C84C4cF2e46ff20bBA5625",
+          "amount": 0.862923861
+        },
+        {
+          "address": "0x8e35903f212A608B4C5159Aed6B7209779927d94",
+          "amount": 0.8603431037967428
+        },
+        {
+          "address": "0xf2614B91f6988c6F9914050dA270814806ea5ed4",
+          "amount": 0.605693895
+        },
+        {
+          "address": "0xd50B1Bf1fF33e3c296Ffc5d0A22ADcB02De402b0",
+          "amount": 0.36221482658
+        },
+        {
+          "address": "0xFD2E158c11955a8147D28862D07EaE3C743D4Db4",
+          "amount": 0.340296247
+        },
+        {
+          "address": "0x5b1D680F96Bbd29fD2829FFA7B092D27334Dc754",
+          "amount": 0.00011574518959611
+        },
+        {
+          "address": "0xDB29ee7a1c0Aa196e06Cb8D8Ca2796373287f270",
+          "amount": 0.00002265653270414
+        },
+        {
+          "address": "0x9dE6Ba075BB844cb97E791CBb63F5376a576997B",
+          "amount": 0.000001016231728
+        },
+        {
+          "address": "0x99de4Fd3731F84e6051Dc481a5F1cae980cA5C5F",
+          "amount": 0.0000010162170391
+        },
+        {
+          "address": "0x2f9DD3cD348D2952Aa8C349C278D236ef898e908",
+          "amount": 0.00000100084536487
+        },
+        {
+          "address": "0xb1C4BF95B39a70B0173c1540C294184d8819970a",
+          "amount": 0.0000010005784405
+        },
+        {
+          "address": "0x012b92232dbaf20F3757859A55BFbc30fBcAa60F",
+          "amount": 0.00000100029406548
+        },
+        {
+          "address": "0xd10ab3Ca731b4A1521209AB9caa6294969b442E6",
+          "amount": 0.0000010002387255
+        },
+        {
+          "address": "0xe3402612C34B2a1c58aFA9bfe23fa2F93e94A9ec",
+          "amount": 0.000001000000007875
+        },
+        {
+          "address": "0x5ae7412e090277AA8454392Adb3A6873936CB277",
+          "amount": 0.000001000000002625
+        },
+        {
+          "address": "0xEB8793E85C863A7Da1390b863E66F820Ae27Fa63",
+          "amount": 0.000001
+        },
+        {
+          "address": "0x970d26646dec01908A4EbFA1ca449bb3CfdA121e",
+          "amount": 7.760517e-10
+        },
+        {
+          "address": "0xdAa1408913EDC328eAC07F799d62d81C4D68ea11",
+          "amount": 6.43627329e-10
+        },
+        {
+          "address": "0x1EafcEC4C50E55340292837eF8610d063dc8ae08",
+          "amount": 6.088422e-10
+        },
+        {
+          "address": "0x6aC3641b5e689020474624802902C45aE54E396C",
+          "amount": 4.7348845e-10
+        },
+        {
+          "address": "0x8EE64c38B49Cac3759ba5E17f9fDD39446cC3357",
+          "amount": 4.72912401e-10
+        },
+        {
+          "address": "0x96DB212427Df84F063ecED34D5031817885447EC",
+          "amount": 4.545233e-10
+        },
+        {
+          "address": "0xf2b8D1534B19d6397ace4711e087643DCb280374",
+          "amount": 1.09675664e-10
+        },
+        {
+          "address": "0x17BC90cbaBce92270c40b07e0831DFC2141EBc7b",
+          "amount": 9.45755e-11
+        },
+        {
+          "address": "0x35754790bF50112C338613634E694fDa5322068B",
+          "amount": 7.118385e-11
+        },
+        {
+          "address": "0x0214fb92594C9f51d92Fc0ebC44E6917A6127740",
+          "amount": 0
+        },
+        {
+          "address": "0x0359FB71e8E71063Eec52E0036F538Bc95a16313",
+          "amount": 0
+        },
+        {
+          "address": "0x1928A631fF2e7D8041E5E9718a87D35939032C39",
+          "amount": 0
+        },
+        {
+          "address": "0x325a966C5D714A37cb86224E9b2F87F58C2B3096",
+          "amount": 0
+        },
+        {
+          "address": "0x34f70eE1fB3BfBd7Fb234f14DA64FBDCbE254bf2",
+          "amount": 0
+        },
+        {
+          "address": "0x38D23672aF6ce556d617a455DBE962634D39b3B1",
+          "amount": 0
+        },
+        {
+          "address": "0x40989Deb8bFb044D6b1Efcfaa046fdC43A9443F4",
+          "amount": 0
+        },
+        {
+          "address": "0x413FA1C084bB009f05405989B5675BA7829f8f72",
+          "amount": 0
+        },
+        {
+          "address": "0x456F9C911a6017bC011d7A5c930e12fe7EEbCAa1",
+          "amount": 0
+        },
+        {
+          "address": "0x4843599a5310afd021b8c67e8AC1E6a75FfD9b9d",
+          "amount": 0
+        },
+        {
+          "address": "0x50b75E7684281Ff407D47A4Cc873796E6FBCa0Dd",
+          "amount": 0
+        },
+        {
+          "address": "0x524991a8074FCfD7DC237aa93044AD61F934a4b4",
+          "amount": 0
+        },
+        {
+          "address": "0x5f0F16Fcfb0696c98c59106198275C8fC583528c",
+          "amount": 0
+        },
+        {
+          "address": "0x68820F2C85C9DB3853ef588fC45A6Ccd565d3dEf",
+          "amount": 0
+        },
+        {
+          "address": "0x6fcF5873416F9A0c6A3760298Be3214c4Be7Ea55",
+          "amount": 0
+        },
+        {
+          "address": "0x7276CB61F2CE111C1934a7EFD08659AbA82F187c",
+          "amount": 0
+        },
+        {
+          "address": "0x7d3b1f4e9DC8b6f35D1F27fe66c228c629b9967D",
+          "amount": 0
+        },
+        {
+          "address": "0x8893Bf1946703Dc6d0e9eaf10b1244f2252A5d87",
+          "amount": 0
+        },
+        {
+          "address": "0x8962A93Ea548894cd5893666CF07d2F38C480408",
+          "amount": 0
+        },
+        {
+          "address": "0x8a4102c388Bb67C7E179B78ed6E3216eb2684c13",
+          "amount": 0
+        },
+        {
+          "address": "0x94026c9Ce94CC25067a252453f2A3f01d303d3Ee",
+          "amount": 0
+        },
+        {
+          "address": "0x956935209FdD2FEEfd5eD810f3A7A58B99839a23",
+          "amount": 0
+        },
+        {
+          "address": "0x9819A1b21E5263fa5aBdE75fe0846E708A330053",
+          "amount": 0
+        },
+        {
+          "address": "0x9f848c50B9eE8d41184B7a3cB83b651CD24476F1",
+          "amount": 0
+        },
+        {
+          "address": "0xA436b87F9348CCF5574bd302FD28dA34DfD0Cdb4",
+          "amount": 0
+        },
+        {
+          "address": "0xA90885FF9b9B20eF49487e941d4b46FA567E45E3",
+          "amount": 0
+        },
+        {
+          "address": "0xb35c62c921F2c4Dd4396E74142fE055249686748",
+          "amount": 0
+        },
+        {
+          "address": "0xbEd8F8A09f60b005089fBD7bA7D155A1c1bF84d9",
+          "amount": 0
+        },
+        {
+          "address": "0xC5f9AD96B9583970711F701D99E448a626b17A17",
+          "amount": 0
+        },
+        {
+          "address": "0xD865d23132f4465f481073F112F16A600d639d87",
+          "amount": 0
+        },
+        {
+          "address": "0xdc071d378aB2A6536772FD38053A5cCAB931b2Bf",
+          "amount": 0
+        },
+        {
+          "address": "0xe98bc0003a07A8E89e1b5786F94b642feDA75f01",
+          "amount": 0
+        },
+        {
+          "address": "0xEDe4D02E707E6cCcD57043A98AeCEd1F091f75A4",
+          "amount": 0
+        },
+        {
+          "address": "0xefBF376d404cf56723e83833df0829a4b9d42B15",
+          "amount": 0
+        },
+        {
+          "address": "0xf6d39D69c1a5Ad4Eed3396030E63f19c6aFd3046",
+          "amount": 0
+        },
+        {
+          "address": "0xf8adCd7767c6Aa5a3478eF37A1aA79F3F826BFe3",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "id": "bitwise-bitw",
+      "name": "Bitwise 10 Crypto Index ETF",
+      "kind": "etf",
+      "ticker": "BITW",
+      "coingecko_entity_id": null,
+      "coin": "ethereum",
+      "disclosed": null,
+      "onchain": 5735.114820234869,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0x3876cdDB1575bF9D4071D921dF8f5437889FAE23",
+          "amount": 2961.322064705084
+        },
+        {
+          "address": "0x8cEB3A194731a9F9E592E093398Afc430E825F3A",
+          "amount": 2087.7051835712095
+        },
+        {
+          "address": "0x6195aa5017b72a9d5b03E602e377aeaC12a24Cbc",
+          "amount": 686.087571958575
+        }
+      ]
+    },
+    {
+      "id": "cea-industries",
+      "name": "BNB Standard Corporation (formerly CEA Industries)",
+      "kind": "treasury_company",
+      "ticker": "BNC",
+      "coingecko_entity_id": "cea-industries",
+      "coin": "binancecoin",
+      "disclosed": {
+        "amount": 515054,
+        "as_of": "2026-12-03",
+        "source": "coingecko",
+        "source_url": null
+      },
+      "onchain": 64498.119031002,
+      "coverage": 0.125225935593165,
+      "addresses": [
+        {
+          "address": "0x523a03Cc01E887e5f0EA38Cb45fB4643F33899FF",
+          "amount": 64498.119031002
+        },
+        {
+          "address": "0x99369aE9bf72886a45b47ccD3Fa20E3F1014a825",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "id": "eightco-holdings",
+      "name": "Eightco Holdings",
+      "kind": "treasury_company",
+      "ticker": "ORBS",
+      "coingecko_entity_id": "eightco-holdings",
+      "coin": "worldcoin-wld",
+      "disclosed": {
+        "amount": 277222975,
+        "as_of": "2026-12-03",
+        "source": "coingecko",
+        "source_url": null
+      },
+      "onchain": 237097091.3293179,
+      "coverage": 0.8552577264900858,
+      "addresses": [
+        {
+          "address": "0x00b9b84D8650422d1027833F1f75d90dE73183eA",
+          "amount": 30000000
+        },
+        {
+          "address": "0x6e7c0F2474d392483C6337542C131D0E25F9a046",
+          "amount": 30000000
+        },
+        {
+          "address": "0x9747d86364d997F8AA2105C7F93AA2aab783F529",
+          "amount": 30000000
+        },
+        {
+          "address": "0x2b0dF88d8636c690fe0Fc26321BFcCf0493C3358",
+          "amount": 30000000
+        },
+        {
+          "address": "0xD0a4cB143903EFd6c097f796D93E7E478664ea3E",
+          "amount": 25134993.016264
+        },
+        {
+          "address": "0x3BDaed590E77C969843B1d6ceD9bE72652F5ACd8",
+          "amount": 25000000
+        },
+        {
+          "address": "0xD236D755968Ec7868E26A9B876e9776b07cf01dA",
+          "amount": 23955780.031232998
+        },
+        {
+          "address": "0x3aD4F3E053cd4cf865062c91657eE0fd4a2A284E",
+          "amount": 22670687.171820913
+        },
+        {
+          "address": "0x46c92ebF406EdC6BB74367b6Ad0E2EB5ab19A070",
+          "amount": 20335631.11
+        },
+        {
+          "address": "0x6B71F27B465e78923597b390967575e39166121e",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "id": "eightco-holdings",
+      "name": "Eightco Holdings",
+      "kind": "treasury_company",
+      "ticker": "ORBS",
+      "coingecko_entity_id": "eightco-holdings",
+      "coin": "ethereum",
+      "disclosed": {
+        "amount": 11068,
+        "as_of": "2026-12-03",
+        "source": "coingecko",
+        "source_url": null
+      },
+      "onchain": 22.013794236173336,
+      "coverage": 0.0019889586407818337,
+      "addresses": [
+        {
+          "address": "0x2b0dF88d8636c690fe0Fc26321BFcCf0493C3358",
+          "amount": 22.010883889551828
+        },
+        {
+          "address": "0x6B71F27B465e78923597b390967575e39166121e",
+          "amount": 0.00291034662150877
+        },
+        {
+          "address": "0x46c92ebF406EdC6BB74367b6Ad0E2EB5ab19A070",
+          "amount": 0
+        },
+        {
+          "address": "0x3aD4F3E053cd4cf865062c91657eE0fd4a2A284E",
+          "amount": 0
+        },
+        {
+          "address": "0xD236D755968Ec7868E26A9B876e9776b07cf01dA",
+          "amount": 0
+        },
+        {
+          "address": "0xD0a4cB143903EFd6c097f796D93E7E478664ea3E",
+          "amount": 0
+        },
+        {
+          "address": "0x3BDaed590E77C969843B1d6ceD9bE72652F5ACd8",
+          "amount": 0
+        },
+        {
+          "address": "0x00b9b84D8650422d1027833F1f75d90dE73183eA",
+          "amount": 0
+        },
+        {
+          "address": "0x6e7c0F2474d392483C6337542C131D0E25F9a046",
+          "amount": 0
+        },
+        {
+          "address": "0x9747d86364d997F8AA2105C7F93AA2aab783F529",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "id": "globalx-eeth",
+      "name": "Global X 21Shares Ethereum ETF",
+      "kind": "etf",
+      "ticker": "EETH",
+      "coingecko_entity_id": null,
+      "coin": "ethereum",
+      "disclosed": null,
+      "onchain": 12790.02591268669,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0x0963D95ae1360AcC5d74FaC983B53760a6B886B8",
+          "amount": 9374.734394862226
+        },
+        {
+          "address": "0xf7Eb579ece18Fce70150875AE3EA9439541E9268",
+          "amount": 3415.2915178243643
+        },
+        {
+          "address": "0x7Ace13989a8b0b1AD84e22D6fF480E2A43BDD16F",
+          "amount": 1.00001e-10
+        }
+      ]
+    },
+    {
+      "id": "hashdex-nciq",
+      "name": "Hashdex Nasdaq CME Crypto Index ETF",
+      "kind": "etf",
+      "ticker": "NCIQ",
+      "coingecko_entity_id": null,
+      "coin": "ethereum",
+      "disclosed": null,
+      "onchain": 3088.8209919490187,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0xEda11f473Ed3a422EbdbE2093e1d775Ddc1551Fc",
+          "amount": 2678.2920608859226
+        },
+        {
+          "address": "0x2910D516469951e8010367B69567b8b746fc1289",
+          "amount": 209.33510846625126
+        },
+        {
+          "address": "0x7D1EAa0Dd4ad0Cd49B6b7925fA61b2216c18Ff22",
+          "amount": 144.1923491636228
+        },
+        {
+          "address": "0x2752709B059CB071fE07545F07F63f82C2035274",
+          "amount": 18.180222348967966
+        },
+        {
+          "address": "0x64C16C803501E3BDf44Bdde61ccb5eAF7C620101",
+          "amount": 17.33592896532706
+        },
+        {
+          "address": "0xCFe7786083Abd22cB8Ec7b8c00a1C5028e5A3f18",
+          "amount": 11.280392162473927
+        },
+        {
+          "address": "0x69E9244cA0ad36A46205206B41D5FC8747Ea2e70",
+          "amount": 10.204929956452931
+        }
+      ]
+    },
+    {
+      "id": "hyperliquid-strategies-inc",
+      "name": "Hyperliquid Strategies Inc.",
+      "kind": "treasury_company",
+      "ticker": "PURR",
+      "coingecko_entity_id": "hyperliquid-strategies-inc",
+      "coin": "hyperliquid",
+      "disclosed": {
+        "amount": 29275085,
+        "as_of": "2026-12-03",
+        "source": "coingecko",
+        "source_url": null
+      },
+      "onchain": 4744054.74211639,
+      "coverage": 0.16205092972800555,
+      "addresses": [
+        {
+          "address": "0xDC94648B243bA2B3E627d7984018B72D96Ffb55f",
+          "amount": 594424.0492757052
+        },
+        {
+          "address": "0x80d70dB097193AD5a60D434329e72251c19609b9",
+          "amount": 592243.9575039138
+        },
+        {
+          "address": "0x3E71175Af4D2a685411d4bB3c9550b525b2FB9eB",
+          "amount": 576367.7343479203
+        },
+        {
+          "address": "0x6788a77eAB0023851B1b7b4Ad6B1cc0a79aFBCF1",
+          "amount": 539489.2606244162
+        },
+        {
+          "address": "0x1DdF630620b6f46F608f4723b569C42225bD0977",
+          "amount": 415928.9669378341
+        },
+        {
+          "address": "0xaCF47525324D000A5A5C42C7622A0e1e26b3Cd50",
+          "amount": 330299.5473915438
+        },
+        {
+          "address": "0xeadC430e590E11b987A07e5E801B22dBb24e2525",
+          "amount": 220199.7258908387
+        },
+        {
+          "address": "0x7Fac3A828434D45efDA109FdB264D2cB188685C2",
+          "amount": 204222.03496199852
+        },
+        {
+          "address": "0x29764F15289E130Efdb57200a2bda61556d39CC0",
+          "amount": 204222.0348676938
+        },
+        {
+          "address": "0x058226e191faE1af7f4f400C996a60c13DBE7583",
+          "amount": 198179.41038204278
+        },
+        {
+          "address": "0x24B519d78eEa22312308F7369c102E32DF4D33E7",
+          "amount": 167068.03962738914
+        },
+        {
+          "address": "0x08d8983f65F2519B757160F42f6184BdF264A3A4",
+          "amount": 154140.6877625371
+        },
+        {
+          "address": "0x0d036f7A1b1e66f2e9F9A57c4b1005958C2168C2",
+          "amount": 154139.6665966587
+        },
+        {
+          "address": "0x1d6a840C77f81A6697B990C64fbcE8d05979e4Ef",
+          "amount": 137849.99678763945
+        },
+        {
+          "address": "0x98190b636490F01ceb19ec6280C17Ee6eeC459ea",
+          "amount": 127639.8174803922
+        },
+        {
+          "address": "0xa8B0C0E877D7d6f51E988Ff4A2c2Fc89506E1e8C",
+          "amount": 127639.81167786587
+        }
+      ]
+    },
+    {
+      "id": "nxtassets",
+      "name": "nxtAssets (all ETPs)",
+      "kind": "etf",
+      "ticker": null,
+      "coingecko_entity_id": null,
+      "coin": "ethereum",
+      "disclosed": null,
+      "onchain": 8676.473152827515,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0xFB295c64D91F91596CaDDf0bBc58AeF36865038e",
+          "amount": 8588.709664800388
+        },
+        {
+          "address": "0x2Ae4C9EB368389662b4B0Ce9b25bE9A38c00B50E",
+          "amount": 87.76348802712658
+        }
+      ]
+    },
+    {
+      "id": "virtune",
+      "name": "Virtune (all ETPs)",
+      "kind": "etf",
+      "ticker": null,
+      "coingecko_entity_id": null,
+      "coin": "ethereum",
+      "disclosed": null,
+      "onchain": 6032.717035625103,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0x7415FddEe86FEC4a0afd80Ac8898768E9407759f",
+          "amount": 4163.294933550782
+        },
+        {
+          "address": "0x03b08A39075f7e1c070355BcE55030ccE4e0f078",
+          "amount": 1091.7248612044555
+        },
+        {
+          "address": "0x83cc8Be35a77244d61e9186f81F01166A2014D3c",
+          "amount": 440.87731809951026
+        },
+        {
+          "address": "0xfF6C74719b505f8A29F970E131DC2880Da40F05d",
+          "amount": 195.31787980100782
+        },
+        {
+          "address": "0xd6F4a5f79103F8E116aDa8B3fdABB48e5517D0AF",
+          "amount": 72.76012224184511
+        },
+        {
+          "address": "0x456c07E3B9Bb7D4B004BfB82d4bB561d52ED2065",
+          "amount": 45.36679171783529
+        },
+        {
+          "address": "0x5D933fC4294e4252edec1Fe9387fCD93515D77FA",
+          "amount": 22.83286760788516
+        },
+        {
+          "address": "0x08260c09bb05b5898b655874650474A980Fa489a",
+          "amount": 0.13852013833209798
+        },
+        {
+          "address": "0xB94DD22cB487a3778aA2A77aDCD1CC15448D42C6",
+          "amount": 0.1320041745119869
+        },
+        {
+          "address": "0x7c1137c0183bBD808b7F4B0091E0E90D4E76Fba7",
+          "amount": 0.06368079631003383
+        },
+        {
+          "address": "0xD219213AC45D03dBa1FEf5fB50ef2C3B57e0E370",
+          "amount": 0.06339264941110906
+        },
+        {
+          "address": "0xda720dc2243b24202e8dfc24f9F27116f0e4510B",
+          "amount": 0.04873742324835165
+        },
+        {
+          "address": "0x8c72495ee32A2d9aD895da7EEAB0c32f8282Bc7C",
+          "amount": 0.024960131848345144
+        },
+        {
+          "address": "0xB1b5d8B23d1922856b09633CB3A90BB35d11A7E7",
+          "amount": 0.019197767378220577
+        },
+        {
+          "address": "0x6206D59Ba25572D1423a398a3269C0Dd8198fA85",
+          "amount": 0.011459797679386327
+        },
+        {
+          "address": "0x8Db75736fCB80b0A0EacD608ce94E57F80DDc6ad",
+          "amount": 0.009667523156455835
+        },
+        {
+          "address": "0x663247eAB36D1b35b81c80cEB6898C0e505f9e33",
+          "amount": 0.00931323655721205
+        },
+        {
+          "address": "0x6B3158333C20E7e3a56aFC3855F198e7482824D1",
+          "amount": 0.005256638159547845
+        },
+        {
+          "address": "0xEA9Efc4F8499930D5e21dDCe5c7256F3Fb108Edc",
+          "amount": 0.004482410465671446
+        },
+        {
+          "address": "0xC82e795185eD7A02a1c03499655ed500AaE44d0a",
+          "amount": 0.004410658293867913
+        },
+        {
+          "address": "0x2c4a4E0f0bBc7a7548246007fcBc202F9e7E86d4",
+          "amount": 0.004100579747416188
+        },
+        {
+          "address": "0x2dF90363642E4551DF6b80Fd2c4e5d0D658B1830",
+          "amount": 0.001584697646709478
+        },
+        {
+          "address": "0x830cDc8263948e410e7DF2676B0e7B012BD6FF08",
+          "amount": 0.001492779035766913
+        },
+        {
+          "address": "0x0e43d3D4bFE82Cf706BAbb3fd5e077FE698Bdb0b",
+          "amount": 0
+        },
+        {
+          "address": "0x46E3B98e03891eA3aD8ea0d80a39701A92Bd79dB",
+          "amount": 0
+        },
+        {
+          "address": "0x5F8D794F35Bc86ccBBC15cfc7D36C953C8B3444E",
+          "amount": 0
+        },
+        {
+          "address": "0x5fD5Df3e794f0140fE2930440c39098B158A000b",
+          "amount": 0
+        },
+        {
+          "address": "0x6deb8a36611793f522E033eE9E02a36304cbe139",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "id": "virtune",
+      "name": "Virtune (all ETPs)",
+      "kind": "etf",
+      "ticker": null,
+      "coingecko_entity_id": null,
+      "coin": "avalanche-2",
+      "disclosed": null,
+      "onchain": 39224.832455221665,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0x5F8D794F35Bc86ccBBC15cfc7D36C953C8B3444E",
+          "amount": 39224.832439660066
+        },
+        {
+          "address": "0xD219213AC45D03dBa1FEf5fB50ef2C3B57e0E370",
+          "amount": 0.0000076608
+        },
+        {
+          "address": "0x7c1137c0183bBD808b7F4B0091E0E90D4E76Fba7",
+          "amount": 0.0000069008
+        },
+        {
+          "address": "0x0e43d3D4bFE82Cf706BAbb3fd5e077FE698Bdb0b",
+          "amount": 0.00000100000001575
+        },
+        {
+          "address": "0x5fD5Df3e794f0140fE2930440c39098B158A000b",
+          "amount": 1.05e-14
+        },
+        {
+          "address": "0x03b08A39075f7e1c070355BcE55030ccE4e0f078",
+          "amount": 0
+        },
+        {
+          "address": "0x08260c09bb05b5898b655874650474A980Fa489a",
+          "amount": 0
+        },
+        {
+          "address": "0x2c4a4E0f0bBc7a7548246007fcBc202F9e7E86d4",
+          "amount": 0
+        },
+        {
+          "address": "0x2dF90363642E4551DF6b80Fd2c4e5d0D658B1830",
+          "amount": 0
+        },
+        {
+          "address": "0x456c07E3B9Bb7D4B004BfB82d4bB561d52ED2065",
+          "amount": 0
+        },
+        {
+          "address": "0x46E3B98e03891eA3aD8ea0d80a39701A92Bd79dB",
+          "amount": 0
+        },
+        {
+          "address": "0x5D933fC4294e4252edec1Fe9387fCD93515D77FA",
+          "amount": 0
+        },
+        {
+          "address": "0x6206D59Ba25572D1423a398a3269C0Dd8198fA85",
+          "amount": 0
+        },
+        {
+          "address": "0x663247eAB36D1b35b81c80cEB6898C0e505f9e33",
+          "amount": 0
+        },
+        {
+          "address": "0x6B3158333C20E7e3a56aFC3855F198e7482824D1",
+          "amount": 0
+        },
+        {
+          "address": "0x6deb8a36611793f522E033eE9E02a36304cbe139",
+          "amount": 0
+        },
+        {
+          "address": "0x7415FddEe86FEC4a0afd80Ac8898768E9407759f",
+          "amount": 0
+        },
+        {
+          "address": "0x830cDc8263948e410e7DF2676B0e7B012BD6FF08",
+          "amount": 0
+        },
+        {
+          "address": "0x83cc8Be35a77244d61e9186f81F01166A2014D3c",
+          "amount": 0
+        },
+        {
+          "address": "0x8c72495ee32A2d9aD895da7EEAB0c32f8282Bc7C",
+          "amount": 0
+        },
+        {
+          "address": "0x8Db75736fCB80b0A0EacD608ce94E57F80DDc6ad",
+          "amount": 0
+        },
+        {
+          "address": "0xB1b5d8B23d1922856b09633CB3A90BB35d11A7E7",
+          "amount": 0
+        },
+        {
+          "address": "0xB94DD22cB487a3778aA2A77aDCD1CC15448D42C6",
+          "amount": 0
+        },
+        {
+          "address": "0xC82e795185eD7A02a1c03499655ed500AaE44d0a",
+          "amount": 0
+        },
+        {
+          "address": "0xd6F4a5f79103F8E116aDa8B3fdABB48e5517D0AF",
+          "amount": 0
+        },
+        {
+          "address": "0xda720dc2243b24202e8dfc24f9F27116f0e4510B",
+          "amount": 0
+        },
+        {
+          "address": "0xEA9Efc4F8499930D5e21dDCe5c7256F3Fb108Edc",
+          "amount": 0
+        },
+        {
+          "address": "0xfF6C74719b505f8A29F970E131DC2880Da40F05d",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "id": "xtrackers-xeth",
+      "name": "Xtrackers Galaxy Physical Ethereum ETC",
+      "kind": "etf",
+      "ticker": "XETH",
+      "coingecko_entity_id": null,
+      "coin": "ethereum",
+      "disclosed": null,
+      "onchain": 9931.72532408259,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "0x5cb64FFeCeD08FFFC7AB8e280d0Fc389d1fA156F",
+          "amount": 7452.5743632610465
+        },
+        {
+          "address": "0x7F1b1cB4c15d36B27F0a21079d4E577066BD7d69",
+          "amount": 2479.1509607161443
+        },
+        {
+          "address": "0x8d7F141b771dC5251B6657434DdC5FDe7904Ae8e",
+          "amount": 1.05400001e-7
+        }
+      ]
+    },
+    {
+      "id": "yueda-digital-holding",
+      "name": "Yueda Digital Holding",
+      "kind": "treasury_company",
+      "ticker": "YDKG",
+      "coingecko_entity_id": "yueda-digital-holding",
+      "coin": "ethereum",
+      "disclosed": {
+        "amount": 19928.91,
+        "as_of": "2026-12-03",
+        "source": "coingecko",
+        "source_url": null
+      },
+      "onchain": 2.370141737e-7,
+      "coverage": 1.1892982290551765e-11,
+      "addresses": [
+        {
+          "address": "0x47506C86c83a16a8f0C8530fff4A629C8cAe3099",
+          "amount": 1.03e-7
+        },
+        {
+          "address": "0xD0491320c1d5894ea23DC2102C72B7cdfDfF54B4",
+          "amount": 4.46713879e-8
+        },
+        {
+          "address": "0xd40643A5c3f2c1AbF8936915E54e4E26E28c7290",
+          "amount": 4.46713879e-8
+        },
+        {
+          "address": "0xfA6aF69Ea1F0172314aBc152eCc0238c58ad7416",
+          "amount": 4.46713879e-8
+        },
+        {
+          "address": "0x15A8472cc9eFD2Add0d69cf43FDa7978070d1673",
+          "amount": 1e-14
+        }
+      ]
+    }
+  ]
+}
