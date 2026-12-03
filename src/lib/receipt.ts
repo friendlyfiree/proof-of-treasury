@@ -1,0 +1,165 @@
+import { EXPLORER, WHERE } from "@/components/chain/chain-holdings";
+import { solscan } from "@/components/ui";
+import { chainRows, onchainEntity, row, rows, solPrice } from "@/lib/data";
+import { chainHolder, chainHolderIds } from "@/lib/holder";
+import { logoOf, rowLogo } from "@/lib/logos";
+import { coinLabel } from "@/lib/mnav";
+
+/**
+ * A proof receipt: what a holder reports next to what we found, added up from addresses anyone can open.
+ * One section per coin, built from the same data as the entity page, nothing new is computed here.
+ */
+
+export type ReceiptAddress = { address: string; amount: number; note: string; href: string };
+export type ReceiptSection = {
+  coin: string;
+  unit: string;
+  chain: string;
+  where: string;
+  disclosed: { amount: number; as_of: string | null; label: string; url: string | null } | null;
+  groups: { label: string; count: number | null; amount: number }[];
+  top: ReceiptAddress[];
+  more: number;
+  total: number;
+  coverage: number | null;
+  price: number | null;
+  read_at: string;
+  at: string | null;
+};
+export type Verdict = "verified" | "partial" | "above" | "none" | "custody";
+export type Receipt = {
+  id: string;
+  name: string;
+  ticker: string | null;
+  kind: "etf" | "treasury_company" | "government";
+  logo: string | null;
+  sections: ReceiptSection[];
+  usd: number | null;
+  coverage: number | null;
+  verdict: Verdict;
+  number: string;
+  issued: string | null;
+  addresses: number;
+};
+
+const CHAIN: Record<string, string> = {
+  bitcoin: "Bitcoin",
+  ethereum: "Ethereum",
+  "worldcoin-wld": "Ethereum, Optimism, World Chain",
+  "avalanche-2": "Avalanche",
+  binancecoin: "BNB Chain",
+  hyperliquid: "Hyperliquid",
+  rain: "Arbitrum",
+  tether: "Ethereum",
+  "usd-coin": "Ethereum",
+};
+const TOP = 5;
+const desc = (a: { amount: number }, b: { amount: number }) => b.amount - a.amount;
+
+export function verdictOf(kind: Receipt["kind"], coverage: number | null): Verdict {
+  if (kind === "government") return "custody";
+  if (coverage === null) return "none";
+  if (coverage > 1.1) return "above";
+  return coverage >= 0.98 ? "verified" : "partial";
+}
+
+function solSection(id: string): ReceiptSection | null {
+  const r = row(id);
+  const oc = r?.registry_id ? onchainEntity(r.registry_id) : null;
+  if (!r || !oc) return null;
+  // registry stake accounts also appear in the wallet list: plain wallets only from there, each address once
+  const plain = oc.wallets.filter((w) => w.kind === "wallet");
+  const seen = new Set<string>();
+  const all = [
+    ...oc.stake_accounts.map((s) => ({ address: s.address, amount: s.sol, note: "stake account" })),
+    ...plain.map((w) => ({ address: w.address, amount: w.sol, note: "wallet" })),
+  ]
+    .filter((a) => a.amount > 0 && !seen.has(a.address) && !!seen.add(a.address))
+    .sort(desc);
+  return {
+    coin: "solana",
+    unit: "SOL",
+    chain: "Solana",
+    where: "SOL in wallets, stake accounts and liquid staking tokens.",
+    disclosed: r.disclosed ? { amount: r.disclosed.sol, as_of: r.disclosed.as_of, label: r.disclosed.source_label, url: r.disclosed.source_url } : null,
+    groups: [
+      { label: "Stake accounts", count: oc.stake_account_count, amount: oc.stake_sol },
+      { label: "Wallets", count: plain.length, amount: oc.wallet_sol },
+      ...(oc.lst_sol ? [{ label: "Liquid staking tokens", count: null, amount: oc.lst_sol }] : []),
+    ],
+    top: all.slice(0, TOP).map((a) => ({ ...a, href: solscan(a.address) })),
+    more: Math.max(0, all.length - TOP),
+    total: oc.total_sol,
+    coverage: r.coverage,
+    price: solPrice()?.usd ?? null,
+    read_at: `Solana slot ${oc.slot.toLocaleString("en-US")}`,
+    at: oc.fetched_at,
+  };
+}
+
+function chainSections(id: string): ReceiptSection[] {
+  const h = chainHolder(id);
+  if (!h) return [];
+  const meta = chainRows();
+  return h.coins.map((c) => {
+    const addrs = c.addresses.filter((a) => a.amount > 0).sort(desc);
+    const link = EXPLORER[c.coin] ?? ((a: string) => `https://etherscan.io/address/${a}`);
+    return {
+      coin: c.coin,
+      unit: coinLabel(c.coin),
+      chain: CHAIN[c.coin] ?? c.coin,
+      where: WHERE[c.coin] ?? "",
+      disclosed: c.disclosed
+        ? { amount: c.disclosed.amount, as_of: c.disclosed.as_of, label: c.disclosed.source === "coingecko" ? "CoinGecko public treasury data" : "Issuer figure", url: c.disclosed.source_url }
+        : null,
+      groups: [{ label: "Attributed addresses", count: c.addresses.length, amount: c.onchain }],
+      top: addrs.slice(0, TOP).map((a) => ({ ...a, note: "address", href: link(a.address) })),
+      more: Math.max(0, addrs.length - TOP),
+      total: c.onchain,
+      coverage: h.kind === "government" ? null : c.coverage,
+      price: c.price,
+      read_at: c.coin === "bitcoin" && meta.btc_block ? `Bitcoin block ${meta.btc_block.toLocaleString("en-US")}` : `${CHAIN[c.coin] ?? c.coin}, daily read`,
+      at: meta.fetched_at,
+    };
+  });
+}
+
+export function receipt(id: string): Receipt | null {
+  const r = row(id);
+  const h = chainHolder(id);
+  const sol = solSection(id);
+  const sections = [...(sol ? [sol] : []), ...chainSections(id)];
+  if (!sections.length) return null;
+  const kind: Receipt["kind"] = h?.kind ?? (r?.kind === "etf" ? "etf" : "treasury_company");
+  // value-weighted across coins, the same way the proof map weighs a holder
+  const priced = sections.filter((s) => s.disclosed && s.price);
+  const want = priced.reduce((t, s) => t + s.disclosed!.amount * s.price!, 0);
+  const coverage = kind === "government" || !want ? null : priced.reduce((t, s) => t + s.total * s.price!, 0) / want;
+  const usd = sections.some((s) => s.price) ? sections.reduce((t, s) => t + s.total * (s.price ?? 0), 0) : null;
+  const issued = sections.map((s) => s.at).filter((x): x is string => !!x).sort().at(-1) ?? null;
+  const name = r?.name ?? h!.name;
+  const ticker = r?.ticker ?? h?.ticker ?? null;
+  return {
+    id,
+    name,
+    ticker,
+    kind,
+    logo: r ? rowLogo(r) : logoOf(h!),
+    sections,
+    usd,
+    coverage,
+    verdict: verdictOf(kind, coverage),
+    number: `POT-${(issued ?? "").slice(0, 10).replace(/-/g, "")}-${(ticker ?? id).toUpperCase().replace(/[^A-Z0-9]/g, "")}`,
+    issued,
+    // EVM addresses repeat across coins: the holder counts each once
+    addresses: (sol ? sol.groups.reduce((u, g) => u + (g.count ?? 0), 0) : 0) + (h?.addresses ?? 0),
+  };
+}
+
+/** Every holder with addresses we read: Solana funds and companies with a registry entry, and every Bitcoin and EVM holder. */
+export function receiptIds(): string[] {
+  const sol = rows()
+    .filter((r) => r.registry_id && onchainEntity(r.registry_id))
+    .map((r) => r.id);
+  return [...new Set([...sol, ...chainHolderIds()])];
+}
