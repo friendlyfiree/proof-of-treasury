@@ -2,7 +2,7 @@
   "entity_id": "virtune",
   "name": "Virtune (all ETPs)",
   "slot": 476874532,
-  "fetched_at": "2026-12-03T06:44:32.196Z",
+  "fetched_at": "2026-12-03T06:47:33.635Z",
   "address_kinds": {
     "stake_account": 97,
     "wallet": 98
@@ -10,6 +10,8 @@
   "totals": {
     "wallet_sol": 5.2778,
     "stake_sol": 302471.8569,
+    "lst_sol": 0,
+    "lst_unvalued": [],
     "total_sol": 302477.1348,
     "active_stake_sol": 258721.7049,
     "staked_share": 0.8553,
@@ -2664,5 +2666,7 @@
       "found_via": "registry",
       "sol": 0.05
     }
-  ]
+  ],
+  "lst_holdings": [],
+  "lst_valuation": null
 }

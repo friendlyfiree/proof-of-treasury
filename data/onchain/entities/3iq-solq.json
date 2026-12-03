@@ -2,7 +2,7 @@
   "entity_id": "3iq-solq",
   "name": "3iQ Solana Staking ETF",
   "slot": 476874532,
-  "fetched_at": "2026-12-03T06:44:32.196Z",
+  "fetched_at": "2026-12-03T06:47:33.635Z",
   "address_kinds": {
     "stake_account": 42,
     "wallet": 2
@@ -10,6 +10,8 @@
   "totals": {
     "wallet_sol": 2308.3437,
     "stake_sol": 981732.3015,
+    "lst_sol": 0,
+    "lst_unvalued": [],
     "total_sol": 984040.6453,
     "active_stake_sol": 981630.1626,
     "staked_share": 0.9976,
@@ -932,5 +934,7 @@
       "found_via": "withdraw_authority",
       "sol": 0.0017
     }
-  ]
+  ],
+  "lst_holdings": [],
+  "lst_valuation": null
 }

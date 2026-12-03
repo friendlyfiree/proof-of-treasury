@@ -2,7 +2,9 @@
 // and stake accounts whose withdraw authority is a registry wallet. Compares the
 // on-chain total with the holdings the entity discloses.
 import { existsSync, readdirSync } from "node:fs";
+import { ATTRIBUTION } from "./lib/coingecko.ts";
 import { isoDay, readJson, writeJson } from "./lib/io.ts";
+import { LST_MINTS, type LstHolding, lstByOwner, lstFromParsed, lstSolRates } from "./lib/lst.ts";
 import type { RegistryEntity } from "./lib/registry.ts";
 import {
   LAMPORTS_PER_SOL,
@@ -59,12 +61,14 @@ async function main(): Promise<void> {
   const fetchedAt = new Date().toISOString();
   const day = isoDay(Date.now());
   const disclosed = disclosedHoldings();
+  const lstRates = await lstSolRates(Object.keys(LST_MINTS));
   const stakeOwners = new Map<string, Set<string>>();
   const summary = [];
 
   for (const e of entities) {
     const wallets: WalletRow[] = [];
     const stakes = new Map<string, StakeRow>();
+    const lsts = new Map<string, LstHolding>();
 
     for (const w of e.wallets) {
       const acc = byAddress.get(w.address) ?? null;
@@ -74,14 +78,24 @@ async function main(): Promise<void> {
         const s = parseStake(w.address, acc);
         if (s) stakes.set(s.address, { ...s, found_via: "registry" });
       }
+      if (kind === "token_account" && acc && !Array.isArray(acc.data) && acc.data.parsed?.type === "account") {
+        const h = lstFromParsed(w.address, acc.data.parsed.info as Parameters<typeof lstFromParsed>[1]);
+        if (h) lsts.set(h.token_account, h);
+      }
     }
 
-    // 2. Stake accounts controlled by a registry wallet.
+    // 2. Stake accounts and LSTs controlled by a registry wallet.
     for (const w of wallets.filter((x) => x.kind === "wallet")) {
       for (const s of await stakeAccountsByWithdrawer(w.address)) {
         if (!stakes.has(s.address)) stakes.set(s.address, { ...s, found_via: "withdraw_authority" });
       }
+      for (const h of await lstByOwner(w.address)) lsts.set(h.token_account, h);
     }
+    const lstList = [...lsts.values()].map((h) => {
+      const rate = lstRates.rates.get(h.mint);
+      return { ...h, sol_per_token: rate ? round(rate, 6) : null, sol: rate ? round(h.amount * rate) : null };
+    });
+    const lstSol = lstList.reduce((a, h) => a + (h.sol ?? 0), 0);
     for (const s of stakes.keys()) stakeOwners.set(s, (stakeOwners.get(s) ?? new Set()).add(e.entity_id));
 
     // 3. Totals. Stake accounts listed in the registry are not also counted as wallet balance.
@@ -92,12 +106,14 @@ async function main(): Promise<void> {
     for (const s of stakeList) if (s.status === "active" && s.voter) byValidator.set(s.voter, (byValidator.get(s.voter) ?? 0) + s.delegated_lamports);
     const activeLamports = [...byValidator.values()].reduce((a, l) => a + l, 0);
 
-    const totalSol = sol(walletLamports + stakeLamports);
+    const totalSol = sol(walletLamports + stakeLamports) + lstSol;
     const d = disclosed.get(e.entity_id) ?? null;
     const kinds = wallets.reduce<Record<string, number>>((a, w) => ((a[w.kind] = (a[w.kind] ?? 0) + 1), a), {});
     const totals = {
       wallet_sol: round(sol(walletLamports)),
       stake_sol: round(sol(stakeLamports)),
+      lst_sol: round(lstSol),
+      lst_unvalued: lstList.filter((h) => h.sol === null).map((h) => `${h.amount} ${h.symbol}`),
       total_sol: round(totalSol),
       active_stake_sol: round(sol(activeLamports)),
       staked_share: totalSol ? round(sol(activeLamports) / totalSol) : 0,
@@ -117,6 +133,8 @@ async function main(): Promise<void> {
       validators: [...byValidator.entries()].sort((a, b) => b[1] - a[1]).map(([voter, l]) => ({ voter, delegated_sol: round(sol(l)) })),
       wallets: wallets.map((w) => ({ ...w, sol: round(sol(w.lamports)) })),
       stake_accounts: stakeList.sort((a, b) => b.lamports - a.lamports).map((s) => ({ ...s, sol: round(sol(s.lamports)) })),
+      lst_holdings: lstList,
+      lst_valuation: lstList.length ? { attribution: ATTRIBUTION, method: "LST USD price / SOL USD price", source: lstRates.source, fetched_at: lstRates.fetched_at } : null,
     });
 
     const histFile = `${OUT}/history/${e.entity_id}.json`;

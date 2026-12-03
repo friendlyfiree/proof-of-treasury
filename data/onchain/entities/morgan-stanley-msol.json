@@ -2,7 +2,7 @@
   "entity_id": "morgan-stanley-msol",
   "name": "Morgan Stanley Solana Trust",
   "slot": 476874532,
-  "fetched_at": "2026-12-03T06:44:32.196Z",
+  "fetched_at": "2026-12-03T06:47:33.635Z",
   "address_kinds": {
     "stake_account": 9,
     "wallet": 9
@@ -10,6 +10,8 @@
   "totals": {
     "wallet_sol": 1.5947,
     "stake_sol": 447609.4859,
+    "lst_sol": 0,
+    "lst_unvalued": [],
     "total_sol": 447611.0806,
     "active_stake_sol": 446364.7735,
     "staked_share": 0.9972,
@@ -287,5 +289,7 @@
       "found_via": "withdraw_authority",
       "sol": 1072.9807
     }
-  ]
+  ],
+  "lst_holdings": [],
+  "lst_valuation": null
 }

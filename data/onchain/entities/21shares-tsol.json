@@ -2,7 +2,7 @@
   "entity_id": "21shares-tsol",
   "name": "21Shares Solana ETF",
   "slot": 476874532,
-  "fetched_at": "2026-12-03T06:44:32.196Z",
+  "fetched_at": "2026-12-03T06:47:33.635Z",
   "address_kinds": {
     "stake_account": 18,
     "wallet": 16
@@ -10,6 +10,8 @@
   "totals": {
     "wallet_sol": 27.9562,
     "stake_sol": 49981.3538,
+    "lst_sol": 0,
+    "lst_unvalued": [],
     "total_sol": 50009.3101,
     "active_stake_sol": 49905.5988,
     "staked_share": 0.9979,
@@ -524,5 +526,7 @@
       "found_via": "withdraw_authority",
       "sol": 0.0037
     }
-  ]
+  ],
+  "lst_holdings": [],
+  "lst_valuation": null
 }

@@ -2,7 +2,7 @@
   "entity_id": "bitwise-bsol-eu",
   "name": "Bitwise Solana Staking ETP (Europe, DE000A4A59D2)",
   "slot": 476874532,
-  "fetched_at": "2026-12-03T06:44:32.196Z",
+  "fetched_at": "2026-12-03T06:47:33.635Z",
   "address_kinds": {
     "stake_account": 20,
     "wallet": 2,
@@ -11,6 +11,8 @@
   "totals": {
     "wallet_sol": 2900.951,
     "stake_sol": 91709.7843,
+    "lst_sol": 0,
+    "lst_unvalued": [],
     "total_sol": 94610.7353,
     "active_stake_sol": 91574.5004,
     "staked_share": 0.9679,
@@ -462,5 +464,7 @@
       "found_via": "registry",
       "sol": 0.0023
     }
-  ]
+  ],
+  "lst_holdings": [],
+  "lst_valuation": null
 }
