@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { HoldingChart } from "@/components/holding-chart";
-import { Change, CoverageBadge, CoverageBar, ExtLink, Num, Sol, SolChange, Stat, Usd, solscan } from "@/components/ui";
-import { company, onchainEntity, registryEntity, row, rows, flows, solPrice, validators } from "@/lib/data";
-import * as f from "@/lib/format";
-import { WatchStar } from "@/components/wallet/watchlist";
 import { CgCredit } from "@/components/cg";
+import { HoldingChart } from "@/components/holding-chart";
+import { PurchaseHistory } from "@/components/mnav/purchase-history";
+import { Panel } from "@/components/terminal/panel";
+import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, solscan } from "@/components/ui";
+import { WatchStar } from "@/components/wallet/watchlist";
+import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, row, rows, solPrice, validators } from "@/lib/data";
+import * as f from "@/lib/format";
+import { type Prices, riskLevel, simulate } from "@/lib/mnav";
 
 export const dynamicParams = false;
 
@@ -21,10 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: r ? `${r.name}${r.ticker ? ` (${r.ticker})` : ""}` : "Not found" };
 }
 
-const th = "px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground";
+const th = "h-7 px-3 text-left text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
-const td = "px-3 py-2 align-top";
-const tdNum = `${td} text-right`;
+const td = "px-3 py-1.5 whitespace-nowrap";
+const tdNum = `${td} text-right tabular-nums`;
 
 const KIND_LABEL: Record<string, string> = {
   wallet: "Wallet",
@@ -32,6 +35,11 @@ const KIND_LABEL: Record<string, string> = {
   token_account: "Token account",
   program_owned: "Program account",
   not_found: "Closed or empty",
+};
+
+const ago = (t: number, now: number) => {
+  const h = Math.round((now - t) / 3_600_000);
+  return h < 48 ? `${h}h ago` : `${Math.round(h / 24)}d ago`;
 };
 
 export default async function EntityPage({ params }: Props) {
@@ -43,280 +51,345 @@ export default async function EntityPage({ params }: Props) {
   const oc = r.registry_id ? onchainEntity(r.registry_id) : null;
   const names = Object.fromEntries(Object.entries(validators()?.validators ?? {}).map(([vote, v]) => [vote, v.name]).filter((e): e is [string, string] => !!e[1]));
   const reg = r.registry_id ? registryEntity(r.registry_id) : null;
+  const evidence = new Map(reg?.wallets.map((w) => [w.address, w]) ?? []);
   const fl = flows(r);
   const ts = (d: string) => Date.parse(`${d}T00:00:00Z`);
   const chainSeries: [number, number][] = fl.filter((x) => x.onchain_sol !== null).map((x) => [ts(x.day), x.onchain_sol!] as [number, number]).reverse();
   const disclosedSeries: [number, number][] = fl.filter((x) => x.disclosed_sol !== null).map((x) => [ts(x.day), x.disclosed_sol!] as [number, number]).reverse();
-  const evidence = new Map(reg?.wallets.map((w) => [w.address, w]) ?? []);
+
+  // real transactions of this fund (Flows page data)
+  const fd = flowsData();
+  const fi = fd && r.registry_id ? fd.funds.findIndex((x) => x.id === r.registry_id) : -1;
+  const now = fd ? Date.parse(fd.fetched_at) : 0;
+  const tx = fd && fi >= 0 ? fd.events.filter((e) => e.f === fi) : [];
+  const t30 = fd && fi >= 0 ? fd.totals["30"][fi] : null;
+  const net30 = t30 ? t30.in - t30.out : null;
+  // on-chain balance over the flow window, rebuilt backwards from today's balance and each IN or OUT
+  const rebuilt: [number, number][] = [];
+  if (oc && tx.length && fd) {
+    let bal = oc.total_sol;
+    rebuilt.push([now, bal]);
+    for (const e of tx) {
+      if (e.k !== "IN" && e.k !== "OUT") continue;
+      rebuilt.push([e.t, bal]);
+      bal += e.k === "IN" ? -e.s : e.s;
+      rebuilt.push([e.t - 1, bal]);
+    }
+    rebuilt.push([now - fd.window_days * 86_400_000, bal]);
+    rebuilt.reverse();
+  }
+
+  // risk score for treasury companies, at the snapshot prices
+  const md = r.kind === "company" ? mnavData() : null;
+  const mc = md?.companies.find((x) => x.id === r.id) ?? null;
+  const px: Prices = Object.fromEntries(Object.entries(md?.prices ?? {}).map(([k, v]) => [k, v.usd]));
+  const sim = mc ? simulate(mc, px, px, { shocks: {}, beta: 1 }) : null;
+  const vsCost = r.avg_cost_usd && price ? price.usd / r.avg_cost_usd - 1 : null;
+  const gap = r.coverage !== null && r.coverage < 0.98 ? (r.disclosed?.sol ?? 0) - (r.onchain_sol ?? 0) : null;
+
+  const kpis = [
+    { l: "Disclosed", v: <Sol n={r.disclosed?.sol} />, note: r.disclosed ? r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{f.day(r.disclosed.as_of)}</ExtLink> : f.day(r.disclosed.as_of) : "not sourced yet" },
+    { l: "Seen on Solana", v: <Sol n={r.onchain_sol} />, note: oc ? `slot ${oc.slot.toLocaleString("en-US")}` : "no wallets attributed yet" },
+    { l: "Coverage", v: <CoverageBar coverage={r.coverage} />, note: "on-chain / disclosed" },
+    ...(r.kind === "company"
+      ? [
+          { l: "SOL vs avg cost", v: <span className={vsCost === null ? "" : vsCost >= 0 ? "text-positive" : "text-negative"}>{f.pct(vsCost, { signed: true, decimals: 0 })}</span>, note: `avg ${f.usd(r.avg_cost_usd, "detailed")}${r.cost_basis_estimated ? ", estimated" : ""}` },
+          { l: "Risk", v: <Risk score={sim?.risk ?? null} partial={!!sim && Object.values(sim.riskParts).includes(null)} />, note: sim?.risk !== null && sim ? `${riskLevel(sim.risk)}, mNAV ${f.ratio(sim.mnav)}` : "no cost or mNAV" },
+        ]
+      : [
+          { l: "Staked", v: f.pct(r.staked_share), note: "of on-chain SOL" },
+          { l: "Net flow, 30d", v: <span className={net30 === null || net30 === 0 ? "" : net30 > 0 ? "text-positive" : "text-negative"}>{net30 === null ? "--" : `${net30 > 0 ? "+" : net30 < 0 ? "-" : ""}${f.sol(Math.abs(net30))}`}</span>, note: t30 ? `${t30.count} transactions` : "no data" },
+        ]),
+  ];
 
   return (
-    <div className="space-y-10">
-      <div>
-        <Link href="/terminal" className="text-sm text-muted-foreground hover:text-foreground">
-          &larr; All companies and funds
-        </Link>
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-semibold tracking-tight">{r.name}</h1>
+    <div className="space-y-3">
+      <header className="border border-border bg-card">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-4 py-3">
+          <Link href="/terminal" className="text-[11px] tracking-wider text-muted-foreground hover:text-accent">
+            &larr; TERMINAL
+          </Link>
+          {r.ticker && <span className="text-[22px] font-semibold tracking-tight text-accent">{r.ticker}</span>}
+          <h1 className="font-sans text-[20px] font-medium tracking-tight">{r.name}</h1>
           <CoverageBadge coverage={r.coverage} />
-          <WatchStar id={r.id} label />
+          <span className="border border-border-strong px-1.5 text-[10px] tracking-wider text-muted-foreground">{r.kind === "etf" ? "ETF / ETP" : "TREASURY CO."}</span>
+          <span className="text-[11px] text-muted-foreground">{[r.issuer, r.country].filter(Boolean).join(", ")}</span>
+          <span className="ml-auto flex items-center gap-3">
+            {r.kind === "company" && (
+              <Link href={`/mnav?sel=${r.id}`} className="text-[11px] tracking-wider text-accent hover:underline">
+                STRESS TEST &rarr;
+              </Link>
+            )}
+            <WatchStar id={r.id} label />
+          </span>
         </div>
-        <p className="mt-1 text-muted-foreground">{[r.ticker, r.issuer, r.country, r.kind === "etf" ? "ETF / ETP" : "Treasury company"].filter(Boolean).join(" · ")}</p>
-      </div>
-
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Summary">
-        <Stat
-          label="Disclosed SOL"
-          value={<Sol n={r.disclosed?.sol} mode="detailed" />}
-          note={
-            r.disclosed ? (
-              <>
-                {r.disclosed.source_label}, {r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{f.day(r.disclosed.as_of)}</ExtLink> : f.day(r.disclosed.as_of)}
-              </>
-            ) : (
-              "Not sourced yet"
-            )
-          }
-        />
-        <Stat
-          label="SOL seen on-chain"
-          value={<Sol n={r.onchain_sol} mode="detailed" />}
-          note={oc ? `Slot ${oc.slot.toLocaleString("en-US")}, ${f.day(oc.fetched_at)}` : "No wallets attributed yet"}
-        />
-        <Stat label="Coverage" value={<CoverageBar coverage={r.coverage} />} note="On-chain SOL / disclosed SOL" />
-        {r.kind === "company" ? (
-          <Stat
-            label="Price vs average cost"
-            value={<Change r={r.avg_cost_usd && price ? price.usd / r.avg_cost_usd - 1 : null} />}
-            note={
-              <>
-                Avg cost <Usd n={r.avg_cost_usd} mode="detailed" />
-                {r.cost_basis_estimated ? " (estimated)" : ""}, mNAV <Num value={r.m_nav}>{f.ratio(r.m_nav)}</Num>
-              </>
-            }
-          />
-        ) : (
-          <Stat label="Staked" value={<Num value={r.staked_share}>{f.pct(r.staked_share)}</Num>} note="Share of on-chain SOL in active stake" />
-        )}
-      </section>
-
-      {r.coverage !== null && r.coverage < 0.98 ? (
-        <p className="rounded-lg border border-border bg-partial-bg p-4 text-sm">
-          About <Sol n={(r.disclosed?.sol ?? 0) - (r.onchain_sol ?? 0)} /> of the disclosed SOL is not yet verified on-chain. This usually means some
-          custody wallets have not been attributed yet. It is not a finding about the {r.kind === "etf" ? "fund" : "company"}.
-        </p>
-      ) : null}
-
-      {c ? (
-        <section aria-labelledby="purchases" className="space-y-4">
-          <h2 id="purchases" className="text-xl font-semibold tracking-tight">
-            Holdings and purchases
-          </h2>
-          <HoldingChart points={c.holding_chart.holdings} onchain={chainSeries} label="Disclosed: company filings, data provided by CoinGecko. On-chain: attributed wallets, daily." />
-          <div className="overflow-x-auto rounded-lg border border-border">
-            <table className="w-full min-w-[640px] text-sm">
-              <thead className="border-b border-border bg-muted/50">
-                <tr>
-                  <th className={th}>Date</th>
-                  <th className={th}>Type</th>
-                  <th className={thNum}>Change (SOL)</th>
-                  <th className={thNum}>Balance (SOL)</th>
-                  <th className={thNum}>Value</th>
-                  <th className={th}>Source</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {[...c.transactions].reverse().map((t, i) => (
-                  <tr key={`${t.day}-${i}`}>
-                    <td className={td}>{f.day(t.day)}</td>
-                    <td className={td}>{t.type}</td>
-                    <td className={tdNum}>
-                      <Sol n={t.holding_net_change} mode="detailed" />
-                    </td>
-                    <td className={tdNum}>
-                      <Sol n={t.holding_balance} mode="detailed" />
-                    </td>
-                    <td className={tdNum}>
-                      <Usd n={t.value_usd} />
-                      {t.value_usd_source === "computed_sol_daily_price" ? <div className="text-xs text-muted-foreground">at day&apos;s SOL price</div> : null}
-                    </td>
-                    <td className={td}>{t.source_url ? <ExtLink href={t.source_url}>Filing</ExtLink> : "--"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-xs text-muted-foreground"><CgCredit />. Each row links to the filing or press release it comes from.</p>
-        </section>
-      ) : null}
-
-      {oc ? (
-        <section aria-labelledby="onchain" className="space-y-4">
-          <h2 id="onchain" className="text-xl font-semibold tracking-tight">
-            On Solana
-          </h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <Stat label="In wallets" value={<Sol n={oc.wallet_sol} />} />
-            <Stat label="In stake accounts" value={<Sol n={oc.stake_sol} />} note={`${oc.stake_account_count} accounts, ${oc.stake_accounts_via_authority} found through withdraw authority`} />
-            <Stat label="In liquid staking tokens" value={<Sol n={oc.lst_sol} />} note="Valued at the CoinGecko price ratio to SOL" />
-          </div>
-
-          {oc.validators.length ? (
-            <div>
-              <h3 className="font-medium">Validators</h3>
-              <ul className="mt-2 divide-y divide-border rounded-lg border border-border text-sm">
-                {oc.validators.slice(0, 10).map((v) => (
-                  <li key={v.voter} className="flex items-center justify-between gap-3 px-3 py-2">
-                    <span>
-                      {names[v.voter] && <span className="mr-2 font-medium">{names[v.voter]}</span>}
-                      <ExtLink href={solscan(v.voter)} className="font-mono text-muted-foreground">
-                        {f.shortAddress(v.voter)}
-                      </ExtLink>
-                    </span>
-                    <span>
-                      <Sol n={v.delegated_sol} /> SOL, <Num value={v.delegated_sol / (oc.active_stake_sol || 1)}>{f.pct(v.delegated_sol / (oc.active_stake_sol || 1))}</Num>
-                    </span>
-                  </li>
-                ))}
-              </ul>
+        <dl className="grid grid-cols-2 divide-border sm:grid-cols-5 sm:divide-x">
+          {kpis.map((k) => (
+            <div key={k.l} className="min-w-0 px-4 py-2.5">
+              <dt className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
+              <dd className="mt-1 text-[20px] tabular-nums">{k.v}</dd>
+              <dd className="text-[11px] text-dim">{k.note}</dd>
             </div>
+          ))}
+        </dl>
+        {gap !== null && gap > 0 ? (
+          <p className="border-t border-border bg-partial-bg px-4 py-2 font-sans text-[12px]">
+            About {f.sol(gap)} SOL of the disclosed figure is not yet verified on-chain. Usually some custody wallets are not attributed yet; it is not a finding about the{" "}
+            {r.kind === "etf" ? "fund" : "company"}.
+          </p>
+        ) : null}
+      </header>
+
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
+        <div className="space-y-3 xl:col-span-8">
+          <Panel code="HOLD" title="Disclosed vs on-chain" meta={c ? <CgCredit /> : "Issuer figure and attributed wallets, daily"} i={0}>
+            {c ? (
+              <HoldingChart points={c.holding_chart.holdings} onchain={chainSeries} label="Disclosed: company filings. On-chain: attributed wallets, daily." />
+            ) : rebuilt.length > 2 ? (
+              <HoldingChart
+                points={disclosedSeries}
+                onchain={rebuilt}
+                label={`Disclosed: issuer figure. On-chain: rebuilt from today's balance and every transaction of 1 SOL or more over ${fd!.window_days} days; staking rewards not included.`}
+              />
+            ) : disclosedSeries.length || chainSeries.length ? (
+              <HoldingChart points={disclosedSeries} onchain={chainSeries} label="Disclosed: issuer figure. On-chain: attributed wallets, daily." />
+            ) : (
+              <p className="px-4 py-3 text-muted-foreground">No series recorded yet.</p>
+            )}
+          </Panel>
+
+          {r.kind === "company" && c ? (
+            <Panel code="BUYS" title="Every SOL purchase" meta={`${c.transactions.length} filings`} i={1}>
+              <PurchaseHistory id={r.id} coin="solana" livePrice={price?.usd ?? null} heading={false} />
+              <details className="border-t border-border">
+                <summary className="cursor-pointer px-3 py-2 text-[11px] tracking-wider text-muted-foreground hover:text-foreground">ALL {c.transactions.length} FILINGS</summary>
+                <div className="max-h-[360px] overflow-auto">
+                  <table className="w-full text-[12px]">
+                    <thead className="sticky top-0 bg-panel-head">
+                      <tr>
+                        <th className={th}>Date</th>
+                        <th className={thNum}>Change</th>
+                        <th className={thNum}>Balance</th>
+                        <th className={thNum}>Value</th>
+                        <th className={th}>Source</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[...c.transactions].reverse().map((t, i) => (
+                        <tr key={`${t.day}-${i}`} className="border-t border-border">
+                          <td className={`${td} text-muted-foreground`}>{t.day}</td>
+                          <td className={tdNum}>
+                            <SolChange n={t.holding_net_change} />
+                          </td>
+                          <td className={tdNum}>{f.sol(t.holding_balance)}</td>
+                          <td className={tdNum}>
+                            {f.usd(t.value_usd)}
+                            {t.value_usd_source === "computed_sol_daily_price" ? "*" : ""}
+                          </td>
+                          <td className={td}>{t.source_url ? <ExtLink href={t.source_url}>filing</ExtLink> : "--"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </Panel>
           ) : null}
 
-          <details className="rounded-lg border border-border">
-            <summary className="cursor-pointer px-3 py-3 font-medium">Attributed addresses ({oc.wallets.length})</summary>
-            <div className="overflow-x-auto border-t border-border">
-              <table className="w-full min-w-[640px] text-sm">
-                <thead className="bg-muted/50">
-                  <tr>
-                    <th className={th}>Address</th>
-                    <th className={th}>Type</th>
-                    <th className={thNum}>SOL</th>
-                    <th className={th}>Evidence</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {oc.wallets.map((w) => {
-                    const ev = evidence.get(w.address);
-                    return (
-                      <tr key={w.address}>
-                        <td className={td}>
-                          <ExtLink href={solscan(w.address)} className="font-mono">
-                            {f.shortAddress(w.address)}
-                          </ExtLink>
-                        </td>
-                        <td className={td}>{KIND_LABEL[w.kind] ?? w.kind}</td>
-                        <td className={tdNum}>
-                          <Sol n={w.sol} />
-                        </td>
-                        <td className={`${td} text-muted-foreground`}>
-                          {ev ? (
-                            <>
-                              {ev.label_status === "manual_verified" ? "Analyst verified" : "Found by heuristic"}, confidence {f.pct(ev.confidence, { decimals: 0 })}
-                              {ev.evidence.map((e, i) => (
-                                <div key={i} className="text-xs">
-                                  {e.url ? <ExtLink href={e.url}>{e.description}</ExtLink> : e.description}
-                                </div>
-                              ))}
-                            </>
-                          ) : (
-                            "--"
-                          )}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </details>
+          {tx.length || r.kind === "etf" ? (
+            <Panel code="FLOW" title="Transactions on Solana" meta={<Link href="/flows" className="hover:text-foreground">All funds &rarr;</Link>} i={2}>
+              {t30 && (
+                <div className="grid grid-cols-4 divide-x divide-border border-b border-border text-[12px]">
+                  {[
+                    { l: "In, 30d", v: f.sol(t30.in), cls: "text-positive" },
+                    { l: "Out, 30d", v: f.sol(t30.out), cls: "text-negative" },
+                    { l: "Staked", v: f.sol(t30.staked), cls: "text-accent" },
+                    { l: "Unstaked", v: f.sol(t30.unstaked), cls: "" },
+                  ].map((k) => (
+                    <div key={k.l} className="px-3 py-2">
+                      <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{k.l}</p>
+                      <p className={`mt-0.5 text-[15px] tabular-nums ${k.cls}`}>{k.v}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {tx.length ? (
+                <ul className="max-h-[300px] overflow-auto">
+                  {tx.slice(0, 30).map((e) => (
+                    <li key={`${e.sig}-${e.k}`} className="border-t border-border first:border-t-0 hover:bg-muted/60">
+                      <a href={`https://solscan.io/tx/${e.sig}`} target="_blank" rel="noopener noreferrer" className="flex items-baseline gap-3 px-3 py-1.5 text-[12px]">
+                        <span className="w-14 shrink-0 text-[11px] text-dim tabular-nums">{ago(e.t, now)}</span>
+                        <span className={`w-[62px] shrink-0 text-[10px] font-semibold tracking-wider ${e.k === "IN" ? "text-positive" : e.k === "OUT" ? "text-negative" : e.k === "STAKE" ? "text-accent" : "text-muted-foreground"}`}>{e.k}</span>
+                        <span className="tabular-nums">{f.sol(e.s, "detailed")} SOL</span>
+                        <span className="ml-auto truncate text-muted-foreground">{e.c ?? ""}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="px-3 py-3 text-muted-foreground">No transactions of 1 SOL or more in the last 32 days.</p>
+              )}
+              <p className="border-t border-border px-3 py-1.5 font-sans text-[11px] text-dim">OUT means SOL left the wallets attributed to this fund: a redemption, or a move to a wallet not yet attributed.</p>
+            </Panel>
+          ) : null}
 
-          {oc.stake_accounts.length ? (
-            <details className="rounded-lg border border-border">
-              <summary className="cursor-pointer px-3 py-3 font-medium">Stake accounts ({oc.stake_accounts.length})</summary>
-              <div className="overflow-x-auto border-t border-border">
-                <table className="w-full min-w-[640px] text-sm">
-                  <thead className="bg-muted/50">
+          {fl.length ? (
+            <Panel code="SNAP" title="Daily snapshots" meta="Change from one recorded day to the next" i={3}>
+              <div className="max-h-[320px] overflow-auto">
+                <table className="w-full text-[12px]">
+                  <thead className="sticky top-0 bg-panel-head">
                     <tr>
-                      <th className={th}>Stake account</th>
-                      <th className={thNum}>SOL</th>
-                      <th className={th}>Status</th>
-                      <th className={th}>Validator</th>
-                      <th className={th}>Found through</th>
+                      <th className={th}>Day</th>
+                      <th className={thNum}>Disclosed</th>
+                      <th className={thNum}>Change</th>
+                      <th className={thNum}>On-chain</th>
+                      <th className={thNum}>Change</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-border">
-                    {oc.stake_accounts.map((s) => (
-                      <tr key={s.address}>
-                        <td className={td}>
-                          <ExtLink href={solscan(s.address)} className="font-mono">
-                            {f.shortAddress(s.address)}
-                          </ExtLink>
-                        </td>
+                  <tbody>
+                    {fl.slice(0, 60).map((x) => (
+                      <tr key={x.day} className="border-t border-border">
+                        <td className={`${td} text-muted-foreground`}>{x.day}</td>
+                        <td className={tdNum}>{f.sol(x.disclosed_sol)}</td>
                         <td className={tdNum}>
-                          <Sol n={s.sol} />
+                          <SolChange n={x.disclosed_change} />
                         </td>
-                        <td className={td}>{s.status}</td>
-                        <td className={td}>{s.voter ? (names[s.voter] ?? <span className="font-mono">{f.shortAddress(s.voter)}</span>) : "--"}</td>
-                        <td className={td}>{s.found_via === "registry" ? "Attributed directly" : "Withdraw authority"}</td>
+                        <td className={tdNum}>{f.sol(x.onchain_sol)}</td>
+                        <td className={tdNum}>
+                          <SolChange n={x.onchain_change} />
+                        </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-            </details>
+            </Panel>
           ) : null}
-        </section>
-      ) : (
-        <section className="rounded-lg border border-border p-4 text-sm text-muted-foreground">
-          No wallets are attributed to this {r.kind === "etf" ? "fund" : "company"} yet, so its holdings are not yet verified on-chain.
-        </section>
-      )}
+        </div>
 
-      {fl.length ? (
-        <section aria-labelledby="flows" className="space-y-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="flows" className="text-xl font-semibold tracking-tight">Daily flows</h2>
-            <p className="text-sm text-muted-foreground">Change in SOL from one recorded day to the next.</p>
-          </div>
-          {!c ? <HoldingChart points={disclosedSeries} onchain={chainSeries} label="Disclosed: issuer figure. On-chain: attributed wallets, daily." /> : null}
-          <div className="overflow-x-auto rounded-lg border border-border">
-            <table className="w-full min-w-[560px] text-sm">
-              <thead className="border-b border-border bg-muted/50">
-                <tr>
-                  <th className={th}>Day</th>
-                  <th className={thNum}>Disclosed SOL</th>
-                  <th className={thNum}>Change</th>
-                  <th className={thNum}>On-chain SOL</th>
-                  <th className={thNum}>Change</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {fl.slice(0, 60).map((x) => (
-                  <tr key={x.day}>
-                    <td className={td}>{f.day(x.day)}</td>
-                    <td className={tdNum}>
-                      <Sol n={x.disclosed_sol} mode="detailed" />
-                    </td>
-                    <td className={tdNum}>
-                      <SolChange n={x.disclosed_change} />
-                    </td>
-                    <td className={tdNum}>
-                      <Sol n={x.onchain_sol} mode="detailed" />
-                    </td>
-                    <td className={tdNum}>
-                      <SolChange n={x.onchain_change} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {fl.every((x) => x.disclosed_change === null && x.onchain_change === null) ? (
-            <p className="text-sm text-muted-foreground">
-              The first snapshot was recorded on {f.day(fl[fl.length - 1].day)}. Changes appear once the daily job has recorded a second day for each figure.
-            </p>
+        <div className="space-y-3 xl:col-span-4">
+          {sim ? (
+            <Panel code="RISK" title="Risk score" meta={<Link href={`/mnav?sel=${r.id}`} className="hover:text-foreground">Stress test &rarr;</Link>} i={1}>
+              <div className="flex items-baseline gap-3 px-4 pt-3">
+                <span className={`text-[34px] leading-none tabular-nums ${sim.risk === null ? "text-dim" : sim.risk >= 67 ? "text-negative" : sim.risk >= 34 ? "text-accent" : "text-positive"}`}>{sim.risk ?? "--"}</span>
+                <span className="text-muted-foreground">{riskLevel(sim.risk) ?? ""}</span>
+              </div>
+              <dl className="grid grid-cols-2 gap-px px-4 py-3 text-[12px]">
+                <dt className="text-muted-foreground">From cost</dt>
+                <dd className="text-right tabular-nums">{sim.riskParts.cost === null ? "--" : Math.round(sim.riskParts.cost * 100)}</dd>
+                <dt className="text-muted-foreground">From valuation</dt>
+                <dd className="text-right tabular-nums">{sim.riskParts.valuation === null ? "--" : Math.round(sim.riskParts.valuation * 100)}</dd>
+                <dt className="text-muted-foreground">mNAV</dt>
+                <dd className="text-right tabular-nums">{f.ratio(sim.mnav)}</dd>
+              </dl>
+              <p className="border-t border-border px-4 py-2 font-sans text-[11px] text-dim">{RISK_NOTE}</p>
+            </Panel>
           ) : null}
-        </section>
-      ) : null}
+
+          {oc ? (
+            <Panel code="CHAIN" title="On Solana" meta={`slot ${oc.slot.toLocaleString("en-US")}`} i={2}>
+              {[
+                { l: "Stake accounts", v: oc.stake_sol, note: `${oc.stake_account_count} accounts` },
+                { l: "Wallets", v: oc.wallet_sol, note: `${oc.wallets.filter((w) => w.kind === "wallet").length} wallets` },
+                { l: "Liquid staking tokens", v: oc.lst_sol, note: "at the CoinGecko price ratio" },
+              ].map((x) => (
+                <div key={x.l} className="flex items-baseline gap-3 border-t border-border px-4 py-2 first:border-t-0">
+                  <span className="min-w-0 flex-1">
+                    {x.l} <span className="text-[11px] text-dim">{x.note}</span>
+                  </span>
+                  <span className="tabular-nums">{f.sol(x.v)}</span>
+                  <span className="w-12 text-right text-[11px] text-muted-foreground tabular-nums">{oc.total_sol ? f.pct(x.v / oc.total_sol, { decimals: 0 }) : ""}</span>
+                </div>
+              ))}
+              <div className="border-t border-border px-4 py-2 text-[12px]">
+                Staked <span className="text-accent tabular-nums">{f.pct(oc.staked_share)}</span>
+                <span className="text-dim"> of on-chain SOL is in active stake</span>
+              </div>
+            </Panel>
+          ) : (
+            <Panel code="CHAIN" title="On Solana" i={2}>
+              <p className="px-4 py-3 font-sans text-[12px] text-muted-foreground">
+                No wallets are attributed to this {r.kind === "etf" ? "fund" : "company"} yet, so its holdings are not yet verified on-chain.
+              </p>
+            </Panel>
+          )}
+
+          {oc?.validators.length ? (
+            <Panel code="VAL" title="Validators" meta={`${oc.validators.length} validators`} i={3}>
+              <ul>
+                {oc.validators.slice(0, 10).map((v) => {
+                  const share = v.delegated_sol / (oc.active_stake_sol || 1);
+                  return (
+                    <li key={v.voter} className="border-t border-border px-4 py-1.5 first:border-t-0">
+                      <div className="flex items-baseline gap-2 text-[12px]">
+                        <ExtLink href={solscan(v.voter)} className="min-w-0 flex-1 truncate">
+                          {names[v.voter] ?? f.shortAddress(v.voter)}
+                        </ExtLink>
+                        <span className="tabular-nums">{f.sol(v.delegated_sol)}</span>
+                        <span className="w-12 text-right text-muted-foreground tabular-nums">{f.pct(share, { decimals: 1 })}</span>
+                      </div>
+                      <div className="mt-1 h-0.5 bg-border">
+                        <div className="h-full bg-accent" style={{ width: `${Math.min(100, share * 100)}%` }} />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </Panel>
+          ) : null}
+
+          {oc ? (
+            <Panel code="ADDR" title="Attributed addresses" meta={`${oc.wallets.length} addresses, ${oc.stake_accounts.length} stake accounts`} i={4}>
+              <details>
+                <summary className="cursor-pointer px-4 py-2 text-[11px] tracking-wider text-muted-foreground hover:text-foreground">ADDRESSES AND EVIDENCE</summary>
+                <ul className="max-h-[360px] overflow-auto">
+                  {oc.wallets.map((w) => {
+                    const ev = evidence.get(w.address);
+                    return (
+                      <li key={w.address} className="border-t border-border px-4 py-1.5 text-[12px]">
+                        <div className="flex items-baseline gap-2">
+                          <ExtLink href={solscan(w.address)} className="font-mono">
+                            {f.shortAddress(w.address)}
+                          </ExtLink>
+                          <span className="text-[11px] text-dim">{KIND_LABEL[w.kind] ?? w.kind}</span>
+                          <span className="ml-auto tabular-nums">{f.sol(w.sol)}</span>
+                        </div>
+                        {ev ? (
+                          <p className="text-[11px] text-muted-foreground">
+                            {ev.label_status === "manual_verified" ? "Analyst verified" : "Found by heuristic"}, {f.pct(ev.confidence, { decimals: 0 })}
+                            {ev.evidence.slice(0, 2).map((e, i) => (
+                              <span key={i}>
+                                {", "}
+                                {e.url ? <ExtLink href={e.url}>{e.description}</ExtLink> : e.description}
+                              </span>
+                            ))}
+                          </p>
+                        ) : null}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+              {oc.stake_accounts.length ? (
+                <details className="border-t border-border">
+                  <summary className="cursor-pointer px-4 py-2 text-[11px] tracking-wider text-muted-foreground hover:text-foreground">STAKE ACCOUNTS</summary>
+                  <ul className="max-h-[360px] overflow-auto">
+                    {oc.stake_accounts.map((s) => (
+                      <li key={s.address} className="flex items-baseline gap-2 border-t border-border px-4 py-1.5 text-[12px]">
+                        <ExtLink href={solscan(s.address)} className="font-mono">
+                          {f.shortAddress(s.address)}
+                        </ExtLink>
+                        <span className="min-w-0 truncate text-[11px] text-dim">{s.voter ? (names[s.voter] ?? f.shortAddress(s.voter)) : s.status}</span>
+                        <span className="ml-auto tabular-nums">{f.sol(s.sol)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : null}
+            </Panel>
+          ) : null}
+        </div>
+      </div>
     </div>
   );
 }
