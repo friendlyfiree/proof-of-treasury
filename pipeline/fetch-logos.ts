@@ -1,0 +1,152 @@
+// Logos for every holder: companies from the website CoinGecko lists for them, fund issuers from their own site,
+// governments get their flag. Each image is re-encoded to a 64 px PNG in public/logos, so nothing else from the source is served.
+// Writes data/logos.json. Skips logos already on disk unless run with --force.
+import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import sharp from "sharp";
+import { GOV_FLAGS, ISSUERS, flagKey, issuerKey } from "../src/lib/brands.ts";
+import { readJson, writeJson } from "./lib/io.ts";
+
+const DIR = "public/logos";
+const OUT = "data/logos.json";
+const FORCE = process.argv.includes("--force");
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
+
+type Logo = { file: string; source: "coingecko_website" | "issuer_site" | "flag"; from: string };
+type Out = { note: string; fetched_at: string; logos: Record<string, Logo> };
+
+async function get(url: string, accept = "*/*"): Promise<Response | null> {
+  try {
+    const r = await fetch(url, { headers: { "user-agent": UA, accept }, redirect: "follow", signal: AbortSignal.timeout(12_000) });
+    return r.ok ? r : null;
+  } catch {
+    return null;
+  }
+}
+
+async function bytes(url: string): Promise<Buffer | null> {
+  const r = await get(url, "image/*");
+  if (!r) return null;
+  const b = Buffer.from(await r.arrayBuffer());
+  if (b.length < 100 || b.length > 2_000_000) return null;
+  const head = b.subarray(0, 300).toString("utf8");
+  // SVGs: only plain drawings, no scripts, external references or entities
+  if (/<svg/i.test(head) || /<\?xml/i.test(head)) return /<script|<image|<!ENTITY|xlink:href="(?!#)|href="(?!#)/i.test(b.toString("utf8")) ? null : b;
+  return b;
+}
+
+/** Width of an image sharp can read, or 0. */
+async function width(b: Buffer) {
+  try {
+    const m = await sharp(b).metadata();
+    return Math.min(m.width ?? 0, m.height ?? 0);
+  } catch {
+    return 0;
+  }
+}
+
+/** Icon links in a page, largest first, with apple-touch-icon ahead of plain icons of the same size. */
+function icons(html: string, base: string): string[] {
+  const out: { href: string; size: number }[] = [];
+  for (const tag of html.match(/<link\b[^>]*>/gi) ?? []) {
+    const rel = /\brel=["']?([^"'>]+)/i.exec(tag)?.[1]?.toLowerCase() ?? "";
+    if (!/icon/.test(rel) || /mask-icon/.test(rel)) continue;
+    const href = /\bhref=["']?([^"'\s>]+)/i.exec(tag)?.[1];
+    if (!href || href.startsWith("data:")) continue;
+    const sizes = /\bsizes=["']?(\d+)x\d+/i.exec(tag)?.[1];
+    const size = sizes ? Number(sizes) : /apple-touch/.test(rel) ? 180 : /\.svg/i.test(href) ? 256 : 32;
+    try {
+      out.push({ href: new URL(href.replace(/&amp;/g, "&"), base).href, size: size + (/apple-touch/.test(rel) ? 1 : 0) });
+    } catch {}
+  }
+  return out.sort((a, b) => b.size - a.size).map((x) => x.href);
+}
+
+/** The best square icon a site offers: its declared icons, then /apple-touch-icon.png, then Google's favicon service. */
+async function siteIcon(site: string): Promise<Buffer | null> {
+  const page = await get(site, "text/html");
+  const base = page?.url ?? site;
+  const html = page ? await page.text() : "";
+  const host = new URL(base).hostname;
+  const tries = [...icons(html, base), new URL("/apple-touch-icon.png", base).href, `https://www.google.com/s2/favicons?domain=${host}&sz=128`];
+  let best: { b: Buffer; w: number } | null = null;
+  for (const u of tries) {
+    const b = await bytes(u);
+    const w = b ? await width(b) : 0;
+    if (b && w > (best?.w ?? 0)) best = { b, w };
+    if (best && best.w >= 96) break;
+  }
+  return best && best.w >= 16 ? best.b : null;
+}
+
+/** 64 px PNG. A dark mark on a transparent background would vanish on the site's dark theme, so it goes on white. */
+async function save(key: string, img: Buffer) {
+  const { data, info } = await sharp(img, { density: 300 }).resize(64, 64, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  let seen = 0, clear = 0, light = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] < 128) clear++;
+    else (seen++, (light += (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255));
+  }
+  const dark = clear > 0.1 * (seen + clear) && seen > 0 && light / seen < 0.45;
+  const out = sharp(data, { raw: info });
+  await (dark ? out.flatten({ background: "#ffffff" }) : out).png({ palette: true, compressionLevel: 9 }).toFile(`${DIR}/${key}.png`);
+}
+
+async function main() {
+  mkdirSync(DIR, { recursive: true });
+  const prev = readJson<Out>(OUT)?.logos ?? {};
+  const logos: Record<string, Logo> = {};
+  const failed: string[] = [];
+  const want = (key: string) => FORCE || !prev[key] || !existsSync(`${DIR}/${key}.png`);
+
+  // Fund issuers from their own site, companies from the website on their CoinGecko profile
+  const mnav = readJson<{ companies: { id: string; website?: string | null }[] }>("data/coingecko/mnav.json");
+  // SOL companies outside the mNAV list keep their CoinGecko profile in data/coingecko/entities
+  const sol = readdirSync("data/coingecko/entities")
+    .map((f) => readJson<{ entity_id: string; profile?: { website_url?: string | null } }>(`data/coingecko/entities/${f}`))
+    .map((e) => ({ id: e?.entity_id ?? "", website: e?.profile?.website_url ?? null }));
+  const companies = new Map([...sol, ...(mnav?.companies ?? [])].filter((c) => c.id && c.website).map((c) => [c.id, c.website!]));
+  const sites: { key: string; site: string; source: Logo["source"] }[] = [
+    ...ISSUERS.map((b) => ({ key: issuerKey(b.key), site: b.site, source: "issuer_site" as const })),
+    ...[...companies].map(([id, site]) => ({ key: id, site, source: "coingecko_website" as const })),
+  ];
+  const queue = sites.filter((s) => (want(s.key) ? true : ((logos[s.key] = prev[s.key]), false)));
+  await Promise.all(
+    Array.from({ length: 8 }, async () => {
+      for (let s = queue.shift(); s; s = queue.shift()) {
+        const img = await siteIcon(s.site).catch(() => null);
+        if (img) await save(s.key, img), (logos[s.key] = { file: `/logos/${s.key}.png`, source: s.source, from: s.site });
+        else failed.push(s.key);
+      }
+    }),
+  );
+
+  // Governments: flags from flagcdn.com, two side by side for a joint seizure
+  for (const codes of new Map(Object.values(GOV_FLAGS).map((c) => [c.join("-"), c])).values()) {
+    const key = flagKey(codes);
+    if (!want(key)) {
+      logos[key] = prev[key];
+      continue;
+    }
+    const parts = await Promise.all(codes.map((c) => bytes(`https://flagcdn.com/w160/${c}.png`)));
+    if (parts.some((p) => !p)) {
+      failed.push(key);
+      continue;
+    }
+    const tiles = await Promise.all(parts.map((p) => sharp(p!).resize(64 / codes.length, 48, { fit: "cover" }).png().toBuffer()));
+    const flag = await sharp({ create: { width: 64, height: 48, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+      .composite(tiles.map((t, i) => ({ input: t, left: (64 / codes.length) * i, top: 0 })))
+      .png()
+      .toBuffer();
+    await save(key, flag);
+    logos[key] = { file: `/logos/${key}.png`, source: "flag", from: "https://flagcdn.com" };
+  }
+
+  writeJson(OUT, {
+    note: "Company logos come from the website listed on each company's CoinGecko profile (Data by CoinGecko API); fund logos from the issuer's site; flags from flagcdn.com.",
+    fetched_at: new Date().toISOString(),
+    logos: Object.fromEntries(Object.entries(logos).sort(([a], [b]) => a.localeCompare(b))),
+  } satisfies Out);
+  console.log(`${Object.keys(logos).length} logos, ${failed.length} without one${failed.length ? `: ${failed.join(", ")}` : ""}`);
+}
+
+await main();
