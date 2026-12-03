@@ -1,0 +1,28 @@
+{
+  "entity_id": "amundi-bitcoin",
+  "name": "Amundi Bitcoin ETP",
+  "kind": "etf",
+  "ticker": null,
+  "chain": "bitcoin",
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "32v9FiyRBn8KALzj6xykBX1H6MgRKXott5",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Amundi Bitcoin ETP by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "entity_id": "globalx-ebtc",
+  "name": "Global X 21Shares Bitcoin ETF",
+  "kind": "etf",
+  "ticker": "EBTC",
+  "chain": "bitcoin",
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "bc1q2gwxvllf756qmk9hcny7xzc44eny0clyryhpvk",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Global X 21Shares Bitcoin ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "bc1qahmf7r0la9j9dj4g382l5m7sjzudnp2ee4ezvc",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Global X 21Shares Bitcoin ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "bc1qav373ch95upect688lm9rly3n0w0nu9h0ungpk",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Global X 21Shares Bitcoin ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "bc1qj337k7ey855hc0d4n4z9j02kpmteq0e38c4n7j",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Global X 21Shares Bitcoin ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "bc1qwnwxvfqgzqx3m7tzjcwkqgdfhudsw9kkycwhfq",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Global X 21Shares Bitcoin ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}

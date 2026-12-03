@@ -1,5 +1,5 @@
-// Hand-curated entities and their Solana wallets, stored one file per entity
-// in data/registry/entities/<entity_id>.json.
+// Hand-curated entities and their wallets, stored one file per entity: Solana in
+// data/registry/entities/<entity_id>.json, Bitcoin in data/registry/btc/<entity_id>.json.
 
 export const ENTITY_KINDS = ["treasury_company", "etf"] as const;
 export const WALLET_ROLES = ["custody", "stake_authority", "withdraw_authority", "deposit", "other", "unclassified"] as const;
@@ -29,6 +29,8 @@ export type RegistryEntity = {
   name: string;
   kind: (typeof ENTITY_KINDS)[number];
   ticker: string | null;
+  /** Chain of the wallets, Solana when missing. */
+  chain?: "solana" | "bitcoin";
   /** Id in CoinGecko /entities/list, null for ETFs (CoinGecko does not list them). */
   coingecko_entity_id: string | null;
   /** Where the disclosed holdings come from. */
@@ -37,6 +39,7 @@ export type RegistryEntity = {
 };
 
 const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const BTC = /^(bc1[02-9ac-hj-np-z]{11,71}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Returns a list of problems, empty when the entity is valid. */
@@ -52,7 +55,7 @@ export function validateEntity(e: RegistryEntity, fileId: string): string[] {
   const seen = new Set<string>();
   for (const w of e.wallets) {
     const where = `wallet ${w.address}`;
-    if (!BASE58.test(w.address)) at(`${where}: not a Solana address`);
+    if (e.chain === "bitcoin" ? !BTC.test(w.address) : !BASE58.test(w.address)) at(`${where}: not a ${e.chain === "bitcoin" ? "Bitcoin" : "Solana"} address`);
     if (seen.has(w.address)) at(`${where}: listed twice`);
     seen.add(w.address);
     if (!WALLET_ROLES.includes(w.role)) at(`${where}: bad role "${w.role}"`);

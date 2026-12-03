@@ -1,7 +1,7 @@
 # Registry
 
 Hand-curated list of the entities we track and the Solana wallets that hold their SOL.
-One file per entity: `entities/<entity_id>.json`. Check it with `npm run check:registry`.
+One file per entity: `entities/<entity_id>.json` for Solana wallets, `btc/<entity_id>.json` for Bitcoin addresses (same format, with `"chain": "bitcoin"`). Check both with `npm run check:registry`.
 
 - `entity_id`: the CoinGecko entity id for treasury companies (for example `upexi`), a short slug for ETFs (for example `bitwise-bsol`).
 - `kind`: `treasury_company` or `etf`.

@@ -1,0 +1,56 @@
+{
+  "entity_id": "dda-bitcoin",
+  "name": "DDA Physical Bitcoin ETP (Iconic Funds)",
+  "kind": "etf",
+  "ticker": null,
+  "chain": "bitcoin",
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "1DoqsGuayY8st9jAE1ufC3YuxnNkDbQiCt",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to DDA Physical Bitcoin ETP (Iconic Funds) by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "bc1q23l2r0egnjr2s43r4g5clgxddhmf58safehwzc",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to DDA Physical Bitcoin ETP (Iconic Funds) by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "bc1q39h2newn67l7jrqee2zx8844naswwkahv3x0pq",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to DDA Physical Bitcoin ETP (Iconic Funds) by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}
