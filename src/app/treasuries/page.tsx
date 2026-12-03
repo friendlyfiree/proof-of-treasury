@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MnavLab } from "@/components/mnav/mnav-lab";
+import { BtcHoldings } from "@/components/btc/btc-holdings";
 import { SolCompanies } from "@/components/treasury/sol-companies";
 import { mnavData } from "@/lib/data";
 
@@ -16,6 +17,7 @@ export default function MnavPage() {
     <div className="space-y-3">
       <MnavLab data={data} />
       <SolCompanies />
+      <BtcHoldings kind="treasury_company" i={4} />
     </div>
   );
 }
