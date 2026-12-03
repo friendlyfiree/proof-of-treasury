@@ -58,11 +58,20 @@ export function FlowReplay({ funds, events, from, to, loopMs, playing }: { funds
     let clock = still ? loopMs : 0; // replay position in ms of real time
     let next = 0; // index of the next event to fire
     let net = new Map<number, number>();
+    // SOL moved so far in this loop, per fund and direction: drawn as ribbons that thicken as the replay runs
+    type Acc = Record<FlowEv["k"], number>;
+    let acc = new Map<number, Acc>();
+    const add = (e: FlowEv) => {
+      const a = acc.get(e.f) ?? ({ IN: 0, OUT: 0, STAKE: 0, UNSTAKE: 0 } as Acc);
+      a[e.k] += e.s;
+      acc.set(e.f, a);
+    };
     let fired: FlowEv[] = [];
     const parts: Particle[] = [];
     const pulses: { fi: number; born: number; color: string }[] = [];
     if (still) {
       for (const e of list) if (e.k === "IN" || e.k === "OUT") net.set(e.f, (net.get(e.f) ?? 0) + (e.k === "IN" ? e.s : -e.s));
+      for (const e of list) add(e);
       fired = list.slice(-5).reverse();
       next = list.length;
     }
@@ -91,12 +100,14 @@ export function FlowReplay({ funds, events, from, to, loopMs, playing }: { funds
           clock = 0;
           next = 0;
           net = new Map();
+          acc = new Map();
           fired = [];
         }
         const at = from + (clock / loopMs) * (to - from);
         while (next < list.length && list[next].t <= at) {
           const e = list[next++];
           parts.push({ e, born: now });
+          add(e);
           if (e.k === "IN" || e.k === "OUT") net.set(e.f, (net.get(e.f) ?? 0) + (e.k === "IN" ? e.s : -e.s));
           fired = [e, ...fired].slice(0, 5);
         }
@@ -120,6 +131,33 @@ export function FlowReplay({ funds, events, from, to, loopMs, playing }: { funds
         ctx.stroke();
       }
       ctx.setLineDash([]);
+
+      // ribbons: IN above and OUT below the rail on the left, STAKE above and UNSTAKE below on the right
+      for (const [fi, a] of acc) {
+        const y = Y(fi);
+        const segs: [FlowEv["k"], number, number, number][] = [
+          ["IN", left, mid - 34, -3],
+          ["OUT", left, mid - 34, 3],
+          ["STAKE", mid + 34, right, -3],
+          ["UNSTAKE", mid + 34, right, 3],
+        ];
+        for (const [k, x0, x1, dy] of segs) {
+          if (!a[k]) continue;
+          const g = ctx.createLinearGradient(x0, 0, x1, 0);
+          const near = k === "IN" || k === "UNSTAKE" ? 1 : 0; // brighter where the SOL arrives
+          g.addColorStop(near ? 0 : 1, "rgba(0,0,0,0)");
+          g.addColorStop(near ? 1 : 0, C[k]);
+          ctx.strokeStyle = g;
+          ctx.globalAlpha = 0.32;
+          ctx.lineWidth = Math.min(16, 1.5 + 3 * Math.log10(1 + a[k] / 50));
+          ctx.beginPath();
+          ctx.moveTo(x0, y + dy);
+          ctx.lineTo(x1, y + dy);
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = 1;
 
       // fund rails and labels
       for (const fi of order) {
