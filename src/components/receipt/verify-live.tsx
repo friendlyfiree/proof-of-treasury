@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import * as f from "@/lib/format";
 
@@ -49,6 +49,15 @@ export function VerifyLive({ checks }: { checks: LiveCheck[] }) {
   const run = useRef(0);
   const total = checks.reduce((n, c) => n + c.addresses.length, 0);
   const chains = [...new Set(checks.map((c) => CHAIN[c.chain]))].join(" and ");
+  const auto = useRef<() => void>(() => {});
+
+  // VERIFY <TICKER> from the command line opens the receipt with ?verify=1: start once the receipt has printed and been stamped
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("verify") !== "1") return;
+    const quick = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = setTimeout(() => auto.current(), quick ? 300 : 3600);
+    return () => clearTimeout(t);
+  }, []);
 
   if (!checks.length) return null;
 
@@ -131,6 +140,7 @@ export function VerifyLive({ checks }: { checks: LiveCheck[] }) {
     }
   }
 
+  auto.current = start;
   const tone = { ok: "text-verified", warn: "text-partial", dim: "text-muted-foreground", bad: "text-negative" };
   return (
     <div className="border border-border bg-card/80">
