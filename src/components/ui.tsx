@@ -46,14 +46,14 @@ export function coverageLevel(c: number | null): CoverageLevel {
 }
 
 const LEVEL = {
-  verified: { label: "Verified on-chain", cls: "bg-verified-bg text-verified" },
-  partial: { label: "Partly verified", cls: "bg-partial-bg text-partial" },
-  none: { label: "Not yet verified on-chain", cls: "bg-none-bg text-none" },
+  verified: { label: "Verified on-chain", cls: "border-verified/40 bg-verified-bg text-verified" },
+  partial: { label: "Partly verified", cls: "border-partial/40 bg-partial-bg text-partial" },
+  none: { label: "Not yet verified on-chain", cls: "border-border-strong bg-none-bg text-none" },
 } as const;
 
 export function CoverageBadge({ coverage }: { coverage: number | null }) {
   const l = LEVEL[coverageLevel(coverage)];
-  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${l.cls}`}>{l.label}</span>;
+  return <span className={`inline-flex items-center border px-1.5 py-px text-[10px] font-medium uppercase tracking-wider whitespace-nowrap ${l.cls}`}>{l.label}</span>;
 }
 
 export function CoverageBar({ coverage }: { coverage: number | null }) {
@@ -62,7 +62,7 @@ export function CoverageBar({ coverage }: { coverage: number | null }) {
   const width = Math.min(coverage, 1) * 100;
   return (
     <span className="inline-flex items-center gap-2">
-      <span className="h-1.5 w-16 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+      <span className="h-1 w-14 overflow-hidden bg-muted" aria-hidden="true">
         <span className={`block h-full ${level === "verified" ? "bg-verified" : "bg-partial"}`} style={{ width: `${width}%` }} />
       </span>
       <Num value={coverage}>{f.pct(coverage)}</Num>
@@ -72,9 +72,9 @@ export function CoverageBar({ coverage }: { coverage: number | null }) {
 
 export function Stat({ label, value, note }: { label: string; value: ReactNode; note?: ReactNode }) {
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
-      <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tracking-tight">{value}</p>
+    <div className="border border-border bg-card p-4">
+      <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
+      <p className="mt-1.5 text-2xl font-medium tracking-tight tabular-nums">{value}</p>
       {note ? <p className="mt-1 text-xs text-muted-foreground">{note}</p> : null}
     </div>
   );
