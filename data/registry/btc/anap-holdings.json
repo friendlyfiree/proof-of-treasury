@@ -1,0 +1,28 @@
+{
+  "entity_id": "anap-holdings",
+  "name": "ANAP Holdings",
+  "kind": "treasury_company",
+  "ticker": "3189",
+  "chain": "bitcoin",
+  "coingecko_entity_id": "anap-holdings",
+  "disclosure": {
+    "source": "coingecko",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "bc1qlzjskv7wr3g0753w9q4f2xu40g2s0wls8hvarw",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to ANAP Holdings by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}

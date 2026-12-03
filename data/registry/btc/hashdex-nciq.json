@@ -1,0 +1,42 @@
+{
+  "entity_id": "hashdex-nciq",
+  "name": "Hashdex Nasdaq CME Crypto Index ETF",
+  "kind": "etf",
+  "ticker": "NCIQ",
+  "chain": "bitcoin",
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "bc1qjaqq9rgtqashzyl268renwg6gzdmp0e7kxm0wh",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Hashdex Nasdaq CME Crypto Index ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "bc1qs2psqwze24fxcmknsymgn5q6lyqknel47unwmy",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Hashdex Nasdaq CME Crypto Index ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}

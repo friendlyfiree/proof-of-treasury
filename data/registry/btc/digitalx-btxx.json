@@ -1,0 +1,42 @@
+{
+  "entity_id": "digitalx-btxx",
+  "name": "DigitalX Bitcoin ETF",
+  "kind": "etf",
+  "ticker": "BTXX",
+  "chain": "bitcoin",
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "bc1q2g5sggtj0qrspnfnl5qfwz0zzfwcd8mutn0pd6",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to DigitalX Bitcoin ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "bc1qnpc02m5wt8u2xdt9ecn8zmc3hfujyekypzy8jm",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to DigitalX Bitcoin ETF by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}

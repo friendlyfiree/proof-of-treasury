@@ -55,6 +55,10 @@ In the site (built from 3 Dec):
 - **Your stake vs the funds.** For a signed-in wallet the profile reads its stake accounts on mainnet and shows which of its validators also hold stake from tracked ETFs and treasury companies.
 - The browser talks to Solana through `/api/rpc`, a small proxy that allows only the methods the wallet flow needs, so the Helius key never reaches the browser.
 
+## Beyond Solana: Bitcoin
+
+The same check runs on Bitcoin for funds and companies whose BTC addresses our analyst has attributed (`data/registry/btc/`). `npm run fetch:btc` reads each address's confirmed balance through the public [mempool.space API](https://mempool.space/docs/api/rest) and compares the total with the disclosed figure: CoinGecko `/public_treasury` holdings for companies, the issuer's figure for ETFs where it is sourced. Results are in `data/onchain/btc.json`, with one point per day in `data/onchain/btc-history.json`.
+
 ## Setup
 
 Requires Node 24.

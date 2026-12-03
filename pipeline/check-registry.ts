@@ -1,21 +1,22 @@
-// Validates every file in data/registry/entities/ and flags wallets claimed by more than one entity.
+// Validates every file in data/registry/entities/ (Solana) and data/registry/btc/ (Bitcoin)
+// and flags wallets claimed by more than one entity.
 import { existsSync, readdirSync } from "node:fs";
 import { readJson } from "./lib/io.ts";
 import { type RegistryEntity, validateEntity } from "./lib/registry.ts";
 
-const DIR = "data/registry/entities";
-const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
+const DIRS = ["data/registry/entities", "data/registry/btc"];
+const files = DIRS.flatMap((d) => (existsSync(d) ? readdirSync(d).filter((f) => f.endsWith(".json")).map((f) => `${d}/${f}`) : []));
 const problems: string[] = [];
 const owners = new Map<string, string[]>();
 let wallets = 0;
 
-for (const f of files) {
-  const id = f.replace(/\.json$/, "");
-  const e = readJson<RegistryEntity>(`${DIR}/${f}`)!;
+for (const path of files) {
+  const id = path.split("/").pop()!.replace(/\.json$/, "");
+  const e = readJson<RegistryEntity>(path)!;
   problems.push(...validateEntity(e, id));
   for (const w of e.wallets ?? []) {
     wallets++;
-    owners.set(w.address, [...(owners.get(w.address) ?? []), id]);
+    owners.set(w.address, [...(owners.get(w.address) ?? []), path]);
   }
 }
 for (const [addr, ids] of owners) if (ids.length > 1) problems.push(`wallet ${addr} claimed by ${ids.join(", ")}`);

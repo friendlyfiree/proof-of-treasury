@@ -730,3 +730,23 @@ export function purchases(id: string): { fetched_at: string; rows: PurchaseRow[]
   const coins = [...new Set(list.map((r) => r[1]))];
   return { fetched_at: f.fetched_at, rows: list, prices: Object.fromEntries(coins.map((c) => [c, (f.weekly_prices[c] ?? []).filter(([d]) => d >= from)])) };
 }
+
+// ---------- Bitcoin ----------
+
+export type BtcEntity = {
+  id: string;
+  name: string;
+  kind: "etf" | "treasury_company";
+  ticker: string | null;
+  coingecko_entity_id: string | null;
+  disclosed: { btc: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null } | null;
+  onchain_btc: number;
+  coverage: number | null;
+  addresses: { address: string; btc: number; tx_count: number }[];
+};
+export type BtcData = { fetched_at: string; block_height: number; entities: BtcEntity[] };
+
+/** Bitcoin held by attributed addresses, from data/onchain/btc.json. */
+export function btcData(): BtcData | null {
+  return read<BtcData>("onchain/btc.json");
+}

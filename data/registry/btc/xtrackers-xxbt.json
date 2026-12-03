@@ -1,0 +1,84 @@
+{
+  "entity_id": "xtrackers-xxbt",
+  "name": "Xtrackers Galaxy Physical Bitcoin ETC",
+  "kind": "etf",
+  "ticker": "XXBT",
+  "chain": "bitcoin",
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "39fMJtoquLG4twZd7twSHeqi3gzTGnSpFT",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Xtrackers Galaxy Physical Bitcoin ETC by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "3DAHPC7B1JvD4hcR8GW63MzY3dMnNbmnCc",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Xtrackers Galaxy Physical Bitcoin ETC by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "3Ek7ZddDHQsqTuj6tpXYErfLq8u6piCg3j",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Xtrackers Galaxy Physical Bitcoin ETC by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "bc1q9re5e8mhxuvzhhjjxxaufys2pd6lpkqq6lp6fv",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Xtrackers Galaxy Physical Bitcoin ETC by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    },
+    {
+      "address": "bc1qay559ka4l88a30q9qm05fcffc9n9k4yjjzu285",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Xtrackers Galaxy Physical Bitcoin ETC by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ],
+      "added": "2026-12-03"
+    }
+  ]
+}
