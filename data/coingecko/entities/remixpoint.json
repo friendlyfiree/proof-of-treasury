@@ -1,0 +1,135 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "remixpoint",
+  "name": "Remixpoint",
+  "symbol": "3825.T",
+  "country": "JP",
+  "sources": {
+    "profile": "/public_treasury/remixpoint",
+    "transactions": "/public_treasury/remixpoint/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/remixpoint/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:27:03.531Z",
+  "profile": {
+    "name": "Remixpoint",
+    "id": "remixpoint",
+    "type": "company",
+    "symbol": "3825.T",
+    "country": "JP",
+    "figi": "BBG000Q89ZK4",
+    "website_url": "https://www.remixpoint.co.jp/",
+    "twitter_screen_name": null,
+    "total_treasury_value_usd": 85676572.16260205,
+    "unrealized_pnl": -71994668.58739795,
+    "m_nav": 1.64,
+    "total_asset_value_per_share_usd": 0.5748176595947806,
+    "holdings": [
+      {
+        "coin_id": "bitcoin",
+        "amount": 1501.2708680499998,
+        "percentage_of_total_supply": 0.007,
+        "amount_per_share": 0.000010072263455551826,
+        "entity_value_usd_percentage": 100,
+        "current_value_usd": 85676572.16260205,
+        "total_entry_value_usd": 147280200.19,
+        "average_entry_value_usd": 98103.68223643892,
+        "unrealized_pnl": -61603628.027397946
+      },
+      {
+        "coin_id": "dogecoin",
+        "amount": 0,
+        "percentage_of_total_supply": 0,
+        "amount_per_share": 0,
+        "entity_value_usd_percentage": 0,
+        "current_value_usd": 0,
+        "total_entry_value_usd": 490331.87,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": -490331.87
+      },
+      {
+        "coin_id": "ethereum",
+        "amount": 0,
+        "percentage_of_total_supply": 0,
+        "amount_per_share": 0,
+        "entity_value_usd_percentage": 0,
+        "current_value_usd": 0,
+        "total_entry_value_usd": 4097842.87,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": -4097842.87
+      },
+      {
+        "coin_id": "ripple",
+        "amount": 0,
+        "percentage_of_total_supply": 0,
+        "amount_per_share": 0,
+        "entity_value_usd_percentage": 0,
+        "current_value_usd": 0,
+        "total_entry_value_usd": 3226802.6399999997,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": -3226802.6399999997
+      },
+      {
+        "coin_id": "solana",
+        "amount": 0,
+        "percentage_of_total_supply": 0,
+        "amount_per_share": 0,
+        "entity_value_usd_percentage": 0,
+        "current_value_usd": 0,
+        "total_entry_value_usd": 2576063.18,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": -2576063.18
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1786665600000,
+      "source_url": "https://contents.xj-storage.jp/xcontents/AS08938/fde1f30a/bbfb/456c/a3c3/f4beb0462335/140120260818522625.pdf",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 13920.07,
+      "transaction_value_usd": 1127128.84,
+      "holding_balance": 13920.07255868,
+      "average_entry_value_usd": 80.97,
+      "day": "2026-08-14",
+      "value_usd": 1127128.84,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1788307200000,
+      "source_url": "https://contents.xj-storage.jp/xcontents/AS08938/e11a3c77/3bce/4b01/a120/fb85711a2458/140120260901530316.pdf",
+      "coin_id": "solana",
+      "type": "sell",
+      "holding_net_change": -13920.07,
+      "transaction_value_usd": 1448934.34,
+      "holding_balance": 0,
+      "average_entry_value_usd": -104.09,
+      "day": "2026-09-02",
+      "value_usd": 1448934.34,
+      "value_usd_source": "coingecko_transaction_history"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1786665600000,
+        13920.07255868
+      ],
+      [
+        1788307200000,
+        0
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1786665600000,
+        1060492.1404052272
+      ],
+      [
+        1788307200000,
+        0
+      ]
+    ]
+  }
+}

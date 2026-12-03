@@ -1,0 +1,301 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "upexi",
+  "name": "Upexi",
+  "symbol": "UPXI.US",
+  "country": "US",
+  "sources": {
+    "profile": "/public_treasury/upexi",
+    "transactions": "/public_treasury/upexi/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/upexi/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:26:48.868Z",
+  "profile": {
+    "name": "Upexi",
+    "id": "upexi",
+    "type": "company",
+    "symbol": "UPXI.US",
+    "country": "US",
+    "figi": "BBG0046W7FX7",
+    "website_url": "https://www.upexi.com/",
+    "twitter_screen_name": "UpexiTreasury",
+    "total_treasury_value_usd": 148094089.36341625,
+    "unrealized_pnl": -177247128.63658375,
+    "m_nav": 1.62,
+    "total_asset_value_per_share_usd": 1.679452136124022,
+    "holdings": [
+      {
+        "coin_id": "solana",
+        "amount": 2173204,
+        "percentage_of_total_supply": 0.367,
+        "amount_per_share": 0.02464508958947607,
+        "entity_value_usd_percentage": 100,
+        "current_value_usd": 148094089.36341625,
+        "total_entry_value_usd": 325341218,
+        "average_entry_value_usd": 149.7057883199184,
+        "unrealized_pnl": -177247128.63658375
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1745884800000,
+      "source_url": "https://ir.upexi.com/news-events/press-releases/detail/104/correction-from-source-upexi-purchases-45733-solana",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 45733,
+      "transaction_value_usd": 6699884.5,
+      "holding_balance": 45733,
+      "average_entry_value_usd": 146.5,
+      "day": "2025-04-29",
+      "value_usd": 6699884.5,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1746489600000,
+      "source_url": "https://ir.upexi.com/news-events/press-releases/detail/105/upexi-increases-solana-treasury-to-201500-solana-tokens",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 155767,
+      "transaction_value_usd": 23126726.49,
+      "holding_balance": 201500,
+      "average_entry_value_usd": 148.47,
+      "day": "2025-05-06",
+      "value_usd": 23126726.49,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1747008000000,
+      "source_url": "https://ir.upexi.com/news-events/press-releases/detail/106/upexi-buys-discounted-locked-sol-surpasses-100-million-of",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 326347,
+      "transaction_value_usd": 44128641.34,
+      "holding_balance": 527847,
+      "average_entry_value_usd": 135.22,
+      "day": "2025-05-12",
+      "value_usd": 44128641.34,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1747353600000,
+      "source_url": "https://ir.upexi.com/news-events/press-releases/detail/107/upexi-reports-first-quarter-2025-financial-results-and",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 69155,
+      "transaction_value_usd": 0,
+      "holding_balance": 597002,
+      "average_entry_value_usd": 0,
+      "day": "2025-05-16",
+      "value_usd": 11687310.041109115,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1748390400000,
+      "source_url": "https://ir.upexi.com/news-events/press-releases/detail/111/upexi-inc-buys-additional-locked-sol-at-a-discount-for",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 77879,
+      "transaction_value_usd": 11798668.5,
+      "holding_balance": 674881,
+      "average_entry_value_usd": 151.5,
+      "day": "2025-05-28",
+      "value_usd": 11798668.5,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1751932800000,
+      "source_url": "https://ir.upexi.com/news-events/press-releases/detail/120/upexi-inc-june-2025-monthly-update",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 60811,
+      "transaction_value_usd": 0,
+      "holding_balance": 735692,
+      "average_entry_value_usd": 0,
+      "day": "2025-07-08",
+      "value_usd": 9051895.324370693,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1752710400000,
+      "source_url": "https://ir.upexi.com/news-events/press-releases/detail/123/upexi-announces-closing-of-approximately-150-million",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 914308,
+      "transaction_value_usd": 0,
+      "holding_balance": 1650000,
+      "average_entry_value_usd": 0,
+      "day": "2025-07-17",
+      "value_usd": 158966991.46262723,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1753056000000,
+      "source_url": "https://ir.upexi.com/news-events/press-releases/detail/124/upexi-grows-treasury-to-1-819-million-sol-worth-331",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 100000,
+      "transaction_value_usd": 0,
+      "holding_balance": 1818809,
+      "average_entry_value_usd": 0,
+      "day": "2025-07-21",
+      "value_usd": 18124698.911515392,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1753228800000,
+      "source_url": "https://ir.upexi.com/news-events/press-releases/detail/125/upexi-purchases-83000-sol-grows-treasury-to-1-9-million",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 83000,
+      "transaction_value_usd": 16711220,
+      "holding_balance": 1901809,
+      "average_entry_value_usd": 201.34,
+      "day": "2025-07-23",
+      "value_usd": 16711220,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1754265600000,
+      "source_url": "https://ir.upexi.com/news-events/press-releases/detail/128/upexi-surpasses-2-million-sol-in-its-treasury",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 98709,
+      "transaction_value_usd": 0,
+      "holding_balance": 2000518,
+      "average_entry_value_usd": 0,
+      "day": "2025-08-04",
+      "value_usd": 15975758.479329152,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1757548800000,
+      "source_url": "https://www.globenewswire.com/news-release/2025/09/11/3148495/0/en/Upexi-Adjusted-SOL-per-Share-Increases-129-Since-Treasury-Launch.html",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 17901,
+      "transaction_value_usd": 0,
+      "holding_balance": 2018419,
+      "average_entry_value_usd": 0,
+      "day": "2025-09-11",
+      "value_usd": 4010759.62417476,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1767139200000,
+      "source_url": "https://ir.upexi.com/news-events/press-releases/detail/153/upexi-reports-fiscal-second-quarter-2026-financial-results",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 154785,
+      "transaction_value_usd": 19341218,
+      "holding_balance": 2173204,
+      "average_entry_value_usd": 124.96,
+      "day": "2025-12-31",
+      "value_usd": 19341218,
+      "value_usd_source": "coingecko_transaction_history"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1745884800000,
+        45733
+      ],
+      [
+        1746489600000,
+        201500
+      ],
+      [
+        1747008000000,
+        527847
+      ],
+      [
+        1747353600000,
+        597002
+      ],
+      [
+        1748390400000,
+        674881
+      ],
+      [
+        1751932800000,
+        735692
+      ],
+      [
+        1752710400000,
+        1650000
+      ],
+      [
+        1753056000000,
+        1818809
+      ],
+      [
+        1753228800000,
+        1901809
+      ],
+      [
+        1754265600000,
+        2000518
+      ],
+      [
+        1757548800000,
+        2018419
+      ],
+      [
+        1767139200000,
+        2173204
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1745884800000,
+        6768064.76708325
+      ],
+      [
+        1746489600000,
+        29582357.172514096
+      ],
+      [
+        1747008000000,
+        91242467.05168925
+      ],
+      [
+        1747353600000,
+        100745697.8105883
+      ],
+      [
+        1748390400000,
+        119169032.58380197
+      ],
+      [
+        1751932800000,
+        109463649.79923655
+      ],
+      [
+        1752710400000,
+        286817791.8332627
+      ],
+      [
+        1753056000000,
+        329190299.19329363
+      ],
+      [
+        1753228800000,
+        390424093.134486
+      ],
+      [
+        1754265600000,
+        323890113.57039505
+      ],
+      [
+        1757548800000,
+        452125163.4303631
+      ],
+      [
+        1767139200000,
+        271337720.5429919
+      ]
+    ]
+  }
+}

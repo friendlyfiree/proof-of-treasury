@@ -1,0 +1,123 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "digitalx",
+  "name": "DigitalX",
+  "symbol": "DCC.AX",
+  "country": "AU",
+  "sources": {
+    "profile": "/public_treasury/digitalx",
+    "transactions": "/public_treasury/digitalx/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/digitalx/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:26:58.927Z",
+  "profile": {
+    "name": "DigitalX",
+    "id": "digitalx",
+    "type": "company",
+    "symbol": "DCC.AX",
+    "country": "AU",
+    "figi": "BBG000BWC9M9",
+    "website_url": "https://www.digitalx.com/",
+    "twitter_screen_name": "DigitalXLtd",
+    "total_treasury_value_usd": 17598422.078193914,
+    "unrealized_pnl": null,
+    "m_nav": null,
+    "total_asset_value_per_share_usd": 0.012859549494116896,
+    "holdings": [
+      {
+        "coin_id": "bitcoin",
+        "amount": 284,
+        "percentage_of_total_supply": 0.001,
+        "amount_per_share": 2.0752497241525455e-7,
+        "entity_value_usd_percentage": 92.098,
+        "current_value_usd": 16207710.283915628,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "solana",
+        "amount": 20423,
+        "percentage_of_total_supply": 0.003,
+        "amount_per_share": 0.000014923529970551914,
+        "entity_value_usd_percentage": 7.902,
+        "current_value_usd": 1390711.7942782866,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1760054400000,
+      "source_url": "https://clients3.weblink.com.au/pdf/DCC/03006159.pdf",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 20227.8,
+      "transaction_value_usd": 0,
+      "holding_balance": 20227.8,
+      "average_entry_value_usd": 0,
+      "day": "2025-10-10",
+      "value_usd": 4469400.594770099,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1762473600000,
+      "source_url": "https://clients3.weblink.com.au/pdf/DCC/03020298.pdf",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 99.4,
+      "transaction_value_usd": 0,
+      "holding_balance": 20327.2,
+      "average_entry_value_usd": 0,
+      "day": "2025-11-07",
+      "value_usd": 15412.75879664291,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1765929600000,
+      "source_url": "https://clients3.weblink.com.au/pdf/DCC/03038379.pdf",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 95.8,
+      "transaction_value_usd": 0,
+      "holding_balance": 20423,
+      "average_entry_value_usd": 0,
+      "day": "2025-12-17",
+      "value_usd": 12367.547902607883,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1760054400000,
+        20227.8
+      ],
+      [
+        1762473600000,
+        20327.2
+      ],
+      [
+        1765929600000,
+        20423
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1760054400000,
+        4466429.737266581
+      ],
+      [
+        1762473600000,
+        3147644.4357676515
+      ],
+      [
+        1765929600000,
+        2630677.696792139
+      ]
+    ]
+  }
+}

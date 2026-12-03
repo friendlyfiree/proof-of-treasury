@@ -1,0 +1,81 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "linekong-interactive-group-co-ltd",
+  "name": "Linekong Interactive Group Co., Ltd",
+  "symbol": "8267.HK",
+  "country": "CN",
+  "sources": {
+    "profile": "/public_treasury/linekong-interactive-group-co-ltd",
+    "transactions": "/public_treasury/linekong-interactive-group-co-ltd/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/linekong-interactive-group-co-ltd/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:26:59.896Z",
+  "profile": {
+    "name": "Linekong Interactive Group Co., Ltd",
+    "id": "linekong-interactive-group-co-ltd",
+    "type": "company",
+    "symbol": "8267.HK",
+    "country": "CN",
+    "figi": "BBG007PQDPB7",
+    "website_url": "https://new.linekong.com",
+    "twitter_screen_name": null,
+    "total_treasury_value_usd": 3762143.84432788,
+    "unrealized_pnl": -481681.21567212045,
+    "m_nav": null,
+    "total_asset_value_per_share_usd": 0.010181990972226258,
+    "holdings": [
+      {
+        "coin_id": "bitcoin",
+        "amount": 44.2,
+        "percentage_of_total_supply": 0,
+        "amount_per_share": 1.196243470729925e-7,
+        "entity_value_usd_percentage": 67.049,
+        "current_value_usd": 2522467.58644039,
+        "total_entry_value_usd": 1240000.06,
+        "average_entry_value_usd": 28054.3,
+        "unrealized_pnl": 1282467.52644039
+      },
+      {
+        "coin_id": "solana",
+        "amount": 18205,
+        "percentage_of_total_supply": 0.003,
+        "amount_per_share": 0.00004927061625483775,
+        "entity_value_usd_percentage": 32.951,
+        "current_value_usd": 1239676.2578874899,
+        "total_entry_value_usd": 3003825,
+        "average_entry_value_usd": 165,
+        "unrealized_pnl": -1764148.7421125101
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1757376000000,
+      "source_url": "https://www.hkexnews.hk/listedco/listconews/gem/2025/0909/2025090901188_c.pdf",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 18205,
+      "transaction_value_usd": 3003825,
+      "holding_balance": 18205,
+      "average_entry_value_usd": 165,
+      "day": "2025-09-09",
+      "value_usd": 3003825,
+      "value_usd_source": "coingecko_transaction_history"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1757376000000,
+        18205
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1757376000000,
+        3897500.5655356203
+      ]
+    ]
+  }
+}

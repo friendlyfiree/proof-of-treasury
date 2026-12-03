@@ -1,0 +1,81 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "devvstream",
+  "name": "DevvStream",
+  "symbol": "DEVS",
+  "country": "CA",
+  "sources": {
+    "profile": "/public_treasury/devvstream",
+    "transactions": "/public_treasury/devvstream/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/devvstream/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:27:01.314Z",
+  "profile": {
+    "name": "DevvStream",
+    "id": "devvstream",
+    "type": "company",
+    "symbol": "DEVS",
+    "country": "CA",
+    "figi": "BBG010WX54Z8",
+    "website_url": "https://www.devvstream.com/",
+    "twitter_screen_name": "DevvStreamCorp",
+    "total_treasury_value_usd": 2094431.9104926505,
+    "unrealized_pnl": null,
+    "m_nav": null,
+    "total_asset_value_per_share_usd": 0.043807402436574994,
+    "holdings": [
+      {
+        "coin_id": "bitcoin",
+        "amount": 22.229,
+        "percentage_of_total_supply": 0,
+        "amount_per_share": 4.6494457226521644e-7,
+        "entity_value_usd_percentage": 60.57,
+        "current_value_usd": 1268595.7461308467,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "solana",
+        "amount": 12127.64,
+        "percentage_of_total_supply": 0.002,
+        "amount_per_share": 0.0002536632503660322,
+        "entity_value_usd_percentage": 39.43,
+        "current_value_usd": 825836.1643618038,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1759795200000,
+      "source_url": "https://www.devvstream.com/news/news-releases/devvstream-reports-btc-and-sol-reserves-as-cryptotreasury-program-accelerates",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 12127.64,
+      "transaction_value_usd": 0,
+      "holding_balance": 12127.64,
+      "average_entry_value_usd": 0,
+      "day": "2025-10-07",
+      "value_usd": 2821294.34932547,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1759795200000,
+        12127.64
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1759795200000,
+        2820850.2705428167
+      ]
+    ]
+  }
+}

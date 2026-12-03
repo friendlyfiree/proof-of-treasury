@@ -1,0 +1,91 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "bit-mining",
+  "name": "SOLAI Limited (formerly BIT Mining)",
+  "symbol": "SLAI.US",
+  "country": "US",
+  "sources": {
+    "profile": "/public_treasury/bit-mining",
+    "transactions": "/public_treasury/bit-mining/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/bit-mining/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:26:56.192Z",
+  "profile": {
+    "name": "SOLAI Limited (formerly BIT Mining)",
+    "id": "bit-mining",
+    "type": "company",
+    "symbol": "SLAI.US",
+    "country": "US",
+    "figi": "BBG005GRZWH4",
+    "website_url": "https://solai.com/",
+    "twitter_screen_name": "BITMining_BTCM",
+    "total_treasury_value_usd": 3024251.6871902887,
+    "unrealized_pnl": null,
+    "m_nav": null,
+    "total_asset_value_per_share_usd": 0.00674123241761466,
+    "holdings": [
+      {
+        "coin_id": "solana",
+        "amount": 44412,
+        "percentage_of_total_supply": 0.007,
+        "amount_per_share": 0.00009899692389995987,
+        "entity_value_usd_percentage": 100,
+        "current_value_usd": 3024251.6871902887,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1754352000000,
+      "source_url": "https://www.prnewswire.com/news-releases/bit-mining-advances-solana-strategy-with-27-191-sol-purchase-and-validator-launch-302521805.html",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 27191,
+      "transaction_value_usd": 4890000,
+      "holding_balance": 27191,
+      "average_entry_value_usd": 179.84,
+      "day": "2025-08-05",
+      "value_usd": 4890000,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1757548800000,
+      "source_url": "https://www.prnewswire.com/news-releases/bit-mining-continues-solana-strategy-with-17-221-sol-purchase-302553787.html",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 17221,
+      "transaction_value_usd": 0,
+      "holding_balance": 44412,
+      "average_entry_value_usd": 0,
+      "day": "2025-09-11",
+      "value_usd": 3858404.082895567,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1754352000000,
+        27191
+      ],
+      [
+        1757548800000,
+        44412
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1754352000000,
+        4606569.254749638
+      ],
+      [
+        1757548800000,
+        9948272.761140915
+      ]
+    ]
+  }
+}

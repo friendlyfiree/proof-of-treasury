@@ -1,0 +1,133 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "solana-company",
+  "name": "Solana Company",
+  "symbol": "HSDT.US",
+  "country": "US",
+  "sources": {
+    "profile": "/public_treasury/solana-company",
+    "transactions": "/public_treasury/solana-company/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/solana-company/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:26:49.572Z",
+  "profile": {
+    "name": "Solana Company",
+    "id": "solana-company",
+    "type": "company",
+    "symbol": "HSDT.US",
+    "country": "US",
+    "figi": "BBG006QSQYY6",
+    "website_url": "https://www.solanacompany.co/",
+    "twitter_screen_name": "Solana_Company",
+    "total_treasury_value_usd": 140609722.20960757,
+    "unrealized_pnl": -314539277.7903924,
+    "m_nav": null,
+    "total_asset_value_per_share_usd": 2.159903600146101,
+    "holdings": [
+      {
+        "coin_id": "solana",
+        "amount": 2064717,
+        "percentage_of_total_supply": 0.348,
+        "amount_per_share": 0.031716083436498975,
+        "entity_value_usd_percentage": 100,
+        "current_value_usd": 140609722.20960757,
+        "total_entry_value_usd": 455149000,
+        "average_entry_value_usd": 220.44134862065843,
+        "unrealized_pnl": -314539277.7903924
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1758499200000,
+      "source_url": "https://www.globenewswire.com/news-release/2025/09/22/3153779/0/en/Helius-NASDAQ-HSDT-Begins-Purchases-of-SOL-the-Native-Asset-of-Solana-Blockchain.html",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 760190,
+      "transaction_value_usd": 175603890,
+      "holding_balance": 760190,
+      "average_entry_value_usd": 231,
+      "day": "2025-09-22",
+      "value_usd": 175603890,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1759708800000,
+      "source_url": "https://www.globenewswire.com/news-release/2025/10/06/3161658/0/en/Solana-Company-NASDAQ-HSDT-Formerly-Helius-Continues-Amassing-SOL-the-Native-Asset-of-Solana-Blockchain.html",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 1439810,
+      "transaction_value_usd": 0,
+      "holding_balance": 2200000,
+      "average_entry_value_usd": 0,
+      "day": "2025-10-06",
+      "value_usd": 329019957.8076582,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1761696000000,
+      "source_url": "https://www.globenewswire.com/news-release/2025/10/29/3176511/0/en/Solana-Company-Announces-Updated-SOL-Holdings-and-Industry-Leading-Staking-Yield.html",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 100000,
+      "transaction_value_usd": 0,
+      "holding_balance": 2300000,
+      "average_entry_value_usd": 0,
+      "day": "2025-10-29",
+      "value_usd": 19429867.849889454,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1767139200000,
+      "source_url": "https://ir.solanacompany.co/static-files/2485a08c-807a-46c0-8c97-88e142ec24c3",
+      "coin_id": "solana",
+      "type": "sell",
+      "holding_net_change": -235283,
+      "transaction_value_usd": 0,
+      "holding_balance": 2064717,
+      "average_entry_value_usd": 0,
+      "day": "2025-12-31",
+      "value_usd": 29369568.869172603,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1758499200000,
+        760190
+      ],
+      [
+        1759708800000,
+        2200000
+      ],
+      [
+        1761696000000,
+        2300000
+      ],
+      [
+        1767139200000,
+        2064717
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1758499200000,
+        179897958.94122624
+      ],
+      [
+        1759708800000,
+        502797506.4258767
+      ],
+      [
+        1761696000000,
+        447132228.6856475
+      ],
+      [
+        1767139200000,
+        257792459.58794692
+      ]
+    ]
+  }
+}

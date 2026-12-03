@@ -1,0 +1,209 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "galaxy-digital-holdings-ltd",
+  "name": "Galaxy Digital Holdings Ltd",
+  "symbol": "GLXY.US",
+  "country": "US",
+  "sources": {
+    "profile": "/public_treasury/galaxy-digital-holdings-ltd",
+    "transactions": "/public_treasury/galaxy-digital-holdings-ltd/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/galaxy-digital-holdings-ltd/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:26:50.264Z",
+  "profile": {
+    "name": "Galaxy Digital Holdings Ltd",
+    "id": "galaxy-digital-holdings-ltd",
+    "type": "company",
+    "symbol": "GLXY.US",
+    "country": "US",
+    "figi": "BBG0120SWLS0",
+    "website_url": "https://www.galaxy.com/",
+    "twitter_screen_name": "GalaxyHQ",
+    "total_treasury_value_usd": 1486868669.6148658,
+    "unrealized_pnl": -158017330.38513422,
+    "m_nav": 5.43,
+    "total_asset_value_per_share_usd": 3.821302157838257,
+    "holdings": [
+      {
+        "coin_id": "bitcoin",
+        "amount": 21084,
+        "percentage_of_total_supply": 0.1,
+        "amount_per_share": 0.000054186584425597535,
+        "entity_value_usd_percentage": 80.964,
+        "current_value_usd": 1203826645.660723,
+        "total_entry_value_usd": 1307858000,
+        "average_entry_value_usd": 62030.82906469361,
+        "unrealized_pnl": -104031354.33927703
+      },
+      {
+        "coin_id": "ethereum",
+        "amount": 97764,
+        "percentage_of_total_supply": 0.08,
+        "amount_per_share": 0.0002512567463377024,
+        "entity_value_usd_percentage": 10.509,
+        "current_value_usd": 156252541.47593543,
+        "total_entry_value_usd": 158183000,
+        "average_entry_value_usd": 1618.0086739495111,
+        "unrealized_pnl": -1930458.5240645707
+      },
+      {
+        "coin_id": "hyperliquid",
+        "amount": 1212527,
+        "percentage_of_total_supply": 0.51,
+        "amount_per_share": 0.0031162349010537137,
+        "entity_value_usd_percentage": 5.043,
+        "current_value_usd": 74975699.76738225,
+        "total_entry_value_usd": 81975000,
+        "average_entry_value_usd": 67.6067419529627,
+        "unrealized_pnl": -6999300.232617751
+      },
+      {
+        "coin_id": "near",
+        "amount": 0,
+        "percentage_of_total_supply": 0,
+        "amount_per_share": 0,
+        "entity_value_usd_percentage": 0,
+        "current_value_usd": 0,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "ripple",
+        "amount": 0,
+        "percentage_of_total_supply": 0,
+        "amount_per_share": 0,
+        "entity_value_usd_percentage": 0,
+        "current_value_usd": 0,
+        "total_entry_value_usd": 0,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "solana",
+        "amount": 760835,
+        "percentage_of_total_supply": 0.128,
+        "amount_per_share": 0.0019553713698278077,
+        "entity_value_usd_percentage": 3.485,
+        "current_value_usd": 51813782.71082515,
+        "total_entry_value_usd": 96870000,
+        "average_entry_value_usd": 127.3206411376974,
+        "unrealized_pnl": -45056217.28917485
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1754352000000,
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/379a5701-72b8-4ee3-8ba7-724e70fc5564.html#",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 1098828,
+      "transaction_value_usd": 165717000,
+      "holding_balance": 1098828,
+      "average_entry_value_usd": 150.81,
+      "day": "2025-08-05",
+      "value_usd": 165717000,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1759190400000,
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf",
+      "coin_id": "solana",
+      "type": "sell",
+      "holding_net_change": -439621,
+      "transaction_value_usd": 28662000,
+      "holding_balance": 659207,
+      "average_entry_value_usd": -65.2,
+      "day": "2025-09-30",
+      "value_usd": 28662000,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1767139200000,
+      "source_url": "https://investor.galaxy.com/static-files/c50e544d-81dd-4d8b-93e7-3e408b9bbbc7",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 116082,
+      "transaction_value_usd": 0,
+      "holding_balance": 775289,
+      "average_entry_value_usd": 0,
+      "day": "2025-12-31",
+      "value_usd": 14490117.405300401,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1774915200000,
+      "source_url": "https://investor.galaxy.com/static-files/b7ffbebc-97a9-45a6-98f6-22c174683d55",
+      "coin_id": "solana",
+      "type": "sell",
+      "holding_net_change": -189096,
+      "transaction_value_usd": 0,
+      "holding_balance": 586193,
+      "average_entry_value_usd": 0,
+      "day": "2026-03-31",
+      "value_usd": 15590232.634337373,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1782777600000,
+      "source_url": "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 174642,
+      "transaction_value_usd": 0,
+      "holding_balance": 760835,
+      "average_entry_value_usd": 0,
+      "day": "2026-06-30",
+      "value_usd": 13100769.086818483,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1754352000000,
+        1098828
+      ],
+      [
+        1759190400000,
+        659207
+      ],
+      [
+        1767139200000,
+        775289
+      ],
+      [
+        1774915200000,
+        586193
+      ],
+      [
+        1782777600000,
+        760835
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1754352000000,
+        186158187.67452595
+      ],
+      [
+        1759190400000,
+        140364654.35954523
+      ],
+      [
+        1767139200000,
+        96799541.14848658
+      ],
+      [
+        1774915200000,
+        48324251.7329271
+      ],
+      [
+        1782777600000,
+        57051846.91151802
+      ]
+    ]
+  }
+}
