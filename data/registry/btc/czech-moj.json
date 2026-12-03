@@ -1,0 +1,70 @@
+{
+  "entity_id": "czech-moj",
+  "name": "Czech Ministry of Justice",
+  "kind": "government",
+  "ticker": "CZE",
+  "chain": "bitcoin",
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "bc1q6m2ar98pxf8y2n46jzmanmwz9zusjkh366dyu4",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "added": "2026-12-03",
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to the Czech Ministry of Justice (donated bitcoin, Jirikovsky case) by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ]
+    },
+    {
+      "address": "bc1qc9tau2yne5wj385fct083ujjzd9msp4tmvrjkg",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "added": "2026-12-03",
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to the Czech Ministry of Justice (donated bitcoin, Jirikovsky case) by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ]
+    },
+    {
+      "address": "bc1qg4zhqhhc2fn5pzhx0hxfpfv06k3m6k2se9zeqe",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "added": "2026-12-03",
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to the Czech Ministry of Justice (donated bitcoin, Jirikovsky case) by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ]
+    },
+    {
+      "address": "bc1qm8955nwl67lw96ew03g9a0f2adl5nt2uqp79my",
+      "role": "custody",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "added": "2026-12-03",
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to the Czech Ministry of Justice (donated bitcoin, Jirikovsky case) by the project analyst (Arkham entity export, 2026-12-03)"
+        }
+      ]
+    }
+  ]
+}

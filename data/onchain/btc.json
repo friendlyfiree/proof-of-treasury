@@ -1,9 +1,111 @@
 {
   "note": "Confirmed balances of attributed Bitcoin addresses, read through the public mempool.space API.",
   "source": "https://mempool.space/docs/api/rest",
-  "fetched_at": "2026-12-03T12:33:09.391Z",
-  "block_height": 978618,
+  "fetched_at": "2026-12-03T12:50:03.758Z",
+  "block_height": 978619,
   "entities": [
+    {
+      "id": "us-government",
+      "name": "U.S. Government",
+      "kind": "government",
+      "ticker": "USA",
+      "coingecko_entity_id": "united-states",
+      "disclosed": {
+        "btc": 329693,
+        "as_of": "2026-12-03",
+        "source": "coingecko",
+        "source_url": null
+      },
+      "onchain_btc": 4519.70595499,
+      "coverage": 0.013708832019454461,
+      "addresses": [
+        {
+          "address": "bc1qj8y3yw8reh0ed8n5vwn7j5slkwfpr7jrkya48f",
+          "btc": 3220.16996135,
+          "tx_count": 8
+        },
+        {
+          "address": "bc1q23c5cl7r7xjeyxeflmt4ya3nk92yw9wpe5zs8z",
+          "btc": 948.81247749,
+          "tx_count": 3
+        },
+        {
+          "address": "bc1qc9ywyagdz8vpvw3s5exruhda9sgw69cc3nsvf4",
+          "btc": 330.24641988,
+          "tx_count": 3
+        },
+        {
+          "address": "bc1q4zmc60rd8zevxf65xhwx2350mxcugk5hvsndv2",
+          "btc": 20.28911481,
+          "tx_count": 2
+        },
+        {
+          "address": "bc1q6x97e8qauxk9n5ag0t2lps0ucar6vnew5vuqnd",
+          "btc": 0.18798146,
+          "tx_count": 1
+        },
+        {
+          "address": "36Ffa3gFRn47M26LfEe5bNXq93zyvju6ZA",
+          "btc": 0,
+          "tx_count": 18
+        },
+        {
+          "address": "3BzPsJxp8kyDohBop4HhP3XgcMiEvsJH4J",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "3Cn7YaY7uHYffwdooTLW6F3APJigvd8H1x",
+          "btc": 0,
+          "tx_count": 3
+        },
+        {
+          "address": "3J9Z9myrnrPU9c5ruYybKTmqMXAHNQ4wBH",
+          "btc": 0,
+          "tx_count": 17
+        },
+        {
+          "address": "bc1q0zchg43mtwthcvx5cw8nwh8jscwkrn6c96d8xl",
+          "btc": 0,
+          "tx_count": 3
+        },
+        {
+          "address": "bc1qa6k3whg0naknkxvws6mm020h2a4vxwuhqjvs7u",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "bc1qclgtrspsf5e4vcv3cpalhva5j3n3jqprxlzq99",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "bc1qv7ulzqp7pe2z7l2xms2qdxhptgwt2dr4d8zffm",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "1NQksZ2W9b9fJLy1g6wSMaNbKb8BEyVsW5",
+          "btc": 0,
+          "tx_count": 3
+        },
+        {
+          "address": "bc1q0l5s0ssh0a22k5pk3emfrrztxnk3vknf5kf929",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "bc1qewk8375np0v05d0096qdsjkv05veg0vpjdq65z",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "bc1qhwxk8as02f229t5zymrhrlnkmned3yxkse4rse",
+          "btc": 0,
+          "tx_count": 2
+        }
+      ]
+    },
     {
       "id": "ishares-ib1t",
       "name": "iShares Bitcoin ETP",
@@ -877,6 +979,23 @@
       ]
     },
     {
+      "id": "operation-olympia",
+      "name": "Swiss and German authorities (Cryptomixer seizure)",
+      "kind": "government",
+      "ticker": "CH/DE",
+      "coingecko_entity_id": null,
+      "disclosed": null,
+      "onchain_btc": 301.04714357,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "15vhADTkEZUGSZh2DNG49aJ777MpkBX37A",
+          "btc": 301.04714357,
+          "tx_count": 33
+        }
+      ]
+    },
+    {
       "id": "amundi-bitcoin",
       "name": "Amundi Bitcoin ETP",
       "kind": "etf",
@@ -890,6 +1009,55 @@
           "address": "32v9FiyRBn8KALzj6xykBX1H6MgRKXott5",
           "btc": 263.75720967,
           "tx_count": 19
+        }
+      ]
+    },
+    {
+      "id": "czech-moj",
+      "name": "Czech Ministry of Justice",
+      "kind": "government",
+      "ticker": "CZE",
+      "coingecko_entity_id": null,
+      "disclosed": null,
+      "onchain_btc": 263.468046,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "bc1qc9tau2yne5wj385fct083ujjzd9msp4tmvrjkg",
+          "btc": 123.0000033,
+          "tx_count": 2
+        },
+        {
+          "address": "bc1qm8955nwl67lw96ew03g9a0f2adl5nt2uqp79my",
+          "btc": 70.46802434,
+          "tx_count": 15
+        },
+        {
+          "address": "bc1q6m2ar98pxf8y2n46jzmanmwz9zusjkh366dyu4",
+          "btc": 45.00000918,
+          "tx_count": 4
+        },
+        {
+          "address": "bc1qg4zhqhhc2fn5pzhx0hxfpfv06k3m6k2se9zeqe",
+          "btc": 25.00000918,
+          "tx_count": 4
+        }
+      ]
+    },
+    {
+      "id": "taiwan-moj",
+      "name": "Taiwan Ministry of Justice",
+      "kind": "government",
+      "ticker": "TWN",
+      "coingecko_entity_id": null,
+      "disclosed": null,
+      "onchain_btc": 160.59540076,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "1AM12zLWZdjkHq3MR3X3w8oKEHB4n2mEXg",
+          "btc": 160.59540076,
+          "tx_count": 21
         }
       ]
     },
@@ -917,6 +1085,128 @@
           "address": "bc1q23l2r0egnjr2s43r4g5clgxddhmf58safehwzc",
           "btc": 0,
           "tx_count": 5
+        }
+      ]
+    },
+    {
+      "id": "finnish-customs",
+      "name": "Finnish Customs (Tulli)",
+      "kind": "government",
+      "ticker": "FIN",
+      "coingecko_entity_id": "finland",
+      "disclosed": {
+        "btc": 90,
+        "as_of": "2026-12-03",
+        "source": "coingecko",
+        "source_url": null
+      },
+      "onchain_btc": 0.00043631000000000003,
+      "coverage": 0.000004847888888888889,
+      "addresses": [
+        {
+          "address": "1JyZQuWWxsph5v3JBaa14Stk6TNSV2JMX8",
+          "btc": 0.00026568,
+          "tx_count": 4
+        },
+        {
+          "address": "1G89Dp5LCj3JmtEW8Pyd7uE7kWZbqVdayA",
+          "btc": 0.00012602,
+          "tx_count": 26
+        },
+        {
+          "address": "19g6T4FffhDfzMz8TEwpzEHCT2U5Xvket1",
+          "btc": 0.00001641,
+          "tx_count": 5
+        },
+        {
+          "address": "19U9f9VRhC4eeaPTGgzmQeT7fHBXgrXKQG",
+          "btc": 0.00001641,
+          "tx_count": 5
+        },
+        {
+          "address": "bc1qsdak53v6pz8z234lquxjvsef0mnk929f7grk5l",
+          "btc": 0.00000632,
+          "tx_count": 3
+        },
+        {
+          "address": "1BPqDgjahoQUwDt6syvCM1zUspXpgVkmh2",
+          "btc": 0.00000547,
+          "tx_count": 3
+        },
+        {
+          "address": "13KgBX9gPNj1XqQ3ySVm7ZsFjiyER3C8s6",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "14e4RbU17i1ForR7NTDzq2pawqqrxbE682",
+          "btc": 0,
+          "tx_count": 3
+        },
+        {
+          "address": "15jozG5G1hMUboN8HoNw2mGT6QijWnvytp",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "15vajdsgagRyYQeGUSqDNn39Prb8n7EFxf",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "161aPejs2vBVm2h95EfdVKtnzuUMkKJr4v",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "18CU3NUxALUgBDzNB9n6xcLsHqnSi9rEWx",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "18HNkLMR9pcEQcw6kGS4casZqwYbh3zztM",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "18mDNRKW1r8zo8PY5iN43R3jEgKBaNqAbG",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "1DNAe5opoGQbfDqorwAB4bfFd6a4mnRcFJ",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "1J5Dh1FLDcyWY8BcsVHsyFJdf2egh2hJji",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "1KYYQz8WDN6A3qoWxMk2cebQc35P4AM8Eq",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "3NmMv6Ja2AR2kzXhpQpbYkZVZXASX5QFmZ",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "3QEWUa4tSnEtMneXL49YKFe32c6QLC2jxx",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "bc1qfnqjs9vw2ujeze7uejf2nvyg42w3fz0c5hrurn",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "bc1qkdauucvpqcwr3p7jc9tprlratf96d8vu52t7ux",
+          "btc": 0,
+          "tx_count": 2
         }
       ]
     },

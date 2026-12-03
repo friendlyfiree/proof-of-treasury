@@ -1,4 +1,4 @@
-// ETH, AVAX, BNB, WLD and HYPE held by the ETFs and treasury companies in data/registry/evm/,
+// ETH, AVAX, BNB, WLD, HYPE, RAIN, USDT and USDC held by the ETFs, treasury companies and governments in data/registry/evm/,
 // read from public RPC endpoints and the Hyperliquid API, next to what each one discloses.
 // Writes data/onchain/evm.json (one row per entity and coin) and appends to data/onchain/evm-history.json.
 // Disclosed: CoinGecko /public_treasury holdings (data/coingecko/mnav.json) for companies, issuer
@@ -20,6 +20,7 @@ const RPC: Record<string, string> = {
   optimism: "https://optimism-rpc.publicnode.com",
   worldchain: "https://worldchain-mainnet.g.alchemy.com/public",
   hyperevm: "https://rpc.hyperliquid.xyz/evm",
+  arbitrum: "https://arbitrum-one-rpc.publicnode.com",
 };
 const TOKENS = {
   stETH: "0xae7ab96520DE3A18E5e111B5EaAB095312D7fE84",
@@ -28,6 +29,9 @@ const TOKENS = {
   WLD_ETH: "0x163f8C2467924be0ae7B5347228CABF260318753",
   WLD_OP: "0xdC6fF44d5d932Cbd77B52E5612Ba0529DC6226F1",
   WLD_WORLD: "0x2cFc85d8E48F8EAB294be644d9E25C3030863003",
+  USDT: "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+  USDC: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+  RAIN_ARB: "0x25118290e6a5f4139381d072181157035864099d",
 };
 
 type Call = { method: string; params: unknown[] };
@@ -55,8 +59,8 @@ async function rpcBatch(chain: string, calls: Call[], size = 20): Promise<(strin
 
 const units = (hex: string | null, decimals = 18) => (hex && hex !== "0x" ? Number(BigInt(hex)) / 10 ** decimals : 0);
 const balances = async (chain: string, addrs: string[], size?: number) => (await rpcBatch(chain, addrs.map((a) => ({ method: "eth_getBalance", params: [a, "latest"] })), size)).map((h) => units(h));
-const tokenBalances = async (chain: string, token: string, addrs: string[]) =>
-  (await rpcBatch(chain, addrs.map((a) => ({ method: "eth_call", params: [{ to: token, data: `0x70a08231${a.slice(2).toLowerCase().padStart(64, "0")}` }, "latest"] })))).map((h) => units(h));
+const tokenBalances = async (chain: string, token: string, addrs: string[], decimals = 18) =>
+  (await rpcBatch(chain, addrs.map((a) => ({ method: "eth_call", params: [{ to: token, data: `0x70a08231${a.slice(2).toLowerCase().padStart(64, "0")}` }, "latest"] })))).map((h) => units(h, decimals));
 
 async function hyperliquid(user: string): Promise<number> {
   const info = async (type: string) =>
@@ -81,6 +85,12 @@ async function read(coin: string, addrs: string[]): Promise<number[]> {
       return balances("bnb", addrs);
     case "worldcoin-wld":
       return sum(await tokenBalances("ethereum", TOKENS.WLD_ETH, addrs), await tokenBalances("optimism", TOKENS.WLD_OP, addrs), await tokenBalances("worldchain", TOKENS.WLD_WORLD, addrs));
+    case "rain":
+      return tokenBalances("arbitrum", TOKENS.RAIN_ARB, addrs);
+    case "tether":
+      return tokenBalances("ethereum", TOKENS.USDT, addrs, 6);
+    case "usd-coin":
+      return tokenBalances("ethereum", TOKENS.USDC, addrs, 6);
     case "hyperliquid": {
       const core: number[] = [];
       for (const a of addrs) {
@@ -94,11 +104,12 @@ async function read(coin: string, addrs: string[]): Promise<number[]> {
   }
 }
 
-const mnav = readJson<{ fetched_at: string; companies: { id: string; holdings: { coin: string; amount: number }[] }[] }>("data/coingecko/mnav.json");
+const mnav = readJson<{ fetched_at: string; companies: { id: string; holdings: { coin: string; amount: number }[] }[]; governments?: { id: string; holdings: { coin: string; amount: number }[] }[] }>("data/coingecko/mnav.json");
+const cgEntities = [...(mnav?.companies ?? []), ...(mnav?.governments ?? [])];
 const manual = readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string }> }>("data/etf/crosschain-manual.json")?.entries ?? {};
 
 function disclosed(e: RegistryEntity, coin: string) {
-  const amount = e.coingecko_entity_id ? mnav?.companies.find((c) => c.id === e.coingecko_entity_id)?.holdings.find((h) => h.coin === coin)?.amount : undefined;
+  const amount = e.coingecko_entity_id ? cgEntities.find((c) => c.id === e.coingecko_entity_id)?.holdings.find((h) => h.coin === coin)?.amount : undefined;
   if (amount) return { amount, as_of: mnav!.fetched_at.slice(0, 10), source: "coingecko" as const, source_url: null };
   const m = manual[`${e.entity_id}:${coin}`];
   return m ? { amount: m.amount, as_of: m.as_of, source: "issuer" as const, source_url: m.source_url } : null;
@@ -141,7 +152,7 @@ const prev = readJson<{ entities: (typeof rows)[number][] }>(OUT);
 for (const p of prev?.entities ?? []) if (!rows.some((r) => key(r) === key(p))) rows.push(p);
 
 writeJson(OUT, {
-  note: "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
+  note: "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM, RAIN on Arbitrum, USDT and USDC on Ethereum. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
   fetched_at: new Date().toISOString(),
   entities: rows,
 });

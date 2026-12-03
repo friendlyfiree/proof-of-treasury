@@ -1,7 +1,7 @@
 // Hand-curated entities and their wallets, stored one file per entity: Solana in
 // data/registry/entities/<entity_id>.json, Bitcoin in data/registry/btc/, EVM chains in data/registry/evm/.
 
-export const ENTITY_KINDS = ["treasury_company", "etf"] as const;
+export const ENTITY_KINDS = ["treasury_company", "etf", "government"] as const;
 export const WALLET_ROLES = ["custody", "stake_authority", "withdraw_authority", "deposit", "other", "unclassified"] as const;
 export const LABEL_STATUSES = ["manual_verified", "algorithm_found"] as const;
 export const EVIDENCE_TYPES = ["filing", "issuer", "onchain", "analyst_note"] as const;
