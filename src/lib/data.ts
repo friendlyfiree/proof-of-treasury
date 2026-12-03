@@ -629,7 +629,7 @@ export type MnavData = { fetched_at: string; prices: Record<string, { usd: numbe
 export function mnavData(): MnavData | null {
   const d = read<Omit<MnavData, "companies"> & { companies: Omit<MnavCompany, "page">[] }>("coingecko/mnav.json");
   if (!d) return null;
-  const pages = new Set(rows().map((r) => r.id));
+  const byId = new Map(rows().map((r) => [r.id, r]));
   return {
     fetched_at: d.fetched_at,
     prices: d.prices,
@@ -640,8 +640,12 @@ export function mnavData(): MnavData | null {
       country,
       m_nav,
       treasury_value_usd,
-      holdings: holdings.map(({ coin, amount, avg_cost_usd, cost_usd, value_usd }) => ({ coin, amount, avg_cost_usd, cost_usd, value_usd })),
-      page: pages.has(id),
+      // where the CoinGecko profile has no SOL cost, use the average cost from the company's own purchase history
+      holdings: holdings.map(({ coin, amount, avg_cost_usd, cost_usd, value_usd }) => {
+        const avg = coin === "solana" && cost_usd === null ? (byId.get(id)?.avg_cost_usd ?? null) : null;
+        return { coin, amount, avg_cost_usd: avg_cost_usd ?? avg, cost_usd: cost_usd ?? (avg !== null ? avg * amount : null), value_usd };
+      }),
+      page: byId.has(id),
     })),
   };
 }
