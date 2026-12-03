@@ -1,0 +1,57 @@
+import { type ChainRow, chainRows, read } from "@/lib/data";
+import type { Transfer } from "@/lib/transfers";
+
+type RegistryWallet = { address: string; role: string; custodian: string | null; label_status: string; confidence: number; evidence: { type: string; description: string; url?: string }[] };
+type ChainRegistry = { entity_id: string; name: string; kind: ChainRow["kind"]; ticker: string | null; country?: string | null; disclosure?: { source: string; url: string | null }; wallets: RegistryWallet[] };
+
+export type ChainHolder = {
+  id: string;
+  name: string;
+  ticker: string | null;
+  kind: ChainRow["kind"];
+  country: string | null;
+  coins: (ChainRow & { usd: number | null; price: number | null })[];
+  usd: number;
+  /** value-weighted share of the disclosed figures found on-chain; null for governments and when no coin has a figure */
+  coverage: number | null;
+  wallets: Map<string, RegistryWallet>;
+  transfers: Transfer[];
+  /** when the transfers were read, for "3h ago" on a static page */
+  transfers_at: number;
+  addresses: number;
+};
+
+/** One holder on Bitcoin and EVM chains: every coin, its addresses with their evidence, and its latest transfers. */
+export function chainHolder(id: string): ChainHolder | null {
+  const coins = chainRows().rows.filter((r) => r.id === id);
+  if (!coins.length) return null;
+  const prices = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
+  const priced = coins
+    .map((r) => {
+      const price = prices[r.coin]?.usd ?? null;
+      return { ...r, price, usd: price === null ? null : r.onchain * price };
+    })
+    .sort((a, b) => (b.usd ?? 0) - (a.usd ?? 0));
+  const regs = ["btc", "evm"].map((d) => read<ChainRegistry>(`registry/${d}/${id}.json`)).filter((x): x is ChainRegistry => !!x);
+  const wallets = new Map(regs.flatMap((r) => r.wallets.map((w) => [w.address.toLowerCase(), w] as const)));
+  const disclosed = priced.filter((r) => r.disclosed && r.price && r.kind !== "government");
+  const want = disclosed.reduce((s, r) => s + r.disclosed!.amount * r.price!, 0);
+  const tf = read<{ fetched_at: string; events: Transfer[] }>("onchain/transfers.json");
+  const events = tf?.events ?? [];
+  return {
+    id,
+    name: coins[0].name,
+    ticker: coins[0].ticker,
+    kind: coins[0].kind,
+    country: regs.find((r) => r.country)?.country ?? null,
+    coins: priced,
+    usd: priced.reduce((s, r) => s + (r.usd ?? 0), 0),
+    coverage: want ? disclosed.reduce((s, r) => s + r.usd!, 0) / want : null,
+    wallets,
+    transfers_at: tf ? Date.parse(tf.fetched_at) : 0,
+    transfers: events.filter((e) => e.id === id && e.chain !== "solana").sort((a, b) => b.time - a.time),
+    addresses: new Set(coins.flatMap((r) => r.addresses.map((a) => a.address.toLowerCase()))).size,
+  };
+}
+
+export const chainHolderIds = () => [...new Set(chainRows().rows.map((r) => r.id))];

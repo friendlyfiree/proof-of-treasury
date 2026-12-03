@@ -7,6 +7,8 @@ import { PurchaseHistory } from "@/components/mnav/purchase-history";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, solscan } from "@/components/ui";
 import { WatchStar } from "@/components/wallet/watchlist";
+import { ChainHolderPage, CoinTable } from "@/components/entity/chain-holder";
+import { chainHolder, chainHolderIds } from "@/lib/holder";
 import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, row, rows, solPrice, validators } from "@/lib/data";
 import * as f from "@/lib/format";
 import { type Prices, riskLevel, simulate } from "@/lib/mnav";
@@ -14,13 +16,14 @@ import { type Prices, riskLevel, simulate } from "@/lib/mnav";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return rows().map((r) => ({ id: r.id }));
+  return [...new Set([...rows().map((r) => r.id), ...chainHolderIds()])].map((id) => ({ id }));
 }
 
 type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const r = row((await params).id);
+  const id = (await params).id;
+  const r = row(id) ?? chainHolder(id);
   return { title: r ? `${r.name}${r.ticker ? ` (${r.ticker})` : ""}` : "Not found" };
 }
 
@@ -45,7 +48,12 @@ const ago = (t: number, now: number) => {
 export default async function EntityPage({ params }: Props) {
   const { id } = await params;
   const r = row(id);
-  if (!r) notFound();
+  if (!r) {
+    const h = chainHolder(id);
+    if (!h) notFound();
+    return <ChainHolderPage h={h} />;
+  }
+  const other = r.registry_id ? chainHolder(r.registry_id) : null;
   const price = solPrice();
   const c = r.coingecko_id ? company(r.coingecko_id) : null;
   const oc = r.registry_id ? onchainEntity(r.registry_id) : null;
@@ -142,6 +150,11 @@ export default async function EntityPage({ params }: Props) {
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div className="space-y-3 xl:col-span-8">
+          {other ? (
+            <Panel code="XCH" title="On other chains" meta={`${f.usd(other.usd)} at ${other.addresses} more addresses`} i={0}>
+              <CoinTable h={other} />
+            </Panel>
+          ) : null}
           <Panel code="HOLD" title="Disclosed vs on-chain" meta={c ? <CgCredit /> : "Issuer figure and attributed wallets, daily"} i={0}>
             {c ? (
               <HoldingChart points={c.holding_chart.holdings} onchain={chainSeries} label="Disclosed: company filings. On-chain: attributed wallets, daily." />

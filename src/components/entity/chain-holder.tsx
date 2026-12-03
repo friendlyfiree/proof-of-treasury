@@ -1,0 +1,206 @@
+import Link from "next/link";
+import { CgCredit } from "@/components/cg";
+import { EXPLORER, WHERE } from "@/components/chain/chain-holdings";
+import { Panel } from "@/components/terminal/panel";
+import { CoverageBadge, CoverageBar, ExtLink } from "@/components/ui";
+import * as f from "@/lib/format";
+import type { ChainHolder } from "@/lib/holder";
+import { coinLabel } from "@/lib/mnav";
+import { TX_URL } from "@/lib/transfers";
+
+const th = "h-7 px-3 text-left text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
+const thNum = `${th} text-right`;
+const td = "px-3 py-1.5 whitespace-nowrap";
+const tdNum = `${td} text-right tabular-nums`;
+
+const BACK = {
+  etf: { href: "/etfs#chains", label: "ETFs", tag: "ETF / ETP" },
+  treasury_company: { href: "/treasuries#chains-companies", label: "TREASURIES", tag: "TREASURY CO." },
+  government: { href: "/treasuries#chains-governments", label: "GOVERNMENTS", tag: "GOVERNMENT" },
+} as const;
+
+const amt = (n: number | null | undefined) => (n === null || n === undefined ? "--" : f.sol(n));
+const ago = (t: number, now: number) => {
+  const h = Math.round((now - t) / 3_600_000);
+  return h < 1 ? "just now" : h < 48 ? `${h}h ago` : `${Math.round(h / 24)}d ago`;
+};
+
+/** Each coin of a holder on Bitcoin and EVM chains: what it discloses next to what its attributed addresses hold. */
+export function CoinTable({ h }: { h: ChainHolder }) {
+  const gov = h.kind === "government";
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-[12px]">
+        <thead>
+          <tr className="border-b border-border">
+            <th className={th}>Coin</th>
+            <th className={thNum}>On-chain</th>
+            <th className={thNum}>Value</th>
+            <th className={thNum}>{gov ? "CoinGecko figure" : "Disclosed"}</th>
+            <th className={th}>{gov ? "Share" : "Coverage"}</th>
+            <th className={th}>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {h.coins.map((r) => (
+            <tr key={r.key} className="border-b border-border last:border-0 align-top">
+              <td className={td}>
+                <span className="font-semibold text-accent">{coinLabel(r.coin)}</span>
+                <span className="block max-w-[260px] font-sans text-[11px] whitespace-normal text-dim">{WHERE[r.coin]}</span>
+              </td>
+              <td className={tdNum}>
+                {amt(r.onchain)}
+                {r.coingecko_wallets != null ? (
+                  <span className="block text-[10px] text-dim">CoinGecko wallet API {amt(r.coingecko_wallets)}</span>
+                ) : null}
+              </td>
+              <td className={`${tdNum} text-muted-foreground`}>{f.usd(r.usd)}</td>
+              <td className={tdNum}>{r.disclosed ? amt(r.disclosed.amount) : <span className="text-dim">not sourced yet</span>}</td>
+              <td className={td}>{gov ? <span className="tabular-nums">{f.pct(r.coverage)}</span> : <CoverageBar coverage={r.coverage} />}</td>
+              <td className={`${td} text-[11px]`}>
+                {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
+                  <ExtLink href={r.disclosed.source_url}>Issuer, {f.day(r.disclosed.as_of)}</ExtLink>
+                ) : r.disclosed?.source === "coingecko" ? (
+                  <CgCredit />
+                ) : (
+                  <span className="text-dim">--</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Page of a fund, company or government whose addresses are on Bitcoin or EVM chains. */
+export function ChainHolderPage({ h }: { h: ChainHolder }) {
+  const back = BACK[h.kind];
+  const price = new Map(h.coins.map((r) => [r.coin, r.price]));
+  const usdOf = (coin: string, n: number) => (price.get(coin) ? n * price.get(coin)! : null);
+  const month = h.transfers.filter((t) => t.time > h.transfers_at - 30 * 86_400_000);
+  const net = month.reduce((s, t) => s + (usdOf(t.coin, t.amount) ?? 0) * (t.type === "IN" ? 1 : -1), 0);
+  const gap = h.coverage !== null && h.coverage < 0.98;
+  const cg = h.coins.find((r) => r.disclosed);
+  const kpis = [
+    { l: "On-chain value", v: f.usd(h.usd), note: `${h.coins.map((r) => coinLabel(r.coin)).join(", ")}. Prices: CoinGecko` },
+    {
+      l: h.kind === "government" ? "Known holdings" : "Coverage",
+      v: h.kind === "government" ? (cg ? <span className="tabular-nums">{f.pct(cg.coverage)}</span> : <span className="text-muted-foreground">not tracked</span>) : <CoverageBar coverage={h.coverage} />,
+      note: h.kind === "government" ? (cg ? `of CoinGecko's ${coinLabel(cg.coin)} figure` : "no CoinGecko figure") : "on-chain / disclosed, by value",
+    },
+    { l: "Addresses", v: h.addresses.toLocaleString("en-US"), note: "attributed by our analyst" },
+    { l: "Net flow, 30d", v: <span className={net > 0 ? "text-positive" : net < 0 ? "text-negative" : ""}>{month.length ? `${net > 0 ? "+" : net < 0 ? "-" : ""}${f.usd(Math.abs(net))}` : "--"}</span>, note: `${month.length} transfers of $1,000+` },
+  ];
+  const addresses = h.coins.flatMap((r) => r.addresses.map((a) => ({ ...a, coin: r.coin }))).sort((a, b) => (usdOf(b.coin, b.amount) ?? 0) - (usdOf(a.coin, a.amount) ?? 0));
+
+  return (
+    <div className="space-y-3">
+      <header className="border border-border bg-card">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-4 py-3">
+          <Link href={back.href} className="text-[11px] tracking-wider text-muted-foreground hover:text-accent">
+            &larr; {back.label}
+          </Link>
+          {h.ticker && <span className="text-[22px] font-semibold tracking-tight text-accent">{h.ticker}</span>}
+          <h1 className="font-sans text-[20px] font-medium tracking-tight">{h.name}</h1>
+          {h.kind !== "government" ? <CoverageBadge coverage={h.coverage} /> : null}
+          <span className="border border-border-strong px-1.5 text-[10px] tracking-wider text-muted-foreground">{back.tag}</span>
+          {h.country ? <span className="text-[11px] text-muted-foreground">{h.country}</span> : null}
+        </div>
+        <dl className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
+          {kpis.map((k) => (
+            <div key={k.l} className="min-w-0 px-4 py-2.5">
+              <dt className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
+              <dd className="mt-1 text-[20px] tabular-nums">{k.v}</dd>
+              <dd className="text-[11px] text-dim">{k.note}</dd>
+            </div>
+          ))}
+        </dl>
+        {gap ? (
+          <p className="border-t border-border bg-partial-bg px-4 py-2 font-sans text-[12px]">
+            Part of the disclosed holdings is not yet verified on-chain. Usually some custody addresses are not attributed yet, or coins are staked where we do not read them
+            yet; it is not a finding about the {h.kind === "etf" ? "fund" : "company"}.
+          </p>
+        ) : null}
+        {h.kind === "government" ? (
+          <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-muted-foreground">
+            Mostly seized coins held in custody. CoinGecko&apos;s figure covers all known holdings of this government; these addresses are the part we attributed.
+          </p>
+        ) : null}
+      </header>
+
+      <Panel code="HOLD" title="Disclosed vs on-chain" meta="Issuer or CoinGecko figure and attributed addresses, daily" i={0}>
+        <CoinTable h={h} />
+      </Panel>
+
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
+        <div className="xl:col-span-7">
+          <Panel code="FLOW" title="Latest transfers" meta={<Link href="/#live" className="hover:text-foreground">Live feed &rarr;</Link>} i={1}>
+            {h.transfers.length ? (
+              <table className="w-full text-[12px]">
+                <thead>
+                  <tr className="border-b border-border">
+                    <th className={th}>When</th>
+                    <th className={th}>Chain</th>
+                    <th className={th}>Side</th>
+                    <th className={thNum}>Amount</th>
+                    <th className={thNum}>Value</th>
+                    <th className={thNum}>Tx</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {h.transfers.slice(0, 20).map((t) => (
+                    <tr key={`${t.tx}:${t.coin}`} className="border-b border-border last:border-0">
+                      <td className={`${td} text-muted-foreground`}>{ago(t.time, h.transfers_at)}</td>
+                      <td className={`${td} capitalize`}>{t.chain}</td>
+                      <td className={td}>
+                        <span className={`border px-1 text-[10px] ${t.type === "IN" ? "border-positive/40 text-positive" : "border-negative/40 text-negative"}`}>{t.type}</span>
+                      </td>
+                      <td className={tdNum}>
+                        {amt(t.amount)} <span className="text-dim">{coinLabel(t.coin)}</span>
+                      </td>
+                      <td className={`${tdNum} text-muted-foreground`}>{f.usd(usdOf(t.coin, t.amount))}</td>
+                      <td className={tdNum}>
+                        <ExtLink href={TX_URL[t.chain](t.tx)}>{t.tx.slice(0, 6)}</ExtLink>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p className="px-3 py-3 font-sans text-[12px] text-muted-foreground">No transfers of $1,000 or more in the last 30 days.</p>
+            )}
+          </Panel>
+        </div>
+        <div className="xl:col-span-5">
+          <Panel code="ADDR" title="Attributed addresses" meta={`${h.addresses} addresses`} i={2}>
+            <ul className="divide-y divide-border">
+              {addresses.slice(0, 40).map((a) => {
+                const w = h.wallets.get(a.address.toLowerCase());
+                return (
+                  <li key={`${a.coin}:${a.address}`} className="px-3 py-1.5 text-[11px]">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <ExtLink href={(EXPLORER[a.coin] ?? EXPLORER.ethereum)(a.address)} className="truncate">
+                        {f.shortAddress(a.address)}
+                      </ExtLink>
+                      <span className={`tabular-nums ${a.amount ? "" : "text-dim"}`}>
+                        {amt(a.amount)} {coinLabel(a.coin)}
+                      </span>
+                    </div>
+                    {w ? (
+                      <p className="mt-0.5 font-sans text-[11px] text-dim">
+                        {[w.custodian, w.role !== "unclassified" ? w.role : null, `confidence ${Math.round(w.confidence * 100)}%`].filter(Boolean).join(", ")}
+                      </p>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+            {addresses.length > 40 ? <p className="border-t border-border px-3 py-2 text-[11px] text-dim">and {addresses.length - 40} more addresses</p> : null}
+          </Panel>
+        </div>
+      </div>
+    </div>
+  );
+}
