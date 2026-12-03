@@ -1,6 +1,6 @@
 // Issuer pages for ETFs and ETPs checked on Bitcoin and EVM chains (data/registry/btc, data/registry/evm).
 // Key: "<entity_id>:<coingecko coin id>", the same key as data/etf/crosschain-manual.json.
-export type EtpMethod = "21shares_api" | "bitwise_index" | "hashdex" | "ishares" | "virtune" | "3iq" | "digitalx" | "nxtassets";
+export type EtpMethod = "21shares_api" | "bitwise_index" | "hashdex" | "ishares" | "virtune" | "3iq" | "digitalx" | "nxtassets" | "bitwise_eu";
 // data_url can list several product pages of one issuer: their holdings are added up (nxtAssets runs two Bitcoin products).
 export type EtpSource = { key: string; symbol: string; method: EtpMethod; data_url: string | string[]; page_url: string };
 
@@ -17,5 +17,11 @@ export const ETP_SOURCES: EtpSource[] = [
   { key: "3iq-ethq:ethereum", symbol: "ETH", method: "3iq", data_url: "https://www.3iq.io/our-funds/ether-staking-etf", page_url: "https://www.3iq.io/our-funds/ether-staking-etf" },
   { key: "digitalx-btxx:bitcoin", symbol: "BTC", method: "digitalx", data_url: "https://www.digitalx.com/bitcoin-etf", page_url: "https://www.digitalx.com/bitcoin-etf" },
   { key: "nxtassets:bitcoin", symbol: "BTC", method: "nxtassets", data_url: ["https://nxtassets.com/asset/de000nxta018/", "https://nxtassets.com/asset/de000nxta042/"], page_url: "https://nxtassets.com/asset/de000nxta018/" },
+  // SOL ETPs whose wallets are on Solana (data/registry/entities); fetch-etfs.ts picks these up by "<registry_id>:solana".
+  { key: "3iq-solq:solana", symbol: "SOL", method: "3iq", data_url: "https://www.3iq.io/our-funds/3iq-solana-staking-etf", page_url: "https://www.3iq.io/our-funds/3iq-solana-staking-etf" },
+  { key: "hashdex-nciq:solana", symbol: "SOL", method: "hashdex", data_url: "https://www.hashdex-etfs.com/nciq", page_url: "https://www.hashdex-etfs.com/nciq" },
+  { key: "virtune:solana", symbol: "SOL", method: "virtune", data_url: "https://www.virtune.com/en/product/solana", page_url: "https://www.virtune.com/en/product/solana" },
+  { key: "bitwise-bsol-eu:solana", symbol: "SOL", method: "bitwise_eu", data_url: "https://bitwiseinvestments.eu/products/bitwise-solana-staking-etp/", page_url: "https://bitwiseinvestments.eu/products/bitwise-solana-staking-etp/" },
+  { key: "bitwise-esol:solana", symbol: "SOL", method: "bitwise_eu", data_url: "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/", page_url: "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/" },
   { key: "nxtassets:ethereum", symbol: "ETH", method: "nxtassets", data_url: "https://nxtassets.com/asset/de000nxta026/", page_url: "https://nxtassets.com/asset/de000nxta026/" },
 ];

@@ -42,6 +42,7 @@ export function LiveTransfers(props: { initial: Transfer[]; entities: Record<str
 
   useEffect(() => {
     let stop = false;
+    let retry: ReturnType<typeof setTimeout> | undefined;
     const poll = async () => {
       try {
         const res = await fetch("/api/live", { cache: "no-store" });
@@ -63,6 +64,8 @@ export function LiveTransfers(props: { initial: Transfer[]; entities: Record<str
         setPolled(Object.values(body.polled).reduce((a, b) => a + b, 0));
         setChecked(Date.parse(body.checked_at));
         setFailed(false);
+        // After a quiet spell the edge serves its last copy once while it refreshes in the background: ask again soon.
+        if (Date.now() - Date.parse(body.checked_at) > 2 * LIVE_POLL_SECONDS * 1000 && !retry) retry = setTimeout(() => ((retry = undefined), poll()), 3000);
       } catch {
         if (!stop) setFailed(true);
       }
@@ -73,6 +76,7 @@ export function LiveTransfers(props: { initial: Transfer[]; entities: Record<str
     setNow(Date.now());
     return () => {
       stop = true;
+      clearTimeout(retry);
       clearInterval(id);
       clearInterval(tick);
     };

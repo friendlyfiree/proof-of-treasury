@@ -1,8 +1,9 @@
 // SOL ETFs and ETPs in scope, and where each issuer publishes its daily holdings.
 // "manual": the issuer page blocks automated requests, so values are copied by hand
 // from the issuer page into data/etf/manual.json, with the date and page link.
+// "issuer_page": read by fetch-etps.ts (pipeline/lib/etp-sources.ts, key "<registry_id>:solana").
 
-export type EtfMethod = "21shares_api" | "bitwise_page" | "manual";
+export type EtfMethod = "21shares_api" | "bitwise_page" | "manual" | "issuer_page";
 
 export type EtfSource = {
   ticker: string;
@@ -10,7 +11,7 @@ export type EtfSource = {
   registry_id: string | null;
   name: string;
   issuer: string;
-  listing: "US" | "CA" | "CH";
+  listing: "US" | "CA" | "CH" | "DE" | "SE";
   page_url: string;
   method: EtfMethod;
   /** Machine-readable endpoint, when there is one. */
@@ -89,8 +90,8 @@ export const ETF_SOURCES: EtfSource[] = [
     name: "3iQ Solana Staking ETF",
     issuer: "3iQ",
     listing: "CA",
-    page_url: "https://3iq.io",
-    method: "manual",
+    page_url: "https://www.3iq.io/our-funds/3iq-solana-staking-etf",
+    method: "issuer_page",
   },
   {
     ticker: "SOLL",
@@ -100,5 +101,41 @@ export const ETF_SOURCES: EtfSource[] = [
     listing: "CA",
     page_url: "https://www.purposeinvest.com/funds/purpose-solana-etf",
     method: "manual",
+  },
+  {
+    ticker: "NCIQ",
+    registry_id: "hashdex-nciq",
+    name: "Hashdex Nasdaq CME Crypto Index ETF",
+    issuer: "Hashdex",
+    listing: "US",
+    page_url: "https://www.hashdex-etfs.com/nciq",
+    method: "issuer_page",
+  },
+  {
+    ticker: "VIRSOL",
+    registry_id: "virtune",
+    name: "Virtune Staked Solana ETP",
+    issuer: "Virtune",
+    listing: "SE",
+    page_url: "https://www.virtune.com/en/product/solana",
+    method: "issuer_page",
+  },
+  {
+    ticker: "BSOL.DE",
+    registry_id: "bitwise-bsol-eu",
+    name: "Bitwise Solana Staking ETP",
+    issuer: "Bitwise",
+    listing: "DE",
+    page_url: "https://bitwiseinvestments.eu/products/bitwise-solana-staking-etp/",
+    method: "issuer_page",
+  },
+  {
+    ticker: "ESOL",
+    registry_id: "bitwise-esol",
+    name: "Bitwise Physical Solana ETP",
+    issuer: "Bitwise",
+    listing: "DE",
+    page_url: "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/",
+    method: "issuer_page",
   },
 ];

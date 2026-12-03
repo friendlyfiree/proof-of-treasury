@@ -79,8 +79,20 @@ async function read(src: EtpSource): Promise<Omit<Entry, "method">> {
       const t = text(await page(one));
       const asOf = t.match(/Last updated (\w{3,9} \d{1,2}, \d{4})/)?.[1];
       const amount = num(t.match(new RegExp(String.raw`Collateral in custody ([\d,.]+) ${src.symbol}\b`))?.[1]);
-      if (!asOf || !amount) throw new Error("collateral in custody not found (layout changed?)");
-      return { amount, as_of: longDate(asOf), source_url: src.page_url, note: "collateral in custody, from the issuer's product page" };
+      if (asOf && amount) return { amount, as_of: longDate(asOf), source_url: src.page_url, note: "collateral in custody, from the issuer's product page" };
+      // Staking products show no collateral line: "ETPs outstanding 29,064,000 NAV per unit $0.76 SOL per ETP 0.01054367"
+      const units = num(t.match(/ETPs outstanding ([\d,]+)/)?.[1]);
+      const per = num(t.match(new RegExp(String.raw`${src.symbol} per ETP ([\d.]+)`))?.[1]);
+      if (!asOf || !units || !per) throw new Error("collateral or units outstanding not found (layout changed?)");
+      return { amount: units * per, as_of: longDate(asOf), source_url: src.page_url, note: `ETPs outstanding times ${src.symbol} per ETP, both from the issuer's product page` };
+    }
+    case "bitwise_eu": {
+      // "Assets under Management Last updated: 03-12-2026 16:04:33 ... AUM in Cold-Storage SOL 142,495.41"
+      const t = text(await page(one));
+      const amount = num(t.match(/AUM in Cold-Storage \w+ ([\d,.]+)/)?.[1]);
+      const d = t.match(/Last updated:? (\d{2})-(\d{2})-(\d{4})(?:(?!Last updated).){0,160}AUM in Cold-Storage/);
+      if (!amount || !d) throw new Error("assets in cold storage not found (layout changed?)");
+      return { amount, as_of: `${d[3]}-${d[2]}-${d[1]}`, source_url: src.page_url, note: "assets in cold storage, from the issuer's product page" };
     }
     case "3iq": {
       // "Units Outstanding 2344194 ‡ Units per ETH 61.5199 ‡ ETH per Unit 0.0162549 ‡ ... ‡ As of November 30, 2026"
