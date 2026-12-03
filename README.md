@@ -20,6 +20,7 @@ Live site: https://proof-of-treasury.vercel.app
 - **Time series.** A daily job refreshes everything and commits the data, so the git history is the record.
 - **Insights and weekly report.** Validator concentration, staked share and controlling keys across funds, and a weekly report generated from the same data.
 - **mNAV Lab.** Move BTC, ETH, SOL and AVAX prices and see, for about 200 treasury companies, the value of their holdings, profit or loss, mNAV, and how far each coin can fall before a company is below cost or valued at less than its crypto. Scenarios are shareable links and export to CSV.
+- **Flows.** Every transaction that moves SOL into or out of an attributed fund, read from Solana: deposits, withdrawals, new delegations and unstakes, with net flows per fund for 24 hours, 7 and 30 days, a time-lapse replay and a link to each transaction. Moves between a fund's own wallet and stake accounts cancel out and are not counted.
 
 ## How CoinGecko API is used
 
@@ -41,6 +42,7 @@ Through Helius RPC on mainnet:
 - `getMultipleAccounts` classifies every attributed address (wallet, stake account, token account).
 - `getProgramAccounts` on the Stake program, filtered by withdraw authority, finds the stake accounts each wallet controls, with their validator and status.
 - `getTokenAccountsByOwner` finds liquid staking token balances.
+- `getSignaturesForAddress` and `getTransaction` (jsonParsed) on every attributed address and stake account, read incrementally from the last seen signature, give the Flows page: SOL balance changes of the fund's own accounts per transaction, plus Stake program `delegate`, `deactivate`, `initialize` and `split` instructions.
 - `getVoteAccounts` and the validator info that validators publish through the Config program give each validator's name, stake and commission, used on the insights page.
 
 In the site (built from 3 Dec):
