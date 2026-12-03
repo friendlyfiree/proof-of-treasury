@@ -1,0 +1,278 @@
+import "server-only";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+// Reads the JSON the pipeline writes to data/. Runs at build time only.
+const DATA = join(process.cwd(), "data");
+
+function read<T>(rel: string): T | null {
+  const p = join(DATA, rel);
+  return existsSync(p) ? (JSON.parse(readFileSync(p, "utf8").replace(/^﻿/, "")) as T) : null;
+}
+
+// ---------- raw file shapes ----------
+
+type TreasuryFile = {
+  fetched_at: string;
+  companies: {
+    name: string;
+    symbol: string;
+    country: string;
+    total_holdings: number;
+    total_current_value_usd: number;
+    entity_id: string | null;
+  }[];
+};
+
+export type CompanyTx = {
+  day: string;
+  source_url: string;
+  type: string;
+  holding_net_change: number;
+  holding_balance: number;
+  value_usd: number | null;
+  value_usd_source: "coingecko_transaction_history" | "computed_sol_daily_price" | null;
+};
+
+type CompanyFile = {
+  entity_id: string;
+  name: string;
+  symbol: string;
+  country: string;
+  fetched_at: string;
+  profile: {
+    website_url?: string;
+    m_nav?: number | null;
+    holdings?: { coin_id: string; amount: number; average_entry_value_usd: number; total_entry_value_usd: number; current_value_usd: number }[];
+  };
+  transactions: CompanyTx[];
+  holding_chart: { holdings: [number, number][] };
+};
+
+type EtfFund = {
+  ticker: string;
+  registry_id: string | null;
+  name: string;
+  issuer: string;
+  listing: string;
+  page_url: string;
+  method: "21shares_api" | "bitwise_page" | "manual";
+  as_of?: string;
+  sol_held?: number;
+  sol_per_share?: number | null;
+  status: "ok" | "stale" | "no_data";
+};
+
+type OnchainSummaryEntity = {
+  entity_id: string;
+  name: string;
+  kind: "etf" | "treasury_company";
+  ticker: string | null;
+  wallet_sol: number;
+  stake_sol: number;
+  lst_sol: number;
+  total_sol: number;
+  active_stake_sol: number;
+  staked_share: number;
+  stake_accounts: number;
+  stake_accounts_via_authority: number;
+  address_kinds: Record<string, number>;
+};
+
+type OnchainSummary = { slot: number; fetched_at: string; entities: OnchainSummaryEntity[] };
+
+export type OnchainEntity = OnchainSummaryEntity & {
+  slot: number;
+  fetched_at: string;
+  validators: { voter: string; delegated_sol: number }[];
+  wallets: { address: string; kind: string; sol: number }[];
+  stake_accounts: { address: string; sol: number; voter: string | null; status: string; withdrawer: string; found_via: string }[];
+};
+
+export type RegistryEntity = {
+  entity_id: string;
+  name: string;
+  kind: "etf" | "treasury_company";
+  ticker: string | null;
+  wallets: {
+    address: string;
+    role: string;
+    label_status: "manual_verified" | "algorithm_found";
+    confidence: number;
+    evidence: { type: string; description: string; url?: string }[];
+    added: string;
+  }[];
+};
+
+// ---------- public model ----------
+
+export type Disclosure = {
+  sol: number;
+  as_of: string;
+  source_url: string;
+  source_label: string;
+};
+
+export type Row = {
+  id: string;
+  kind: "etf" | "company";
+  name: string;
+  ticker: string | null;
+  issuer: string | null;
+  country: string | null;
+  disclosed: Disclosure | null;
+  onchain_sol: number | null;
+  coverage: number | null;
+  staked_share: number | null;
+  avg_cost_usd: number | null;
+  cost_basis_usd: number | null;
+  /** true when the cost basis is computed from purchases, not reported by CoinGecko */
+  cost_basis_estimated: boolean;
+  value_usd: number | null;
+  m_nav: number | null;
+  registry_id: string | null;
+  coingecko_id: string | null;
+};
+
+export type SolPrice = { usd: number; day: string };
+
+export function solPrice(): SolPrice | null {
+  const f = read<{ prices: [string, number][] }>("coingecko/sol-price-daily.json");
+  const last = f?.prices.at(-1);
+  return last ? { day: last[0], usd: last[1] } : null;
+}
+
+export function company(id: string): CompanyFile | null {
+  return read<CompanyFile>(`coingecko/entities/${id}.json`);
+}
+
+export function onchainEntity(id: string): OnchainEntity | null {
+  return read<OnchainEntity>(`onchain/entities/${id}.json`);
+}
+
+export function registryEntity(id: string): RegistryEntity | null {
+  return read<RegistryEntity>(`registry/entities/${id}.json`);
+}
+
+export function onchainMeta(): { slot: number; fetched_at: string } | null {
+  const s = read<OnchainSummary>("onchain/summary.json");
+  return s ? { slot: s.slot, fetched_at: s.fetched_at } : null;
+}
+
+export function treasuryMeta(): { fetched_at: string } | null {
+  const t = read<TreasuryFile>("coingecko/treasury-solana.json");
+  return t ? { fetched_at: t.fetched_at } : null;
+}
+
+const SOURCE_LABEL: Record<EtfFund["method"], string> = {
+  "21shares_api": "Issuer data feed",
+  bitwise_page: "Issuer website",
+  manual: "Issuer website, recorded by hand",
+};
+
+export function rows(): Row[] {
+  const price = solPrice()?.usd ?? null;
+  const onchain = new Map((read<OnchainSummary>("onchain/summary.json")?.entities ?? []).map((e) => [e.entity_id, e]));
+  const funds = read<{ funds: EtfFund[] }>("etf/holdings.json")?.funds ?? [];
+  const out: Row[] = [];
+
+  const withChain = (base: Omit<Row, "onchain_sol" | "coverage" | "staked_share">): Row => {
+    const oc = base.registry_id ? onchain.get(base.registry_id) : undefined;
+    return {
+      ...base,
+      onchain_sol: oc ? oc.total_sol : null,
+      coverage: oc && base.disclosed ? oc.total_sol / base.disclosed.sol : null,
+      staked_share: oc && oc.total_sol > 0 ? oc.staked_share : null,
+    };
+  };
+
+  for (const f of funds) {
+    const disclosed: Disclosure | null =
+      f.sol_held && f.as_of ? { sol: f.sol_held, as_of: f.as_of, source_url: f.page_url, source_label: SOURCE_LABEL[f.method] } : null;
+    out.push(
+      withChain({
+        id: f.registry_id ?? `etf-${f.ticker.toLowerCase()}`,
+        kind: "etf",
+        name: f.name,
+        ticker: f.ticker,
+        issuer: f.issuer,
+        country: f.listing,
+        disclosed,
+        avg_cost_usd: null,
+        cost_basis_usd: null,
+        cost_basis_estimated: false,
+        value_usd: disclosed && price ? disclosed.sol * price : null,
+        m_nav: null,
+        registry_id: f.registry_id,
+        coingecko_id: null,
+      }),
+    );
+  }
+
+  // Registry ETFs whose disclosed holdings are not sourced yet still show their on-chain total.
+  const listed = new Set(out.map((r) => r.registry_id));
+  for (const e of onchain.values()) {
+    if (e.kind !== "etf" || listed.has(e.entity_id)) continue;
+    const reg = registryEntity(e.entity_id);
+    out.push(
+      withChain({
+        id: e.entity_id,
+        kind: "etf",
+        name: reg?.name ?? e.name,
+        ticker: e.ticker,
+        issuer: null,
+        country: null,
+        disclosed: null,
+        avg_cost_usd: null,
+        cost_basis_usd: null,
+        cost_basis_estimated: false,
+        value_usd: price ? e.total_sol * price : null,
+        m_nav: null,
+        registry_id: e.entity_id,
+        coingecko_id: null,
+      }),
+    );
+  }
+
+  for (const c of read<TreasuryFile>("coingecko/treasury-solana.json")?.companies ?? []) {
+    if (!c.entity_id) continue;
+    const file = company(c.entity_id);
+    const h = file?.profile.holdings?.find((x) => x.coin_id === "solana");
+    const lastTx = file?.transactions.at(-1);
+    // CoinGecko often has no cost basis for a company. Then estimate it from the
+    // purchases (each valued as reported, or at that day's SOL price), sales excluded.
+    const buys = file?.transactions.filter((t) => t.type === "buy") ?? [];
+    const estimable = buys.length > 0 && buys.every((t) => t.value_usd !== null) && !file?.transactions.some((t) => t.type !== "buy");
+    const cgCost = h?.total_entry_value_usd || null;
+    const cost = cgCost ?? (estimable ? buys.reduce((a, t) => a + (t.value_usd ?? 0), 0) : null);
+    const avg = cost && c.total_holdings ? cost / c.total_holdings : null;
+    out.push(
+      withChain({
+        id: c.entity_id,
+        kind: "company",
+        name: c.name,
+        ticker: c.symbol.replace(/\.US$/, ""),
+        issuer: null,
+        country: c.country,
+        disclosed: {
+          sol: c.total_holdings,
+          as_of: lastTx?.day ?? "",
+          source_url: lastTx?.source_url ?? "",
+          source_label: "Company filing, via CoinGecko",
+        },
+        avg_cost_usd: avg,
+        cost_basis_usd: cost,
+        cost_basis_estimated: cost !== null && cgCost === null,
+        value_usd: price ? c.total_holdings * price : null,
+        m_nav: file?.profile.m_nav ?? null,
+        registry_id: registryEntity(c.entity_id) ? c.entity_id : null,
+        coingecko_id: c.entity_id,
+      }),
+    );
+  }
+  return out;
+}
+
+export function row(id: string): Row | null {
+  return rows().find((r) => r.id === id) ?? null;
+}
