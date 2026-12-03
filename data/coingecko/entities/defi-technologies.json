@@ -1,0 +1,167 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "defi-technologies",
+  "name": "DeFi Technologies",
+  "symbol": "DEFI.NE",
+  "country": "CA",
+  "sources": {
+    "profile": "/public_treasury/defi-technologies",
+    "transactions": "/public_treasury/defi-technologies/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/defi-technologies/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:26:54.136Z",
+  "profile": {
+    "name": "DeFi Technologies",
+    "id": "defi-technologies",
+    "type": "company",
+    "symbol": "DEFI.NE",
+    "country": "CA",
+    "figi": "BBG000C03J19",
+    "website_url": "https://defi.tech/",
+    "twitter_screen_name": "defitechglobal",
+    "total_treasury_value_usd": 155875282.8690833,
+    "unrealized_pnl": null,
+    "m_nav": 1.2,
+    "total_asset_value_per_share_usd": 0.4014093604992874,
+    "holdings": [
+      {
+        "coin_id": "bitcoin",
+        "amount": 2596.9563,
+        "percentage_of_total_supply": 0.012,
+        "amount_per_share": 0.000006687670735475896,
+        "entity_value_usd_percentage": 95.126,
+        "current_value_usd": 148277612.95562902,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "coredaoorg",
+        "amount": 7100000,
+        "percentage_of_total_supply": 0.453,
+        "amount_per_share": 0.018283889575607747,
+        "entity_value_usd_percentage": 0.033,
+        "current_value_usd": 51381.97564456947,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "ethereum",
+        "amount": 0,
+        "percentage_of_total_supply": 0,
+        "amount_per_share": 0,
+        "entity_value_usd_percentage": 0,
+        "current_value_usd": 0,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "litecoin",
+        "amount": 6233.43,
+        "percentage_of_total_supply": 0.008,
+        "amount_per_share": 0.0000160523022249691,
+        "entity_value_usd_percentage": 0.162,
+        "current_value_usd": 252491.57270479857,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "solana",
+        "amount": 61000,
+        "percentage_of_total_supply": 0.01,
+        "amount_per_share": 0.00015708693860733416,
+        "entity_value_usd_percentage": 2.665,
+        "current_value_usd": 4154173.697792996,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "sui",
+        "amount": 4913918,
+        "percentage_of_total_supply": 0.118,
+        "amount_per_share": 0.01265430057684384,
+        "entity_value_usd_percentage": 2.014,
+        "current_value_usd": 3139622.667311891,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1721260800000,
+      "source_url": "https://www.prnewswire.com/news-releases/defi-technologies-expands-btc-treasury-holdings-and-diversifies-into-solana-core-and-core-dao-staking-302200118.html",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 12775,
+      "transaction_value_usd": 0,
+      "holding_balance": 12775,
+      "average_entry_value_usd": 0,
+      "day": "2024-07-18",
+      "value_usd": 1988937.5939349432,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1743379200000,
+      "source_url": "https://www.newswire.ca/news-releases/defi-technologies-inc-announces-record-2024-financial-results-adjusted-revenues-of-c-204-4-million-us-144-8-million-adjusted-ebitda-of-116-1-million-us-80-4-million-and-adjusted-net-income-of-c-115-07-million-us-84-million-and-notable-strat-832251399.html",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 1600,
+      "transaction_value_usd": 0,
+      "holding_balance": 14375,
+      "average_entry_value_usd": 0,
+      "day": "2025-03-31",
+      "value_usd": 199490.24458551194,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1754524800000,
+      "source_url": "https://www.newswire.ca/news-releases/defi-technologies-provides-monthly-corporate-update-valour-reports-us-947-million-c-1-3-billion-in-aum-and-monthly-net-inflows-of-us-14-4-million-c-19-8-million-in-july-2025-among-other-key-developments-889770272.html",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 46625,
+      "transaction_value_usd": 0,
+      "holding_balance": 61000,
+      "average_entry_value_usd": 0,
+      "day": "2025-08-07",
+      "value_usd": 7833623.6247459985,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1721260800000,
+        12775
+      ],
+      [
+        1743379200000,
+        14375
+      ],
+      [
+        1754524800000,
+        61000
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1721260800000,
+        1985255.518999049
+      ],
+      [
+        1743379200000,
+        1790846.842786507
+      ],
+      [
+        1754524800000,
+        10258564.947032902
+      ]
+    ]
+  }
+}

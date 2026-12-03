@@ -1,0 +1,81 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "neptune-digital-assets",
+  "name": "Neptune Digital Assets",
+  "symbol": "NDA.V",
+  "country": "CA",
+  "sources": {
+    "profile": "/public_treasury/neptune-digital-assets",
+    "transactions": "/public_treasury/neptune-digital-assets/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/neptune-digital-assets/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:26:57.592Z",
+  "profile": {
+    "name": "Neptune Digital Assets",
+    "id": "neptune-digital-assets",
+    "type": "company",
+    "symbol": "NDA.V",
+    "country": "CA",
+    "figi": "BBG00JSCMYK0",
+    "website_url": "https://neptunedigitalassets.com/",
+    "twitter_screen_name": "neptunedac",
+    "total_treasury_value_usd": 26066333.85571053,
+    "unrealized_pnl": null,
+    "m_nav": 1.55,
+    "total_asset_value_per_share_usd": 0.2031987360127107,
+    "holdings": [
+      {
+        "coin_id": "bitcoin",
+        "amount": 417,
+        "percentage_of_total_supply": 0.002,
+        "amount_per_share": 0.0000032507015902712815,
+        "entity_value_usd_percentage": 91.298,
+        "current_value_usd": 23797940.80420006,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "solana",
+        "amount": 33312,
+        "percentage_of_total_supply": 0.006,
+        "amount_per_share": 0.00025968194574368567,
+        "entity_value_usd_percentage": 8.702,
+        "current_value_usd": 2268393.0515104677,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1750896000000,
+      "source_url": "https://neptunedigitalassets.com/neptune-provides-bitcoin-treasury-corporate-update/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 33312,
+      "transaction_value_usd": 0,
+      "holding_balance": 33312,
+      "average_entry_value_usd": 0,
+      "day": "2025-06-26",
+      "value_usd": 4782260.347035247,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1750896000000,
+        33312
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1750896000000,
+        4775945.422076489
+      ]
+    ]
+  }
+}

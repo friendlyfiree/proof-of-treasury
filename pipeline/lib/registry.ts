@@ -1,0 +1,69 @@
+// Hand-curated entities and their Solana wallets, stored one file per entity
+// in data/registry/entities/<entity_id>.json.
+
+export const ENTITY_KINDS = ["treasury_company", "etf"] as const;
+export const WALLET_ROLES = ["custody", "stake_authority", "withdraw_authority", "deposit", "other"] as const;
+export const LABEL_STATUSES = ["manual_verified", "algorithm_found"] as const;
+export const EVIDENCE_TYPES = ["filing", "issuer", "onchain", "analyst_note"] as const;
+
+export type Evidence = {
+  type: (typeof EVIDENCE_TYPES)[number];
+  description: string;
+  url?: string;
+};
+
+export type Wallet = {
+  address: string;
+  role: (typeof WALLET_ROLES)[number];
+  custodian: string | null;
+  label_status: (typeof LABEL_STATUSES)[number];
+  /** 0 to 1. How sure we are that this wallet belongs to the entity. */
+  confidence: number;
+  evidence: Evidence[];
+  /** ISO date the wallet was added to the registry. */
+  added: string;
+};
+
+export type RegistryEntity = {
+  entity_id: string;
+  name: string;
+  kind: (typeof ENTITY_KINDS)[number];
+  ticker: string | null;
+  /** Id in CoinGecko /entities/list, null for ETFs (CoinGecko does not list them). */
+  coingecko_entity_id: string | null;
+  /** Where the disclosed holdings come from. */
+  disclosure: { source: "coingecko" | "issuer"; url: string | null };
+  wallets: Wallet[];
+};
+
+const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Returns a list of problems, empty when the entity is valid. */
+export function validateEntity(e: RegistryEntity, fileId: string): string[] {
+  const p: string[] = [];
+  const at = (s: string) => p.push(`${fileId}: ${s}`);
+  if (e.entity_id !== fileId) at(`entity_id "${e.entity_id}" does not match file name`);
+  if (!e.name) at("missing name");
+  if (!ENTITY_KINDS.includes(e.kind)) at(`bad kind "${e.kind}"`);
+  if (e.disclosure?.source !== "coingecko" && e.disclosure?.source !== "issuer") at("disclosure.source must be coingecko or issuer");
+  if (!Array.isArray(e.wallets)) return (at("wallets must be an array"), p);
+
+  const seen = new Set<string>();
+  for (const w of e.wallets) {
+    const where = `wallet ${w.address}`;
+    if (!BASE58.test(w.address)) at(`${where}: not a Solana address`);
+    if (seen.has(w.address)) at(`${where}: listed twice`);
+    seen.add(w.address);
+    if (!WALLET_ROLES.includes(w.role)) at(`${where}: bad role "${w.role}"`);
+    if (!LABEL_STATUSES.includes(w.label_status)) at(`${where}: bad label_status "${w.label_status}"`);
+    if (!(w.confidence >= 0 && w.confidence <= 1)) at(`${where}: confidence must be 0 to 1`);
+    if (!DAY.test(w.added ?? "")) at(`${where}: added must be YYYY-MM-DD`);
+    if (!w.evidence?.length) at(`${where}: needs at least one evidence item`);
+    for (const ev of w.evidence ?? []) {
+      if (!EVIDENCE_TYPES.includes(ev.type)) at(`${where}: bad evidence type "${ev.type}"`);
+      if (!ev.description) at(`${where}: evidence without description`);
+    }
+  }
+  return p;
+}

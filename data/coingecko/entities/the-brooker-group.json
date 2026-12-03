@@ -1,0 +1,103 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "the-brooker-group",
+  "name": "The Brooker Group",
+  "symbol": "BTC.BK",
+  "country": "TH",
+  "sources": {
+    "profile": "/public_treasury/the-brooker-group",
+    "transactions": "/public_treasury/the-brooker-group/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/the-brooker-group/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:27:00.598Z",
+  "profile": {
+    "name": "The Brooker Group",
+    "id": "the-brooker-group",
+    "type": "company",
+    "symbol": "BTC.BK",
+    "country": "TH",
+    "figi": "BBG000C39269",
+    "website_url": "https://www.brookergroup.com/",
+    "twitter_screen_name": null,
+    "total_treasury_value_usd": 36138231.32413498,
+    "unrealized_pnl": null,
+    "m_nav": 2.02,
+    "total_asset_value_per_share_usd": 0.0033458784910900268,
+    "holdings": [
+      {
+        "coin_id": "binancecoin",
+        "amount": 43022.4,
+        "percentage_of_total_supply": 0.033,
+        "amount_per_share": 0.000003983253123373966,
+        "entity_value_usd_percentage": 64.837,
+        "current_value_usd": 23430978.8999629,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "bitcoin",
+        "amount": 164.7,
+        "percentage_of_total_supply": 0.001,
+        "amount_per_share": 1.5248842217535335e-8,
+        "entity_value_usd_percentage": 26.009,
+        "current_value_usd": 9399330.5766229,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "ethereum",
+        "amount": 1444.2,
+        "percentage_of_total_supply": 0.001,
+        "amount_per_share": 1.3371207000949928e-7,
+        "entity_value_usd_percentage": 6.382,
+        "current_value_usd": 2306511.2983323,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "solana",
+        "amount": 14706,
+        "percentage_of_total_supply": 0.002,
+        "amount_per_share": 0.0000013615632887132645,
+        "entity_value_usd_percentage": 2.771,
+        "current_value_usd": 1001410.549216887,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1751241600000,
+      "source_url": "https://weblink.set.or.th/dat/news/202508/0634NWS140820251854142290E.pdf",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 14706,
+      "transaction_value_usd": 0,
+      "holding_balance": 14706,
+      "average_entry_value_usd": 0,
+      "day": "2025-06-30",
+      "value_usd": 2254717.46359545,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1751241600000,
+        14706
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1751241600000,
+        2254706.207991963
+      ]
+    ]
+  }
+}

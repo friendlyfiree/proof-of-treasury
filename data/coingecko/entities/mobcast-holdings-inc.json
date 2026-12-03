@@ -1,0 +1,175 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "mobcast-holdings-inc",
+  "name": "WIZE Inc (formerly Mobcast Holdings Inc.)",
+  "symbol": "3664.T",
+  "country": "JP",
+  "sources": {
+    "profile": "/public_treasury/mobcast-holdings-inc",
+    "transactions": "/public_treasury/mobcast-holdings-inc/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/mobcast-holdings-inc/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:26:55.526Z",
+  "profile": {
+    "name": "WIZE Inc (formerly Mobcast Holdings Inc.)",
+    "id": "mobcast-holdings-inc",
+    "type": "company",
+    "symbol": "3664.T",
+    "country": "JP",
+    "figi": "BBG00320W6W6",
+    "website_url": "https://wize-inc.jp",
+    "twitter_screen_name": "SOL_Treasury_go",
+    "total_treasury_value_usd": 3460336.115654712,
+    "unrealized_pnl": -2335854.544345288,
+    "m_nav": null,
+    "total_asset_value_per_share_usd": 0.029203613095237675,
+    "holdings": [
+      {
+        "coin_id": "solana",
+        "amount": 50811.67,
+        "percentage_of_total_supply": 0.009,
+        "amount_per_share": 0.00042882665203814666,
+        "entity_value_usd_percentage": 100,
+        "current_value_usd": 3460336.115654712,
+        "total_entry_value_usd": 5796190.66,
+        "average_entry_value_usd": 114.0720362074303,
+        "unrealized_pnl": -2335854.544345288
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1774224000000,
+      "source_url": "https://prtimes.jp/main/html/rd/p/000000248.000037860.html",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 21400,
+      "transaction_value_usd": 3000000,
+      "holding_balance": 21400,
+      "average_entry_value_usd": 140.19,
+      "day": "2026-03-23",
+      "value_usd": 3000000,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1775779200000,
+      "source_url": "https://ssl4.eir-parts.net/doc/3664/tdnet/2789285/00.pdf",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 3197,
+      "transaction_value_usd": 881015.66,
+      "holding_balance": 24597,
+      "average_entry_value_usd": 275.58,
+      "day": "2026-04-10",
+      "value_usd": 881015.66,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1779840000000,
+      "source_url": "https://ssl4.eir-parts.net/doc/3664/tdnet/2823197/00.pdf",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 7535.86,
+      "transaction_value_usd": 666667,
+      "holding_balance": 32132.86,
+      "average_entry_value_usd": 88.47,
+      "day": "2026-05-27",
+      "value_usd": 666667,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1780876800000,
+      "source_url": "https://ssl4.eir-parts.net/doc/3664/tdnet/2835943/00.pdf",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 4849.9,
+      "transaction_value_usd": 312563,
+      "holding_balance": 36982.76,
+      "average_entry_value_usd": 64.45,
+      "day": "2026-06-08",
+      "value_usd": 312563,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1781049600000,
+      "source_url": "https://ssl4.eir-parts.net/doc/3664/tdnet/2835943/00.pdf",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 4810,
+      "transaction_value_usd": 311695,
+      "holding_balance": 41792.76,
+      "average_entry_value_usd": 64.8,
+      "day": "2026-06-10",
+      "value_usd": 311695,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1781481600000,
+      "source_url": "https://ssl4.eir-parts.net/doc/3664/tdnet/2835943/00.pdf",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 9018.91,
+      "transaction_value_usd": 624250,
+      "holding_balance": 50811.67,
+      "average_entry_value_usd": 69.22,
+      "day": "2026-06-15",
+      "value_usd": 624250,
+      "value_usd_source": "coingecko_transaction_history"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1774224000000,
+        21400
+      ],
+      [
+        1775779200000,
+        24597
+      ],
+      [
+        1779840000000,
+        32132.86
+      ],
+      [
+        1780876800000,
+        36982.76
+      ],
+      [
+        1781049600000,
+        41792.76
+      ],
+      [
+        1781481600000,
+        50811.67
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1774224000000,
+        1845424.6229855637
+      ],
+      [
+        1775779200000,
+        2048836.644391895
+      ],
+      [
+        1779840000000,
+        2686570.3204379836
+      ],
+      [
+        1780876800000,
+        2449665.8857017453
+      ],
+      [
+        1781049600000,
+        2714835.5438866625
+      ],
+      [
+        1781481600000,
+        3612318.2944424096
+      ]
+    ]
+  }
+}

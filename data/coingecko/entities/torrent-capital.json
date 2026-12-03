@@ -1,0 +1,154 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "torrent-capital",
+  "name": "Torrent Capital",
+  "symbol": "TORR.V",
+  "country": "CA",
+  "sources": {
+    "profile": "/public_treasury/torrent-capital",
+    "transactions": "/public_treasury/torrent-capital/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/torrent-capital/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:26:56.907Z",
+  "profile": {
+    "name": "Torrent Capital",
+    "id": "torrent-capital",
+    "type": "company",
+    "symbol": "TORR.V",
+    "country": "CA",
+    "figi": "BBG000C9CP70",
+    "website_url": "https://torrentcapital.ca/",
+    "twitter_screen_name": "torrentcap",
+    "total_treasury_value_usd": 2726470.6228814726,
+    "unrealized_pnl": -3757455.3271185276,
+    "m_nav": null,
+    "total_asset_value_per_share_usd": 0.07157969605884675,
+    "holdings": [
+      {
+        "coin_id": "solana",
+        "amount": 40039,
+        "percentage_of_total_supply": 0.007,
+        "amount_per_share": 0.0010511682856392754,
+        "entity_value_usd_percentage": 100,
+        "current_value_usd": 2726470.6228814726,
+        "total_entry_value_usd": 6483925.95,
+        "average_entry_value_usd": 161.94025699942557,
+        "unrealized_pnl": -3757455.3271185276
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1736121600000,
+      "source_url": "https://www.newsfilecorp.com/release/236223/Torrent-Capital-Initiates-a-Position-in-Solana-Cryptocurrency",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 2000,
+      "transaction_value_usd": 426900,
+      "holding_balance": 2000,
+      "average_entry_value_usd": 213.45,
+      "day": "2025-01-06",
+      "value_usd": 426900,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1739318400000,
+      "source_url": "https://www.newsfilecorp.com/release/240638/Torrent-Capital-Increases-its-Solana-Holdings",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 4955,
+      "transaction_value_usd": 980743.15,
+      "holding_balance": 6955,
+      "average_entry_value_usd": 197.93,
+      "day": "2025-02-12",
+      "value_usd": 980743.15,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1739923200000,
+      "source_url": "https://www.newsfilecorp.com/release/241700/Torrent-Capital-Purchases-Additional-Solana-Tokens",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 10776,
+      "transaction_value_usd": 1822329.36,
+      "holding_balance": 17731,
+      "average_entry_value_usd": 169.11,
+      "day": "2025-02-19",
+      "value_usd": 1822329.36,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1741046400000,
+      "source_url": "https://www.newsfilecorp.com/release/243248/Torrent-Capital-Provides-an-Update-on-Its-Solana-Holdings",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 8651,
+      "transaction_value_usd": 1232854.01,
+      "holding_balance": 26382,
+      "average_entry_value_usd": 142.51,
+      "day": "2025-03-04",
+      "value_usd": 1232854.01,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1745884800000,
+      "source_url": "https://www.newsfilecorp.com/release/250114/Torrent-Capital-Grows-Its-Solana-Treasury-to-40039-SOL",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 13657,
+      "transaction_value_usd": 2021099.43,
+      "holding_balance": 40039,
+      "average_entry_value_usd": 147.99,
+      "day": "2025-04-29",
+      "value_usd": 2021099.43,
+      "value_usd_source": "coingecko_transaction_history"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1736121600000,
+        2000
+      ],
+      [
+        1739318400000,
+        6955
+      ],
+      [
+        1739923200000,
+        17731
+      ],
+      [
+        1741046400000,
+        26382
+      ],
+      [
+        1745884800000,
+        40039
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1736121600000,
+        426896.4708331477
+      ],
+      [
+        1739318400000,
+        1376597.2566134145
+      ],
+      [
+        1739923200000,
+        2998439.447107652
+      ],
+      [
+        1741046400000,
+        3759807.690761449
+      ],
+      [
+        1745884800000,
+        5925404.963795208
+      ]
+    ]
+  }
+}

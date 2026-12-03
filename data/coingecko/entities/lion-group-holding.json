@@ -1,0 +1,145 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "lion-group-holding",
+  "name": "Lion Group Holding",
+  "symbol": "LGHL.US",
+  "country": "SG",
+  "sources": {
+    "profile": "/public_treasury/lion-group-holding",
+    "transactions": "/public_treasury/lion-group-holding/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/lion-group-holding/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:27:02.170Z",
+  "profile": {
+    "name": "Lion Group Holding",
+    "id": "lion-group-holding",
+    "type": "company",
+    "symbol": "LGHL.US",
+    "country": "SG",
+    "figi": "BBG00STB3HM7",
+    "website_url": "https://ir.liongrouphl.com/",
+    "twitter_screen_name": null,
+    "total_treasury_value_usd": 17813093.408734687,
+    "unrealized_pnl": null,
+    "m_nav": 74.97,
+    "total_asset_value_per_share_usd": 0.011877929564130139,
+    "holdings": [
+      {
+        "coin_id": "bitcoin",
+        "amount": 88.49,
+        "percentage_of_total_supply": 0,
+        "amount_per_share": 5.900592126320281e-8,
+        "entity_value_usd_percentage": 28.35,
+        "current_value_usd": 5050071.419097514,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "hyperliquid",
+        "amount": 194727,
+        "percentage_of_total_supply": 0.082,
+        "amount_per_share": 0.00012984570041608878,
+        "entity_value_usd_percentage": 67.513,
+        "current_value_usd": 12026230.058280805,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "solana",
+        "amount": 10820,
+        "percentage_of_total_supply": 0.002,
+        "amount_per_share": 0.000007214872506134642,
+        "entity_value_usd_percentage": 4.136,
+        "current_value_usd": 736791.9313563659,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "sui",
+        "amount": 0,
+        "percentage_of_total_supply": 0,
+        "amount_per_share": 0,
+        "entity_value_usd_percentage": 0,
+        "current_value_usd": 0,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1751241600000,
+      "source_url": "https://www.prnewswire.com/news-releases/lghl-reaches-5-million-in-hype-sol-and-sui-purchases-for-treasury-reserve-302494089.html",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 6629,
+      "transaction_value_usd": 0,
+      "holding_balance": 6629,
+      "average_entry_value_usd": 0,
+      "day": "2025-06-30",
+      "value_usd": 1016355.369656891,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1758499200000,
+      "source_url": "https://www.prnewswire.com/news-releases/lion-group-holding-limited-announces-strategic-exchange-of-sui-sui-assets-to-hype-hyperliquid-through-bitgo-302553386.html",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 78,
+      "transaction_value_usd": 0,
+      "holding_balance": 6707,
+      "average_entry_value_usd": 0,
+      "day": "2025-09-22",
+      "value_usd": 18443.199586442224,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1765411200000,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1806524/000121390025120390/ea026911201ex99-1_lion.htm",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 4113,
+      "transaction_value_usd": 0,
+      "holding_balance": 10820,
+      "average_entry_value_usd": 0,
+      "day": "2025-12-11",
+      "value_usd": 560869.9430906229,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1751241600000,
+        6629
+      ],
+      [
+        1758499200000,
+        6707
+      ],
+      [
+        1765411200000,
+        10820
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1751241600000,
+        1016350.2959865852
+      ],
+      [
+        1758499200000,
+        1587202.6869845756
+      ],
+      [
+        1765411200000,
+        1477065.571888175
+      ]
+    ]
+  }
+}

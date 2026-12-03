@@ -1,0 +1,112 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "sharps-technology",
+  "name": "SkyAI Inc (formerly Sharps Technology)",
+  "symbol": "SKYA.US",
+  "country": "US",
+  "sources": {
+    "profile": "/public_treasury/sharps-technology",
+    "transactions": "/public_treasury/sharps-technology/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/sharps-technology/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:27:04.237Z",
+  "profile": {
+    "name": "SkyAI Inc (formerly Sharps Technology)",
+    "id": "sharps-technology",
+    "type": "company",
+    "symbol": "SKYA.US",
+    "country": "US",
+    "figi": "BBG016P8XW30",
+    "website_url": "https://www.sharpstechnology.com/",
+    "twitter_screen_name": null,
+    "total_treasury_value_usd": null,
+    "unrealized_pnl": null,
+    "m_nav": null,
+    "total_asset_value_per_share_usd": null,
+    "holdings": [
+      {
+        "coin_id": "solana",
+        "amount": 0,
+        "percentage_of_total_supply": 0,
+        "amount_per_share": 0,
+        "entity_value_usd_percentage": null,
+        "current_value_usd": 0,
+        "total_entry_value_usd": 403063288,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": -403063288
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1756771200000,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1737995/000149315225023381/form10-q.htm",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 1997796,
+      "transaction_value_usd": 389332519,
+      "holding_balance": 1997796,
+      "average_entry_value_usd": 194.88,
+      "day": "2025-09-02",
+      "value_usd": 389332519,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1767139200000,
+      "source_url": "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001737995/000149315226014261/form10-k.htm#fact-identifier-878",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 80003,
+      "transaction_value_usd": 13730769,
+      "holding_balance": 2077799,
+      "average_entry_value_usd": 171.63,
+      "day": "2025-12-31",
+      "value_usd": 13730769,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1792368000000,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1737995/000149315226047520/ex99-1.htm",
+      "coin_id": "solana",
+      "type": "sell",
+      "holding_net_change": -2077799,
+      "transaction_value_usd": 0,
+      "holding_balance": 0,
+      "average_entry_value_usd": 0,
+      "day": "2026-10-19",
+      "value_usd": 216090186.0313849,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1756771200000,
+        1997796
+      ],
+      [
+        1767139200000,
+        2077799
+      ],
+      [
+        1792368000000,
+        0
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1756771200000,
+        393333707.0817807
+      ],
+      [
+        1767139200000,
+        259425826.754648
+      ],
+      [
+        1792368000000,
+        0
+      ]
+    ]
+  }
+}

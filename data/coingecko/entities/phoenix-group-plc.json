@@ -1,0 +1,123 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "phoenix-group-plc",
+  "name": "Phoenix Group PLC",
+  "symbol": "PHX.AD",
+  "country": "AE",
+  "sources": {
+    "profile": "/public_treasury/phoenix-group-plc",
+    "transactions": "/public_treasury/phoenix-group-plc/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/phoenix-group-plc/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:26:52.706Z",
+  "profile": {
+    "name": "Phoenix Group PLC",
+    "id": "phoenix-group-plc",
+    "type": "company",
+    "symbol": "PHX.AD",
+    "country": "AE",
+    "figi": "BBG01JNV2WL7",
+    "website_url": "https://phoenixgroupuae.com/",
+    "twitter_screen_name": "phoenixgroupuae",
+    "total_treasury_value_usd": 71199432.54953481,
+    "unrealized_pnl": null,
+    "m_nav": null,
+    "total_asset_value_per_share_usd": 0.011770797039676303,
+    "holdings": [
+      {
+        "coin_id": "bitcoin",
+        "amount": 641,
+        "percentage_of_total_supply": 0.003,
+        "amount_per_share": 1.0597108196309363e-7,
+        "entity_value_usd_percentage": 51.403,
+        "current_value_usd": 36598979.31457614,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "solana",
+        "amount": 508074,
+        "percentage_of_total_supply": 0.086,
+        "amount_per_share": 0.00008399555615806058,
+        "entity_value_usd_percentage": 48.597,
+        "current_value_usd": 34600453.23495867,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1753920000000,
+      "source_url": "https://phoenixgroupuae.com/news/phoenix-group-announces-q2-2025-results-robust-mining-150m-crypto-treasury-formalized-ai-expansion-stock-price-surged-72-percent-in-quarter",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 630000,
+      "transaction_value_usd": 0,
+      "holding_balance": 630000,
+      "average_entry_value_usd": 0,
+      "day": "2025-07-31",
+      "value_usd": 112020097.74906538,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1759190400000,
+      "source_url": "https://phoenixgroupuae.com/news/phoenix-group-delivers-strong-q3-results-with-rising-revenue-and-global-expansion",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 12000,
+      "transaction_value_usd": 0,
+      "holding_balance": 642000,
+      "average_entry_value_usd": 0,
+      "day": "2025-09-30",
+      "value_usd": 2555084.391887787,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1767139200000,
+      "source_url": "https://phoenixgroupuae.com/news/phoenix-group-reports-q4-and-fy-2025-results-advances-infrastructure-expansion-and-efficiency",
+      "coin_id": "solana",
+      "type": "sell",
+      "holding_net_change": -133926,
+      "transaction_value_usd": 0,
+      "holding_balance": 508074,
+      "average_entry_value_usd": 0,
+      "day": "2025-12-31",
+      "value_usd": 16717522.644529397,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1753920000000,
+        630000
+      ],
+      [
+        1759190400000,
+        642000
+      ],
+      [
+        1767139200000,
+        508074
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1753920000000,
+        112063200.49740835
+      ],
+      [
+        1759190400000,
+        136700775.47542432
+      ],
+      [
+        1767139200000,
+        63436125.199088566
+      ]
+    ]
+  }
+}

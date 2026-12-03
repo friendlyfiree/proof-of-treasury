@@ -1,0 +1,154 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "classover-holdings",
+  "name": "KIDZ AI Inc (formerly Classover Holdings)",
+  "symbol": "KIDZ.US",
+  "country": "US",
+  "sources": {
+    "profile": "/public_treasury/classover-holdings",
+    "transactions": "/public_treasury/classover-holdings/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/classover-holdings/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:26:54.832Z",
+  "profile": {
+    "name": "KIDZ AI Inc (formerly Classover Holdings)",
+    "id": "classover-holdings",
+    "type": "company",
+    "symbol": "KIDZ.US",
+    "country": "US",
+    "figi": "BBG01RQT6YJ6",
+    "website_url": "https://classover.com/en/investor-relations/",
+    "twitter_screen_name": null,
+    "total_treasury_value_usd": 3935773.1232221415,
+    "unrealized_pnl": -4614226.8767778585,
+    "m_nav": null,
+    "total_asset_value_per_share_usd": 4.741895329183303,
+    "holdings": [
+      {
+        "coin_id": "solana",
+        "amount": 57793,
+        "percentage_of_total_supply": 0.01,
+        "amount_per_share": 0.06963012048192771,
+        "entity_value_usd_percentage": 100,
+        "current_value_usd": 3935773.1232221415,
+        "total_entry_value_usd": 8550000,
+        "average_entry_value_usd": 147.94179225857803,
+        "unrealized_pnl": -4614226.8767778585
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1748822400000,
+      "source_url": "https://classover.com/en/press-releases/classover-completes-initial-sol-purchase-and-enters-into-new-purchase-agreement-to-sell-up-to-500-million-of-notes-to-accelerate-sol-treasury-strategy/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 6472,
+      "transaction_value_usd": 1050000,
+      "holding_balance": 6472,
+      "average_entry_value_usd": 162.24,
+      "day": "2025-06-02",
+      "value_usd": 1050000,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1749686400000,
+      "source_url": "https://classover.com/en/press-releases/classover-closes-initial-11-million-tranche-of-500-million-financing-and-doubles-solana-sol-holdings/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 6717,
+      "transaction_value_usd": 0,
+      "holding_balance": 13189,
+      "average_entry_value_usd": 0,
+      "day": "2025-06-12",
+      "value_usd": 1081660.3834561752,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1752883200000,
+      "source_url": "https://classover.com/en/press-releases/classover-increases-solana-sol-holdings-by-295-surpasses-50000-sol-tokens-in-treasury-reserve/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 38878,
+      "transaction_value_usd": 0,
+      "holding_balance": 52067,
+      "average_entry_value_usd": 0,
+      "day": "2025-07-19",
+      "value_usd": 6894903.469734243,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1753142400000,
+      "source_url": "https://classover.com/en/press-releases/classover-holds-over-11-million-in-solana-accelerates-sol-treasury-strategy/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 5064,
+      "transaction_value_usd": 0,
+      "holding_balance": 57131,
+      "average_entry_value_usd": 0,
+      "day": "2025-07-22",
+      "value_usd": 993926.6369650811,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1759449600000,
+      "source_url": "https://classover.com/en/press-releases/classover-strengthens-solana-treasury-strategy-becoming-one-of-the-first-nasdaq-listed-companies-to-accept-sol/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 662,
+      "transaction_value_usd": 0,
+      "holding_balance": 57793,
+      "average_entry_value_usd": 0,
+      "day": "2025-10-03",
+      "value_usd": 155427.00576239376,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1748822400000,
+        6472
+      ],
+      [
+        1749686400000,
+        13189
+      ],
+      [
+        1752883200000,
+        52067
+      ],
+      [
+        1753142400000,
+        57131
+      ],
+      [
+        1759449600000,
+        57793
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1748822400000,
+        1020187.3262231187
+      ],
+      [
+        1749686400000,
+        2123691.0178912906
+      ],
+      [
+        1752883200000,
+        9235113.311212052
+      ],
+      [
+        1753142400000,
+        11221888.784977311
+      ],
+      [
+        1759449600000,
+        13559205.46340429
+      ]
+    ]
+  }
+}

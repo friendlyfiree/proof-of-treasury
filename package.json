@@ -1,0 +1,20 @@
+{
+  "name": "proof-of-treasury",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SOL held by public companies and ETFs: disclosed vs visible on Solana, every number linked to its source",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "fetch:coingecko": "node pipeline/fetch-coingecko.ts",
+    "check:registry": "node pipeline/check-registry.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.0"
+  }
+}

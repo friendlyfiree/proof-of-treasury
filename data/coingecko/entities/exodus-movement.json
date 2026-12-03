@@ -1,0 +1,302 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "exodus-movement",
+  "name": "Exodus Movement",
+  "symbol": "EXOD.US",
+  "country": "US",
+  "sources": {
+    "profile": "/public_treasury/exodus-movement",
+    "transactions": "/public_treasury/exodus-movement/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/exodus-movement/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:26:58.235Z",
+  "profile": {
+    "name": "Exodus Movement",
+    "id": "exodus-movement",
+    "type": "company",
+    "symbol": "EXOD.US",
+    "country": "US",
+    "figi": "BBG010T8MWT3",
+    "website_url": "https://www.exodus.com/",
+    "twitter_screen_name": "exodus",
+    "total_treasury_value_usd": 41133887.554654084,
+    "unrealized_pnl": null,
+    "m_nav": null,
+    "total_asset_value_per_share_usd": 1.3620492567766254,
+    "holdings": [
+      {
+        "coin_id": "bitcoin",
+        "amount": 656,
+        "percentage_of_total_supply": 0.003,
+        "amount_per_share": 0.000021721854304635762,
+        "entity_value_usd_percentage": 91.014,
+        "current_value_usd": 37437527.97974877,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "ethereum",
+        "amount": 1433,
+        "percentage_of_total_supply": 0.001,
+        "amount_per_share": 0.000047450331125827815,
+        "entity_value_usd_percentage": 5.564,
+        "current_value_usd": 2288623.9374810867,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "solana",
+        "amount": 20673,
+        "percentage_of_total_supply": 0.003,
+        "amount_per_share": 0.0006845364238410596,
+        "entity_value_usd_percentage": 3.422,
+        "current_value_usd": 1407735.6374242285,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1753920000000,
+      "source_url": "https://www.globenewswire.com/news-release/2025/08/05/3127219/0/en/Exodus-Movement-Inc-July-2025-Treasury-Update-and-Monthly-Metrics.html",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 34578,
+      "transaction_value_usd": 0,
+      "holding_balance": 34578,
+      "average_entry_value_usd": 0,
+      "day": "2025-07-31",
+      "value_usd": 6148303.0793129895,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1757289600000,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/84/exodus-movement-inc-august-2025-treasury-update-and-monthly-metrics",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 9160,
+      "transaction_value_usd": 0,
+      "holding_balance": 43738,
+      "average_entry_value_usd": 0,
+      "day": "2025-09-08",
+      "value_usd": 1890970.2850408047,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1759968000000,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/85/exodus-movement-inc-september-2025-treasury-update-and-monthly-metrics",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 3764,
+      "transaction_value_usd": 0,
+      "holding_balance": 47502,
+      "average_entry_value_usd": 0,
+      "day": "2025-10-09",
+      "value_usd": 862300.8798185607,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1761868800000,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/88/exodus-movement-inc-october-2025-treasury-update-and-monthly-metrics",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 2065,
+      "transaction_value_usd": 0,
+      "holding_balance": 49567,
+      "average_entry_value_usd": 0,
+      "day": "2025-10-31",
+      "value_usd": 380989.3309405074,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1764460800000,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/94/update----exodus-movement-inc-november-2025-treasury-update-and-monthly-metrics",
+      "coin_id": "solana",
+      "type": "sell",
+      "holding_net_change": -18517,
+      "transaction_value_usd": 0,
+      "holding_balance": 31050,
+      "average_entry_value_usd": 0,
+      "day": "2025-11-30",
+      "value_usd": 2518744.107815551,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1767139200000,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/96/exodus-movement-inc-december-2025-treasury-update-and-monthly-metrics",
+      "coin_id": "solana",
+      "type": "sell",
+      "holding_net_change": -18577,
+      "transaction_value_usd": 0,
+      "holding_balance": 12473,
+      "average_entry_value_usd": 0,
+      "day": "2025-12-31",
+      "value_usd": 2318903.111923171,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1769817600000,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/97/exodus-movement-inc-january-2026-treasury-update-and-monthly-metrics",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 1334,
+      "transaction_value_usd": 0,
+      "holding_balance": 13807,
+      "average_entry_value_usd": 0,
+      "day": "2026-01-31",
+      "value_usd": 156715.0311808088,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1772236800000,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/101/exodus-movement-inc-march-2026-treasury-update-and-monthly-metrics",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 1887,
+      "transaction_value_usd": 0,
+      "holding_balance": 15694,
+      "average_entry_value_usd": 0,
+      "day": "2026-02-28",
+      "value_usd": 154817.37115935076,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1774915200000,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/101/exodus-movement-inc-march-2026-treasury-update-and-monthly-metrics",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 1847,
+      "transaction_value_usd": 0,
+      "holding_balance": 17541,
+      "average_entry_value_usd": 0,
+      "day": "2026-03-31",
+      "value_usd": 152277.9946462174,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1777507200000,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/114/exodus-movement-inc-april-2026-treasury-update-and-monthly-metrics",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 1693,
+      "transaction_value_usd": 0,
+      "holding_balance": 19234,
+      "average_entry_value_usd": 0,
+      "day": "2026-04-30",
+      "value_usd": 140579.27114783338,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1780185600000,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/118/exodus-movement-inc-may-2026-treasury-update-and-monthly-metrics",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 1439,
+      "transaction_value_usd": 0,
+      "holding_balance": 20673,
+      "average_entry_value_usd": 0,
+      "day": "2026-05-31",
+      "value_usd": 118985.86965496145,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1753920000000,
+        34578
+      ],
+      [
+        1757289600000,
+        43738
+      ],
+      [
+        1759968000000,
+        47502
+      ],
+      [
+        1761868800000,
+        49567
+      ],
+      [
+        1764460800000,
+        31050
+      ],
+      [
+        1767139200000,
+        12473
+      ],
+      [
+        1769817600000,
+        13807
+      ],
+      [
+        1772236800000,
+        15694
+      ],
+      [
+        1774915200000,
+        17541
+      ],
+      [
+        1777507200000,
+        19234
+      ],
+      [
+        1780185600000,
+        20673
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1753920000000,
+        6150668.804443469
+      ],
+      [
+        1757289600000,
+        9032705.64863804
+      ],
+      [
+        1759968000000,
+        10880941.556576781
+      ],
+      [
+        1761868800000,
+        9134522.556970984
+      ],
+      [
+        1764460800000,
+        4225555.732636433
+      ],
+      [
+        1767139200000,
+        1557329.8173262787
+      ],
+      [
+        1769817600000,
+        1619584.3160949647
+      ],
+      [
+        1772236800000,
+        1286512.2875131285
+      ],
+      [
+        1774915200000,
+        1446035.1789381215
+      ],
+      [
+        1777507200000,
+        1596689.1966988612
+      ],
+      [
+        1780185600000,
+        1706288.391538182
+      ]
+    ]
+  }
+}

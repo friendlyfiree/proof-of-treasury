@@ -1,0 +1,574 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "sol-strategies",
+  "name": "SOL Strategies",
+  "symbol": "HODL.CN",
+  "country": "CA",
+  "sources": {
+    "profile": "/public_treasury/sol-strategies",
+    "transactions": "/public_treasury/sol-strategies/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/sol-strategies/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:26:52.002Z",
+  "profile": {
+    "name": "SOL Strategies",
+    "id": "sol-strategies",
+    "type": "company",
+    "symbol": "HODL.CN",
+    "country": "CA",
+    "figi": "BBG000H4VXY8",
+    "website_url": "https://solstrategies.io/",
+    "twitter_screen_name": "solstrategies_",
+    "total_treasury_value_usd": 36300667.997894734,
+    "unrealized_pnl": null,
+    "m_nav": 2.07,
+    "total_asset_value_per_share_usd": 0.9192369713318495,
+    "holdings": [
+      {
+        "coin_id": "solana",
+        "amount": 533040,
+        "percentage_of_total_supply": 0.09,
+        "amount_per_share": 0.013498100785008862,
+        "entity_value_usd_percentage": 100,
+        "current_value_usd": 36300667.997894734,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1718150400000,
+      "source_url": "https://solstrategies.io/cypherpunk-holdings-announces-successful-completion-of-normal-course-issuer-bid/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 6131,
+      "transaction_value_usd": 915358.3,
+      "holding_balance": 6131,
+      "average_entry_value_usd": 149.3,
+      "day": "2024-06-12",
+      "value_usd": 915358.3,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1721088000000,
+      "source_url": "https://solstrategies.io/cypherpunk-announces-corporate-update-on-current-solana-holdings-solana-staking-activity-and-solana-trading-strategy/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 56872,
+      "transaction_value_usd": 9094970.24,
+      "holding_balance": 63003,
+      "average_entry_value_usd": 159.92,
+      "day": "2024-07-16",
+      "value_usd": 9094970.24,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1722384000000,
+      "source_url": "https://solstrategies.io/cypherpunk-announces-corporate-update-on-current-holdings/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 23291,
+      "transaction_value_usd": 4170020.64,
+      "holding_balance": 86294,
+      "average_entry_value_usd": 179.04,
+      "day": "2024-07-31",
+      "value_usd": 4170020.64,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1727913600000,
+      "source_url": "https://solstrategies.io/cypherpunk-announces-corporate-update-on-current-solana-holdings-solana-staking-activity-and-solana-trading-strategy/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 14469,
+      "transaction_value_usd": 2032171.05,
+      "holding_balance": 100763,
+      "average_entry_value_usd": 140.45,
+      "day": "2024-10-03",
+      "value_usd": 2032171.05,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1728518400000,
+      "source_url": "https://solstrategies.io/sol-strategies-boosts-sol-holdings/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 4131,
+      "transaction_value_usd": 630142.74,
+      "holding_balance": 104894,
+      "average_entry_value_usd": 152.54,
+      "day": "2024-10-10",
+      "value_usd": 630142.74,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1730160000000,
+      "source_url": "https://solstrategies.io/sol-strategies-sells-bitcoin-buys-solana/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 12389,
+      "transaction_value_usd": 2206976.46,
+      "holding_balance": 117283,
+      "average_entry_value_usd": 178.14,
+      "day": "2024-10-29",
+      "value_usd": 2206976.46,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1733875200000,
+      "source_url": "https://solstrategies.io/sol-strategies-sells-bitcoin-to-increase-solana-holdings/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 13853,
+      "transaction_value_usd": 3295767.23,
+      "holding_balance": 131136,
+      "average_entry_value_usd": 237.91,
+      "day": "2024-12-11",
+      "value_usd": 3295767.23,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1737936000000,
+      "source_url": "https://solstrategies.io/sol-strategies-purchases-19100-solana-increases-overall-holdings-to-58-4m-cad/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 19100,
+      "transaction_value_usd": 4604437,
+      "holding_balance": 150236,
+      "average_entry_value_usd": 241.07,
+      "day": "2025-01-27",
+      "value_usd": 4604437,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1739145600000,
+      "source_url": "https://solstrategies.io/sol-strategies-purchases-24374-sol-increases-total-sol-holdings-by-cad-7-3-million-to-214342-sol/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 24372,
+      "transaction_value_usd": 4885367.4,
+      "holding_balance": 174608,
+      "average_entry_value_usd": 200.45,
+      "day": "2025-02-10",
+      "value_usd": 4885367.4,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1739836800000,
+      "source_url": "https://solstrategies.io/sol-strategies-purchases-12456-sol-increases-total-sol-holdings-by-cad-3-6-million-to-226798-sol/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 12456,
+      "transaction_value_usd": 2216171.52,
+      "holding_balance": 187064,
+      "average_entry_value_usd": 177.92,
+      "day": "2025-02-18",
+      "value_usd": 2216171.52,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1740268800000,
+      "source_url": "https://solstrategies.io/sol-strategies-to-announce-first-quarter-2025-financial-results-on-march-3-2025-provides-update-on-sol-purchases-and-investor-relations-firm-engagement/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 10354,
+      "transaction_value_usd": 1783062.34,
+      "holding_balance": 197418,
+      "average_entry_value_usd": 172.21,
+      "day": "2025-02-23",
+      "value_usd": 1783062.34,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1741305600000,
+      "source_url": "https://solstrategies.io/sol-strategies-provides-update-on-sol-purchases/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 24000,
+      "transaction_value_usd": 3442800,
+      "holding_balance": 221418,
+      "average_entry_value_usd": 143.45,
+      "day": "2025-03-07",
+      "value_usd": 3442800,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1746057600000,
+      "source_url": "https://solstrategies.io/sol-strategies-provides-update-on-sol-purchases-2/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 122524,
+      "transaction_value_usd": 18100470.52,
+      "holding_balance": 343942,
+      "average_entry_value_usd": 147.73,
+      "day": "2025-05-01",
+      "value_usd": 18100470.52,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1748476800000,
+      "source_url": "https://solstrategies.io/sol-strategies-provides-update-on-sol-purchases-may-2025/",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 26478.37,
+      "transaction_value_usd": 4700000,
+      "holding_balance": 370420.37,
+      "average_entry_value_usd": 177.5,
+      "day": "2025-05-29",
+      "value_usd": 4700000,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1751414400000,
+      "source_url": "https://solstrategies.io/press-releases/sol-strategies-monthly-update-jun25",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 54306.63,
+      "transaction_value_usd": 0,
+      "holding_balance": 424727,
+      "average_entry_value_usd": 0,
+      "day": "2025-07-02",
+      "value_usd": 7975303.583882583,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1754352000000,
+      "source_url": "https://solstrategies.io/press-releases/sol-strategies-monthly-update-one-step-closer-to-nasdaq-dual-listing",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 58574.63,
+      "transaction_value_usd": 0,
+      "holding_balance": 428995,
+      "average_entry_value_usd": 0,
+      "day": "2025-08-05",
+      "value_usd": 9912991.084896393,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1756857600000,
+      "source_url": "https://solstrategies.io/press-releases/sol-strategies-august-monthly-business-update",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 6069,
+      "transaction_value_usd": 0,
+      "holding_balance": 435064,
+      "average_entry_value_usd": 0,
+      "day": "2025-09-03",
+      "value_usd": 1269063.0718740853,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1759449600000,
+      "source_url": "https://solstrategies.io/press-releases/sol-strategies-september-monthly-business-update",
+      "coin_id": "solana",
+      "type": "sell",
+      "holding_net_change": -31,
+      "transaction_value_usd": 0,
+      "holding_balance": 435033,
+      "average_entry_value_usd": 0,
+      "day": "2025-10-03",
+      "value_usd": 7278.303895217835,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1760400000000,
+      "source_url": "https://solstrategies.io/press-releases/sol-strategies-announces-purchase-of-88433-sol-from-life-offering-proceeds",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 88433,
+      "transaction_value_usd": 17149811.69,
+      "holding_balance": 523497,
+      "average_entry_value_usd": 193.93,
+      "day": "2025-10-14",
+      "value_usd": 17149811.69,
+      "value_usd_source": "coingecko_transaction_history"
+    },
+    {
+      "date": 1761868800000,
+      "source_url": "https://solstrategies.io/press-releases/sol-strategies-october-monthly-business-update",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 3016,
+      "transaction_value_usd": 0,
+      "holding_balance": 526513,
+      "average_entry_value_usd": 0,
+      "day": "2025-10-31",
+      "value_usd": 556447.3714850219,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1764460800000,
+      "source_url": "https://solstrategies.io/press-releases/sol-strategies-november-monthly-business-update",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 124,
+      "transaction_value_usd": 0,
+      "holding_balance": 526637,
+      "average_entry_value_usd": 0,
+      "day": "2025-11-30",
+      "value_usd": 16866.89363121069,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1767139200000,
+      "source_url": "https://solstrategies.io/press-releases/sol-strategies-december-2025-monthly-business-update",
+      "coin_id": "solana",
+      "type": "sell",
+      "holding_net_change": -3503,
+      "transaction_value_usd": 0,
+      "holding_balance": 523134,
+      "average_entry_value_usd": 0,
+      "day": "2025-12-31",
+      "value_usd": 437267.4598195009,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1769817600000,
+      "source_url": "https://solstrategies.io/press-releases/sol-strategies-january-2026-monthly-business-update",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 7117,
+      "transaction_value_usd": 0,
+      "holding_balance": 530251,
+      "average_entry_value_usd": 0,
+      "day": "2026-01-31",
+      "value_usd": 836087.6138784229,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1772236800000,
+      "source_url": "https://solstrategies.io/press-releases/sol-strategies-february-2026-monthly-business-update",
+      "coin_id": "solana",
+      "type": "sell",
+      "holding_net_change": -12112,
+      "transaction_value_usd": 0,
+      "holding_balance": 518139,
+      "average_entry_value_usd": 0,
+      "day": "2026-02-28",
+      "value_usd": 993719.1306211216,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1774915200000,
+      "source_url": "https://solstrategies.io/press-releases/sol-strategies-march-2026-monthly-business-update",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 14901,
+      "transaction_value_usd": 0,
+      "holding_balance": 533040,
+      "average_entry_value_usd": 0,
+      "day": "2026-03-31",
+      "value_usd": 1228529.7229146105,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1718150400000,
+        6131
+      ],
+      [
+        1721088000000,
+        63003
+      ],
+      [
+        1722384000000,
+        86294
+      ],
+      [
+        1727913600000,
+        100763
+      ],
+      [
+        1728518400000,
+        104894
+      ],
+      [
+        1730160000000,
+        117283
+      ],
+      [
+        1733875200000,
+        131136
+      ],
+      [
+        1737936000000,
+        150236
+      ],
+      [
+        1739145600000,
+        174608
+      ],
+      [
+        1739836800000,
+        187064
+      ],
+      [
+        1740268800000,
+        197418
+      ],
+      [
+        1741305600000,
+        221418
+      ],
+      [
+        1746057600000,
+        343942
+      ],
+      [
+        1748476800000,
+        370420.37
+      ],
+      [
+        1751414400000,
+        424727
+      ],
+      [
+        1754352000000,
+        428995
+      ],
+      [
+        1756857600000,
+        435064
+      ],
+      [
+        1759449600000,
+        435033
+      ],
+      [
+        1760400000000,
+        523497
+      ],
+      [
+        1761868800000,
+        526513
+      ],
+      [
+        1764460800000,
+        526637
+      ],
+      [
+        1767139200000,
+        523134
+      ],
+      [
+        1769817600000,
+        530251
+      ],
+      [
+        1772236800000,
+        518139
+      ],
+      [
+        1774915200000,
+        533040
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1718150400000,
+        915369.605179081
+      ],
+      [
+        1721088000000,
+        10075683.652529953
+      ],
+      [
+        1722384000000,
+        15450008.155041948
+      ],
+      [
+        1727913600000,
+        14152005.429194624
+      ],
+      [
+        1728518400000,
+        14614498.198588146
+      ],
+      [
+        1730160000000,
+        20892847.37197299
+      ],
+      [
+        1733875200000,
+        28001059.894896667
+      ],
+      [
+        1737936000000,
+        36216989.332136855
+      ],
+      [
+        1739145600000,
+        34999535.70249203
+      ],
+      [
+        1739836800000,
+        33282421.633582115
+      ],
+      [
+        1740268800000,
+        33997907.32330483
+      ],
+      [
+        1741305600000,
+        31762710.462606203
+      ],
+      [
+        1746057600000,
+        50811749.705721386
+      ],
+      [
+        1748476800000,
+        63757026.01367846
+      ],
+      [
+        1751414400000,
+        62367405.32627537
+      ],
+      [
+        1754352000000,
+        72678282.42585124
+      ],
+      [
+        1756857600000,
+        91028600.45790529
+      ],
+      [
+        1759449600000,
+        102066025.82252452
+      ],
+      [
+        1760400000000,
+        108850354.71832965
+      ],
+      [
+        1761868800000,
+        97029170.11395614
+      ],
+      [
+        1764460800000,
+        71669371.79930606
+      ],
+      [
+        1767139200000,
+        65316457.68116455
+      ],
+      [
+        1769817600000,
+        62199333.902634256
+      ],
+      [
+        1772236800000,
+        42474333.51215527
+      ],
+      [
+        1774915200000,
+        43942454.35158636
+      ]
+    ]
+  }
+}

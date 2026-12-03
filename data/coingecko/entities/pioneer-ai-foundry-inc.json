@@ -1,0 +1,102 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "entity_id": "pioneer-ai-foundry-inc",
+  "name": "Pioneer AI Foundry Inc",
+  "symbol": "JPEG.NE",
+  "country": "CA",
+  "sources": {
+    "profile": "/public_treasury/pioneer-ai-foundry-inc",
+    "transactions": "/public_treasury/pioneer-ai-foundry-inc/transaction_history?coin_ids=solana",
+    "holding_chart": "/public_treasury/pioneer-ai-foundry-inc/solana/holding_chart?days=max"
+  },
+  "fetched_at": "2026-12-03T06:27:02.852Z",
+  "profile": {
+    "name": "Pioneer AI Foundry Inc",
+    "id": "pioneer-ai-foundry-inc",
+    "type": "company",
+    "symbol": "JPEG.NE",
+    "country": "CA",
+    "figi": "BBG00ZZPBDY0",
+    "website_url": "https://www.p10neer.ai/",
+    "twitter_screen_name": null,
+    "total_treasury_value_usd": 377017.84797225066,
+    "unrealized_pnl": null,
+    "m_nav": null,
+    "total_asset_value_per_share_usd": 0.00401638274179451,
+    "holdings": [
+      {
+        "coin_id": "bitcoin",
+        "amount": 5.03,
+        "percentage_of_total_supply": 0,
+        "amount_per_share": 5.358474485991265e-8,
+        "entity_value_usd_percentage": 76.139,
+        "current_value_usd": 287059.0941130127,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      },
+      {
+        "coin_id": "solana",
+        "amount": 1321.0700000000002,
+        "percentage_of_total_supply": 0,
+        "amount_per_share": 0.000014073399382124217,
+        "entity_value_usd_percentage": 23.861,
+        "current_value_usd": 89958.75385923793,
+        "total_entry_value_usd": null,
+        "average_entry_value_usd": null,
+        "unrealized_pnl": null
+      }
+    ]
+  },
+  "transactions_complete": true,
+  "transactions": [
+    {
+      "date": 1761696000000,
+      "source_url": "https://www.newsfilecorp.com/release/272487/Pioneer-AI-Foundry-Completes-Kora-AI-Integration-with-Shareable.fun-and-Provides-BTC-Treasury-Business-Update",
+      "coin_id": "solana",
+      "type": "buy",
+      "holding_net_change": 1987,
+      "transaction_value_usd": 0,
+      "holding_balance": 1987,
+      "average_entry_value_usd": 0,
+      "day": "2025-10-29",
+      "value_usd": 386071.47417730343,
+      "value_usd_source": "computed_sol_daily_price"
+    },
+    {
+      "date": 1766448000000,
+      "source_url": "https://www.newsfilecorp.com/release/278881/Pioneer-AI-Foundry-Completes-Internal-Testing-for-MCP-Cloud-Environment-and-Provides-Digital-Asset-Treasury-and-Venture-Update",
+      "coin_id": "solana",
+      "type": "sell",
+      "holding_net_change": -665.93,
+      "transaction_value_usd": 0,
+      "holding_balance": 1321.0700000000002,
+      "average_entry_value_usd": 0,
+      "day": "2025-12-23",
+      "value_usd": 83792.82310277074,
+      "value_usd_source": "computed_sol_daily_price"
+    }
+  ],
+  "holding_chart": {
+    "holdings": [
+      [
+        1761696000000,
+        1987
+      ],
+      [
+        1766448000000,
+        1321.0700000000002
+      ]
+    ],
+    "holding_value_in_usd": [
+      [
+        1761696000000,
+        386283.36452103546
+      ],
+      [
+        1766448000000,
+        166138.6378347389
+      ]
+    ]
+  }
+}
