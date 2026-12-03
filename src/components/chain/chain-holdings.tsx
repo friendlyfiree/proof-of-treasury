@@ -66,7 +66,11 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
   const { rows, btc_block } = chainRows();
   const prices = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
   const usd = (r: ChainRow) => (prices[r.coin]?.usd ? r.onchain * prices[r.coin].usd! : null);
-  const list = rows.filter((r) => r.kind === kind).sort((a, b) => (usd(b) ?? 0) - (usd(a) ?? 0));
+  // One block per holder: holders by total value, then each holder's coins by value, so a name shows once.
+  const mine = rows.filter((r) => r.kind === kind);
+  const byHolder = new Map<string, number>();
+  for (const r of mine) byHolder.set(r.id, (byHolder.get(r.id) ?? 0) + (usd(r) ?? 0));
+  const list = mine.sort((a, b) => byHolder.get(b.id)! - byHolder.get(a.id)! || a.id.localeCompare(b.id) || (usd(b) ?? 0) - (usd(a) ?? 0));
   if (!list.length) return null;
   const total = list.reduce((a, r) => a + (usd(r) ?? 0), 0);
   const coins = [...new Set(list.map((r) => coinLabel(r.coin)))];
@@ -88,13 +92,21 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
         <span className="hidden text-right sm:block">{copy.figure}</span>
         <span className="hidden text-right sm:block">Addr.</span>
       </div>
-      {list.map((r) => (
-        <details key={r.key} className="group border-t border-border">
+      {list.map((r, n) => {
+        const more = n > 0 && list[n - 1].id === r.id; // the same holder's next coin
+        return (
+        <details key={r.key} className={`group border-t ${more ? "border-border/40" : "border-border"}`}>
           <summary className={`${grid} cursor-pointer list-none px-3 py-1.5 text-[12px] hover:bg-muted/60 [&::-webkit-details-marker]:hidden`}>
-            <span className="flex min-w-0 items-baseline gap-2.5">
-              <span className="w-14 shrink-0 font-semibold text-accent">{r.ticker ?? "--"}</span>
-              <span className="truncate">{r.name}</span>
-            </span>
+            {more ? (
+              <span className="pl-3 text-dim" aria-label={`${r.ticker ?? r.name}, ${coinLabel(r.coin)}`}>
+                &#8627;
+              </span>
+            ) : (
+              <span className="flex min-w-0 items-baseline gap-2.5">
+                <span className="w-14 shrink-0 font-semibold text-accent">{r.ticker ?? "--"}</span>
+                <span className="truncate">{r.name}</span>
+              </span>
+            )}
             <span className="text-muted-foreground">{coinLabel(r.coin)}</span>
             <span className="text-right tabular-nums">{amt(r.onchain)}</span>
             <span className="text-right text-muted-foreground tabular-nums">{f.usd(usd(r))}</span>
@@ -141,7 +153,8 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
             {r.addresses.length > 12 && <p className="mt-1 text-[11px] text-dim">and {r.addresses.length - 12} more addresses</p>}
           </div>
         </details>
-      ))}
+        );
+      })}
       <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
         Addresses attributed by our analyst, read on each chain: Bitcoin through mempool.space or blockstream.info, EVM chains through public RPC nodes (cross-checked with
         CoinGecko&apos;s on-chain wallet balances API), Hyperliquid through its API. {kind === "etf" ? "Issuer figures are read from each issuer's own page or API; the rest are being added." : <>{kind === "government" ? "Government figures" : "Disclosed holdings"}: <CgCredit />.</>}{" "}
