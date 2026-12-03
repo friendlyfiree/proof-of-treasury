@@ -57,7 +57,7 @@ export function CoinTable({ h }: { h: ChainHolder }) {
                 ) : null}
               </td>
               <td className={`${tdNum} text-muted-foreground`}>{f.usd(r.usd)}</td>
-              <td className={tdNum}>{r.disclosed ? amt(r.disclosed.amount) : <span className="text-dim">not sourced yet</span>}</td>
+              <td className={tdNum}>{r.disclosed ? amt(r.disclosed.amount) : <span className="text-dim">{gov ? "not tracked" : "not sourced yet"}</span>}</td>
               <td className={td}>{gov ? <span className="tabular-nums">{f.pct(r.coverage)}</span> : <CoverageBar coverage={r.coverage} />}</td>
               <td className={`${td} text-[11px]`}>
                 {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
