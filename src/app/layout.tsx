@@ -10,7 +10,7 @@ import { rows, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COMMANDS } from "@/lib/nav";
 import "./globals.css";
-import { CgCredit } from "@/components/cg";
+import { CgLogo } from "@/components/cg";
 
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
 const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans", display: "swap" });
@@ -74,10 +74,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="mx-auto max-w-[1480px] px-3 py-4 sm:px-4">{children}</main>
           <footer className="border-t border-border bg-card text-[10px] tracking-wider text-muted-foreground">
             <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-5 gap-y-1 px-3 py-2 sm:px-4">
-              <span>
-                <CgCredit upper className="text-accent" />
-                , ISSUER WEBSITES AND SOLANA MAINNET
-              </span>
+              <CgLogo className="text-[11px] tracking-normal" />
+              <span>ISSUER WEBSITES AND SOLANA MAINNET</span>
               <span className="tabular-nums">TREASURY SNAPSHOT {utc(stats.treasury_at)}</span>
               <span className="tabular-nums">CHAIN SNAPSHOT {utc(stats.onchain_at)}</span>
               <a href="https://github.com/friendlyfiree/proof-of-treasury" target="_blank" rel="noopener noreferrer" className="ml-auto hover:text-foreground">
