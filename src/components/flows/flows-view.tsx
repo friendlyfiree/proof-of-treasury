@@ -151,7 +151,7 @@ export function FlowsView({ data }: { data: FlowsData }) {
               <a href={`https://solscan.io/tx/${e.sig}`} target="_blank" rel="noopener noreferrer" className="flex items-baseline gap-2.5 px-3 py-1.5 text-[12px]">
                 <span className="w-14 shrink-0 text-[11px] text-dim tabular-nums">{ago(e.t, to)}</span>
                 <span className={`w-[62px] shrink-0 border px-1 text-center text-[10px] font-semibold tracking-wider ${KIND[e.k]}`}>{e.k}</span>
-                <span className="w-12 shrink-0 font-semibold text-accent">{data.funds[e.f].ticker}</span>
+                <span className="w-12 shrink-0 font-semibold text-accent" title={data.funds[e.f].name}>{data.funds[e.f].ticker}</span>
                 <span className="ml-auto shrink-0 tabular-nums">{f.sol(e.s, "detailed")}</span>
                 <span className="hidden w-28 shrink-0 truncate text-right text-muted-foreground sm:inline">{e.c ?? ""}</span>
               </a>
