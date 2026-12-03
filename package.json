@@ -10,6 +10,7 @@
   },
   "scripts": {
     "fetch:coingecko": "node pipeline/fetch-coingecko.ts",
+    "fetch:etfs": "node pipeline/fetch-etfs.ts",
     "check:registry": "node pipeline/check-registry.ts",
     "typecheck": "tsc --noEmit"
   },
