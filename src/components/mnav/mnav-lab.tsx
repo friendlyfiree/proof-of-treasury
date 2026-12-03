@@ -6,7 +6,7 @@ import { Panel } from "@/components/terminal/panel";
 import type { MnavCompany, MnavData } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COINS, type Prices, type Result, type Scenario, coinLabel, simulate, stressCurve } from "@/lib/mnav";
-import { CgCredit } from "@/components/cg";
+import { CgLogo } from "@/components/cg";
 
 type SortKey = "nav" | "pnlPct" | "mnav" | "breakEven" | "mnavOne" | "name";
 type Row = { c: MnavCompany; r: Result; price: number | null };
@@ -232,7 +232,7 @@ export function MnavLab({ data }: { data: MnavData }) {
         meta={
           <span className="flex items-center gap-1.5">
             <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
-            {liveAt ? `PRICES LIVE, ${liveAt.slice(11, 16)} UTC` : "PRICES"} &middot; <CgCredit upper />
+            {liveAt ? `PRICES LIVE, ${liveAt.slice(11, 16)} UTC` : "PRICES"} &middot; <CgLogo className="normal-case tracking-normal" height={13} />
           </span>
         }
         className="xl:col-span-12"
