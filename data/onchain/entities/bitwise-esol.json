@@ -1,0 +1,79 @@
+{
+  "entity_id": "bitwise-esol",
+  "name": "Bitwise Physical Solana ETP",
+  "slot": 476874532,
+  "fetched_at": "2026-12-03T06:44:32.196Z",
+  "address_kinds": {
+    "wallet": 2,
+    "stake_account": 2
+  },
+  "totals": {
+    "wallet_sol": 0.0996,
+    "stake_sol": 143773.4294,
+    "total_sol": 143773.529,
+    "active_stake_sol": 0,
+    "staked_share": 0,
+    "stake_accounts": 2,
+    "stake_accounts_via_authority": 0
+  },
+  "comparison": null,
+  "validators": [],
+  "wallets": [
+    {
+      "address": "6TN5nwnvgFKKrxdHzFSp9VP3xsbFUpX6np63mThP11bk",
+      "kind": "wallet",
+      "owner_program": "11111111111111111111111111111111",
+      "lamports": 49850000,
+      "sol": 0.0499
+    },
+    {
+      "address": "Ag44TCVU5BiR2fy1NZ8QnGjzZaMonj6PHfZPVHDEjZCo",
+      "kind": "stake_account",
+      "owner_program": "Stake11111111111111111111111111111111111111",
+      "lamports": 50000000,
+      "sol": 0.05
+    },
+    {
+      "address": "FrpzcDvzXY1rkZPMtaK9ExBQ8LsHG4PDzRi44q1oQesB",
+      "kind": "wallet",
+      "owner_program": "11111111111111111111111111111111",
+      "lamports": 49799086,
+      "sol": 0.0498
+    },
+    {
+      "address": "WBBwDtv3fst5iMDBQV9T1iErrjx598FTxZR4Praocmp",
+      "kind": "stake_account",
+      "owner_program": "Stake11111111111111111111111111111111111111",
+      "lamports": 143773379377070,
+      "sol": 143773.3794
+    }
+  ],
+  "stake_accounts": [
+    {
+      "address": "WBBwDtv3fst5iMDBQV9T1iErrjx598FTxZR4Praocmp",
+      "lamports": 143773379377070,
+      "staker": "6TN5nwnvgFKKrxdHzFSp9VP3xsbFUpX6np63mThP11bk",
+      "withdrawer": "6TN5nwnvgFKKrxdHzFSp9VP3xsbFUpX6np63mThP11bk",
+      "voter": null,
+      "status": "undelegated",
+      "delegated_lamports": 0,
+      "activation_epoch": null,
+      "deactivation_epoch": null,
+      "found_via": "registry",
+      "sol": 143773.3794
+    },
+    {
+      "address": "Ag44TCVU5BiR2fy1NZ8QnGjzZaMonj6PHfZPVHDEjZCo",
+      "lamports": 50000000,
+      "staker": "FrpzcDvzXY1rkZPMtaK9ExBQ8LsHG4PDzRi44q1oQesB",
+      "withdrawer": "FrpzcDvzXY1rkZPMtaK9ExBQ8LsHG4PDzRi44q1oQesB",
+      "voter": null,
+      "status": "undelegated",
+      "delegated_lamports": 0,
+      "activation_epoch": null,
+      "deactivation_epoch": null,
+      "found_via": "registry",
+      "sol": 0.05
+    }
+  ]
+}
