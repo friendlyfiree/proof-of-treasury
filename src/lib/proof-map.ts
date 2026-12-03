@@ -19,7 +19,17 @@ export type ProofTile = {
   w: number;
   h: number;
 };
-export type ProofMap = { tiles: ProofTile[]; usd: number; holders: number; coins: number; funds: { checked: number; verified: number }; rest: { count: number; usd: number; x: number; y: number; w: number; h: number } | null };
+/** One holder across chains, for lists: what its addresses hold, and what it discloses for the coins that have a figure. */
+export type HolderSummary = Omit<ProofTile, "x" | "y" | "w" | "h"> & { disclosed_usd: number; found_usd: number };
+export type ProofMap = {
+  tiles: ProofTile[];
+  list: HolderSummary[];
+  usd: number;
+  holders: number;
+  coins: number;
+  funds: { checked: number; verified: number };
+  /** funds and companies with a disclosed figure: what they disclose, and what we found of it */
+  disclosed: { usd: number; found: number; holders: number }; rest: { count: number; usd: number; x: number; y: number; w: number; h: number } | null };
 
 type Rect = { x: number; y: number; w: number; h: number };
 
@@ -57,8 +67,6 @@ function squarify(values: number[], box: Rect): Rect[] {
   return out;
 }
 
-const ANCHOR: Record<HolderKind, string> = { etf: "/etfs#chains", treasury_company: "/treasuries#chains-companies", government: "/treasuries#chains-governments" };
-
 /**
  * Every holder whose addresses we read, on every chain, sized by the USD value found there.
  * Holders under `minShare` of the total are folded into one "smaller holders" tile.
@@ -85,7 +93,7 @@ export function proofMap(aspect = 1.5, minShare = 0.004): ProofMap {
   for (const r of chainRows().rows) {
     const p = price(r.coin);
     if (!p) continue;
-    add(r.id, () => ({ id: r.id, label: r.ticker ?? shortName(r.name, r.kind), name: r.name, kind: r.kind, href: ANCHOR[r.kind] }), r.coin, r.onchain * p, r.kind !== "government" && r.disclosed ? r.disclosed.amount * p : null);
+    add(r.id, () => ({ id: r.id, label: r.ticker ?? shortName(r.name, r.kind), name: r.name, kind: r.kind, href: `/entity/${r.id}` }), r.coin, r.onchain * p, r.kind !== "government" && r.disclosed ? r.disclosed.amount * p : null);
   }
 
   const all = [...by.values()].filter((a) => a.usd >= 1).sort((a, b) => b.usd - a.usd);
@@ -96,7 +104,7 @@ export function proofMap(aspect = 1.5, minShare = 0.004): ProofMap {
   const values = [...big.map((a) => a.usd), ...(small.length ? [small.reduce((s, a) => s + a.usd, 0)] : [])];
   const rects = squarify(values, { x: 0, y: 0, w: aspect, h: 1 });
   const pct = (r: Rect) => ({ x: (r.x / aspect) * 100, y: r.y * 100, w: (r.w / aspect) * 100, h: r.h * 100 });
-  const tiles: ProofTile[] = big.map((a, i) => ({
+  const list: HolderSummary[] = all.map((a) => ({
     id: a.id,
     label: a.label,
     name: a.name,
@@ -105,11 +113,16 @@ export function proofMap(aspect = 1.5, minShare = 0.004): ProofMap {
     usd: a.usd,
     coverage: a.disclosed ? a.found / a.disclosed : null,
     href: a.href,
-    ...pct(rects[i]),
+    disclosed_usd: a.disclosed,
+    found_usd: a.found,
   }));
+  const tiles: ProofTile[] = list.slice(0, big.length).map((a, i) => ({ ...a, ...pct(rects[i]) }));
+  const withFigure = all.filter((a) => a.disclosed > 0);
   return {
     tiles,
+    list,
     usd: total,
+    disclosed: { usd: withFigure.reduce((s, a) => s + a.disclosed, 0), found: withFigure.reduce((s, a) => s + Math.min(a.found, a.disclosed), 0), holders: withFigure.length },
     holders: all.length,
     coins: new Set(all.flatMap((a) => [...a.coins])).size,
     funds: { checked: funds.length, verified: funds.filter((a) => a.found / a.disclosed >= 0.98).length },

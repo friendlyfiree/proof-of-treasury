@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProofMap } from "@/components/overview/proof-map";
+import { GovernmentList, MethodBand, ProofBoard } from "@/components/overview/proof-board";
 import { CountUp } from "@/components/terminal/count-up";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBar, ExtLink, RISK_NOTE, Risk, SolChange } from "@/components/ui";
@@ -13,17 +14,10 @@ import { proofMap } from "@/lib/proof-map";
 const td = "px-3 py-1.5 whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
 
-const STEPS = [
-  { n: "01", title: "Disclosed", text: "Company filings through the CoinGecko API, fund holdings from each issuer." },
-  { n: "02", title: "Attributed", text: "Custody wallets traced by an on-chain analyst, each with its evidence." },
-  { n: "03", title: "Verified", text: "Wallets, stake accounts and LSTs read on Solana mainnet every day." },
-];
-
 export default function Overview() {
   const all = rows();
   const stats = terminalStats();
   const price = solPrice();
-  const checked = all.filter((r) => r.disclosed && r.onchain_sol !== null).sort((a, b) => b.disclosed!.sol - a.disclosed!.sol);
   const companies = all
     .filter((r) => r.kind === "company" && r.disclosed)
     .sort((a, b) => b.disclosed!.sol - a.disclosed!.sol)
@@ -96,6 +90,8 @@ export default function Overview() {
         </div>
       </section>
 
+      <MethodBand map={map} addresses={feed?.addresses ?? stats.wallets} />
+
       {feed ? (
         <Panel id="live" code="LIVE" title="Latest transfers" meta={<>Prices: <CgCredit /></>} i={1}>
           <LiveTransfers initial={feed.events} entities={feed.entities} prices={feed.prices} addresses={feed.addresses} hot={feed.hot} />
@@ -103,26 +99,11 @@ export default function Overview() {
       ) : null}
 
       <div className="grid gap-3 lg:grid-cols-3">
-        <Panel code="VER" title="Disclosed vs on-chain" meta={<Link href="/etfs#etf" className="hover:text-foreground">All funds &rarr;</Link>} i={1}>
-          <table className="w-full text-[12px]">
-            <tbody>
-              {checked.map((r) => (
-                <tr key={r.id} className="border-t border-border first:border-t-0 hover:bg-muted/60">
-                  <td className={td}>
-                    <Link href={`/entity/${r.id}`} className="font-semibold text-accent hover:underline">
-                      {r.ticker}
-                    </Link>
-                    <span className="ml-1.5 text-[11px] text-muted-foreground">{f.shortName(r.name, "etf")}</span>
-                  </td>
-                  <td className={`${tdNum} text-muted-foreground`}>{f.sol(r.disclosed?.sol)}</td>
-                  <td className={tdNum}>
-                    <CoverageBar coverage={r.coverage} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Panel>
+        <div className="lg:col-span-2">
+          <Panel code="PROOF" title="Proof leaderboard" meta={<Link href="/etfs" className="hover:text-foreground">All ETFs &rarr;</Link>} i={1}>
+            <ProofBoard list={map.list} />
+          </Panel>
+        </div>
 
         <Panel code="MNAV" title="Treasury companies" meta={<Link href="/treasuries" className="hover:text-foreground">Stress test &rarr;</Link>} i={2}>
           <Link href="/treasuries" className="block border-b border-border px-3 py-2 text-[12px] hover:bg-accent-soft">
@@ -165,7 +146,9 @@ export default function Overview() {
             </tbody>
           </table>
         </Panel>
+      </div>
 
+      <div className="grid gap-3 lg:grid-cols-2">
         <Panel code="FILE" title="Latest filings" meta={<CgCredit />} i={3}>
           <ul>
             {buys.map((b, i) => (
@@ -189,18 +172,10 @@ export default function Overview() {
             ))}
           </ul>
         </Panel>
+        <Panel code="GOV" title="Governments" meta={<Link href="/treasuries#chains-governments" className="hover:text-foreground">Seized coins in custody &rarr;</Link>} i={4}>
+          <GovernmentList list={map.list} />
+        </Panel>
       </div>
-
-      <section aria-label="How it works" className="grid border border-border bg-card sm:grid-cols-3">
-        {STEPS.map((s, i) => (
-          <div key={s.n} className={`px-4 py-4 ${i > 0 ? "border-t border-border sm:border-t-0 sm:border-l" : ""}`}>
-            <p className="text-[11px] tracking-[0.2em] text-accent">
-              {s.n} <span className="text-foreground">{s.title.toUpperCase()}</span>
-            </p>
-            <p className="mt-1.5 font-sans text-[13px] text-muted-foreground">{s.text}</p>
-          </div>
-        ))}
-      </section>
     </div>
   );
 }

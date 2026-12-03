@@ -1,0 +1,115 @@
+import Link from "next/link";
+import type { CSSProperties, ReactNode } from "react";
+import * as f from "@/lib/format";
+import { coinLabel } from "@/lib/mnav";
+import type { HolderSummary, ProofMap } from "@/lib/proof-map";
+
+const KIND = { etf: "ETF", treasury_company: "CO.", government: "GOV" } as const;
+
+/** Disclosed, attributed, verified: the method in three numbers, right under the proof map. */
+export function MethodBand({ map, addresses }: { map: ProofMap; addresses: number }) {
+  const steps = [
+    { n: "01", t: "Disclosed", big: f.usd(map.disclosed.usd), text: `reported by ${map.disclosed.holders} funds and companies: issuer pages and APIs for funds, CoinGecko for companies.` },
+    { n: "02", t: "Attributed", big: addresses.toLocaleString("en-US"), text: "custody addresses traced by our analyst, each with its evidence and a confidence level." },
+    {
+      n: "03",
+      t: "Verified",
+      big: f.pct(map.disclosed.usd ? map.disclosed.found / map.disclosed.usd : null, { decimals: 0 }),
+      text: `of it found on-chain today. ${map.funds.verified} of ${map.funds.checked} funds hold 98% or more at the addresses we show.`,
+    },
+  ];
+  return (
+    <section aria-label="How it works" className="grid border border-border bg-card md:grid-cols-3">
+      {steps.map((s, i) => (
+        <div key={s.n} className={`rise relative px-5 py-4 ${i > 0 ? "border-t border-border md:border-t-0 md:border-l" : ""}`} style={{ "--i": i } as CSSProperties}>
+          <p className="text-[11px] tracking-[0.2em] text-accent">
+            {s.n} <span className="text-foreground">{s.t.toUpperCase()}</span>
+          </p>
+          <p className={`mt-2 text-[30px] leading-none tabular-nums ${i === 2 ? "text-verified" : ""}`}>{s.big}</p>
+          <p className="mt-2 font-sans text-[13px] text-muted-foreground">{s.text}</p>
+          {i < 2 ? (
+            <span className="absolute top-1/2 -right-[9px] z-10 hidden size-4 -translate-y-1/2 items-center justify-center border border-border bg-background text-[10px] text-accent md:flex" aria-hidden="true">
+              &rsaquo;
+            </span>
+          ) : null}
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function Row({ h, right, tone }: { h: HolderSummary; right: ReactNode; tone: "verified" | "partial" }) {
+  const fill = Math.min(h.coverage ?? 0, 1) * 100;
+  const short = f.shortName(h.name, h.kind);
+  return (
+    <li>
+      <Link href={h.href} className="group relative flex items-center gap-3 overflow-hidden border-t border-border px-3 py-2 text-[12px] hover:bg-muted/60">
+        <span className={`absolute inset-y-0 left-0 ${tone === "verified" ? "bg-verified/10" : "bg-partial/10"}`} style={{ width: `${fill}%` }} aria-hidden="true" />
+        <span className={`relative w-16 shrink-0 truncate font-semibold ${tone === "verified" ? "text-verified" : "text-partial"}`}>{h.label}</span>
+        <span className="relative min-w-0 flex-1 truncate font-sans text-[12px] text-muted-foreground group-hover:text-foreground">{short === h.label ? h.name : short}</span>
+        <span className="relative hidden gap-1 sm:flex">
+          {h.coins.map((c) => (
+            <span key={c} className="border border-border px-1 text-[9px] tracking-wider text-dim">
+              {coinLabel(c)}
+            </span>
+          ))}
+        </span>
+        <span className="relative w-[118px] shrink-0 text-right tabular-nums">{right}</span>
+      </Link>
+    </li>
+  );
+}
+
+/** Funds and companies ranked two ways: the largest fully verified, and the largest amounts not yet verified on-chain. */
+export function ProofBoard({ list }: { list: HolderSummary[] }) {
+  const scored = list.filter((h) => h.kind !== "government" && h.coverage !== null);
+  const verified = scored.filter((h) => h.coverage! >= 0.98).sort((a, b) => b.usd - a.usd);
+  const gaps = scored
+    .filter((h) => h.coverage! < 0.98)
+    .map((h) => ({ h, gap: h.disclosed_usd - h.found_usd }))
+    .sort((a, b) => b.gap - a.gap);
+  const head = "flex items-baseline justify-between px-3 py-2 text-[10px] tracking-[0.14em] uppercase";
+  return (
+    <div className="grid md:grid-cols-2 md:divide-x md:divide-border">
+      <div>
+        <p className={`${head} text-verified`}>
+          Verified on-chain <span className="text-muted-foreground">{verified.length} holders, by value</span>
+        </p>
+        <ul>
+          {verified.slice(0, 8).map((h) => (
+            <Row key={h.id} h={h} tone="verified" right={<>{f.usd(h.usd)} <span className="text-[10px] text-dim">{KIND[h.kind]}</span></>} />
+          ))}
+        </ul>
+      </div>
+      <div className="border-t border-border md:border-t-0">
+        <p className={`${head} text-partial`}>
+          Not yet verified <span className="text-muted-foreground">largest amounts first</span>
+        </p>
+        <ul>
+          {gaps.slice(0, 8).map(({ h, gap }) => (
+            <Row key={h.id} h={h} tone="partial" right={<>{f.usd(gap)} <span className="text-[10px] text-dim">{f.pct(h.coverage, { decimals: 0 })}</span></>} />
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/** Seized coins in government custody that we read on-chain. */
+export function GovernmentList({ list }: { list: HolderSummary[] }) {
+  const gov = list.filter((h) => h.kind === "government").sort((a, b) => b.usd - a.usd);
+  return (
+    <ul>
+      {gov.map((h) => (
+        <li key={h.id}>
+          <Link href={h.href} className="flex items-baseline gap-3 border-t border-border px-3 py-1.5 text-[12px] first:border-t-0 hover:bg-muted/60">
+            <span className="w-12 shrink-0 font-semibold text-accent">{h.label}</span>
+            <span className="min-w-0 flex-1 truncate font-sans text-muted-foreground">{f.shortName(h.name, "government")}</span>
+            <span className="text-[10px] text-dim">{h.coins.map(coinLabel).join(" ")}</span>
+            <span className="w-16 text-right tabular-nums">{f.usd(h.usd)}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
