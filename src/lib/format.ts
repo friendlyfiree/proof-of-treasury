@@ -79,3 +79,14 @@ export function day(iso: string | null | undefined): string {
 }
 
 export const shortAddress = (a: string) => `${a.slice(0, 4)}...${a.slice(-4)}`;
+
+const LEGAL = /,?\s+(Inc\.?|Corp\.?|Corporation|Ltd\.?|Limited|PLC|S\.A\.|AG|SE|N\.V\.|Co\.,?\s*Ltd\.?|Co\.?|Holdings?|Group|L\.P\.)$/i;
+
+/** A short, recognizable name to show next to a ticker: the issuer brand for funds, the company name without legal suffixes. */
+export function shortName(name: string | null | undefined, kind?: string): string {
+  if (!name) return "";
+  let s = name.replace(/\s*\((formerly|previously|acquired|filed)[^)]*\)/gi, "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+  if (kind === "etf") s = s.match(/^(.+?)\s+(Solana|Physical|Nasdaq|Bitcoin|Ethereum|Ether)\b/i)?.[1] ?? s;
+  for (let i = 0; i < 2; i++) s = s.replace(LEGAL, "").trim();
+  return s.length > 20 ? `${s.slice(0, 19).trimEnd()}.` : s;
+}

@@ -7,10 +7,37 @@
 
 import type { MnavCompany } from "./data";
 
-export const COINS = ["bitcoin", "ethereum", "solana", "avalanche-2"] as const;
-export type Coin = (typeof COINS)[number];
-export const TICKER: Record<string, string> = { bitcoin: "BTC", ethereum: "ETH", solana: "SOL", "avalanche-2": "AVAX" };
-export const coinLabel = (c: string) => TICKER[c] ?? c.split("-")[0].toUpperCase();
+/** Coins with their own slider and filter. Every other treasury coin moves with the OTHERS slider. */
+export const COINS = ["bitcoin", "ethereum", "solana"] as const;
+export const OTHERS = "others";
+/** Every coin CoinGecko lists treasury companies for, as in pipeline/lib/coins.ts. */
+export const TICKER: Record<string, string> = {
+  bitcoin: "BTC",
+  ethereum: "ETH",
+  solana: "SOL",
+  "avalanche-2": "AVAX",
+  binancecoin: "BNB",
+  hyperliquid: "HYPE",
+  ripple: "XRP",
+  dogecoin: "DOGE",
+  sui: "SUI",
+  litecoin: "LTC",
+  tron: "TRX",
+  "worldcoin-wld": "WLD",
+  rain: "RAIN",
+  "the-open-network": "TON",
+  bittensor: "TAO",
+  ethena: "ENA",
+  chainlink: "LINK",
+  near: "NEAR",
+  "pump-fun": "PUMP",
+  zcash: "ZEC",
+};
+export const TREASURY_COINS = Object.keys(TICKER);
+export const coinLabel = (c: string) => (c === OTHERS ? "OTHER" : (TICKER[c] ?? c.split("-")[0].toUpperCase()));
+const isMain = (coin: string) => (COINS as readonly string[]).includes(coin);
+/** Shock of a coin in a scenario: its own slider, or the OTHERS slider. */
+export const shockOf = (shocks: Record<string, number>, coin: string) => shocks[coin] ?? (isMain(coin) ? 0 : (shocks[OTHERS] ?? 0));
 
 export type Prices = Record<string, number | null>;
 export type Scenario = { shocks: Record<string, number>; beta: number };
@@ -39,14 +66,14 @@ export type RiskLevel = "LOW" | "MEDIUM" | "HIGH";
 export const riskLevel = (score: number | null): RiskLevel | null => (score === null ? null : score >= 67 ? "HIGH" : score >= 34 ? "MEDIUM" : "LOW");
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
-const tracked = (coin: string) => (COINS as readonly string[]).includes(coin);
+const tracked = (coin: string) => Object.hasOwn(TICKER, coin);
 
 /** Value of each holding at the given prices; untracked coins keep CoinGecko's value. */
 function values(c: MnavCompany, prices: Prices, shocks: Record<string, number> = {}) {
   return c.holdings.map((h) => {
     const p = prices[h.coin];
     if (!tracked(h.coin) || p === null || p === undefined) return h.value_usd ?? 0;
-    return h.amount * p * (1 + (shocks[h.coin] ?? 0) / 100);
+    return h.amount * p * (1 + shockOf(shocks, h.coin) / 100);
   });
 }
 
@@ -68,14 +95,14 @@ export function simulate(c: MnavCompany, base: Prices, live: Prices, s: Scenario
 
   // Market cap implied by CoinGecko's mNAV at its own prices, then moved by beta x main coin shock.
   const mcap = c.m_nav !== null ? c.m_nav * navSnap : null;
-  const shareMove = Math.max(0, 1 + (s.beta * (s.shocks[main.coin] ?? 0)) / 100);
+  const shareMove = Math.max(0, 1 + (s.beta * shockOf(s.shocks, main.coin)) / 100);
   const others = navNow - now[mainIdx];
   const othersNext = nav - next[mainIdx];
   const breakEven = cost !== null && main.amount > 0 && tracked(main.coin) ? Math.max(0, (cost - othersNext) / main.amount) : null;
   const mnav = mcap !== null && nav > 0 ? (mcap * shareMove) / nav : null;
 
   // Risk: half how close the holdings are to their cost, half how far the stock trades below its crypto.
-  const priceNext = mainPrice !== null ? mainPrice * (1 + (s.shocks[main.coin] ?? 0) / 100) : null;
+  const priceNext = mainPrice !== null ? mainPrice * (1 + shockOf(s.shocks, main.coin) / 100) : null;
   const cushion = breakEven !== null && priceNext ? 1 - breakEven / priceNext : null;
   const riskParts = { cost: cushion !== null ? clamp01(0.5 - cushion) : null, valuation: mnav !== null ? clamp01(1.5 - mnav) : null };
   const parts = [riskParts.cost, riskParts.valuation].filter((x): x is number => x !== null);

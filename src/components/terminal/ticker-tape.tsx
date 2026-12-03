@@ -2,7 +2,7 @@ import Link from "next/link";
 import { rows, solPrice } from "@/lib/data";
 import * as f from "@/lib/format";
 
-type Item = { key: string; href?: string; label: string; value: string; delta?: { text: string; up: boolean } | null };
+type Item = { key: string; href?: string; label: string; name?: string; value: string; delta?: { text: string; up: boolean } | null };
 
 function items(): Item[] {
   const price = solPrice();
@@ -16,6 +16,7 @@ function items(): Item[] {
       key: r.id,
       href: `/entity/${r.id}`,
       label: r.ticker!,
+      name: f.shortName(r.name, "etf"),
       value: `${f.sol(held)} SOL`,
       delta: r.coverage !== null ? { text: `COV ${f.pct(r.coverage)}`, up: r.coverage >= 0.98 } : null,
     });
@@ -26,6 +27,7 @@ function items(): Item[] {
       key: r.id,
       href: `/entity/${r.id}`,
       label: r.ticker ?? r.name,
+      name: r.ticker ? f.shortName(r.name) : undefined,
       value: `${f.sol(r.disclosed!.sol)} SOL`,
       delta: vsCost !== null ? { text: `${f.pct(vsCost, { signed: true })} VS COST`, up: vsCost >= 0 } : null,
     });
@@ -40,6 +42,7 @@ function Row({ list, hidden }: { list: Item[]; hidden?: boolean }) {
         const body = (
           <>
             <span className="font-semibold text-accent">{it.label}</span>
+            {it.name ? <span className="-ml-1 text-muted-foreground">{it.name}</span> : null}
             <span className="text-foreground tabular-nums">{it.value}</span>
             {it.delta ? <span className={`tabular-nums ${it.delta.up ? "text-positive" : "text-negative"}`}>{it.delta.text}</span> : null}
           </>

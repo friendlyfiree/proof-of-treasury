@@ -1,11 +1,11 @@
-// Every reported purchase and sale of BTC, ETH, SOL and AVAX by the treasury companies in the mNAV Lab,
+// Every reported purchase and sale of each treasury coin by the treasury companies in the mNAV Lab,
 // plus weekly coin prices, for the purchase history chart. Writes data/coingecko/purchases.json.
 // CoinGecko sometimes reports 0 USD for a transaction: those are valued at that day's coin price.
 import { ATTRIBUTION, cg, endpoint } from "./lib/coingecko.ts";
 import { readJson, writeJson } from "./lib/io.ts";
+import { TREASURY_COINS as COINS } from "./lib/coins.ts";
 
 const OUT = "data/coingecko/purchases.json";
-const COINS = ["bitcoin", "ethereum", "solana", "avalanche-2"] as const;
 const SINCE = Date.UTC(2019, 0, 1);
 
 type Tx = {

@@ -47,7 +47,7 @@ const btn = "flex h-10 items-center justify-center px-5 text-[12px] font-semibol
 const SETS = [
   { set: "wallets", label: "Wallets and stake accounts", note: "every attributed address, its fund, balance, validator" },
   { set: "flows", label: "Flows", note: "every fund transaction with full counterparty address" },
-  { set: "mnav", label: "mNAV table", note: "BTC, ETH, SOL and AVAX treasury companies with holdings and cost" },
+  { set: "mnav", label: "mNAV table", note: "Treasury companies across 20 coins with holdings and cost" },
 ];
 
 export function ProView() {

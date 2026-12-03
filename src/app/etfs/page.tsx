@@ -3,10 +3,9 @@ import Link from "next/link";
 import { Boot } from "@/components/terminal/boot";
 import { CountUp } from "@/components/terminal/count-up";
 import { Kpi, Panel } from "@/components/terminal/panel";
-import { CoverageBadge, CoverageBar, Change, ExtLink, Num, Sol, SolChange, Usd, coverageLevel } from "@/components/ui";
-import { type Row, insights, latestPurchases, rows, solPrice, terminalStats } from "@/lib/data";
+import { CoverageBadge, CoverageBar, ExtLink, Sol, coverageLevel } from "@/components/ui";
+import { type Row, insights, rows, solPrice, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
-import { CgCredit } from "@/components/cg";
 
 const th = "h-7 px-3 text-left text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
@@ -31,18 +30,19 @@ function AsOf({ r }: { r: Row }) {
   return <td className={`${td} text-muted-foreground`}>{r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{d}</ExtLink> : d}</td>;
 }
 
-export const metadata: Metadata = { title: "Terminal" };
+export const metadata: Metadata = {
+  title: "ETFs",
+  description: "Every SOL ETF and ETP: the SOL the issuer reports next to the SOL we can see in its wallets and stake accounts on Solana.",
+};
 
-export default function Terminal() {
-  const all = rows();
+export default function Etfs() {
+  const all = rows().filter((r) => r.kind === "etf");
   const etfs = all.filter((r) => r.kind === "etf").sort((a, b) => (b.disclosed?.sol ?? b.onchain_sol ?? 0) - (a.disclosed?.sol ?? a.onchain_sol ?? 0));
-  const companies = all.filter((r) => r.kind === "company").sort((a, b) => (b.disclosed?.sol ?? 0) - (a.disclosed?.sol ?? 0));
   const price = solPrice();
   const stats = terminalStats();
   const ins = insights();
   const custody = [...ins.custody].sort((a, b) => b.onchain_sol - a.onchain_sol).slice(0, 7);
   const vals = [...ins.validators].sort((a, b) => b.tracked_sol - a.tracked_sol).slice(0, 7);
-  const buys = latestPurchases(9);
 
   const disclosedTotal = all.reduce((a, r) => a + (r.disclosed?.sol ?? 0), 0);
   const onchainTotal = all.reduce((a, r) => a + (r.onchain_sol ?? 0), 0);
@@ -60,19 +60,19 @@ export default function Terminal() {
   return (
     <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
       <Boot lines={boot} />
-      <Panel code="MON" title="SOL treasury monitor" meta="Disclosed figures vs SOL visible on Solana" className="xl:col-span-12" i={0}>
+      <Panel code="MON" title="SOL ETF monitor" meta="Issuer figures vs SOL visible on Solana" className="xl:col-span-12" i={0}>
         <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
           <div className="border-b border-border px-4 py-4 lg:border-r lg:border-b-0">
             <h1 className="font-sans text-[22px] leading-tight font-medium tracking-tight text-balance sm:text-[26px]">
-              How much of the SOL they report can you see on Solana?
+              How much of the SOL the funds report can you see on Solana?
             </h1>
             <p className="mt-2 font-sans text-[13px] leading-relaxed text-muted-foreground text-pretty">
-              Public companies and ETFs disclose their SOL. We trace the wallets and stake accounts that hold it, read them on mainnet every day and link
-              every figure to its source.
+              Issuers publish the SOL behind each share. We trace the wallets and stake accounts that hold it, read them on mainnet every day and link every
+              figure to its source.
             </p>
           </div>
           <div className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
-            <Kpi label="SOL disclosed" value={<CountUp to={disclosedTotal} format="sol" afterBoot />} note={`${all.filter((r) => r.disclosed).length} companies and funds`} />
+            <Kpi label="SOL disclosed" value={<CountUp to={disclosedTotal} format="sol" afterBoot />} note={`${all.filter((r) => r.disclosed).length} funds with an issuer figure`} />
             <Kpi label="On-chain" value={<CountUp to={onchainTotal} format="sol" afterBoot />} note={`${stats.wallets} attributed wallets`} />
             <Kpi
               label="Funds verified"
@@ -143,6 +143,7 @@ export default function Terminal() {
                     <Link href={`/entity/${c.id}`} className="font-semibold text-accent hover:underline">
                       {c.ticker ?? c.name}
                     </Link>
+                    {c.ticker ? <span className="ml-1.5 text-[11px] text-muted-foreground">{f.shortName(c.name, "etf")}</span> : null}
                   </td>
                   <td className={tdNum}>{c.controlling_keys}</td>
                   <td className={tdNum}>{f.pct(c.largest_key_share, { decimals: 0 })}</td>
@@ -177,77 +178,6 @@ export default function Terminal() {
           </table>
         </Panel>
       </div>
-
-      <Panel id="trsy" code="TRSY" title="Treasury companies" meta={<>Holdings and purchases from filings. <CgCredit /></>} className="xl:col-span-8" i={4}>
-        <div className="overflow-x-auto">
-          <table className="w-full text-[12px]">
-            <thead>
-              <tr>
-                <th className={th}>Company</th>
-                <th className={thNum}>SOL held</th>
-                <th className={th}>As of</th>
-                <th className={thNum}>Value</th>
-                <th className={thNum}>Avg cost</th>
-                <th className={thNum}>Vs cost</th>
-                <th className={thNum}>mNAV</th>
-                <th className={th}>On-chain</th>
-              </tr>
-            </thead>
-            <tbody>
-              {companies.map((r) => (
-                <tr key={r.id} className={tr}>
-                  <Name r={r} />
-                  <td className={tdNum}>
-                    <Sol n={r.disclosed?.sol} />
-                  </td>
-                  <AsOf r={r} />
-                  <td className={tdNum}>
-                    <Usd n={r.value_usd} />
-                  </td>
-                  <td className={tdNum}>
-                    <Usd n={r.avg_cost_usd} mode="detailed" />
-                    {r.cost_basis_estimated ? <span className="ml-1 text-dim" title="Estimated from purchases">e</span> : null}
-                  </td>
-                  <td className={tdNum}>
-                    <Change r={r.avg_cost_usd && price ? price.usd / r.avg_cost_usd - 1 : null} />
-                  </td>
-                  <td className={tdNum}>
-                    <Num value={r.m_nav}>{f.ratio(r.m_nav)}</Num>
-                  </td>
-                  <td className={td}>
-                    <CoverageBadge coverage={r.coverage} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
-          e = estimated: CoinGecko reports no cost basis, so each purchase is valued at its reported price or that day&apos;s SOL price.
-        </p>
-      </Panel>
-
-      <Panel code="FILE" title="Latest treasury filings" meta={<CgCredit />} className="xl:col-span-4" i={5}>
-        <ul>
-          {buys.map((b, i) => (
-            <li key={`${b.id}-${b.day}-${i}`} className="border-t border-border px-3 py-2 first:border-t-0 hover:bg-muted/60">
-              <div className="flex items-baseline justify-between gap-3 text-[12px]">
-                <Link href={`/entity/${b.id}`} className="min-w-0 truncate hover:underline">
-                  <span className="font-semibold text-accent">{b.ticker ?? "--"}</span> <span className="text-foreground">{b.name}</span>
-                </Link>
-                <SolChange n={b.holding_net_change} />
-              </div>
-              <div className="mt-0.5 flex items-baseline justify-between gap-3 text-[11px] text-muted-foreground">
-                <span className="tabular-nums">
-                  {f.day(b.day).toUpperCase()}
-                  {b.value_usd ? <> &middot; {f.usd(b.value_usd)}</> : null}
-                </span>
-                {b.source_url ? <ExtLink href={b.source_url}>FILING</ExtLink> : null}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Panel>
     </div>
   );
 }
