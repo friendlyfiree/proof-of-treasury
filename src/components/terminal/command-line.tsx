@@ -1,0 +1,130 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+export type Entry = { key: string; label: string; name: string; href: string; tag: "ETF" | "TRSY" | "CMD" };
+
+function score(e: Entry, q: string): number {
+  const label = e.label.toUpperCase();
+  const name = e.name.toUpperCase();
+  if (label === q) return 100;
+  if (label.startsWith(q)) return 80;
+  if (name.startsWith(q)) return 60;
+  if (name.includes(q)) return 40;
+  if (label.includes(q)) return 30;
+  return 0;
+}
+
+/** Ticker and command input: type GSOL and press Enter (or GO) to jump. "/" or Ctrl+K focuses it. */
+export function CommandLine({ entries }: { entries: Entry[] }) {
+  const router = useRouter();
+  const input = useRef<HTMLInputElement>(null);
+  const [q, setQ] = useState("");
+  const [open, setOpen] = useState(false);
+  const [sel, setSel] = useState(0);
+
+  const query = q.toUpperCase().replace(/<?\s*GO\s*>?\s*$/, "").trim();
+  const results = useMemo(() => {
+    if (!query) return entries.filter((e) => e.tag === "CMD").slice(0, 8);
+    return entries
+      .map((e) => ({ e, s: score(e, query) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s)
+      .slice(0, 8)
+      .map((x) => x.e);
+  }, [entries, query]);
+
+  useEffect(() => {
+    const onKey = (ev: KeyboardEvent) => {
+      const typing = ev.target instanceof HTMLElement && (ev.target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(ev.target.tagName));
+      if ((ev.key === "/" && !typing) || (ev.key.toLowerCase() === "k" && (ev.ctrlKey || ev.metaKey))) {
+        ev.preventDefault();
+        input.current?.focus();
+        setOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const go = (e: Entry | undefined) => {
+    if (!e) return;
+    setQ("");
+    setOpen(false);
+    input.current?.blur();
+    router.push(e.href);
+  };
+
+  return (
+    <div className="relative w-full max-w-xl">
+      <label className="flex h-8 items-center border border-border-strong bg-[#050607] focus-within:border-accent">
+        <span className="px-2 text-[11px] font-semibold text-accent" aria-hidden="true">
+          &gt;
+        </span>
+        <input
+          ref={input}
+          value={q}
+          onChange={(e) => {
+            setQ(e.target.value);
+            setSel(0);
+            setOpen(true);
+          }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setTimeout(() => setOpen(false), 120)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setSel((s) => Math.min(s + 1, results.length - 1));
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              setSel((s) => Math.max(s - 1, 0));
+            } else if (e.key === "Enter") {
+              e.preventDefault();
+              go(results[sel]);
+            } else if (e.key === "Escape") {
+              setOpen(false);
+              input.current?.blur();
+            }
+          }}
+          placeholder="TICKER OR COMMAND, e.g. GSOL <GO>"
+          aria-label="Ticker or command"
+          role="combobox"
+          aria-expanded={open && results.length > 0}
+          aria-controls="cmd-results"
+          autoComplete="off"
+          spellCheck={false}
+          className="h-full min-w-0 flex-1 bg-transparent text-[12px] uppercase tracking-wide text-foreground placeholder:text-dim focus:outline-none"
+        />
+        <kbd className="mr-1.5 hidden border border-border-strong px-1.5 text-[10px] text-muted-foreground sm:block">/</kbd>
+        <button
+          type="button"
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => go(results[sel])}
+          className="flex h-full items-center bg-accent px-3 text-[11px] font-semibold tracking-wider text-accent-foreground hover:brightness-110"
+        >
+          GO
+        </button>
+      </label>
+      {open && results.length > 0 ? (
+        <ul id="cmd-results" role="listbox" className="absolute inset-x-0 top-9 z-50 border border-border-strong bg-[#0a0c0f] shadow-2xl shadow-black/60">
+          {results.map((e, i) => (
+            <li key={e.key} role="option" aria-selected={i === sel}>
+              <button
+                type="button"
+                onMouseDown={(ev) => ev.preventDefault()}
+                onMouseEnter={() => setSel(i)}
+                onClick={() => go(e)}
+                className={`flex w-full items-center gap-3 px-3 py-1.5 text-left text-[12px] ${i === sel ? "bg-accent-soft" : ""}`}
+              >
+                <span className="w-16 shrink-0 font-semibold text-accent">{e.label}</span>
+                <span className="min-w-0 flex-1 truncate text-foreground">{e.name}</span>
+                <span className="text-[10px] tracking-wider text-muted-foreground">{e.tag}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}

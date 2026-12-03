@@ -1,0 +1,46 @@
+import type { ReactNode } from "react";
+
+/** A terminal window: short code tag, title, optional source line on the right. */
+export function Panel({
+  code,
+  title,
+  meta,
+  id,
+  i = 0,
+  className = "",
+  bodyClassName = "",
+  children,
+}: {
+  code: string;
+  title: string;
+  meta?: ReactNode;
+  id?: string;
+  i?: number;
+  className?: string;
+  bodyClassName?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} aria-label={title} className={`rise flex min-w-0 flex-col border border-border bg-card scroll-mt-32 ${className}`} style={{ ["--i" as string]: i }}>
+      <header className="flex h-8 shrink-0 items-center justify-between gap-3 border-b border-border bg-panel-head pr-3">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="flex h-8 items-center bg-accent px-2 text-[11px] font-semibold tracking-wider text-accent-foreground">{code}</span>
+          <h2 className="truncate text-[11px] font-medium uppercase tracking-[0.14em] text-foreground">{title}</h2>
+        </div>
+        {meta ? <div className="hidden truncate text-[10px] uppercase tracking-wider text-muted-foreground sm:block">{meta}</div> : null}
+      </header>
+      <div className={`min-w-0 flex-1 ${bodyClassName}`}>{children}</div>
+    </section>
+  );
+}
+
+/** Label over a big tabular number, used in the monitor header. */
+export function Kpi({ label, value, note, tone = "" }: { label: string; value: ReactNode; note?: ReactNode; tone?: string }) {
+  return (
+    <div className="min-w-0 px-4 py-3">
+      <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
+      <p className={`mt-1.5 text-2xl font-medium tracking-tight tabular-nums sm:text-[28px] ${tone}`}>{value}</p>
+      {note ? <p className="mt-1 text-[11px] leading-snug text-dim">{note}</p> : null}
+    </div>
+  );
+}

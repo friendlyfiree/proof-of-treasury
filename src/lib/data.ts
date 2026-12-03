@@ -522,3 +522,50 @@ export function weeklyReport(): WeeklyReport {
   };
 }
 
+
+// ---------- terminal ----------
+
+export type Purchase = CompanyTx & { id: string; name: string; ticker: string | null };
+
+/** Most recent treasury transactions across all companies, newest first. */
+export function latestPurchases(n: number): Purchase[] {
+  const out: Purchase[] = [];
+  for (const r of rows()) {
+    if (r.kind !== "company") continue;
+    for (const t of company(r.id)?.transactions ?? []) out.push({ ...t, id: r.id, name: r.name, ticker: r.ticker });
+  }
+  return out.sort((a, b) => b.day.localeCompare(a.day)).slice(0, n);
+}
+
+export type TerminalStats = {
+  slot: number | null;
+  onchain_at: string | null;
+  treasury_at: string | null;
+  companies: number;
+  funds: number;
+  funds_with_wallets: number;
+  wallets: number;
+  stake_accounts: number;
+};
+
+export function terminalStats(): TerminalStats {
+  const all = rows();
+  let wallets = 0;
+  let stake = 0;
+  for (const r of all) {
+    if (!r.registry_id) continue;
+    wallets += registryEntity(r.registry_id)?.wallets.length ?? 0;
+    stake += onchainEntity(r.registry_id)?.stake_account_count ?? 0;
+  }
+  const m = onchainMeta();
+  return {
+    slot: m?.slot ?? null,
+    onchain_at: m?.fetched_at ?? null,
+    treasury_at: treasuryMeta()?.fetched_at ?? null,
+    companies: all.filter((r) => r.kind === "company").length,
+    funds: all.filter((r) => r.kind === "etf").length,
+    funds_with_wallets: all.filter((r) => r.kind === "etf" && r.onchain_sol !== null).length,
+    wallets,
+    stake_accounts: stake,
+  };
+}

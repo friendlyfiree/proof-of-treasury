@@ -1,54 +1,45 @@
 @import "tailwindcss";
 
-/* Neutral theme (brand deferred). All colors live here; components use the tokens only. */
+/* Terminal theme. All colors live here; components use the tokens only. Dark only by design. */
 :root {
-  --background: oklch(0.99 0 0);
-  --foreground: oklch(0.2 0 0);
-  --card: oklch(1 0 0);
-  --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  --border: oklch(0.9 0 0);
-  --ring: oklch(0.55 0 0);
-  --link: oklch(0.45 0.12 255);
-  --verified: oklch(0.5 0.13 150);
-  --verified-bg: oklch(0.95 0.04 150);
-  --partial: oklch(0.52 0.12 70);
-  --partial-bg: oklch(0.95 0.05 85);
-  --none: oklch(0.45 0 0);
-  --none-bg: oklch(0.95 0 0);
-  --negative: oklch(0.5 0.17 25);
-  --positive: oklch(0.5 0.13 150);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(0.16 0 0);
-    --foreground: oklch(0.94 0 0);
-    --card: oklch(0.2 0 0);
-    --muted: oklch(0.24 0 0);
-    --muted-foreground: oklch(0.72 0 0);
-    --border: oklch(0.3 0 0);
-    --ring: oklch(0.7 0 0);
-    --link: oklch(0.75 0.11 255);
-    --verified: oklch(0.78 0.13 150);
-    --verified-bg: oklch(0.3 0.05 150);
-    --partial: oklch(0.82 0.12 80);
-    --partial-bg: oklch(0.32 0.05 80);
-    --none: oklch(0.75 0 0);
-    --none-bg: oklch(0.27 0 0);
-    --negative: oklch(0.75 0.14 25);
-    --positive: oklch(0.78 0.13 150);
-  }
+  --background: #07080a;
+  --foreground: #d9dde3;
+  --card: #0c0e11;
+  --panel-head: #12151a;
+  --muted: #161a20;
+  --muted-foreground: #7f8794;
+  --dim: #4c535e;
+  --border: #1e232a;
+  --border-strong: #2b313a;
+  --ring: #ffb224;
+  --accent: #ffb224;
+  --accent-foreground: #0a0a0a;
+  --accent-soft: rgb(255 178 36 / 0.12);
+  --link: #6cb6ff;
+  --verified: #3ddc97;
+  --verified-bg: rgb(61 220 151 / 0.12);
+  --partial: #ffb224;
+  --partial-bg: rgb(255 178 36 / 0.12);
+  --none: #8b93a0;
+  --none-bg: rgb(139 147 160 / 0.1);
+  --negative: #ff5d5d;
+  --positive: #3ddc97;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
+  --color-panel-head: var(--panel-head);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-dim: var(--dim);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
   --color-link: var(--link);
   --color-verified: var(--verified);
   --color-verified-bg: var(--verified-bg);
@@ -58,23 +49,95 @@
   --color-none-bg: var(--none-bg);
   --color-negative: var(--negative);
   --color-positive: var(--positive);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, monospace;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "Cascadia Mono", Menlo, monospace;
+}
+
+/* Square corners everywhere: terminals do not round. */
+@theme {
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
 }
 
 html {
-  color-scheme: light dark;
+  color-scheme: dark;
+  background: var(--background);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  /* faint grid, reads as a screen without competing with the data */
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.018) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 
 a:focus-visible,
 button:focus-visible,
+input:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: 1px solid var(--ring);
   outline-offset: 2px;
-  border-radius: 4px;
+}
+
+/* ---------- ticker tape ---------- */
+@keyframes tape {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.tape-track {
+  animation: tape 90s linear infinite;
+  width: max-content;
+}
+.tape:hover .tape-track { animation-play-state: paused; }
+
+/* ---------- boot sequence ---------- */
+@keyframes boot-line {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes boot-out {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: caret 1s steps(1) infinite;
+}
+
+/* panels rise in once, staggered by --i */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tape-track, .rise, .live-dot, .caret::after { animation: none; }
 }

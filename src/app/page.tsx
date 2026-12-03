@@ -1,97 +1,106 @@
 import Link from "next/link";
-import { CoverageBadge, CoverageBar, Change, ExtLink, Num, Sol, Stat, Usd, coverageLevel } from "@/components/ui";
-import { type Row, onchainMeta, rows, solPrice, treasuryMeta } from "@/lib/data";
+import { CountUp } from "@/components/terminal/count-up";
+import { Kpi, Panel } from "@/components/terminal/panel";
+import { CoverageBadge, CoverageBar, Change, ExtLink, Num, Sol, SolChange, Usd, coverageLevel } from "@/components/ui";
+import { type Row, insights, latestPurchases, rows, solPrice, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 
-const th = "px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground";
+const th = "h-7 px-3 text-left text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
-const td = "px-3 py-3 align-top";
-const tdNum = `${td} text-right`;
+const td = "px-3 py-1.5 align-middle whitespace-nowrap";
+const tdNum = `${td} text-right tabular-nums`;
+const tr = "border-t border-border transition-colors hover:bg-muted/60";
 
-function NameCell({ r }: { r: Row }) {
+function Name({ r }: { r: Row }) {
   return (
     <td className={td}>
-      <Link href={`/entity/${r.id}`} className="font-medium hover:underline">
-        {r.name}
+      <Link href={`/entity/${r.id}`} className="group flex items-baseline gap-2.5">
+        <span className="w-12 shrink-0 font-semibold text-accent">{r.ticker ?? "--"}</span>
+        <span className="max-w-[260px] truncate text-foreground group-hover:underline">{r.name}</span>
       </Link>
-      <div className="text-xs text-muted-foreground">
-        {[r.ticker, r.issuer, r.country].filter(Boolean).join(" · ")}
-      </div>
     </td>
   );
 }
 
-function DisclosedCell({ r }: { r: Row }) {
-  if (!r.disclosed) return <td className={`${tdNum} text-muted-foreground`}>Not sourced yet</td>;
-  return (
-    <td className={tdNum}>
-      <Sol n={r.disclosed.sol} />
-      <div className="text-xs text-muted-foreground">
-        {r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{f.day(r.disclosed.as_of)}</ExtLink> : f.day(r.disclosed.as_of)}
-      </div>
-    </td>
-  );
+function AsOf({ r }: { r: Row }) {
+  if (!r.disclosed) return <td className={`${td} text-dim`}>--</td>;
+  const d = f.day(r.disclosed.as_of).toUpperCase();
+  return <td className={`${td} text-muted-foreground`}>{r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{d}</ExtLink> : d}</td>;
 }
 
-export default function Home() {
+export default function Monitor() {
   const all = rows();
   const etfs = all.filter((r) => r.kind === "etf").sort((a, b) => (b.disclosed?.sol ?? b.onchain_sol ?? 0) - (a.disclosed?.sol ?? a.onchain_sol ?? 0));
   const companies = all.filter((r) => r.kind === "company").sort((a, b) => (b.disclosed?.sol ?? 0) - (a.disclosed?.sol ?? 0));
   const price = solPrice();
-  const chain = onchainMeta();
-  const cg = treasuryMeta();
+  const stats = terminalStats();
+  const ins = insights();
+  const custody = [...ins.custody].sort((a, b) => b.onchain_sol - a.onchain_sol).slice(0, 7);
+  const vals = [...ins.validators].sort((a, b) => b.tracked_sol - a.tracked_sol).slice(0, 7);
+  const buys = latestPurchases(9);
 
   const disclosedTotal = all.reduce((a, r) => a + (r.disclosed?.sol ?? 0), 0);
-  const withBoth = all.filter((r) => r.disclosed && r.onchain_sol !== null);
-  const verifiedFunds = withBoth.filter((r) => coverageLevel(r.coverage) === "verified").length;
   const onchainTotal = all.reduce((a, r) => a + (r.onchain_sol ?? 0), 0);
+  const withBoth = all.filter((r) => r.disclosed && r.onchain_sol !== null);
+  const verified = withBoth.filter((r) => coverageLevel(r.coverage) === "verified").length;
 
   return (
-    <div className="space-y-10">
-      <section className="max-w-3xl">
-        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">How much of the SOL they report can you see on Solana?</h1>
-        <p className="mt-3 text-muted-foreground text-pretty">
-          Public companies and ETFs disclose how much SOL they hold. This site checks those figures against the wallets and stake accounts that hold
-          them on Solana, with every number linked to its source.
-        </p>
-      </section>
-
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Summary">
-        <Stat label="SOL disclosed" value={<Sol n={disclosedTotal} />} note={`${all.filter((r) => r.disclosed).length} companies and funds`} />
-        <Stat label="SOL seen on-chain" value={<Sol n={onchainTotal} />} note={`In attributed wallets, slot ${chain?.slot.toLocaleString("en-US") ?? "--"}`} />
-        <Stat label="Funds verified on-chain" value={<Num value={verifiedFunds}>{`${verifiedFunds} of ${withBoth.length}`}</Num>} note="98% or more of disclosed SOL found" />
-        <Stat label="SOL price" value={<Usd n={price?.usd} mode="detailed" />} note={<>Data by CoinGecko API, {f.day(price?.day)}</>} />
-      </section>
-
-      <section aria-labelledby="etfs">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="etfs" className="text-xl font-semibold tracking-tight">ETFs and ETPs</h2>
-          <p className="text-sm text-muted-foreground">Disclosed by the issuer, checked against the fund&apos;s wallets and stake accounts.</p>
+    <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
+      <Panel code="MON" title="SOL treasury monitor" meta="Disclosed figures vs SOL visible on Solana" className="xl:col-span-12" i={0}>
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+          <div className="border-b border-border px-4 py-4 lg:border-r lg:border-b-0">
+            <h1 className="font-sans text-[22px] leading-tight font-medium tracking-tight text-balance sm:text-[26px]">
+              How much of the SOL they report can you see on Solana?
+            </h1>
+            <p className="mt-2 font-sans text-[13px] leading-relaxed text-muted-foreground text-pretty">
+              Public companies and ETFs disclose their SOL. We trace the wallets and stake accounts that hold it, read them on mainnet every day and link
+              every figure to its source.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
+            <Kpi label="SOL disclosed" value={<CountUp to={disclosedTotal} format="sol" />} note={`${all.filter((r) => r.disclosed).length} companies and funds`} />
+            <Kpi label="On-chain" value={<CountUp to={onchainTotal} format="sol" />} note={`${stats.wallets} attributed wallets`} />
+            <Kpi
+              label="Funds verified"
+              tone="text-positive"
+              value={
+                <>
+                  {verified}
+                  <span className="text-dim"> / {withBoth.length}</span>
+                </>
+              }
+              note="98%+ of disclosed SOL found"
+            />
+            <Kpi label="SOL / USD" value={price ? <CountUp to={price.usd} format="usd" /> : "--"} note={<>CoinGecko API, {f.day(price?.day)}</>} />
+          </div>
         </div>
-        <div className="mt-3 overflow-x-auto rounded-lg border border-border">
-          <table className="w-full min-w-[760px] text-sm">
-            <thead className="border-b border-border bg-muted/50">
+      </Panel>
+
+      <Panel id="etf" code="ETF" title="ETFs and ETPs" meta="Issuer figure vs fund wallets and stake accounts" className="xl:col-span-8" i={1}>
+        <div className="overflow-x-auto">
+          <table className="w-full text-[12px]">
+            <thead>
               <tr>
                 <th className={th}>Fund</th>
-                <th className={thNum}>Disclosed SOL</th>
-                <th className={thNum}>On-chain SOL</th>
+                <th className={thNum}>Disclosed</th>
+                <th className={th}>As of</th>
+                <th className={thNum}>On-chain</th>
                 <th className={thNum}>Coverage</th>
                 <th className={thNum}>Staked</th>
                 <th className={th}>Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody>
               {etfs.map((r) => (
-                <tr key={r.id}>
-                  <NameCell r={r} />
-                  <DisclosedCell r={r} />
-                  <td className={tdNum}>{r.onchain_sol === null ? <span className="text-muted-foreground">No wallets yet</span> : <Sol n={r.onchain_sol} />}</td>
+                <tr key={r.id} className={tr}>
+                  <Name r={r} />
+                  <td className={tdNum}>{r.disclosed ? <Sol n={r.disclosed.sol} /> : <span className="text-dim">not sourced</span>}</td>
+                  <AsOf r={r} />
+                  <td className={tdNum}>{r.onchain_sol === null ? <span className="text-dim">no wallets yet</span> : <Sol n={r.onchain_sol} />}</td>
                   <td className={tdNum}>
                     <CoverageBar coverage={r.coverage} />
                   </td>
-                  <td className={tdNum}>
-                    <Num value={r.staked_share}>{f.pct(r.staked_share, { decimals: 0 })}</Num>
-                  </td>
+                  <td className={tdNum}>{f.pct(r.staked_share, { decimals: 0 })}</td>
                   <td className={td}>
                     <CoverageBadge coverage={r.coverage} />
                   </td>
@@ -100,39 +109,90 @@ export default function Home() {
             </tbody>
           </table>
         </div>
-      </section>
+      </Panel>
 
-      <section aria-labelledby="companies">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="companies" className="text-xl font-semibold tracking-tight">Treasury companies</h2>
-          <p className="text-sm text-muted-foreground">
-            Holdings and purchases from company filings. Data by CoinGecko API, updated {f.day(cg?.fetched_at)}.
-          </p>
-        </div>
-        <div className="mt-3 overflow-x-auto rounded-lg border border-border">
-          <table className="w-full min-w-[860px] text-sm">
-            <thead className="border-b border-border bg-muted/50">
+      <div className="grid gap-3 xl:col-span-4">
+        <Panel code="CUST" title="Custody concentration" meta="Keys controlling each fund" i={2}>
+          <table className="w-full text-[12px]">
+            <thead>
+              <tr>
+                <th className={th}>Fund</th>
+                <th className={thNum}>Keys</th>
+                <th className={thNum}>Top key</th>
+                <th className={thNum}>Validators</th>
+              </tr>
+            </thead>
+            <tbody>
+              {custody.map((c) => (
+                <tr key={c.id} className={tr}>
+                  <td className={td}>
+                    <Link href={`/entity/${c.id}`} className="font-semibold text-accent hover:underline">
+                      {c.ticker ?? c.name}
+                    </Link>
+                  </td>
+                  <td className={tdNum}>{c.controlling_keys}</td>
+                  <td className={tdNum}>{f.pct(c.largest_key_share, { decimals: 0 })}</td>
+                  <td className={tdNum}>{c.validator_count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Panel>
+        <Panel code="VAL" title="Where funds stake" meta={<Link href="/insights" className="hover:text-foreground">All validators &rarr;</Link>} i={3}>
+          <table className="w-full text-[12px]">
+            <thead>
+              <tr>
+                <th className={th}>Validator</th>
+                <th className={thNum}>Fund SOL</th>
+                <th className={thNum}>Of its stake</th>
+              </tr>
+            </thead>
+            <tbody>
+              {vals.map((v) => (
+                <tr key={v.vote} className={tr}>
+                  <td className={`${td} max-w-[170px] truncate`} title={v.vote}>
+                    {v.name ?? f.shortAddress(v.vote)}
+                  </td>
+                  <td className={tdNum}>
+                    <Sol n={v.tracked_sol} />
+                  </td>
+                  <td className={tdNum}>{f.pct(v.tracked_share, { decimals: 0 })}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Panel>
+      </div>
+
+      <Panel id="trsy" code="TRSY" title="Treasury companies" meta="Holdings and purchases from filings, data by CoinGecko API" className="xl:col-span-8" i={4}>
+        <div className="overflow-x-auto">
+          <table className="w-full text-[12px]">
+            <thead>
               <tr>
                 <th className={th}>Company</th>
                 <th className={thNum}>SOL held</th>
+                <th className={th}>As of</th>
                 <th className={thNum}>Value</th>
                 <th className={thNum}>Avg cost</th>
-                <th className={thNum}>Price vs cost</th>
+                <th className={thNum}>Vs cost</th>
                 <th className={thNum}>mNAV</th>
                 <th className={th}>On-chain</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody>
               {companies.map((r) => (
-                <tr key={r.id}>
-                  <NameCell r={r} />
-                  <DisclosedCell r={r} />
+                <tr key={r.id} className={tr}>
+                  <Name r={r} />
+                  <td className={tdNum}>
+                    <Sol n={r.disclosed?.sol} />
+                  </td>
+                  <AsOf r={r} />
                   <td className={tdNum}>
                     <Usd n={r.value_usd} />
                   </td>
                   <td className={tdNum}>
                     <Usd n={r.avg_cost_usd} mode="detailed" />
-                    {r.cost_basis_estimated ? <div className="text-xs text-muted-foreground">estimated</div> : null}
+                    {r.cost_basis_estimated ? <span className="ml-1 text-dim" title="Estimated from purchases">e</span> : null}
                   </td>
                   <td className={tdNum}>
                     <Change r={r.avg_cost_usd && price ? price.usd / r.avg_cost_usd - 1 : null} />
@@ -148,10 +208,32 @@ export default function Home() {
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">
-          Estimated cost: CoinGecko reports no cost basis, so each purchase is valued at its reported price or at that day&apos;s SOL price.
+        <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
+          e = estimated: CoinGecko reports no cost basis, so each purchase is valued at its reported price or that day&apos;s SOL price.
         </p>
-      </section>
+      </Panel>
+
+      <Panel code="FILE" title="Latest treasury filings" meta="Data by CoinGecko API" className="xl:col-span-4" i={5}>
+        <ul>
+          {buys.map((b, i) => (
+            <li key={`${b.id}-${b.day}-${i}`} className="border-t border-border px-3 py-2 first:border-t-0 hover:bg-muted/60">
+              <div className="flex items-baseline justify-between gap-3 text-[12px]">
+                <Link href={`/entity/${b.id}`} className="min-w-0 truncate hover:underline">
+                  <span className="font-semibold text-accent">{b.ticker ?? "--"}</span> <span className="text-foreground">{b.name}</span>
+                </Link>
+                <SolChange n={b.holding_net_change} />
+              </div>
+              <div className="mt-0.5 flex items-baseline justify-between gap-3 text-[11px] text-muted-foreground">
+                <span className="tabular-nums">
+                  {f.day(b.day).toUpperCase()}
+                  {b.value_usd ? <> &middot; {f.usd(b.value_usd)}</> : null}
+                </span>
+                {b.source_url ? <ExtLink href={b.source_url}>FILING</ExtLink> : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Panel>
     </div>
   );
 }
