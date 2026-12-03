@@ -106,8 +106,8 @@ export default async function EntityPage({ params }: Props) {
     <div className="space-y-3">
       <header className="border border-border bg-card">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-4 py-3">
-          <Link href="/terminal" className="text-[11px] tracking-wider text-muted-foreground hover:text-accent">
-            &larr; TERMINAL
+          <Link href={r.kind === "etf" ? "/etfs" : "/treasuries#trsy"} className="text-[11px] tracking-wider text-muted-foreground hover:text-accent">
+            &larr; {r.kind === "etf" ? "ETFs" : "TREASURIES"}
           </Link>
           {r.ticker && <span className="text-[22px] font-semibold tracking-tight text-accent">{r.ticker}</span>}
           <h1 className="font-sans text-[20px] font-medium tracking-tight">{r.name}</h1>
@@ -116,7 +116,7 @@ export default async function EntityPage({ params }: Props) {
           <span className="text-[11px] text-muted-foreground">{[r.issuer, r.country].filter(Boolean).join(", ")}</span>
           <span className="ml-auto flex items-center gap-3">
             {r.kind === "company" && (
-              <Link href={`/mnav?sel=${r.id}`} className="text-[11px] tracking-wider text-accent hover:underline">
+              <Link href={`/treasuries?sel=${r.id}`} className="text-[11px] tracking-wider text-accent hover:underline">
                 STRESS TEST &rarr;
               </Link>
             )}
@@ -269,7 +269,7 @@ export default async function EntityPage({ params }: Props) {
 
         <div className="space-y-3 xl:col-span-4">
           {sim ? (
-            <Panel code="RISK" title="Risk score" meta={<Link href={`/mnav?sel=${r.id}`} className="hover:text-foreground">Stress test &rarr;</Link>} i={1}>
+            <Panel code="RISK" title="Risk score" meta={<Link href={`/treasuries?sel=${r.id}`} className="hover:text-foreground">Stress test &rarr;</Link>} i={1}>
               <div className="flex items-baseline gap-3 px-4 pt-3">
                 <span className={`text-[34px] leading-none tabular-nums ${sim.risk === null ? "text-dim" : sim.risk >= 67 ? "text-negative" : sim.risk >= 34 ? "text-accent" : "text-positive"}`}>{sim.risk ?? "--"}</span>
                 <span className="text-muted-foreground">{riskLevel(sim.risk) ?? ""}</span>

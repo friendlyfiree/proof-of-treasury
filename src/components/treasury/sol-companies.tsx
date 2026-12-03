@@ -1,0 +1,179 @@
+import Link from "next/link";
+import { CgCredit } from "@/components/cg";
+import { Panel } from "@/components/terminal/panel";
+import {
+  Change,
+  CoverageBadge,
+  ExtLink,
+  Num,
+  Sol,
+  SolChange,
+  Usd,
+} from "@/components/ui";
+import { type Row, latestPurchases, rows, solPrice } from "@/lib/data";
+import * as f from "@/lib/format";
+
+const th =
+  "h-7 px-3 text-left text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
+const thNum = `${th} text-right`;
+const td = "px-3 py-1.5 align-middle whitespace-nowrap";
+const tdNum = `${td} text-right tabular-nums`;
+const tr = "border-t border-border transition-colors hover:bg-muted/60";
+
+function Name({ r }: { r: Row }) {
+  return (
+    <td className={td}>
+      <Link
+        href={`/entity/${r.id}`}
+        className="group flex items-baseline gap-2.5"
+      >
+        <span className="w-12 shrink-0 font-semibold text-accent">
+          {r.ticker ?? "--"}
+        </span>
+        <span className="max-w-[260px] truncate text-foreground group-hover:underline">
+          {r.name}
+        </span>
+      </Link>
+    </td>
+  );
+}
+
+function AsOf({ r }: { r: Row }) {
+  if (!r.disclosed) return <td className={`${td} text-dim`}>--</td>;
+  const d = f.day(r.disclosed.as_of).toUpperCase();
+  return (
+    <td className={`${td} text-muted-foreground`}>
+      {r.disclosed.source_url ? (
+        <ExtLink href={r.disclosed.source_url}>{d}</ExtLink>
+      ) : (
+        d
+      )}
+    </td>
+  );
+}
+
+/** SOL treasury companies: disclosed holdings next to what we can see on Solana, and their latest filings. */
+export function SolCompanies() {
+  const companies = rows()
+    .filter((r) => r.kind === "company")
+    .sort((a, b) => (b.disclosed?.sol ?? 0) - (a.disclosed?.sol ?? 0));
+  const price = solPrice();
+  const buys = latestPurchases(9);
+
+  return (
+    <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
+      <Panel
+        id="trsy"
+        code="TRSY"
+        title="SOL treasury companies on Solana"
+        meta={
+          <>
+            Holdings and purchases from filings. <CgCredit />
+          </>
+        }
+        className="xl:col-span-8"
+        i={2}
+      >
+        <div className="overflow-x-auto">
+          <table className="w-full text-[12px]">
+            <thead>
+              <tr>
+                <th className={th}>Company</th>
+                <th className={thNum}>SOL held</th>
+                <th className={th}>As of</th>
+                <th className={thNum}>Value</th>
+                <th className={thNum}>Avg cost</th>
+                <th className={thNum}>Vs cost</th>
+                <th className={thNum}>mNAV</th>
+                <th className={th}>On-chain</th>
+              </tr>
+            </thead>
+            <tbody>
+              {companies.map((r) => (
+                <tr key={r.id} className={tr}>
+                  <Name r={r} />
+                  <td className={tdNum}>
+                    <Sol n={r.disclosed?.sol} />
+                  </td>
+                  <AsOf r={r} />
+                  <td className={tdNum}>
+                    <Usd n={r.value_usd} />
+                  </td>
+                  <td className={tdNum}>
+                    <Usd n={r.avg_cost_usd} mode="detailed" />
+                    {r.cost_basis_estimated ? (
+                      <span
+                        className="ml-1 text-dim"
+                        title="Estimated from purchases"
+                      >
+                        e
+                      </span>
+                    ) : null}
+                  </td>
+                  <td className={tdNum}>
+                    <Change
+                      r={
+                        r.avg_cost_usd && price
+                          ? price.usd / r.avg_cost_usd - 1
+                          : null
+                      }
+                    />
+                  </td>
+                  <td className={tdNum}>
+                    <Num value={r.m_nav}>{f.ratio(r.m_nav)}</Num>
+                  </td>
+                  <td className={td}>
+                    <CoverageBadge coverage={r.coverage} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
+          e = estimated: CoinGecko reports no cost basis, so each purchase is
+          valued at its reported price or that day&apos;s SOL price.
+        </p>
+      </Panel>
+
+      <Panel
+        code="FILE"
+        title="Latest treasury filings"
+        meta={<CgCredit />}
+        className="xl:col-span-4"
+        i={3}
+      >
+        <ul>
+          {buys.map((b, i) => (
+            <li
+              key={`${b.id}-${b.day}-${i}`}
+              className="border-t border-border px-3 py-2 first:border-t-0 hover:bg-muted/60"
+            >
+              <div className="flex items-baseline justify-between gap-3 text-[12px]">
+                <Link
+                  href={`/entity/${b.id}`}
+                  className="min-w-0 truncate hover:underline"
+                >
+                  <span className="font-semibold text-accent">
+                    {b.ticker ?? "--"}
+                  </span>{" "}
+                  <span className="text-foreground">{b.name}</span>
+                </Link>
+                <SolChange n={b.holding_net_change} />
+              </div>
+              <div className="mt-0.5 flex items-baseline justify-between gap-3 text-[11px] text-muted-foreground">
+                <span className="tabular-nums">
+                  {f.day(b.day).toUpperCase()}
+                  {b.value_usd ? <> &middot; {f.usd(b.value_usd)}</> : null}
+                </span>
+                {b.source_url ? (
+                  <ExtLink href={b.source_url}>FILING</ExtLink>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Panel>
+    </div>
+  );
+}

@@ -19,7 +19,7 @@ Live site: https://proof-of-treasury.vercel.app
 - **Coverage.** On-chain SOL divided by disclosed SOL. Four funds verify at about 100% today.
 - **Time series.** A daily job refreshes everything and commits the data, so the git history is the record.
 - **Insights and weekly report.** Validator concentration, staked share and controlling keys across funds, and a weekly report generated from the same data.
-- **mNAV Lab and risk score.** Move BTC, ETH, SOL and AVAX prices and see, for about 200 treasury companies, the value of their holdings, profit or loss, mNAV, and how far each coin can fall before a company is below cost or valued at less than its crypto. Each company gets a risk score from 0 to 100: half how close its holdings are to their cost (0 when the coin is 50% above break-even, 50 at break-even, 100 at 50% below), half how far the stock trades below its crypto (0 at mNAV 1.5 or more, 100 at 0.5 or less). The score moves with the scenario, and a curve shows it across the main coin's price. Each company also shows every reported purchase and sale since its first one, on the coin's price chart, with its running average cost. Scenarios are shareable links and export to CSV.
+- **Treasuries: mNAV Lab and risk score.** Move BTC, ETH, SOL and the other coins and see, for all 219 treasury companies CoinGecko tracks across 20 coins (AVAX, BNB, HYPE, XRP, WLD and more), the value of their holdings, profit or loss, mNAV, and how far each coin can fall before a company is below cost or valued at less than its crypto. Each company gets a risk score from 0 to 100: half how close its holdings are to their cost (0 when the coin is 50% above break-even, 50 at break-even, 100 at 50% below), half how far the stock trades below its crypto (0 at mNAV 1.5 or more, 100 at 0.5 or less). The score moves with the scenario, and a curve shows it across the main coin's price. Each company also shows every reported purchase and sale since its first one, on the coin's price chart, with its running average cost. Scenarios are shareable links and export to CSV.
 - **Flows.** Every transaction that moves SOL into or out of an attributed fund, read from Solana: deposits, withdrawals, new delegations and unstakes, with net flows per fund for 24 hours, 7 and 30 days, a time-lapse replay and a link to each transaction. Moves between a fund's own wallet and stake accounts cancel out and are not counted.
 - **Pro pass.** 1 USDC or 0.015 SOL for 30 days, paid with Solana Pay from a connected wallet or a phone. Pages stay free and every address stays public; Pro adds bulk downloads (every attributed wallet and stake account, every flow, the mNAV table) as CSV or JSON.
 
@@ -31,9 +31,9 @@ Live site: https://proof-of-treasury.vercel.app
 - `/public_treasury/{entity_id}/solana/holding_chart`: holding history for the charts.
 - `/coins/solana/market_chart` and `/simple/price`: SOL price history, used to value purchases that CoinGecko reports without a USD value and to estimate cost basis.
 - `/onchain/networks/solana/tokens/multi`: prices of liquid staking tokens, used to convert them to SOL.
-- `/companies/public_treasury/{bitcoin,ethereum,solana,avalanche-2}` and `/public_treasury/{entity_id}`: about 200 treasury companies with their holdings, cost and mNAV, for the mNAV Lab.
+- `/companies/public_treasury/{coin}` for all 20 coins that have treasury companies, and `/public_treasury/{entity_id}`: 219 treasury companies with their holdings, cost and mNAV, for the Treasuries page.
 - `/public_treasury/{entity_id}/transaction_history` for every company and coin (about 1,900 purchases and sales) and `/coins/{coin}/market_chart` daily prices: the purchase history chart, and the average cost where a company profile has none. Purchases CoinGecko lists without a USD value are valued at that day's price and marked.
-- `/simple/price` from the server every minute (`/api/prices`, cached for 60 seconds): live BTC, ETH, SOL and AVAX prices that drive the mNAV Lab scenarios.
+- `/simple/price` from the server every minute (`/api/prices`, cached for 60 seconds): live prices of all 20 treasury coins that drive the mNAV Lab scenarios.
 
 The client switches between a Pro and a Demo key (`COINGECKO_API_PLAN`) and caches every response, so the site keeps working on a free Demo key.
 
@@ -45,7 +45,7 @@ Through Helius RPC on mainnet:
 - `getProgramAccounts` on the Stake program, filtered by withdraw authority, finds the stake accounts each wallet controls, with their validator and status.
 - `getTokenAccountsByOwner` finds liquid staking token balances.
 - `getSignaturesForAddress` and `getTransaction` (jsonParsed) on every attributed address and stake account, read incrementally from the last seen signature, give the Flows page: SOL balance changes of the fund's own accounts per transaction, plus Stake program `delegate`, `deactivate`, `initialize` and `split` instructions.
-- `getVoteAccounts` and the validator info that validators publish through the Config program give each validator's name, stake and commission, used on the insights page.
+- `getVoteAccounts` and the validator info that validators publish through the Config program give each validator's name, stake and commission, used on the Validators page. A validator that publishes no name stays unnamed; the page shows how much of its stake comes from the tracked funds. Names with a public source can be added in `data/registry/validator-labels.json`.
 
 In the site (built from 3 Dec):
 

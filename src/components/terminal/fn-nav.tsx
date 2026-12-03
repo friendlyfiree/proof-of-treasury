@@ -9,7 +9,7 @@ export function FnNav() {
   return (
     <nav aria-label="Sections" className="flex h-8 items-stretch overflow-x-auto border-b border-border bg-card text-[11px] [scrollbar-width:none]">
       {SECTIONS.map((it) => {
-        const active = it.href === path || (it.href !== "/" && path.startsWith(it.href)) || (it.href === "/terminal" && path.startsWith("/entity"));
+        const active = it.href === path || (it.href !== "/" && path.startsWith(it.href)) || (it.href === "/etfs" && path.startsWith("/entity"));
         return (
           <Link
             key={it.k}

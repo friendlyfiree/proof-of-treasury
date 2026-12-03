@@ -40,8 +40,8 @@ export default function Overview() {
     .map((fund, i) => ({ fund, net: fl.totals["30"][i].in - fl.totals["30"][i].out }))
     .sort((a, b) => Math.abs(b.net) - Math.abs(a.net))[0];
   const findings = [
-    { big: `${f.sol(onchain)} SOL`, cls: "text-positive", text: `found on Solana in ${stats.wallets} custody wallets we traced. ${verified} of ${checked.length} funds fully verified.`, href: "/terminal" },
-    { big: `${belowOne} of ${withMnav.length}`, cls: "text-negative", text: "BTC, ETH and SOL treasury companies trade below the crypto they hold.", href: "/mnav" },
+    { big: `${f.sol(onchain)} SOL`, cls: "text-positive", text: `found on Solana in ${stats.wallets} custody wallets we traced. ${verified} of ${checked.length} funds fully verified.`, href: "/etfs" },
+    { big: `${belowOne} of ${withMnav.length}`, cls: "text-negative", text: "crypto treasury companies with an mNAV trade below the crypto they hold.", href: "/treasuries" },
     ...(move && Math.abs(move.net) >= 1
       ? [{ big: `${move.net < 0 ? "" : "+"}${f.sol(Math.abs(move.net))} SOL`, cls: move.net < 0 ? "text-negative" : "text-positive", text: `${move.net < 0 ? "left" : "went into"} ${move.fund.name} wallets in 30 days.`, href: "/flows" }]
       : []),
@@ -82,11 +82,11 @@ export default function Overview() {
             ))}
           </ul>
           <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
-            <Link href="/terminal" className="flex h-10 items-center bg-accent px-5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
-              OPEN TERMINAL &rarr;
+            <Link href="/etfs" className="flex h-10 items-center bg-accent px-5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
+              SEE THE ETFs &rarr;
             </Link>
-            <Link href="/insights" className="flex h-10 items-center border border-border-strong bg-background/60 px-5 text-[12px] tracking-wider hover:border-accent hover:text-accent">
-              WHERE FUNDS STAKE
+            <Link href="/treasuries" className="flex h-10 items-center border border-border-strong bg-background/60 px-5 text-[12px] tracking-wider hover:border-accent hover:text-accent">
+              STRESS TEST TREASURIES
             </Link>
             <Link href="/flows" className="flex h-10 items-center border border-border-strong bg-background/60 px-5 text-[12px] tracking-wider hover:border-accent hover:text-accent">
               LIVE FLOWS
@@ -99,7 +99,7 @@ export default function Overview() {
       </section>
 
       <div className="grid gap-3 lg:grid-cols-3">
-        <Panel code="VER" title="Disclosed vs on-chain" meta={<Link href="/terminal#etf" className="hover:text-foreground">All funds &rarr;</Link>} i={1}>
+        <Panel code="VER" title="Disclosed vs on-chain" meta={<Link href="/etfs#etf" className="hover:text-foreground">All funds &rarr;</Link>} i={1}>
           <table className="w-full text-[12px]">
             <tbody>
               {checked.map((r) => (
@@ -108,6 +108,7 @@ export default function Overview() {
                     <Link href={`/entity/${r.id}`} className="font-semibold text-accent hover:underline">
                       {r.ticker}
                     </Link>
+                    <span className="ml-1.5 text-[11px] text-muted-foreground">{f.shortName(r.name, "etf")}</span>
                   </td>
                   <td className={`${tdNum} text-muted-foreground`}>{f.sol(r.disclosed?.sol)}</td>
                   <td className={tdNum}>
@@ -119,10 +120,10 @@ export default function Overview() {
           </table>
         </Panel>
 
-        <Panel code="MNAV" title="Treasury companies" meta={<Link href="/mnav" className="hover:text-foreground">Stress test &rarr;</Link>} i={2}>
-          <Link href="/mnav" className="block border-b border-border px-3 py-2 text-[12px] hover:bg-accent-soft">
+        <Panel code="MNAV" title="Treasury companies" meta={<Link href="/treasuries" className="hover:text-foreground">Stress test &rarr;</Link>} i={2}>
+          <Link href="/treasuries" className="block border-b border-border px-3 py-2 text-[12px] hover:bg-accent-soft">
             <span className="text-negative tabular-nums">{belowOne}</span>
-            <span className="text-muted-foreground"> of {withMnav.length} BTC, ETH and SOL treasury companies trade below the crypto they hold (mNAV under 1). </span>
+            <span className="text-muted-foreground"> of {withMnav.length} crypto treasury companies trade below the crypto they hold (mNAV under 1). </span>
             <span className="text-accent">Open mNAV Lab</span>
           </Link>
           <table className="w-full text-[12px]">
@@ -146,6 +147,7 @@ export default function Overview() {
                       <Link href={`/entity/${r.id}`} className="font-semibold text-accent hover:underline">
                         {r.ticker}
                       </Link>
+                      <span className="ml-1.5 text-[11px] text-muted-foreground">{f.shortName(r.name)}</span>
                     </td>
                     <td className={tdNum}>{f.sol(r.disclosed?.sol)}</td>
                     <td className={`${tdNum} ${vs === null ? "" : vs >= 0 ? "text-positive" : "text-negative"}`}>{f.pct(vs, { signed: true, decimals: 0 })}</td>
@@ -168,7 +170,8 @@ export default function Overview() {
                   <span className="text-muted-foreground tabular-nums">{b.day.slice(5)}</span>{" "}
                   <Link href={`/entity/${b.id}`} className="font-semibold text-accent hover:underline">
                     {b.ticker}
-                  </Link>
+                  </Link>{" "}
+                  <span className="text-[11px] text-muted-foreground">{f.shortName(b.name)}</span>
                 </span>
                 <span className="flex items-baseline gap-3">
                   <SolChange n={b.holding_net_change} />
