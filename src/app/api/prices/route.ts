@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
+import { TREASURY_COINS as COINS } from "@/lib/mnav";
 
 // Live prices for the mNAV Lab, cached for a minute so the CoinGecko API sees at most one call per minute.
 export const revalidate = 60;
-
-const COINS = ["bitcoin", "ethereum", "solana", "avalanche-2"];
 
 function source(): { url: string; headers: Record<string, string> } {
   const key = process.env.COINGECKO_API_KEY?.trim();

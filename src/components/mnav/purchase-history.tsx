@@ -63,7 +63,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
     <div className={heading ? "border-t border-border" : ""}>
       {heading && <p className="px-3 pt-2 text-[10px] tracking-[0.14em] text-muted-foreground">EVERY {coinLabel(coin)} PURCHASE</p>}
       <p className="px-3 pt-1 font-sans text-[12px]">
-        {buys.length} buys{sells.length ? `, ${sells.length} sells` : ""} since {rows[0][0].slice(0, 4)}. Average cost <span className="text-positive">{f.usd(avg, "detailed")}</span>, now{" "}
+        {buys.length} buy{buys.length === 1 ? "" : "s"}{sells.length ? `, ${sells.length} sell${sells.length === 1 ? "" : "s"}` : ""} since {rows[0][0].slice(0, 4)}. Average cost <span className="text-positive">{f.usd(avg, "detailed")}</span>, now{" "}
         <span className={vsAvg !== null && vsAvg < 0 ? "text-negative" : "text-foreground"}>{f.usd(livePrice, "detailed")}</span>
         {vsAvg !== null && <span className="text-muted-foreground"> ({f.pct(vsAvg, { signed: true, decimals: 0 })})</span>}.
       </p>

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Panel } from "@/components/terminal/panel";
 import type { MnavCompany, MnavData } from "@/lib/data";
 import * as f from "@/lib/format";
-import { COINS, type Prices, type Result, type Scenario, coinLabel, riskLevel, simulate, stressCurve } from "@/lib/mnav";
+import { COINS, OTHERS, type Prices, type Result, type Scenario, coinLabel, riskLevel, simulate, stressCurve } from "@/lib/mnav";
 import { RISK_NOTE, Risk } from "@/components/ui";
 import { CgLogo } from "@/components/cg";
 import { PurchaseHistory } from "./purchase-history";
@@ -30,10 +30,12 @@ const dist = (target: number | null, price: number | null) => (target !== null &
 const tone = (x: number | null, flip = false) => (x === null || x === 0 ? "" : (x > 0) !== flip ? "text-positive" : "text-negative");
 const mnavTone = (m: number | null) => (m === null ? "text-dim" : m < 1 ? "text-negative" : m < 1.5 ? "text-partial" : "text-foreground");
 
+const SLIDERS: string[] = [...COINS, OTHERS];
+
 function readUrl(): { shocks: Record<string, number>; beta: number; coin: string; sel: string | null } {
   const q = new URLSearchParams(window.location.search);
   const shocks: Record<string, number> = {};
-  for (const c of COINS) {
+  for (const c of SLIDERS) {
     const v = Number(q.get(coinLabel(c).toLowerCase()));
     if (Number.isFinite(v) && v !== 0) shocks[c] = Math.max(-90, Math.min(300, v));
   }
@@ -143,7 +145,7 @@ export function MnavLab({ data }: { data: MnavData }) {
   useEffect(() => {
     if (!ready) return; // do not overwrite a shared link before it has been read
     const q = new URLSearchParams();
-    for (const c of COINS) if (shocks[c]) q.set(coinLabel(c).toLowerCase(), String(shocks[c]));
+    for (const c of SLIDERS) if (shocks[c]) q.set(coinLabel(c).toLowerCase(), String(shocks[c]));
     if (beta !== 1) q.set("beta", String(beta));
     if (coin !== "all") q.set("coin", coin);
     if (sel) q.set("sel", sel);
@@ -158,7 +160,7 @@ export function MnavLab({ data }: { data: MnavData }) {
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = all.filter((x) => (coin === "all" || x.r.main === coin) && (!q || x.c.name.toLowerCase().includes(q) || x.c.symbol.toLowerCase().includes(q)));
+    const list = all.filter((x) => (coin === "all" || x.r.main === coin || (coin === OTHERS && !(COINS as readonly string[]).includes(x.r.main))) && (!q || x.c.name.toLowerCase().includes(q) || x.c.symbol.toLowerCase().includes(q)));
     const key = (x: Row): number | string | null => {
       switch (sort.key) {
         case "name":
@@ -204,7 +206,7 @@ export function MnavLab({ data }: { data: MnavData }) {
     };
   }, [rows]);
 
-  const setAll = (v: number) => setShocks(Object.fromEntries(COINS.map((c) => [c, v])));
+  const setAll = (v: number) => setShocks(Object.fromEntries(SLIDERS.map((c) => [c, v])));
   const sortBy = (key: SortKey) => setSort((s) => ({ key, desc: s.key === key ? !s.desc : key !== "name" }));
 
   const exportCsv = useCallback(() => {
@@ -254,14 +256,14 @@ export function MnavLab({ data }: { data: MnavData }) {
                   key={p.label}
                   type="button"
                   onClick={() => setAll(p.v)}
-                  className={`${chip} ${COINS.every((c) => (shocks[c] ?? 0) === p.v) ? "border-accent bg-accent text-accent-foreground" : "border-border-strong text-muted-foreground hover:border-accent hover:text-accent"}`}
+                  className={`${chip} ${SLIDERS.every((c) => (shocks[c] ?? 0) === p.v) ? "border-accent bg-accent text-accent-foreground" : "border-border-strong text-muted-foreground hover:border-accent hover:text-accent"}`}
                 >
                   {p.label} {p.v > 0 ? `+${p.v}` : p.v}%
                 </button>
               ))}
             </div>
             <div className="mt-3 space-y-2">
-              {COINS.map((c) => {
+              {SLIDERS.map((c) => {
                 const v = shocks[c] ?? 0;
                 const p = live[c];
                 return (
@@ -279,7 +281,7 @@ export function MnavLab({ data }: { data: MnavData }) {
                     />
                     <span className="text-right tabular-nums">
                       <span className={tone(v)}>{v > 0 ? `+${v}` : v}%</span>
-                      <span className="ml-2 text-muted-foreground">{f.usd(p ? p * (1 + v / 100) : null, "detailed")}</span>
+                      <span className="ml-2 text-muted-foreground">{c === OTHERS ? "AVAX, BNB, HYPE..." : f.usd(p ? p * (1 + v / 100) : null, "detailed")}</span>
                     </span>
                   </label>
                 );
@@ -336,7 +338,7 @@ export function MnavLab({ data }: { data: MnavData }) {
         i={1}
       >
         <div className="flex flex-wrap items-center gap-1.5 border-b border-border px-3 py-2">
-          {["all", ...COINS].map((c) => (
+          {["all", ...SLIDERS].map((c) => (
             <button
               key={c}
               type="button"

@@ -1,0 +1,23 @@
+// Every coin CoinGecko lists public treasury companies for (checked 3 Dec 2026). Keep in step with TICKER in src/lib/mnav.ts.
+export const TREASURY_COINS = [
+  "bitcoin",
+  "ethereum",
+  "solana",
+  "avalanche-2",
+  "binancecoin",
+  "hyperliquid",
+  "ripple",
+  "dogecoin",
+  "sui",
+  "litecoin",
+  "tron",
+  "worldcoin-wld",
+  "rain",
+  "the-open-network",
+  "bittensor",
+  "ethena",
+  "chainlink",
+  "near",
+  "pump-fun",
+  "zcash",
+] as const;

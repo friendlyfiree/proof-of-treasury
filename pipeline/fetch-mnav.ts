@@ -1,10 +1,10 @@
-// Treasury companies holding BTC, ETH, SOL or AVAX, with mNAV, cost and holdings, for the mNAV Lab.
+// Treasury companies holding any coin CoinGecko tracks treasuries for (BTC, ETH, SOL, AVAX, BNB, HYPE, ...), with mNAV, cost and holdings, for the mNAV Lab.
 // Writes data/coingecko/mnav.json. Keeps the previous file if the list endpoints fail.
 import { ATTRIBUTION, cg } from "./lib/coingecko.ts";
 import { readJson, writeJson } from "./lib/io.ts";
+import { TREASURY_COINS as COINS } from "./lib/coins.ts";
 
 const OUT = "data/coingecko/mnav.json";
-export const COINS = ["bitcoin", "ethereum", "solana", "avalanche-2"] as const;
 
 type ListCompany = { name: string; symbol: string; country: string; total_holdings: number };
 type EntityRef = { id: string; symbol: string; name: string; country: string };
