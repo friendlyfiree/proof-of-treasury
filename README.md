@@ -2,11 +2,11 @@
 
 SOL ETFs, ETPs and treasury companies say how much SOL they hold. Proof of Treasury shows how much of it sits at addresses anyone can check on Solana, with every figure linked to its source.
 
-On 3 Dec 2026, **10 of 13 SOL ETFs and ETPs hold what they report** (98% or more found on-chain). The other three are not fully attributed yet, which is not a finding about the funds.
+On 4 Dec 2026, **12 of 13 SOL ETFs and ETPs hold what they report** (98% or more found on-chain). The other one is not fully attributed yet, which is not a finding about the fund.
 
 Live site: https://proof-of-treasury.vercel.app
 
-![Home: the SOL fund receipt, 10 of 13 funds verified on Solana](docs/screenshots/home.png)
+![Home: the SOL fund receipt, 12 of 13 funds verified on Solana](docs/screenshots/home.png)
 
 ## What it shows
 
@@ -63,7 +63,7 @@ Through Helius RPC on mainnet:
 
 - `getMultipleAccounts` classifies every attributed address (wallet, stake account, token account).
 - `getProgramAccounts` on the Stake program, filtered by withdraw authority, finds the stake accounts each wallet controls, with their validator and state.
-- `getTokenAccountsByOwner` finds liquid staking token balances.
+- `getTokenAccountsByOwner` finds liquid staking token balances. A token whose market is too thin to price, such as Forward Industries' fwdSOL, is valued from its SPL stake pool account instead: SOL in the pool over tokens issued.
 - `getSignaturesForAddress` and `getTransaction` (jsonParsed) on every attributed address and stake account, read incrementally, give each fund's flows: its own accounts' SOL balance changes per transaction, netted so moves between its own accounts cancel out, plus Stake program `delegate`, `deactivate`, `initialize` and `split`.
 - `getSignaturesForAddress` every few seconds on the most recently active fund addresses (`/api/live`) feeds the transfers on the home page as they land.
 - `getVoteAccounts` and the validator info published through the Config program give each validator's name, stake and commission. A validator that publishes no name is described from what is known: a fund's dedicated validator when most of its stake comes from one fund, else its vote address.
