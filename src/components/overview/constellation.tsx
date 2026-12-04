@@ -136,7 +136,7 @@ export function Constellation({ data }: { data: Data }) {
         ctx.fillStyle = muted;
         ctx.fillRect(n.x - n.r / 2, n.y - n.r / 2, n.r, n.r);
         if (i < 9 || i === vals.length - 1) {
-          const name = data.validators[i].name.toUpperCase();
+          const name = data.validators[i].name; // base58 is case-sensitive: never change case
           ctx.globalAlpha = 0.9;
           ctx.textAlign = n.x < w / 2 ? "right" : "left";
           ctx.fillText(name.length > 18 ? `${name.slice(0, 17)}.` : name, n.x + (n.x < w / 2 ? -8 : 8), n.y + 3);

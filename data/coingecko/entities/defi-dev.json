@@ -9,7 +9,7 @@
     "transactions": "/public_treasury/defi-dev/transaction_history?coin_ids=solana",
     "holding_chart": "/public_treasury/defi-dev/solana/holding_chart?days=max"
   },
-  "fetched_at": "2026-12-03T07:12:34.947Z",
+  "fetched_at": "2026-12-04T04:44:36.613Z",
   "profile": {
     "name": "DeFi Development Corp.",
     "id": "defi-dev",
@@ -19,10 +19,10 @@
     "figi": "BBG01B2HGF49",
     "website_url": "https://defidevcorp.com/",
     "twitter_screen_name": "defidevcorp",
-    "total_treasury_value_usd": 174086380.82779452,
+    "total_treasury_value_usd": 176047123.9087735,
     "unrealized_pnl": null,
-    "m_nav": 0.78,
-    "total_asset_value_per_share_usd": 5.336799085364611,
+    "m_nav": 0.77,
+    "total_asset_value_per_share_usd": 5.396907704036824,
     "holdings": [
       {
         "coin_id": "solana",
@@ -30,7 +30,7 @@
         "percentage_of_total_supply": 0.439,
         "amount_per_share": 0.07973476639284999,
         "entity_value_usd_percentage": 100,
-        "current_value_usd": 174086380.82779452,
+        "current_value_usd": 176047123.9087735,
         "total_entry_value_usd": null,
         "average_entry_value_usd": null,
         "unrealized_pnl": null
@@ -335,8 +335,9 @@
       "holding_balance": 2095748,
       "average_entry_value_usd": 106.78,
       "day": "2025-09-17",
-      "value_usd": 6700000,
-      "value_usd_source": "coingecko_transaction_history"
+      "value_usd": 14865450.868381506,
+      "value_usd_source": "computed_sol_daily_price_cg_off",
+      "coingecko_value_usd": 6700000
     },
     {
       "date": 1760572800000,

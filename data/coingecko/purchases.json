@@ -12,10 +12,11 @@
     "balance_after",
     "value_usd",
     "price_usd",
-    "value_source (cg: CoinGecko, price: amount x that day's price)",
-    "source_url"
+    "value_source (cg: CoinGecko, price: amount x that day's price, fixed: CoinGecko value implied a price over 2x off the day's price, replaced)",
+    "source_url",
+    "coingecko_value_usd (fixed rows only)"
   ],
-  "fetched_at": "2026-12-03T11:51:06.273Z",
+  "fetched_at": "2026-12-04T04:44:27.254Z",
   "companies": {
     "strategy": [
       [
@@ -2910,10 +2911,11 @@
         "buy",
         5075,
         40177,
-        78588.71,
-        15.485460098522168,
-        "cg",
-        "https://metaplanet.jp/disclosure/en/20260402T160721Z-_4_2_2026__-_Notice_of_Additional_Purchase_of_Bitcoin___2_.pdf"
+        344896366.8798457,
+        67959.87524726024,
+        "fixed",
+        "https://metaplanet.jp/disclosure/en/20260402T160721Z-_4_2_2026__-_Notice_of_Additional_Purchase_of_Bitcoin___2_.pdf",
+        78588.71
       ],
       [
         "2026-07-02",
@@ -3499,10 +3501,11 @@
         "buy",
         17600000,
         17600000,
-        129500000,
-        7.357954545454546,
-        "cg",
-        "https://www.prnewswire.com/news-releases/hyperliquid-strategies-inc-reports-financial-results-for-the-quarter-ended-december-31-2025-302684282.html"
+        507636386.2721476,
+        28.84297649273566,
+        "fixed",
+        "https://www.prnewswire.com/news-releases/hyperliquid-strategies-inc-reports-financial-results-for-the-quarter-ended-december-31-2025-302684282.html",
+        129500000
       ],
       [
         "2026-08-27",
@@ -3527,283 +3530,6 @@
         117446.14053106937,
         "price",
         "https://www.coindesk.com/business/2025/07/17/adam-backs-bitcoin-treasury-firm-to-go-public-with-30k-btc-and-15b-in-buying-power"
-      ]
-    ],
-    "galaxy-digital-holdings-ltd": [
-      [
-        "2022-09-14",
-        "bitcoin",
-        "buy",
-        4000,
-        4000,
-        80711002.95715387,
-        20177.75073928847,
-        "price",
-        null
-      ],
-      [
-        "2024-08-19",
-        "bitcoin",
-        "sell",
-        -850,
-        3150,
-        49667560.24004952,
-        58432.42381182296,
-        "price",
-        "https://www.thecoinrepublic.com/2024/08/19/mike-novogratzs-galaxy-digital-acquires-400-btc-as-prices-drop/"
-      ],
-      [
-        "2024-12-31",
-        "bitcoin",
-        "buy",
-        10554,
-        13704,
-        1335194000,
-        126510.70684100816,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/1859392/000110465925033095/tm253442-1_424b3.htm"
-      ],
-      [
-        "2025-03-31",
-        "bitcoin",
-        "sell",
-        -874,
-        12830,
-        245229000,
-        280582.37986270024,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/1859392/000185939225000005/glxy-20250331.htm"
-      ],
-      [
-        "2025-07-30",
-        "bitcoin",
-        "sell",
-        -9680,
-        3150,
-        1140600169.5775926,
-        117830.59603074304,
-        "price",
-        "https://ownbetf.com/"
-      ],
-      [
-        "2025-08-05",
-        "bitcoin",
-        "buy",
-        13952,
-        17102,
-        1605661089.4053032,
-        115084.65377044892,
-        "price",
-        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/379a5701-72b8-4ee3-8ba7-724e70fc5564.html#"
-      ],
-      [
-        "2025-08-05",
-        "ethereum",
-        "buy",
-        90521,
-        90521,
-        219824000,
-        2428.430971818694,
-        "cg",
-        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/379a5701-72b8-4ee3-8ba7-724e70fc5564.html#"
-      ],
-      [
-        "2025-08-05",
-        "solana",
-        "buy",
-        1098828,
-        1098828,
-        165717000,
-        150.8125020476362,
-        "cg",
-        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/379a5701-72b8-4ee3-8ba7-724e70fc5564.html#"
-      ],
-      [
-        "2025-08-05",
-        "hyperliquid",
-        "buy",
-        2334213,
-        2334213,
-        51367000,
-        22.006132259566716,
-        "cg",
-        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/379a5701-72b8-4ee3-8ba7-724e70fc5564.html#"
-      ],
-      [
-        "2025-09-30",
-        "bitcoin",
-        "buy",
-        1298,
-        18400,
-        273421000,
-        210647.91987673345,
-        "cg",
-        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf"
-      ],
-      [
-        "2025-09-30",
-        "ethereum",
-        "sell",
-        -61321,
-        29200,
-        102621000,
-        1673.5049982876992,
-        "cg",
-        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf"
-      ],
-      [
-        "2025-09-30",
-        "solana",
-        "sell",
-        -439621,
-        659207,
-        28662000,
-        65.19706747402877,
-        "cg",
-        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf"
-      ],
-      [
-        "2025-09-30",
-        "hyperliquid",
-        "sell",
-        -27574,
-        2306639,
-        17654000,
-        640.2408065569015,
-        "cg",
-        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf"
-      ],
-      [
-        "2025-12-31",
-        "bitcoin",
-        "buy",
-        7323,
-        25723,
-        195371000,
-        26679.093267786426,
-        "cg",
-        "https://investor.galaxy.com/static-files/c50e544d-81dd-4d8b-93e7-3e408b9bbbc7"
-      ],
-      [
-        "2025-12-31",
-        "ethereum",
-        "buy",
-        31937,
-        61137,
-        63743000,
-        1995.8981745311082,
-        "cg",
-        "https://investor.galaxy.com/static-files/c50e544d-81dd-4d8b-93e7-3e408b9bbbc7"
-      ],
-      [
-        "2025-12-31",
-        "solana",
-        "buy",
-        116082,
-        775289,
-        14490117.405300401,
-        124.82656574921522,
-        "price",
-        "https://investor.galaxy.com/static-files/c50e544d-81dd-4d8b-93e7-3e408b9bbbc7"
-      ],
-      [
-        "2025-12-31",
-        "hyperliquid",
-        "sell",
-        -2306639,
-        0,
-        59841743.04299923,
-        25.94326335547055,
-        "price",
-        "https://investor.galaxy.com/static-files/c50e544d-81dd-4d8b-93e7-3e408b9bbbc7"
-      ],
-      [
-        "2026-03-31",
-        "bitcoin",
-        "sell",
-        -7343,
-        18380,
-        489714006.4619939,
-        66691.27147786925,
-        "price",
-        "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b"
-      ],
-      [
-        "2026-03-31",
-        "ethereum",
-        "buy",
-        108352,
-        169489,
-        219306035.04093847,
-        2024.0146470848574,
-        "price",
-        "https://investor.galaxy.com/static-files/b7ffbebc-97a9-45a6-98f6-22c174683d55"
-      ],
-      [
-        "2026-03-31",
-        "solana",
-        "sell",
-        -189096,
-        586193,
-        15590232.634337373,
-        82.4461259589699,
-        "price",
-        "https://investor.galaxy.com/static-files/b7ffbebc-97a9-45a6-98f6-22c174683d55"
-      ],
-      [
-        "2026-03-31",
-        "hyperliquid",
-        "buy",
-        2226328,
-        2226328,
-        72830000,
-        32.71305935154209,
-        "cg",
-        "https://investor.galaxy.com/static-files/b7ffbebc-97a9-45a6-98f6-22c174683d55"
-      ],
-      [
-        "2026-06-30",
-        "bitcoin",
-        "buy",
-        2704,
-        21084,
-        162651977.98059946,
-        60152.35872063589,
-        "price",
-        "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b"
-      ],
-      [
-        "2026-06-30",
-        "ethereum",
-        "sell",
-        -71725,
-        97764,
-        115459403.7851644,
-        1609.751185572177,
-        "price",
-        "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b"
-      ],
-      [
-        "2026-06-30",
-        "solana",
-        "buy",
-        174642,
-        760835,
-        13100769.086818483,
-        75.01499688974292,
-        "price",
-        "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b"
-      ],
-      [
-        "2026-06-30",
-        "hyperliquid",
-        "sell",
-        -1013801,
-        1212527,
-        67718522.43573356,
-        66.79666170750824,
-        "price",
-        "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b"
       ]
     ],
     "sharplink": [
@@ -4037,6 +3763,288 @@
         1908.9407340990383,
         "price",
         "https://s3.amazonaws.com/b2icontent.irpass.cc/2597/rl168813.pdf"
+      ]
+    ],
+    "galaxy-digital-holdings-ltd": [
+      [
+        "2022-09-14",
+        "bitcoin",
+        "buy",
+        4000,
+        4000,
+        80711002.95715387,
+        20177.75073928847,
+        "price",
+        null
+      ],
+      [
+        "2024-08-19",
+        "bitcoin",
+        "sell",
+        -850,
+        3150,
+        49667560.24004952,
+        58432.42381182296,
+        "price",
+        "https://www.thecoinrepublic.com/2024/08/19/mike-novogratzs-galaxy-digital-acquires-400-btc-as-prices-drop/"
+      ],
+      [
+        "2024-12-31",
+        "bitcoin",
+        "buy",
+        10554,
+        13704,
+        1335194000,
+        126510.70684100816,
+        "cg",
+        "https://www.sec.gov/Archives/edgar/data/1859392/000110465925033095/tm253442-1_424b3.htm"
+      ],
+      [
+        "2025-03-31",
+        "bitcoin",
+        "sell",
+        -874,
+        12830,
+        71978434.526511,
+        82355.18824543593,
+        "fixed",
+        "https://www.sec.gov/Archives/edgar/data/1859392/000185939225000005/glxy-20250331.htm",
+        245229000
+      ],
+      [
+        "2025-07-30",
+        "bitcoin",
+        "sell",
+        -9680,
+        3150,
+        1140600169.5775926,
+        117830.59603074304,
+        "price",
+        "https://ownbetf.com/"
+      ],
+      [
+        "2025-08-05",
+        "bitcoin",
+        "buy",
+        13952,
+        17102,
+        1605661089.4053032,
+        115084.65377044892,
+        "price",
+        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/379a5701-72b8-4ee3-8ba7-724e70fc5564.html#"
+      ],
+      [
+        "2025-08-05",
+        "ethereum",
+        "buy",
+        90521,
+        90521,
+        219824000,
+        2428.430971818694,
+        "cg",
+        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/379a5701-72b8-4ee3-8ba7-724e70fc5564.html#"
+      ],
+      [
+        "2025-08-05",
+        "solana",
+        "buy",
+        1098828,
+        1098828,
+        165717000,
+        150.8125020476362,
+        "cg",
+        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/379a5701-72b8-4ee3-8ba7-724e70fc5564.html#"
+      ],
+      [
+        "2025-08-05",
+        "hyperliquid",
+        "buy",
+        2334213,
+        2334213,
+        51367000,
+        22.006132259566716,
+        "cg",
+        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/379a5701-72b8-4ee3-8ba7-724e70fc5564.html#"
+      ],
+      [
+        "2025-09-30",
+        "bitcoin",
+        "buy",
+        1298,
+        18400,
+        273421000,
+        210647.91987673345,
+        "cg",
+        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf"
+      ],
+      [
+        "2025-09-30",
+        "ethereum",
+        "sell",
+        -61321,
+        29200,
+        258437251.3289623,
+        4214.498317525192,
+        "fixed",
+        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf",
+        102621000
+      ],
+      [
+        "2025-09-30",
+        "solana",
+        "sell",
+        -439621,
+        659207,
+        93605729.6205084,
+        212.92369932398225,
+        "fixed",
+        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf",
+        28662000
+      ],
+      [
+        "2025-09-30",
+        "hyperliquid",
+        "sell",
+        -27574,
+        2306639,
+        1274241.5712645429,
+        46.21170563808453,
+        "fixed",
+        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf",
+        17654000
+      ],
+      [
+        "2025-12-31",
+        "bitcoin",
+        "buy",
+        7323,
+        25723,
+        647087537.936713,
+        88363.72223633934,
+        "fixed",
+        "https://investor.galaxy.com/static-files/c50e544d-81dd-4d8b-93e7-3e408b9bbbc7",
+        195371000
+      ],
+      [
+        "2025-12-31",
+        "ethereum",
+        "buy",
+        31937,
+        61137,
+        63743000,
+        1995.8981745311082,
+        "cg",
+        "https://investor.galaxy.com/static-files/c50e544d-81dd-4d8b-93e7-3e408b9bbbc7"
+      ],
+      [
+        "2025-12-31",
+        "solana",
+        "buy",
+        116082,
+        775289,
+        14490117.405300401,
+        124.82656574921522,
+        "price",
+        "https://investor.galaxy.com/static-files/c50e544d-81dd-4d8b-93e7-3e408b9bbbc7"
+      ],
+      [
+        "2025-12-31",
+        "hyperliquid",
+        "sell",
+        -2306639,
+        0,
+        59841743.04299923,
+        25.94326335547055,
+        "price",
+        "https://investor.galaxy.com/static-files/c50e544d-81dd-4d8b-93e7-3e408b9bbbc7"
+      ],
+      [
+        "2026-03-31",
+        "bitcoin",
+        "sell",
+        -7343,
+        18380,
+        489714006.4619939,
+        66691.27147786925,
+        "price",
+        "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b"
+      ],
+      [
+        "2026-03-31",
+        "ethereum",
+        "buy",
+        108352,
+        169489,
+        219306035.04093847,
+        2024.0146470848574,
+        "price",
+        "https://investor.galaxy.com/static-files/b7ffbebc-97a9-45a6-98f6-22c174683d55"
+      ],
+      [
+        "2026-03-31",
+        "solana",
+        "sell",
+        -189096,
+        586193,
+        15590232.634337373,
+        82.4461259589699,
+        "price",
+        "https://investor.galaxy.com/static-files/b7ffbebc-97a9-45a6-98f6-22c174683d55"
+      ],
+      [
+        "2026-03-31",
+        "hyperliquid",
+        "buy",
+        2226328,
+        2226328,
+        72830000,
+        32.71305935154209,
+        "cg",
+        "https://investor.galaxy.com/static-files/b7ffbebc-97a9-45a6-98f6-22c174683d55"
+      ],
+      [
+        "2026-06-30",
+        "bitcoin",
+        "buy",
+        2704,
+        21084,
+        162651977.98059946,
+        60152.35872063589,
+        "price",
+        "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b"
+      ],
+      [
+        "2026-06-30",
+        "ethereum",
+        "sell",
+        -71725,
+        97764,
+        115459403.7851644,
+        1609.751185572177,
+        "price",
+        "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b"
+      ],
+      [
+        "2026-06-30",
+        "solana",
+        "buy",
+        174642,
+        760835,
+        13100769.086818483,
+        75.01499688974292,
+        "price",
+        "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b"
+      ],
+      [
+        "2026-06-30",
+        "hyperliquid",
+        "sell",
+        -1013801,
+        1212527,
+        67718522.43573356,
+        66.79666170750824,
+        "price",
+        "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b"
       ]
     ],
     "bullish": [
@@ -4345,10 +4353,11 @@
         "sell",
         -982,
         150193,
-        8141000,
-        8290.224032586559,
-        "cg",
-        "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001679788/000167978826000054/coin-20260331.htm#fact-identifier-663"
+        1987582.38343733,
+        2024.0146470848574,
+        "fixed",
+        "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001679788/000167978826000054/coin-20260331.htm#fact-identifier-663",
+        8141000
       ],
       [
         "2026-06-30",
@@ -4545,10 +4554,11 @@
         "buy",
         74,
         11466,
-        189087000,
-        2555229.7297297297,
-        "cg",
-        "https://ir.mara.com/sec-filings/all-sec-filings/content/0001493152-23-016184/0001493152-23-016184.pdf"
+        2076027.6395444323,
+        28054.42756141125,
+        "fixed",
+        "https://ir.mara.com/sec-filings/all-sec-filings/content/0001493152-23-016184/0001493152-23-016184.pdf",
+        189087000
       ],
       [
         "2023-05-01",
@@ -5141,10 +5151,11 @@
         "buy",
         18712,
         18712,
-        661000000,
-        35324.92518170158,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+        1733971293.8566878,
+        92666.27265159725,
+        "fixed",
+        "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
+        661000000
       ]
     ],
     "the-ether-machine": [
@@ -6018,10 +6029,11 @@
         "buy",
         1789,
         11509,
-        48500000,
-        27110.117384013414,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm"
+        165779961.77370748,
+        92666.27265159725,
+        "fixed",
+        "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
+        48500000
       ]
     ],
     "forward-industries": [
@@ -6042,10 +6054,11 @@
         "buy",
         49599.06,
         6871599.06,
-        3448143.2,
-        69.52033365148453,
-        "cg",
-        "https://otp.tools.investis.com/clients/us/forward_industries1/usn/usnews-story.aspx?cid=565&newsid=102731"
+        10048025.540469777,
+        202.58499940260515,
+        "fixed",
+        "https://otp.tools.investis.com/clients/us/forward_industries1/usn/usnews-story.aspx?cid=565&newsid=102731",
+        3448143.2
       ],
       [
         "2025-11-16",
@@ -6222,10 +6235,11 @@
         "buy",
         152,
         8363,
-        21100000,
-        138815.7894736842,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/1512673/000162828024046294/sq-20240930.htm"
+        9971651.235955454,
+        65602.96865760167,
+        "fixed",
+        "https://www.sec.gov/Archives/edgar/data/1512673/000162828024046294/sq-20240930.htm",
+        21100000
       ],
       [
         "2024-12-31",
@@ -6461,19 +6475,6 @@
         "https://www.abtc.com/news-and-insights/american-bitcoin-reports-third-quarter-2026-results"
       ]
     ],
-    "gd-culture-group": [
-      [
-        "2025-09-16",
-        "bitcoin",
-        "buy",
-        7500,
-        7500,
-        841504760,
-        112200.63466666666,
-        "cg",
-        "https://gdculture.gcs-web.com/news-releases/news-release-details/gd-culture-enters-share-exchange-agreement-acquire-pallas"
-      ]
-    ],
     "evernorth-holdings": [
       [
         "2025-10-20",
@@ -6498,6 +6499,19 @@
         "https://www.prnewswire.com/news-releases/evernorth-acquires-additional-214m-in-xrp-bringing-total-xrp-purchased-and-committed-to-over-473-276-430--302603558.html"
       ]
     ],
+    "gd-culture-group": [
+      [
+        "2025-09-16",
+        "bitcoin",
+        "buy",
+        7500,
+        7500,
+        841504760,
+        112200.63466666666,
+        "cg",
+        "https://gdculture.gcs-web.com/news-releases/news-release-details/gd-culture-enters-share-exchange-agreement-acquire-pallas"
+      ]
+    ],
     "stablecoinx-inc": [
       [
         "2026-06-25",
@@ -6518,10 +6532,11 @@
         "buy",
         4002,
         4002,
-        106478000,
-        26606.196901549225,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/2055592/000110465925079323/tm255912-12_drsa.htm"
+        433766106.9150878,
+        108387.33306224084,
+        "fixed",
+        "https://www.sec.gov/Archives/edgar/data/2055592/000110465925079323/tm255912-12_drsa.htm",
+        106478000
       ],
       [
         "2025-06-30",
@@ -6551,10 +6566,11 @@
         "buy",
         690,
         11134,
-        21707000,
-        31459.420289855072,
-        "cg",
-        "https://investors.gemini.com/node/7166/html"
+        2469373.591073889,
+        3578.8023059041866,
+        "fixed",
+        "https://investors.gemini.com/node/7166/html",
+        21707000
       ],
       [
         "2025-12-31",
@@ -6893,63 +6909,6 @@
         "https://nakamoto.com/updates/nakamoto-strengthens-capital-structure-through-debt-reduction-refinancing-and-share-repurchase-authorization"
       ]
     ],
-    "bitgo-holdings": [
-      [
-        "2023-12-31",
-        "bitcoin",
-        "buy",
-        1922,
-        1922,
-        48400000,
-        25182.10197710718,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/1740604/000174060426000020/btgo-form10xk.htm"
-      ],
-      [
-        "2024-12-31",
-        "bitcoin",
-        "buy",
-        423,
-        2345,
-        26670000,
-        63049.645390070924,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/1740604/000174060426000020/btgo-form10xk.htm"
-      ],
-      [
-        "2025-12-31",
-        "bitcoin",
-        "sell",
-        -672,
-        1673,
-        59380421.34282003,
-        88363.72223633934,
-        "price",
-        "https://www.sec.gov/Archives/edgar/data/1740604/000174060426000020/btgo-form10xk.htm"
-      ],
-      [
-        "2026-03-31",
-        "bitcoin",
-        "buy",
-        2181,
-        3854,
-        145453663.09323284,
-        66691.27147786925,
-        "price",
-        "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001740604/000174060426000031/btgo-20260331.htm"
-      ],
-      [
-        "2026-03-31",
-        "solana",
-        "buy",
-        318375,
-        318375,
-        34833000,
-        109.40871613663133,
-        "cg",
-        "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001740604/000174060426000031/btgo-20260331.htm"
-      ]
-    ],
     "boyaa-interactive-international-limited": [
       [
         "2024-01-26",
@@ -7027,6 +6986,63 @@
         115876.04819277108,
         "cg",
         "https://www.boyaa.com.hk/attachment/2025091800320.pdf"
+      ]
+    ],
+    "bitgo-holdings": [
+      [
+        "2023-12-31",
+        "bitcoin",
+        "buy",
+        1922,
+        1922,
+        48400000,
+        25182.10197710718,
+        "cg",
+        "https://www.sec.gov/Archives/edgar/data/1740604/000174060426000020/btgo-form10xk.htm"
+      ],
+      [
+        "2024-12-31",
+        "bitcoin",
+        "buy",
+        423,
+        2345,
+        26670000,
+        63049.645390070924,
+        "cg",
+        "https://www.sec.gov/Archives/edgar/data/1740604/000174060426000020/btgo-form10xk.htm"
+      ],
+      [
+        "2025-12-31",
+        "bitcoin",
+        "sell",
+        -672,
+        1673,
+        59380421.34282003,
+        88363.72223633934,
+        "price",
+        "https://www.sec.gov/Archives/edgar/data/1740604/000174060426000020/btgo-form10xk.htm"
+      ],
+      [
+        "2026-03-31",
+        "bitcoin",
+        "buy",
+        2181,
+        3854,
+        145453663.09323284,
+        66691.27147786925,
+        "price",
+        "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001740604/000174060426000031/btgo-20260331.htm"
+      ],
+      [
+        "2026-03-31",
+        "solana",
+        "buy",
+        318375,
+        318375,
+        34833000,
+        109.40871613663133,
+        "cg",
+        "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001740604/000174060426000031/btgo-20260331.htm"
       ]
     ],
     "oranjebtc": [
@@ -7282,52 +7298,6 @@
         64138.385,
         "cg",
         "https://api.mziq.com/mzfilemanager/v2/d/1c906e2c-8d06-4a32-a1a8-a240167c77f2/0b38861e-1ca0-4713-80e1-68af007348a5?origin=2"
-      ]
-    ],
-    "cypherpunk-technologies": [
-      [
-        "2025-11-12",
-        "zcash",
-        "buy",
-        203775.27,
-        203775.27,
-        50000338,
-        245.37000000049076,
-        "cg",
-        "https://www.prnewswire.com/in/news-releases/leap-therapeutics-rebrands-as-cypherpunk-expands-leadership-team-to-drive-new-zcash-treasury-strategy-302612543.html"
-      ],
-      [
-        "2025-11-18",
-        "zcash",
-        "buy",
-        29869.29,
-        233644.56,
-        18000130.23,
-        602.6299999096061,
-        "cg",
-        "https://leaptherapeutics.gcs-web.com/news-releases/news-release-details/cypherpunk-purchases-additional-18-million-zec-bringing-total"
-      ],
-      [
-        "2025-12-30",
-        "zcash",
-        "buy",
-        56418.09,
-        290062.67,
-        29000026.62,
-        514.0199999680954,
-        "cg",
-        "https://investors.leaptx.com/news-releases/news-release-details/cypherpunk-accelerates-zcash-accumulation-increases-treasury"
-      ],
-      [
-        "2026-03-12",
-        "zcash",
-        "buy",
-        4680.43,
-        294743.1,
-        2001402.38,
-        427.61079217080476,
-        "cg",
-        "https://investors.leaptx.com/news-releases/news-release-details/cypherpunk-reports-full-year-2025-financial-results"
       ]
     ],
     "bit-digital": [
@@ -7717,6 +7687,121 @@
         "https://bit-digital.com/press-releases/bit-digital-inc-reduces-secured-borrowings-from-galaxy-through-partial-sale-of-eth-holdings/"
       ]
     ],
+    "cypherpunk-technologies": [
+      [
+        "2025-11-12",
+        "zcash",
+        "buy",
+        203775.27,
+        203775.27,
+        50000338,
+        245.37000000049076,
+        "cg",
+        "https://www.prnewswire.com/in/news-releases/leap-therapeutics-rebrands-as-cypherpunk-expands-leadership-team-to-drive-new-zcash-treasury-strategy-302612543.html"
+      ],
+      [
+        "2025-11-18",
+        "zcash",
+        "buy",
+        29869.29,
+        233644.56,
+        18000130.23,
+        602.6299999096061,
+        "cg",
+        "https://leaptherapeutics.gcs-web.com/news-releases/news-release-details/cypherpunk-purchases-additional-18-million-zec-bringing-total"
+      ],
+      [
+        "2025-12-30",
+        "zcash",
+        "buy",
+        56418.09,
+        290062.67,
+        29000026.62,
+        514.0199999680954,
+        "cg",
+        "https://investors.leaptx.com/news-releases/news-release-details/cypherpunk-accelerates-zcash-accumulation-increases-treasury"
+      ],
+      [
+        "2026-03-12",
+        "zcash",
+        "buy",
+        4680.43,
+        294743.1,
+        995343.1426088858,
+        212.66061934670228,
+        "fixed",
+        "https://investors.leaptx.com/news-releases/news-release-details/cypherpunk-reports-full-year-2025-financial-results",
+        2001402.38
+      ]
+    ],
+    "tron-inc": [
+      [
+        "2025-06-30",
+        "tron",
+        "buy",
+        365096845,
+        365096845,
+        100000000,
+        0.2738999292091938,
+        "cg",
+        "https://srmentertainment.com/srm-completes-100000000-tron-treasury-launch/"
+      ],
+      [
+        "2025-09-02",
+        "tron",
+        "buy",
+        312500100,
+        677596945,
+        110000000,
+        0.35199988736003607,
+        "cg",
+        "https://srmentertainment.com/tron-inc-expands-trx-treasury-with-110000000-new-investment-from-largest-shareholder/"
+      ],
+      [
+        "2026-02-05",
+        "tron",
+        "buy",
+        2391161,
+        679988106,
+        698132.53,
+        0.2919638326319307,
+        "cg",
+        "https://x.com/TRON_INC/status/2019236408993673298"
+      ],
+      [
+        "2026-02-28",
+        "tron",
+        "buy",
+        4086840,
+        684074946,
+        1144315.2,
+        0.27999999999999997,
+        "cg",
+        "https://x.com/TRON_INC/status/2027554906404753565"
+      ],
+      [
+        "2026-03-31",
+        "tron",
+        "buy",
+        5118726,
+        689193672,
+        1540736.53,
+        0.30100000078144445,
+        "cg",
+        "https://x.com/TRON_INC/status/2038808729735643543?s=20"
+      ],
+      [
+        "2026-04-13",
+        "tron",
+        "buy",
+        2043057,
+        691236729,
+        647649.07,
+        0.3170000004894626,
+        "cg",
+        "https://x.com/TRON_INC/status/2043507834395263305?s=20"
+      ]
+    ],
     "bitcoin-group-se": [
       [
         "2021-12-31",
@@ -7724,10 +7809,11 @@
         "buy",
         3768,
         3768,
-        14100741,
-        3742.234872611465,
-        "cg",
-        "https://bitcoingroup.com/images/PDF/FB_2021/BitcoinGroup_GB2021_EN.pdf"
+        177868063.2635683,
+        47204.90001687057,
+        "fixed",
+        "https://bitcoingroup.com/images/PDF/FB_2021/BitcoinGroup_GB2021_EN.pdf",
+        14100741
       ],
       [
         "2022-06-30",
@@ -7750,6 +7836,31 @@
         96454.446021495,
         "price",
         "https://x.com/HODL15Capital/status/1888751095318552896"
+      ]
+    ],
+    "ton-strategy-co": [
+      [
+        "2025-08-21",
+        "the-open-network",
+        "buy",
+        217500000,
+        217500000,
+        713000000,
+        3.27816091954023,
+        "cg",
+        "https://ir.tonstrat.com/news-events/press-releases/detail/270/verb-technology-announces-780-million-in-treasury-assets"
+      ],
+      [
+        "2025-12-31",
+        "the-open-network",
+        "buy",
+        2209826,
+        219709826,
+        3587455.943385576,
+        1.6234110483746576,
+        "fixed",
+        "https://www.tonstrat.com/ton-strategy-company-reports-full-year-2025-financial-results/",
+        17740000
       ]
     ],
     "the-blockchain-group": [
@@ -8128,98 +8239,6 @@
         "https://cptlb.com/wp-content/uploads/2026/11/BvW0VbfscV/20261110-Capital-B-CP-10-novembre-2026-EN-FINAL.pdf"
       ]
     ],
-    "tron-inc": [
-      [
-        "2025-06-30",
-        "tron",
-        "buy",
-        365096845,
-        365096845,
-        100000000,
-        0.2738999292091938,
-        "cg",
-        "https://srmentertainment.com/srm-completes-100000000-tron-treasury-launch/"
-      ],
-      [
-        "2025-09-02",
-        "tron",
-        "buy",
-        312500100,
-        677596945,
-        110000000,
-        0.35199988736003607,
-        "cg",
-        "https://srmentertainment.com/tron-inc-expands-trx-treasury-with-110000000-new-investment-from-largest-shareholder/"
-      ],
-      [
-        "2026-02-05",
-        "tron",
-        "buy",
-        2391161,
-        679988106,
-        698132.53,
-        0.2919638326319307,
-        "cg",
-        "https://x.com/TRON_INC/status/2019236408993673298"
-      ],
-      [
-        "2026-02-28",
-        "tron",
-        "buy",
-        4086840,
-        684074946,
-        1144315.2,
-        0.27999999999999997,
-        "cg",
-        "https://x.com/TRON_INC/status/2027554906404753565"
-      ],
-      [
-        "2026-03-31",
-        "tron",
-        "buy",
-        5118726,
-        689193672,
-        1540736.53,
-        0.30100000078144445,
-        "cg",
-        "https://x.com/TRON_INC/status/2038808729735643543?s=20"
-      ],
-      [
-        "2026-04-13",
-        "tron",
-        "buy",
-        2043057,
-        691236729,
-        647649.07,
-        0.3170000004894626,
-        "cg",
-        "https://x.com/TRON_INC/status/2043507834395263305?s=20"
-      ]
-    ],
-    "ton-strategy-co": [
-      [
-        "2025-08-21",
-        "the-open-network",
-        "buy",
-        217500000,
-        217500000,
-        713000000,
-        3.27816091954023,
-        "cg",
-        "https://ir.tonstrat.com/news-events/press-releases/detail/270/verb-technology-announces-780-million-in-treasury-assets"
-      ],
-      [
-        "2025-12-31",
-        "the-open-network",
-        "buy",
-        2209826,
-        219709826,
-        17740000,
-        8.027781372832068,
-        "cg",
-        "https://www.tonstrat.com/ton-strategy-company-reports-full-year-2025-financial-results/"
-      ]
-    ],
     "defi-dev": [
       [
         "2025-04-08",
@@ -8469,10 +8488,11 @@
         "buy",
         62745,
         2095748,
-        6700000,
-        106.78141684596382,
-        "cg",
-        "https://www.globenewswire.com/news-release/2025/09/17/3151591/0/en/DeFi-Development-Corp-Acquires-15M-of-SOL.html"
+        14865450.868381506,
+        236.9184933999762,
+        "fixed",
+        "https://www.globenewswire.com/news-release/2025/09/17/3151591/0/en/DeFi-Development-Corp-Acquires-15M-of-SOL.html",
+        6700000
       ],
       [
         "2025-10-16",
@@ -9097,105 +9117,29 @@
         "https://investors.ionicdigital.com/news-releases/news-release-details/ionic-digital-announces-second-quarter-2026-results"
       ]
     ],
-    "defi-technologies": [
+    "enlivex": [
       [
-        "2024-07-18",
-        "bitcoin",
+        "2025-11-24",
+        "rain",
         "buy",
-        204.34,
-        204.34,
-        13098498.935351815,
-        64101.49229397972,
-        "price",
-        "https://www.prnewswire.com/news-releases/defi-technologies-expands-btc-treasury-holdings-and-diversifies-into-solana-core-and-core-dao-staking-302200118.html"
-      ],
-      [
-        "2024-07-18",
-        "solana",
-        "buy",
-        12775,
-        12775,
-        1988937.5939349432,
-        155.6898312277842,
-        "price",
-        "https://www.prnewswire.com/news-releases/defi-technologies-expands-btc-treasury-holdings-and-diversifies-into-solana-core-and-core-dao-staking-302200118.html"
-      ],
-      [
-        "2025-03-31",
-        "bitcoin",
-        "buy",
-        4.8,
-        208.8,
-        395304.90357809246,
-        82355.18824543593,
-        "price",
-        "https://www.newswire.ca/news-releases/defi-technologies-inc-announces-record-2024-financial-results-adjusted-revenues-of-c-204-4-million-us-144-8-million-adjusted-ebitda-of-116-1-million-us-80-4-million-and-adjusted-net-income-of-c-115-07-million-us-84-million-and-notable-strat-832251399.html"
-      ],
-      [
-        "2025-03-31",
-        "solana",
-        "buy",
-        1600,
-        14375,
-        199490.24458551194,
-        124.68140286594496,
-        "price",
-        "https://www.newswire.ca/news-releases/defi-technologies-inc-announces-record-2024-financial-results-adjusted-revenues-of-c-204-4-million-us-144-8-million-adjusted-ebitda-of-116-1-million-us-80-4-million-and-adjusted-net-income-of-c-115-07-million-us-84-million-and-notable-strat-832251399.html"
-      ],
-      [
-        "2025-06-03",
-        "sui",
-        "buy",
-        4913918,
-        4913918,
-        16409089.973949207,
-        3.3393088720546835,
-        "price",
-        "https://www.newswire.ca/news-releases/defi-technologies-provides-monthly-corporate-update-valour-reports-us-812-million-c-1-1-billion-in-aum-and-monthly-net-inflows-of-us-12-7-million-c-17-5-million-in-may-2025-among-other-key-developments-837349949.html"
-      ],
-      [
-        "2025-08-06",
-        "bitcoin",
-        "buy",
-        43.6,
-        251.6,
-        4974662.533411367,
-        114097.76452778364,
-        "price",
-        "https://www.newswire.ca/news-releases/defi-technologies-provides-monthly-corporate-update-valour-reports-us-947-million-c-1-3-billion-in-aum-and-monthly-net-inflows-of-us-14-4-million-c-19-8-million-in-july-2025-among-other-key-developments-889770272.html"
-      ],
-      [
-        "2025-08-07",
-        "solana",
-        "buy",
-        46625,
-        61000,
-        7833623.6247459985,
-        168.0133753296729,
-        "price",
-        "https://www.newswire.ca/news-releases/defi-technologies-provides-monthly-corporate-update-valour-reports-us-947-million-c-1-3-billion-in-aum-and-monthly-net-inflows-of-us-14-4-million-c-19-8-million-in-july-2025-among-other-key-developments-889770272.html"
-      ],
-      [
-        "2025-12-31",
-        "bitcoin",
-        "buy",
-        2345.36,
-        2596.9563,
-        207244739.58422083,
-        88363.72223633934,
-        "price",
-        "https://assets.ctfassets.net/yite7zc9v1g4/1dKITVHpitzqJfZskNpJ9G/6cc8db8f3cbbf1bae1507e883a35bc67/DeFi_2025_AFS_w_Auditors_report.pdf"
-      ],
-      [
-        "2026-03-31",
-        "litecoin",
-        "buy",
-        6233.43,
-        6233.43,
-        335593,
-        53.837614282987055,
+        75789453032,
+        75789453032,
+        212000000,
+        0.0027972229844499454,
         "cg",
-        "https://assets.ctfassets.net/yite7zc9v1g4/6LoMiWCrwG0iT7BDvrq9gz/4259b4b53c22eb0aab02ea8adbfd3d19/14May4457888DEFI_ifs.pdf"
+        "https://www.nasdaq.com/press-release/enlivex-announces-closing-previously-announced-212000000-private-placement-2025-11-26"
+      ],
+      [
+        "2026-03-24",
+        "rain",
+        "buy",
+        3030303030,
+        78819756062,
+        26397097.183631442,
+        0.00871104207146948,
+        "fixed",
+        "https://www.nasdaq.com/press-release/enlivex-announces-21-million-debt-financing-decentralized-prediction-markets-rain",
+        10000000
       ]
     ],
     "the-smarter-web-company-plc": [
@@ -9662,28 +9606,105 @@
         "https://www.londonstockexchange.com/news-article/SWC/bitcoin-purchase/17766260"
       ]
     ],
-    "enlivex": [
+    "defi-technologies": [
       [
-        "2025-11-24",
-        "rain",
+        "2024-07-18",
+        "bitcoin",
         "buy",
-        75789453032,
-        75789453032,
-        212000000,
-        0.0027972229844499454,
-        "cg",
-        "https://www.nasdaq.com/press-release/enlivex-announces-closing-previously-announced-212000000-private-placement-2025-11-26"
+        204.34,
+        204.34,
+        13098498.935351815,
+        64101.49229397972,
+        "price",
+        "https://www.prnewswire.com/news-releases/defi-technologies-expands-btc-treasury-holdings-and-diversifies-into-solana-core-and-core-dao-staking-302200118.html"
       ],
       [
-        "2026-03-24",
-        "rain",
+        "2024-07-18",
+        "solana",
         "buy",
-        3030303030,
-        78819756062,
-        10000000,
-        0.00330000000033,
+        12775,
+        12775,
+        1988937.5939349432,
+        155.6898312277842,
+        "price",
+        "https://www.prnewswire.com/news-releases/defi-technologies-expands-btc-treasury-holdings-and-diversifies-into-solana-core-and-core-dao-staking-302200118.html"
+      ],
+      [
+        "2025-03-31",
+        "bitcoin",
+        "buy",
+        4.8,
+        208.8,
+        395304.90357809246,
+        82355.18824543593,
+        "price",
+        "https://www.newswire.ca/news-releases/defi-technologies-inc-announces-record-2024-financial-results-adjusted-revenues-of-c-204-4-million-us-144-8-million-adjusted-ebitda-of-116-1-million-us-80-4-million-and-adjusted-net-income-of-c-115-07-million-us-84-million-and-notable-strat-832251399.html"
+      ],
+      [
+        "2025-03-31",
+        "solana",
+        "buy",
+        1600,
+        14375,
+        199490.24458551194,
+        124.68140286594496,
+        "price",
+        "https://www.newswire.ca/news-releases/defi-technologies-inc-announces-record-2024-financial-results-adjusted-revenues-of-c-204-4-million-us-144-8-million-adjusted-ebitda-of-116-1-million-us-80-4-million-and-adjusted-net-income-of-c-115-07-million-us-84-million-and-notable-strat-832251399.html"
+      ],
+      [
+        "2025-06-03",
+        "sui",
+        "buy",
+        4913918,
+        4913918,
+        16409089.973949207,
+        3.3393088720546835,
+        "price",
+        "https://www.newswire.ca/news-releases/defi-technologies-provides-monthly-corporate-update-valour-reports-us-812-million-c-1-1-billion-in-aum-and-monthly-net-inflows-of-us-12-7-million-c-17-5-million-in-may-2025-among-other-key-developments-837349949.html"
+      ],
+      [
+        "2025-08-06",
+        "bitcoin",
+        "buy",
+        43.6,
+        251.6,
+        4974662.533411367,
+        114097.76452778364,
+        "price",
+        "https://www.newswire.ca/news-releases/defi-technologies-provides-monthly-corporate-update-valour-reports-us-947-million-c-1-3-billion-in-aum-and-monthly-net-inflows-of-us-14-4-million-c-19-8-million-in-july-2025-among-other-key-developments-889770272.html"
+      ],
+      [
+        "2025-08-07",
+        "solana",
+        "buy",
+        46625,
+        61000,
+        7833623.6247459985,
+        168.0133753296729,
+        "price",
+        "https://www.newswire.ca/news-releases/defi-technologies-provides-monthly-corporate-update-valour-reports-us-947-million-c-1-3-billion-in-aum-and-monthly-net-inflows-of-us-14-4-million-c-19-8-million-in-july-2025-among-other-key-developments-889770272.html"
+      ],
+      [
+        "2025-12-31",
+        "bitcoin",
+        "buy",
+        2345.36,
+        2596.9563,
+        207244739.58422083,
+        88363.72223633934,
+        "price",
+        "https://assets.ctfassets.net/yite7zc9v1g4/1dKITVHpitzqJfZskNpJ9G/6cc8db8f3cbbf1bae1507e883a35bc67/DeFi_2025_AFS_w_Auditors_report.pdf"
+      ],
+      [
+        "2026-03-31",
+        "litecoin",
+        "buy",
+        6233.43,
+        6233.43,
+        335593,
+        53.837614282987055,
         "cg",
-        "https://www.nasdaq.com/press-release/enlivex-announces-21-million-debt-financing-decentralized-prediction-markets-rain"
+        "https://assets.ctfassets.net/yite7zc9v1g4/6LoMiWCrwG0iT7BDvrq9gz/4259b4b53c22eb0aab02ea8adbfd3d19/14May4457888DEFI_ifs.pdf"
       ]
     ],
     "upexi": [
@@ -9818,52 +9839,6 @@
         124.95537681299868,
         "cg",
         "https://ir.upexi.com/news-events/press-releases/detail/153/upexi-reports-fiscal-second-quarter-2026-financial-results"
-      ]
-    ],
-    "solana-company": [
-      [
-        "2025-09-22",
-        "solana",
-        "buy",
-        760190,
-        760190,
-        175603890,
-        231,
-        "cg",
-        "https://www.globenewswire.com/news-release/2025/09/22/3153779/0/en/Helius-NASDAQ-HSDT-Begins-Purchases-of-SOL-the-Native-Asset-of-Solana-Blockchain.html"
-      ],
-      [
-        "2025-10-06",
-        "solana",
-        "buy",
-        1439810,
-        2200000,
-        329019957.8076582,
-        228.51623325831756,
-        "price",
-        "https://www.globenewswire.com/news-release/2025/10/06/3161658/0/en/Solana-Company-NASDAQ-HSDT-Formerly-Helius-Continues-Amassing-SOL-the-Native-Asset-of-Solana-Blockchain.html"
-      ],
-      [
-        "2025-10-29",
-        "solana",
-        "buy",
-        100000,
-        2300000,
-        19429867.849889454,
-        194.29867849889453,
-        "price",
-        "https://www.globenewswire.com/news-release/2025/10/29/3176511/0/en/Solana-Company-Announces-Updated-SOL-Holdings-and-Industry-Leading-Staking-Yield.html"
-      ],
-      [
-        "2025-12-31",
-        "solana",
-        "sell",
-        -235283,
-        2064717,
-        29369568.869172603,
-        124.8265657492152,
-        "price",
-        "https://ir.solanacompany.co/static-files/2485a08c-807a-46c0-8c97-88e142ec24c3"
       ]
     ],
     "riot-platforms": [
@@ -10385,6 +10360,52 @@
         "https://www.riotplatforms.com/riot-platforms-reports-third-quarter-2026-financial-results-and-strategic-highlights/"
       ]
     ],
+    "solana-company": [
+      [
+        "2025-09-22",
+        "solana",
+        "buy",
+        760190,
+        760190,
+        175603890,
+        231,
+        "cg",
+        "https://www.globenewswire.com/news-release/2025/09/22/3153779/0/en/Helius-NASDAQ-HSDT-Begins-Purchases-of-SOL-the-Native-Asset-of-Solana-Blockchain.html"
+      ],
+      [
+        "2025-10-06",
+        "solana",
+        "buy",
+        1439810,
+        2200000,
+        329019957.8076582,
+        228.51623325831756,
+        "price",
+        "https://www.globenewswire.com/news-release/2025/10/06/3161658/0/en/Solana-Company-NASDAQ-HSDT-Formerly-Helius-Continues-Amassing-SOL-the-Native-Asset-of-Solana-Blockchain.html"
+      ],
+      [
+        "2025-10-29",
+        "solana",
+        "buy",
+        100000,
+        2300000,
+        19429867.849889454,
+        194.29867849889453,
+        "price",
+        "https://www.globenewswire.com/news-release/2025/10/29/3176511/0/en/Solana-Company-Announces-Updated-SOL-Holdings-and-Industry-Leading-Staking-Yield.html"
+      ],
+      [
+        "2025-12-31",
+        "solana",
+        "sell",
+        -235283,
+        2064717,
+        29369568.869172603,
+        124.8265657492152,
+        "price",
+        "https://ir.solanacompany.co/static-files/2485a08c-807a-46c0-8c97-88e142ec24c3"
+      ]
+    ],
     "microcloud-hologram": [
       [
         "2025-03-11",
@@ -10396,52 +10417,6 @@
         84000,
         "cg",
         "https://www.prnewswire.com/news-releases/microcloud-hologram-inc-announces-it-has-purchased-up-to-200-million-in-bitcoin-and-cryptocurrency-related-securities-derivatives-with-total-accumulated-dividends-reaching-8-13-million-302389932.html"
-      ]
-    ],
-    "yueda-digital-holding": [
-      [
-        "2025-08-28",
-        "bitcoin",
-        "buy",
-        819.07,
-        819.07,
-        91114405.56925872,
-        111241.2926480749,
-        "price",
-        "https://airnettechnology.gcs-web.com/news-releases/news-release-details/airnet-technology-inc-completes-us1800-million-registered-direct"
-      ],
-      [
-        "2025-08-28",
-        "ethereum",
-        "buy",
-        19928.91,
-        19928.91,
-        89744849.83651349,
-        4503.24929143207,
-        "price",
-        "https://airnettechnology.gcs-web.com/news-releases/news-release-details/airnet-technology-inc-completes-us1800-million-registered-direct"
-      ],
-      [
-        "2025-09-04",
-        "solana",
-        "buy",
-        296367,
-        296367,
-        62455859.518555775,
-        210.7382384629725,
-        "price",
-        "https://airnettechnology.gcs-web.com/news-releases/news-release-details/airnet-receives-solana-warrant-exercise"
-      ],
-      [
-        "2025-09-09",
-        "solana",
-        "buy",
-        453598,
-        749965,
-        97217790.37367833,
-        214.32587968570922,
-        "price",
-        "https://airnettechnology.gcs-web.com/news-releases/news-release-details/investor-support-airnets-strategy-continues-additional-sol"
       ]
     ],
     "nano-labs": [
@@ -10499,6 +10474,52 @@
         801,
         "cg",
         "https://www.globenewswire.com/news-release/2025/07/28/3122289/0/en/Nano-Labs-Further-Increases-BNB-Holdings-to-128-000-Tokens-Expanding-Strategic-Reserve-to-Over-US-100-Million-and-Upgrading-BNB-Reserve-Strategy.html"
+      ]
+    ],
+    "yueda-digital-holding": [
+      [
+        "2025-08-28",
+        "bitcoin",
+        "buy",
+        819.07,
+        819.07,
+        91114405.56925872,
+        111241.2926480749,
+        "price",
+        "https://airnettechnology.gcs-web.com/news-releases/news-release-details/airnet-technology-inc-completes-us1800-million-registered-direct"
+      ],
+      [
+        "2025-08-28",
+        "ethereum",
+        "buy",
+        19928.91,
+        19928.91,
+        89744849.83651349,
+        4503.24929143207,
+        "price",
+        "https://airnettechnology.gcs-web.com/news-releases/news-release-details/airnet-technology-inc-completes-us1800-million-registered-direct"
+      ],
+      [
+        "2025-09-04",
+        "solana",
+        "buy",
+        296367,
+        296367,
+        62455859.518555775,
+        210.7382384629725,
+        "price",
+        "https://airnettechnology.gcs-web.com/news-releases/news-release-details/airnet-receives-solana-warrant-exercise"
+      ],
+      [
+        "2025-09-09",
+        "solana",
+        "buy",
+        453598,
+        749965,
+        97217790.37367833,
+        214.32587968570922,
+        "price",
+        "https://airnettechnology.gcs-web.com/news-releases/news-release-details/investor-support-airnets-strategy-continues-additional-sol"
       ]
     ],
     "hyperion-defi": [
@@ -10598,10 +10619,11 @@
         "buy",
         9060,
         9060,
-        12958468,
-        1430.2944812362032,
-        "cg",
-        "https://www.sec.gov/ix?doc=/Archives/edgar/data/1436229/000149315225010973/form10-k.htm"
+        30429535.32053687,
+        3358.668357675151,
+        "fixed",
+        "https://www.sec.gov/ix?doc=/Archives/edgar/data/1436229/000149315225010973/form10-k.htm",
+        12958468
       ],
       [
         "2025-05-20",
@@ -11162,6 +11184,542 @@
         "https://pdf.irpocket.com/C3659/bxTh/SDDC/wbxu.pdf"
       ]
     ],
+    "avax-one": [
+      [
+        "2025-11-23",
+        "avalanche-2",
+        "buy",
+        9377475,
+        13800000,
+        110000000,
+        11.7302365508839,
+        "cg",
+        "https://www.prnewswire.com/news-releases/avax-ones-treasury-holdings-reach-over-13-8-million-avax-as-of-november-23--2025--302624238.html"
+      ]
+    ],
+    "eightco-holdings": [
+      [
+        "2026-03-05",
+        "ethereum",
+        "buy",
+        11068,
+        11068,
+        23548046.339987714,
+        2127.5791778087923,
+        "price",
+        "https://www.prnewswire.com/news-releases/eightco-orbs-highlights-treasury-position-in-latest-update-302706208.html"
+      ],
+      [
+        "2026-03-05",
+        "worldcoin-wld",
+        "buy",
+        277222975,
+        277222975,
+        115062895.31585956,
+        0.4150554091552461,
+        "price",
+        "https://www.prnewswire.com/news-releases/eightco-orbs-highlights-treasury-position-in-latest-update-302706208.html"
+      ]
+    ],
+    "cipher-mining": [
+      [
+        "2023-03-01",
+        "bitcoin",
+        "buy",
+        465,
+        465,
+        10763531.790325403,
+        23147.38019424818,
+        "price",
+        "https://www.globenewswire.com/news-release/2023/03/01/2618733/0/en/Cipher-Mining-Announces-February-2023-Operational-Update.html"
+      ],
+      [
+        "2024-01-01",
+        "bitcoin",
+        "buy",
+        667,
+        1132,
+        28188114.091917116,
+        42261.04061756689,
+        "price",
+        null
+      ],
+      [
+        "2024-03-01",
+        "bitcoin",
+        "buy",
+        301,
+        1433,
+        18421410.712430242,
+        61200.700041296484,
+        "price",
+        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-february-2024-operational-update"
+      ],
+      [
+        "2024-03-31",
+        "bitcoin",
+        "buy",
+        308,
+        1741,
+        21443671.24397765,
+        69622.30923369367,
+        "price",
+        null
+      ],
+      [
+        "2024-04-30",
+        "bitcoin",
+        "buy",
+        292,
+        2033,
+        18637515.569548823,
+        63827.10811489323,
+        "price",
+        null
+      ],
+      [
+        "2024-05-31",
+        "bitcoin",
+        "buy",
+        109,
+        2142,
+        7451617.068581754,
+        68363.45934478674,
+        "price",
+        null
+      ],
+      [
+        "2024-06-30",
+        "bitcoin",
+        "buy",
+        67,
+        2209,
+        4079635.9007455036,
+        60890.08807082841,
+        "price",
+        null
+      ],
+      [
+        "2024-07-31",
+        "bitcoin",
+        "buy",
+        61,
+        2270,
+        4037708.825061654,
+        66191.9479518304,
+        "price",
+        null
+      ],
+      [
+        "2024-08-31",
+        "bitcoin",
+        "buy",
+        14,
+        2284,
+        827542.80002735,
+        59110.20000195357,
+        "price",
+        null
+      ],
+      [
+        "2024-09-30",
+        "bitcoin",
+        "sell",
+        -772,
+        1512,
+        50645491.80366849,
+        65602.96865760167,
+        "price",
+        null
+      ],
+      [
+        "2024-10-31",
+        "bitcoin",
+        "sell",
+        -84,
+        1428,
+        6076804.517281377,
+        72342.9109200164,
+        "price",
+        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-october-2024-operational-update"
+      ],
+      [
+        "2024-11-30",
+        "bitcoin",
+        "sell",
+        -45,
+        1383,
+        4387886.373268199,
+        97508.58607262665,
+        "price",
+        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-november-2024-operational-update"
+      ],
+      [
+        "2025-01-07",
+        "bitcoin",
+        "sell",
+        -39,
+        1344,
+        3989324.1057091015,
+        102290.36168484876,
+        "price",
+        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-december-2024-operational-update"
+      ],
+      [
+        "2025-01-31",
+        "bitcoin",
+        "sell",
+        -253,
+        1091,
+        26494081.616329502,
+        104719.69018312056,
+        "price",
+        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-january-2025-operational-update"
+      ],
+      [
+        "2025-02-28",
+        "bitcoin",
+        "sell",
+        -59,
+        1032,
+        4997637.8812087765,
+        84705.72680014875,
+        "price",
+        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-february-2025-operational-update"
+      ],
+      [
+        "2025-03-31",
+        "bitcoin",
+        "buy",
+        2,
+        1034,
+        164710.37649087186,
+        82355.18824543593,
+        "price",
+        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-march-2025-operational-update"
+      ],
+      [
+        "2025-04-30",
+        "bitcoin",
+        "sell",
+        -179,
+        855,
+        16875178.033470538,
+        94274.73761715383,
+        "price",
+        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-april-2025-operational-update"
+      ],
+      [
+        "2025-05-31",
+        "bitcoin",
+        "buy",
+        111,
+        966,
+        11546316.59714413,
+        104020.87024454171,
+        "price",
+        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-may-2025-operational-update"
+      ],
+      [
+        "2025-07-02",
+        "bitcoin",
+        "buy",
+        97,
+        1063,
+        10250123.437973654,
+        105671.37564921293,
+        "price",
+        "https://x.com/CipherInc/status/1940371937546412461"
+      ],
+      [
+        "2025-08-05",
+        "bitcoin",
+        "buy",
+        156,
+        1219,
+        17953205.988190033,
+        115084.65377044893,
+        "price",
+        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-july-2025-operational-update"
+      ],
+      [
+        "2025-09-04",
+        "bitcoin",
+        "buy",
+        195,
+        1414,
+        21791571.28398995,
+        111751.64761020488,
+        "price",
+        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-august-2025-operational-update"
+      ],
+      [
+        "2025-10-07",
+        "bitcoin",
+        "buy",
+        86,
+        1500,
+        10727623.736377832,
+        124739.81088811433,
+        "price",
+        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-september-2025-operational-update"
+      ]
+    ],
+    "anap-holdings": [
+      [
+        "2025-04-16",
+        "bitcoin",
+        "buy",
+        16.66,
+        16.66,
+        1396662,
+        83833.25330132052,
+        "cg",
+        "https://www2.jpx.co.jp/disc/31890/140120250416517076.pdf"
+      ],
+      [
+        "2025-04-28",
+        "bitcoin",
+        "buy",
+        35,
+        51.66,
+        3349603,
+        95702.94285714286,
+        "cg",
+        "https://www2.jpx.co.jp/disc/31890/140120250428526500.pdf"
+      ],
+      [
+        "2025-05-22",
+        "bitcoin",
+        "buy",
+        36.03,
+        87.69,
+        3871532,
+        107453.01137940605,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2623690/00.pdf"
+      ],
+      [
+        "2025-05-28",
+        "bitcoin",
+        "buy",
+        15.21,
+        102.9,
+        1586754,
+        104323.07692307692,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2627529/00.pdf"
+      ],
+      [
+        "2025-06-11",
+        "bitcoin",
+        "buy",
+        23.06,
+        126,
+        2576929,
+        111748.87250650478,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2637646/00.pdf"
+      ],
+      [
+        "2025-06-12",
+        "bitcoin",
+        "buy",
+        27.5,
+        153.5,
+        3007637,
+        109368.61818181818,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2638069/00.pdf"
+      ],
+      [
+        "2025-06-18",
+        "bitcoin",
+        "buy",
+        31.21,
+        184.7,
+        3264034.0962438546,
+        104582.95726510268,
+        "price",
+        "https://x.com/btcNLNico/status/1935262980515467334"
+      ],
+      [
+        "2025-07-31",
+        "bitcoin",
+        "buy",
+        646.4,
+        831.1,
+        63011956,
+        97481.36757425743,
+        "cg",
+        "https://x.com/btcNLNico/status/1950844882647429471?t=bBoLwlo5zypdk4OS6pD8BQ&s=19"
+      ],
+      [
+        "2025-08-07",
+        "bitcoin",
+        "buy",
+        82.33,
+        913.5,
+        9534165,
+        115804.26333049922,
+        "cg",
+        "https://x.com/btcNLNico/status/1953335079146496313?t=xWVvTt-iO2-JxkS_ZnIrLg&s=19"
+      ],
+      [
+        "2025-08-22",
+        "bitcoin",
+        "buy",
+        6.26,
+        1006.3065,
+        714922,
+        114204.79233226838,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2679314/00.pdf"
+      ],
+      [
+        "2025-08-25",
+        "bitcoin",
+        "buy",
+        11.68,
+        1017.9838,
+        1336391,
+        114417.03767123287,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2679784/00.pdf"
+      ],
+      [
+        "2025-09-11",
+        "bitcoin",
+        "buy",
+        29.58,
+        1047.5646,
+        3390566.9,
+        114623.62745098039,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2686535/00.pdf"
+      ],
+      [
+        "2025-09-30",
+        "bitcoin",
+        "buy",
+        9.4,
+        1111.0229,
+        1058654.38,
+        112622.80638297871,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2692031/00.pdf"
+      ],
+      [
+        "2025-11-12",
+        "bitcoin",
+        "buy",
+        3.4,
+        1114.4225,
+        349208.11,
+        102708.26764705882,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2715844/00.pdf"
+      ],
+      [
+        "2025-11-13",
+        "bitcoin",
+        "buy",
+        10.83,
+        1125.2529,
+        1106465.6,
+        102166.72206832873,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2716119/00.pdf"
+      ],
+      [
+        "2025-11-20",
+        "bitcoin",
+        "buy",
+        20.44,
+        1145.6951,
+        1924479.04,
+        94152.59491193737,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2723061/00.pdf"
+      ],
+      [
+        "2025-12-03",
+        "bitcoin",
+        "buy",
+        54.51,
+        1200.2078,
+        5132235.2,
+        94152.17758209504,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2727822/00.pdf"
+      ],
+      [
+        "2025-12-16",
+        "bitcoin",
+        "buy",
+        18.64,
+        1218.8502,
+        1595433.81,
+        85591.94259656653,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2732089/00.pdf"
+      ],
+      [
+        "2025-12-25",
+        "bitcoin",
+        "buy",
+        109.36,
+        1346.5856,
+        9573164.5,
+        87538.08065106072,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2735730/00.pdf"
+      ],
+      [
+        "2026-01-21",
+        "bitcoin",
+        "buy",
+        70.45,
+        1417.0341,
+        6289409.55,
+        89274.79843860894,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2742853/00.pdf"
+      ],
+      [
+        "2026-04-17",
+        "bitcoin",
+        "buy",
+        5.07,
+        1422.1041,
+        372911.53,
+        73552.57001972386,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2792049/00.pdf"
+      ],
+      [
+        "2026-04-20",
+        "bitcoin",
+        "buy",
+        0.69,
+        1422.7931,
+        50673.41,
+        73439.72463768117,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2792610/00.pdf"
+      ],
+      [
+        "2026-04-22",
+        "bitcoin",
+        "buy",
+        9.18,
+        1431.9716,
+        696910.15,
+        75916.13834422658,
+        "cg",
+        "https://ssl4.eir-parts.net/doc/3189/tdnet/2793164/00.pdf"
+      ]
+    ],
     "remixpoint": [
       [
         "2024-09-26",
@@ -11571,540 +12129,61 @@
         "https://contents.xj-storage.jp/xcontents/AS08938/06f7ee2e/02bc/433b/98f9/f3a57c42c8c1/140120260812518112.pdf"
       ]
     ],
-    "avax-one": [
+    "sui-group-holdings": [
       [
-        "2025-11-23",
-        "avalanche-2",
+        "2025-08-01",
+        "sui",
         "buy",
-        9377475,
-        13800000,
-        110000000,
-        11.7302365508839,
-        "cg",
-        "https://www.prnewswire.com/news-releases/avax-ones-treasury-holdings-reach-over-13-8-million-avax-as-of-november-23--2025--302624238.html"
-      ]
-    ],
-    "cipher-mining": [
-      [
-        "2023-03-01",
-        "bitcoin",
-        "buy",
-        465,
-        465,
-        10763531.790325403,
-        23147.38019424818,
+        76271187,
+        76271187,
+        275403916.3182211,
+        3.610851320803767,
         "price",
-        "https://www.globenewswire.com/news-release/2023/03/01/2618733/0/en/Cipher-Mining-Announces-February-2023-Operational-Update.html"
+        "https://www.nasdaq.com/press-release/mill-city-ventures-announces-500-million-equity-line-agreement-accelerate-growth-sui"
       ],
       [
-        "2024-01-01",
-        "bitcoin",
+        "2025-08-11",
+        "sui",
         "buy",
-        667,
-        1132,
-        28188114.091917116,
-        42261.04061756689,
+        5600607,
+        81871794,
+        21719326.11021577,
+        3.878030740277932,
         "price",
-        null
+        "https://www.businesswire.com/news/home/20250811141881/en/MCVT-Surpasses-81.8-Million-SUI-in-Its-Treasury?utm_campaign=shareaholic&utm_medium=twitter&utm_source=socialnetwork"
       ],
       [
-        "2024-03-01",
-        "bitcoin",
+        "2025-09-02",
+        "sui",
         "buy",
-        301,
-        1433,
-        18421410.712430242,
-        61200.700041296484,
+        19923862,
+        101795656,
+        63812861.00800892,
+        3.202835926488997,
         "price",
-        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-february-2024-operational-update"
-      ],
-      [
-        "2024-03-31",
-        "bitcoin",
-        "buy",
-        308,
-        1741,
-        21443671.24397765,
-        69622.30923369367,
-        "price",
-        null
-      ],
-      [
-        "2024-04-30",
-        "bitcoin",
-        "buy",
-        292,
-        2033,
-        18637515.569548823,
-        63827.10811489323,
-        "price",
-        null
-      ],
-      [
-        "2024-05-31",
-        "bitcoin",
-        "buy",
-        109,
-        2142,
-        7451617.068581754,
-        68363.45934478674,
-        "price",
-        null
-      ],
-      [
-        "2024-06-30",
-        "bitcoin",
-        "buy",
-        67,
-        2209,
-        4079635.9007455036,
-        60890.08807082841,
-        "price",
-        null
-      ],
-      [
-        "2024-07-31",
-        "bitcoin",
-        "buy",
-        61,
-        2270,
-        4037708.825061654,
-        66191.9479518304,
-        "price",
-        null
-      ],
-      [
-        "2024-08-31",
-        "bitcoin",
-        "buy",
-        14,
-        2284,
-        827542.80002735,
-        59110.20000195357,
-        "price",
-        null
-      ],
-      [
-        "2024-09-30",
-        "bitcoin",
-        "sell",
-        -772,
-        1512,
-        50645491.80366849,
-        65602.96865760167,
-        "price",
-        null
-      ],
-      [
-        "2024-10-31",
-        "bitcoin",
-        "sell",
-        -84,
-        1428,
-        6076804.517281377,
-        72342.9109200164,
-        "price",
-        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-october-2024-operational-update"
-      ],
-      [
-        "2024-11-30",
-        "bitcoin",
-        "sell",
-        -45,
-        1383,
-        4387886.373268199,
-        97508.58607262665,
-        "price",
-        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-november-2024-operational-update"
-      ],
-      [
-        "2025-01-07",
-        "bitcoin",
-        "sell",
-        -39,
-        1344,
-        3989324.1057091015,
-        102290.36168484876,
-        "price",
-        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-december-2024-operational-update"
-      ],
-      [
-        "2025-01-31",
-        "bitcoin",
-        "sell",
-        -253,
-        1091,
-        26494081.616329502,
-        104719.69018312056,
-        "price",
-        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-january-2025-operational-update"
-      ],
-      [
-        "2025-02-28",
-        "bitcoin",
-        "sell",
-        -59,
-        1032,
-        4997637.8812087765,
-        84705.72680014875,
-        "price",
-        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-february-2025-operational-update"
-      ],
-      [
-        "2025-03-31",
-        "bitcoin",
-        "buy",
-        2,
-        1034,
-        164710.37649087186,
-        82355.18824543593,
-        "price",
-        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-march-2025-operational-update"
-      ],
-      [
-        "2025-04-30",
-        "bitcoin",
-        "sell",
-        -179,
-        855,
-        16875178.033470538,
-        94274.73761715383,
-        "price",
-        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-april-2025-operational-update"
-      ],
-      [
-        "2025-05-31",
-        "bitcoin",
-        "buy",
-        111,
-        966,
-        11546316.59714413,
-        104020.87024454171,
-        "price",
-        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-may-2025-operational-update"
-      ],
-      [
-        "2025-07-02",
-        "bitcoin",
-        "buy",
-        97,
-        1063,
-        10250123.437973654,
-        105671.37564921293,
-        "price",
-        "https://x.com/CipherInc/status/1940371937546412461"
-      ],
-      [
-        "2025-08-05",
-        "bitcoin",
-        "buy",
-        156,
-        1219,
-        17953205.988190033,
-        115084.65377044893,
-        "price",
-        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-july-2025-operational-update"
-      ],
-      [
-        "2025-09-04",
-        "bitcoin",
-        "buy",
-        195,
-        1414,
-        21791571.28398995,
-        111751.64761020488,
-        "price",
-        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-august-2025-operational-update"
-      ],
-      [
-        "2025-10-07",
-        "bitcoin",
-        "buy",
-        86,
-        1500,
-        10727623.736377832,
-        124739.81088811433,
-        "price",
-        "https://investors.ciphermining.com/news-releases/news-release-details/cipher-mining-announces-september-2025-operational-update"
-      ]
-    ],
-    "eightco-holdings": [
-      [
-        "2026-03-05",
-        "ethereum",
-        "buy",
-        11068,
-        11068,
-        23548046.339987714,
-        2127.5791778087923,
-        "price",
-        "https://www.prnewswire.com/news-releases/eightco-orbs-highlights-treasury-position-in-latest-update-302706208.html"
-      ],
-      [
-        "2026-03-05",
-        "worldcoin-wld",
-        "buy",
-        277222975,
-        277222975,
-        115062895.31585956,
-        0.4150554091552461,
-        "price",
-        "https://www.prnewswire.com/news-releases/eightco-orbs-highlights-treasury-position-in-latest-update-302706208.html"
-      ]
-    ],
-    "anap-holdings": [
-      [
-        "2025-04-16",
-        "bitcoin",
-        "buy",
-        16.66,
-        16.66,
-        1396662,
-        83833.25330132052,
-        "cg",
-        "https://www2.jpx.co.jp/disc/31890/140120250416517076.pdf"
-      ],
-      [
-        "2025-04-28",
-        "bitcoin",
-        "buy",
-        35,
-        51.66,
-        3349603,
-        95702.94285714286,
-        "cg",
-        "https://www2.jpx.co.jp/disc/31890/140120250428526500.pdf"
-      ],
-      [
-        "2025-05-22",
-        "bitcoin",
-        "buy",
-        36.03,
-        87.69,
-        3871532,
-        107453.01137940605,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2623690/00.pdf"
-      ],
-      [
-        "2025-05-28",
-        "bitcoin",
-        "buy",
-        15.21,
-        102.9,
-        1586754,
-        104323.07692307692,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2627529/00.pdf"
-      ],
-      [
-        "2025-06-11",
-        "bitcoin",
-        "buy",
-        23.06,
-        126,
-        2576929,
-        111748.87250650478,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2637646/00.pdf"
-      ],
-      [
-        "2025-06-12",
-        "bitcoin",
-        "buy",
-        27.5,
-        153.5,
-        3007637,
-        109368.61818181818,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2638069/00.pdf"
-      ],
-      [
-        "2025-06-18",
-        "bitcoin",
-        "buy",
-        31.21,
-        184.7,
-        3264034.0962438546,
-        104582.95726510268,
-        "price",
-        "https://x.com/btcNLNico/status/1935262980515467334"
-      ],
-      [
-        "2025-07-31",
-        "bitcoin",
-        "buy",
-        646.4,
-        831.1,
-        63011956,
-        97481.36757425743,
-        "cg",
-        "https://x.com/btcNLNico/status/1950844882647429471?t=bBoLwlo5zypdk4OS6pD8BQ&s=19"
-      ],
-      [
-        "2025-08-07",
-        "bitcoin",
-        "buy",
-        82.33,
-        913.5,
-        9534165,
-        115804.26333049922,
-        "cg",
-        "https://x.com/btcNLNico/status/1953335079146496313?t=xWVvTt-iO2-JxkS_ZnIrLg&s=19"
-      ],
-      [
-        "2025-08-22",
-        "bitcoin",
-        "buy",
-        6.26,
-        1006.3065,
-        714922,
-        114204.79233226838,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2679314/00.pdf"
-      ],
-      [
-        "2025-08-25",
-        "bitcoin",
-        "buy",
-        11.68,
-        1017.9838,
-        1336391,
-        114417.03767123287,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2679784/00.pdf"
-      ],
-      [
-        "2025-09-11",
-        "bitcoin",
-        "buy",
-        29.58,
-        1047.5646,
-        3390566.9,
-        114623.62745098039,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2686535/00.pdf"
-      ],
-      [
-        "2025-09-30",
-        "bitcoin",
-        "buy",
-        9.4,
-        1111.0229,
-        1058654.38,
-        112622.80638297871,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2692031/00.pdf"
+        "https://www.businesswire.com/news/home/20250903179699/en/SUIGs-Total-Treasury-Holdings-Exceed-100-Million-SUI-as-of-September-2-2025"
       ],
       [
         "2025-11-12",
-        "bitcoin",
+        "sui",
         "buy",
-        3.4,
-        1114.4225,
-        349208.11,
-        102708.26764705882,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2715844/00.pdf"
+        5948323,
+        107743979,
+        11950539.182731967,
+        2.0090602313848738,
+        "price",
+        "https://www.nasdaq.com/press-release/sui-group-reports-third-quarter-2025-results-2025-11-12"
       ],
       [
-        "2025-11-13",
-        "bitcoin",
+        "2026-02-23",
+        "sui",
         "buy",
-        10.83,
-        1125.2529,
-        1106465.6,
-        102166.72206832873,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2716119/00.pdf"
-      ],
-      [
-        "2025-11-20",
-        "bitcoin",
-        "buy",
-        20.44,
-        1145.6951,
-        1924479.04,
-        94152.59491193737,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2723061/00.pdf"
-      ],
-      [
-        "2025-12-03",
-        "bitcoin",
-        "buy",
-        54.51,
-        1200.2078,
-        5132235.2,
-        94152.17758209504,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2727822/00.pdf"
-      ],
-      [
-        "2025-12-16",
-        "bitcoin",
-        "buy",
-        18.64,
-        1218.8502,
-        1595433.81,
-        85591.94259656653,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2732089/00.pdf"
-      ],
-      [
-        "2025-12-25",
-        "bitcoin",
-        "buy",
-        109.36,
-        1346.5856,
-        9573164.5,
-        87538.08065106072,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2735730/00.pdf"
-      ],
-      [
-        "2026-01-21",
-        "bitcoin",
-        "buy",
-        70.45,
-        1417.0341,
-        6289409.55,
-        89274.79843860894,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2742853/00.pdf"
-      ],
-      [
-        "2026-04-17",
-        "bitcoin",
-        "buy",
-        5.07,
-        1422.1041,
-        372911.53,
-        73552.57001972386,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2792049/00.pdf"
-      ],
-      [
-        "2026-04-20",
-        "bitcoin",
-        "buy",
-        0.69,
-        1422.7931,
-        50673.41,
-        73439.72463768117,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2792610/00.pdf"
-      ],
-      [
-        "2026-04-22",
-        "bitcoin",
-        "buy",
-        9.18,
-        1431.9716,
-        696910.15,
-        75916.13834422658,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3189/tdnet/2793164/00.pdf"
+        624615,
+        108368594,
+        546972.6424799807,
+        0.8756956564923685,
+        "price",
+        "https://www.nasdaq.com/press-release/sui-group-reports-fourth-quarter-2025-financial-and-operating-results-2026-02-26"
       ]
     ],
     "phoenix-group-plc": [
@@ -12184,63 +12263,6 @@
         124.82656574921522,
         "price",
         "https://phoenixgroupuae.com/news/phoenix-group-reports-q4-and-fy-2025-results-advances-infrastructure-expansion-and-efficiency"
-      ]
-    ],
-    "sui-group-holdings": [
-      [
-        "2025-08-01",
-        "sui",
-        "buy",
-        76271187,
-        76271187,
-        275403916.3182211,
-        3.610851320803767,
-        "price",
-        "https://www.nasdaq.com/press-release/mill-city-ventures-announces-500-million-equity-line-agreement-accelerate-growth-sui"
-      ],
-      [
-        "2025-08-11",
-        "sui",
-        "buy",
-        5600607,
-        81871794,
-        21719326.11021577,
-        3.878030740277932,
-        "price",
-        "https://www.businesswire.com/news/home/20250811141881/en/MCVT-Surpasses-81.8-Million-SUI-in-Its-Treasury?utm_campaign=shareaholic&utm_medium=twitter&utm_source=socialnetwork"
-      ],
-      [
-        "2025-09-02",
-        "sui",
-        "buy",
-        19923862,
-        101795656,
-        63812861.00800892,
-        3.202835926488997,
-        "price",
-        "https://www.businesswire.com/news/home/20250903179699/en/SUIGs-Total-Treasury-Holdings-Exceed-100-Million-SUI-as-of-September-2-2025"
-      ],
-      [
-        "2025-11-12",
-        "sui",
-        "buy",
-        5948323,
-        107743979,
-        11950539.182731967,
-        2.0090602313848738,
-        "price",
-        "https://www.nasdaq.com/press-release/sui-group-reports-third-quarter-2025-results-2025-11-12"
-      ],
-      [
-        "2026-02-23",
-        "sui",
-        "buy",
-        624615,
-        108368594,
-        546972.6424799807,
-        0.8756956564923685,
-        "price",
-        "https://www.nasdaq.com/press-release/sui-group-reports-fourth-quarter-2025-financial-and-operating-results-2026-02-26"
       ]
     ],
     "fundamental-global": [
@@ -13555,10 +13577,11 @@
         "sell",
         -18.45,
         43.55,
-        700000,
-        37940.37940379404,
-        "cg",
-        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001839341/262eca9b-e780-40f9-90fe-7d97f6194096.pdf"
+        306438.52811888664,
+        16609.13431538681,
+        "fixed",
+        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001839341/262eca9b-e780-40f9-90fe-7d97f6194096.pdf",
+        700000
       ],
       [
         "2023-03-31",
@@ -13969,6 +13992,76 @@
         "https://www.finansavisen.no/teknologi/2024/11/12/8204739/kjell-inge-rokke-og-aker-sitter-pa-bitcoins-verdt-744-millioner-kroner?zephr_sso_ott=ejKy2f"
       ]
     ],
+    "cimg": [
+      [
+        "2025-09-02",
+        "bitcoin",
+        "buy",
+        500,
+        500,
+        55000000,
+        110000,
+        "cg",
+        "https://www.prnewswire.com/news-releases/cimg-inc-completes-the-previously-announced-sale-of-55-million-of-its-common-stock-for-500-bitcoin-302544170.html"
+      ],
+      [
+        "2025-12-17",
+        "bitcoin",
+        "buy",
+        230,
+        730,
+        20175526.72153689,
+        87719.68139798648,
+        "price",
+        "https://www.prnewswire.com/news-releases/cimg-inc-acquires-230-bitcoin-bringing-total-holdings-to-730-302644630.html"
+      ]
+    ],
+    "cleancore-solutions": [
+      [
+        "2025-09-08",
+        "dogecoin",
+        "buy",
+        285420000,
+        285420000,
+        68000000,
+        0.23824539275453718,
+        "cg",
+        "https://www.globenewswire.com/news-release/2025/9/8/3146447/0/en/CleanCore-Solutions-Acquires-285-420-000-DOGE-with-Strategic-Goal-to-Accumulate-First-Milestone-Target-of-1-Billion-DOGE-in-30-Days-as-the-Newly-Launched-Official-Dogecoin-Treasury.html"
+      ],
+      [
+        "2025-09-11",
+        "dogecoin",
+        "buy",
+        214580000,
+        500000000,
+        52671711.06237354,
+        0.24546421410370745,
+        "price",
+        "https://investors.cleancoresol.com/release?i=157750"
+      ],
+      [
+        "2025-09-16",
+        "dogecoin",
+        "buy",
+        100000000,
+        600000000,
+        26832217.661424667,
+        0.2683221766142467,
+        "price",
+        "https://www.globenewswire.com/news-release/2025/09/16/3150793/0/en/CleanCore-Acquires-Additional-100-Million-DOGE-Expanding-Digital-Asset-Treasury-to-Over-600-Million-DOGE.html"
+      ],
+      [
+        "2025-10-07",
+        "dogecoin",
+        "buy",
+        110000000,
+        710000000,
+        29349474.679999392,
+        0.26681340618181265,
+        "price",
+        "https://www.globenewswire.com/news-release/2025/10/07/3162406/0/en/CleanCore-Solutions-Provides-Dogecoin-Treasury-Update-Current-Holdings-Include-710M-DOGE-with-Over-20-Million-in-Unrealized-Gains.html"
+      ]
+    ],
     "exodus-movement": [
       [
         "2023-12-31",
@@ -13987,10 +14080,11 @@
         "buy",
         13,
         1800,
-        53194000,
-        4091846.153846154,
-        "cg",
-        "https://www.sec.gov/ix?doc=/Archives/edgar/data/1821534/000095017024125820/exod-20240930.htm"
+        852838.5925488217,
+        65602.96865760167,
+        "fixed",
+        "https://www.sec.gov/ix?doc=/Archives/edgar/data/1821534/000095017024125820/exod-20240930.htm",
+        53194000
       ],
       [
         "2024-12-12",
@@ -14387,76 +14481,6 @@
         82.68649732797877,
         "price",
         "https://www.exodus.com/investors/news-events/press-releases/detail/118/exodus-movement-inc-may-2026-treasury-update-and-monthly-metrics"
-      ]
-    ],
-    "cimg": [
-      [
-        "2025-09-02",
-        "bitcoin",
-        "buy",
-        500,
-        500,
-        55000000,
-        110000,
-        "cg",
-        "https://www.prnewswire.com/news-releases/cimg-inc-completes-the-previously-announced-sale-of-55-million-of-its-common-stock-for-500-bitcoin-302544170.html"
-      ],
-      [
-        "2025-12-17",
-        "bitcoin",
-        "buy",
-        230,
-        730,
-        20175526.72153689,
-        87719.68139798648,
-        "price",
-        "https://www.prnewswire.com/news-releases/cimg-inc-acquires-230-bitcoin-bringing-total-holdings-to-730-302644630.html"
-      ]
-    ],
-    "cleancore-solutions": [
-      [
-        "2025-09-08",
-        "dogecoin",
-        "buy",
-        285420000,
-        285420000,
-        68000000,
-        0.23824539275453718,
-        "cg",
-        "https://www.globenewswire.com/news-release/2025/9/8/3146447/0/en/CleanCore-Solutions-Acquires-285-420-000-DOGE-with-Strategic-Goal-to-Accumulate-First-Milestone-Target-of-1-Billion-DOGE-in-30-Days-as-the-Newly-Launched-Official-Dogecoin-Treasury.html"
-      ],
-      [
-        "2025-09-11",
-        "dogecoin",
-        "buy",
-        214580000,
-        500000000,
-        52671711.06237354,
-        0.24546421410370745,
-        "price",
-        "https://investors.cleancoresol.com/release?i=157750"
-      ],
-      [
-        "2025-09-16",
-        "dogecoin",
-        "buy",
-        100000000,
-        600000000,
-        26832217.661424667,
-        0.2683221766142467,
-        "price",
-        "https://www.globenewswire.com/news-release/2025/09/16/3150793/0/en/CleanCore-Acquires-Additional-100-Million-DOGE-Expanding-Digital-Asset-Treasury-to-Over-600-Million-DOGE.html"
-      ],
-      [
-        "2025-10-07",
-        "dogecoin",
-        "buy",
-        110000000,
-        710000000,
-        29349474.679999392,
-        0.26681340618181265,
-        "price",
-        "https://www.globenewswire.com/news-release/2025/10/07/3162406/0/en/CleanCore-Solutions-Provides-Dogecoin-Treasury-Update-Current-Holdings-Include-710M-DOGE-with-Over-20-Million-in-Unrealized-Gains.html"
       ]
     ],
     "lite-strategy": [
@@ -14859,10 +14883,11 @@
         "buy",
         412.7,
         412.7,
-        6000000,
-        14538.40562151684,
-        "cg",
-        "https://s3.amazonaws.com/sec.irpass.cc/2831/0001099590-24-000017.htm"
+        22008900.029981807,
+        53329.052653214945,
+        "fixed",
+        "https://s3.amazonaws.com/sec.irpass.cc/2831/0001099590-24-000017.htm",
+        6000000
       ],
       [
         "2025-03-31",
@@ -15039,10 +15064,11 @@
         "buy",
         481.89,
         481.89,
-        18748000,
-        38905.14432754363,
-        "cg",
-        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001086600/76b411a2-2daf-434c-9d40-b34463846514.pdf"
+        40544599.19995452,
+        84136.6270309708,
+        "fixed",
+        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001086600/76b411a2-2daf-434c-9d40-b34463846514.pdf",
+        18748000
       ],
       [
         "2025-05-09",
@@ -15212,10 +15238,11 @@
         "buy",
         5000,
         5833,
-        158083667,
-        31616.7334,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/1784970/000121390025041307/ea0240879-10q_nexttech.htm"
+        411775941.22717965,
+        82355.18824543593,
+        "fixed",
+        "https://www.sec.gov/Archives/edgar/data/1784970/000121390025041307/ea0240879-10q_nexttech.htm",
+        158083667
       ],
       [
         "2026-11-25",
@@ -15673,10 +15700,11 @@
         "buy",
         28.7,
         83.6,
-        2031252,
-        70775.33101045297,
-        "cg",
-        "https://d1io3yog0oux5.cloudfront.net/_ef04cfc6ab256b5a96fe177c2e59a067/lmfunding/db/807/7509/pdf/LMFA+Presentation+2023-06-05++FINAL.pdf"
+        805162.0710125028,
+        28054.42756141125,
+        "fixed",
+        "https://d1io3yog0oux5.cloudfront.net/_ef04cfc6ab256b5a96fe177c2e59a067/lmfunding/db/807/7509/pdf/LMFA+Presentation+2023-06-05++FINAL.pdf",
+        2031252
       ],
       [
         "2024-01-18",
@@ -15971,6 +15999,31 @@
         "https://www.khgames.co.kr/news/articleView.html?idxno=309326"
       ]
     ],
+    "angel-studios-inc": [
+      [
+        "2024-10-15",
+        "bitcoin",
+        "buy",
+        300,
+        300,
+        18708000,
+        62360,
+        "cg",
+        "https://www.sec.gov/Archives/edgar/data/1671941/000110465924108550/tm2426218d1_8k.htm"
+      ],
+      [
+        "2025-03-31",
+        "bitcoin",
+        "buy",
+        3.1,
+        303.1,
+        255301.0835608514,
+        82355.18824543593,
+        "fixed",
+        "https://www.sec.gov/Archives/edgar/data/1671941/000155837025007836/none-20250331x10q.htm",
+        111028
+      ]
+    ],
     "lion-group-holding": [
       [
         "2025-06-26",
@@ -16070,6 +16123,200 @@
         28.878152783439887,
         "price",
         "https://www.sec.gov/Archives/edgar/data/1806524/000121390025120390/ea026911201ex99-1_lion.htm"
+      ]
+    ],
+    "pop-culture-group-co-ltd": [
+      [
+        "2025-09-10",
+        "bitcoin",
+        "buy",
+        300,
+        300,
+        33000000,
+        110000,
+        "cg",
+        "https://www.sec.gov/Archives/edgar/data/1807389/000121390025086393/ea0256791-6k_pop.htm"
+      ]
+    ],
+    "bitplanet-co": [
+      [
+        "2025-10-27",
+        "bitcoin",
+        "buy",
+        92.67,
+        92.67,
+        10902347.49,
+        117647,
+        "cg",
+        "https://x.com/Bitplanet_KR/status/1982596927737778660"
+      ],
+      [
+        "2025-10-28",
+        "bitcoin",
+        "buy",
+        9,
+        101.67,
+        1093302,
+        121478,
+        "cg",
+        "https://x.com/Bitplanet_KR/status/1982931187162128416"
+      ],
+      [
+        "2025-10-29",
+        "bitcoin",
+        "buy",
+        9,
+        110.67,
+        1090000,
+        121111.11111111111,
+        "cg",
+        "https://x.com/Bitplanet_KR/status/1983291208806867275"
+      ],
+      [
+        "2025-10-30",
+        "bitcoin",
+        "buy",
+        9,
+        119.67,
+        990234.7885818359,
+        110026.087620204,
+        "fixed",
+        "https://x.com/Bitplanet_KR/status/1983652209188344241",
+        10800000
+      ],
+      [
+        "2025-10-31",
+        "bitcoin",
+        "buy",
+        9,
+        128.67,
+        1050000,
+        116666.66666666667,
+        "cg",
+        "https://x.com/Bitplanet_KR/status/1984006422720590037"
+      ],
+      [
+        "2025-11-02",
+        "bitcoin",
+        "buy",
+        14,
+        151.67,
+        1660000,
+        118571.42857142857,
+        "cg",
+        "https://x.com/Bitplanet_KR/status/1984771361336934689"
+      ],
+      [
+        "2025-11-05",
+        "bitcoin",
+        "buy",
+        21,
+        172.67,
+        2502617.09,
+        119172.24238095238,
+        "cg",
+        "https://x.com/Bitplanet_KR/status/1985830647710032327"
+      ],
+      [
+        "2025-11-06",
+        "bitcoin",
+        "buy",
+        12.33,
+        185,
+        1080000,
+        87591.24087591241,
+        "cg",
+        "https://x.com/Bitplanet_KR/status/1986189346891046929"
+      ],
+      [
+        "2025-11-07",
+        "bitcoin",
+        "buy",
+        15,
+        200,
+        1640000,
+        109333.33333333333,
+        "cg",
+        "https://x.com/Bitplanet_KR/status/1986545709412462626/photo/1"
+      ],
+      [
+        "2025-11-26",
+        "bitcoin",
+        "buy",
+        28.5,
+        228.5,
+        2603047.5,
+        91335,
+        "cg",
+        "https://x.com/Bitplanet_KR/status/1993527477797314734"
+      ],
+      [
+        "2025-11-27",
+        "bitcoin",
+        "buy",
+        17,
+        245.5,
+        1639208,
+        96424,
+        "cg",
+        "https://x.com/Bitplanet_KR/status/1993898094157516801"
+      ],
+      [
+        "2025-11-28",
+        "bitcoin",
+        "buy",
+        19.5,
+        265,
+        1862562,
+        95516,
+        "cg",
+        "https://x.com/Bitplanet_KR/status/1994404708606148910"
+      ],
+      [
+        "2026-02-28",
+        "bitcoin",
+        "buy",
+        35,
+        300,
+        2300000,
+        65714.28571428571,
+        "cg",
+        "https://bit-planet.kr/press/25"
+      ]
+    ],
+    "s-science-company": [
+      [
+        "2025-08-26",
+        "bitcoin",
+        "buy",
+        30.74,
+        30.7408546,
+        3400000,
+        110605.07482108004,
+        "cg",
+        "https://s-science.jp/cms/wp-content/uploads/2025/10/208b8200c45a08969c4ee54a2433809a.pdf"
+      ],
+      [
+        "2025-09-09",
+        "bitcoin",
+        "buy",
+        151.24,
+        181.981024,
+        17000000,
+        112404.125892621,
+        "cg",
+        "https://s-science.jp/cms/wp-content/uploads/2025/10/ec8ea4f5f9f2523e19c050b337515845.pdf"
+      ],
+      [
+        "2025-10-02",
+        "bitcoin",
+        "buy",
+        114.26,
+        296.2406218,
+        13600000,
+        119026.78102573079,
+        "cg",
+        "https://s-science.jp/cms/wp-content/uploads/2025/10/6ad58b6e823bb252c1d7c3386f8557d3.pdf"
       ]
     ],
     "digitalx": [
@@ -16226,223 +16473,6 @@
         63701.35288114535,
         "price",
         "https://clients3.weblink.com.au/pdf/DCC/03114828.pdf"
-      ]
-    ],
-    "angel-studios-inc": [
-      [
-        "2024-10-15",
-        "bitcoin",
-        "buy",
-        300,
-        300,
-        18708000,
-        62360,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/1671941/000110465924108550/tm2426218d1_8k.htm"
-      ],
-      [
-        "2025-03-31",
-        "bitcoin",
-        "buy",
-        3.1,
-        303.1,
-        111028,
-        35815.48387096774,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/1671941/000155837025007836/none-20250331x10q.htm"
-      ]
-    ],
-    "pop-culture-group-co-ltd": [
-      [
-        "2025-09-10",
-        "bitcoin",
-        "buy",
-        300,
-        300,
-        33000000,
-        110000,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/1807389/000121390025086393/ea0256791-6k_pop.htm"
-      ]
-    ],
-    "bitplanet-co": [
-      [
-        "2025-10-27",
-        "bitcoin",
-        "buy",
-        92.67,
-        92.67,
-        10902347.49,
-        117647,
-        "cg",
-        "https://x.com/Bitplanet_KR/status/1982596927737778660"
-      ],
-      [
-        "2025-10-28",
-        "bitcoin",
-        "buy",
-        9,
-        101.67,
-        1093302,
-        121478,
-        "cg",
-        "https://x.com/Bitplanet_KR/status/1982931187162128416"
-      ],
-      [
-        "2025-10-29",
-        "bitcoin",
-        "buy",
-        9,
-        110.67,
-        1090000,
-        121111.11111111111,
-        "cg",
-        "https://x.com/Bitplanet_KR/status/1983291208806867275"
-      ],
-      [
-        "2025-10-30",
-        "bitcoin",
-        "buy",
-        9,
-        119.67,
-        10800000,
-        1200000,
-        "cg",
-        "https://x.com/Bitplanet_KR/status/1983652209188344241"
-      ],
-      [
-        "2025-10-31",
-        "bitcoin",
-        "buy",
-        9,
-        128.67,
-        1050000,
-        116666.66666666667,
-        "cg",
-        "https://x.com/Bitplanet_KR/status/1984006422720590037"
-      ],
-      [
-        "2025-11-02",
-        "bitcoin",
-        "buy",
-        14,
-        151.67,
-        1660000,
-        118571.42857142857,
-        "cg",
-        "https://x.com/Bitplanet_KR/status/1984771361336934689"
-      ],
-      [
-        "2025-11-05",
-        "bitcoin",
-        "buy",
-        21,
-        172.67,
-        2502617.09,
-        119172.24238095238,
-        "cg",
-        "https://x.com/Bitplanet_KR/status/1985830647710032327"
-      ],
-      [
-        "2025-11-06",
-        "bitcoin",
-        "buy",
-        12.33,
-        185,
-        1080000,
-        87591.24087591241,
-        "cg",
-        "https://x.com/Bitplanet_KR/status/1986189346891046929"
-      ],
-      [
-        "2025-11-07",
-        "bitcoin",
-        "buy",
-        15,
-        200,
-        1640000,
-        109333.33333333333,
-        "cg",
-        "https://x.com/Bitplanet_KR/status/1986545709412462626/photo/1"
-      ],
-      [
-        "2025-11-26",
-        "bitcoin",
-        "buy",
-        28.5,
-        228.5,
-        2603047.5,
-        91335,
-        "cg",
-        "https://x.com/Bitplanet_KR/status/1993527477797314734"
-      ],
-      [
-        "2025-11-27",
-        "bitcoin",
-        "buy",
-        17,
-        245.5,
-        1639208,
-        96424,
-        "cg",
-        "https://x.com/Bitplanet_KR/status/1993898094157516801"
-      ],
-      [
-        "2025-11-28",
-        "bitcoin",
-        "buy",
-        19.5,
-        265,
-        1862562,
-        95516,
-        "cg",
-        "https://x.com/Bitplanet_KR/status/1994404708606148910"
-      ],
-      [
-        "2026-02-28",
-        "bitcoin",
-        "buy",
-        35,
-        300,
-        2300000,
-        65714.28571428571,
-        "cg",
-        "https://bit-planet.kr/press/25"
-      ]
-    ],
-    "s-science-company": [
-      [
-        "2025-08-26",
-        "bitcoin",
-        "buy",
-        30.74,
-        30.7408546,
-        3400000,
-        110605.07482108004,
-        "cg",
-        "https://s-science.jp/cms/wp-content/uploads/2025/10/208b8200c45a08969c4ee54a2433809a.pdf"
-      ],
-      [
-        "2025-09-09",
-        "bitcoin",
-        "buy",
-        151.24,
-        181.981024,
-        17000000,
-        112404.125892621,
-        "cg",
-        "https://s-science.jp/cms/wp-content/uploads/2025/10/ec8ea4f5f9f2523e19c050b337515845.pdf"
-      ],
-      [
-        "2025-10-02",
-        "bitcoin",
-        "buy",
-        114.26,
-        296.2406218,
-        13600000,
-        119026.78102573079,
-        "cg",
-        "https://s-science.jp/cms/wp-content/uploads/2025/10/6ad58b6e823bb252c1d7c3386f8557d3.pdf"
       ]
     ],
     "the9-limited": [
@@ -16794,6 +16824,41 @@
         82355.18824543593,
         "price",
         "https://coinshares-files.s3.eu-north-1.amazonaws.com/coinshares_earnings_report_q1_2025.pdf"
+      ]
+    ],
+    "kr1-plc": [
+      [
+        "2026-08-31",
+        "bitcoin",
+        "buy",
+        0,
+        21,
+        0,
+        null,
+        "price",
+        "https://polaris.brighterir.com/public/kr1_plc/news/rns/story/xzdnnow"
+      ],
+      [
+        "2026-08-31",
+        "ethereum",
+        "buy",
+        0,
+        6219,
+        0,
+        null,
+        "price",
+        "https://polaris.brighterir.com/public/kr1_plc/news/rns/story/xzdnnow"
+      ],
+      [
+        "2026-08-31",
+        "bittensor",
+        "buy",
+        0,
+        5027,
+        0,
+        null,
+        "price",
+        "https://polaris.brighterir.com/public/kr1_plc/news/rns/story/xzdnnow"
       ]
     ],
     "wemade": [
@@ -17163,41 +17228,6 @@
         "https://vanadi.es/en/vanadi-treasury_en/#"
       ]
     ],
-    "kr1-plc": [
-      [
-        "2026-08-31",
-        "bitcoin",
-        "buy",
-        0,
-        21,
-        0,
-        null,
-        "price",
-        "https://polaris.brighterir.com/public/kr1_plc/news/rns/story/xzdnnow"
-      ],
-      [
-        "2026-08-31",
-        "ethereum",
-        "buy",
-        0,
-        6219,
-        0,
-        null,
-        "price",
-        "https://polaris.brighterir.com/public/kr1_plc/news/rns/story/xzdnnow"
-      ],
-      [
-        "2026-08-31",
-        "bittensor",
-        "buy",
-        0,
-        5027,
-        0,
-        null,
-        "price",
-        "https://polaris.brighterir.com/public/kr1_plc/news/rns/story/xzdnnow"
-      ]
-    ],
     "rumble": [
       [
         "2025-03-12",
@@ -17468,175 +17498,6 @@
         92064.9808828641,
         "cg",
         "https://x.com/btcNLNico/status/1952311932230180989/photo/1"
-      ]
-    ],
-    "matador-technologies": [
-      [
-        "2025-01-13",
-        "bitcoin",
-        "buy",
-        29,
-        29,
-        2793889,
-        96341,
-        "cg",
-        "https://www.globenewswire.com/news-release/2025/01/13/3008613/0/en/Matador-Technologies-Inc-Announces-Completion-of-Bitcoin-Purchase.html"
-      ],
-      [
-        "2025-01-30",
-        "bitcoin",
-        "buy",
-        35.69,
-        64.69,
-        3701615.774942542,
-        103715.7684209174,
-        "price",
-        "https://x.com/buymatador/status/1885005503564038496"
-      ],
-      [
-        "2025-02-06",
-        "bitcoin",
-        "buy",
-        3.45,
-        68.14,
-        333314.87792719307,
-        96613.00809483856,
-        "price",
-        "https://x.com/buymatador/status/1887521550288425241"
-      ],
-      [
-        "2025-06-25",
-        "bitcoin",
-        "buy",
-        8.86,
-        77,
-        939476.3928566542,
-        106035.7102547014,
-        "price",
-        "https://x.com/buymatador/status/1937838074622329292"
-      ],
-      [
-        "2025-10-15",
-        "bitcoin",
-        "buy",
-        5,
-        82,
-        579188,
-        115837.6,
-        "cg",
-        "https://www.globenewswire.com/news-release/2025/10/15/3166964/0/en/Matador-Acquires-5-Bitcoin-for-CAD-810-733-Bringing-Its-Total-Bitcoin-and-Bitcoin-Equivalent-Holdings-to-82.html?_gl=1*1cdtitb*_up*MQ..*_ga*NTMzMzIwNjAuMTc2Nzg3MTIyNA..*_ga_ERWPGTJ5X8*czE3Njc4NzEyMjMkbzEkZzAkdDE3Njc4NzEyNDgkajM1JGwwJGgw"
-      ],
-      [
-        "2025-11-11",
-        "bitcoin",
-        "buy",
-        92,
-        175,
-        9453184,
-        102752,
-        "cg",
-        "https://www.globenewswire.com/news-release/2025/11/11/3185324/0/en/Matador-Technologies-Announces-Initial-USD-10-5M-Draw-Under-USD-100M-Convertible-Note-Facility-Underscoring-Strength-and-Execution-in-the-Digital-Asset-Market.html"
-      ]
-    ],
-    "bitcoin-treasury-capital": [
-      [
-        "2025-07-06",
-        "bitcoin",
-        "buy",
-        147,
-        147,
-        15907754.38305023,
-        108216.01621122604,
-        "price",
-        "https://www.btc.se/investors"
-      ],
-      [
-        "2025-07-09",
-        "bitcoin",
-        "buy",
-        5,
-        152,
-        544728.5451819677,
-        108945.70903639353,
-        "price",
-        "https://x.com/BitcoinTCAB/status/1943673596750053776"
-      ],
-      [
-        "2025-07-18",
-        "bitcoin",
-        "sell",
-        -0.65,
-        155.9,
-        16666674,
-        25641036.923076924,
-        "cg",
-        "https://news.cision.com/btc-ab/r/btc-ab-has-acquired-4-55-bitcoin--provides-net-asset-value--nav--update,c4209022"
-      ],
-      [
-        "2025-07-18",
-        "bitcoin",
-        "buy",
-        4.55,
-        156.6,
-        542999.3770195483,
-        119340.52242187876,
-        "price",
-        "https://news.cision.com/btc-ab/r/btc-ab-has-acquired-4-55-bitcoin--provides-net-asset-value--nav--update,c4209022"
-      ],
-      [
-        "2025-07-23",
-        "bitcoin",
-        "buy",
-        0.35,
-        156.3,
-        38014,
-        108611.42857142858,
-        "cg",
-        "https://www.btc.se/analytics"
-      ],
-      [
-        "2025-07-25",
-        "bitcoin",
-        "buy",
-        10,
-        166.3,
-        1196870,
-        119687,
-        "cg",
-        "https://x.com/BitcoinTCAB/status/1948632270015004956?t=UDOruT4rUnSrmaMyItNqKg&s=19"
-      ],
-      [
-        "2025-08-14",
-        "bitcoin",
-        "buy",
-        21,
-        187.3,
-        2499540,
-        119025.71428571429,
-        "cg",
-        "https://news.cision.com/btc-ab/r/btc-ab-enters-into-21-btc-convertible-loan-agreement-with-strike-price-of-sek-400--with-up-to-105-bt,c4218286"
-      ],
-      [
-        "2025-12-31",
-        "bitcoin",
-        "sell",
-        -20.97,
-        166.33,
-        1852987.255296036,
-        88363.72223633934,
-        "price",
-        "https://mb.cision.com/Main/23797/4300137/3907215.pdf"
-      ],
-      [
-        "2026-04-01",
-        "bitcoin",
-        "buy",
-        1,
-        167.33,
-        68706,
-        68706,
-        "cg",
-        "https://ir.spotlightstockmarket.com/en/market-overview/news/news-article/?id=113258&publisher=370"
       ]
     ],
     "quantum-solutions": [
@@ -17938,6 +17799,281 @@
         "https://www.quantum-s.co.jp/en/detail?id=1978"
       ]
     ],
+    "matador-technologies": [
+      [
+        "2025-01-13",
+        "bitcoin",
+        "buy",
+        29,
+        29,
+        2793889,
+        96341,
+        "cg",
+        "https://www.globenewswire.com/news-release/2025/01/13/3008613/0/en/Matador-Technologies-Inc-Announces-Completion-of-Bitcoin-Purchase.html"
+      ],
+      [
+        "2025-01-30",
+        "bitcoin",
+        "buy",
+        35.69,
+        64.69,
+        3701615.774942542,
+        103715.7684209174,
+        "price",
+        "https://x.com/buymatador/status/1885005503564038496"
+      ],
+      [
+        "2025-02-06",
+        "bitcoin",
+        "buy",
+        3.45,
+        68.14,
+        333314.87792719307,
+        96613.00809483856,
+        "price",
+        "https://x.com/buymatador/status/1887521550288425241"
+      ],
+      [
+        "2025-06-25",
+        "bitcoin",
+        "buy",
+        8.86,
+        77,
+        939476.3928566542,
+        106035.7102547014,
+        "price",
+        "https://x.com/buymatador/status/1937838074622329292"
+      ],
+      [
+        "2025-10-15",
+        "bitcoin",
+        "buy",
+        5,
+        82,
+        579188,
+        115837.6,
+        "cg",
+        "https://www.globenewswire.com/news-release/2025/10/15/3166964/0/en/Matador-Acquires-5-Bitcoin-for-CAD-810-733-Bringing-Its-Total-Bitcoin-and-Bitcoin-Equivalent-Holdings-to-82.html?_gl=1*1cdtitb*_up*MQ..*_ga*NTMzMzIwNjAuMTc2Nzg3MTIyNA..*_ga_ERWPGTJ5X8*czE3Njc4NzEyMjMkbzEkZzAkdDE3Njc4NzEyNDgkajM1JGwwJGgw"
+      ],
+      [
+        "2025-11-11",
+        "bitcoin",
+        "buy",
+        92,
+        175,
+        9453184,
+        102752,
+        "cg",
+        "https://www.globenewswire.com/news-release/2025/11/11/3185324/0/en/Matador-Technologies-Announces-Initial-USD-10-5M-Draw-Under-USD-100M-Convertible-Note-Facility-Underscoring-Strength-and-Execution-in-the-Digital-Asset-Market.html"
+      ]
+    ],
+    "circle-internet-group": [
+      [
+        "2025-06-30",
+        "bitcoin",
+        "buy",
+        73,
+        73,
+        7912275.313543581,
+        108387.33306224084,
+        "fixed",
+        "https://s206.q4cdn.com/265218871/files/doc_financials/2025/q2/f821ae11-0f00-407c-b48a-ab440e9ee3b0.pdf",
+        2193000
+      ],
+      [
+        "2025-06-30",
+        "ethereum",
+        "buy",
+        1726,
+        1726,
+        4412000,
+        2556.199304750869,
+        "cg",
+        "https://s206.q4cdn.com/265218871/files/doc_financials/2025/q2/f821ae11-0f00-407c-b48a-ab440e9ee3b0.pdf"
+      ],
+      [
+        "2025-06-30",
+        "sui",
+        "buy",
+        3564079,
+        3564079,
+        7792000,
+        2.1862590587919066,
+        "cg",
+        "https://s206.q4cdn.com/265218871/files/doc_financials/2025/q2/f821ae11-0f00-407c-b48a-ab440e9ee3b0.pdf"
+      ],
+      [
+        "2025-09-30",
+        "bitcoin",
+        "buy",
+        1,
+        74,
+        114327.17133804818,
+        114327.17133804818,
+        "fixed",
+        "https://s206.q4cdn.com/265218871/files/doc_financials/2025/q3/d6734f9b-253c-4e49-b7e4-112a2600c73b.pdf",
+        35000
+      ],
+      [
+        "2025-09-30",
+        "ethereum",
+        "buy",
+        21,
+        1744,
+        108000,
+        5142.857142857143,
+        "cg",
+        "https://s206.q4cdn.com/265218871/files/doc_financials/2025/q3/d6734f9b-253c-4e49-b7e4-112a2600c73b.pdf"
+      ],
+      [
+        "2025-09-30",
+        "sui",
+        "buy",
+        137163,
+        3701242,
+        479000,
+        3.492195417131442,
+        "cg",
+        "https://s206.q4cdn.com/265218871/files/doc_financials/2025/q3/d6734f9b-253c-4e49-b7e4-112a2600c73b.pdf"
+      ]
+    ],
+    "tao-synergies": [
+      [
+        "2025-07-17",
+        "bittensor",
+        "buy",
+        29899,
+        29899,
+        9986266,
+        334,
+        "cg",
+        "https://ir.taosynergies.com/tao-synergies-acquires-10-million-of-bittensor-tao-to-become-largest-publicly-traded-pure-play-tao-holder-2/"
+      ],
+      [
+        "2025-08-06",
+        "bittensor",
+        "buy",
+        12212,
+        42111,
+        4177708.5943276617,
+        342.0986402168082,
+        "price",
+        "https://ir.taosynergies.com/tao-synergies-accelerates-decentralized-ai-treasury-strategy-with-42111-bittensor-tao-tokens-acquired-and-earned-through-staking-to-date/"
+      ],
+      [
+        "2025-10-20",
+        "bittensor",
+        "buy",
+        11947,
+        54058,
+        5244330.619825598,
+        438.9663195635388,
+        "price",
+        "https://ir.taosynergies.com/single-news-releases/?storyId=7825494587515336"
+      ]
+    ],
+    "bitcoin-treasury-capital": [
+      [
+        "2025-07-06",
+        "bitcoin",
+        "buy",
+        147,
+        147,
+        15907754.38305023,
+        108216.01621122604,
+        "price",
+        "https://www.btc.se/investors"
+      ],
+      [
+        "2025-07-09",
+        "bitcoin",
+        "buy",
+        5,
+        152,
+        544728.5451819677,
+        108945.70903639353,
+        "price",
+        "https://x.com/BitcoinTCAB/status/1943673596750053776"
+      ],
+      [
+        "2025-07-18",
+        "bitcoin",
+        "sell",
+        -0.65,
+        155.9,
+        77571.3395742212,
+        119340.52242187876,
+        "fixed",
+        "https://news.cision.com/btc-ab/r/btc-ab-has-acquired-4-55-bitcoin--provides-net-asset-value--nav--update,c4209022",
+        16666674
+      ],
+      [
+        "2025-07-18",
+        "bitcoin",
+        "buy",
+        4.55,
+        156.6,
+        542999.3770195483,
+        119340.52242187876,
+        "price",
+        "https://news.cision.com/btc-ab/r/btc-ab-has-acquired-4-55-bitcoin--provides-net-asset-value--nav--update,c4209022"
+      ],
+      [
+        "2025-07-23",
+        "bitcoin",
+        "buy",
+        0.35,
+        156.3,
+        38014,
+        108611.42857142858,
+        "cg",
+        "https://www.btc.se/analytics"
+      ],
+      [
+        "2025-07-25",
+        "bitcoin",
+        "buy",
+        10,
+        166.3,
+        1196870,
+        119687,
+        "cg",
+        "https://x.com/BitcoinTCAB/status/1948632270015004956?t=UDOruT4rUnSrmaMyItNqKg&s=19"
+      ],
+      [
+        "2025-08-14",
+        "bitcoin",
+        "buy",
+        21,
+        187.3,
+        2499540,
+        119025.71428571429,
+        "cg",
+        "https://news.cision.com/btc-ab/r/btc-ab-enters-into-21-btc-convertible-loan-agreement-with-strike-price-of-sek-400--with-up-to-105-bt,c4218286"
+      ],
+      [
+        "2025-12-31",
+        "bitcoin",
+        "sell",
+        -20.97,
+        166.33,
+        1852987.255296036,
+        88363.72223633934,
+        "price",
+        "https://mb.cision.com/Main/23797/4300137/3907215.pdf"
+      ],
+      [
+        "2026-04-01",
+        "bitcoin",
+        "buy",
+        1,
+        167.33,
+        68706,
+        68706,
+        "cg",
+        "https://ir.spotlightstockmarket.com/en/market-overview/news/news-article/?id=113258&publisher=370"
+      ]
+    ],
     "hive-digital-technologies": [
       [
         "2019-03-31",
@@ -18202,109 +18338,6 @@
         71320.29306465392,
         "price",
         "https://www.hivedigitaltechnologies.com/static/hivesite/filings/000106299326002973/form10k.htm"
-      ]
-    ],
-    "circle-internet-group": [
-      [
-        "2025-06-30",
-        "bitcoin",
-        "buy",
-        73,
-        73,
-        2193000,
-        30041.095890410958,
-        "cg",
-        "https://s206.q4cdn.com/265218871/files/doc_financials/2025/q2/f821ae11-0f00-407c-b48a-ab440e9ee3b0.pdf"
-      ],
-      [
-        "2025-06-30",
-        "ethereum",
-        "buy",
-        1726,
-        1726,
-        4412000,
-        2556.199304750869,
-        "cg",
-        "https://s206.q4cdn.com/265218871/files/doc_financials/2025/q2/f821ae11-0f00-407c-b48a-ab440e9ee3b0.pdf"
-      ],
-      [
-        "2025-06-30",
-        "sui",
-        "buy",
-        3564079,
-        3564079,
-        7792000,
-        2.1862590587919066,
-        "cg",
-        "https://s206.q4cdn.com/265218871/files/doc_financials/2025/q2/f821ae11-0f00-407c-b48a-ab440e9ee3b0.pdf"
-      ],
-      [
-        "2025-09-30",
-        "bitcoin",
-        "buy",
-        1,
-        74,
-        35000,
-        35000,
-        "cg",
-        "https://s206.q4cdn.com/265218871/files/doc_financials/2025/q3/d6734f9b-253c-4e49-b7e4-112a2600c73b.pdf"
-      ],
-      [
-        "2025-09-30",
-        "ethereum",
-        "buy",
-        21,
-        1744,
-        108000,
-        5142.857142857143,
-        "cg",
-        "https://s206.q4cdn.com/265218871/files/doc_financials/2025/q3/d6734f9b-253c-4e49-b7e4-112a2600c73b.pdf"
-      ],
-      [
-        "2025-09-30",
-        "sui",
-        "buy",
-        137163,
-        3701242,
-        479000,
-        3.492195417131442,
-        "cg",
-        "https://s206.q4cdn.com/265218871/files/doc_financials/2025/q3/d6734f9b-253c-4e49-b7e4-112a2600c73b.pdf"
-      ]
-    ],
-    "tao-synergies": [
-      [
-        "2025-07-17",
-        "bittensor",
-        "buy",
-        29899,
-        29899,
-        9986266,
-        334,
-        "cg",
-        "https://ir.taosynergies.com/tao-synergies-acquires-10-million-of-bittensor-tao-to-become-largest-publicly-traded-pure-play-tao-holder-2/"
-      ],
-      [
-        "2025-08-06",
-        "bittensor",
-        "buy",
-        12212,
-        42111,
-        4177708.5943276617,
-        342.0986402168082,
-        "price",
-        "https://ir.taosynergies.com/tao-synergies-accelerates-decentralized-ai-treasury-strategy-with-42111-bittensor-tao-tokens-acquired-and-earned-through-staking-to-date/"
-      ],
-      [
-        "2025-10-20",
-        "bittensor",
-        "buy",
-        11947,
-        54058,
-        5244330.619825598,
-        438.9663195635388,
-        "price",
-        "https://ir.taosynergies.com/single-news-releases/?storyId=7825494587515336"
       ]
     ],
     "frmo-corp": [
@@ -18766,6 +18799,74 @@
         "https://webfiles.thecse.com/Six_-_Acquire_BTC_-_July_23_2025.pdf?Fb46UpgnnQNecr0MUvLRCcMqVAxHkbCm"
       ]
     ],
+    "digipowerx": [
+      [
+        "2025-07-31",
+        "bitcoin",
+        "buy",
+        21,
+        61,
+        2474383.888783023,
+        117827.80422776302,
+        "price",
+        "https://www.digipowerx.com/press-releases/zzw8qpx09gtmyenueqhuewwc"
+      ],
+      [
+        "2025-07-31",
+        "ethereum",
+        "buy",
+        516.64,
+        516.64,
+        1967045.637052664,
+        3807.381613991685,
+        "price",
+        "https://www.digipowerx.com/press-releases/zzw8qpx09gtmyenueqhuewwc"
+      ],
+      [
+        "2025-08-31",
+        "bitcoin",
+        "buy",
+        24,
+        85,
+        2612069.66248242,
+        108836.2359367675,
+        "price",
+        "https://www.digipowerx.com/press-releases/fe7hjgnaqt51ovfijyo84m0v"
+      ],
+      [
+        "2025-08-31",
+        "ethereum",
+        "buy",
+        483.36,
+        1000,
+        2113949.7076972076,
+        4373.447756738678,
+        "price",
+        "https://www.digipowerx.com/press-releases/fe7hjgnaqt51ovfijyo84m0v"
+      ],
+      [
+        "2025-09-30",
+        "bitcoin",
+        "buy",
+        15,
+        100,
+        1714907.5700707226,
+        114327.17133804817,
+        "price",
+        "https://www.digipowerx.com/press-releases/gh4klaqi6yw8xvi6rvyu0e03"
+      ],
+      [
+        "2025-10-31",
+        "bitcoin",
+        "buy",
+        12,
+        112,
+        1300912.559099136,
+        108409.379924928,
+        "price",
+        "https://www.digipowerx.com/press-releases/oxdgsr8j9qcy7mhnq8zjacso"
+      ]
+    ],
     "k33-ab": [
       [
         "2025-06-03",
@@ -18856,74 +18957,6 @@
         "https://k33.com/ir/article?slug=k33-completes-strategic-purchase-of-15-bitcoin"
       ]
     ],
-    "digipowerx": [
-      [
-        "2025-07-31",
-        "bitcoin",
-        "buy",
-        21,
-        61,
-        2474383.888783023,
-        117827.80422776302,
-        "price",
-        "https://www.digipowerx.com/press-releases/zzw8qpx09gtmyenueqhuewwc"
-      ],
-      [
-        "2025-07-31",
-        "ethereum",
-        "buy",
-        516.64,
-        516.64,
-        1967045.637052664,
-        3807.381613991685,
-        "price",
-        "https://www.digipowerx.com/press-releases/zzw8qpx09gtmyenueqhuewwc"
-      ],
-      [
-        "2025-08-31",
-        "bitcoin",
-        "buy",
-        24,
-        85,
-        2612069.66248242,
-        108836.2359367675,
-        "price",
-        "https://www.digipowerx.com/press-releases/fe7hjgnaqt51ovfijyo84m0v"
-      ],
-      [
-        "2025-08-31",
-        "ethereum",
-        "buy",
-        483.36,
-        1000,
-        2113949.7076972076,
-        4373.447756738678,
-        "price",
-        "https://www.digipowerx.com/press-releases/fe7hjgnaqt51ovfijyo84m0v"
-      ],
-      [
-        "2025-09-30",
-        "bitcoin",
-        "buy",
-        15,
-        100,
-        1714907.5700707226,
-        114327.17133804817,
-        "price",
-        "https://www.digipowerx.com/press-releases/gh4klaqi6yw8xvi6rvyu0e03"
-      ],
-      [
-        "2025-10-31",
-        "bitcoin",
-        "buy",
-        12,
-        112,
-        1300912.559099136,
-        108409.379924928,
-        "price",
-        "https://www.digipowerx.com/press-releases/oxdgsr8j9qcy7mhnq8zjacso"
-      ]
-    ],
     "btcs-s-a": [
       [
         "2025-09-26",
@@ -18979,109 +19012,6 @@
         93649.6319764084,
         "price",
         "https://newconnect.pl/komunikat?geru_id=235998&title=Zamkni%C4%99cie+wcze%C5%9Bniejszej+pozycji+oraz+zawarcie+nowej+transakcji+na+instrumentach+pochodnych+na+Bitcoin+w+ramach+wsp%C3%B3%C5%82pracy+z+QCP+Trading+Pte.+Ltd.#pvy7zfso61"
-      ]
-    ],
-    "vaultz-capital": [
-      [
-        "2025-06-24",
-        "bitcoin",
-        "buy",
-        10,
-        10,
-        1046210,
-        104621,
-        "cg",
-        "https://x.com/btcNLNico/status/1937436135221002612"
-      ],
-      [
-        "2025-06-30",
-        "bitcoin",
-        "buy",
-        40,
-        50,
-        4319800,
-        107995,
-        "cg",
-        "https://www.londonstockexchange.com/news-article/market-news/bitcoin-treasury-update-purchase-of-bitcoin/17109280"
-      ],
-      [
-        "2025-07-21",
-        "bitcoin",
-        "buy",
-        20,
-        70,
-        2387600,
-        119380,
-        "cg",
-        "https://x.com/btcNLNico/status/1947178039281881454?t=ewmyJywUIsAfWnsmi7Agbw&s=19"
-      ],
-      [
-        "2025-08-06",
-        "bitcoin",
-        "buy",
-        47.85,
-        117.8,
-        5683027,
-        118767.54440961337,
-        "cg",
-        "https://x.com/btcNLNico/status/1952974571864236288?t=gCIveComRb0h3Urn3iWlcw&s=19"
-      ],
-      [
-        "2025-08-13",
-        "bitcoin",
-        "buy",
-        17.15,
-        135,
-        2063265,
-        120306.99708454811,
-        "cg",
-        "https://x.com/V3TC_21/status/1955582541685244133"
-      ]
-    ],
-    "horizon-kinetics-holding-corp": [
-      [
-        "2023-12-31",
-        "bitcoin",
-        "buy",
-        129.8,
-        129.8,
-        1555000,
-        11979.969183359013,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/88000/000095017024125625/slgdd-20240930.htm"
-      ],
-      [
-        "2025-03-31",
-        "bitcoin",
-        "buy",
-        1.2,
-        131,
-        147000,
-        122500,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/88000/000095017025071619/hkhc-20250331.htm"
-      ],
-      [
-        "2025-12-31",
-        "litecoin",
-        "buy",
-        1268,
-        1268,
-        143000,
-        112.77602523659306,
-        "cg",
-        "https://www.sec.gov/Archives/edgar/data/88000/000119312526104113/hkhc-20251231.htm"
-      ],
-      [
-        "2026-03-31",
-        "litecoin",
-        "buy",
-        1278,
-        2546,
-        68091.49512182399,
-        53.27973014227229,
-        "price",
-        "https://www.sec.gov/Archives/edgar/data/88000/000119312526225482/hkhc-20260331.htm"
       ]
     ],
     "def-consulting": [
@@ -19150,6 +19080,110 @@
         4102.881080069843,
         "cg",
         "https://def-consulting.co.jp/wp-content/uploads/20251028_1.pdf"
+      ]
+    ],
+    "vaultz-capital": [
+      [
+        "2025-06-24",
+        "bitcoin",
+        "buy",
+        10,
+        10,
+        1046210,
+        104621,
+        "cg",
+        "https://x.com/btcNLNico/status/1937436135221002612"
+      ],
+      [
+        "2025-06-30",
+        "bitcoin",
+        "buy",
+        40,
+        50,
+        4319800,
+        107995,
+        "cg",
+        "https://www.londonstockexchange.com/news-article/market-news/bitcoin-treasury-update-purchase-of-bitcoin/17109280"
+      ],
+      [
+        "2025-07-21",
+        "bitcoin",
+        "buy",
+        20,
+        70,
+        2387600,
+        119380,
+        "cg",
+        "https://x.com/btcNLNico/status/1947178039281881454?t=ewmyJywUIsAfWnsmi7Agbw&s=19"
+      ],
+      [
+        "2025-08-06",
+        "bitcoin",
+        "buy",
+        47.85,
+        117.8,
+        5683027,
+        118767.54440961337,
+        "cg",
+        "https://x.com/btcNLNico/status/1952974571864236288?t=gCIveComRb0h3Urn3iWlcw&s=19"
+      ],
+      [
+        "2025-08-13",
+        "bitcoin",
+        "buy",
+        17.15,
+        135,
+        2063265,
+        120306.99708454811,
+        "cg",
+        "https://x.com/V3TC_21/status/1955582541685244133"
+      ]
+    ],
+    "horizon-kinetics-holding-corp": [
+      [
+        "2023-12-31",
+        "bitcoin",
+        "buy",
+        129.8,
+        129.8,
+        5477168.216273495,
+        42196.98163538902,
+        "fixed",
+        "https://www.sec.gov/Archives/edgar/data/88000/000095017024125625/slgdd-20240930.htm",
+        1555000
+      ],
+      [
+        "2025-03-31",
+        "bitcoin",
+        "buy",
+        1.2,
+        131,
+        147000,
+        122500,
+        "cg",
+        "https://www.sec.gov/Archives/edgar/data/88000/000095017025071619/hkhc-20250331.htm"
+      ],
+      [
+        "2025-12-31",
+        "litecoin",
+        "buy",
+        1268,
+        1268,
+        143000,
+        112.77602523659306,
+        "cg",
+        "https://www.sec.gov/Archives/edgar/data/88000/000119312526104113/hkhc-20251231.htm"
+      ],
+      [
+        "2026-03-31",
+        "litecoin",
+        "buy",
+        1278,
+        2546,
+        68091.49512182399,
+        53.27973014227229,
+        "price",
+        "https://www.sec.gov/Archives/edgar/data/88000/000119312526225482/hkhc-20260331.htm"
       ]
     ],
     "xtao": [
@@ -19248,96 +19282,6 @@
         "https://biggdigitalassets.com/press-releases/netcoins-trading-sees-record-breaking-activity-as-bitcoin-surges-toward-100000-usd/"
       ]
     ],
-    "london-bitcoin-company-formerly-vinanz": [
-      [
-        "2023-04-21",
-        "bitcoin",
-        "buy",
-        5.01,
-        5.012,
-        141464.72637839164,
-        28236.472331016295,
-        "price",
-        "https://vinanz.co.uk/assets/Vinanz%20Limited-Annual%20Report-31082023-2024.2.15.pdf"
-      ],
-      [
-        "2023-08-31",
-        "bitcoin",
-        "buy",
-        7.97,
-        12.98,
-        217607.72726056635,
-        27303.35348313254,
-        "price",
-        "https://vinanz.co.uk/assets/Vinanz%20Limited-Annual%20Report-31082023-2024.2.15.pdf"
-      ],
-      [
-        "2024-02-29",
-        "bitcoin",
-        "buy",
-        10.54,
-        23.52,
-        658945.8336370311,
-        62518.58004146406,
-        "price",
-        "https://vinanz.co.uk/assets/Vinanz%20Limited-Half%20Report-2024-FINAL%20%20clean.pdf"
-      ],
-      [
-        "2025-02-28",
-        "bitcoin",
-        "sell",
-        -17.6,
-        5.916,
-        484951,
-        27554.03409090909,
-        "cg",
-        "https://www.londonstockexchange.com/news-article/BTC/publication-of-annual-report/17104348"
-      ],
-      [
-        "2025-05-19",
-        "bitcoin",
-        "buy",
-        34.5,
-        40.42,
-        3661819.1500481586,
-        106139.68550864227,
-        "price",
-        "https://www.londonstockexchange.com/news-article/BTC/bitcoin-purchase/17041820?showDisclaimer=false"
-      ],
-      [
-        "2025-06-24",
-        "bitcoin",
-        "buy",
-        55.98,
-        96.4,
-        5904267.980966001,
-        105471.02502618794,
-        "price",
-        "https://www.londonstockexchange.com/news-article/BTC/bitcoin-purchase/17100034"
-      ],
-      [
-        "2025-06-27",
-        "bitcoin",
-        "sell",
-        -31.37,
-        65.03,
-        5901758,
-        188133.8221230475,
-        "cg",
-        "https://www.londonstockexchange.com/news-article/BTC/bitcoin-purchase/17106864"
-      ],
-      [
-        "2025-07-21",
-        "bitcoin",
-        "buy",
-        20.94,
-        85.97,
-        2480000,
-        118433.61986628461,
-        "cg",
-        "https://www.londonstockexchange.com/news-article/BTC/bitcoin-purchase/17143972"
-      ]
-    ],
     "caliber": [
       [
         "2025-09-09",
@@ -19382,6 +19326,97 @@
         21.07,
         "cg",
         "https://www.globenewswire.com/news-release/2025/10/16/3167788/0/en/Caliber-Continues-to-Increase-Chainlink-LINK-Token-Exposure-with-an-Additional-2-0-Million-Acquisition.html"
+      ]
+    ],
+    "london-bitcoin-company-formerly-vinanz": [
+      [
+        "2023-04-21",
+        "bitcoin",
+        "buy",
+        5.01,
+        5.012,
+        141464.72637839164,
+        28236.472331016295,
+        "price",
+        "https://vinanz.co.uk/assets/Vinanz%20Limited-Annual%20Report-31082023-2024.2.15.pdf"
+      ],
+      [
+        "2023-08-31",
+        "bitcoin",
+        "buy",
+        7.97,
+        12.98,
+        217607.72726056635,
+        27303.35348313254,
+        "price",
+        "https://vinanz.co.uk/assets/Vinanz%20Limited-Annual%20Report-31082023-2024.2.15.pdf"
+      ],
+      [
+        "2024-02-29",
+        "bitcoin",
+        "buy",
+        10.54,
+        23.52,
+        658945.8336370311,
+        62518.58004146406,
+        "price",
+        "https://vinanz.co.uk/assets/Vinanz%20Limited-Half%20Report-2024-FINAL%20%20clean.pdf"
+      ],
+      [
+        "2025-02-28",
+        "bitcoin",
+        "sell",
+        -17.6,
+        5.916,
+        1490820.7916826182,
+        84705.72680014875,
+        "fixed",
+        "https://www.londonstockexchange.com/news-article/BTC/publication-of-annual-report/17104348",
+        484951
+      ],
+      [
+        "2025-05-19",
+        "bitcoin",
+        "buy",
+        34.5,
+        40.42,
+        3661819.1500481586,
+        106139.68550864227,
+        "price",
+        "https://www.londonstockexchange.com/news-article/BTC/bitcoin-purchase/17041820?showDisclaimer=false"
+      ],
+      [
+        "2025-06-24",
+        "bitcoin",
+        "buy",
+        55.98,
+        96.4,
+        5904267.980966001,
+        105471.02502618794,
+        "price",
+        "https://www.londonstockexchange.com/news-article/BTC/bitcoin-purchase/17100034"
+      ],
+      [
+        "2025-06-27",
+        "bitcoin",
+        "sell",
+        -31.37,
+        65.03,
+        5901758,
+        188133.8221230475,
+        "cg",
+        "https://www.londonstockexchange.com/news-article/BTC/bitcoin-purchase/17106864"
+      ],
+      [
+        "2025-07-21",
+        "bitcoin",
+        "buy",
+        20.94,
+        85.97,
+        2480000,
+        118433.61986628461,
+        "cg",
+        "https://www.londonstockexchange.com/news-article/BTC/bitcoin-purchase/17143972"
       ]
     ],
     "belgravia-hartford-capital": [
@@ -19441,6 +19476,19 @@
         "https://x.com/btcNLNico/status/1951251851120120122?t=V2gIhA_ga3mcROGq-Z6URA&s=19"
       ]
     ],
+    "torico-co-ltd": [
+      [
+        "2026-07-15",
+        "ethereum",
+        "buy",
+        0,
+        2773.3241,
+        0,
+        null,
+        "price",
+        "https://contents.xj-storage.jp/xcontents/AS04999/2b82d9dc/879e/4acf/8a74/509a71b51fb4/140120260715594393.pdf"
+      ]
+    ],
     "gumi-inc": [
       [
         "2025-06-11",
@@ -19465,19 +19513,6 @@
         80960,
         "cg",
         "https://www.binance.com/en/square/post/01-01-2025-yuxing-technology-acquires-bitcoin-worth-6-3-million-18333202593122"
-      ]
-    ],
-    "torico-co-ltd": [
-      [
-        "2026-07-15",
-        "ethereum",
-        "buy",
-        0,
-        2773.3241,
-        0,
-        null,
-        "price",
-        "https://contents.xj-storage.jp/xcontents/AS04999/2b82d9dc/879e/4acf/8a74/509a71b51fb4/140120260715594393.pdf"
       ]
     ],
     "rsxyz-pcl": [
@@ -19513,63 +19548,6 @@
         111440,
         "cg",
         "RSXYZ Expands Bitcoin Treasury to 74.97 BTC"
-      ]
-    ],
-    "classover-holdings": [
-      [
-        "2025-06-02",
-        "solana",
-        "buy",
-        6472,
-        6472,
-        1050000,
-        162.2373300370828,
-        "cg",
-        "https://classover.com/en/press-releases/classover-completes-initial-sol-purchase-and-enters-into-new-purchase-agreement-to-sell-up-to-500-million-of-notes-to-accelerate-sol-treasury-strategy/"
-      ],
-      [
-        "2025-06-12",
-        "solana",
-        "buy",
-        6717,
-        13189,
-        1081660.3834561752,
-        161.03325643236195,
-        "price",
-        "https://classover.com/en/press-releases/classover-closes-initial-11-million-tranche-of-500-million-financing-and-doubles-solana-sol-holdings/"
-      ],
-      [
-        "2025-07-19",
-        "solana",
-        "buy",
-        38878,
-        52067,
-        6894903.469734243,
-        177.34717500216686,
-        "price",
-        "https://classover.com/en/press-releases/classover-increases-solana-sol-holdings-by-295-surpasses-50000-sol-tokens-in-treasury-reserve/"
-      ],
-      [
-        "2025-07-22",
-        "solana",
-        "buy",
-        5064,
-        57131,
-        993926.6369650811,
-        196.27303257604288,
-        "price",
-        "https://classover.com/en/press-releases/classover-holds-over-11-million-in-solana-accelerates-sol-treasury-strategy/"
-      ],
-      [
-        "2025-10-03",
-        "solana",
-        "buy",
-        662,
-        57793,
-        155427.00576239376,
-        234.78399661993015,
-        "price",
-        "https://classover.com/en/press-releases/classover-strengthens-solana-treasury-strategy-becoming-one-of-the-first-nasdaq-listed-companies-to-accept-sol/"
       ]
     ],
     "thumzup-media": [
@@ -19649,6 +19627,30 @@
         53.27973014227229,
         "price",
         "https://ir.datacentrex.com/sec-filings/all-sec-filings/content/0001493152-26-023091/form10-q.htm"
+      ]
+    ],
+    "bit-origin": [
+      [
+        "2025-07-21",
+        "dogecoin",
+        "buy",
+        40543745,
+        40543745,
+        9998087.52,
+        0.24660000007399413,
+        "cg",
+        "https://www.globenewswire.com/news-release/2025/07/21/3118728/0/en/Bit-Origin-Acquires-Over-40-Million-Dogecoin-DOGE-to-Advance-Treasury-Strategy.html"
+      ],
+      [
+        "2025-08-12",
+        "dogecoin",
+        "buy",
+        30000000,
+        70543745,
+        6001233.37,
+        0.20004111233333333,
+        "cg",
+        "https://www.globenewswire.com/news-release/2025/08/12/3131772/0/en/Bit-Origin-Surpasses-70-Million-Dogecoin-DOGE-Holdings-Following-Private-Placement.html"
       ]
     ],
     "bitcoin-well": [
@@ -19776,67 +19778,6 @@
         "https://www.stackbitcoin.co.uk/bitcoin-reserve"
       ]
     ],
-    "bit-origin": [
-      [
-        "2025-07-21",
-        "dogecoin",
-        "buy",
-        40543745,
-        40543745,
-        9998087.52,
-        0.24660000007399413,
-        "cg",
-        "https://www.globenewswire.com/news-release/2025/07/21/3118728/0/en/Bit-Origin-Acquires-Over-40-Million-Dogecoin-DOGE-to-Advance-Treasury-Strategy.html"
-      ],
-      [
-        "2025-08-12",
-        "dogecoin",
-        "buy",
-        30000000,
-        70543745,
-        6001233.37,
-        0.20004111233333333,
-        "cg",
-        "https://www.globenewswire.com/news-release/2025/08/12/3131772/0/en/Bit-Origin-Surpasses-70-Million-Dogecoin-DOGE-Holdings-Following-Private-Placement.html"
-      ]
-    ],
-    "linekong-interactive-group-co-ltd": [
-      [
-        "2023-07-01",
-        "bitcoin",
-        "buy",
-        44.2,
-        44.2,
-        1240000.06,
-        28054.3,
-        "cg",
-        "https://blockcast.it/2023/08/15/chinese-companies-that-purchased-bitcoin/"
-      ],
-      [
-        "2025-09-09",
-        "solana",
-        "buy",
-        18205,
-        18205,
-        3003825,
-        165,
-        "cg",
-        "https://www.hkexnews.hk/listedco/listconews/gem/2025/0909/2025090901188_c.pdf"
-      ]
-    ],
-    "sbc-medical-group-holdings": [
-      [
-        "2025-02-14",
-        "bitcoin",
-        "buy",
-        66,
-        66,
-        6379227.9173748605,
-        96654.96844507364,
-        "price",
-        "https://sbc-holdings.com/sbc-medical-group-holdings-announces-its-purchase-of-bitcoin/"
-      ]
-    ],
     "oblong-industries": [
       [
         "2025-07-01",
@@ -19870,6 +19811,124 @@
         407.9181974248927,
         "cg",
         "https://cdn.prod.website-files.com/5ba032fa3943f8840d5b914f/689ddb119e02a25c9785f90c_Oblong%20Announces%20Financial%20Results%20for%20Second%20Quarter_2025_FINAL.pdf"
+      ]
+    ],
+    "classover-holdings": [
+      [
+        "2025-06-02",
+        "solana",
+        "buy",
+        6472,
+        6472,
+        1050000,
+        162.2373300370828,
+        "cg",
+        "https://classover.com/en/press-releases/classover-completes-initial-sol-purchase-and-enters-into-new-purchase-agreement-to-sell-up-to-500-million-of-notes-to-accelerate-sol-treasury-strategy/"
+      ],
+      [
+        "2025-06-12",
+        "solana",
+        "buy",
+        6717,
+        13189,
+        1081660.3834561752,
+        161.03325643236195,
+        "price",
+        "https://classover.com/en/press-releases/classover-closes-initial-11-million-tranche-of-500-million-financing-and-doubles-solana-sol-holdings/"
+      ],
+      [
+        "2025-07-19",
+        "solana",
+        "buy",
+        38878,
+        52067,
+        6894903.469734243,
+        177.34717500216686,
+        "price",
+        "https://classover.com/en/press-releases/classover-increases-solana-sol-holdings-by-295-surpasses-50000-sol-tokens-in-treasury-reserve/"
+      ],
+      [
+        "2025-07-22",
+        "solana",
+        "buy",
+        5064,
+        57131,
+        993926.6369650811,
+        196.27303257604288,
+        "price",
+        "https://classover.com/en/press-releases/classover-holds-over-11-million-in-solana-accelerates-sol-treasury-strategy/"
+      ],
+      [
+        "2025-10-03",
+        "solana",
+        "buy",
+        662,
+        57793,
+        155427.00576239376,
+        234.78399661993015,
+        "price",
+        "https://classover.com/en/press-releases/classover-strengthens-solana-treasury-strategy-becoming-one-of-the-first-nasdaq-listed-companies-to-accept-sol/"
+      ]
+    ],
+    "sbc-medical-group-holdings": [
+      [
+        "2025-02-14",
+        "bitcoin",
+        "buy",
+        66,
+        66,
+        6379227.9173748605,
+        96654.96844507364,
+        "price",
+        "https://sbc-holdings.com/sbc-medical-group-holdings-announces-its-purchase-of-bitcoin/"
+      ]
+    ],
+    "btc-digital": [
+      [
+        "2025-07-21",
+        "ethereum",
+        "buy",
+        2135,
+        2135,
+        6000000,
+        2810.304449648712,
+        "cg",
+        "https://btct.investorroom.com/2025-07-21-BTC-Digital-Expands-Ethereum-Strategic-Reserve-with-5-Million-ETH-Acquisition-Holdings-Reach-2,135-ETH"
+      ],
+      [
+        "2025-12-31",
+        "litecoin",
+        "buy",
+        430,
+        430,
+        33849.414578317424,
+        78.7195687867847,
+        "price",
+        "https://www.sec.gov/Archives/edgar/data/1796514/000121390026054456/ea0285868-20f_btcdigi.htm"
+      ]
+    ],
+    "linekong-interactive-group-co-ltd": [
+      [
+        "2023-07-01",
+        "bitcoin",
+        "buy",
+        44.2,
+        44.2,
+        1240000.06,
+        28054.3,
+        "cg",
+        "https://blockcast.it/2023/08/15/chinese-companies-that-purchased-bitcoin/"
+      ],
+      [
+        "2025-09-09",
+        "solana",
+        "buy",
+        18205,
+        18205,
+        3003825,
+        165,
+        "cg",
+        "https://www.hkexnews.hk/listedco/listconews/gem/2025/0909/2025090901188_c.pdf"
       ]
     ],
     "xce-connecting-excellence-group": [
@@ -19980,10 +20039,11 @@
         "buy",
         3197,
         24597,
-        881015.66,
-        275.57574601188617,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/3664/tdnet/2789285/00.pdf"
+        266316.2273152251,
+        83.30191658280422,
+        "fixed",
+        "https://ssl4.eir-parts.net/doc/3664/tdnet/2789285/00.pdf",
+        881015.66
       ],
       [
         "2026-05-27",
@@ -20028,30 +20088,6 @@
         69.21568127412293,
         "cg",
         "https://ssl4.eir-parts.net/doc/3664/tdnet/2835943/00.pdf"
-      ]
-    ],
-    "btc-digital": [
-      [
-        "2025-07-21",
-        "ethereum",
-        "buy",
-        2135,
-        2135,
-        6000000,
-        2810.304449648712,
-        "cg",
-        "https://btct.investorroom.com/2025-07-21-BTC-Digital-Expands-Ethereum-Strategic-Reserve-with-5-Million-ETH-Acquisition-Holdings-Reach-2,135-ETH"
-      ],
-      [
-        "2025-12-31",
-        "litecoin",
-        "buy",
-        430,
-        430,
-        33849.414578317424,
-        78.7195687867847,
-        "price",
-        "https://www.sec.gov/Archives/edgar/data/1796514/000121390026054456/ea0285868-20f_btcdigi.htm"
       ]
     ],
     "atai-life-sciences-n-v": [
@@ -20222,6 +20258,63 @@
         "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001491419/a097fd10-d355-4e2e-b964-7c0c7f1a1a54.html"
       ]
     ],
+    "gamesquare-holdings": [
+      [
+        "2025-07-10",
+        "ethereum",
+        "buy",
+        1818.84,
+        1818.84,
+        5000000,
+        2749.004860240593,
+        "cg",
+        "https://investors.gamesquare.com/news/news-details/2025/GameSquare-Completes-5-Million-Ethereum-Purchase-as-Part-of-100-Million-Treasury-Strategy/default.aspx"
+      ],
+      [
+        "2025-07-21",
+        "ethereum",
+        "buy",
+        8351.89,
+        10170.29,
+        30000000,
+        3592.0013314351604,
+        "cg",
+        "https://investors.gamesquare.com/news/news-details/2025/GameSquare-Expands-Crypto-Treasury-Program-to-250-Million/default.aspx"
+      ],
+      [
+        "2025-08-04",
+        "ethereum",
+        "buy",
+        2717,
+        15630.07,
+        10000000,
+        3680.5299963194702,
+        "cg",
+        "https://investors.gamesquare.com/news/news-details/2025/GameSquare-Approves-Stock-Buyback-Program-Funded-by-Ethereum-Yield-Proceeds/default.aspx"
+      ],
+      [
+        "2025-09-30",
+        "ethereum",
+        "sell",
+        -15577.06,
+        53.01000000000022,
+        65649493.161988966,
+        4214.498317525192,
+        "price",
+        "https://s28.q4cdn.com/842060271/files/doc_financials/2025/q3/GAMESQUARE-HOLDINGS-INC-11-11-2025-Form-10-Q_-September-30-2025-Bannerless-Version.pdf"
+      ],
+      [
+        "2025-12-31",
+        "ethereum",
+        "buy",
+        1290.3,
+        1343.3100000000002,
+        3770028,
+        2921.8228318995584,
+        "cg",
+        "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001714562/000149315226015717/form10-k.htm#fact-identifier-1453"
+      ]
+    ],
     "wonderfi": [
       [
         "2023-12-31",
@@ -20279,63 +20372,6 @@
         91726.73181169758,
         "cg",
         "https://aifcg.jp/wp-content/uploads/2025/11/ir20251120.pdf"
-      ]
-    ],
-    "gamesquare-holdings": [
-      [
-        "2025-07-10",
-        "ethereum",
-        "buy",
-        1818.84,
-        1818.84,
-        5000000,
-        2749.004860240593,
-        "cg",
-        "https://investors.gamesquare.com/news/news-details/2025/GameSquare-Completes-5-Million-Ethereum-Purchase-as-Part-of-100-Million-Treasury-Strategy/default.aspx"
-      ],
-      [
-        "2025-07-21",
-        "ethereum",
-        "buy",
-        8351.89,
-        10170.29,
-        30000000,
-        3592.0013314351604,
-        "cg",
-        "https://investors.gamesquare.com/news/news-details/2025/GameSquare-Expands-Crypto-Treasury-Program-to-250-Million/default.aspx"
-      ],
-      [
-        "2025-08-04",
-        "ethereum",
-        "buy",
-        2717,
-        15630.07,
-        10000000,
-        3680.5299963194702,
-        "cg",
-        "https://investors.gamesquare.com/news/news-details/2025/GameSquare-Approves-Stock-Buyback-Program-Funded-by-Ethereum-Yield-Proceeds/default.aspx"
-      ],
-      [
-        "2025-09-30",
-        "ethereum",
-        "sell",
-        -15577.06,
-        53.01000000000022,
-        65649493.161988966,
-        4214.498317525192,
-        "price",
-        "https://s28.q4cdn.com/842060271/files/doc_financials/2025/q3/GAMESQUARE-HOLDINGS-INC-11-11-2025-Form-10-Q_-September-30-2025-Bannerless-Version.pdf"
-      ],
-      [
-        "2025-12-31",
-        "ethereum",
-        "buy",
-        1290.3,
-        1343.3100000000002,
-        3770028,
-        2921.8228318995584,
-        "cg",
-        "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001714562/000149315226015717/form10-k.htm#fact-identifier-1453"
       ]
     ],
     "devvstream": [
@@ -20859,6 +20895,30 @@
         "https://www.londonstockexchange.com/news-article/HAMA/acquisition-of-bitcoin-and-partnership-with-archax/17158009"
       ]
     ],
+    "lixte-biotechnology": [
+      [
+        "2025-09-10",
+        "bitcoin",
+        "buy",
+        10.5,
+        10.5,
+        1170976.2144342684,
+        111521.54423183508,
+        "price",
+        "https://ir.lixte.com/news-events/press-releases/detail/137/lixte-biotechnology-holdings-makes-2-6-million-initial-purchase-of-digital-currency-to-diversify-treasury-and-for-potential-acquisitions"
+      ],
+      [
+        "2025-09-10",
+        "ethereum",
+        "buy",
+        300,
+        300,
+        1293557.5288390946,
+        4311.8584294636485,
+        "price",
+        "https://ir.lixte.com/news-events/press-releases/detail/137/lixte-biotechnology-holdings-makes-2-6-million-initial-purchase-of-digital-currency-to-diversify-treasury-and-for-potential-acquisitions"
+      ]
+    ],
     "norwegian-block-exchange": [
       [
         "2025-06-02",
@@ -20905,30 +20965,6 @@
         "https://newsweb.oslobors.no/message/668966"
       ]
     ],
-    "lixte-biotechnology": [
-      [
-        "2025-09-10",
-        "bitcoin",
-        "buy",
-        10.5,
-        10.5,
-        1170976.2144342684,
-        111521.54423183508,
-        "price",
-        "https://ir.lixte.com/news-events/press-releases/detail/137/lixte-biotechnology-holdings-makes-2-6-million-initial-purchase-of-digital-currency-to-diversify-treasury-and-for-potential-acquisitions"
-      ],
-      [
-        "2025-09-10",
-        "ethereum",
-        "buy",
-        300,
-        300,
-        1293557.5288390946,
-        4311.8584294636485,
-        "price",
-        "https://ir.lixte.com/news-events/press-releases/detail/137/lixte-biotechnology-holdings-makes-2-6-million-initial-purchase-of-digital-currency-to-diversify-treasury-and-for-potential-acquisitions"
-      ]
-    ],
     "cdt-equity": [
       [
         "2025-09-17",
@@ -20953,19 +20989,6 @@
         "https://s3.amazonaws.com/b2icontent.irpass.cc/2892/rl158498.pdf"
       ]
     ],
-    "merchant-bankers-co-mbk": [
-      [
-        "2025-09-29",
-        "bitcoin",
-        "buy",
-        17.6,
-        17.6,
-        1932261,
-        109787.55681818181,
-        "cg",
-        "https://mbkworld.co.jp/press/8747/"
-      ]
-    ],
     "luxxfolio-holdings": [
       [
         "2025-07-17",
@@ -20988,6 +21011,19 @@
         53.34936950903704,
         "price",
         "https://luxxfolio.com/luxxfolio-commences-litecoin-mining-operations/"
+      ]
+    ],
+    "merchant-bankers-co-mbk": [
+      [
+        "2025-09-29",
+        "bitcoin",
+        "buy",
+        17.6,
+        17.6,
+        1932261,
+        109787.55681818181,
+        "cg",
+        "https://mbkworld.co.jp/press/8747/"
       ]
     ],
     "abits-group": [
@@ -21076,10 +21112,11 @@
         "sell",
         -6.16,
         1.86039919,
-        112969.64,
-        18339.227272727272,
-        "cg",
-        "https://ssl4.eir-parts.net/doc/9238/tdnet/2694444/00.pdf"
+        760690.5804776037,
+        123488.7305970136,
+        "fixed",
+        "https://ssl4.eir-parts.net/doc/9238/tdnet/2694444/00.pdf",
+        112969.64
       ],
       [
         "2025-11-07",
@@ -21117,19 +21154,6 @@
         "https://www.sec.gov/Archives/edgar/data/1557860/000110465921071235/tm2116803d1_ex99-1.htm"
       ]
     ],
-    "kontrol-technologies": [
-      [
-        "2025-12-31",
-        "bitcoin",
-        "buy",
-        14.16,
-        14.16406341,
-        1251230.306866565,
-        88363.72223633934,
-        "price",
-        "https://www.sedarplus.ca/csa-party/records/document.html?id=544e0b2c7dedc4b37d8c26d5bc8637df3fa5f5a18c6e3b753225fdf01a97b3a1"
-      ]
-    ],
     "cosmos-health": [
       [
         "2025-08-08",
@@ -21152,6 +21176,19 @@
         4281.738385784628,
         "cg",
         "https://app.quotemedia.com/data/downloadFiling?webmasterId=102691&ref=319585020&type=PDF&symbol=COSM&companyName=Cosmos+Health+Inc.&formType=10-Q&formDescription=General+form+for+quarterly+reports+under+Section+13+or+15%28d%29&dateFiled=2025-11-14"
+      ]
+    ],
+    "kontrol-technologies": [
+      [
+        "2025-12-31",
+        "bitcoin",
+        "buy",
+        14.16,
+        14.16406341,
+        1251230.306866565,
+        88363.72223633934,
+        "price",
+        "https://www.sedarplus.ca/csa-party/records/document.html?id=544e0b2c7dedc4b37d8c26d5bc8637df3fa5f5a18c6e3b753225fdf01a97b3a1"
       ]
     ],
     "digital-commodities-capital": [
@@ -21264,10 +21301,11 @@
         "buy",
         1.02,
         11.6491,
-        20000,
-        19607.843137254902,
-        "cg",
-        "https://goobit.se/press-messages/goobit-group-btcx-adds-to-bitcoin-treasury-holdings-now-11-6491-btc"
+        110390.17419844845,
+        108225.66097887103,
+        "fixed",
+        "https://goobit.se/press-messages/goobit-group-btcx-adds-to-bitcoin-treasury-holdings-now-11-6491-btc",
+        20000
       ]
     ],
     "kitabo": [
@@ -21375,6 +21413,118 @@
         105719.87463528648,
         "price",
         "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0929/2025092900922.pdf"
+      ]
+    ],
+    "safello-group": [
+      [
+        "2025-05-13",
+        "bittensor",
+        "buy",
+        239.8,
+        239.8,
+        97026,
+        404.61217681401166,
+        "cg",
+        "https://mb.cision.com/Main/20146/4149272/3444383.pdf"
+      ],
+      [
+        "2025-05-15",
+        "bittensor",
+        "buy",
+        229.24,
+        469.0385,
+        108323.66,
+        472.53385098586637,
+        "cg",
+        "https://mb.cision.com/Main/20146/4150836/3450708.pdf"
+      ],
+      [
+        "2025-05-23",
+        "bittensor",
+        "buy",
+        229.35,
+        698.36,
+        99751.29,
+        434.9304120340091,
+        "cg",
+        "https://mb.cision.com/Main/20146/4154152/3465131.pdf"
+      ],
+      [
+        "2025-05-28",
+        "bittensor",
+        "buy",
+        447,
+        1145,
+        205969.68,
+        460.7822818791946,
+        "cg",
+        "https://mb.cision.com/Main/20146/4156616/3476344.pdf"
+      ],
+      [
+        "2025-06-05",
+        "bittensor",
+        "buy",
+        266.42,
+        1411.79,
+        108731.72,
+        408.1214623526762,
+        "cg",
+        "https://mb.cision.com/Main/20146/4159357/3488368.pdf"
+      ],
+      [
+        "2025-06-11",
+        "bittensor",
+        "buy",
+        259.31,
+        1671.1,
+        112688,
+        434.56866299024335,
+        "cg",
+        "https://mb.cision.com/Main/20146/4162780/3498515.pdf"
+      ],
+      [
+        "2025-06-18",
+        "bittensor",
+        "buy",
+        294,
+        1965,
+        106613,
+        362.6292517006803,
+        "cg",
+        "https://mb.cision.com/Main/20146/4166076/3512960.pdf"
+      ],
+      [
+        "2025-06-25",
+        "bittensor",
+        "buy",
+        314,
+        2280,
+        107776,
+        343.2356687898089,
+        "cg",
+        "https://mb.cision.com/Main/20146/4168665/3523886.pdf"
+      ],
+      [
+        "2025-07-02",
+        "bittensor",
+        "buy",
+        328,
+        2609,
+        106798,
+        325.6036585365854,
+        "cg",
+        "https://mb.cision.com/Main/20146/4182996/3547168.pdf"
+      ],
+      [
+        "2025-07-09",
+        "bittensor",
+        "buy",
+        333,
+        2942,
+        108817,
+        326.77777777777777,
+        "cg",
+        "https://mb.cision.com/Main/20146/4205122/3575211.pdf"
       ]
     ],
     "sato-technologies-corp": [
@@ -21555,118 +21705,6 @@
         88363.72223633934,
         "price",
         "https://app.quotemedia.com/data/downloadFiling?webmasterId=102691&ref=319851087&type=PDF&symbol=ABIT&cdn=8e925bc9fa2412f05a38612bbc15784e&companyName=Athena+Bitcoin+Global&formType=10-K&formDescription=Annual+report+pursuant+to+Section+13+or+15%28d%29&dateFiled=2026-03-06"
-      ]
-    ],
-    "safello-group": [
-      [
-        "2025-05-13",
-        "bittensor",
-        "buy",
-        239.8,
-        239.8,
-        97026,
-        404.61217681401166,
-        "cg",
-        "https://mb.cision.com/Main/20146/4149272/3444383.pdf"
-      ],
-      [
-        "2025-05-15",
-        "bittensor",
-        "buy",
-        229.24,
-        469.0385,
-        108323.66,
-        472.53385098586637,
-        "cg",
-        "https://mb.cision.com/Main/20146/4150836/3450708.pdf"
-      ],
-      [
-        "2025-05-23",
-        "bittensor",
-        "buy",
-        229.35,
-        698.36,
-        99751.29,
-        434.9304120340091,
-        "cg",
-        "https://mb.cision.com/Main/20146/4154152/3465131.pdf"
-      ],
-      [
-        "2025-05-28",
-        "bittensor",
-        "buy",
-        447,
-        1145,
-        205969.68,
-        460.7822818791946,
-        "cg",
-        "https://mb.cision.com/Main/20146/4156616/3476344.pdf"
-      ],
-      [
-        "2025-06-05",
-        "bittensor",
-        "buy",
-        266.42,
-        1411.79,
-        108731.72,
-        408.1214623526762,
-        "cg",
-        "https://mb.cision.com/Main/20146/4159357/3488368.pdf"
-      ],
-      [
-        "2025-06-11",
-        "bittensor",
-        "buy",
-        259.31,
-        1671.1,
-        112688,
-        434.56866299024335,
-        "cg",
-        "https://mb.cision.com/Main/20146/4162780/3498515.pdf"
-      ],
-      [
-        "2025-06-18",
-        "bittensor",
-        "buy",
-        294,
-        1965,
-        106613,
-        362.6292517006803,
-        "cg",
-        "https://mb.cision.com/Main/20146/4166076/3512960.pdf"
-      ],
-      [
-        "2025-06-25",
-        "bittensor",
-        "buy",
-        314,
-        2280,
-        107776,
-        343.2356687898089,
-        "cg",
-        "https://mb.cision.com/Main/20146/4168665/3523886.pdf"
-      ],
-      [
-        "2025-07-02",
-        "bittensor",
-        "buy",
-        328,
-        2609,
-        106798,
-        325.6036585365854,
-        "cg",
-        "https://mb.cision.com/Main/20146/4182996/3547168.pdf"
-      ],
-      [
-        "2025-07-09",
-        "bittensor",
-        "buy",
-        333,
-        2942,
-        108817,
-        326.77777777777777,
-        "cg",
-        "https://mb.cision.com/Main/20146/4205122/3575211.pdf"
       ]
     ],
     "gstechnologies": [
@@ -21882,10 +21920,11 @@
         "buy",
         7.01,
         7.007874015748,
-        178000,
-        25392.296718972895,
-        "cg",
-        "https://www.globenewswire.com/news-release/2025/02/20/3029647/0/en/Where-Food-Comes-From-Inc-Reports-2024-Fourth-Quarter-and-Full-Year-Financial-Results.html"
+        677421.5887452594,
+        96636.46059133516,
+        "fixed",
+        "https://www.globenewswire.com/news-release/2025/02/20/3029647/0/en/Where-Food-Comes-From-Inc-Reports-2024-Fourth-Quarter-and-Full-Year-Financial-Results.html",
+        178000
       ]
     ],
     "al-abraaj-restaurants-group": [
@@ -21919,10 +21958,11 @@
         "buy",
         6.99,
         6.98598661,
-        357321,
-        51118.88412017167,
-        "cg",
-        "https://static1.squarespace.com/static/6511d0ffab48d161757ac28a/t/6967c2d84e047b7021fcdd23/1768407768799/AUTRIS+1ST+QUARTER+FINANCIALS%2C+SEPT+2025.pdf"
+        799146.9276529568,
+        114327.17133804818,
+        "fixed",
+        "https://static1.squarespace.com/static/6511d0ffab48d161757ac28a/t/6967c2d84e047b7021fcdd23/1768407768799/AUTRIS+1ST+QUARTER+FINANCIALS%2C+SEPT+2025.pdf",
+        357321
       ]
     ],
     "pioneer-ai-foundry-inc": [
@@ -22054,19 +22094,6 @@
         "https://polaris.brighterir.com/public/tap_global/news/rns/story/w1v9j3w"
       ]
     ],
-    "green-minerals-as": [
-      [
-        "2025-06-25",
-        "bitcoin",
-        "buy",
-        4,
-        4,
-        416784.75,
-        104196.1875,
-        "cg",
-        "https://kommunikasjon.ntb.no/ir-files/17848272/18578909/6244/Download%20announcement%20as%20PDF.pdf"
-      ]
-    ],
     "terawulf": [
       [
         "2023-12-31",
@@ -22144,6 +22171,19 @@
         114327.17133804818,
         "price",
         "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001083301-25-000099/wulf-20250930.htm"
+      ]
+    ],
+    "green-minerals-as": [
+      [
+        "2025-06-25",
+        "bitcoin",
+        "buy",
+        4,
+        4,
+        416784.75,
+        104196.1875,
+        "cg",
+        "https://kommunikasjon.ntb.no/ir-files/17848272/18578909/6244/Download%20announcement%20as%20PDF.pdf"
       ]
     ],
     "banxa-holdings": [

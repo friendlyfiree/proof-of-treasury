@@ -9,7 +9,7 @@
     "transactions": "/public_treasury/mobcast-holdings-inc/transaction_history?coin_ids=solana",
     "holding_chart": "/public_treasury/mobcast-holdings-inc/solana/holding_chart?days=max"
   },
-  "fetched_at": "2026-12-03T07:12:39.452Z",
+  "fetched_at": "2026-12-04T04:44:42.148Z",
   "profile": {
     "name": "WIZE Inc (formerly Mobcast Holdings Inc.)",
     "id": "mobcast-holdings-inc",
@@ -19,10 +19,10 @@
     "figi": "BBG00320W6W6",
     "website_url": "https://wize-inc.jp",
     "twitter_screen_name": "SOL_Treasury_go",
-    "total_treasury_value_usd": 3400921.4079313474,
-    "unrealized_pnl": -2395269.252068653,
+    "total_treasury_value_usd": 3439226.14542917,
+    "unrealized_pnl": -2356964.51457083,
     "m_nav": null,
-    "total_asset_value_per_share_usd": 0.028702180841685774,
+    "total_asset_value_per_share_usd": 0.02902545485213242,
     "holdings": [
       {
         "coin_id": "solana",
@@ -30,10 +30,10 @@
         "percentage_of_total_supply": 0.009,
         "amount_per_share": 0.00042882665203814666,
         "entity_value_usd_percentage": 100,
-        "current_value_usd": 3400921.4079313474,
+        "current_value_usd": 3439226.14542917,
         "total_entry_value_usd": 5796190.66,
         "average_entry_value_usd": 114.0720362074303,
-        "unrealized_pnl": -2395269.252068653
+        "unrealized_pnl": -2356964.51457083
       }
     ]
   },
@@ -62,8 +62,9 @@
       "holding_balance": 24597,
       "average_entry_value_usd": 275.58,
       "day": "2026-04-10",
-      "value_usd": 881015.66,
-      "value_usd_source": "coingecko_transaction_history"
+      "value_usd": 266316.2273152251,
+      "value_usd_source": "computed_sol_daily_price_cg_off",
+      "coingecko_value_usd": 881015.66
     },
     {
       "date": 1779840000000,

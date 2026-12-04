@@ -2,15 +2,24 @@ import "server-only";
 import { shortAddress } from "./format";
 import { logoOf } from "./logos";
 import type { Transfer, TransferEntity } from "./transfers";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 // Reads the JSON the pipeline writes to data/. Runs at build time only.
 const DATA = join(process.cwd(), "data");
 
+const cache = new Map<string, { mtime: number; value: unknown }>();
+
+/** Parsed JSON from data/, cached until the file changes. Treat the result as read-only. */
 export function read<T>(rel: string): T | null {
   const p = join(DATA, rel);
-  return existsSync(p) ? (JSON.parse(readFileSync(p, "utf8").replace(/^﻿/, "")) as T) : null;
+  if (!existsSync(p)) return null;
+  const mtime = statSync(p).mtimeMs;
+  const hit = cache.get(p);
+  if (hit && hit.mtime === mtime) return hit.value as T;
+  const value = JSON.parse(readFileSync(p, "utf8").replace(/^﻿/, "")) as T;
+  cache.set(p, { mtime, value });
+  return value;
 }
 
 // ---------- raw file shapes ----------
@@ -34,7 +43,9 @@ export type CompanyTx = {
   holding_net_change: number;
   holding_balance: number;
   value_usd: number | null;
-  value_usd_source: "coingecko_transaction_history" | "computed_sol_daily_price" | null;
+  value_usd_source: "coingecko_transaction_history" | "computed_sol_daily_price" | "computed_sol_daily_price_cg_off" | null;
+  /** CoinGecko's own value, kept when it was replaced by the day's price */
+  coingecko_value_usd?: number;
 };
 
 type CompanyFile = {
@@ -143,12 +154,22 @@ export type Row = {
   coingecko_id: string | null;
 };
 
-export type SolPrice = { usd: number; day: string };
+/** The one SOL price every static figure uses: CoinGecko, taken with the mNAV snapshot. */
+export type SolPrice = { usd: number; day: string; at: string };
 
 export function solPrice(): SolPrice | null {
-  const f = read<{ prices: [string, number][] }>("coingecko/sol-price-daily.json");
+  const m = read<{ fetched_at: string; prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json");
+  const usd = m?.prices.solana?.usd;
+  if (m && usd) return { usd, day: m.fetched_at.slice(0, 10), at: m.fetched_at };
+  const f = read<{ fetched_at?: string; prices: [string, number][] }>("coingecko/sol-price-daily.json");
   const last = f?.prices.at(-1);
-  return last ? { day: last[0], usd: last[1] } : null;
+  return last ? { day: last[0], usd: last[1], at: f?.fetched_at ?? last[0] } : null;
+}
+
+/** CoinGecko's mNAV per company, from the same snapshot as solPrice(). */
+function snapshotMnav(id: string): number | null {
+  const m = read<{ companies: { id: string; m_nav: number | null }[] }>("coingecko/mnav.json");
+  return m?.companies.find((c) => c.id === id)?.m_nav ?? null;
 }
 
 export function company(id: string): CompanyFile | null {
@@ -280,7 +301,7 @@ export function rows(): Row[] {
         cost_basis_usd: cost,
         cost_basis_estimated: cost !== null && cgCost === null,
         value_usd: price ? c.total_holdings * price : null,
-        m_nav: file?.profile.m_nav ?? null,
+        m_nav: snapshotMnav(c.entity_id),
         registry_id: registryEntity(c.entity_id) ? c.entity_id : null,
         coingecko_id: c.entity_id,
       }),
@@ -370,6 +391,7 @@ export function insights(): { validators: ValidatorInsight[]; custody: CustodyIn
     for (const w of oc.wallets) if (w.kind === "wallet" && w.sol > 0) byKey.set(w.address, (byKey.get(w.address) ?? 0) + w.sol);
     const largest = Math.max(0, ...byKey.values());
     const topValidator = oc.validators[0]?.delegated_sol ?? 0;
+    if (oc.total_sol < 1) continue; // dust (SkyAI holds 0.45 SOL): no custody to describe
     custody.push({
       id: r.id,
       name: r.name,
@@ -714,7 +736,7 @@ export function flowsData(maxEvents = 1500): FlowsData | null {
 // ---------- purchase history (all coins) ----------
 
 /** [day, coin, type, amount (+ buy, - sell), balance after, value USD, price USD, value source, source URL] */
-export type PurchaseRow = [string, string, string, number, number, number | null, number | null, "cg" | "price" | null, string];
+export type PurchaseRow = [string, string, string, number, number, number | null, number | null, "cg" | "price" | "fixed" | null, string, number?];
 type PurchasesFile = { fetched_at: string; companies: Record<string, PurchaseRow[]>; weekly_prices: Record<string, [string, number][]> };
 
 /** Average price paid for a coin over all reported purchases, if every purchase has a USD value. */

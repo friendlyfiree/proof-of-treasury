@@ -4,6 +4,7 @@
 // previously stored file is kept, so the site never loses data.
 import { ATTRIBUTION, CoinGeckoError, cg, coingeckoPlan, endpoint } from "./lib/coingecko.ts";
 import { isoDay, readJson, writeJson } from "./lib/io.ts";
+import { valueTx } from "./lib/price-check.ts";
 
 const OUT = "data/coingecko";
 const COIN = "solana";
@@ -93,15 +94,10 @@ async function entity(ref: EntityRef, prices: Map<string, number>): Promise<bool
       .sort((a, b) => a.date - b.date)
       .map((tx) => {
         const day = isoDay(tx.date);
-        const price = prices.get(day);
-        // CoinGecko often reports 0 USD for a purchase: value it at that day's SOL price instead.
-        const fromCg = tx.transaction_value_usd > 0;
-        return {
-          ...tx,
-          day,
-          value_usd: fromCg ? tx.transaction_value_usd : price ? Math.abs(tx.holding_net_change) * price : null,
-          value_usd_source: fromCg ? "coingecko_transaction_history" : price ? "computed_sol_daily_price" : null,
-        };
+        // CoinGecko often reports 0 USD, or a value far from the market: use that day's SOL price then.
+        const v = valueTx(Math.abs(tx.holding_net_change), tx.transaction_value_usd, prices.get(day) ?? null);
+        const source = v.source === "cg" ? "coingecko_transaction_history" : v.source === "fixed" ? "computed_sol_daily_price_cg_off" : v.source ? "computed_sol_daily_price" : null;
+        return { ...tx, day, value_usd: v.value, value_usd_source: source, ...(v.cg_value !== null ? { coingecko_value_usd: v.cg_value } : {}) };
       });
 
     writeJson(file, {
