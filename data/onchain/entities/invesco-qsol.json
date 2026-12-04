@@ -1,8 +1,8 @@
 {
   "entity_id": "invesco-qsol",
   "name": "Invesco Galaxy Solana ETF",
-  "slot": 477000731,
-  "fetched_at": "2026-12-03T14:15:05.498Z",
+  "slot": 477253325,
+  "fetched_at": "2026-12-04T05:17:58.573Z",
   "address_kinds": {
     "stake_account": 21,
     "wallet": 21
@@ -18,7 +18,12 @@
     "stake_accounts": 21,
     "stake_accounts_via_authority": 0
   },
-  "comparison": null,
+  "comparison": {
+    "disclosed_sol": 42750.21,
+    "disclosed_as_of": "2026-12-02",
+    "disclosed_source": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html",
+    "coverage": 1.0002
+  },
   "validators": [
     {
       "voter": "6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy",

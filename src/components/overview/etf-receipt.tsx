@@ -66,11 +66,11 @@ export function EtfReceipt({ data }: { data: EtfReceiptData }) {
             ))}
           </ul>
           <div className="pl my-3 border-t-[3px] border-double border-paper-ink/50" style={at(n + 2)} />
-          <Line i={n + 3} label={`${ok.length} verified report`} value={`${f.solInt(sum(ok, "reported"))} SOL`} />
+          <Line i={n + 3} label={`${ok.length} verified ${ok.length === 1 ? "reports" : "report"}`} value={`${f.solInt(sum(ok, "reported"))} SOL`} />
           <Line i={n + 4} label="Found on Solana" value={`${f.solInt(sum(ok, "onchain"))} SOL`} strong />
           {rest.length ? (
             <>
-              <Line i={n + 5} label={`${rest.length} others report`} value={`${f.solInt(sum(rest, "reported"))} SOL`} />
+              <Line i={n + 5} label={rest.length === 1 ? "1 other reports" : `${rest.length} others report`} value={`${f.solInt(sum(rest, "reported"))} SOL`} />
               <Line i={n + 6} label="Attributed so far" value={`${f.solInt(sum(rest, "onchain"))} SOL`} />
             </>
           ) : null}

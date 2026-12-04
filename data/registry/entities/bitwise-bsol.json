@@ -1,0 +1,2654 @@
+{
+  "entity_id": "bitwise-bsol",
+  "name": "Bitwise Solana Staking ETF",
+  "kind": "etf",
+  "ticker": "BSOL",
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": "https://www.bitwiseetfs.com/single-asset/bsol"
+  },
+  "wallets": [
+    {
+      "address": "2EPGwCS53Bow7zovaYgnV6j5VFMJpvNEYt326fnjJdvJ",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/2EPGwCS53Bow7zovaYgnV6j5VFMJpvNEYt326fnjJdvJ"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "46RKNrVdnTVtvFUpPUk4sW198tGVVMQ4G7HNz5xthcNf",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/46RKNrVdnTVtvFUpPUk4sW198tGVVMQ4G7HNz5xthcNf"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "ApTTq3s636tzxVPyXUrHdWrdwAVUUjLUsGnpfuKQPy7e",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/ApTTq3s636tzxVPyXUrHdWrdwAVUUjLUsGnpfuKQPy7e"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "BNu9yzfQVJB6qRTUdxHg3aSn9iYaKLnkHUiHmScs7Nmz",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/BNu9yzfQVJB6qRTUdxHg3aSn9iYaKLnkHUiHmScs7Nmz"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "3hwZUGJz9WUW28Adj7NnWk315Rvcxch2o1a7qSpDC4oa",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/3hwZUGJz9WUW28Adj7NnWk315Rvcxch2o1a7qSpDC4oa"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "2FXDbE6wJfYKhiKz66gb9aYChqtXT1mp1v3GevCcroHx",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/2FXDbE6wJfYKhiKz66gb9aYChqtXT1mp1v3GevCcroHx"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "9Bn7g3EEX4PVPaa57ikp5eHArc7MwbjqBujgQjsiGwPD",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/9Bn7g3EEX4PVPaa57ikp5eHArc7MwbjqBujgQjsiGwPD"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "6aUcV87QCLd4STYMXNZnjq1LWBVDnT6f4pV1pPrQH2Na",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/6aUcV87QCLd4STYMXNZnjq1LWBVDnT6f4pV1pPrQH2Na"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "GEEWnG3Gi3uKzpvwu3DbkRvWLaSwRNLngdE7pELdGRk4",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/GEEWnG3Gi3uKzpvwu3DbkRvWLaSwRNLngdE7pELdGRk4"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "2q6QatuXxYdnnP1Ur6ijb1rf7chNvHAAGZTKQKfhuhde",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/2q6QatuXxYdnnP1Ur6ijb1rf7chNvHAAGZTKQKfhuhde"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "CDQv73CYd3iCP9VCqo6zF1yUU5sqUkNH1ERTjuApXSiV",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/CDQv73CYd3iCP9VCqo6zF1yUU5sqUkNH1ERTjuApXSiV"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "6yCS5tEpgWhgwdsKTcJYvQ1R21EWWdnBFZfX1wjFQ8Xw",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/6yCS5tEpgWhgwdsKTcJYvQ1R21EWWdnBFZfX1wjFQ8Xw"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "2sFWrhP8FXjhqtEvKLqQDgVJvWPTptCnpcGgHsPiEcku",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/2sFWrhP8FXjhqtEvKLqQDgVJvWPTptCnpcGgHsPiEcku"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "6uMziYvJvMoLThMuztFaym4L83bnJMEZtNtXRMMqsZH3",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/6uMziYvJvMoLThMuztFaym4L83bnJMEZtNtXRMMqsZH3"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "BCidvXsyHwbkpkHAen2tCGw2t5yXZFVVEouW8rPvE447",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/BCidvXsyHwbkpkHAen2tCGw2t5yXZFVVEouW8rPvE447"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "VdgkiR8X55qfZK3pKVuL9aJQPeFB7RnJ9qturHVSxWT",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/VdgkiR8X55qfZK3pKVuL9aJQPeFB7RnJ9qturHVSxWT"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "HHunxz8yFH1bcuefm9H5J62Yr9CW8cwb7GzMs62SiSZe",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/HHunxz8yFH1bcuefm9H5J62Yr9CW8cwb7GzMs62SiSZe"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "GqsakBfwxqsn1AcopH9LyuRbjYeoKyCShCoavUkURGSQ",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/GqsakBfwxqsn1AcopH9LyuRbjYeoKyCShCoavUkURGSQ"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "Hu6AKyqaJfgBafqnTRt6iZc9ea9jtzEpUF1TkwsMwhgz",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/Hu6AKyqaJfgBafqnTRt6iZc9ea9jtzEpUF1TkwsMwhgz"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "EiGWaitXEw7VfLuUwQr7VRo5zE6Cj4d1xQHqeP45eQga",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/EiGWaitXEw7VfLuUwQr7VRo5zE6Cj4d1xQHqeP45eQga"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "3ZYSDi7dFRKSAuFWvZYAppBify1DUrXDnHBVEMPZhSnu",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/3ZYSDi7dFRKSAuFWvZYAppBify1DUrXDnHBVEMPZhSnu"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "989ddHHVVbowoFRSdHaVdn1UzeXKySzYoN3xZh84B5R4",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/989ddHHVVbowoFRSdHaVdn1UzeXKySzYoN3xZh84B5R4"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "3cbUzjKUbuGvLFz5DgLNAVjNgx4qXSpjELCnZ4CporCe",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/3cbUzjKUbuGvLFz5DgLNAVjNgx4qXSpjELCnZ4CporCe"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "HA5ij4Yb67cC3QDgrJkDhgo59XNtVtey96hFSqH6n66W",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/HA5ij4Yb67cC3QDgrJkDhgo59XNtVtey96hFSqH6n66W"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "6Gm57H26Gc1acwdZQxBcu3nAtHoU2qnpbAnRVp5aJshs",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/6Gm57H26Gc1acwdZQxBcu3nAtHoU2qnpbAnRVp5aJshs"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "AJRPKFPNP7aBNwKQe9Zy3mGU2w8a22h2rCwb2jphwbY7",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/AJRPKFPNP7aBNwKQe9Zy3mGU2w8a22h2rCwb2jphwbY7"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "F5oxHrH9kAS84iHCUUufG6UKARxHPMatLjEgWKdfns2j",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/F5oxHrH9kAS84iHCUUufG6UKARxHPMatLjEgWKdfns2j"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "DTB64JpaHcwjfyrk3ZMCwURzU8RQSzusER762aLHXoRE",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/DTB64JpaHcwjfyrk3ZMCwURzU8RQSzusER762aLHXoRE"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "7mPZ66UJxWtYKesYrNkYZUYbMUpEV461mvBRQQ67RgXJ",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/7mPZ66UJxWtYKesYrNkYZUYbMUpEV461mvBRQQ67RgXJ"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "cpQngKNXftTdXeoWCFcXAviupuSPEesGaKETxQ9jJZp",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/cpQngKNXftTdXeoWCFcXAviupuSPEesGaKETxQ9jJZp"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "4RSGmePTXdX1DDhjdcKmUNnbcBHb9cgQyE8UeeJvdwLX",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/4RSGmePTXdX1DDhjdcKmUNnbcBHb9cgQyE8UeeJvdwLX"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "D3wbF816zWqyr6g1ATxABjt7rooexU5MewioVek84SKG",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/D3wbF816zWqyr6g1ATxABjt7rooexU5MewioVek84SKG"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "CF3ZAdgwPrtbw7G7Wr77qbBssTCJBa3pM7GR8vEvzoHM",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/CF3ZAdgwPrtbw7G7Wr77qbBssTCJBa3pM7GR8vEvzoHM"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "GUWfZmcbUk1Ts9WUPLQvePxtR83zYUuPpgcmP2tE3Pwp",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/GUWfZmcbUk1Ts9WUPLQvePxtR83zYUuPpgcmP2tE3Pwp"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "7kzqNZiQStx9uoPuyArhoA6R6bFdyqBHVqB8S2UkGFXe",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/7kzqNZiQStx9uoPuyArhoA6R6bFdyqBHVqB8S2UkGFXe"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "GuZjCeDAEdHsHFu2SDRsiX48erH7ra9rZLgRyJAQ5wWz",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/GuZjCeDAEdHsHFu2SDRsiX48erH7ra9rZLgRyJAQ5wWz"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "DN2toVyVnH5hUkcG98rHxdxAshvzvG8Qbgk9hisunjZM",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/DN2toVyVnH5hUkcG98rHxdxAshvzvG8Qbgk9hisunjZM"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "HuMKvdoetyuEUbNeDYZPHnzAtjPHQyXupHRufZB2Gszg",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/HuMKvdoetyuEUbNeDYZPHnzAtjPHQyXupHRufZB2Gszg"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "GgGf619n8KGbST35ZvmcKhdf5uBV66Snk2gSMS2HS2BT",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/GgGf619n8KGbST35ZvmcKhdf5uBV66Snk2gSMS2HS2BT"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "7uxEzTCjBGHBUZRdE4q9SKNx8ZwGmqaxBCU1JNR5RGY5",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/7uxEzTCjBGHBUZRdE4q9SKNx8ZwGmqaxBCU1JNR5RGY5"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "3NLPXBibRvw8LcxipTeZwg5ijSFerNMvvf5pcWmm284C",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/3NLPXBibRvw8LcxipTeZwg5ijSFerNMvvf5pcWmm284C"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "C1NcJjRB1sa8kYx7vWUZ5HLqJu13tbA3A28wGr1vVxJx",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/C1NcJjRB1sa8kYx7vWUZ5HLqJu13tbA3A28wGr1vVxJx"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "2VqkQRxsGhX6ehxBasrJDT2uPHsg8ZEqzFBSUBsmwJQg",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/2VqkQRxsGhX6ehxBasrJDT2uPHsg8ZEqzFBSUBsmwJQg"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "5TENs45Jr2AtJmfBEw7GtctHJxr2MtdHdvbHksZajism",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/5TENs45Jr2AtJmfBEw7GtctHJxr2MtdHdvbHksZajism"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "3om6KwRDWXvyktUCTe2aYLy7RUzy65pfNCaJfuhQmPaj",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/3om6KwRDWXvyktUCTe2aYLy7RUzy65pfNCaJfuhQmPaj"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "J4oWEiC1WutTPfTwj5GcucRUcvgEF6yePdkEfiQfKcPg",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/J4oWEiC1WutTPfTwj5GcucRUcvgEF6yePdkEfiQfKcPg"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "3YXhCdETu74veuqfVxqwu4J7MB6mq3p3zPMj5ZUuMDL7",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/3YXhCdETu74veuqfVxqwu4J7MB6mq3p3zPMj5ZUuMDL7"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "7F2XDK5fjoVEZA5EzBD8teB181pdqzNPKpBV836W4qzh",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/7F2XDK5fjoVEZA5EzBD8teB181pdqzNPKpBV836W4qzh"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "8gxGGRAueS3YghoGYrCnD2h3sPcWKw6N8JMydfNVJCyu",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/8gxGGRAueS3YghoGYrCnD2h3sPcWKw6N8JMydfNVJCyu"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "4GpGMwaDiRG2uPadts8Nx6seYhgxD5zqVg8SBtcFTkE1",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/4GpGMwaDiRG2uPadts8Nx6seYhgxD5zqVg8SBtcFTkE1"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "CWNnD3vdniPrdR5Dndj6StNZJuYpHzdWg9mEU9uzjD1u",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/CWNnD3vdniPrdR5Dndj6StNZJuYpHzdWg9mEU9uzjD1u"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "8nnEJB4MpVBTWvhDuJLGKrgrvCUzDWuabXQghUvJx9Uu",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/8nnEJB4MpVBTWvhDuJLGKrgrvCUzDWuabXQghUvJx9Uu"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "FPSRkjY37gLfoYb6mDYrLbwb5RRjpNaaR18gn3Yim1Ck",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/FPSRkjY37gLfoYb6mDYrLbwb5RRjpNaaR18gn3Yim1Ck"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "5rWbMctnTPno1vuqdhkmKmBcVypv9K9vi2F4dBh1w4yi",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/5rWbMctnTPno1vuqdhkmKmBcVypv9K9vi2F4dBh1w4yi"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "BXU1YrPPL98yhFUD83kap7HfH4GUTnGjLgtxRmCjvHvv",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/BXU1YrPPL98yhFUD83kap7HfH4GUTnGjLgtxRmCjvHvv"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "8Bgcdy7EE7sakRpDgdU9GQ6bcM9UZYkjuTkJWaZrcBGA",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/8Bgcdy7EE7sakRpDgdU9GQ6bcM9UZYkjuTkJWaZrcBGA"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "Gb3zEWDGJyqQpMWse5TVNsgfsGog2Uog4ofEHQmGkVRW",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/Gb3zEWDGJyqQpMWse5TVNsgfsGog2Uog4ofEHQmGkVRW"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "J66WgMSW88qAibTrA7CfRv5DmqGkRmu6kH47nMcg4emu",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/J66WgMSW88qAibTrA7CfRv5DmqGkRmu6kH47nMcg4emu"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "3ekcdkW3seiayy8eX2NajVoUTNCQpxJDWjgfxem6CYu3",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/3ekcdkW3seiayy8eX2NajVoUTNCQpxJDWjgfxem6CYu3"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "9xpHYRPsuF6L3FWNNs5yGrBMEG6XwoP7JpHVr93EmFn7",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/9xpHYRPsuF6L3FWNNs5yGrBMEG6XwoP7JpHVr93EmFn7"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "Doj63uBtywmG6jbKFjzMJHF4pPk96jTqW5VUTPdYDrcf",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/Doj63uBtywmG6jbKFjzMJHF4pPk96jTqW5VUTPdYDrcf"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "AAyf1KECugwHK5t5fFc58QdYobVn1dGw5cbHnNgjLzcs",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/AAyf1KECugwHK5t5fFc58QdYobVn1dGw5cbHnNgjLzcs"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "FgtAiwtSpuYSQc6ZNbE697XDQJPPNr8RqBbfdK15UPag",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/FgtAiwtSpuYSQc6ZNbE697XDQJPPNr8RqBbfdK15UPag"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "4f4qTt9a65wZb99DRsFRE4GoYNi9Tjm7ujcLpByiVVfZ",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/4f4qTt9a65wZb99DRsFRE4GoYNi9Tjm7ujcLpByiVVfZ"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "CjaL4sZiTRacU3Jt6QDEcPHTGaFz7ETrBoJxbegzcQz7",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/CjaL4sZiTRacU3Jt6QDEcPHTGaFz7ETrBoJxbegzcQz7"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "94wDWzMewk4xpngT769tL4Tqp8CViDyUmZE2nvzFddvX",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/94wDWzMewk4xpngT769tL4Tqp8CViDyUmZE2nvzFddvX"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "4pBbo244NeXtKR1iSSbSjshyxQUNnGS1YZQy1Q5MANLx",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/4pBbo244NeXtKR1iSSbSjshyxQUNnGS1YZQy1Q5MANLx"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "GMkozQsQwv2FKkLruX3nxFaWaKrgpLK7mkouTmwvfBWd",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/GMkozQsQwv2FKkLruX3nxFaWaKrgpLK7mkouTmwvfBWd"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "84Y6CQjzPE7nGLyNGdpjRBe48kJ3DvRHe5VhQSqddfF3",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/84Y6CQjzPE7nGLyNGdpjRBe48kJ3DvRHe5VhQSqddfF3"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "2sMQPBfttMjVwNABWcMYzaaedZFgvhBguAGXWTGTKRv5",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/2sMQPBfttMjVwNABWcMYzaaedZFgvhBguAGXWTGTKRv5"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "6kphYSeDpHYvKfN1eu1AJm9TwgAU2EXSK53QnzMT78WM",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/6kphYSeDpHYvKfN1eu1AJm9TwgAU2EXSK53QnzMT78WM"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "7MAqhepqv6rCCfRAWZcAfS8JtbPsZVrPv9v7qaZoA7hS",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/7MAqhepqv6rCCfRAWZcAfS8JtbPsZVrPv9v7qaZoA7hS"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "B81AEBFyDNknuLW5o8sPNDmKf34zd6EPZwuqWHGVd7Sh",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/B81AEBFyDNknuLW5o8sPNDmKf34zd6EPZwuqWHGVd7Sh"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "CBiZyCaLhURx2TYmWP492XzYX3TAFHPZa8Ts8rs7ZUoa",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/CBiZyCaLhURx2TYmWP492XzYX3TAFHPZa8Ts8rs7ZUoa"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "FsKmgKAPERnNL8jEALAR6HJvwKaihQRqZM3YgageGos2",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/FsKmgKAPERnNL8jEALAR6HJvwKaihQRqZM3YgageGos2"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "GNphgZuUgTZSFDjYRCa6V3Ma3VnyMxxBfbo5M1uHvPns",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/GNphgZuUgTZSFDjYRCa6V3Ma3VnyMxxBfbo5M1uHvPns"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "9zMdCcSDN9nVg4A6v5EXsxF2R2h4JbZPdwhdcNj7pvRf",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/9zMdCcSDN9nVg4A6v5EXsxF2R2h4JbZPdwhdcNj7pvRf"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "Gx3ddAtabj9NhNbLjhNPPvHutm7czdts8vH6GEXYz6UE",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/Gx3ddAtabj9NhNbLjhNPPvHutm7czdts8vH6GEXYz6UE"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "448W5ZfpfkcFzfq1PayjkehDCEaw99vGAHPFYs2Wgt1i",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/448W5ZfpfkcFzfq1PayjkehDCEaw99vGAHPFYs2Wgt1i"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "Cus6C1Y3ZaAMoFwUsEt8BPuTB5CLwT5rGFkuZpk2jsKo",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/Cus6C1Y3ZaAMoFwUsEt8BPuTB5CLwT5rGFkuZpk2jsKo"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "AjLeGZA2SXzEyfDvX6Xdu9mN7ZuK3FUrx3StPwuD2YQQ",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/AjLeGZA2SXzEyfDvX6Xdu9mN7ZuK3FUrx3StPwuD2YQQ"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "nFnkq5vFx3wRykAs5yhhmDdSN44KgQ5D3MKiytEfzDr",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/nFnkq5vFx3wRykAs5yhhmDdSN44KgQ5D3MKiytEfzDr"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "AdDUvYHBXm4wg7K3qAdAKZgsydj8TPDACrwgTTYvTHyP",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/AdDUvYHBXm4wg7K3qAdAKZgsydj8TPDACrwgTTYvTHyP"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "BTyMqFT62h61pLUCWGGoFmuqDWDBqQXeaMH9aEh5chgY",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/BTyMqFT62h61pLUCWGGoFmuqDWDBqQXeaMH9aEh5chgY"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "712M1UwNahd4ZGD9bmp3fhVwERiL1iAMvRV72msswfP7",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/712M1UwNahd4ZGD9bmp3fhVwERiL1iAMvRV72msswfP7"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "5nVSt25CfG2HWiigxW4KnQJGMdS4WMKM1deVZ8EM5kay",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/5nVSt25CfG2HWiigxW4KnQJGMdS4WMKM1deVZ8EM5kay"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "FXk3h1WMxd8Xs6fVYhiuVCFSDtLkE4KS7eK7zV6Y8uuG",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/FXk3h1WMxd8Xs6fVYhiuVCFSDtLkE4KS7eK7zV6Y8uuG"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "Ah5RaT8BiYj2p8RGuupwgVw9egkvgEquGcwHeC9ajfzE",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/Ah5RaT8BiYj2p8RGuupwgVw9egkvgEquGcwHeC9ajfzE"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "9CCqqvBbFZ2ni67gFWUPEG6VpQngpjTcdbbKPqvCWd5p",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/9CCqqvBbFZ2ni67gFWUPEG6VpQngpjTcdbbKPqvCWd5p"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "Ff3EYvLCYC51bSenmBALWTTCB6HD3MjHikhPn3Rff364",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/Ff3EYvLCYC51bSenmBALWTTCB6HD3MjHikhPn3Rff364"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "GVMNegotG2MaGF4cVEy1C1ijdqfooF7DASHqKhw5p4Ah",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/GVMNegotG2MaGF4cVEy1C1ijdqfooF7DASHqKhw5p4Ah"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "26pHHg6iBkz2CSAb8NNaUF1nGfwP3F5En6k2GFStNAw1",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/26pHHg6iBkz2CSAb8NNaUF1nGfwP3F5En6k2GFStNAw1"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "5MAYmZuy41FRF9jJWUEYPgXzUH16utMGcqCBfiRPacmQ",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/5MAYmZuy41FRF9jJWUEYPgXzUH16utMGcqCBfiRPacmQ"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "64ez1JutQsZuvP2cNZvRMiLDZvc79UEewB4wnuXdgtBU",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/64ez1JutQsZuvP2cNZvRMiLDZvc79UEewB4wnuXdgtBU"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "67MuD16Y2tcY8rPgNjey9zAGrgSjq6Rvo7mAm5jPpXYU",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/67MuD16Y2tcY8rPgNjey9zAGrgSjq6Rvo7mAm5jPpXYU"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "81jDWdUXg15ProgTfCabSbta2PsSkdt8N1bJrKvhkLrq",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/81jDWdUXg15ProgTfCabSbta2PsSkdt8N1bJrKvhkLrq"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "C9ZtSfrr3125BfKBeTxDkNA7fdyyv3ZDgg1tWXVeJhoE",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/C9ZtSfrr3125BfKBeTxDkNA7fdyyv3ZDgg1tWXVeJhoE"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "Dbs3kqKkqXJzVkHNg7rxZTuF9qZmGFDCPnwKcDigvEgC",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/Dbs3kqKkqXJzVkHNg7rxZTuF9qZmGFDCPnwKcDigvEgC"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "Dzm5HevE39AMxY8Jec1XHKEJDavZfDbdsuSTgjL9pHM5",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/Dzm5HevE39AMxY8Jec1XHKEJDavZfDbdsuSTgjL9pHM5"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "G7CDyMAJNHRd3BsCGxagK4uYquUPhWRNj7STBK3Hjwcr",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/G7CDyMAJNHRd3BsCGxagK4uYquUPhWRNj7STBK3Hjwcr"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "HZGPaAr1YCLGjkxMYopNffYkDkWMuuWa2Fp4CxaYwoBx",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/HZGPaAr1YCLGjkxMYopNffYkDkWMuuWa2Fp4CxaYwoBx"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "4rWab9EiPxySn9qMh4JNyDYma9i3r9yinRydUrTExjwc",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/4rWab9EiPxySn9qMh4JNyDYma9i3r9yinRydUrTExjwc"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "6AWEBm2KEiYGL4fvjAuh1UQuSJD4r5ihoEJctr9WwwXz",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/6AWEBm2KEiYGL4fvjAuh1UQuSJD4r5ihoEJctr9WwwXz"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "CbcRyS7L7n3y7yqBirYfGtXn1a9HwhkgwQfjRjCijhvJ",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/CbcRyS7L7n3y7yqBirYfGtXn1a9HwhkgwQfjRjCijhvJ"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "FeLi9nnjVpFKrhPiHpwcbjiickagKMy3fE1MN8ddw1v3",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/FeLi9nnjVpFKrhPiHpwcbjiickagKMy3fE1MN8ddw1v3"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "4aTjxfjf2Q4azaEfVKnP2RzmUgqpnLdbgC9hUDJpe4sC",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/4aTjxfjf2Q4azaEfVKnP2RzmUgqpnLdbgC9hUDJpe4sC"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "73YJHjrvBEzVeynV7pbMAUnMivF7gv2i2NFNby6oBiJU",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/73YJHjrvBEzVeynV7pbMAUnMivF7gv2i2NFNby6oBiJU"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "5sb5rT2Ti68Z28Mr6y26ByGxLSVZRf1iGEWsqjtL1rgo",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/5sb5rT2Ti68Z28Mr6y26ByGxLSVZRf1iGEWsqjtL1rgo"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "5wAqFyD7rQwhHHjvrjoM9H7dqkUhNm46yW1f9MF79faz",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/5wAqFyD7rQwhHHjvrjoM9H7dqkUhNm46yW1f9MF79faz"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "DprNTVzv6CNpAH9L1WqwjHCdh1oN8mRHMLkoJwAJZuiY",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/DprNTVzv6CNpAH9L1WqwjHCdh1oN8mRHMLkoJwAJZuiY"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "H9Yt9yczA3YZf8pa7Tuwh1zBJy4GNwhBcdiYqP9ho8nS",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/H9Yt9yczA3YZf8pa7Tuwh1zBJy4GNwhBcdiYqP9ho8nS"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "7hpSzB7KLWPWuioksmB2z9CYVqWZCsQJ7znpzUz12fDv",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/7hpSzB7KLWPWuioksmB2z9CYVqWZCsQJ7znpzUz12fDv"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "6rEZE8gYxMpmrKpDvi6TSwVscRTWnDfi58jZ36WB982K",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/6rEZE8gYxMpmrKpDvi6TSwVscRTWnDfi58jZ36WB982K"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "7nTZQwhN9RRJWhDsZcqXEvz2NV9KTgM74DhcBpNsc5dW",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/7nTZQwhN9RRJWhDsZcqXEvz2NV9KTgM74DhcBpNsc5dW"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "HqJgbZpsWp9UgovgZzAinqKDuLjUFfKjXVBeEyZsTdsT",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/HqJgbZpsWp9UgovgZzAinqKDuLjUFfKjXVBeEyZsTdsT"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "DdicZ4GXj7q8A6DZYcbmrUyNWvnssjia7wU5xWW48Fi1",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/DdicZ4GXj7q8A6DZYcbmrUyNWvnssjia7wU5xWW48Fi1"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "GoTQeDa8mmSxuAXucF8LtRwWhZr6TDYepn1vf6D8YuxB",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/GoTQeDa8mmSxuAXucF8LtRwWhZr6TDYepn1vf6D8YuxB"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "Gv3UNKiawtaExPTVDnKZ8VWU1YL6XisdqCJurGMbc3Xt",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/Gv3UNKiawtaExPTVDnKZ8VWU1YL6XisdqCJurGMbc3Xt"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "HBX1Tyv1ErpcQNxWet8eNnCgqZV8wynGUgVx9wPhsDod",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/HBX1Tyv1ErpcQNxWet8eNnCgqZV8wynGUgVx9wPhsDod"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "2BcRkhbGyWVaQ1Hvqbc6JNbMLPnvDXNUun6GBHxZD4Q2",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/2BcRkhbGyWVaQ1Hvqbc6JNbMLPnvDXNUun6GBHxZD4Q2"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "HBi4uWiLpdM8U1oWB9Xgu5Lg7JcWqYpvPMyEXmWUDHaZ",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/HBi4uWiLpdM8U1oWB9Xgu5Lg7JcWqYpvPMyEXmWUDHaZ"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "8wJuGGQwGpfRZCWrJQi738ZY2L3jNSdyVw5U1MRueUiT",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/8wJuGGQwGpfRZCWrJQi738ZY2L3jNSdyVw5U1MRueUiT"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "CLPRCMLyewCQytjPSTjcXutoMkzYGJatgHx8XP1CtqiB",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/CLPRCMLyewCQytjPSTjcXutoMkzYGJatgHx8XP1CtqiB"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "DnTWWgYjRuj1Vb49J3cQKyYaAdZUDGddrEGPYx79pXay",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/DnTWWgYjRuj1Vb49J3cQKyYaAdZUDGddrEGPYx79pXay"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "9qGGSj9dpukruiVSBLTD2VhsnG73LmdvDJgcLP9E2H5W",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/9qGGSj9dpukruiVSBLTD2VhsnG73LmdvDJgcLP9E2H5W"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "3Fe6JENtHfTGktH8iDjkZnAQSifsU1P82MhzWubrdrjq",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/3Fe6JENtHfTGktH8iDjkZnAQSifsU1P82MhzWubrdrjq"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "E7JYd74Y8xTCn9pqbikCswzs6bACw46MX7mxQTkojxVK",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/E7JYd74Y8xTCn9pqbikCswzs6bACw46MX7mxQTkojxVK"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "DsjJnNrRvmvehQhq74HqPV75vYvxTbaphUHVE8gAkajW",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/DsjJnNrRvmvehQhq74HqPV75vYvxTbaphUHVE8gAkajW"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "6LdTyuo6xRebW3psNaTUabwR5HZu1xXBGPCXtzpRV3mj",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/6LdTyuo6xRebW3psNaTUabwR5HZu1xXBGPCXtzpRV3mj"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "6CUcNs2QGqwGk1XRoB78XEtN7QHXMWdqh4tGUcAmYF44",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/6CUcNs2QGqwGk1XRoB78XEtN7QHXMWdqh4tGUcAmYF44"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "HDp8xqiCRntdeMK9mR1idBYiQYKaxXENGCjnexEQWYTL",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/HDp8xqiCRntdeMK9mR1idBYiQYKaxXENGCjnexEQWYTL"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "8xVdKma2AzfkCxvVuA5REkAzi7jBq1TVkMDhNJ9ButUp",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/8xVdKma2AzfkCxvVuA5REkAzi7jBq1TVkMDhNJ9ButUp"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "2QXiY2VgynWryKuqVprh3Aj4uzFooDVq92Eio9U7gt1s",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/2QXiY2VgynWryKuqVprh3Aj4uzFooDVq92Eio9U7gt1s"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "2tuzhMxW7VFtmVyTwyCyHjXPh7UZD9M99LYzMEH5v2pk",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/2tuzhMxW7VFtmVyTwyCyHjXPh7UZD9M99LYzMEH5v2pk"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "3PoovdzFH8fYHLuRg2VgjhHNmUnpLzqcWFsKPyQxP8gU",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/3PoovdzFH8fYHLuRg2VgjhHNmUnpLzqcWFsKPyQxP8gU"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "EFUDtRxjmoTpAKDpwv3kXhD6Hx5deRzntR937QNQaD59",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/EFUDtRxjmoTpAKDpwv3kXhD6Hx5deRzntR937QNQaD59"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "EjxkFnK9HCnJnmEnosEYoL4RpzeY6KWiTxb6ppBABUjy",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/EjxkFnK9HCnJnmEnosEYoL4RpzeY6KWiTxb6ppBABUjy"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "EgSjNqMSmnJxHXGhkZhHkDzUqdWX1yK1Yrhy1xc678RZ",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/EgSjNqMSmnJxHXGhkZhHkDzUqdWX1yK1Yrhy1xc678RZ"
+        }
+      ],
+      "added": "2026-12-04"
+    },
+    {
+      "address": "A4k8sQHWndkJZJQQZnJCxuWivXAnyM9HKcLgezmaiuBH",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Bitwise Solana Staking ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet) delegated to Bitwise Onchain Solutions (8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD)"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/A4k8sQHWndkJZJQQZnJCxuWivXAnyM9HKcLgezmaiuBH"
+        }
+      ],
+      "added": "2026-12-04"
+    }
+  ]
+}

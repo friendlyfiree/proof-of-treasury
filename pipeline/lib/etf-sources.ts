@@ -21,7 +21,7 @@ export type EtfSource = {
 export const ETF_SOURCES: EtfSource[] = [
   {
     ticker: "BSOL",
-    registry_id: null,
+    registry_id: "bitwise-bsol",
     name: "Bitwise Solana Staking ETF",
     issuer: "Bitwise",
     listing: "US",
