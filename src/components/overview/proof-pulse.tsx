@@ -9,12 +9,12 @@ export function ProofPulse({ recent }: { recent: { id: string; time: number; typ
     const day = Date.now() - 86_400_000;
     for (const r of [...recent].sort((a, b) => a.time - b.time)) if (r.time > day) tiles(r.id).forEach((el) => el.setAttribute("data-moved", r.type));
     const onTransfer = (e: Event) => {
-      const { id, type } = (e as CustomEvent<{ id: string; type: "IN" | "OUT" }>).detail;
+      const { id, type, time } = (e as CustomEvent<{ id: string; type: "IN" | "OUT"; time?: number }>).detail;
       tiles(id).forEach((el) => {
         el.classList.remove("pm-in", "pm-out");
         void el.offsetWidth; // restart the animation
         el.classList.add(type === "OUT" ? "pm-out" : "pm-in");
-        el.setAttribute("data-moved", type);
+        if (!time || time > Date.now() - 86_400_000) el.setAttribute("data-moved", type); // a replayed move older than a day only flashes
       });
     };
     window.addEventListener("pot:transfer", onTransfer);
