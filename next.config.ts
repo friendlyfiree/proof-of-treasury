@@ -7,6 +7,8 @@ const config: NextConfig = {
   async redirects() {
     return [
       { source: "/terminal", destination: "/etfs", permanent: false },
+      { source: "/entity/etf-bsol", destination: "/entity/bitwise-bsol", permanent: true },
+      { source: "/receipt/etf-bsol", destination: "/receipt/bitwise-bsol", permanent: true },
       { source: "/mnav", destination: "/treasuries", permanent: false },
       { source: "/insights", destination: "/staking", permanent: true },
       { source: "/validators", destination: "/staking", permanent: true },
