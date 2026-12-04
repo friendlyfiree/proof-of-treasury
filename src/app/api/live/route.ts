@@ -2,9 +2,8 @@ import { NextResponse } from "next/server";
 import raw from "../../../../data/onchain/transfers.json";
 import { cgRequest } from "@/lib/server/coingecko";
 import { rpcUrl } from "@/lib/server/rpc";
-import { type FeedEvent, eventKey } from "@/lib/feed";
 import { type SolTx, solEvents } from "@/lib/sol-events";
-import { BLOCKSCOUT, type BsTokenTransfer, type BsTx, type BtcTx, MIN_USD, type Transfer, btcTransfers, evmTransfers } from "@/lib/transfers";
+import { BLOCKSCOUT, type BsTokenTransfer, type BsTx, type BtcTx, MIN_USD, type Transfer, btcTransfers, evmTransfers, transferKey } from "@/lib/transfers";
 
 // The newest transfers of the most recently active attributed addresses, read live on each chain and
 // netted per entity like the daily file (data/onchain/transfers.json, pipeline/fetch-transfers.ts).
@@ -50,7 +49,7 @@ async function ethereum(): Promise<Transfer[]> {
   return out;
 }
 
-async function solana(): Promise<FeedEvent[]> {
+async function solana(): Promise<Transfer[]> {
   const since = Date.parse(file.fetched_at) / 1000 - 2 * 86_400;
   const sigs = new Map<string, number>();
   await Promise.all(
@@ -65,9 +64,7 @@ async function solana(): Promise<FeedEvent[]> {
     newest.map(([sig]) => solRpc<SolTx | null>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed" }], true).then((tx) => [sig, tx] as const).catch(() => [sig, null] as const)),
   );
   return txs.flatMap(([sig, tx]) =>
-    tx
-      ? solEvents(sig, tx, solKeys, solOwner).map((e) => ({ chain: "solana" as const, coin: "solana", id: e.fund, type: e.type, amount: e.sol, time: e.time, tx: sig, cp: e.validator ?? e.counterparty ?? null, cpFund: e.counterparty_fund ?? null }))
-      : [],
+    tx ? solEvents(sig, tx, solKeys, solOwner).flatMap((e) => (e.type === "IN" || e.type === "OUT" ? [{ chain: "solana" as const, coin: "solana", id: e.fund, type: e.type, amount: e.sol, time: e.time, tx: sig }] : [])) : [],
   );
 }
 
@@ -80,8 +77,8 @@ export async function GET() {
     fetch(url, { headers, next: { revalidate: 60 } }).then((r) => (r.ok ? (r.json() as Promise<Record<string, { usd: number }>>) : null)).catch(() => null),
   ]);
   const prices = Object.fromEntries(COINS.map((c) => [c, priceBody?.[c]?.usd ?? null]));
-  const big = (t: FeedEvent) => (prices[t.coin] ? t.amount * prices[t.coin]! >= MIN_USD : true);
-  const events = [...new Map([...(btc ?? []), ...(eth ?? []), ...(sol ?? [])].filter(big).map((t) => [eventKey(t), t])).values()].sort((a, b) => b.time - a.time).slice(0, 60);
+  const big = (t: Transfer) => (prices[t.coin] ? t.amount * prices[t.coin]! >= MIN_USD : true);
+  const events = [...new Map([...(btc ?? []), ...(eth ?? []), ...(sol ?? [])].filter(big).map((t) => [transferKey(t), t])).values()].sort((a, b) => b.time - a.time).slice(0, 60);
   return NextResponse.json({
     attribution: "Prices: Data provided by CoinGecko",
     checked_at: new Date().toISOString(),

@@ -1,51 +1,29 @@
 @import "tailwindcss";
 
-/*
-  Design tokens. Every color, type size, rule and motion value lives here; components use only these.
-  The language comes from the proof receipt: ink-black page, thermal-paper surface, dashed rules,
-  monospaced figures and one rubber stamp for status. Dark only by design.
-*/
+/* Terminal theme. All colors live here; components use the tokens only. Dark only by design. */
 :root {
-  /* ink */
-  --background: #08090b;
-  --foreground: #e7e9ec;
-  --card: #0d0f12;
-  --panel-head: #111418;
-  --muted: #15191e;
-  --muted-foreground: #a1a8b3; /* 8.3:1 on background */
-  --dim: #7d8591; /* 5.2:1 on background, the lowest text contrast allowed */
-  --border: #1d2228;
-  --border-strong: #2c333c;
+  --background: #07080a;
+  --foreground: #d9dde3;
+  --card: #0c0e11;
+  --panel-head: #12151a;
+  --muted: #161a20;
+  --muted-foreground: #7f8794;
+  --dim: #4c535e;
+  --border: #1e232a;
+  --border-strong: #2b313a;
   --ring: #ffb224;
-
-  /* accent and status */
   --accent: #ffb224;
   --accent-foreground: #0a0a0a;
-  --accent-soft: rgb(255 178 36 / 0.1);
-  --link: #8ec5ff;
+  --accent-soft: rgb(255 178 36 / 0.12);
+  --link: #6cb6ff;
   --verified: #3ddc97;
-  --verified-bg: rgb(61 220 151 / 0.1);
+  --verified-bg: rgb(61 220 151 / 0.12);
   --partial: #ffb224;
-  --partial-bg: rgb(255 178 36 / 0.1);
-  --none: #a1a8b3;
-  --none-bg: rgb(161 168 179 / 0.08);
-  --negative: #ff6b6b;
+  --partial-bg: rgb(255 178 36 / 0.12);
+  --none: #8b93a0;
+  --none-bg: rgb(139 147 160 / 0.1);
+  --negative: #ff5d5d;
   --positive: #3ddc97;
-
-  /* thermal paper */
-  --paper: #f1eee6;
-  --paper-ink: #17191d;
-  --paper-dim: #575a61; /* 6.4:1 on paper */
-  --paper-rule: #c9c4b8;
-  --ink-verified: #0d6f43; /* 4.9:1 on the shaded paper */
-  --ink-partial: #8a5000; /* 5.1:1 on the shaded paper */
-  --ink-above: #1d5fa8;
-  --ink-negative: #b42318;
-
-  /* motion: interface 150-250 ms, signature moments 600-1200 ms, always ease-out */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-ui: 180ms;
-  --dur-sig: 900ms;
 }
 
 @theme inline {
@@ -71,36 +49,12 @@
   --color-none-bg: var(--none-bg);
   --color-negative: var(--negative);
   --color-positive: var(--positive);
-  --color-paper: var(--paper);
-  --color-paper-ink: var(--paper-ink);
-  --color-paper-dim: var(--paper-dim);
-  --color-paper-rule: var(--paper-rule);
-  --color-ink-verified: var(--ink-verified);
-  --color-ink-partial: var(--ink-partial);
-  --color-ink-above: var(--ink-above);
-  --color-ink-negative: var(--ink-negative);
-  --font-serif: var(--font-news), ui-serif, Georgia, serif;
-  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-martian), ui-monospace, "Cascadia Mono", Menlo, monospace;
-  --ease-out: var(--ease-out);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "Cascadia Mono", Menlo, monospace;
 }
 
-/* Type scale: 12 px is the smallest size anywhere. */
+/* Square corners everywhere: terminals do not round. */
 @theme {
-  --text-xs: 12px;
-  --text-xs--line-height: 1.45;
-  --text-sm: 13px;
-  --text-sm--line-height: 1.5;
-  --text-base: 15px;
-  --text-base--line-height: 1.55;
-  --text-lg: 18px;
-  --text-lg--line-height: 1.4;
-  --text-xl: 22px;
-  --text-xl--line-height: 1.25;
-  --text-2xl: 28px;
-  --text-2xl--line-height: 1.15;
-  --text-3xl: 40px;
-  --text-3xl--line-height: 1.05;
   --radius-sm: 1px;
   --radius-md: 2px;
   --radius-lg: 2px;
@@ -115,17 +69,11 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-}
-
-/* Figures: every tabular number prints in the condensed thermal-printer mono, so columns line up
-   digit by digit. Words stay in the grotesk. */
-.font-mono,
-.tabular-nums,
-code,
-kbd {
-  font-family: var(--font-mono);
-  font-stretch: 87.5%;
-  font-variant-numeric: tabular-nums;
+  /* faint grid, reads as a screen without competing with the data */
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.018) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 ::selection {
@@ -136,25 +84,42 @@ kbd {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-select:focus-visible,
-summary:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid var(--ring);
+summary:focus-visible {
+  outline: 1px solid var(--ring);
   outline-offset: 2px;
 }
 
-/* receipt rules: dashed like a till roll */
-.rule {
-  border-top: 1px dashed var(--border-strong);
+/* ---------- ticker tape ---------- */
+@keyframes tape {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
-.paper .rule {
-  border-color: var(--paper-rule);
+.tape-track {
+  animation: tape 90s linear infinite;
+  width: max-content;
 }
+.tape:hover .tape-track { animation-play-state: paused; }
 
-/* torn thermal-paper edge, used on every paper surface */
-.torn-bottom {
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+/* ---------- boot sequence ---------- */
+@keyframes boot-line {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes boot-out {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: caret 1s steps(1) infinite;
 }
 
 /* panels rise in once, staggered by --i */
@@ -173,30 +138,38 @@ summary:focus-visible,
 }
 .live-dot { animation: pulse-dot 2s ease-in-out infinite; }
 
-/* a transfer that just arrived is printed onto the roll: it feeds down out of the slot */
-@keyframes print-in {
-  from { opacity: 0; transform: translateY(-14px); }
+/* a transfer that just arrived in the live feed */
+@keyframes arrive {
+  from { background: var(--accent-soft); }
+  to { background: transparent; }
+}
+.arrive { animation: arrive 2.4s ease-out both; }
+
+/* proof map: tiles settle in, coverage bars fill, a tile flashes when its holder moves coins */
+@keyframes tile-in {
+  from { opacity: 0; transform: scale(0.9); }
   to { opacity: 1; transform: none; }
 }
-.print-in { animation: print-in 700ms var(--ease-out) both; }
-
-/* proof map: a tile flashes when its holder moves coins */
+.pm-tile { animation: tile-in 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 30ms + 120ms); }
+@keyframes fill-in { from { transform: scaleY(0); } }
 /* Filled like a gauge: bright level line, color fading toward the bottom, so a big partly verified tile reads as a level, not a block */
 .pm-fill {
   --c: var(--partial);
-  background: color-mix(in srgb, var(--c) 14%, transparent);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--c) 24%, transparent), color-mix(in srgb, var(--c) 9%, transparent) 45%, color-mix(in srgb, var(--c) 3%, transparent));
   border-top: 1px solid var(--c);
+  box-shadow: 0 -6px 14px -10px var(--c);
 }
 .pm-fill[data-tone="verified"] { --c: var(--verified); }
 .pm-fill[data-tone="link"] { --c: var(--link); }
+.pm-fill { transform-origin: bottom; animation: fill-in 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 30ms + 500ms); }
 [data-moved] .pm-dot { display: block; background: var(--positive); }
 [data-moved="OUT"] .pm-dot { background: var(--negative); }
 @keyframes flash-in {
-  20% { box-shadow: inset 0 0 0 2px var(--positive); }
+  20% { box-shadow: inset 0 0 0 2px var(--positive), 0 0 28px 2px color-mix(in oklab, var(--positive) 55%, transparent); }
   100% { box-shadow: none; }
 }
 @keyframes flash-out {
-  20% { box-shadow: inset 0 0 0 2px var(--negative); }
+  20% { box-shadow: inset 0 0 0 2px var(--negative), 0 0 28px 2px color-mix(in oklab, var(--negative) 55%, transparent); }
   100% { box-shadow: none; }
 }
 .pm-in > span { animation: flash-in 2.6s ease-out; }
@@ -208,39 +181,42 @@ summary:focus-visible,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise, .live-dot, .print-in, .caret::after, .pm-in > span, .pm-out > span { animation: none; }
+  .tape-track, .rise, .live-dot, .arrive, .caret::after, .pm-tile, .pm-fill, .pm-in > span, .pm-out > span { animation: none; }
 }
 
+/* counters render the final value for no-JS, and stay hidden with JS until they start counting */
+/* Hidden until the count starts; shown anyway after 1.5 s if the page script is slow, so the headline never stays blank */
+html[data-js] [data-countup="pending"] { visibility: hidden; animation: countup-show 0s linear 1.5s forwards; }
+@keyframes countup-show { to { visibility: visible; } }
 
 /* ---------- proof receipt: paper fed out of a slot line by line, then stamped ---------- */
-/* the paper's shadow sits on a layer of its own: a filter over the text would make Chrome count every line
-   as far larger than it is, and a line that prints in late would become the page's largest paint */
-.rc-drop { position: relative; }
-.rc-shade { position: absolute; inset: 0; filter: drop-shadow(0 22px 28px rgb(0 0 0 / 0.55)); }
-.rc-print .rc-paper { animation: rc-feed 1100ms steps(22, end) 200ms both; }
+.rc-paper {
+  background: #f1eee6;
+  color: #17191d;
+  /* torn zigzag bottom edge */
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+}
+.rc-drop { filter: drop-shadow(0 22px 28px rgb(0 0 0 / 0.55)); }
+.rc-print .rc-paper { animation: rc-feed 2.4s steps(28, end) 0.3s both, rc-thud 240ms ease-out 3.05s; }
 @keyframes rc-feed { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-.rc-print .rc-stamp { animation: stamp-in 600ms var(--ease-out) 1350ms both; }
-.rc-print .rc-led { animation: rc-led 300ms steps(2) 200ms 4; }
+@keyframes rc-thud { 40% { transform: translateY(3px) scale(0.996); } }
+.rc-print .rc-stamp { animation: rc-stamp 460ms cubic-bezier(0.2, 0.9, 0.3, 1.2) 2.75s both; }
+.rc-stamp { transform: rotate(-7deg); opacity: 0.9; }
+@keyframes rc-stamp {
+  0% { opacity: 0; transform: rotate(-18deg) scale(2.6); }
+  55% { opacity: 1; }
+  100% { opacity: 0.9; transform: rotate(-7deg) scale(1); }
+}
+.rc-print .rc-led { animation: rc-led 300ms steps(2) 0.3s 8; }
 @keyframes rc-led { 50% { opacity: 0.2; } }
-/* a stamp lands: starts large and faint, settles at its own rotation (set by the rotate property) */
-@keyframes stamp-in {
-  0% { opacity: 0; transform: scale(2.2); }
-  60% { opacity: 1; }
-  100% { opacity: 1; transform: scale(1); }
-}
-.stamp-in { animation: stamp-in 600ms var(--ease-out) both; }
-/* home receipt: lines print one after another, then the stamp lands; once per session (html[data-printed]) */
-@keyframes pl-in {
-  from { opacity: 0; transform: translateY(-5px); }
-  to { opacity: 1; transform: none; }
-}
-.print-lines .pl { animation: pl-in 240ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * var(--step) + 150ms); }
-.print-lines .pl-stamp { animation: stamp-in 600ms var(--ease-out) both; animation-delay: calc(var(--n) * var(--step) + 200ms); }
-html[data-printed] .print-lines .pl, html[data-printed] .print-lines .pl-stamp { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .print-lines .pl, .print-lines .pl-stamp { animation: none; }
+  .rc-print .rc-paper, .rc-print .rc-stamp, .rc-print .rc-led { animation: none; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .rc-print .rc-paper, .rc-print .rc-stamp, .rc-print .rc-led, .stamp-in { animation: none; }
+.rc-stamp-live { transform: rotate(6deg); opacity: 0.9; animation: rc-stamp-live 460ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes rc-stamp-live {
+  0% { opacity: 0; transform: rotate(16deg) scale(2.6); }
+  55% { opacity: 1; }
+  100% { opacity: 0.9; transform: rotate(6deg) scale(1); }
 }
+@media (prefers-reduced-motion: reduce) { .rc-stamp-live { animation: none; } }

@@ -63,8 +63,8 @@ export type Result = {
   riskParts: { cost: number | null; valuation: number | null };
 };
 
-export type RiskLevel = "Low" | "Medium" | "High";
-export const riskLevel = (score: number | null): RiskLevel | null => (score === null ? null : score >= 67 ? "High" : score >= 34 ? "Medium" : "Low");
+export type RiskLevel = "LOW" | "MEDIUM" | "HIGH";
+export const riskLevel = (score: number | null): RiskLevel | null => (score === null ? null : score >= 67 ? "HIGH" : score >= 34 ? "MEDIUM" : "LOW");
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
 const tracked = (coin: string) => Object.hasOwn(TICKER, coin);

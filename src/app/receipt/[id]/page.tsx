@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ReceiptActions } from "@/components/receipt/receipt-actions";
 import { ReceiptPaper } from "@/components/receipt/receipt-paper";
@@ -23,7 +22,7 @@ function headline(r: Receipt): string {
   const s = r.sections[0];
   if (r.verdict === "custody") return `${who}: ${f.usd(r.usd)} in crypto held at ${r.addresses.toLocaleString("en-US")} addresses we traced.`;
   if (r.sections.length === 1 && s.disclosed && r.coverage !== null)
-    return `${who}: ${f.sol(s.total)} ${s.unit} found on ${s.chain}, ${f.pct(r.coverage)} of the ${f.sol(s.disclosed.amount)} ${s.unit} it reports.${r.verdict === "partial" ? " The rest is not yet attributed." : ""}`;
+    return `${who}: ${f.sol(s.total)} ${s.unit} found on ${s.chain}, ${f.pct(r.coverage)} of the ${f.sol(s.disclosed.amount)} ${s.unit} it reports.`;
   if (r.coverage !== null) return `${who}: ${f.usd(r.usd)} found on-chain, ${f.pct(r.coverage)} of what it reports.`;
   return `${who}: ${f.usd(r.usd)} found on-chain at ${r.addresses.toLocaleString("en-US")} addresses we traced.`;
 }
@@ -45,36 +44,24 @@ export default async function ReceiptPage({ params }: Props) {
   if (!r) notFound();
   const url = `${SITE}/receipt/${r.id}`;
   const chains = [...new Set(r.sections.map((s) => s.chain))];
-  const tone = r.verdict === "verified" ? "text-verified" : r.verdict === "above" ? "text-link" : "text-partial";
-  // a fund holding several coins is measured by value across all of them
-  const multi = r.sections.length > 1;
-  const units = r.sections.map((x) => x.unit).join(", ").replace(/, ([^,]+)$/, " and $1");
   const checks: LiveCheck[] = r.sections.flatMap((s) => (s.check ? [{ coin: s.coin, unit: s.unit, ...s.check, receipt: s.total }] : []));
   return (
     <section className="relative left-1/2 -mt-4 -ml-[50vw] w-screen overflow-hidden">
       <div className="pm-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1180px] gap-10 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_440px] lg:items-start lg:py-14">
         <div className="lg:order-1 lg:pt-6">
-          <nav className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Link href={`/entity/${r.id}`} className="hover:text-foreground">
-              &larr; {r.ticker ?? f.shortName(r.name)}
-            </Link>
-            <span aria-hidden="true">·</span>
-            <span>Proof receipt, {chains.map((c) => c[0].toUpperCase() + c.slice(1)).join(", ")}</span>
-          </nav>
-          <h1 className="mt-5 font-serif text-[30px] leading-[1.1] font-medium text-balance sm:text-[2.5rem]">
-            {r.coverage !== null ? (
-              <>
-                <span className={tone} data-num={`${multi ? "all" : "cov"}:${r.id}`}>
-                  {f.pct(r.coverage)}
-                </span>{" "}
-                of what {r.ticker ?? r.name} reports{multi ? ` in ${units}, by value,` : ""} found at addresses anyone can check.
-              </>
-            ) : (
-              r.name
-            )}
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">{headline(r)}</p>
+          <p className="flex items-center gap-2 text-[12px] tracking-[0.2em] text-muted-foreground">
+            <span className="bg-accent px-1.5 font-semibold text-accent-foreground">RCPT</span>
+            PROOF RECEIPT, {chains.join(", ").toUpperCase()}
+          </p>
+          <h1 className="mt-5 font-sans text-[30px] leading-tight font-medium tracking-tight sm:text-[40px]">{r.name}</h1>
+          <p className="mt-4 max-w-xl font-sans text-[16px] leading-relaxed text-muted-foreground">{headline(r)}</p>
+          {r.coverage !== null ? (
+            <p className={`mt-6 text-[56px] leading-none font-medium tabular-nums sm:text-[72px] ${r.verdict === "verified" ? "text-verified" : r.verdict === "above" ? "text-link" : "text-partial"}`}>
+              {f.pct(r.coverage)}
+              <span className="ml-3 align-middle font-sans text-[15px] tracking-normal text-muted-foreground">of what it reports, found on-chain</span>
+            </p>
+          ) : null}
           {checks.length ? (
             <div className="mt-8 max-w-xl">
               <VerifyLive checks={checks} />
@@ -86,9 +73,9 @@ export default async function ReceiptPage({ params }: Props) {
           <ol className="mt-10 grid max-w-xl gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             {STEPS.map(([t, d], i) => (
               <li key={t} className="border-t border-border pt-3">
-                <div className="text-xs text-dim tabular-nums">{i + 1}</div>
-                <div className="mt-1 text-sm font-semibold">{t}</div>
-                <p className="mt-1 font-sans text-sm leading-relaxed text-muted-foreground">{d}</p>
+                <div className="text-[12px] tracking-[0.16em] text-accent">0{i + 1}</div>
+                <div className="mt-1 text-[13px] font-semibold">{t}</div>
+                <p className="mt-1 font-sans text-[13px] leading-relaxed text-muted-foreground">{d}</p>
               </li>
             ))}
           </ol>

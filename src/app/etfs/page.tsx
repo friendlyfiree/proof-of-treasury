@@ -1,207 +1,192 @@
 import type { Metadata } from "next";
+import { Logo } from "@/components/logo";
+import { rowLogo } from "@/lib/logos";
 import Link from "next/link";
 import { ChainHoldings } from "@/components/chain/chain-holdings";
-import { Logo } from "@/components/logo";
-import { Panel } from "@/components/terminal/panel";
-import { CoverageBadge, CoverageBar, ExtLink, TERMS, Term } from "@/components/ui";
-import { type Row, insights, rows } from "@/lib/data";
-import { validatorLabel } from "@/lib/feed-data";
+import { Boot } from "@/components/terminal/boot";
+import { CountUp } from "@/components/terminal/count-up";
+import { Kpi, Panel } from "@/components/terminal/panel";
+import { CoverageBadge, CoverageBar, ExtLink, Sol, coverageLevel } from "@/components/ui";
+import { type Row, insights, rows, solPrice, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
-import { etfReceipt } from "@/lib/home";
-import { rowLogo } from "@/lib/logos";
 
-const th = "h-9 px-3 text-left text-xs font-medium text-muted-foreground whitespace-nowrap";
+const th = "h-7 px-2.5 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
-const td = "px-3 py-2 align-middle whitespace-nowrap";
+const td = "px-2.5 py-1.5 align-middle whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
-const tr = "border-b border-border transition-colors duration-150 hover:bg-muted/50";
+const tr = "border-t border-border transition-colors hover:bg-muted/60";
 
-function AsOf({ r }: { r: Row }) {
-  if (!r.disclosed) return <span className="text-dim">--</span>;
-  const d = f.dayShort(r.disclosed.as_of);
-  return r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{d}</ExtLink> : <>{d}</>;
+function Name({ r }: { r: Row }) {
+  return (
+    <td className={td}>
+      <Link href={`/entity/${r.id}`} className="group flex items-center gap-2.5">
+        <Logo src={rowLogo(r)} name={r.name} size={16} />
+        <span className="w-12 shrink-0 font-semibold text-accent">{r.ticker ?? "--"}</span>
+        <span className="max-w-[120px] truncate text-foreground group-hover:underline 2xl:max-w-[260px]" title={r.name}>{r.name}</span>
+      </Link>
+    </td>
+  );
 }
 
-/** "BSOL, GSOL and NCIQ" */
-const and = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+function AsOf({ r }: { r: Row }) {
+  if (!r.disclosed) return <td className={`${td} text-dim`}>--</td>;
+  const d = f.day(r.disclosed.as_of).replace(/ \d{4}$/, "").toUpperCase();
+  return <td className={`${td} text-muted-foreground`}>{r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{d}</ExtLink> : d}</td>;
+}
 
 export const metadata: Metadata = {
   title: "ETFs",
-  description: "Every SOL ETF and ETP: the SOL its issuer reports next to the SOL in its wallets and stake accounts on Solana, with every address.",
+  description: "Every SOL ETF and ETP: the SOL the issuer reports next to the SOL we can see in its wallets and stake accounts on Solana.",
 };
 
 export default function Etfs() {
-  const etfs = rows()
-    .filter((r) => r.kind === "etf")
-    .sort((a, b) => (b.disclosed?.sol ?? b.onchain_sol ?? 0) - (a.disclosed?.sol ?? a.onchain_sol ?? 0));
-  const receipt = etfReceipt();
+  const all = rows().filter((r) => r.kind === "etf");
+  const etfs = all.filter((r) => r.kind === "etf").sort((a, b) => (b.disclosed?.sol ?? b.onchain_sol ?? 0) - (a.disclosed?.sol ?? a.onchain_sol ?? 0));
+  const price = solPrice();
+  const stats = terminalStats();
   const ins = insights();
-  const custody = [...ins.custody].sort((a, b) => b.onchain_sol - a.onchain_sol).slice(0, 8);
-  const vals = [...ins.validators].sort((a, b) => b.tracked_sol - a.tracked_sol).slice(0, 8);
-  const open = receipt.lines.filter((l) => (l.coverage ?? 0) < 0.98).map((l) => l.ticker);
+  const custody = [...ins.custody].sort((a, b) => b.onchain_sol - a.onchain_sol).slice(0, 7);
+  const vals = [...ins.validators].sort((a, b) => b.tracked_sol - a.tracked_sol).slice(0, 7);
+
+  const disclosedTotal = all.reduce((a, r) => a + (r.disclosed?.sol ?? 0), 0);
+  const onchainTotal = all.reduce((a, r) => a + (r.onchain_sol ?? 0), 0);
+  const withBoth = all.filter((r) => r.disclosed && r.onchain_sol !== null);
+  const verified = withBoth.filter((r) => coverageLevel(r.coverage) === "verified").length;
+
+  const boot = [
+    { text: "CONNECTING SOLANA MAINNET", value: stats.slot ? `SLOT ${stats.slot.toLocaleString("en-US")}` : "OK" },
+    { text: "COINGECKO PUBLIC TREASURY API", value: `${stats.companies} COMPANIES` },
+    { text: "ISSUER DISCLOSURES", value: `${stats.funds} FUNDS` },
+    { text: "RESOLVING CUSTODY ACCOUNTS", value: `${stats.wallets} WALLETS, ${stats.stake_accounts} STAKE` },
+    { text: "VERIFYING DISCLOSED VS ON-CHAIN", value: `${verified} OF ${withBoth.length} AT 98%+` },
+  ];
 
   return (
-    <div className="space-y-14 pb-8">
-      <header className="max-w-4xl pt-2 lg:pt-6">
-        <h1 className="font-serif text-[30px] leading-[1.1] font-medium text-balance sm:text-[2.5rem]">What each SOL fund reports, and what sits at its addresses on Solana.</h1>
-        <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground">
-          <span className="text-foreground" data-num="verified">
-            {receipt.verified} of {receipt.lines.length} funds
-          </span>{" "}
-          hold 98% or more of the SOL their issuer reports, at addresses we attributed. Issuers report {f.sol(receipt.reported)} SOL in all; we find {f.sol(receipt.found)} SOL,
-          read at slot {receipt.slot?.toLocaleString("en-US") ?? "--"}.
-          {open.length ? ` The difference sits with ${and(open)}, not yet attributed in full.` : ""}
-        </p>
-      </header>
-
-      <section aria-labelledby="etf-h" id="etf" className="scroll-mt-20">
-        <div className="flex items-baseline justify-between gap-4 pb-2">
-          <h2 id="etf-h" className="text-base font-semibold">
-            SOL ETFs and <Term note={TERMS.etp}>ETPs</Term>
-          </h2>
-          <p className="hidden text-xs text-muted-foreground sm:block">Issuer figure against fund wallets and stake accounts</p>
+    <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
+      <Boot lines={boot} />
+      <Panel code="MON" title="SOL ETF monitor" meta="Issuer figures vs SOL visible on Solana" className="xl:col-span-12" i={0}>
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+          <div className="border-b border-border px-4 py-4 lg:border-r lg:border-b-0">
+            <h1 className="font-sans text-[22px] leading-tight font-medium tracking-tight text-balance sm:text-[26px]">
+              How much of the SOL the funds report can you see on Solana?
+            </h1>
+            <p className="mt-2 font-sans text-[13px] leading-relaxed text-muted-foreground text-pretty">
+              Issuers publish the SOL behind each share. We trace the wallets and stake accounts that hold it, read them on mainnet every day and link every
+              figure to its source.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
+            <Kpi label="SOL disclosed" value={<CountUp to={disclosedTotal} format="sol" afterBoot />} note={`${all.filter((r) => r.disclosed).length} funds with an issuer figure`} />
+            <Kpi label="On-chain" value={<CountUp to={onchainTotal} format="sol" afterBoot />} note={`${stats.wallets} attributed wallets`} />
+            <Kpi
+              label="Funds verified"
+              tone="text-positive"
+              value={
+                <>
+                  {verified}
+                  <span className="text-dim"> / {withBoth.length}</span>
+                </>
+              }
+              note="98%+ of disclosed SOL found"
+            />
+            <Kpi label="SOL / USD" value={price ? <CountUp to={price.usd} format="usd" afterBoot /> : "--"} note={<>CoinGecko API, {f.day(price?.day)}</>} />
+          </div>
         </div>
+      </Panel>
 
-        {/* cards on small screens */}
-        <ul className="rule divide-y divide-border border-b border-border md:hidden">
-          {etfs.map((r) => (
-            <li key={r.id}>
-              <Link href={`/entity/${r.id}`} className="block py-3">
-                <span className="flex items-center justify-between gap-3">
-                  <span className="flex min-w-0 items-center gap-2">
-                    <Logo src={rowLogo(r)} name={r.name} size={16} />
-                    <span className="font-semibold">{r.ticker}</span>
-                    <span className="truncate text-muted-foreground">{r.issuer}</span>
-                  </span>
-                  <CoverageBadge coverage={r.coverage} />
-                </span>
-                <span className="mt-1 block text-xs text-muted-foreground tabular-nums">
-                  {r.onchain_sol === null ? "No addresses attributed yet" : `Found ${f.solInt(r.onchain_sol)} of ${f.solInt(r.disclosed?.sol)} SOL, ${f.pct(r.coverage)}`}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="rule hidden overflow-x-auto md:block">
-          <table className="w-full text-sm">
+      <Panel id="etf" code="ETF" title="ETFs and ETPs" meta="Issuer figure vs fund wallets and stake accounts" className="xl:col-span-8" i={1}>
+        <div className="overflow-x-auto">
+          <table className="w-full text-[12px]">
             <thead>
-              <tr className="border-b border-border">
+              <tr>
                 <th className={th}>Fund</th>
-                <th className={thNum}>Reported, SOL</th>
+                <th className={thNum}>Disclosed</th>
                 <th className={th}>As of</th>
-                <th className={thNum}>Found on Solana</th>
-                <th className={thNum}>
-                  <Term note={TERMS.coverage}>Coverage</Term>
-                </th>
-                <th className={thNum}>
-                  <Term note={TERMS.staked}>Staked</Term>
-                </th>
+                <th className={thNum}>On-chain</th>
+                <th className={thNum}>Coverage</th>
+                <th className={thNum}>Staked</th>
                 <th className={th}>Status</th>
               </tr>
             </thead>
             <tbody>
               {etfs.map((r) => (
                 <tr key={r.id} className={tr}>
-                  <td className={td}>
-                    <Link href={`/entity/${r.id}`} className="group flex items-center gap-2.5">
-                      <Logo src={rowLogo(r)} name={r.name} size={16} />
-                      <span className="w-16 shrink-0 font-semibold group-hover:underline">{r.ticker ?? "--"}</span>
-                      <span className="max-w-[190px] truncate text-muted-foreground xl:max-w-[300px]" title={r.name}>
-                        {r.name}
-                      </span>
-                    </Link>
-                  </td>
-                  <td className={tdNum}>{r.disclosed ? f.solInt(r.disclosed.sol) : <span className="text-dim">not sourced</span>}</td>
-                  <td className={`${td} text-muted-foreground`}>
-                    <AsOf r={r} />
-                  </td>
-                  <td className={tdNum}>{r.onchain_sol === null ? <span className="text-dim">no addresses yet</span> : f.solInt(r.onchain_sol)}</td>
-                  <td className={tdNum} data-num={`cov:${r.id}`}>
+                  <Name r={r} />
+                  <td className={tdNum}>{r.disclosed ? <Sol n={r.disclosed.sol} /> : <span className="text-dim">not sourced</span>}</td>
+                  <AsOf r={r} />
+                  <td className={tdNum}>{r.onchain_sol === null ? <span className="text-dim">no wallets yet</span> : <Sol n={r.onchain_sol} />}</td>
+                  <td className={tdNum}>
                     <CoverageBar coverage={r.coverage} />
                   </td>
                   <td className={tdNum}>{f.pct(r.staked_share, { decimals: 0 })}</td>
                   <td className={td}>
-                    <CoverageBadge coverage={r.coverage} />
+                    <CoverageBadge coverage={r.coverage} short />
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-3 max-w-3xl text-xs text-muted-foreground">
-          Reported: the SOL the issuer publishes for the fund, from its own page, on the date shown. Found: the SOL at the wallets and stake accounts attributed to the fund. A
-          fund below 98% is not a finding about the fund: the rest is not yet attributed.
-        </p>
-      </section>
+      </Panel>
 
-      <div className="grid gap-14 lg:grid-cols-2 lg:gap-10">
-        <Panel title="Who controls the keys" meta="Withdraw authorities per fund">
+      <div className="grid gap-3 xl:col-span-4">
+        <Panel code="CUST" title="Custody concentration" meta="Keys per fund" i={2}>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className={th}>Fund</th>
-                  <th className={thNum}>
-                    <Term note={TERMS.keys}>Keys</Term>
-                  </th>
-                  <th className={thNum}>
-                    <Term note={TERMS.topKey} align="right">
-                      Largest key
-                    </Term>
-                  </th>
-                  <th className={thNum}>Validators</th>
+          <table className="w-full text-[12px]">
+            <thead>
+              <tr>
+                <th className={th}>Fund</th>
+                <th className={thNum}>Keys</th>
+                <th className={thNum}>Top key</th>
+                <th className={thNum}>Validators</th>
+              </tr>
+            </thead>
+            <tbody>
+              {custody.map((c) => (
+                <tr key={c.id} className={tr}>
+                  <td className={td}>
+                    <Link href={`/entity/${c.id}`} className="font-semibold text-accent hover:underline">
+                      {c.ticker ?? c.name}
+                    </Link>
+                    {c.ticker ? <span className="ml-1.5 hidden text-[12px] text-muted-foreground min-[1340px]:inline">{f.shortName(c.name, "etf")}</span> : null}
+                  </td>
+                  <td className={tdNum}>{c.controlling_keys}</td>
+                  <td className={tdNum}>{f.pct(c.largest_key_share, { decimals: 0 })}</td>
+                  <td className={tdNum}>{c.validator_count}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {custody.map((c) => (
-                  <tr key={c.id} className={tr}>
-                    <td className={td}>
-                      <Link href={`/entity/${c.id}`} className="group flex items-baseline gap-2.5">
-                        <span className="w-16 font-semibold group-hover:underline">{c.ticker ?? c.name}</span>
-                        <span className="hidden max-w-[180px] truncate text-muted-foreground sm:inline">{f.shortName(c.name, "etf")}</span>
-                      </Link>
-                    </td>
-                    <td className={tdNum}>{c.controlling_keys}</td>
-                    <td className={tdNum}>{f.pct(c.largest_key_share, { decimals: 0 })}</td>
-                    <td className={tdNum}>{c.validator_count}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+              ))}
+            </tbody>
+          </table>
           </div>
         </Panel>
-        <Panel title="Where the funds stake" meta={<Link href="/staking" className="hover:text-foreground">All validators</Link>}>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className={th}>Validator</th>
-                  <th className={thNum}>Fund SOL</th>
-                  <th className={thNum}>
-                    <Term note={TERMS.ofStake} align="right">
-                      Of its stake
-                    </Term>
-                  </th>
+        <Panel code="VAL" title="Where funds stake" meta={<Link href="/staking" className="hover:text-foreground">All validators &rarr;</Link>} i={3}>
+          <table className="w-full text-[12px]">
+            <thead>
+              <tr>
+                <th className={th}>Validator</th>
+                <th className={thNum}>Fund SOL</th>
+                <th className={thNum}>Of its stake</th>
+              </tr>
+            </thead>
+            <tbody>
+              {vals.map((v) => (
+                <tr key={v.vote} className={tr}>
+                  <td className={`${td} max-w-[170px] truncate`} title={v.vote}>
+                    {v.name ?? f.shortAddress(v.vote)}
+                  </td>
+                  <td className={tdNum}>
+                    <Sol n={v.tracked_sol} />
+                  </td>
+                  <td className={tdNum}>{f.pct(v.tracked_share, { decimals: 0 })}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {vals.map((v) => (
-                  <tr key={v.vote} className={tr}>
-                    <td className="px-3 py-2 align-middle" title={v.vote}>
-                      {validatorLabel(v)}
-                    </td>
-                    <td className={tdNum}>{f.solInt(v.tracked_sol)}</td>
-                    <td className={tdNum}>{f.pct(v.tracked_share, { decimals: 0 })}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
         </Panel>
       </div>
-
-      <ChainHoldings kind="etf" />
+      <div className="xl:col-span-12">
+        <ChainHoldings kind="etf" i={4} />
+      </div>
     </div>
   );
 }

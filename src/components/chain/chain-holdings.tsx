@@ -2,15 +2,11 @@ import Link from "next/link";
 import { CgCredit } from "@/components/cg";
 import { Logo } from "@/components/logo";
 import { Panel } from "@/components/terminal/panel";
-import { Stamp } from "@/components/stamp";
 import { CoverageBar, ExtLink } from "@/components/ui";
 import { type ChainRow, chainRows, read } from "@/lib/data";
 import * as f from "@/lib/format";
 import { logoOf } from "@/lib/logos";
 import { coinLabel } from "@/lib/mnav";
-
-// addresses listed in an open row; the holder's page lists them all
-const SHOWN = 6;
 
 export const EXPLORER: Record<string, (a: string) => string> = {
   bitcoin: (a) => `https://mempool.space/address/${a}`,
@@ -35,18 +31,26 @@ export const WHERE: Record<string, string> = {
 type Kind = "etf" | "treasury_company" | "government";
 const COPY: Record<Kind, { id: string; title: string; who: string; figure: string; none: string }> = {
   etf: { id: "chains", title: "Crypto ETFs on their own chains", who: "Fund", figure: "Issuer figure", none: "Issuer figure not sourced yet" },
-  treasury_company: { id: "chains-companies", title: "Treasury companies on their own chains", who: "Company", figure: "Reported (CoinGecko)", none: "No reported figure" },
+  treasury_company: { id: "chains-companies", title: "Treasury companies on their own chains", who: "Company", figure: "Disclosed (CoinGecko)", none: "No disclosed figure" },
   government: { id: "chains-governments", title: "Government wallets on Bitcoin and Ethereum", who: "Government", figure: "CoinGecko figure", none: "No CoinGecko figure" },
 };
 
 const amt = (n: number | null | undefined) => (n === null || n === undefined ? "--" : f.sol(n));
-const grid = "grid grid-cols-[minmax(0,1fr)_40px_72px_70px] items-baseline gap-x-3 sm:grid-cols-[minmax(0,1fr)_48px_96px_84px_220px_48px]";
+const grid = "grid grid-cols-[minmax(0,1fr)_40px_72px_70px] items-baseline gap-x-3 sm:grid-cols-[minmax(0,1fr)_44px_88px_80px_160px_44px]";
 
 function Status({ r }: { r: ChainRow }) {
   const c = r.coverage;
-  if (c === null) return <span className="text-dim">{COPY[r.kind as Kind]?.none ?? "No reported figure"}</span>;
-  if (c < 0.01) return <span className="text-dim">Not yet verified on-chain</span>;
-  return <Stamp kind={c > 1.1 ? "above" : c >= 0.98 ? "verified" : "partial"} />;
+  const [label, cls] =
+    c === null
+      ? [COPY[r.kind as Kind]?.none ?? "No disclosed figure", "border-border-strong bg-none-bg text-none"]
+      : c < 0.01
+        ? ["Not yet verified on-chain", "border-border-strong bg-none-bg text-none"]
+        : c > 1.1
+          ? ["Above disclosed", "border-link/40 text-link"]
+          : c >= 0.98
+            ? ["Verified on-chain", "border-verified/40 bg-verified-bg text-verified"]
+            : ["Partly verified", "border-partial/40 bg-partial-bg text-partial"];
+  return <span className={`inline-flex border px-1.5 py-px text-[12px] font-medium uppercase tracking-wider whitespace-nowrap ${cls}`}>{label}</span>;
 }
 
 /** Our RPC reading next to CoinGecko's on-chain wallet balances API for the same addresses. */
@@ -83,7 +87,7 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
       meta={`${f.usd(total)} in ${coins.join(", ")}${btc_block ? `, BTC block ${btc_block.toLocaleString("en-US")}` : ""}`}
       i={i}
     >
-      <div className={`${grid} h-7 px-3 text-xs text-muted-foreground`}>
+      <div className={`${grid} h-7 px-3 text-[12px] uppercase tracking-[0.12em] text-muted-foreground`}>
         <span>{copy.who}</span>
         <span>Coin</span>
         <span className="text-right">On-chain</span>
@@ -95,16 +99,16 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
         const more = n > 0 && list[n - 1].id === r.id; // the same holder's next coin
         return (
         <details key={r.key} className={`group border-t ${more ? "border-border/40" : "border-border"}`}>
-          <summary className={`${grid} cursor-pointer list-none px-3 py-1.5 text-xs hover:bg-muted/60 [&::-webkit-details-marker]:hidden`}>
+          <summary className={`${grid} cursor-pointer list-none px-3 py-1.5 text-[12px] hover:bg-muted/60 [&::-webkit-details-marker]:hidden`}>
             {more ? (
               <span className="pl-3 text-dim" aria-label={`${r.ticker ?? r.name}, ${coinLabel(r.coin)}`}>
                 &#8627;
               </span>
             ) : (
-              <Link href={`/entity/${r.id}`} className="group/n -my-1 flex min-w-0 items-center gap-2.5 py-1">
+              <Link href={`/entity/${r.id}`} className="group/n flex min-w-0 items-center gap-2.5">
                 <Logo src={logoOf(r)} name={r.name} size={16} />
-                <span className="w-16 shrink-0 font-semibold">{r.ticker ?? "--"}</span>
-                <span className="hidden truncate group-hover/n:underline sm:inline">{r.name}</span>
+                <span className="w-14 shrink-0 font-semibold text-accent">{r.ticker ?? "--"}</span>
+                <span className="truncate group-hover/n:underline">{r.name}</span>
               </Link>
             )}
             <span className="text-muted-foreground">{coinLabel(r.coin)}</span>
@@ -121,10 +125,6 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
                   {amt(r.disclosed.amount)}
                   {r.coverage !== null && r.coverage > 1.1 ? <span className="w-[72px] text-link">{f.pct(r.coverage, { decimals: 0 })}</span> : <CoverageBar coverage={r.coverage} />}
                 </span>
-              ) : (usd(r) ?? 0) < f.DUST_USD ? (
-                <span className="text-dim" title="The attributed addresses now hold less than $1,000. Open the row for the addresses.">
-                  emptied
-                </span>
               ) : (
                 <span className="text-dim">{kind === "government" ? "not tracked" : "not sourced yet"}</span>
               )}
@@ -135,9 +135,9 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
             </span>
           </summary>
           <div className="border-t border-border bg-background/40 px-3 py-2">
-            <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[12px] text-muted-foreground">
               <Status r={r} />
-              {r.coverage !== null && <span className="tabular-nums">{f.pct(r.coverage)} of the {kind === "government" ? "CoinGecko" : "reported"} figure found.</span>}
+              {r.coverage !== null && <span className="tabular-nums">{f.pct(r.coverage)} of the {kind === "government" ? "CoinGecko" : "disclosed"} figure found.</span>}
               {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
                 <ExtLink href={r.disclosed.source_url}>Issuer figure as of {f.day(r.disclosed.as_of)}</ExtLink>
               ) : null}
@@ -148,8 +148,8 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
               {r.onchain === 0 || (r.coverage !== null && r.coverage < 0.01) ? <span>The attributed addresses hold {r.onchain === 0 ? "none" : "almost none"} of it now.</span> : null}
             </div>
             <ul className="grid gap-x-6 sm:grid-cols-2">
-              {r.addresses.slice(0, SHOWN).map((a) => (
-                <li key={a.address} className="flex items-baseline justify-between gap-3 text-xs">
+              {r.addresses.slice(0, 12).map((a) => (
+                <li key={a.address} className="flex items-baseline justify-between gap-3 text-[12px]">
                   <ExtLink href={(EXPLORER[r.coin] ?? EXPLORER.ethereum)(a.address)} className="truncate">
                     {f.shortAddress(a.address)}
                   </ExtLink>
@@ -159,22 +159,14 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
                 </li>
               ))}
             </ul>
-            {r.addresses.length > SHOWN && (
-              <p className="mt-1 text-xs text-muted-foreground">
-                and {r.addresses.length - SHOWN} more on{" "}
-                <Link href={`/entity/${r.id}`} className="underline underline-offset-2 hover:text-accent">
-                  {r.ticker ? `the ${r.ticker} page` : "its page"}
-                </Link>
-              </p>
-            )}
+            {r.addresses.length > 12 && <p className="mt-1 text-[12px] text-dim">and {r.addresses.length - 12} more addresses</p>}
           </div>
         </details>
         );
       })}
-      <p className="border-t border-border px-3 py-2 font-sans text-xs text-dim">
+      <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
         Addresses attributed by our analyst, read on each chain: Bitcoin through mempool.space or blockstream.info, EVM chains through public RPC nodes (cross-checked with
-        CoinGecko&apos;s on-chain wallet balances API), Hyperliquid through its API. {kind === "etf" ? "Issuer figures are read from each issuer's own page or API; the rest are being added. " : kind === "government" ? "Government figures come from CoinGecko. " : "Reported holdings come from CoinGecko. "}
-        Prices: <CgCredit />.{" "}
+        CoinGecko&apos;s on-chain wallet balances API), Hyperliquid through its API. {kind === "etf" ? "Issuer figures are read from each issuer's own page or API; the rest are being added." : <>{kind === "government" ? "Government figures" : "Disclosed holdings"}: <CgCredit />.</>}{" "}
         {kind === "government" ? "Mostly seized coins held in custody; Tron balances are not read yet. " : null}Click a row for its addresses.
       </p>
     </Panel>

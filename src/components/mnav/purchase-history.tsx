@@ -16,15 +16,15 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
     const ctl = new AbortController();
     setData(null);
     fetch(`/api/treasury/${id}`, { signal: ctl.signal })
-      .then((r) => (r.ok ? r.json() : { none: true }))
-      .then((d) => setData(d.none ? "none" : d))
+      .then((r) => (r.ok ? r.json() : "none"))
+      .then(setData)
       .catch(() => {});
     return () => ctl.abort();
   }, [id]);
 
-  if (data === null) return <p className="px-3 py-3 text-xs text-dim">Loading purchases...</p>;
+  if (data === null) return <p className="px-3 py-3 text-[12px] text-dim">Loading purchases...</p>;
   const rows = data === "none" ? [] : data.rows.filter((r) => r[1] === coin);
-  if (data === "none" || !rows.length) return <p className="px-3 py-3 font-sans text-xs text-muted-foreground">CoinGecko lists no {coinLabel(coin)} purchases for this company.</p>;
+  if (data === "none" || !rows.length) return <p className="px-3 py-3 font-sans text-[12px] text-muted-foreground">CoinGecko lists no {coinLabel(coin)} purchases for this company.</p>;
 
   const prices = data.prices[coin] ?? [];
   const buys = rows.filter((r) => r[3] > 0);
@@ -43,10 +43,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
 
   const W = 320;
   const H = 150;
-  const pad = { l: 38, r: 8, t: 10, b: 4 };
-  const pctX = (v: number) => `${(v / W) * 100}%`;
-  const pctY = (v: number) => `${(v / H) * 100}%`;
-  const tick = "pointer-events-none absolute text-xs whitespace-nowrap text-muted-foreground tabular-nums";
+  const pad = { l: 38, r: 8, t: 10, b: 18 };
   const t0 = Date.parse(rows[0][0]) - 7 * 86_400_000;
   const t1 = Date.now();
   const ymax = Math.max(...prices.map((p) => p[1]), ...rows.map((r) => r[6] ?? 0), livePrice ?? 0) * 1.08;
@@ -55,12 +52,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
   const pricePath = prices.map(([d, p], i) => `${i ? "L" : "M"}${xs(Date.parse(d)).toFixed(1)},${ys(p).toFixed(1)}`).join(" ");
   const avgPath = avgLine.map(([t, a], i) => `${i ? `H${xs(t).toFixed(1)}V` : `M${xs(t).toFixed(1)},`}${ys(a).toFixed(1)}`).join(" ") + (avgLine.length ? ` H${xs(t1).toFixed(1)}` : "");
   const dot = (v: number | null) => Math.min(6, Math.max(1.6, 1.2 + Math.log10(Math.max((v ?? 0) / 1e6, 1)) * 1.3));
-  // round price lines: 50, 100, 150 rather than 64.86, 129.72
-  const raw = ymax / 4;
-  const mag = 10 ** Math.floor(Math.log10(raw));
-  const step = [1, 2, 2.5, 5, 10].map((k) => k * mag).sort((a, b) => Math.abs(Math.floor(ymax / a) - 4) - Math.abs(Math.floor(ymax / b) - 4))[0];
-  const ticks = Array.from({ length: Math.floor(ymax / step) }, (_, i) => (i + 1) * step);
-  const startLabel = f.monthYear(t0 + 7 * 86_400_000);
+  const ticks = [0.25, 0.5, 0.75, 1].map((k) => ymax * k);
   const years = [...new Set(rows.map((r) => r[0].slice(0, 4)))].map(Number);
   const yearTicks = Array.from({ length: Math.max(...years) - Math.min(...years) + 2 }, (_, i) => Math.min(...years) + i).filter((y) => Date.UTC(y, 0, 1) > t0 && Date.UTC(y, 0, 1) < t1);
   const vsAvg = avg && livePrice ? livePrice / avg - 1 : null;
@@ -70,56 +62,38 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
 
   return (
     <div className={heading ? "border-t border-border" : ""}>
-      {heading && <p className="px-3 pt-2 text-xs text-muted-foreground">Every {coinLabel(coin)} purchase</p>}
-      <p className="px-3 pt-1 font-sans text-xs">
-        {buys.length} buy{buys.length === 1 ? "" : "s"}{sells.length ? `, ${sells.length} sell${sells.length === 1 ? "" : "s"}` : ""} since {rows[0][0].slice(0, 4)}. Average purchase price <span className="text-positive">{f.usd(avg, "detailed")}</span>, now{" "}
+      {heading && <p className="px-3 pt-2 text-[12px] tracking-[0.14em] text-muted-foreground">EVERY {coinLabel(coin)} PURCHASE</p>}
+      <p className="px-3 pt-1 font-sans text-[12px]">
+        {buys.length} buy{buys.length === 1 ? "" : "s"}{sells.length ? `, ${sells.length} sell${sells.length === 1 ? "" : "s"}` : ""} since {rows[0][0].slice(0, 4)}. Average cost <span className="text-positive">{f.usd(avg, "detailed")}</span>, now{" "}
         <span className={vsAvg !== null && vsAvg < 0 ? "text-negative" : "text-foreground"}>{f.usd(livePrice, "detailed")}</span>
         {vsAvg !== null && <span className="text-muted-foreground"> ({f.pct(vsAvg, { signed: true, decimals: 0 })})</span>}.
       </p>
-      <div className="mx-auto mt-1 w-full max-w-[560px] px-2">
-        <div className="relative">
-          <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={`${coinLabel(coin)} price, purchases and average cost`}>
-            {ticks.map((v) => (
-              <g key={v}>
-                <line x1={pad.l} x2={W - pad.r} y1={ys(v)} y2={ys(v)} className="stroke-border" />
-              </g>
-            ))}
-            <line x1={pad.l} x2={W - pad.r} y1={ys(0)} y2={ys(0)} className="stroke-border-strong" />
-            <path d={pricePath} fill="none" className="stroke-muted-foreground" strokeWidth={1} />
-            {avgPath && <path d={avgPath} fill="none" className="stroke-positive" strokeWidth={1.2} strokeDasharray="3 2" />}
-            {rows.map((r, i) =>
-              r[6] === null ? null : (
-                <circle key={i} cx={xs(Date.parse(r[0]))} cy={ys(r[6])} r={dot(r[5])} className={r[3] > 0 ? "fill-accent/70 stroke-accent" : "fill-negative/70 stroke-negative"} strokeWidth={0.5}>
-                  <title>{`${f.day(r[0])}: ${r[3] > 0 ? "bought" : "sold"} ${Math.abs(r[3]).toLocaleString("en-US")} ${coinLabel(coin)} at ${f.usd(r[6], "detailed")}`}</title>
-                </circle>
-              ),
-            )}
-            {livePrice !== null && <circle cx={xs(t1)} cy={ys(livePrice)} r={2.5} className="fill-foreground" />}
-          </svg>
-          {/* labels are HTML over the chart, so they stay 12 px however wide it is drawn */}
-          {ticks.map((v) => (
-            <span key={v} className={`${tick} -translate-x-full -translate-y-1/2`} style={{ left: pctX(pad.l - 4), top: pctY(ys(v)) }}>
-              {v >= 1000 ? f.usd(v) : `$${Number(v.toFixed(2))}`}
-            </span>
-          ))}
-        </div>
-        <div className="relative h-4 text-xs text-muted-foreground">
-          <span className="absolute" style={{ left: pctX(pad.l) }}>
-            {startLabel}
-          </span>
-          {yearTicks
-            .filter((y) => xs(Date.UTC(y, 0, 1)) - pad.l > 40 && W - pad.r - xs(Date.UTC(y, 0, 1)) > 30)
-            .map((y) => (
-              <span key={y} className="absolute -translate-x-1/2" style={{ left: pctX(xs(Date.UTC(y, 0, 1))) }}>
-                {y}
-              </span>
-            ))}
-          <span className="absolute -translate-x-full" style={{ left: pctX(W - pad.r) }}>
-            now
-          </span>
-        </div>
-      </div>
-      <p className="flex flex-wrap gap-x-3 px-3 pb-1 text-xs text-muted-foreground">
+      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto mt-1 w-full max-w-[560px] px-2" role="img" aria-label={`${coinLabel(coin)} price, purchases and average cost`}>
+        {ticks.map((v) => (
+          <g key={v}>
+            <line x1={pad.l} x2={W - pad.r} y1={ys(v)} y2={ys(v)} className="stroke-border" />
+            <text x={pad.l - 4} y={ys(v) + 3} textAnchor="end" className="fill-muted-foreground text-[7px]">
+              {f.usd(v)}
+            </text>
+          </g>
+        ))}
+        {yearTicks.map((y) => (
+          <text key={y} x={xs(Date.UTC(y, 0, 1))} y={H - 5} textAnchor="middle" className="fill-muted-foreground text-[7px]">
+            {y}
+          </text>
+        ))}
+        <path d={pricePath} fill="none" className="stroke-muted-foreground" strokeWidth={1} />
+        {avgPath && <path d={avgPath} fill="none" className="stroke-positive" strokeWidth={1.2} strokeDasharray="3 2" />}
+        {rows.map((r, i) =>
+          r[6] === null ? null : (
+            <circle key={i} cx={xs(Date.parse(r[0]))} cy={ys(r[6])} r={dot(r[5])} className={r[3] > 0 ? "fill-accent/70 stroke-accent" : "fill-negative/70 stroke-negative"} strokeWidth={0.5}>
+              <title>{`${r[0]}: ${r[3] > 0 ? "bought" : "sold"} ${Math.abs(r[3]).toLocaleString("en-US")} ${coinLabel(coin)} at ${f.usd(r[6], "detailed")}`}</title>
+            </circle>
+          ),
+        )}
+        {livePrice !== null && <circle cx={xs(t1)} cy={ys(livePrice)} r={2.5} className="fill-foreground" />}
+      </svg>
+      <p className="flex flex-wrap gap-x-3 px-3 pb-1 text-[12px] text-muted-foreground">
         <span>
           <span className="text-accent">&#9679;</span> buy
         </span>
@@ -129,25 +103,17 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
           </span>
         )}
         <span>
-          <span className="text-positive">- -</span> average purchase price
+          <span className="text-positive">- -</span> average cost
         </span>
         <span>── {coinLabel(coin)} price</span>
       </p>
-      <table className="w-full text-xs">
-        <thead className="sr-only">
-          <tr>
-            <th>Date</th>
-            <th>{coinLabel(coin)} bought or sold</th>
-            <th>Price</th>
-            <th>Filing</th>
-          </tr>
-        </thead>
+      <table className="w-full text-[12px]">
         <tbody>
           {recent.map((r, i) => (
             <tr key={i} className="border-t border-border">
-              <td className="px-3 py-1 whitespace-nowrap text-muted-foreground tabular-nums">{f.day(r[0])}</td>
+              <td className="px-3 py-1 text-muted-foreground tabular-nums">{r[0]}</td>
               <td className={`px-2 py-1 text-right tabular-nums ${r[3] > 0 ? "text-positive" : "text-negative"}`}>
-                {r[3] > 0 ? "+" : "−"}
+                {r[3] > 0 ? "+" : "-"}
                 {Math.abs(r[3]).toLocaleString("en-US", { maximumFractionDigits: 2 })}
               </td>
               <td className="px-2 py-1 text-right tabular-nums">
@@ -157,7 +123,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
               <td className="px-3 py-1 text-right">
                 {r[8] ? (
                   <a href={r[8]} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
-                    Filing
+                    source
                   </a>
                 ) : null}
               </td>
@@ -165,7 +131,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
           ))}
         </tbody>
       </table>
-      <p className="border-t border-border px-3 py-1.5 text-xs text-dim">
+      <p className="border-t border-border px-3 py-1.5 text-[12px] text-dim">
         {estimated ? "* valued at that day's price where CoinGecko gives no USD value. " : ""}
         {fixed ? "† CoinGecko's USD value implies a price over 2x off that day's market, so the day's price is used. " : ""}
         <CgCredit />

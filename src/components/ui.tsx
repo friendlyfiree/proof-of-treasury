@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { NOT_YET, Stamp } from "@/components/stamp";
 import * as f from "@/lib/format";
 
 /** Numbers always render in tabular monospace; the title carries the raw value. */
@@ -28,12 +27,13 @@ export function Change({ r }: { r: number | null | undefined }) {
   );
 }
 
-/** Signed change in SOL: +1,250 or −300, "--" when unknown. */
+/** Signed change in SOL: +1,250.00 or -300.50, "--" when unknown. */
 export function SolChange({ n }: { n: number | null | undefined }) {
   const tone = n === null || n === undefined || n === 0 ? "" : n > 0 ? "text-positive" : "text-negative";
+  const text = f.sol(n, "detailed");
   return (
     <Num value={n} className={tone}>
-      {f.signed(n, (x) => f.solInt(x))}
+      {n !== null && n !== undefined && n > 0 ? `+${text}` : text}
     </Num>
   );
 }
@@ -45,29 +45,45 @@ export function coverageLevel(c: number | null): CoverageLevel {
   return c >= 0.98 ? "verified" : "partial";
 }
 
-/** Status of a holder: the stamp when on-chain balances back the figure, plain words otherwise. */
-export function CoverageBadge({ coverage, size = "sm" }: { coverage: number | null; short?: boolean; size?: "sm" | "md" }) {
-  if (coverage === null) return <span className="text-xs text-dim">{NOT_YET}</span>;
-  return <Stamp kind={coverage > 1.02 ? "above" : coverage >= 0.98 ? "verified" : "partial"} size={size} />;
+const LEVEL = {
+  verified: { label: "Verified on-chain", short: "Verified", cls: "border-verified/40 bg-verified-bg text-verified" },
+  partial: { label: "Partly verified", short: "Partly verified", cls: "border-partial/40 bg-partial-bg text-partial" },
+  none: { label: "Not yet verified on-chain", short: "Not yet verified", cls: "border-border-strong bg-none-bg text-none" },
+} as const;
+
+/** short: for a Status column, where the header already says what is verified */
+export function CoverageBadge({ coverage, short = false }: { coverage: number | null; short?: boolean }) {
+  const l = LEVEL[coverageLevel(coverage)];
+  return <span className={`inline-flex items-center border px-1.5 py-px text-[12px] font-medium uppercase tracking-wider whitespace-nowrap ${l.cls}`} title={l.label}>{short ? l.short : l.label}</span>;
 }
 
 export function CoverageBar({ coverage }: { coverage: number | null }) {
-  if (coverage === null) return <span className="text-dim">--</span>;
+  if (coverage === null) return <span className="text-muted-foreground">--</span>;
   const level = coverageLevel(coverage);
   const width = Math.min(coverage, 1) * 100;
   return (
     <span className="inline-flex items-center gap-2">
-      <span className="h-1 w-12 overflow-hidden bg-muted" aria-hidden="true">
-        <span className={`block h-full origin-left ${level === "verified" ? "bg-verified" : "bg-partial"}`} style={{ transform: `scaleX(${width / 100})` }} />
+      <span className="h-1 w-14 overflow-hidden bg-muted" aria-hidden="true">
+        <span className={`block h-full ${level === "verified" ? "bg-verified" : "bg-partial"}`} style={{ width: `${width}%` }} />
       </span>
-      <Num value={coverage} className="w-[7ch] text-right">{f.pct(coverage)}</Num>
+      <Num value={coverage}>{f.pct(coverage)}</Num>
     </span>
+  );
+}
+
+export function Stat({ label, value, note }: { label: string; value: ReactNode; note?: ReactNode }) {
+  return (
+    <div className="border border-border bg-card p-4">
+      <p className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
+      <p className="mt-1.5 text-2xl font-medium tracking-tight tabular-nums">{value}</p>
+      {note ? <p className="mt-1 text-xs text-muted-foreground">{note}</p> : null}
+    </div>
   );
 }
 
 export function ExtLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={`underline decoration-border-strong underline-offset-4 transition-colors duration-[var(--dur-ui)] hover:text-accent hover:decoration-accent ${className}`}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`text-link underline-offset-2 hover:underline ${className}`}>
       {children}
     </a>
   );
@@ -89,35 +105,6 @@ export function Risk({ score, partial = false }: { score: number | null; partial
       <span className={`w-8 text-right tabular-nums ${fg}`}>
         {score}
         <span className="text-dim">{partial ? "*" : " "}</span>
-      </span>
-    </span>
-  );
-}
-
-/** Short definitions for the terms the tables use, shown by Term. */
-export const TERMS = {
-  coverage: "Coverage: SOL found at the addresses attributed to the holder, divided by the SOL it reports. 98% or more is verified.",
-  staked: "Share of the SOL found that sits in stake accounts.",
-  etp: "ETP: exchange-traded product. In Europe most SOL funds are notes backed by SOL, listed like an ETF.",
-  mnav: "mNAV: the company's market value divided by the value of the crypto it holds. Under 1, the stock trades below its crypto.",
-  risk: RISK_NOTE,
-  keys: "Keys: withdraw authorities that control the fund's stake accounts. Fewer keys, fewer signers.",
-  topKey: "Share of the fund's SOL controlled by its largest key.",
-  ofStake: "Share of the validator's whole stake that comes from the funds and companies we trace.",
-  commission: "On-chain commission: the share of staking rewards the validator keeps, as set in its vote account.",
-} as const;
-
-/** A term with its definition on hover or keyboard focus. */
-export function Term({ children, note, align = "center" }: { children: ReactNode; note: string; align?: "left" | "center" | "right" }) {
-  const pos = align === "left" ? "left-0" : align === "right" ? "right-0" : "left-1/2 -translate-x-1/2";
-  return (
-    <span tabIndex={0} className="group/term relative cursor-help underline decoration-dim decoration-dotted underline-offset-4 outline-none focus-visible:text-foreground">
-      {children}
-      <span
-        role="tooltip"
-        className={`pointer-events-none absolute top-full z-30 mt-1.5 hidden w-64 border border-border-strong bg-card p-2.5 text-left font-sans text-xs leading-snug font-normal whitespace-normal text-foreground normal-case no-underline shadow-lg group-hover/term:block group-focus-visible/term:block ${pos}`}
-      >
-        {note}
       </span>
     </span>
   );
