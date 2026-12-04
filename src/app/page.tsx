@@ -26,6 +26,9 @@ export default function Live() {
     if ((e.type === "IN" || e.type === "OUT") && e.time > (latest.get(e.id)?.time ?? 0)) latest.set(e.id, { id: e.id, time: e.time, type: e.type });
   }
   const recent = [...latest.values()];
+  // the feed's first screen and the last day for its net bars; the rest loads from /api/feed
+  const since = feed ? Date.parse(feed.fetched_at) - 86_400_000 : 0;
+  const first = feed?.events.filter((e, i) => i < 60 || e.time >= since) ?? [];
 
   return (
     <div className="space-y-16 pb-8">
@@ -92,7 +95,7 @@ export default function Live() {
         </section>
       ) : null}
 
-      {feed ? <LiveFeed initial={feed.events} ctx={feed.ctx} prices={feed.prices} fetchedAt={feed.fetched_at} /> : null}
+      {feed ? <LiveFeed initial={first} complete={first.length === feed.events.length} ctx={feed.ctx} prices={feed.prices} fetchedAt={feed.fetched_at} /> : null}
 
       {daily && funds ? (
         <section id="flows" aria-labelledby="flows-h" className="scroll-mt-20">

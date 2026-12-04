@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CgCredit } from "@/components/cg";
+import { afterLoad } from "@/lib/after-load";
 import { Logo } from "@/components/logo";
 import { type Described, type FeedCtx, type FeedEvent, UNIT, describe, eventKey, holderKey, smallCut } from "@/lib/feed";
 import * as f from "@/lib/format";
@@ -113,8 +114,9 @@ function NetBars({ rows, now, last }: { rows: { key: string; ticker: string; net
 }
 
 /** Transfers of attributed holders, printed on a till roll: the daily files, topped up from /api/live every few seconds. */
-export function LiveFeed(props: { initial: FeedEvent[]; ctx: FeedCtx; prices: Record<string, number | null>; fetchedAt: string }) {
+export function LiveFeed(props: { initial: FeedEvent[]; complete: boolean; ctx: FeedCtx; prices: Record<string, number | null>; fetchedAt: string }) {
   const [events, setEvents] = useState<FeedEvent[]>(props.initial);
+  const [complete, setComplete] = useState(props.complete);
   const [prices, setPrices] = useState(props.prices);
   const [checked, setChecked] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
@@ -156,12 +158,35 @@ export function LiveFeed(props: { initial: FeedEvent[]; ctx: FeedCtx; prices: Re
         if (!stop) setFailed(true);
       }
     };
-    poll();
+    // the page carries the newest rows only: once it has painted, load the rest of the 30 days,
+    // then check live, so a live check never marks an older transfer as new
+    const start = () => {
+      const rest = props.complete
+        ? Promise.resolve()
+        : fetch("/api/feed")
+            .then((r) => (r.ok ? (r.json() as Promise<FeedEvent[]>) : Promise.reject(new Error(String(r.status)))))
+            .then((all) => {
+              if (stop) return;
+              for (const t of all) known.current.add(eventKey(t));
+              setEvents((list) => {
+                const map = new Map(all.map((t) => [eventKey(t), t]));
+                for (const t of list) map.set(eventKey(t), t);
+                return [...map.values()].sort((a, b) => b.time - a.time);
+              });
+              setComplete(true);
+            })
+            .catch(() => undefined);
+      rest.then(() => {
+        if (!stop) poll();
+      });
+    };
+    const cancel = afterLoad(start);
     const id = setInterval(poll, LIVE_POLL_SECONDS * 1000);
     const tick = setInterval(() => setNow(Date.now()), 15_000);
     setNow(Date.now());
     return () => {
       stop = true;
+      cancel();
       clearTimeout(retry);
       clearInterval(id);
       clearInterval(tick);
@@ -235,7 +260,7 @@ export function LiveFeed(props: { initial: FeedEvent[]; ctx: FeedCtx; prices: Re
           </div>
           <label className="flex cursor-pointer items-center gap-2 text-muted-foreground">
             <input type="checkbox" checked={small} onChange={(e) => setSmall(e.target.checked)} className="accent-[var(--accent)]" />
-            Show moves under 100 SOL{hidden && !small ? ` (${hidden} hidden)` : ""}
+            Show moves under 100 SOL{hidden && !small && complete ? ` (${hidden} hidden)` : ""}
           </label>
         </div>
         <div className="relative">
@@ -262,7 +287,7 @@ export function LiveFeed(props: { initial: FeedEvent[]; ctx: FeedCtx; prices: Re
             {list.length > shown ? (
               <div className="px-5 pt-4 text-center">
                 <button type="button" onClick={() => setShown((n) => n + PAGE * 2)} className="border border-paper-ink/40 px-3 py-1 hover:bg-paper-ink hover:text-paper">
-                  Print older transfers ({list.length - shown})
+                  Print older transfers{complete ? ` (${list.length - shown})` : ""}
                 </button>
               </div>
             ) : null}

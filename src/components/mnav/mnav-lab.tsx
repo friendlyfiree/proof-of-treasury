@@ -10,6 +10,7 @@ import { COINS, OTHERS, type Prices, type Result, type Scenario, coinLabel, risk
 import { RISK_NOTE, Risk, TERMS } from "@/components/ui";
 import { Kpi } from "@/components/terminal/panel";
 import { CgLogo } from "@/components/cg";
+import { afterLoad } from "@/lib/after-load";
 import { PurchaseHistory } from "./purchase-history";
 
 type SortKey = "nav" | "risk" | "pnlPct" | "mnav" | "breakEven" | "mnavOne" | "name";
@@ -150,10 +151,11 @@ export function MnavLab({ data }: { data: MnavData }) {
           setLiveAt(d.at);
         })
         .catch(() => {});
-    load();
+    const cancel = afterLoad(load);
     const t = setInterval(load, 60_000);
     return () => {
       alive = false;
+      cancel();
       clearInterval(t);
     };
   }, []);

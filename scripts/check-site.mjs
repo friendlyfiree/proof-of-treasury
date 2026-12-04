@@ -174,7 +174,18 @@ if (process.argv.includes("--lighthouse")) {
     const lcp = json?.audits["largest-contentful-paint"]?.displayValue ?? "--";
     scores.push(`| ${path} | ${perf} | ${a11y} | ${lcp} |`);
     console.log(`lighthouse ${path}: performance ${perf}, accessibility ${a11y}, LCP ${lcp}`);
-    if (perf < 90) fail(path, `Lighthouse performance ${perf} (< 90)`);
+    if (perf < 90) {
+      // what held the largest paint back, to know where to look
+      const el = json?.audits["largest-contentful-paint-element"]?.details?.items ?? [];
+      const node = el[0]?.items?.[0]?.node?.snippet ?? "?";
+      const phases = (el[1]?.items ?? []).map((p) => `${p.phase} ${Math.round(p.timing)} ms`).join(", ");
+      const slow = (json?.audits["network-requests"]?.details?.items ?? [])
+        .filter((r) => r.networkEndTime - r.networkRequestTime > 300)
+        .map((r) => `${r.url.replace(base, "")} ${Math.round(r.networkEndTime - r.networkRequestTime)} ms`)
+        .slice(0, 5);
+      console.log(`  LCP element ${node.slice(0, 90)}\n  ${phases}\n  slow requests: ${slow.join("; ") || "none"}`);
+      fail(path, `Lighthouse performance ${perf} (< 90)`);
+    }
     if (a11y < 95) fail(path, `Lighthouse accessibility ${a11y} (< 95)`);
   }
 }
