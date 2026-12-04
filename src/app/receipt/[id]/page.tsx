@@ -30,7 +30,7 @@ function headline(r: Receipt): string {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = receipt((await params).id);
   if (!r) return { title: "Not found" };
-  return { title: `${r.ticker ?? r.name} proof receipt`, description: headline(r) };
+  return { title: `${r.ticker ?? r.name} holdings proof`, description: headline(r) };
 }
 
 const STEPS = [
@@ -51,8 +51,8 @@ export default async function ReceiptPage({ params }: Props) {
       <div className="relative mx-auto grid max-w-[1180px] gap-10 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_440px] lg:items-start lg:py-14">
         <div className="lg:order-1 lg:pt-6">
           <p className="flex items-center gap-2 text-[12px] tracking-[0.2em] text-muted-foreground">
-            <span className="bg-accent px-1.5 font-semibold text-accent-foreground">RCPT</span>
-            PROOF RECEIPT, {chains.join(", ").toUpperCase()}
+            <span className="bg-accent px-1.5 font-semibold text-accent-foreground">PROOF</span>
+            HOLDINGS PROOF, {chains.join(", ").toUpperCase()}
           </p>
           <h1 className="mt-5 font-sans text-[30px] leading-tight font-medium tracking-tight sm:text-[40px]">{r.name}</h1>
           <p className="mt-4 max-w-xl font-sans text-[16px] leading-relaxed text-muted-foreground">{headline(r)}</p>

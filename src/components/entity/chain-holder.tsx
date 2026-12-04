@@ -112,7 +112,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
           {h.country ? <span className="text-[12px] text-muted-foreground">{h.country}</span> : null}
           <span className="ml-auto">
             <Link href={`/receipt/${h.id}`} className="flex h-7 items-center bg-accent px-2.5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
-              PRINT PROOF RECEIPT
+              VERIFY LIVE
             </Link>
           </span>
         </div>

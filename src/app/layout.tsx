@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const rcpt = new Set(receiptIds());
 
   const entries: Entry[] = [
-    { key: "VERIFY", label: "VERIFY", name: "VERIFY <TICKER>: print a proof receipt and re-check it live", href: "", fill: "VERIFY ", tag: "CMD" as const },
+    { key: "VERIFY", label: "VERIFY", name: "VERIFY <TICKER>: show the proof and re-check it live", href: "", fill: "VERIFY ", tag: "CMD" as const },
     ...COMMANDS.map((s) => ({ key: s.cmd, label: s.cmd, name: s.name, href: s.href, tag: "CMD" as const })),
     ...all.map((r) => ({
       key: r.id,
