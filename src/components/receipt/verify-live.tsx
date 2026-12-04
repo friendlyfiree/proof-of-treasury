@@ -155,7 +155,7 @@ export function VerifyLive({ checks }: { checks: LiveCheck[] }) {
       {state === "idle" ? (
         <div className="flex flex-wrap items-center gap-4 px-3 py-3">
           <button type="button" onClick={start} className="flex h-10 items-center border border-verified/60 bg-verified/10 px-4 text-xs font-semibold text-verified hover:bg-verified/20">
-            &#9654; VERIFY LIVE
+            &#9654; Verify live
           </button>
           <p className="max-w-sm font-sans text-xs leading-snug text-muted-foreground">
             Your browser reads every one of these addresses from {chains} right now and adds them up. No snapshot, no trust.
@@ -185,7 +185,7 @@ export function VerifyLive({ checks }: { checks: LiveCheck[] }) {
           ) : null}
           {state !== "running" ? (
             <button type="button" onClick={start} className="mt-3 text-xs text-accent hover:underline">
-              RUN AGAIN
+              Run again
             </button>
           ) : null}
         </div>
