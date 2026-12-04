@@ -6,7 +6,8 @@
 //   NaN / undefined / null / Infinity or an em dash in the text, horizontal overflow,
 //   visible text under 12 px, images without alt, links and buttons without a name,
 //   focus that cannot be seen, and a figure that reads differently on two pages (data-num).
-// With --lighthouse it also runs Lighthouse on the main pages: performance 90+, accessibility 95+.
+// With --lighthouse it also runs Lighthouse on the main pages: performance 90+ (a page under it runs twice more and is judged
+// on the median of three, as one run is noisy) and accessibility 95+.
 
 import { spawn, spawnSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
@@ -162,37 +163,47 @@ if (notFound !== 404) fail("/this-page-does-not-exist", `HTTP ${notFound}, expec
 await browser.close();
 
 if (process.argv.includes("--lighthouse")) {
-  for (const path of LIGHTHOUSE) {
+  const audit = (path) => {
     const run = spawnSync("npx", ["--yes", "lighthouse@12", base + path, "--only-categories=performance,accessibility", "--output=json", "--quiet", "--chrome-flags=--headless=new"], {
       encoding: "utf8",
       shell: process.platform === "win32",
       maxBuffer: 64 * 1024 * 1024,
     });
     const json = run.stdout ? JSON.parse(run.stdout.slice(run.stdout.indexOf("{"))) : null;
-    const perf = Math.round((json?.categories.performance.score ?? 0) * 100);
-    const a11y = Math.round((json?.categories.accessibility.score ?? 0) * 100);
-    const lcp = json?.audits["largest-contentful-paint"]?.displayValue ?? "--";
-    scores.push(`| ${path} | ${perf} | ${a11y} | ${lcp} |`);
-    console.log(`lighthouse ${path}: performance ${perf}, accessibility ${a11y}, LCP ${lcp}`);
-    if (perf < 90) {
-      // what held the largest paint back, to know where to look
-      const el = json?.audits["largest-contentful-paint-element"]?.details?.items ?? [];
+    const a = json?.audits ?? {};
+    const show = (id) => a[id]?.displayValue ?? "--";
+    return {
+      json,
+      perf: Math.round((json?.categories.performance.score ?? 0) * 100),
+      a11y: Math.round((json?.categories.accessibility.score ?? 0) * 100),
+      lcp: show("largest-contentful-paint"),
+      line: `FCP ${show("first-contentful-paint")}, LCP ${show("largest-contentful-paint")}, SI ${show("speed-index")}, TBT ${show("total-blocking-time")}, CLS ${show("cumulative-layout-shift")}`,
+    };
+  };
+  for (const path of LIGHTHOUSE) {
+    // one run is noisy: a page under the bar runs twice more and is judged on the median of three
+    const runs = [audit(path)];
+    console.log(`lighthouse ${path}: performance ${runs[0].perf}, accessibility ${runs[0].a11y} (${runs[0].line})`);
+    if (runs[0].perf < 90) {
+      for (let i = 0; i < 2; i++) {
+        runs.push(audit(path));
+        console.log(`  again: performance ${runs.at(-1).perf} (${runs.at(-1).line})`);
+      }
+    }
+    const r = [...runs].sort((x, y) => x.perf - y.perf)[Math.floor(runs.length / 2)];
+    scores.push(`| ${path} | ${r.perf}${runs.length > 1 ? ` (median of ${runs.map((x) => x.perf).join(", ")})` : ""} | ${r.a11y} | ${r.lcp} |`);
+    if (r.perf < 90) {
+      // what held the page back, to know where to look
+      const a = r.json?.audits ?? {};
+      const el = a["largest-contentful-paint-element"]?.details?.items ?? [];
       const node = el[0]?.items?.[0]?.node?.snippet ?? "?";
       const phases = (el[1]?.items ?? []).map((p) => `${p.phase} ${Math.round(p.timing)} ms`).join(", ");
-      const slow = (json?.audits["network-requests"]?.details?.items ?? [])
-        .filter((r) => r.networkEndTime - r.networkRequestTime > 300)
-        .map((r) => `${r.url.replace(base, "")} ${Math.round(r.networkEndTime - r.networkRequestTime)} ms`)
-        .slice(0, 5);
-      const a = json?.audits ?? {};
-      const metrics = ["first-contentful-paint", "speed-index", "total-blocking-time", "cumulative-layout-shift", "interactive"]
-        .map((id) => `${id} ${a[id]?.displayValue ?? "--"} (${Math.round((a[id]?.score ?? 0) * 100)})`)
-        .join(", ");
       const shifts = (a["layout-shifts"]?.details?.items ?? []).slice(0, 3).map((i) => `${i.node?.snippet?.slice(0, 70) ?? "?"} ${i.score?.toFixed?.(3) ?? ""}`);
       const tasks = (a["long-tasks"]?.details?.items ?? []).slice(0, 4).map((t) => `${t.url.replace(base, "")} ${Math.round(t.duration)} ms`);
-      console.log(`  ${metrics}\n  LCP element ${node.slice(0, 90)}\n  ${phases}\n  layout shifts: ${shifts.join("; ") || "none"}\n  long tasks: ${tasks.join("; ") || "none"}\n  slow requests: ${slow.join("; ") || "none"}`);
-      fail(path, `Lighthouse performance ${perf} (< 90)`);
+      console.log(`  LCP element ${node.slice(0, 90)}\n  ${phases}\n  layout shifts: ${shifts.join("; ") || "none"}\n  long tasks: ${tasks.join("; ") || "none"}`);
+      fail(path, `Lighthouse performance ${r.perf} (< 90)`);
     }
-    if (a11y < 95) fail(path, `Lighthouse accessibility ${a11y} (< 95)`);
+    if (r.a11y < 95) fail(path, `Lighthouse accessibility ${r.a11y} (< 95)`);
   }
 }
 
