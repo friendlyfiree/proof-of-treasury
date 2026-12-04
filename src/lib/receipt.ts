@@ -3,6 +3,7 @@ import { solscan } from "@/components/ui";
 import { chainRows, onchainEntity, row, rows, solPrice } from "@/lib/data";
 import { chainHolder, chainHolderIds } from "@/lib/holder";
 import { logoOf, rowLogo } from "@/lib/logos";
+import { LIVE_EVM } from "@/lib/live-read";
 import { coinLabel } from "@/lib/mnav";
 
 /**
@@ -26,7 +27,7 @@ export type ReceiptSection = {
   read_at: string;
   at: string | null;
   /** what the browser re-reads for VERIFY LIVE: every address of the section, and what it cannot re-read (LSTs) */
-  check: { chain: "solana" | "bitcoin"; addresses: string[]; fixed: number } | null;
+  check: { chain: "solana" | "bitcoin" | "evm"; addresses: string[]; fixed: number } | null;
 };
 export type Verdict = "verified" | "partial" | "above" | "none" | "custody";
 export type Receipt = {
@@ -123,7 +124,7 @@ function chainSections(id: string): ReceiptSection[] {
       price: c.price,
       read_at: c.coin === "bitcoin" && meta.btc_block ? `Bitcoin block ${meta.btc_block.toLocaleString("en-US")}` : `${CHAIN[c.coin] ?? c.coin}, daily read`,
       at: meta.fetched_at,
-      check: c.coin === "bitcoin" ? { chain: "bitcoin" as const, addresses: c.addresses.map((a) => a.address), fixed: 0 } : null,
+      check: c.coin === "bitcoin" ? { chain: "bitcoin" as const, addresses: c.addresses.map((a) => a.address), fixed: 0 } : LIVE_EVM[c.coin] ? { chain: "evm" as const, addresses: c.addresses.map((a) => a.address), fixed: 0 } : null,
     };
   });
 }

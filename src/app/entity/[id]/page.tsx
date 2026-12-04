@@ -131,7 +131,7 @@ export default async function EntityPage({ params }: Props) {
               </Link>
             )}
             {oc ? (
-              <Link href={`/receipt/${r.id}`} className="flex h-7 items-center bg-accent px-2.5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
+              <Link href={`/receipt/${r.id}?verify=1`} className="flex h-7 items-center bg-accent px-2.5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
               VERIFY LIVE
             </Link>
             ) : null}

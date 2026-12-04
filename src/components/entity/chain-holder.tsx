@@ -111,7 +111,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
           <span className="border border-border-strong px-1.5 text-[12px] tracking-wider text-muted-foreground">{back.tag}</span>
           {h.country ? <span className="text-[12px] text-muted-foreground">{h.country}</span> : null}
           <span className="ml-auto">
-            <Link href={`/receipt/${h.id}`} className="flex h-7 items-center bg-accent px-2.5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
+            <Link href={`/receipt/${h.id}?verify=1`} className="flex h-7 items-center bg-accent px-2.5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
               VERIFY LIVE
             </Link>
           </span>
@@ -145,6 +145,15 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div className="xl:col-span-7">
           <Panel code="FLOW" title="Latest transfers" meta={<Link href="/#live" className="hover:text-foreground">Live feed &rarr;</Link>} i={1}>
+            {h.recurring ? (
+              <p className="border-b border-border px-3 py-2 font-sans text-[12px] leading-relaxed text-muted-foreground">
+                <span className="mr-1.5 font-mono text-[12px] tracking-wider text-accent uppercase">{h.recurring.label}</span>
+                {h.recurring.description}{" "}
+                <a href={(EXPLORER[h.coins[0]?.coin] ?? EXPLORER.bitcoin)(h.recurring.to)} target="_blank" rel="noreferrer" className="font-mono text-link hover:underline">
+                  {h.recurring.to.slice(0, 6)}...{h.recurring.to.slice(-4)}
+                </a>
+              </p>
+            ) : null}
             {h.transfers.length ? (
               <div className="overflow-x-auto">
               <table className="w-full text-[12px]">
