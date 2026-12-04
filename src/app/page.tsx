@@ -59,13 +59,13 @@ export default function Overview() {
       <section className="relative left-1/2 -mt-4 -ml-[50vw] w-screen overflow-hidden border-b border-border">
         <div className="pm-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-[1480px] grid-cols-[minmax(0,1fr)] gap-10 px-4 pt-8 pb-6 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-10">
-          <div>
+          <div className="@container">
             <p className="flex items-center gap-2 text-[12px] tracking-[0.2em] text-muted-foreground">
               <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
               LIVE ON BITCOIN, ETHEREUM, SOLANA AND MORE
             </p>
             <h1 className="mt-4">
-              <span className="block text-[38px] leading-none font-medium tracking-tight tabular-nums sm:text-[56px] xl:text-[64px]">
+              <span className="block text-[clamp(32px,11.5cqw,64px)] leading-none font-medium tracking-tight tabular-nums">
                 <LiveTotal amounts={map.amounts} prices={map.prices} />
               </span>
               <span className="mt-3 block font-sans text-[22px] leading-snug font-normal sm:text-[28px]">in crypto, proven on-chain.</span>
