@@ -1,6 +1,6 @@
 {
   "note": "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM (with kHYPE counted one for one), RAIN on Arbitrum, USDT and USDC on Ethereum. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
-  "fetched_at": "2026-12-04T14:45:03.056Z",
+  "fetched_at": "2026-12-04T17:01:36.458Z",
   "entities": [
     {
       "id": "3iq-ethq",
@@ -15,16 +15,16 @@
         "source": "issuer",
         "source_url": "https://www.3iq.io/our-funds/ether-staking-etf"
       },
-      "onchain": 6720.278896625675,
-      "coverage": 0.5218737687945304,
+      "onchain": 6720.26888751497,
+      "coverage": 0.5218729915213834,
       "addresses": [
         {
           "address": "0xa9fb11b6030eb7ce6d10cFe911A996b92F1f5252",
-          "amount": 6715.375650279305
+          "amount": 6715.365639167299
         },
         {
           "address": "0x044DEBB5dDBcDd0aefF89a86a5CA1C82F1E33Bb1",
-          "amount": 3.9845956355042165
+          "amount": 3.984597636804217
         },
         {
           "address": "0xa24e91aB76Eb40991006415FB6de816a81de8575",
@@ -91,7 +91,7 @@
           "amount": 1.00001e-10
         }
       ],
-      "coingecko_wallets": 6720.278896625676
+      "coingecko_wallets": 6720.26888751497
     },
     {
       "id": "3iq-qeth",
@@ -106,12 +106,12 @@
         "source": "issuer",
         "source_url": "https://www.3iq.io/our-funds/the-ether-fund"
       },
-      "onchain": 245.52126904474537,
-      "coverage": 0.006443343255888403,
+      "onchain": 245.50126904594535,
+      "coverage": 0.006442818385444847,
       "addresses": [
         {
           "address": "0xEE34fcaA27E5F9b6AeC5cc193ada26FD0389587a",
-          "amount": 229.27500635780348
+          "amount": 229.25500635900346
         },
         {
           "address": "0x61E357744B26CCF94C97FEA1ae89BB260a72121C",
@@ -170,7 +170,7 @@
           "amount": 0
         }
       ],
-      "coingecko_wallets": 245.52126904474534
+      "coingecko_wallets": 245.50126904594532
     },
     {
       "id": "agrasc-france",
@@ -2969,9 +2969,14 @@
       "ticker": "AVAT",
       "coingecko_entity_id": null,
       "coin": "avalanche-2",
-      "disclosed": null,
+      "disclosed": {
+        "amount": 13312754,
+        "as_of": "2026-09-30",
+        "source": "issuer",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/2092446/000110465926126194/tmb-20260930x10q.htm"
+      },
       "onchain": 3274779.8198153684,
-      "coverage": null,
+      "coverage": 0.24598815690693063,
       "addresses": [
         {
           "address": "0xEFe6e5574C0C8b4199264a42DeedE219A5d256c9",
@@ -3951,7 +3956,7 @@
           "amount": 87.76348802712658
         }
       ],
-      "coingecko_wallets": 8676.473152827515
+      "coingecko_wallets": 8676.466407876775
     },
     {
       "id": "taiwan-moj",
@@ -4395,7 +4400,7 @@
           "amount": 0
         }
       ],
-      "coingecko_wallets": 6032.717035625103
+      "coingecko_wallets": 6032.718035625102
     },
     {
       "id": "virtune",
@@ -4530,9 +4535,14 @@
       "ticker": "XETH",
       "coingecko_entity_id": null,
       "coin": "ethereum",
-      "disclosed": null,
+      "disclosed": {
+        "amount": 9629.133,
+        "as_of": "2026-11-13",
+        "source": "issuer",
+        "source_url": "https://etf.deutsche-am.com/download/asset/019540e7-d49c-49dc-9472-3ad449895833"
+      },
       "onchain": 10125.053198250178,
-      "coverage": null,
+      "coverage": 1.0515020613226733,
       "addresses": [
         {
           "address": "0x5cb64FFeCeD08FFFC7AB8e280d0Fc389d1fA156F",
@@ -4547,7 +4557,7 @@
           "amount": 0.003300105400001
         }
       ],
-      "coingecko_wallets": 9931.725324082592
+      "coingecko_wallets": 10125.05319825018
     },
     {
       "id": "yueda-digital-holding",

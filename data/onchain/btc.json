@@ -1,8 +1,8 @@
 {
   "note": "Confirmed balances of attributed Bitcoin addresses, read through the public mempool.space API.",
   "source": "https://mempool.space/docs/api/rest",
-  "fetched_at": "2026-12-04T16:05:19.352Z",
-  "block_height": 978761,
+  "fetched_at": "2026-12-04T16:54:16.189Z",
+  "block_height": 978767,
   "entities": [
     {
       "id": "us-government",
@@ -727,6 +727,62 @@
       ]
     },
     {
+      "id": "invesco-btic",
+      "name": "Invesco Physical Bitcoin ETN",
+      "kind": "etf",
+      "ticker": "BTIC",
+      "coingecko_entity_id": null,
+      "disclosed": {
+        "btc": 2836,
+        "as_of": "2026-12-04",
+        "source": "issuer",
+        "source_url": "https://bold.report/etfs/bitcoin/de-btic",
+        "via": "The BOLD Report"
+      },
+      "onchain_btc": 2882.70491806,
+      "coverage": 1.0164685888787024,
+      "addresses": [
+        {
+          "address": "3EhncgvJufeE3hLP8XuCEjLWGsqitLpR33",
+          "btc": 2739.66746325,
+          "tx_count": 1,
+          "followed_from": "3HFCECT7i7KihvhXh4ZPck8PyExGuDg691"
+        },
+        {
+          "address": "3FRMghJN3VJaWKcDGt3R73235M1Y5kou94",
+          "btc": 106.93971258,
+          "tx_count": 268
+        },
+        {
+          "address": "31sKvf7BMgdeLQfPQmf3X2EFRnkZhVHtFc",
+          "btc": 25.9026487,
+          "tx_count": 1,
+          "followed_from": "34wqMa6ArRjZMeyEgYKirfVMWW9Arg9Hr7"
+        },
+        {
+          "address": "3HSkik7Ybk5CRFs7TxsxRcoYL1uXgPHeuW",
+          "btc": 10.1950826,
+          "tx_count": 1,
+          "followed_from": "3PzgA3448ASiReEEPrAo12AEESds6dqSV6"
+        },
+        {
+          "address": "3HFCECT7i7KihvhXh4ZPck8PyExGuDg691",
+          "btc": 0.00001093,
+          "tx_count": 4
+        },
+        {
+          "address": "34wqMa6ArRjZMeyEgYKirfVMWW9Arg9Hr7",
+          "btc": 0,
+          "tx_count": 2
+        },
+        {
+          "address": "3PzgA3448ASiReEEPrAo12AEESds6dqSV6",
+          "btc": 0,
+          "tx_count": 2
+        }
+      ]
+    },
+    {
       "id": "monochrome-ibtc",
       "name": "Monochrome Bitcoin ETF",
       "kind": "etf",
@@ -892,9 +948,14 @@
       "kind": "etf",
       "ticker": "XXBT",
       "coingecko_entity_id": null,
-      "disclosed": null,
-      "onchain_btc": 796.4072262499999,
-      "coverage": null,
+      "disclosed": {
+        "btc": 760.76,
+        "as_of": "2026-03-31",
+        "source": "issuer",
+        "source_url": "https://etf.dws.com/download/asset/d93c8922-785a-417b-8aaf-8f0ac9a19f7c"
+      },
+      "onchain_btc": 892.6770018399999,
+      "coverage": 1.1734016008202324,
       "addresses": [
         {
           "address": "3DAHPC7B1JvD4hcR8GW63MzY3dMnNbmnCc",
@@ -910,6 +971,12 @@
           "address": "3Ek7ZddDHQsqTuj6tpXYErfLq8u6piCg3j",
           "btc": 214.97257018,
           "tx_count": 2
+        },
+        {
+          "address": "3D4xEdDng3oo7v69P26zBH52F8b3ZYdhp4",
+          "btc": 96.26977559,
+          "tx_count": 1,
+          "followed_from": "39fMJtoquLG4twZd7twSHeqi3gzTGnSpFT"
         },
         {
           "address": "bc1q9re5e8mhxuvzhhjjxxaufys2pd6lpkqq6lp6fv",
@@ -1003,9 +1070,15 @@
       "kind": "etf",
       "ticker": "BBIT",
       "coingecko_entity_id": null,
-      "disclosed": null,
+      "disclosed": {
+        "btc": 350,
+        "as_of": "2026-11-26",
+        "source": "issuer",
+        "source_url": "https://etfexpress.com/2026/11/26/switzerlands-first-spot-bitcoin-etf-begins-trading/",
+        "via": "ETF Express"
+      },
       "onchain_btc": 376.70620722,
-      "coverage": null,
+      "coverage": 1.0763034492,
       "addresses": [
         {
           "address": "bc1qv2qz397zder2uze74xej0atjjvua5wjptf9pfv6rk9lw5n0k0tfqd06qxr",
@@ -1293,38 +1366,6 @@
         },
         {
           "address": "bc1qkdauucvpqcwr3p7jc9tprlratf96d8vu52t7ux",
-          "btc": 0,
-          "tx_count": 2
-        }
-      ]
-    },
-    {
-      "id": "invesco-btic",
-      "name": "Invesco Physical Bitcoin ETN",
-      "kind": "etf",
-      "ticker": "BTIC",
-      "coingecko_entity_id": null,
-      "disclosed": null,
-      "onchain_btc": 59.060548510000004,
-      "coverage": null,
-      "addresses": [
-        {
-          "address": "3FRMghJN3VJaWKcDGt3R73235M1Y5kou94",
-          "btc": 59.06053758,
-          "tx_count": 265
-        },
-        {
-          "address": "3HFCECT7i7KihvhXh4ZPck8PyExGuDg691",
-          "btc": 0.00001093,
-          "tx_count": 4
-        },
-        {
-          "address": "34wqMa6ArRjZMeyEgYKirfVMWW9Arg9Hr7",
-          "btc": 0,
-          "tx_count": 2
-        },
-        {
-          "address": "3PzgA3448ASiReEEPrAo12AEESds6dqSV6",
           "btc": 0,
           "tx_count": 2
         }
