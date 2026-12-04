@@ -31,7 +31,10 @@ export type ProofMap = {
   coins: number;
   funds: { checked: number; verified: number };
   /** funds and companies with a disclosed figure: what they disclose, and what we found of it */
-  disclosed: { usd: number; found: number; holders: number }; rest: { count: number; usd: number; x: number; y: number; w: number; h: number } | null };
+  disclosed: { usd: number; found: number; holders: number };
+  /** coins found on-chain and the prices that valued them, so the page can re-price the total live */
+  amounts: Record<string, number>;
+  prices: Record<string, number>; rest: { count: number; usd: number; x: number; y: number; w: number; h: number } | null };
 
 type Rect = { x: number; y: number; w: number; h: number };
 
@@ -86,15 +89,20 @@ export function proofMap(aspect = 1.5, minShare = 0.004): ProofMap {
     by.set(id, a);
   };
 
+  const amounts: Record<string, number> = {};
+  const used: Record<string, number> = {};
+  const count = (coin: string, amount: number, p: number) => ((amounts[coin] = (amounts[coin] ?? 0) + amount), (used[coin] = p));
   const sol = price("solana");
   for (const r of rows()) {
     if (!r.registry_id || r.onchain_sol === null || !sol) continue;
     const kind: HolderKind = r.kind === "etf" ? "etf" : "treasury_company";
+    count("solana", r.onchain_sol, sol);
     add(r.registry_id, () => ({ id: r.registry_id!, label: r.ticker ?? shortName(r.name, kind), name: r.name, kind, href: `/entity/${r.id}`, logo: rowLogo(r) }), "solana", r.onchain_sol * sol, r.disclosed ? r.disclosed.sol * sol : null);
   }
   for (const r of chainRows().rows) {
     const p = price(r.coin);
     if (!p) continue;
+    count(r.coin, r.onchain, p);
     add(r.id, () => ({ id: r.id, label: r.ticker ?? shortName(r.name, r.kind), name: r.name, kind: r.kind, href: `/entity/${r.id}`, logo: logoOf(r) }), r.coin, r.onchain * p, r.kind !== "government" && r.disclosed ? r.disclosed.amount * p : null);
   }
 
@@ -127,6 +135,8 @@ export function proofMap(aspect = 1.5, minShare = 0.004): ProofMap {
     usd: total,
     disclosed: { usd: withFigure.reduce((s, a) => s + a.disclosed, 0), found: withFigure.reduce((s, a) => s + Math.min(a.found, a.disclosed), 0), holders: withFigure.length },
     holders: all.length,
+    amounts,
+    prices: used,
     coins: new Set(all.flatMap((a) => [...a.coins])).size,
     funds: { checked: funds.length, verified: funds.filter((a) => a.found / a.disclosed >= 0.98).length },
     rest: small.length ? { count: small.length, usd: values.at(-1)!, ...pct(rects.at(-1)!) } : null,

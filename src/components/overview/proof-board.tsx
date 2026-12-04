@@ -16,7 +16,8 @@ export function MethodBand({ map, addresses }: { map: ProofMap; addresses: numbe
       n: "03",
       t: "Verified",
       big: f.pct(map.disclosed.usd ? map.disclosed.found / map.disclosed.usd : null, { decimals: 0 }),
-      text: `of it found on-chain today. ${map.funds.verified} of ${map.funds.checked} funds hold 98% or more at the addresses we show.`,
+      // the headline counts everything found; this counts each holder only up to its own figure, so the two differ on purpose
+      text: `${f.usd(map.disclosed.found)} of the ${f.usd(map.disclosed.usd)} found on-chain today, each holder counted up to its own figure. ${map.funds.verified} of ${map.funds.checked} funds hold 98% or more.`,
     },
   ];
   return (

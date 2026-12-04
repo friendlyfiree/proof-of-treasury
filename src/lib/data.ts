@@ -400,7 +400,8 @@ export function insights(): { validators: ValidatorInsight[]; custody: CustodyIn
       onchain_sol: oc.total_sol,
       staked_share: oc.staked_share,
       controlling_keys: [...byKey.values()].filter((x) => x >= 1).length,
-      largest_key_share: largest / oc.total_sol,
+      // of the SOL a key controls directly: liquid staking tokens sit in a pool, not under the holder's keys
+      largest_key_share: largest / Math.max(1e-9, [...byKey.values()].reduce((a, b) => a + b, 0)),
       validator_count: oc.validators.length,
       top_validator_share: oc.active_stake_sol > 0 ? topValidator / oc.active_stake_sol : 0,
     });

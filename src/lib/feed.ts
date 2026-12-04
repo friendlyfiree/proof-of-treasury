@@ -37,6 +37,8 @@ export type FeedHolder = {
   logo: string | null;
   /** what the holder has on-chain at the snapshot, per coin */
   size: Record<string, number>;
+  /** what its outgoing moves usually are, when they follow a schedule (a monthly custodian fee) */
+  outNote?: string;
 };
 
 export type FeedCtx = {

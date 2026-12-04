@@ -28,7 +28,7 @@ export default function Validators() {
   const share = (n: number) => (trackedStake ? n / trackedStake : null);
 
   const kpis = [
-    { l: "Staked by funds", v: `${f.sol(trackedStake)} SOL`, note: `across ${validators.length} validators` },
+    { l: "Staked by funds and companies", v: `${f.sol(trackedStake)} SOL`, note: `across ${validators.length} validators` },
     { l: "Top 3 validators", v: f.pct(share(top3)), note: "of the funds' stake" },
     { l: "Share of Solana", v: f.pct(network ? trackedStake / network : null, { decimals: 2 }), note: `of ${f.sol(network)} SOL staked` },
     { l: "Public name", v: `${named} of ${validators.length}`, note: "self-published on-chain" },

@@ -64,7 +64,7 @@ export default async function ReceiptPage({ params }: Props) {
           ) : null}
           {checks.length ? (
             <div className="mt-8 max-w-xl">
-              <VerifyLive checks={checks} />
+              <VerifyLive checks={checks} name={r.ticker ? `${r.ticker} · ${r.name}` : r.name} />
             </div>
           ) : null}
           <div className="mt-6">

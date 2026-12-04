@@ -9,6 +9,7 @@ import * as f from "@/lib/format";
 import { COMMANDS } from "@/lib/nav";
 import { receiptIds } from "@/lib/receipt";
 import "./globals.css";
+import { PricePoller } from "@/components/terminal/live-total";
 import { CgLogo } from "@/components/cg";
 
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <style>{`html[data-booted] .boot{display:none}@media (prefers-reduced-motion: reduce){.boot{display:none}}`}</style>
       </head>
       <body className="min-h-screen overflow-x-clip font-mono text-[13px] antialiased">
+          <PricePoller />
           <div className="z-40 bg-background lg:sticky lg:top-0">
             <TickerTape />
             <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-3 py-2 sm:px-4">

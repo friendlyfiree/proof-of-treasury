@@ -15,7 +15,7 @@ export const revalidate = 15;
 type Hot = { address: string; id: string };
 type File = { fetched_at: string; wst_rate: number; hot: Record<"bitcoin" | "ethereum" | "solana", Hot[]>; keys: Record<"bitcoin" | "ethereum" | "solana", Record<string, string[]>>; events: Transfer[] };
 const file = raw as unknown as File;
-const COINS = ["bitcoin", "ethereum", "solana", "tether", "usd-coin", "rain", "worldcoin-wld"];
+const COINS = ["bitcoin", "ethereum", "solana", "tether", "usd-coin", "rain", "worldcoin-wld", "hyperliquid", "binancecoin", "avalanche-2"];
 const ETH_HOT = 4;
 
 const owner = (keys: Record<string, string[]>, lower = false) => new Map(Object.entries(keys).flatMap(([id, list]) => list.map((a) => [lower ? a.toLowerCase() : a, id] as const)));

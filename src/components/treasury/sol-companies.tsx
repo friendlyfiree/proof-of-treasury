@@ -33,7 +33,7 @@ function Name({ r }: { r: Row }) {
         <span className="w-12 shrink-0 font-semibold text-accent">
           {r.ticker ?? "--"}
         </span>
-        <span className="max-w-[260px] truncate text-foreground group-hover:underline">
+        <span className="max-w-[190px] truncate text-foreground group-hover:underline 2xl:max-w-[260px]">
           {r.name}
         </span>
       </Link>
@@ -126,7 +126,7 @@ export function SolCompanies() {
                     <Num value={r.m_nav}>{f.ratio(r.m_nav)}</Num>
                   </td>
                   <td className={td}>
-                    <CoverageBadge coverage={r.coverage} />
+                    <CoverageBadge coverage={r.coverage} short />
                   </td>
                 </tr>
               ))}

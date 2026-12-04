@@ -91,7 +91,6 @@ export function ReceiptPaper({ r }: { r: Receipt }) {
     <div data-receipt className="relative">
       <div>
         <div className="relative border border-border bg-card px-5 pt-6 pb-6 font-mono text-[12px] leading-[1.55] sm:px-6">
-          <div data-live-stamp className="pointer-events-none absolute top-[74px] right-3 z-10" />
           <div className="text-center">
             <div className="flex items-center justify-center gap-2 text-[12px] font-semibold tracking-[0.22em]">
               <span className="bg-accent px-1.5 text-accent-foreground">POT</span>
@@ -102,6 +101,8 @@ export function ReceiptPaper({ r }: { r: Receipt }) {
               No. {r.number}
               {when ? ` · ${when}` : ""}
             </div>
+            {/* VERIFY LIVE adds its result here once the browser has re-read the chain */}
+            <div data-live-stamp className="mt-3 flex justify-center empty:hidden" />
           </div>
           <div className={rule} />
           <div className="flex items-center gap-2.5">

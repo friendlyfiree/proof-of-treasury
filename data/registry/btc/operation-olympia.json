@@ -24,5 +24,10 @@
         }
       ]
     }
-  ]
+  ],
+  "recurring_out": {
+    "to": "1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q",
+    "label": "monthly custodian fee",
+    "description": "About 0.11 BTC leaves the custody address for the same outside address at the start of every month, read by the project analyst as the custodian's monthly fee. No other payment left the address in the last 12 months, so the holdings shrink by about that much each month."
+  }
 }
