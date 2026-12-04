@@ -8,6 +8,9 @@ import * as f from "@/lib/format";
 import { logoOf } from "@/lib/logos";
 import { coinLabel } from "@/lib/mnav";
 
+/** Addresses listed in an opened row; the holder page lists them all. */
+const SHOWN = 6;
+
 export const EXPLORER: Record<string, (a: string) => string> = {
   bitcoin: (a) => `https://mempool.space/address/${a}`,
   ethereum: (a) => `https://etherscan.io/address/${a}`,
@@ -31,7 +34,7 @@ export const WHERE: Record<string, string> = {
 type Kind = "etf" | "treasury_company" | "government";
 const COPY: Record<Kind, { id: string; title: string; who: string; figure: string; none: string }> = {
   etf: { id: "chains", title: "Crypto ETFs on their own chains", who: "Fund", figure: "Issuer figure", none: "Issuer figure not sourced yet" },
-  treasury_company: { id: "chains-companies", title: "Treasury companies on their own chains", who: "Company", figure: "Disclosed (CoinGecko)", none: "No disclosed figure" },
+  treasury_company: { id: "chains-companies", title: "Treasury companies on their own chains", who: "Company", figure: "Disclosed", none: "No disclosed figure" },
   government: { id: "chains-governments", title: "Government wallets on Bitcoin and Ethereum", who: "Government", figure: "CoinGecko figure", none: "No CoinGecko figure" },
 };
 
@@ -139,7 +142,7 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
               <Status r={r} />
               {r.coverage !== null && <span className="tabular-nums">{f.pct(r.coverage)} of the {kind === "government" ? "CoinGecko" : "disclosed"} figure found.</span>}
               {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
-                <ExtLink href={r.disclosed.source_url}>Issuer figure as of {f.day(r.disclosed.as_of)}</ExtLink>
+                <ExtLink href={r.disclosed.source_url}>{kind === "etf" ? "Issuer" : "Company"} figure as of {f.day(r.disclosed.as_of)}</ExtLink>
               ) : null}
               <span>{WHERE[r.coin]}</span>
               {r.coingecko_wallets != null ? <CgCheck ours={r.onchain} theirs={r.coingecko_wallets} coin={coinLabel(r.coin)} /> : null}
@@ -148,7 +151,7 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
               {r.onchain === 0 || (r.coverage !== null && r.coverage < 0.01) ? <span>The attributed addresses hold {r.onchain === 0 ? "none" : "almost none"} of it now.</span> : null}
             </div>
             <ul className="grid gap-x-6 sm:grid-cols-2">
-              {r.addresses.slice(0, 12).map((a) => (
+              {r.addresses.slice(0, SHOWN).map((a) => (
                 <li key={a.address} className="flex items-baseline justify-between gap-3 text-[12px]">
                   <ExtLink href={(EXPLORER[r.coin] ?? EXPLORER.ethereum)(a.address)} className="truncate">
                     {f.shortAddress(a.address)}
@@ -159,14 +162,18 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
                 </li>
               ))}
             </ul>
-            {r.addresses.length > 12 && <p className="mt-1 text-[12px] text-dim">and {r.addresses.length - 12} more addresses</p>}
+            {r.addresses.length > SHOWN && (
+              <Link href={`/entity/${r.id}`} className="mt-1 inline-block text-[12px] text-dim underline decoration-dotted underline-offset-2 hover:text-foreground">
+                and {r.addresses.length - SHOWN} more on the holder page
+              </Link>
+            )}
           </div>
         </details>
         );
       })}
       <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
         Addresses attributed by our analyst, read on each chain: Bitcoin through mempool.space or blockstream.info, EVM chains through public RPC nodes (cross-checked with
-        CoinGecko&apos;s on-chain wallet balances API), Hyperliquid through its API. {kind === "etf" ? "Issuer figures are read from each issuer's own page or API; the rest are being added." : <>{kind === "government" ? "Government figures" : "Disclosed holdings"}: <CgCredit />.</>}{" "}
+        CoinGecko&apos;s on-chain wallet balances API), Hyperliquid through its API. {kind === "etf" ? "Issuer figures are read from each issuer's own page or API; the rest are being added." : <>{kind === "government" ? "Government figures" : "Disclosed holdings"}: <CgCredit />{kind === "treasury_company" ? ", or the company's own release where it is newer" : null}.</>}{" "}
         {kind === "government" ? "Mostly seized coins held in custody; Tron balances are not read yet. " : null}Click a row for its addresses.
       </p>
     </Panel>

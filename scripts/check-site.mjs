@@ -172,12 +172,15 @@ if (process.argv.includes("--lighthouse")) {
     const json = run.stdout ? JSON.parse(run.stdout.slice(run.stdout.indexOf("{"))) : null;
     const a = json?.audits ?? {};
     const show = (id) => a[id]?.displayValue ?? "--";
+    // which element set LCP, and when it painted without throttling: a late repaint shows up here
+    const node = a["largest-contentful-paint-element"]?.details?.items?.[0]?.items?.[0]?.node;
+    const seen = a.metrics?.details?.items?.[0];
     return {
       json,
       perf: Math.round((json?.categories.performance.score ?? 0) * 100),
       a11y: Math.round((json?.categories.accessibility.score ?? 0) * 100),
       lcp: show("largest-contentful-paint"),
-      line: `FCP ${show("first-contentful-paint")}, LCP ${show("largest-contentful-paint")}, SI ${show("speed-index")}, TBT ${show("total-blocking-time")}, CLS ${show("cumulative-layout-shift")}`,
+      line: `FCP ${show("first-contentful-paint")}, LCP ${show("largest-contentful-paint")}, SI ${show("speed-index")}, TBT ${show("total-blocking-time")}, CLS ${show("cumulative-layout-shift")}; LCP element ${node?.nodeLabel?.slice(0, 50) ?? "--"}, painted at ${seen?.observedLargestContentfulPaint ?? "--"} ms (FCP at ${seen?.observedFirstContentfulPaint ?? "--"} ms) without throttling`,
     };
   };
   for (const path of LIGHTHOUSE) {

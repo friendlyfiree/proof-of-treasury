@@ -61,7 +61,9 @@ export function CoinTable({ h }: { h: ChainHolder }) {
               <td className={td}>{gov ? <span className="tabular-nums">{f.pct(r.coverage)}</span> : <CoverageBar coverage={r.coverage} />}</td>
               <td className={`${td} text-[12px]`}>
                 {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
-                  <ExtLink href={r.disclosed.source_url}>Issuer, {f.day(r.disclosed.as_of)}</ExtLink>
+                  <ExtLink href={r.disclosed.source_url}>
+                    {h.kind === "etf" ? "Issuer" : "Company"}, {f.day(r.disclosed.as_of)}
+                  </ExtLink>
                 ) : r.disclosed?.source === "coingecko" ? (
                   <CgCredit />
                 ) : (
@@ -211,6 +213,8 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
                       <p className="mt-0.5 font-sans text-[12px] text-dim">
                         {[w.custodian, w.role !== "unclassified" ? w.role : null, `confidence ${Math.round(w.confidence * 100)}%`].filter(Boolean).join(", ")}
                       </p>
+                    ) : a.from ? (
+                      <p className="mt-0.5 font-sans text-[12px] text-dim">followed from {f.shortAddress(a.from)}: the same coins, moved on to a fresh address</p>
                     ) : null}
                   </li>
                 );

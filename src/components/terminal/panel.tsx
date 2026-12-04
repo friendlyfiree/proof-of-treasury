@@ -22,12 +22,13 @@ export function Panel({
 }) {
   return (
     <section id={id} aria-label={title} className={`rise flex min-w-0 flex-col border border-border bg-card scroll-mt-32 ${className}`} style={{ ["--i" as string]: i }}>
-      <header className="flex h-8 shrink-0 items-center justify-between gap-3 border-b border-border bg-panel-head pr-3">
+      {/* a meta that does not fit next to the title moves under it, right-aligned, instead of cutting both */}
+      <header className="flex min-h-8 shrink-0 flex-wrap items-center justify-between gap-x-3 border-b border-border bg-panel-head pr-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="flex h-8 items-center bg-accent px-2 text-[12px] font-semibold tracking-wider text-accent-foreground">{code}</span>
           <h2 className="truncate text-[12px] font-medium uppercase tracking-[0.14em] text-foreground">{title}</h2>
         </div>
-        {meta ? <div className="hidden truncate text-[12px] uppercase tracking-wider text-muted-foreground sm:block">{meta}</div> : null}
+        {meta ? <div className="ml-auto hidden max-w-full truncate pl-3 text-[12px] uppercase tracking-wider text-muted-foreground sm:block">{meta}</div> : null}
       </header>
       <div className={`min-w-0 flex-1 ${bodyClassName}`}>{children}</div>
     </section>
