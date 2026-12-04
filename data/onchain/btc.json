@@ -1,8 +1,8 @@
 {
   "note": "Confirmed balances of attributed Bitcoin addresses, read through the public mempool.space API.",
   "source": "https://mempool.space/docs/api/rest",
-  "fetched_at": "2026-12-04T09:42:44.470Z",
-  "block_height": 978735,
+  "fetched_at": "2026-12-04T14:57:24.242Z",
+  "block_height": 978759,
   "entities": [
     {
       "id": "us-government",
@@ -118,13 +118,25 @@
         "source": "issuer",
         "source_url": "https://coinshares.com/de/etp/physical-bitcoin/"
       },
-      "onchain_btc": 16135.56262091,
-      "coverage": 0.7292230698931533,
+      "onchain_btc": 22180.71159652,
+      "coverage": 1.0024247051582993,
       "addresses": [
         {
           "address": "36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3",
-          "btc": 16135.56246697,
-          "tx_count": 207
+          "btc": 16137.58244878,
+          "tx_count": 208
+        },
+        {
+          "address": "3PZ6abUkYCzghNbLbuSovCMFMhdjSxn2WG",
+          "btc": 5291.85852443,
+          "tx_count": 1,
+          "followed_from": "3GdKseQ2SXYc6KmW8D73UUEWod12oQ9F7a"
+        },
+        {
+          "address": "36deVHLhDZZcgn2ZvMaSHsSSPXne8tC6bP",
+          "btc": 751.27046937,
+          "tx_count": 1,
+          "followed_from": "3Ax76kUSvsPB3Yk4HdAvVErZ3yaH4TM5Xd"
         },
         {
           "address": "3GdKseQ2SXYc6KmW8D73UUEWod12oQ9F7a",
@@ -652,6 +664,63 @@
       ]
     },
     {
+      "id": "h100-group",
+      "name": "H100 Group",
+      "kind": "treasury_company",
+      "ticker": "H100",
+      "coingecko_entity_id": "h100-group",
+      "disclosed": {
+        "btc": 3506.4,
+        "as_of": "2026-08-10",
+        "source": "issuer",
+        "source_url": "https://mfn.se/a/h100-group/h100-completes-acquisition-increasing-bitcoin-holdings-to-3-506-bitcoin"
+      },
+      "onchain_btc": 2587.63657761,
+      "coverage": 0.7379752959188912,
+      "addresses": [
+        {
+          "address": "bc1qddc2g5aw3qfpaxxwzm65gcyvypzpgajaqv7u3s",
+          "btc": 836.58673361,
+          "tx_count": 2
+        },
+        {
+          "address": "bc1qtxxccu3pqk9ed2yzsn2pcemcpw65dted309kp5",
+          "btc": 700.0001,
+          "tx_count": 2
+        },
+        {
+          "address": "bc1qqv0zw40vsdh2urm8p2jtt0506u548j5eggv2yd",
+          "btc": 525.549744,
+          "tx_count": 1
+        },
+        {
+          "address": "bc1qy78rl6l3gmn6cmevfyw45g6yxregeyjxwxu75t",
+          "btc": 525.5,
+          "tx_count": 1
+        },
+        {
+          "address": "bc1qq2us5kuxqm6mk32xwt738x6m9uf3zkk4fxn7ur",
+          "btc": 0,
+          "tx_count": 13
+        },
+        {
+          "address": "bc1qql8w8k282a0estu5pc9vzzfv9gcdanguxy2sdf",
+          "btc": 0,
+          "tx_count": 7
+        },
+        {
+          "address": "bc1qtdz97faywwsmhfszyppj0ygny5nqnss3kgh7ew",
+          "btc": 0,
+          "tx_count": 8
+        },
+        {
+          "address": "bc1qwv0e33h0wj6vfsmc9tenl8xeg9ef33w9mjmur5",
+          "btc": 0,
+          "tx_count": 39
+        }
+      ]
+    },
+    {
       "id": "monochrome-ibtc",
       "name": "Monochrome Bitcoin ETF",
       "kind": "etf",
@@ -738,63 +807,6 @@
       ]
     },
     {
-      "id": "h100-group",
-      "name": "H100 Group",
-      "kind": "treasury_company",
-      "ticker": "H100",
-      "coingecko_entity_id": "h100-group",
-      "disclosed": {
-        "btc": 1051.0500000000002,
-        "as_of": "2026-12-04",
-        "source": "coingecko",
-        "source_url": null
-      },
-      "onchain_btc": 3243.37734044,
-      "coverage": 3.0858449554635836,
-      "addresses": [
-        {
-          "address": "bc1qddc2g5aw3qfpaxxwzm65gcyvypzpgajaqv7u3s",
-          "btc": 836.58673361,
-          "tx_count": 2
-        },
-        {
-          "address": "bc1qtxxccu3pqk9ed2yzsn2pcemcpw65dted309kp5",
-          "btc": 700.0001,
-          "tx_count": 2
-        },
-        {
-          "address": "bc1qtdz97faywwsmhfszyppj0ygny5nqnss3kgh7ew",
-          "btc": 655.74076283,
-          "tx_count": 2
-        },
-        {
-          "address": "bc1qqv0zw40vsdh2urm8p2jtt0506u548j5eggv2yd",
-          "btc": 525.549744,
-          "tx_count": 1
-        },
-        {
-          "address": "bc1qy78rl6l3gmn6cmevfyw45g6yxregeyjxwxu75t",
-          "btc": 525.5,
-          "tx_count": 1
-        },
-        {
-          "address": "bc1qq2us5kuxqm6mk32xwt738x6m9uf3zkk4fxn7ur",
-          "btc": 0,
-          "tx_count": 13
-        },
-        {
-          "address": "bc1qql8w8k282a0estu5pc9vzzfv9gcdanguxy2sdf",
-          "btc": 0,
-          "tx_count": 7
-        },
-        {
-          "address": "bc1qwv0e33h0wj6vfsmc9tenl8xeg9ef33w9mjmur5",
-          "btc": 0,
-          "tx_count": 39
-        }
-      ]
-    },
-    {
       "id": "virtune-virbtc",
       "name": "Virtune Bitcoin ETP",
       "kind": "etf",
@@ -806,60 +818,23 @@
         "source": "issuer",
         "source_url": "https://www.virtune.com/en/product/bitcoin"
       },
-      "onchain_btc": 991.23189119,
-      "coverage": 1.0000019079224802,
+      "onchain_btc": 1024.20571681,
+      "coverage": 1.0332674725442128,
       "addresses": [
         {
           "address": "bc1qwq6rnqtq9kt3yxzq2c0yaa04xxnwyh2huu0unc",
-          "btc": 991.23189119,
-          "tx_count": 217
+          "btc": 1024.20571681,
+          "tx_count": 218
         },
         {
           "address": "1BYd4LRw6Feyfh1hKkJ2XwCH6cjkuFnMhy",
           "btc": 0,
-          "tx_count": 511
+          "tx_count": 514
         },
         {
           "address": "bc1q2afpzyx99gqr5k5wk39d463unrrdemck9ufx68",
           "btc": 0,
           "tx_count": 20
-        }
-      ]
-    },
-    {
-      "id": "xtrackers-xxbt",
-      "name": "Xtrackers Galaxy Physical Bitcoin ETC",
-      "kind": "etf",
-      "ticker": "XXBT",
-      "coingecko_entity_id": null,
-      "disclosed": null,
-      "onchain_btc": 892.67691555,
-      "coverage": null,
-      "addresses": [
-        {
-          "address": "3DAHPC7B1JvD4hcR8GW63MzY3dMnNbmnCc",
-          "btc": 360.85843327,
-          "tx_count": 150
-        },
-        {
-          "address": "3Ek7ZddDHQsqTuj6tpXYErfLq8u6piCg3j",
-          "btc": 214.97257018,
-          "tx_count": 2
-        },
-        {
-          "address": "bc1qay559ka4l88a30q9qm05fcffc9n9k4yjjzu285",
-          "btc": 211.89962942,
-          "tx_count": 16
-        },
-        {
-          "address": "39fMJtoquLG4twZd7twSHeqi3gzTGnSpFT",
-          "btc": 104.94628268,
-          "tx_count": 1
-        },
-        {
-          "address": "bc1q9re5e8mhxuvzhhjjxxaufys2pd6lpkqq6lp6fv",
-          "btc": 0,
-          "tx_count": 46
         }
       ]
     },
@@ -902,6 +877,43 @@
           "address": "1Nf9CSSacFSDm1dhJ59o2cJUtiYQww7QjX",
           "btc": 0,
           "tx_count": 20
+        }
+      ]
+    },
+    {
+      "id": "xtrackers-xxbt",
+      "name": "Xtrackers Galaxy Physical Bitcoin ETC",
+      "kind": "etf",
+      "ticker": "XXBT",
+      "coingecko_entity_id": null,
+      "disclosed": null,
+      "onchain_btc": 796.40712625,
+      "coverage": null,
+      "addresses": [
+        {
+          "address": "3DAHPC7B1JvD4hcR8GW63MzY3dMnNbmnCc",
+          "btc": 360.85853327,
+          "tx_count": 151
+        },
+        {
+          "address": "3Ek7ZddDHQsqTuj6tpXYErfLq8u6piCg3j",
+          "btc": 214.97257018,
+          "tx_count": 2
+        },
+        {
+          "address": "bc1qay559ka4l88a30q9qm05fcffc9n9k4yjjzu285",
+          "btc": 211.89952942,
+          "tx_count": 18
+        },
+        {
+          "address": "bc1q9re5e8mhxuvzhhjjxxaufys2pd6lpkqq6lp6fv",
+          "btc": 8.67649338,
+          "tx_count": 47
+        },
+        {
+          "address": "39fMJtoquLG4twZd7twSHeqi3gzTGnSpFT",
+          "btc": 0,
+          "tx_count": 2
         }
       ]
     },
@@ -959,13 +971,13 @@
         "source": "issuer",
         "source_url": "https://nxtassets.com/asset/de000nxta018/"
       },
-      "onchain_btc": 554.6589476900001,
-      "coverage": 1.0090466445940494,
+      "onchain_btc": 554.6587190800001,
+      "coverage": 1.0090462287021678,
       "addresses": [
         {
           "address": "1Bx46EnVyvXMeYYSTJ1MUrrskd4QAZQWMK",
-          "btc": 531.70360658,
-          "tx_count": 92
+          "btc": 531.70337797,
+          "tx_count": 93
         },
         {
           "address": "bc1q66xhqh5hv4pff48dsp2z4e5ql05hpm2ahv993g",
@@ -986,13 +998,13 @@
       "ticker": "BBIT",
       "coingecko_entity_id": null,
       "disclosed": null,
-      "onchain_btc": 359.91570722,
+      "onchain_btc": 376.70620722,
       "coverage": null,
       "addresses": [
         {
           "address": "bc1qv2qz397zder2uze74xej0atjjvua5wjptf9pfv6rk9lw5n0k0tfqd06qxr",
-          "btc": 359.91570722,
-          "tx_count": 6
+          "btc": 376.70620722,
+          "tx_count": 7
         }
       ]
     },
