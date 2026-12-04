@@ -114,6 +114,9 @@ export function ReceiptPaper({ r }: { r: Receipt }) {
         <span className="rc-led size-1.5 rounded-full bg-positive" aria-hidden="true" />
       </div>
       <div className="rc-drop mx-3 -mt-1">
+        <div className="rc-shade" aria-hidden="true">
+          <div className="rc-paper torn-bottom h-full bg-paper" />
+        </div>
         <div className="rc-paper paper torn-bottom relative bg-paper px-5 pt-6 pb-10 font-mono text-xs leading-[1.6] text-paper-ink sm:px-6">
           <div data-live-stamp className="pointer-events-none absolute top-[74px] right-3 z-10" />
           <div className="text-center">

@@ -9,6 +9,9 @@ import * as f from "@/lib/format";
 import { logoOf } from "@/lib/logos";
 import { coinLabel } from "@/lib/mnav";
 
+// addresses listed in an open row; the holder's page lists them all
+const SHOWN = 6;
+
 export const EXPLORER: Record<string, (a: string) => string> = {
   bitcoin: (a) => `https://mempool.space/address/${a}`,
   ethereum: (a) => `https://etherscan.io/address/${a}`,
@@ -145,7 +148,7 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
               {r.onchain === 0 || (r.coverage !== null && r.coverage < 0.01) ? <span>The attributed addresses hold {r.onchain === 0 ? "none" : "almost none"} of it now.</span> : null}
             </div>
             <ul className="grid gap-x-6 sm:grid-cols-2">
-              {r.addresses.slice(0, 12).map((a) => (
+              {r.addresses.slice(0, SHOWN).map((a) => (
                 <li key={a.address} className="flex items-baseline justify-between gap-3 text-xs">
                   <ExtLink href={(EXPLORER[r.coin] ?? EXPLORER.ethereum)(a.address)} className="truncate">
                     {f.shortAddress(a.address)}
@@ -156,7 +159,14 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
                 </li>
               ))}
             </ul>
-            {r.addresses.length > 12 && <p className="mt-1 text-xs text-dim">and {r.addresses.length - 12} more addresses</p>}
+            {r.addresses.length > SHOWN && (
+              <p className="mt-1 text-xs text-muted-foreground">
+                and {r.addresses.length - SHOWN} more on{" "}
+                <Link href={`/entity/${r.id}`} className="underline underline-offset-2 hover:text-accent">
+                  {r.ticker ? `the ${r.ticker} page` : "its page"}
+                </Link>
+              </p>
+            )}
           </div>
         </details>
         );

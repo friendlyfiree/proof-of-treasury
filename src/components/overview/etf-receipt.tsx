@@ -33,7 +33,10 @@ export function EtfReceipt({ data }: { data: EtfReceiptData }) {
     <PrintOnce lines={n + 8}>
       <div className="relative z-10 h-4 rounded-[3px] border border-border-strong bg-card shadow-[inset_0_2px_6px_rgba(0,0,0,0.8)]" aria-hidden="true" />
       <div className="rc-drop mx-3 -mt-1">
-        <div className="paper torn-bottom bg-paper px-4 pt-5 pb-9 font-mono text-xs leading-[1.7] text-paper-ink sm:px-6">
+        <div className="rc-shade" aria-hidden="true">
+          <div className="torn-bottom h-full bg-paper" />
+        </div>
+        <div className="paper torn-bottom relative bg-paper px-4 pt-5 pb-9 font-mono text-xs leading-[1.7] text-paper-ink sm:px-6">
           <div className="pl text-center" style={at(0)}>
             <p className="font-serif text-lg leading-tight font-semibold">Proof of Treasury</p>
             <p className="text-paper-dim">SOL ETF and ETP receipt</p>
