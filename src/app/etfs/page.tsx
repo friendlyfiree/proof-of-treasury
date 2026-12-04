@@ -160,6 +160,7 @@ export default function Etfs() {
           </div>
         </Panel>
         <Panel code="VAL" title="Where funds stake" meta={<Link href="/staking" className="hover:text-foreground">All validators &rarr;</Link>} i={3}>
+          <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
             <thead>
               <tr>
@@ -182,6 +183,7 @@ export default function Etfs() {
               ))}
             </tbody>
           </table>
+          </div>
         </Panel>
       </div>
       <div className="xl:col-span-12">
