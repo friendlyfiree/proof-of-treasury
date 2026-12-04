@@ -26,7 +26,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#08090b", colorScheme: "dark" };
 
 // Runs before paint: lets counters start hidden and count up only when scripts run.
-const HEAD_SCRIPT = `document.documentElement.dataset.js='1'`;
+// data-js: scripts run; data-printed: the home receipt has printed once this session
+const HEAD_SCRIPT = `var d=document.documentElement;d.dataset.js='1';try{if(sessionStorage.getItem('pot-printed'))d.dataset.printed='1'}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const all = rows();

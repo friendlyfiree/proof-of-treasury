@@ -40,6 +40,7 @@
   --ink-verified: #0f7a4a;
   --ink-partial: #9a5a00;
   --ink-above: #1d5fa8;
+  --ink-negative: #b42318;
 
   /* motion: interface 150-250 ms, signature moments 600-1200 ms, always ease-out */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -77,6 +78,7 @@
   --color-ink-verified: var(--ink-verified);
   --color-ink-partial: var(--ink-partial);
   --color-ink-above: var(--ink-above);
+  --color-ink-negative: var(--ink-negative);
   --font-serif: var(--font-news), ui-serif, Georgia, serif;
   --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-martian), ui-monospace, "Cascadia Mono", Menlo, monospace;
@@ -171,20 +173,14 @@ summary:focus-visible,
 }
 .live-dot { animation: pulse-dot 2s ease-in-out infinite; }
 
-/* a transfer that just arrived in the live feed */
-@keyframes arrive {
-  from { background: var(--accent-soft); }
-  to { background: transparent; }
-}
-.arrive { animation: arrive 2.4s ease-out both; }
-
-/* proof map: tiles settle in, coverage bars fill, a tile flashes when its holder moves coins */
-@keyframes tile-in {
-  from { opacity: 0; transform: scale(0.9); }
+/* a transfer that just arrived is printed onto the roll: it feeds down out of the slot */
+@keyframes print-in {
+  from { opacity: 0; transform: translateY(-14px); }
   to { opacity: 1; transform: none; }
 }
-.pm-tile { animation: tile-in 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 30ms + 120ms); }
-@keyframes fill-in { from { transform: scaleY(0); } }
+.print-in { animation: print-in 700ms var(--ease-out) both; }
+
+/* proof map: a tile flashes when its holder moves coins */
 /* Filled like a gauge: bright level line, color fading toward the bottom, so a big partly verified tile reads as a level, not a block */
 .pm-fill {
   --c: var(--partial);
@@ -193,7 +189,6 @@ summary:focus-visible,
 }
 .pm-fill[data-tone="verified"] { --c: var(--verified); }
 .pm-fill[data-tone="link"] { --c: var(--link); }
-.pm-fill { transform-origin: bottom; animation: fill-in 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 30ms + 500ms); }
 [data-moved] .pm-dot { display: block; background: var(--positive); }
 [data-moved="OUT"] .pm-dot { background: var(--negative); }
 @keyframes flash-in {
@@ -213,7 +208,7 @@ summary:focus-visible,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tape-track, .rise, .live-dot, .arrive, .caret::after, .pm-tile, .pm-fill, .pm-in > span, .pm-out > span { animation: none; }
+  .rise, .live-dot, .print-in, .caret::after, .pm-in > span, .pm-out > span { animation: none; }
 }
 
 
@@ -231,6 +226,18 @@ summary:focus-visible,
   100% { opacity: 1; transform: scale(1); }
 }
 .stamp-in { animation: stamp-in 600ms var(--ease-out) both; }
+/* home receipt: lines print one after another, then the stamp lands; once per session (html[data-printed]) */
+@keyframes pl-in {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: none; }
+}
+.print-lines .pl { animation: pl-in 240ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * var(--step) + 150ms); }
+.print-lines .pl-stamp { animation: stamp-in 600ms var(--ease-out) both; animation-delay: calc(var(--n) * var(--step) + 200ms); }
+html[data-printed] .print-lines .pl, html[data-printed] .print-lines .pl-stamp { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .print-lines .pl, .print-lines .pl-stamp { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rc-print .rc-paper, .rc-print .rc-stamp, .rc-print .rc-led, .stamp-in { animation: none; }
 }

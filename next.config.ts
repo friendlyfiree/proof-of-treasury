@@ -10,6 +10,7 @@ const config: NextConfig = {
       { source: "/mnav", destination: "/treasuries", permanent: false },
       { source: "/insights", destination: "/staking", permanent: true },
       { source: "/validators", destination: "/staking", permanent: true },
+      { source: "/flows", destination: "/#flows", permanent: true },
       { source: "/report", destination: "/", permanent: false },
       { source: "/pro", destination: "/", permanent: false },
       { source: "/profile", destination: "/", permanent: false },

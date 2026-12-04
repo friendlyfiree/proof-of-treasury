@@ -1,187 +1,102 @@
 import Link from "next/link";
-import { Logo } from "@/components/logo";
-import { logoOf, rowLogo } from "@/lib/logos";
+import { DailyFlows } from "@/components/live/daily-flows";
+import { FundFlows } from "@/components/live/fund-flows";
+import { LiveFeed } from "@/components/live/live-feed";
+import { EtfReceipt } from "@/components/overview/etf-receipt";
 import { ProofMap } from "@/components/overview/proof-map";
-import { GovernmentList, MethodBand, ProofBoard } from "@/components/overview/proof-board";
-import { CountUp } from "@/components/terminal/count-up";
 import { Panel } from "@/components/terminal/panel";
-import { CoverageBar, ExtLink, RISK_NOTE, Risk, SolChange } from "@/components/ui";
-import { type Prices, simulate } from "@/lib/mnav";
-import { flowsData, latestPurchases, liveFeed, mnavData, rows, solPrice, terminalStats } from "@/lib/data";
-import { LiveTransfers } from "@/components/live/live-transfers";
+import { feedData } from "@/lib/feed-data";
 import * as f from "@/lib/format";
-import { CgCredit } from "@/components/cg";
+import { dailyFlows, etfReceipt, fundFlows, headline, thisWeek } from "@/lib/home";
 import { proofMap } from "@/lib/proof-map";
 
-const td = "px-3 py-1.5 whitespace-nowrap";
-const tdNum = `${td} text-right tabular-nums`;
-
-export default function Overview() {
-  const all = rows();
-  const stats = terminalStats();
-  const price = solPrice();
-  const companies = all
-    .filter((r) => r.kind === "company" && r.disclosed)
-    .sort((a, b) => b.disclosed!.sol - a.disclosed!.sol)
-    .slice(0, 7);
-  const buys = latestPurchases(6);
-  const md = mnavData();
-  const withMnav = (md?.companies ?? []).filter((c) => c.m_nav !== null);
-  const px: Prices = Object.fromEntries(Object.entries(md?.prices ?? {}).map(([k, v]) => [k, v.usd]));
-  const riskById = new Map((md?.companies ?? []).map((c) => [c.id, simulate(c, px, px, { shocks: {}, beta: 1 })]));
-  const belowOne = withMnav.filter((c) => c.m_nav! < 1).length;
-  const fl = flowsData();
-  const feed = liveFeed();
+export default function Live() {
+  const receipt = etfReceipt();
+  const [figure, sentence] = headline(receipt);
+  const top = receipt.lines[0];
+  const week = thisWeek();
+  const feed = feedData();
+  const daily = dailyFlows(30);
+  const funds = fundFlows();
   const map = proofMap();
-  const recent = (feed?.events ?? []).map((t) => ({ id: t.id, time: t.time, type: t.type }));
-  const move = fl?.funds
-    .map((fund, i) => ({ fund, net: fl.totals["30"][i].in - fl.totals["30"][i].out }))
-    .sort((a, b) => Math.abs(b.net) - Math.abs(a.net))[0];
-  const findings = [
-    { big: `${map.funds.verified} of ${map.funds.checked}`, cls: "text-positive", text: "ETFs and ETPs we trace hold 98% or more of what their issuer reports, at addresses we can show you.", href: "/etfs" },
-    { big: `${belowOne} of ${withMnav.length}`, cls: "text-negative", text: "crypto treasury companies with an mNAV trade below the crypto they hold.", href: "/treasuries" },
-    ...(move && Math.abs(move.net) >= 1
-      ? [{ big: `${move.net < 0 ? "" : "+"}${f.sol(Math.abs(move.net))} SOL`, cls: move.net < 0 ? "text-negative" : "text-positive", text: `${move.net < 0 ? "left" : "went into"} ${move.fund.name} wallets in 30 days.`, href: "/flows" }]
-      : []),
-  ];
+  const recent = (feed?.events ?? []).filter((e) => e.type === "IN" || e.type === "OUT").map((e) => ({ id: e.id, time: e.time, type: e.type as "IN" | "OUT" }));
 
   return (
-    <div className="space-y-3">
-      <section className="relative left-1/2 -mt-4 -ml-[50vw] w-screen overflow-hidden border-b border-border">
-        <div className="pm-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-[1480px] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:py-14">
-          <div>
-            <p className="flex items-center gap-2 text-xs text-muted-foreground">
-              <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
-              LIVE ON BITCOIN, ETHEREUM, SOLANA AND MORE
-            </p>
-            <h1 className="mt-5">
-              <span className="block text-[38px] leading-none font-medium tracking-tight tabular-nums sm:text-[56px] xl:text-[64px]">
-                <CountUp to={map.usd} format="usd" ms={1800} />
-              </span>
-              <span className="mt-4 block font-sans text-[22px] leading-snug font-normal sm:text-[28px]">in crypto, proven on-chain.</span>
-            </h1>
-            <p className="mt-3 max-w-xl font-sans text-base leading-relaxed text-muted-foreground">
-              Held by {map.holders} funds, companies and governments at {(feed?.addresses ?? stats.wallets).toLocaleString("en-US")} addresses we traced. Read on every chain
-              each day, checked against what they disclose, and watched live.
-            </p>
-            <ul className="mt-7 max-w-xl divide-y divide-border border-y border-border bg-background/60 backdrop-blur-[2px]">
-              {findings.map((x) => (
-                <li key={x.href}>
-                  <Link href={x.href} className="group flex items-baseline gap-4 px-1 py-2.5 hover:bg-accent-soft">
-                    <span className={`w-[150px] shrink-0 text-right text-[22px] leading-none tabular-nums ${x.cls}`}>{x.big}</span>
-                    <span className="font-sans text-sm text-muted-foreground group-hover:text-foreground">{x.text}</span>
-                    <span className="ml-auto pr-2 text-dim group-hover:text-accent">&rarr;</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/etfs" className="flex h-10 items-center bg-accent px-4 text-xs font-semibold text-accent-foreground hover:brightness-110">
-                SEE THE ETFs &rarr;
+    <div className="space-y-16 pb-8">
+      <section className="grid grid-cols-[minmax(0,1fr)] gap-10 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-16 lg:pt-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,27rem)]">
+        <div className="lg:pt-12">
+          <p className="text-xs text-muted-foreground tabular-nums">
+            Read on Solana at slot {receipt.slot?.toLocaleString("en-US") ?? "--"}, {f.stamp(receipt.at)}
+          </p>
+          <h1 className="mt-4 max-w-[17em] font-serif text-[34px] leading-[1.08] font-medium tracking-[-0.01em] text-balance sm:text-5xl xl:text-[3.5rem]">
+            <span className="text-verified">{figure}</span> {sentence}
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
+            An on-chain analyst traced each fund&apos;s custody wallets and stake accounts. We read them on Solana every day and set the total against the holdings
+            the issuer publishes.
+          </p>
+          {top ? (
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <Link
+                href={`/receipt/${top.id}?verify=1`}
+                className="inline-flex h-11 items-center bg-accent px-5 text-sm font-semibold text-accent-foreground transition-[filter] duration-150 hover:brightness-110"
+              >
+                Verify {top.ticker} live on Solana
               </Link>
-              <Link href="/treasuries" className="flex h-10 items-center border border-border-strong bg-background/60 px-4 text-xs hover:border-accent hover:text-accent">
-                STRESS TEST
-              </Link>
-              <Link href="#live" className="flex h-10 items-center border border-border-strong bg-background/60 px-4 text-xs hover:border-accent hover:text-accent">
-                LIVE TRANSFERS
-              </Link>
+              <span className="text-xs text-muted-foreground">Re-reads every address of the fund at the current slot.</span>
             </div>
-          </div>
-          <ProofMap map={map} recent={recent} />
+          ) : null}
+        </div>
+        <div className="mx-auto w-full max-w-[27rem]">
+          <EtfReceipt data={receipt} />
         </div>
       </section>
 
-      <MethodBand map={map} addresses={feed?.addresses ?? stats.wallets} />
-
-      {feed ? (
-        <Panel id="live" title="Latest transfers" meta={<>Prices: <CgCredit /></>} i={1}>
-          <LiveTransfers initial={feed.events} entities={feed.entities} prices={feed.prices} addresses={feed.addresses} hot={feed.hot} />
-        </Panel>
-      ) : null}
-
-      <div className="grid gap-3 lg:grid-cols-3">
-        <div className="min-w-0 lg:col-span-2">
-          <Panel title="Proof leaderboard" meta={<Link href="/etfs" className="hover:text-foreground">All ETFs &rarr;</Link>} i={1}>
-            <ProofBoard list={map.list} />
-          </Panel>
-        </div>
-
-        <Panel title="Treasury companies" meta={<Link href="/treasuries" className="hover:text-foreground">Stress test &rarr;</Link>} i={2}>
-          <Link href="/treasuries" className="block border-b border-border px-3 py-2 text-xs hover:bg-accent-soft">
-            <span className="text-negative tabular-nums">{belowOne}</span>
-            <span className="text-muted-foreground"> of {withMnav.length} crypto treasury companies trade below the crypto they hold (mNAV under 1). </span>
-            <span className="text-accent">Open mNAV Lab</span>
-          </Link>
-          <div className="overflow-x-auto">
-          <table className="w-full text-xs">
-            <thead>
-              <tr className="text-xs text-muted-foreground">
-                <th className={`${td} text-left font-medium`}>CO.</th>
-                <th className={`${td} text-right font-medium`}>SOL</th>
-                <th className={`${td} text-right font-medium`}>VS COST</th>
-                <th className={`${td} text-right font-medium`}>mNAV</th>
-                <th className={`${td} text-right font-medium`} title={RISK_NOTE}>
-                  RISK
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {companies.map((r) => {
-                const vs = r.avg_cost_usd && price ? price.usd / r.avg_cost_usd - 1 : null;
-                return (
-                  <tr key={r.id} className="border-t border-border hover:bg-muted/60">
-                    <td className={td}>
-                      <Logo src={rowLogo(r)} name={r.name} size={14} className="mr-1.5 -mt-0.5" />
-                      <Link href={`/entity/${r.id}`} className="font-semibold text-accent hover:underline">
-                        {r.ticker}
-                      </Link>
-                      <span className="ml-1.5 hidden max-w-[16ch] truncate align-bottom text-xs text-muted-foreground 2xl:inline-block" title={r.name}>{f.shortName(r.name)}</span>
-                    </td>
-                    <td className={tdNum}>{f.sol(r.disclosed?.sol)}</td>
-                    <td className={`${tdNum} ${vs === null ? "" : vs >= 0 ? "text-positive" : "text-negative"}`}>{f.pct(vs, { signed: true, decimals: 0 })}</td>
-                    <td className={`${tdNum} ${r.m_nav !== null && r.m_nav < 1 ? "text-negative" : ""}`}>{f.ratio(r.m_nav)}</td>
-                    <td className={tdNum}>
-                      <Risk score={riskById.get(r.id)?.risk ?? null} partial={!!riskById.get(r.id) && Object.values(riskById.get(r.id)!.riskParts).includes(null)} />
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          </div>
-        </Panel>
-      </div>
-
-      <div className="grid gap-3 lg:grid-cols-2">
-        <Panel title="Latest filings" meta={<CgCredit />} i={3}>
-          <ul>
-            {buys.map((b, i) => (
-              <li key={`${b.id}-${b.day}-${i}`} className="flex items-baseline justify-between gap-3 border-t border-border px-3 py-1.5 text-xs first:border-t-0 hover:bg-muted/60">
-                <span className="min-w-0 truncate">
-                  <span className="text-muted-foreground tabular-nums">{b.day.slice(5)}</span>{" "}
-                  <Logo src={logoOf({ id: b.id, name: b.name, kind: "treasury_company" })} name={b.name} size={14} className="mx-1 -mt-0.5" />
-                  <Link href={`/entity/${b.id}`} className="font-semibold text-accent hover:underline">
-                    {b.ticker}
-                  </Link>{" "}
-                  <span className="text-xs text-muted-foreground">{f.shortName(b.name)}</span>
-                </span>
-                <span className="flex items-baseline gap-3">
-                  <SolChange n={b.holding_net_change} />
-                  {b.source_url ? (
-                    <ExtLink href={b.source_url} className="text-xs">
-                      SRC
-                    </ExtLink>
+      {week.length ? (
+        <section aria-labelledby="week">
+          <h2 id="week" className="pb-2 text-base font-semibold">
+            This week
+          </h2>
+          <ol className="rule">
+            {week.map((w, i) => (
+              <li key={w.text} className="border-b border-border">
+                <div className="flex items-baseline gap-4 py-3.5">
+                  <span className="w-4 shrink-0 text-xs text-dim tabular-nums">{i + 1}</span>
+                  <Link href={w.href} className="min-w-0 flex-1 font-serif text-lg leading-snug text-pretty hover:underline sm:text-xl">
+                    {w.text}
+                  </Link>
+                  {w.source ? (
+                    <a href={w.source} target="_blank" rel="noopener noreferrer" className="shrink-0 text-xs text-muted-foreground underline underline-offset-2 hover:text-accent">
+                      Filing
+                    </a>
                   ) : null}
-                </span>
+                </div>
               </li>
             ))}
-          </ul>
-        </Panel>
-        <Panel title="Governments" meta={<Link href="/treasuries#chains-governments" className="hover:text-foreground">Seized coins in custody &rarr;</Link>} i={4}>
-          <GovernmentList list={map.list} />
-        </Panel>
-      </div>
+          </ol>
+        </section>
+      ) : null}
+
+      {feed ? <LiveFeed initial={feed.events} ctx={feed.ctx} prices={feed.prices} fetchedAt={feed.fetched_at} /> : null}
+
+      {daily && funds ? (
+        <section id="flows" aria-labelledby="flows-h" className="scroll-mt-20">
+          <h2 id="flows-h" className="pb-2 text-base font-semibold">
+            Fund flows on Solana
+          </h2>
+          <div className="rule pt-5">
+            <DailyFlows days={daily.days} />
+          </div>
+          <h3 className="mt-12 pb-1 text-base font-semibold">Net flows by fund</h3>
+          <FundFlows rows={funds.rows} fetchedAt={funds.fetched_at} />
+        </section>
+      ) : null}
+
+      <Panel title="Everything we trace, by value found on-chain" meta={<Link href="/etfs" className="hover:text-foreground">All funds and companies</Link>}>
+        <div className="pt-4">
+          <ProofMap map={map} recent={recent} />
+        </div>
+      </Panel>
     </div>
   );
 }

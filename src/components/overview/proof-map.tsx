@@ -71,7 +71,7 @@ export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time
                   <span className="truncate">{f.usd(t.usd)}</span>
                   <span className={`truncate text-xs text-dim ${show(t, 3)}`}>{cov ?? coins}</span>
                 </span>
-                <span className="pm-dot live-dot absolute top-1.5 right-1.5 hidden size-1.5" aria-hidden="true" />
+                <span className="pm-dot absolute top-1.5 right-1.5 hidden size-1.5" aria-hidden="true" />
               </span>
             </Link>
           );
@@ -92,7 +92,7 @@ export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time
           </span>
         ))}
         <span className="flex items-center gap-1.5">
-          <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
+          <span className="size-1.5 bg-positive" aria-hidden="true" />
           Moved coins in the last 24 h
         </span>
         <span className="w-full font-sans text-xs tracking-normal text-dim normal-case">
