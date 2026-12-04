@@ -241,7 +241,7 @@ export function MnavLab({ data }: { data: MnavData }) {
         title="mNAV Lab: what happens to treasury companies if crypto moves"
         meta={
           <span className="flex items-center gap-1.5">
-            <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
+            <span className="size-1.5 bg-positive" aria-hidden="true" />
             {liveAt ? `PRICES LIVE, ${liveAt.slice(11, 16)} UTC` : "PRICES"} &middot; <CgLogo className="normal-case tracking-normal" height={13} />
           </span>
         }
