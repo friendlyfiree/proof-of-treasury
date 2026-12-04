@@ -17,9 +17,11 @@ type Stats = { funded_txo_sum: number; spent_txo_sum: number; tx_count: number }
 type Tx = { vin: { prevout?: { scriptpubkey_address?: string; value: number } }[]; vout: { scriptpubkey_address?: string; value: number }[] };
 
 /**
- * Where a UTXO chain stands now. From an emptied address, follows the spend's largest output, its change, step by step
- * to the address that holds the coins. The chain ends without a result when a spend pays most of its coins out, when it
- * reaches an address already in the registry, or when the coins land at a busy address (an exchange, not a fresh change address).
+ * Where a UTXO chain stands now. From an emptied address, follows each spend to the largest output at a fresh address
+ * (five transactions or fewer), step by step to the address that holds the coins. Payouts go to busy addresses
+ * (exchanges, redemption accounts) or to addresses already in the registry, which are read anyway, so the chain skips
+ * them and keeps only what stayed in custody. It ends without a result when no output of at least 0.01 BTC goes to a
+ * fresh address.
  */
 async function follow(start: string, known: Set<string>): Promise<{ address: string; btc: number; tx_count: number } | null> {
   let addr = start;
@@ -27,14 +29,23 @@ async function follow(start: string, known: Set<string>): Promise<{ address: str
     const txs = await get<Tx[]>(`/address/${addr}/txs`);
     const spend = txs.find((t) => t.vin.some((v) => v.prevout?.scriptpubkey_address === addr));
     if (!spend) return null;
-    const spent = spend.vin.reduce((s, v) => s + (v.prevout?.value ?? 0), 0);
-    const change = spend.vout.filter((o) => o.scriptpubkey_address).sort((a, b) => b.value - a.value)[0];
-    if (!change || change.value < spent / 2) return null;
-    addr = change.scriptpubkey_address!;
-    if (known.has(addr)) return null;
-    const s = (await get<{ chain_stats: Stats }>(`/address/${addr}`)).chain_stats;
-    const btc = (s.funded_txo_sum - s.spent_txo_sum) / 1e8;
-    if (btc > 0.01) return s.tx_count <= 5 ? { address: addr, btc, tx_count: s.tx_count } : null;
+    const outs = spend.vout
+      .filter((o) => o.scriptpubkey_address && o.value >= 1e6 && !known.has(o.scriptpubkey_address))
+      .sort((x, y) => y.value - x.value)
+      .slice(0, 3);
+    let next: { address: string; s: Stats } | null = null;
+    for (const o of outs) {
+      const s = (await get<{ chain_stats: Stats }>(`/address/${o.scriptpubkey_address}`)).chain_stats;
+      if (s.tx_count <= 5) {
+        next = { address: o.scriptpubkey_address!, s };
+        break;
+      }
+      await sleep(150);
+    }
+    if (!next) return null;
+    addr = next.address;
+    const btc = (next.s.funded_txo_sum - next.s.spent_txo_sum) / 1e8;
+    if (btc > 0.01) return { address: addr, btc, tx_count: next.s.tx_count };
     await sleep(150);
   }
   return null;
