@@ -38,7 +38,7 @@ export default function Overview() {
   // the live feed's first render: the newest moves on Solana and on the other chains, $1,000 or more
   const fd = feedData();
   const big = (fd?.events ?? []).filter((e) => (e.usd ?? MIN_USD) >= MIN_USD);
-  const initial = [...big.filter((e) => e.chain === "solana").slice(0, 60), ...big.filter((e) => e.chain !== "solana").slice(0, 40)];
+  const initial = [...big.filter((e) => e.chain === "solana").slice(0, 36), ...big.filter((e) => e.chain !== "solana").slice(0, 24)];
   const recent = (feed?.events ?? []).map((t) => ({ id: t.id, time: t.time, type: t.type }));
   const move = fl?.funds
     .map((fund, i) => ({ fund, net: fl.totals["30"][i].in - fl.totals["30"][i].out }))

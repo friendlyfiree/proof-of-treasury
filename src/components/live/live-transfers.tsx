@@ -84,12 +84,23 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
       id = undefined;
     };
     const onVisible = () => (document.visibilityState === "hidden" ? pause() : start());
-    if (document.visibilityState !== "hidden") start();
-    document.addEventListener("visibilitychange", onVisible);
+    // the first live check waits for the page to finish loading, so it never competes with the first paint
+    let first: ReturnType<typeof setTimeout> | undefined;
+    const begin = () => {
+      first = setTimeout(() => {
+        if (stop) return;
+        if (document.visibilityState !== "hidden") start();
+        document.addEventListener("visibilitychange", onVisible);
+      }, 1500);
+    };
+    if (document.readyState === "complete") begin();
+    else window.addEventListener("load", begin, { once: true });
     const tick = setInterval(() => setNow(Date.now()), 1000);
     setNow(Date.now());
     return () => {
       stop = true;
+      clearTimeout(first);
+      window.removeEventListener("load", begin);
       pause();
       clearInterval(tick);
       document.removeEventListener("visibilitychange", onVisible);
