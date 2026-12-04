@@ -3,27 +3,10 @@ import { rpcUrl } from "@/lib/server/rpc";
 
 export const dynamic = "force-dynamic";
 
-// Only what the wallet flow needs; everything else is refused.
-const ALLOWED = new Set([
-  "getBalance",
-  "getLatestBlockhash",
-  "getBlockHeight",
-  "getSlot",
-  "getAccountInfo",
-  "getTokenAccountsByOwner",
-  "getParsedTokenAccountsByOwner",
-  "getTokenAccountBalance",
-  "getMinimumBalanceForRentExemption",
-  "getFeeForMessage",
-  "getSignatureStatuses",
-  "simulateTransaction",
-  "sendTransaction",
-  "isBlockhashValid",
-  "getEpochInfo",
-  "getMultipleAccounts", // the receipt's live check, at most 100 accounts a call
-]);
+// Only what the receipt's live check reads; everything else is refused.
+const ALLOWED = new Set(["getSlot", "getMultipleAccounts"]);
 
-/** JSON-RPC proxy for the browser wallet connection. */
+/** Read-only JSON-RPC proxy for VERIFY LIVE, so the Helius key stays on the server. */
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { method?: string; params?: unknown[] } | null;
   const tooMany = body?.method === "getMultipleAccounts" && !(Array.isArray(body.params?.[0]) && (body.params[0] as unknown[]).length <= 100);

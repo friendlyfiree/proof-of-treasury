@@ -4,8 +4,6 @@ import Link from "next/link";
 import { CommandLine, type Entry } from "@/components/terminal/command-line";
 import { FnNav } from "@/components/terminal/fn-nav";
 import { TickerTape } from "@/components/terminal/ticker-tape";
-import { ConnectButton } from "@/components/wallet/connect-button";
-import { Providers } from "@/components/wallet/providers";
 import { chainRows, rows, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COMMANDS } from "@/lib/nav";
@@ -62,7 +60,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <style>{`html[data-booted] .boot{display:none}@media (prefers-reduced-motion: reduce){.boot{display:none}}`}</style>
       </head>
       <body className="min-h-screen overflow-x-clip font-mono text-[13px] antialiased">
-        <Providers>
           <div className="z-40 bg-background lg:sticky lg:top-0">
             <TickerTape />
             <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-3 py-2 sm:px-4">
@@ -79,7 +76,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <span className="text-foreground">SOLANA MAINNET</span>
                 </span>
                 <span className="hidden tabular-nums xl:inline">SLOT {stats.slot?.toLocaleString("en-US") ?? "--"}</span>
-                <ConnectButton />
               </div>
             </header>
             <FnNav sections={Object.fromEntries(entries.filter((e) => e.tag !== "CMD").map((e) => [e.key, e.tag === "ETF" ? "/etfs" : "/treasuries"]))} />
@@ -91,12 +87,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span>ISSUER WEBSITES AND SOLANA MAINNET</span>
               <span className="tabular-nums">TREASURY SNAPSHOT {utc(stats.treasury_at)}</span>
               <span className="tabular-nums">CHAIN SNAPSHOT {utc(stats.onchain_at)}</span>
-              <a href="https://github.com/friendlyfiree/proof-of-treasury" target="_blank" rel="noopener noreferrer" className="ml-auto hover:text-foreground">
+              <Link href="/methodology" className="ml-auto hover:text-foreground">
+                METHODOLOGY
+              </Link>
+              <a href="https://github.com/friendlyfiree/proof-of-treasury" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
                 SOURCE ON GITHUB
               </a>
             </div>
           </footer>
-        </Providers>
       </body>
     </html>
   );

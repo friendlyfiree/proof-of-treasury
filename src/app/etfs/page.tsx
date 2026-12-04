@@ -159,7 +159,7 @@ export default function Etfs() {
           </table>
           </div>
         </Panel>
-        <Panel code="VAL" title="Where funds stake" meta={<Link href="/insights" className="hover:text-foreground">All validators &rarr;</Link>} i={3}>
+        <Panel code="VAL" title="Where funds stake" meta={<Link href="/staking" className="hover:text-foreground">All validators &rarr;</Link>} i={3}>
           <table className="w-full text-[12px]">
             <thead>
               <tr>

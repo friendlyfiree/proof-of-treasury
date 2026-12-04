@@ -6,7 +6,6 @@ import { HoldingChart } from "@/components/holding-chart";
 import { PurchaseHistory } from "@/components/mnav/purchase-history";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, solscan } from "@/components/ui";
-import { WatchStar } from "@/components/wallet/watchlist";
 import { ChainHolderPage, CoinTable } from "@/components/entity/chain-holder";
 import { Logo } from "@/components/logo";
 import { rowLogo } from "@/lib/logos";
@@ -136,7 +135,6 @@ export default async function EntityPage({ params }: Props) {
               PRINT PROOF RECEIPT
             </Link>
             ) : null}
-            <WatchStar id={r.id} label />
           </span>
         </div>
         <dl className="grid grid-cols-2 divide-border sm:grid-cols-5 sm:divide-x">

@@ -18,12 +18,11 @@ Live site: https://proof-of-treasury.vercel.app
 - **On-chain holdings.** Wallets attributed to each company or fund by an on-chain analyst, with evidence and confidence, read on Solana mainnet: native SOL, stake accounts (including those found through their withdraw authority) and liquid staking tokens.
 - **Coverage.** On-chain SOL divided by disclosed SOL. Four funds verify at about 100% today.
 - **Time series.** A daily job refreshes everything and commits the data, so the git history is the record.
-- **Insights and weekly report.** Validator concentration, staked share and controlling keys across funds, and a weekly report generated from the same data.
+- **Staking.** Validator concentration, staked share and controlling keys across funds.
 - **Treasuries: mNAV Lab and risk score.** Move BTC, ETH, SOL and the other coins and see, for all 219 treasury companies CoinGecko tracks across 20 coins (AVAX, BNB, HYPE, XRP, WLD and more), the value of their holdings, profit or loss, mNAV, and how far each coin can fall before a company is below cost or valued at less than its crypto. Each company gets a risk score from 0 to 100: half how close its holdings are to their cost (0 when the coin is 50% above break-even, 50 at break-even, 100 at 50% below), half how far the stock trades below its crypto (0 at mNAV 1.5 or more, 100 at 0.5 or less). The score moves with the scenario, and a curve shows it across the main coin's price. Each company also shows every reported purchase and sale since its first one, on the coin's price chart, with its running average cost. Scenarios are shareable links and export to CSV.
 - **Flows.** Every transaction that moves SOL into or out of an attributed fund, read from Solana: deposits, withdrawals, new delegations and unstakes, with net flows per fund for 24 hours, 7 and 30 days, a time-lapse replay and a link to each transaction. Moves between a fund's own wallet and stake accounts cancel out and are not counted.
 - **Latest transfers, live.** On the home page: every transfer of $1,000 or more by an attributed ETF, treasury company or government over the last 30 days, on Solana, Bitcoin, Ethereum and Arbitrum, netted per holder so moves between its own addresses cancel out. The most recently active addresses are checked again every 10 seconds, so new transfers appear as they land (Bitcoin ones while still pending), with in and out totals for the last 7 days and a filter for ETFs, treasuries and governments.
 - **Governments.** Seized and held coins of the U.S. Government, Taiwan's Ministry of Justice, France's AGRASC, the Czech Ministry of Justice, Finnish Customs and the Swiss and German authorities behind the Cryptomixer seizure, read on Bitcoin and Ethereum (BTC, ETH, USDT, USDC) next to CoinGecko's figure where it has one.
-- **Pro pass.** 1 USDC or 0.015 SOL for 30 days, paid with Solana Pay from a connected wallet or a phone. Pages stay free and every address stays public; Pro adds bulk downloads (every attributed wallet and stake account, every flow, the mNAV table) as CSV or JSON.
 
 ## How CoinGecko API is used
 
@@ -54,11 +53,7 @@ Through Helius RPC on mainnet:
 
 In the site (built from 3 Dec):
 
-- **Wallet connect.** Any Wallet Standard wallet (Phantom, Solflare, Backpack and others) is detected and can connect.
-- **Solana Pay.** The Pro pass is a Solana Pay transfer request (USDC via `spl-token`, or SOL) with a reference key derived from the signed-in wallet: `sha256("proof-of-treasury:pro:v1:" + address)`. The server finds payments with `getSignaturesForAddress(reference)`, reads each with `getTransaction` and counts it if it succeeded and moved at least the price to the recipient. No database: anyone can recompute a reference and audit its payments.
-- **Sign In With Solana.** The site issues a nonce, the wallet signs a SIWS message (or a plain signed message for wallets without `signIn`), and the server checks the Ed25519 signature before starting a session in a signed, httpOnly cookie. No password, no email, no transaction.
-- **Your stake vs the funds.** For a signed-in wallet the profile reads its stake accounts on mainnet and shows which of its validators also hold stake from tracked ETFs and treasury companies.
-- The browser talks to Solana through `/api/rpc`, a small proxy that allows only the methods the wallet flow needs, so the Helius key never reaches the browser.
+- VERIFY LIVE on a receipt reads every attributed address from the browser through `/api/rpc`, a small proxy that allows only read methods, so the Helius key never reaches the browser.
 
 ## Beyond Solana: Bitcoin and EVM chains
 
@@ -81,7 +76,7 @@ npm run refresh         # fetch CoinGecko, issuer and on-chain data into data/
 npm run dev             # site on http://localhost:3000
 ```
 
-`.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY`, `HELIUS_API_KEY` and `AUTH_SECRET` (signs sign-in sessions, only required in production). The repository already contains the latest data, so `npm run dev` works without keys.
+`.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY`, and `HELIUS_API_KEY`. The repository already contains the latest data, so `npm run dev` works without keys.
 
 ## Layout
 
