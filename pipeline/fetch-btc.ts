@@ -14,6 +14,31 @@ const HISTORY = "data/onchain/btc-history.json";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 type Stats = { funded_txo_sum: number; spent_txo_sum: number; tx_count: number };
+type Tx = { vin: { prevout?: { scriptpubkey_address?: string; value: number } }[]; vout: { scriptpubkey_address?: string; value: number }[] };
+
+/**
+ * Where a UTXO chain stands now. From an emptied address, follows the spend's largest output, its change, step by step
+ * to the address that holds the coins. The chain ends without a result when a spend pays most of its coins out, when it
+ * reaches an address already in the registry, or when the coins land at a busy address (an exchange, not a fresh change address).
+ */
+async function follow(start: string, known: Set<string>): Promise<{ address: string; btc: number; tx_count: number } | null> {
+  let addr = start;
+  for (let step = 0; step < 40; step++) {
+    const txs = await get<Tx[]>(`/address/${addr}/txs`);
+    const spend = txs.find((t) => t.vin.some((v) => v.prevout?.scriptpubkey_address === addr));
+    if (!spend) return null;
+    const spent = spend.vin.reduce((s, v) => s + (v.prevout?.value ?? 0), 0);
+    const change = spend.vout.filter((o) => o.scriptpubkey_address).sort((a, b) => b.value - a.value)[0];
+    if (!change || change.value < spent / 2) return null;
+    addr = change.scriptpubkey_address!;
+    if (known.has(addr)) return null;
+    const s = (await get<{ chain_stats: Stats }>(`/address/${addr}`)).chain_stats;
+    const btc = (s.funded_txo_sum - s.spent_txo_sum) / 1e8;
+    if (btc > 0.01) return s.tx_count <= 5 ? { address: addr, btc, tx_count: s.tx_count } : null;
+    await sleep(150);
+  }
+  return null;
+}
 type Disclosed = { btc: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null };
 
 const mnav = readJson<{ fetched_at: string; companies: { id: string; holdings: { coin: string; amount: number }[] }[]; governments?: { id: string; holdings: { coin: string; amount: number }[] }[] }>("data/coingecko/mnav.json");
@@ -25,6 +50,9 @@ const manual = {
 };
 
 function disclosed(e: RegistryEntity): Disclosed | null {
+  // a company whose own newer figure is recorded by hand (disclosure.source "issuer") is compared with that, not CoinGecko's
+  const own = e.disclosure?.source === "issuer" ? manual[`${e.entity_id}:bitcoin`] : undefined;
+  if (own) return { btc: own.amount, as_of: own.as_of, source: "issuer", source_url: own.source_url };
   if (e.coingecko_entity_id) {
     const btc = cgEntities.find((c) => c.id === e.coingecko_entity_id)?.holdings.find((h) => h.coin === "bitcoin")?.amount;
     if (btc) return { btc, as_of: mnav!.fetched_at.slice(0, 10), source: "coingecko", source_url: null };
@@ -39,17 +67,24 @@ const entities = [];
 const problems: string[] = [];
 for (const f of files) {
   const e = readJson<RegistryEntity>(`${DIR}/${f}`)!;
-  const addresses = [];
+  const addresses: { address: string; btc: number; tx_count: number; followed_from?: string }[] = [];
+  const known = new Set(e.wallets.map((w) => w.address));
   for (const w of e.wallets) {
     try {
       const a = await get<{ chain_stats: Stats }>(`/address/${w.address}`);
-      addresses.push({ address: w.address, btc: (a.chain_stats.funded_txo_sum - a.chain_stats.spent_txo_sum) / 1e8, tx_count: a.chain_stats.tx_count });
+      const btc = (a.chain_stats.funded_txo_sum - a.chain_stats.spent_txo_sum) / 1e8;
+      addresses.push({ address: w.address, btc, tx_count: a.chain_stats.tx_count });
+      const tip = w.follow && btc < 0.01 ? await follow(w.address, known) : null;
+      if (tip) {
+        known.add(tip.address);
+        addresses.push({ ...tip, followed_from: w.address });
+      }
     } catch (err) {
       problems.push(`${e.entity_id} ${w.address}: ${(err as Error).message}`);
     }
     await sleep(150);
   }
-  if (addresses.length < e.wallets.length) continue; // an incomplete total would understate holdings
+  if (addresses.filter((a) => !a.followed_from).length < e.wallets.length) continue; // an incomplete total would understate holdings
   addresses.sort((a, b) => b.btc - a.btc);
   const onchain = addresses.reduce((s, a) => s + a.btc, 0);
   const d = disclosed(e);

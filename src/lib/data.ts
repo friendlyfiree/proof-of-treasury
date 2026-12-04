@@ -771,7 +771,8 @@ export type BtcEntity = {
   disclosed: { btc: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null } | null;
   onchain_btc: number;
   coverage: number | null;
-  addresses: { address: string; btc: number; tx_count: number }[];
+  /** followed_from: found by following a registry address's change chain to where its coins sit now */
+  addresses: { address: string; btc: number; tx_count: number; followed_from?: string }[];
 };
 export type BtcData = { fetched_at: string; block_height: number; entities: BtcEntity[] };
 
@@ -794,7 +795,7 @@ export type ChainRow = {
   coingecko_wallets?: number | null;
   disclosed: { amount: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null } | null;
   coverage: number | null;
-  addresses: { address: string; amount: number }[];
+  addresses: { address: string; amount: number; from?: string }[];
 };
 type EvmFile = { fetched_at: string; entities: Omit<ChainRow, "key">[] };
 
@@ -813,7 +814,7 @@ export function chainRows(): { rows: ChainRow[]; btc_block: number | null; fetch
       onchain: e.onchain_btc,
       disclosed: e.disclosed ? { ...e.disclosed, amount: e.disclosed.btc } : null,
       coverage: e.coverage,
-      addresses: e.addresses.map((a) => ({ address: a.address, amount: a.btc })),
+      addresses: e.addresses.map((a) => ({ address: a.address, amount: a.btc, ...(a.followed_from ? { from: a.followed_from } : {}) })),
     })),
     ...(evm?.entities ?? []).map((e) => ({ ...e, key: `${e.id}:${e.coin}` })),
   ];

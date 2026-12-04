@@ -22,6 +22,11 @@ export type Wallet = {
   evidence: Evidence[];
   /** ISO date the wallet was added to the registry. */
   added: string;
+  /**
+   * Bitcoin only: the holder spends this address forward to a fresh one (a UTXO chain, such as a cold chain that pays a
+   * monthly fee). Once it is empty, the daily read follows its change to the address that holds the coins now.
+   */
+  follow?: boolean;
 };
 
 export type RegistryEntity = {
