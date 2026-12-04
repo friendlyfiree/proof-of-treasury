@@ -181,8 +181,14 @@ summary:focus-visible {
   mask-image: radial-gradient(ellipse 70% 80% at 70% 50%, black, transparent 75%);
 }
 
+/* Reduced motion (also on when Windows "Animation effects" is off): nothing slides or grows, but the page still feels live.
+   Blinks, flashes and fades stay; the ticker stops and can be scrolled by hand. */
+@keyframes fade-in { from { opacity: 0.01; } }
 @media (prefers-reduced-motion: reduce) {
-  .tape-track, .rise, .live-dot, .arrive, .caret::after, .pm-tile, .pm-fill, .pm-in > span, .pm-out > span { animation: none; }
+  .tape-track { animation: none; }
+  .tape-track > [aria-hidden="true"] { display: none; }
+  .tape .relative { overflow-x: auto; scrollbar-width: none; }
+  .rise, .pm-tile, .pm-fill { animation-name: fade-in; }
 }
 
 /* counters render the final value for no-JS, and stay hidden with JS until they start counting */
