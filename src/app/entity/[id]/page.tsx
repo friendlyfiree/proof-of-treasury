@@ -132,7 +132,7 @@ export default async function EntityPage({ params }: Props) {
             )}
             {oc ? (
               <Link href={`/receipt/${r.id}`} className="flex h-7 items-center bg-accent px-2.5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
-              PRINT PROOF RECEIPT
+              VERIFY LIVE
             </Link>
             ) : null}
           </span>
@@ -310,7 +310,7 @@ export default async function EntityPage({ params }: Props) {
               {[
                 { l: "Stake accounts", v: oc.stake_sol, note: `${oc.stake_account_count} accounts` },
                 { l: "Wallets", v: oc.wallet_sol, note: `${oc.wallets.filter((w) => w.kind === "wallet").length} wallets` },
-                { l: "Liquid staking tokens", v: oc.lst_sol, note: `${[...new Set((oc.lst_holdings ?? []).map((t) => t.symbol))].join(", ")}, in SOL` },
+                { l: "Liquid staking tokens", v: oc.lst_sol, note: [...new Set((oc.lst_holdings ?? []).map((t) => t.symbol)), "in SOL"].join(", ") },
               ].map((x) => (
                 <div key={x.l} className="flex items-baseline gap-3 border-t border-border px-4 py-2 first:border-t-0">
                   <span className="min-w-0 flex-1">

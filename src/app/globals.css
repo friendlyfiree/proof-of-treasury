@@ -8,7 +8,7 @@
   --panel-head: #12151a;
   --muted: #161a20;
   --muted-foreground: #7f8794;
-  --dim: #4c535e;
+  --dim: #78808d;
   --border: #1e232a;
   --border-strong: #2b313a;
   --ring: #ffb224;
@@ -123,8 +123,9 @@ summary:focus-visible {
 }
 
 /* panels rise in once, staggered by --i */
+/* starts at 1% opacity, not 0: a fully transparent first frame would keep the panel title from counting as painted until the scripts finish */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0.01; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
 .rise {
@@ -189,34 +190,3 @@ summary:focus-visible {
 html[data-js] [data-countup="pending"] { visibility: hidden; animation: countup-show 0s linear 1.5s forwards; }
 @keyframes countup-show { to { visibility: visible; } }
 
-/* ---------- proof receipt: paper fed out of a slot line by line, then stamped ---------- */
-.rc-paper {
-  background: #f1eee6;
-  color: #17191d;
-  /* torn zigzag bottom edge */
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
-}
-.rc-drop { filter: drop-shadow(0 22px 28px rgb(0 0 0 / 0.55)); }
-.rc-print .rc-paper { animation: rc-feed 2.4s steps(28, end) 0.3s both, rc-thud 240ms ease-out 3.05s; }
-@keyframes rc-feed { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes rc-thud { 40% { transform: translateY(3px) scale(0.996); } }
-.rc-print .rc-stamp { animation: rc-stamp 460ms cubic-bezier(0.2, 0.9, 0.3, 1.2) 2.75s both; }
-.rc-stamp { transform: rotate(-7deg); opacity: 0.9; }
-@keyframes rc-stamp {
-  0% { opacity: 0; transform: rotate(-18deg) scale(2.6); }
-  55% { opacity: 1; }
-  100% { opacity: 0.9; transform: rotate(-7deg) scale(1); }
-}
-.rc-print .rc-led { animation: rc-led 300ms steps(2) 0.3s 8; }
-@keyframes rc-led { 50% { opacity: 0.2; } }
-@media (prefers-reduced-motion: reduce) {
-  .rc-print .rc-paper, .rc-print .rc-stamp, .rc-print .rc-led { animation: none; }
-}
-.rc-stamp-live { transform: rotate(6deg); opacity: 0.9; animation: rc-stamp-live 460ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
-@keyframes rc-stamp-live {
-  0% { opacity: 0; transform: rotate(16deg) scale(2.6); }
-  55% { opacity: 1; }
-  100% { opacity: 0.9; transform: rotate(6deg) scale(1); }
-}
-@media (prefers-reduced-motion: reduce) { .rc-stamp-live { animation: none; } }

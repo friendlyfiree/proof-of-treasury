@@ -5,95 +5,95 @@
     "/public_treasury/{entity_id}",
     "/simple/price"
   ],
-  "fetched_at": "2026-12-03T17:31:26.890Z",
+  "fetched_at": "2026-12-04T09:38:16.235Z",
   "prices": {
     "bitcoin": {
-      "usd": 53464,
-      "change_24h": -10.097471125453842
+      "usd": 50857,
+      "change_24h": -7.604297787942748
     },
     "ethereum": {
-      "usd": 1605.35,
-      "change_24h": -3.652692501096838
+      "usd": 1548.16,
+      "change_24h": -0.3296483767664267
     },
     "solana": {
-      "usd": 68.14,
-      "change_24h": -5.650157428332604
+      "usd": 66.84,
+      "change_24h": 1.5665239984653259
     },
     "avalanche-2": {
-      "usd": 6.25,
-      "change_24h": -3.787771149314658
+      "usd": 6.06,
+      "change_24h": -0.41806592370396967
     },
     "binancecoin": {
-      "usd": 518.16,
-      "change_24h": -8.04947251513835
+      "usd": 497.36,
+      "change_24h": -5.4792112449491785
     },
     "hyperliquid": {
-      "usd": 65.45,
-      "change_24h": -1.3206284764392402
+      "usd": 61.94,
+      "change_24h": 2.2202920812550384
     },
     "ripple": {
-      "usd": 0.870507,
-      "change_24h": -7.040254483802494
+      "usd": 0.821119,
+      "change_24h": -7.172353962240832
     },
     "dogecoin": {
-      "usd": 0.055812,
-      "change_24h": -5.3263071908798985
+      "usd": 0.055102,
+      "change_24h": 0.30247793114037475
     },
     "sui": {
-      "usd": 0.640162,
-      "change_24h": -4.525040463200581
+      "usd": 0.633828,
+      "change_24h": 1.6982546897516528
     },
     "litecoin": {
-      "usd": 40.31,
-      "change_24h": -5.247395771759776
+      "usd": 39.3,
+      "change_24h": -1.461172867315912
     },
     "tron": {
-      "usd": 0.283303,
-      "change_24h": -2.663945984813745
+      "usd": 0.280915,
+      "change_24h": -2.377311556962619
     },
     "worldcoin-wld": {
-      "usd": 0.234441,
-      "change_24h": -3.595673457618697
+      "usd": 0.225964,
+      "change_24h": -1.3359476909102286
     },
     "rain": {
-      "usd": 0.00190918,
-      "change_24h": -10.086419938412964
+      "usd": 0.00174806,
+      "change_24h": -7.133473574845768
     },
     "the-open-network": {
-      "usd": 0.874352,
-      "change_24h": -7.799008245422971
+      "usd": 0.822654,
+      "change_24h": -9.293001008976628
     },
     "bittensor": {
-      "usd": 173.89,
-      "change_24h": -5.122658109779464
+      "usd": 168.43,
+      "change_24h": -0.6955110507186325
     },
     "ethena": {
-      "usd": 0.100521,
-      "change_24h": -5.608155673671054
+      "usd": 0.097206,
+      "change_24h": -0.2841155161306495
     },
     "chainlink": {
-      "usd": 8.6,
-      "change_24h": -3.923758302857695
+      "usd": 8.45,
+      "change_24h": 0.38606652205835257
     },
     "near": {
-      "usd": 3.39,
-      "change_24h": 9.174426921686628
+      "usd": 3.32,
+      "change_24h": 7.214992560708825
     },
     "pump-fun": {
-      "usd": 0.00262668,
-      "change_24h": -9.595793764204654
+      "usd": 0.0025849,
+      "change_24h": -1.6054278745553596
     },
     "zcash": {
-      "usd": 880.54,
-      "change_24h": 11.535337131596158
+      "usd": 909.03,
+      "change_24h": 27.303858740005737
     },
     "tether": {
-      "usd": 0.999309,
-      "change_24h": 0.032123955730003005
+      "usd": 0.998817,
+      "change_24h": 0.04806131276491062
     },
     "usd-coin": {
-      "usd": 0.999527,
-      "change_24h": 0.004224882832612332
+      "usd": 0.999185,
+      "change_24h": 0.01947222834331007
     }
   },
   "companies": [
@@ -106,17 +106,17 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 0.86,
-      "treasury_value_usd": 46257938073.23533,
-      "nav_per_share_usd": 107.64419070866667,
-      "unrealized_pnl_usd": -18041069606.76467,
+      "m_nav": 0.89,
+      "treasury_value_usd": 43377299792.70503,
+      "nav_per_share_usd": 100.94082282527408,
+      "unrealized_pnl_usd": -20921707887.294968,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 852500,
           "avg_cost_usd": 75424.05592961877,
           "cost_usd": 64299007680,
-          "value_usd": 46257938073.23533
+          "value_usd": 43377299792.70503
         }
       ]
     },
@@ -130,9 +130,9 @@
         "bitcoin",
         "ethereum"
       ],
-      "m_nav": 0.83,
-      "treasury_value_usd": 9875785501.195295,
-      "nav_per_share_usd": 16.371509210741003,
+      "m_nav": 0.84,
+      "treasury_value_usd": 9444444475.572187,
+      "nav_per_share_usd": 15.656456866489046,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -140,14 +140,14 @@
           "amount": 198,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 10738984.883074228
+          "value_usd": 10077068.39245337
         },
         {
           "coin": "ethereum",
           "amount": 6093204,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 9865046516.312222
+          "value_usd": 9434367407.179733
         }
       ]
     },
@@ -160,17 +160,17 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 0.65,
-      "treasury_value_usd": 2387506481.199243,
-      "nav_per_share_usd": 1.750012080510777,
-      "unrealized_pnl_usd": -1508742542.280757,
+      "m_nav": 0.69,
+      "treasury_value_usd": 2238828376.397679,
+      "nav_per_share_usd": 1.6410329084921562,
+      "unrealized_pnl_usd": -1657420647.0823212,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 44000,
           "avg_cost_usd": 88551.11417,
           "cost_usd": 3896249023.48,
-          "value_usd": 2387506481.199243
+          "value_usd": 2238828376.397679
         }
       ]
     },
@@ -183,9 +183,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 0.92,
-      "treasury_value_usd": 2361135386.8841786,
-      "nav_per_share_usd": 4.1985443513775245,
+      "m_nav": 0.95,
+      "treasury_value_usd": 2214099499.3311048,
+      "nav_per_share_usd": 3.9370867922028285,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -193,7 +193,7 @@
           "amount": 43514,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 2361135386.8841786
+          "value_usd": 2214099499.3311048
         }
       ]
     },
@@ -207,16 +207,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 2357771173.2061253,
-      "nav_per_share_usd": 18.51701227680928,
-      "unrealized_pnl_usd": -1452483970.7938747,
+      "treasury_value_usd": 2210944786.618908,
+      "nav_per_share_usd": 17.363895284841814,
+      "unrealized_pnl_usd": -1599310357.381092,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 43452,
           "avg_cost_usd": 87688.83236674951,
           "cost_usd": 3810255144,
-          "value_usd": 2357771173.2061253
+          "value_usd": 2210944786.618908
         }
       ]
     },
@@ -230,16 +230,16 @@
         "hyperliquid"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1752018077.7176797,
-      "nav_per_share_usd": 6.296108375741833,
-      "unrealized_pnl_usd": 984284552.2676797,
+      "treasury_value_usd": 1817070923.4740663,
+      "nav_per_share_usd": 6.529884369404055,
+      "unrealized_pnl_usd": 1049337398.0240662,
       "holdings": [
         {
           "coin": "hyperliquid",
           "amount": 29275085,
           "avg_cost_usd": 26.224809439494372,
           "cost_usd": 767733525.45,
-          "value_usd": 1752018077.7176797
+          "value_usd": 1817070923.4740663
         }
       ]
     },
@@ -252,9 +252,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 0.17,
-      "treasury_value_usd": 1628984819.8200562,
-      "nav_per_share_usd": 63.881757640002206,
+      "m_nav": 0.18,
+      "treasury_value_usd": 1527542424.7235165,
+      "nav_per_share_usd": 59.90362449896143,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -262,7 +262,7 @@
           "amount": 30021,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1628984819.8200562
+          "value_usd": 1527542424.7235165
         }
       ]
     },
@@ -276,8 +276,8 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1439320354.9778235,
-      "nav_per_share_usd": 6.6260949957546424,
+      "treasury_value_usd": 1376734039.4153748,
+      "nav_per_share_usd": 6.337970902381801,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -285,7 +285,7 @@
           "amount": 888938,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1439320354.9778235
+          "value_usd": 1376734039.4153748
         }
       ]
     },
@@ -303,38 +303,38 @@
         "ripple",
         "near"
       ],
-      "m_nav": 5.99,
-      "treasury_value_usd": 1346835952.524509,
-      "nav_per_share_usd": 3.4614133963621407,
-      "unrealized_pnl_usd": -298050047.47549105,
+      "m_nav": 5.68,
+      "treasury_value_usd": 1375953749.070502,
+      "nav_per_share_usd": 3.5362471063235725,
+      "unrealized_pnl_usd": -268932250.92949796,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 21084,
           "avg_cost_usd": 62030.82906469361,
           "cost_usd": 1307858000,
-          "value_usd": 1081815788.390488
+          "value_usd": 1093337919.3570623
         },
         {
           "coin": "ethereum",
           "amount": 97764,
           "avg_cost_usd": 1618.0086739495111,
           "cost_usd": 158183000,
-          "value_usd": 147192862.28864783
+          "value_usd": 154574961.9166701
         },
         {
           "coin": "hyperliquid",
           "amount": 1212527,
           "avg_cost_usd": 67.6067419529627,
           "cost_usd": 81975000,
-          "value_usd": 69861405.73269503
+          "value_usd": 76543177.90864748
         },
         {
           "coin": "solana",
           "amount": 760835,
           "avg_cost_usd": 127.3206411376974,
           "cost_usd": 96870000,
-          "value_usd": 47965896.11267829
+          "value_usd": 51497689.888122216
         }
       ]
     },
@@ -348,9 +348,9 @@
         "bitcoin",
         "ethereum"
       ],
-      "m_nav": 2.52,
-      "treasury_value_usd": 1310208918.2359378,
-      "nav_per_share_usd": 8.717291538495926,
+      "m_nav": 2.57,
+      "treasury_value_usd": 1228962570.636267,
+      "nav_per_share_usd": 8.17673034355467,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -358,14 +358,14 @@
           "amount": 23800,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1291423960.285045
+          "value_usd": 1211002621.7787445
         },
         {
           "coin": "ethereum",
           "amount": 11600,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 18784957.950892843
+          "value_usd": 17959948.857522454
         }
       ]
     },
@@ -379,24 +379,24 @@
         "bitcoin",
         "ethereum"
       ],
-      "m_nav": 20.46,
-      "treasury_value_usd": 1221409878.234426,
-      "nav_per_share_usd": 4.613271937733895,
-      "unrealized_pnl_usd": -383772121.765574,
+      "m_nav": 21.14,
+      "treasury_value_usd": 1149885831.5612757,
+      "nav_per_share_usd": 4.343125213632255,
+      "unrealized_pnl_usd": -455296168.4387243,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 17954,
           "avg_cost_usd": 70117.52255764732,
           "cost_usd": 1258890000,
-          "value_usd": 974211167.3511637
+          "value_usd": 913543742.4964529
         },
         {
           "coin": "ethereum",
           "amount": 152649,
           "avg_cost_usd": 2268.550727485932,
           "cost_usd": 346292000,
-          "value_usd": 247198710.8832622
+          "value_usd": 236342089.06482285
         }
       ]
     },
@@ -409,9 +409,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 4.6,
-      "treasury_value_usd": 1107748745.7655122,
-      "nav_per_share_usd": 2.8675867092040184,
+      "m_nav": 4.83,
+      "treasury_value_usd": 1038765484.1854231,
+      "nav_per_share_usd": 2.6890123846373886,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -419,7 +419,7 @@
           "amount": 20415,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1107748745.7655122
+          "value_usd": 1038765484.1854231
         }
       ]
     },
@@ -433,16 +433,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1015341392.6409143,
-      "nav_per_share_usd": 0.07476157182435791,
-      "unrealized_pnl_usd": 354341392.6409143,
+      "treasury_value_usd": 952112649.5262129,
+      "nav_per_share_usd": 0.07010591585091391,
+      "unrealized_pnl_usd": 291112649.52621293,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 18712,
           "avg_cost_usd": 35324.92518170158,
           "cost_usd": 661000000,
-          "value_usd": 1015341392.6409143
+          "value_usd": 952112649.5262129
         }
       ]
     },
@@ -456,8 +456,8 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 804249218.9126178,
-      "nav_per_share_usd": 36.34203429338535,
+      "treasury_value_usd": 769277855.3578423,
+      "nav_per_share_usd": 34.761764815085506,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -465,7 +465,7 @@
           "amount": 496712,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 804249218.9126178
+          "value_usd": 769277855.3578423
         }
       ]
     },
@@ -478,9 +478,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 8.85,
-      "treasury_value_usd": 743165653.7842007,
-      "nav_per_share_usd": 7.947445768198061,
+      "m_nav": 9.07,
+      "treasury_value_usd": 696886214.6168776,
+      "nav_per_share_usd": 7.452531436390521,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -488,7 +488,7 @@
           "amount": 13696,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 743165653.7842007
+          "value_usd": 696886214.6168776
         }
       ]
     },
@@ -501,9 +501,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 3.09,
-      "treasury_value_usd": 730902552.3125864,
-      "nav_per_share_usd": 2.8459720906182793,
+      "m_nav": 3.25,
+      "treasury_value_usd": 685386777.9562894,
+      "nav_per_share_usd": 2.6687437814667447,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -511,30 +511,7 @@
           "amount": 13470,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 730902552.3125864
-        }
-      ]
-    },
-    {
-      "id": "tesla",
-      "name": "Tesla",
-      "symbol": "TSLA.US",
-      "country": "US",
-      "website": "https://www.tesla.com/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": 2676.25,
-      "treasury_value_usd": 624495729.3664111,
-      "nav_per_share_usd": 0.15798979178255473,
-      "unrealized_pnl_usd": 238495729.3664111,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 11509,
-          "avg_cost_usd": 33538.96950212877,
-          "cost_usd": 386000000,
-          "value_usd": 624495729.3664111
+          "value_usd": 685386777.9562894
         }
       ]
     },
@@ -547,9 +524,9 @@
       "listed_under": [
         "solana"
       ],
-      "m_nav": 0.51,
-      "treasury_value_usd": 550226611.1670016,
-      "nav_per_share_usd": 7.212303200511228,
+      "m_nav": 0.46,
+      "treasury_value_usd": 590740540.3936791,
+      "nav_per_share_usd": 7.74335483541328,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -557,7 +534,30 @@
           "amount": 8727694,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 550226611.1670016
+          "value_usd": 590740540.3936791
+        }
+      ]
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla",
+      "symbol": "TSLA.US",
+      "country": "US",
+      "website": "https://www.tesla.com/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": 2848.58,
+      "treasury_value_usd": 585606267.8172929,
+      "nav_per_share_usd": 0.14815123301624508,
+      "unrealized_pnl_usd": 199606267.81729293,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 11509,
+          "avg_cost_usd": 33538.96950212877,
+          "cost_usd": 386000000,
+          "value_usd": 585606267.8172929
         }
       ]
     },
@@ -570,24 +570,24 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 3.65,
-      "treasury_value_usd": 544282322.8195322,
-      "nav_per_share_usd": 1.9582727308754844,
-      "unrealized_pnl_usd": -700691277.1804678,
+      "m_nav": 3.89,
+      "treasury_value_usd": 511863344.972661,
+      "nav_per_share_usd": 1.8416325285049329,
+      "unrealized_pnl_usd": -733110255.027339,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 9542.16,
           "avg_cost_usd": 118529.1694962147,
           "cost_usd": 1131024300,
-          "value_usd": 517772019.19636744
+          "value_usd": 485528604.0937926
         },
         {
           "coin": "crypto-com-chain",
           "amount": 756079523,
           "avg_cost_usd": 0.15071073416704608,
           "cost_usd": 113949300,
-          "value_usd": 26510303.623164747
+          "value_usd": 26334740.87886839
         }
       ]
     },
@@ -600,9 +600,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 81.95,
-      "treasury_value_usd": 501213576.51903194,
-      "nav_per_share_usd": 0.8342575217946903,
+      "m_nav": 88.47,
+      "treasury_value_usd": 470001311.6542128,
+      "nav_per_share_usd": 0.7823054838699259,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -610,7 +610,7 @@
           "amount": 9237,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 501213576.51903194
+          "value_usd": 470001311.6542128
         }
       ]
     },
@@ -624,8 +624,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 457261752.66059136,
-      "nav_per_share_usd": 6.279342936838662,
+      "treasury_value_usd": 428827135.8360835,
+      "nav_per_share_usd": 5.888864815106887,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -633,7 +633,7 @@
           "amount": 8427,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 457261752.66059136
+          "value_usd": 428827135.8360835
         }
       ]
     },
@@ -647,8 +647,8 @@
         "ripple"
       ],
       "m_nav": null,
-      "treasury_value_usd": 413694937.3208105,
-      "nav_per_share_usd": 7.195946030976004,
+      "treasury_value_usd": 388719154.06433976,
+      "nav_per_share_usd": 6.761509028776131,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -656,7 +656,7 @@
           "amount": 473276430,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 413694937.3208105
+          "value_usd": 388719154.06433976
         }
       ]
     },
@@ -669,17 +669,17 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": null,
-      "treasury_value_usd": 406961332.0225982,
-      "nav_per_share_usd": 97.82724327466303,
-      "unrealized_pnl_usd": -434543427.9774018,
+      "m_nav": 0.01,
+      "treasury_value_usd": 381654624.2756172,
+      "nav_per_share_usd": 91.74390006625413,
+      "unrealized_pnl_usd": -459850135.7243828,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 7500,
           "avg_cost_usd": 112200.63466666666,
           "cost_usd": 841504760,
-          "value_usd": 406961332.0225982
+          "value_usd": 381654624.2756172
         }
       ]
     },
@@ -693,16 +693,62 @@
         "ethena"
       ],
       "m_nav": null,
-      "treasury_value_usd": 291240786.4124428,
-      "nav_per_share_usd": 10.711319838633424,
-      "unrealized_pnl_usd": 16240786.412442803,
+      "treasury_value_usd": 294220192.3665415,
+      "nav_per_share_usd": 10.820897108000791,
+      "unrealized_pnl_usd": 19220192.366541505,
       "holdings": [
         {
           "coin": "ethena",
           "amount": 3029000000,
           "avg_cost_usd": 0.09078903928689336,
           "cost_usd": 275000000,
-          "value_usd": 291240786.4124428
+          "value_usd": 294220192.3665415
+        }
+      ]
+    },
+    {
+      "id": "cypherpunk-technologies",
+      "name": "Cypherpunk Technologies",
+      "symbol": "CYPH.US",
+      "country": "US",
+      "website": "https://www.cypherpunk.com/",
+      "listed_under": [
+        "zcash"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 268355061.1920399,
+      "nav_per_share_usd": 2.490303091982553,
+      "unrealized_pnl_usd": 169353801.3330399,
+      "holdings": [
+        {
+          "coin": "zcash",
+          "amount": 294743.1,
+          "avg_cost_usd": 335.89000000000004,
+          "cost_usd": 99001259.859,
+          "value_usd": 268355061.1920399
+        }
+      ]
+    },
+    {
+      "id": "cea-industries",
+      "name": "BNB Standard Corporation (formerly CEA Industries)",
+      "symbol": "BNC.US",
+      "country": "US",
+      "website": "https://www.bnbstandard.com/",
+      "listed_under": [
+        "binancecoin"
+      ],
+      "m_nav": 0.53,
+      "treasury_value_usd": 256348710.74484715,
+      "nav_per_share_usd": 5.256278670183456,
+      "unrealized_pnl_usd": -182111608.91515288,
+      "holdings": [
+        {
+          "coin": "binancecoin",
+          "amount": 515054,
+          "avg_cost_usd": 851.2900000000001,
+          "cost_usd": 438460319.66,
+          "value_usd": 256348710.74484715
         }
       ]
     },
@@ -716,47 +762,24 @@
         "bitcoin",
         "ethereum"
       ],
-      "m_nav": 2.74,
-      "treasury_value_usd": 266359069.30210602,
-      "nav_per_share_usd": 2.0328098092200717,
-      "unrealized_pnl_usd": 21583069.302106023,
+      "m_nav": 2.88,
+      "treasury_value_usd": 249876930.9972888,
+      "nav_per_share_usd": 1.907020766216048,
+      "unrealized_pnl_usd": 5100930.997288793,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 4827,
           "avg_cost_usd": 48723.01636627305,
           "cost_usd": 235186000,
-          "value_usd": 261920313.2897442
+          "value_usd": 245632916.18378723
         },
         {
           "coin": "ethereum",
           "amount": 2741,
           "avg_cost_usd": 3498.723093761401,
           "cost_usd": 9590000,
-          "value_usd": 4438756.012361835
-        }
-      ]
-    },
-    {
-      "id": "cea-industries",
-      "name": "BNB Standard Corporation (formerly CEA Industries)",
-      "symbol": "BNC.US",
-      "country": "US",
-      "website": "https://www.bnbstandard.com/",
-      "listed_under": [
-        "binancecoin"
-      ],
-      "m_nav": 0.58,
-      "treasury_value_usd": 264171887.6185829,
-      "nav_per_share_usd": 5.416688284162045,
-      "unrealized_pnl_usd": -174288432.04141712,
-      "holdings": [
-        {
-          "coin": "binancecoin",
-          "amount": 515054,
-          "avg_cost_usd": 851.2900000000001,
-          "cost_usd": 438460319.66,
-          "value_usd": 264171887.6185829
+          "value_usd": 4244014.813501554
         }
       ]
     },
@@ -770,8 +793,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 249060335.1978301,
-      "nav_per_share_usd": 7.316696098643658,
+      "treasury_value_usd": 233572630.05667773,
+      "nav_per_share_usd": 6.861710636212624,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -779,7 +802,7 @@
           "amount": 4590,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 249060335.1978301
+          "value_usd": 233572630.05667773
         }
       ]
     },
@@ -793,8 +816,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 242386169.3526595,
-      "nav_per_share_usd": 13.209055550553652,
+      "treasury_value_usd": 227313494.2185576,
+      "nav_per_share_usd": 12.387656360684337,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -802,30 +825,7 @@
           "amount": 4467,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 242386169.3526595
-        }
-      ]
-    },
-    {
-      "id": "boyaa-interactive-international-limited",
-      "name": "Boyaa Interactive International Limited",
-      "symbol": "434.HK",
-      "country": "HK",
-      "website": "https://www.boyaa.com.hk/html/index.php",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 221983841.24059325,
-      "nav_per_share_usd": 0.29300929414017063,
-      "unrealized_pnl_usd": -56670532.759406745,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 4091,
-          "avg_cost_usd": 68114,
-          "cost_usd": 278654374,
-          "value_usd": 221983841.24059325
+          "value_usd": 227313494.2185576
         }
       ]
     },
@@ -840,23 +840,46 @@
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 217882521.91206688,
-      "nav_per_share_usd": 1.8535305989967408,
-      "unrealized_pnl_usd": -74374478.08793312,
+      "treasury_value_usd": 221403575.17619425,
+      "nav_per_share_usd": 1.883484263515051,
+      "unrealized_pnl_usd": -70853424.82380575,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 3854,
           "avg_cost_usd": 66793.98028022834,
           "cost_usd": 257424000,
-          "value_usd": 197804823.62472662
+          "value_usd": 199854123.56299177
         },
         {
           "coin": "solana",
           "amount": 318375,
           "avg_cost_usd": 109.40871613663133,
           "cost_usd": 34833000,
-          "value_usd": 20077698.287340242
+          "value_usd": 21549451.61320248
+        }
+      ]
+    },
+    {
+      "id": "boyaa-interactive-international-limited",
+      "name": "Boyaa Interactive International Limited",
+      "symbol": "434.HK",
+      "country": "HK",
+      "website": "https://www.boyaa.com.hk/html/index.php",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 208179875.72154,
+      "nav_per_share_usd": 0.2747886427158659,
+      "unrealized_pnl_usd": -70474498.27846,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 4091,
+          "avg_cost_usd": 68114,
+          "cost_usd": 278654374,
+          "value_usd": 208179875.72154
         }
       ]
     },
@@ -870,16 +893,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 214332968.1985684,
+      "treasury_value_usd": 201004768.7851584,
       "nav_per_share_usd": null,
-      "unrealized_pnl_usd": -193375701.19643152,
+      "unrealized_pnl_usd": -206703900.60984153,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 3950,
           "avg_cost_usd": 103217.38465696201,
           "cost_usd": 407708669.3949999,
-          "value_usd": 214332968.1985684
+          "value_usd": 201004768.7851584
         }
       ]
     },
@@ -894,46 +917,23 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 208498691.87273806,
-      "nav_per_share_usd": 0.5781512682603723,
-      "unrealized_pnl_usd": -242150194.12726194,
+      "treasury_value_usd": 199428602.58855808,
+      "nav_per_share_usd": 0.5530005894921611,
+      "unrealized_pnl_usd": -251220283.41144192,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 3.9999999999999996,
           "avg_cost_usd": 87102.50000000001,
           "cost_usd": 348410,
-          "value_usd": 217020.17775649542
+          "value_usd": 203693.26443680146
         },
         {
           "coin": "ethereum",
           "amount": 128636.75,
           "avg_cost_usd": 3500.558557332955,
           "cost_usd": 450300476,
-          "value_usd": 208281671.69498158
-        }
-      ]
-    },
-    {
-      "id": "cypherpunk-technologies",
-      "name": "Cypherpunk Technologies",
-      "symbol": "CYPH.US",
-      "country": "US",
-      "website": "https://www.cypherpunk.com/",
-      "listed_under": [
-        "zcash"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 208042879.94250658,
-      "nav_per_share_usd": 1.9306132140173216,
-      "unrealized_pnl_usd": 109041620.08350658,
-      "holdings": [
-        {
-          "coin": "zcash",
-          "amount": 294743.1,
-          "avg_cost_usd": 335.89000000000004,
-          "cost_usd": 99001259.859,
-          "value_usd": 208042879.94250658
+          "value_usd": 199224909.32412127
         }
       ]
     },
@@ -947,16 +947,16 @@
         "tron"
       ],
       "m_nav": null,
-      "treasury_value_usd": 197106267.30896303,
-      "nav_per_share_usd": 0.4154591136921422,
-      "unrealized_pnl_usd": -16924566.016036958,
+      "treasury_value_usd": 194176941.9672306,
+      "nav_per_share_usd": 0.40928470368069175,
+      "unrealized_pnl_usd": -19853891.3577694,
       "holdings": [
         {
           "coin": "tron",
           "amount": 691236729,
           "avg_cost_usd": 0.3096346365081535,
           "cost_usd": 214030833.325,
-          "value_usd": 197106267.30896303
+          "value_usd": 194176941.9672306
         }
       ]
     },
@@ -970,8 +970,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 195612746.92552888,
-      "nav_per_share_usd": 39.12254938510578,
+      "treasury_value_usd": 183448656.06848,
+      "nav_per_share_usd": 36.689731213696,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -979,7 +979,7 @@
           "amount": 3605,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 195612746.92552888
+          "value_usd": 183448656.06848
         }
       ]
     },
@@ -993,16 +993,16 @@
         "the-open-network"
       ],
       "m_nav": null,
-      "treasury_value_usd": 194658915.23962322,
-      "nav_per_share_usd": 3.5347542262506484,
-      "unrealized_pnl_usd": -536081084.7603768,
+      "treasury_value_usd": 180824897.25747356,
+      "nav_per_share_usd": 3.2835463456959064,
+      "unrealized_pnl_usd": -549915102.7425264,
       "holdings": [
         {
           "coin": "the-open-network",
           "amount": 219709826,
           "avg_cost_usd": 3.3259322685003627,
           "cost_usd": 730740000,
-          "value_usd": 194658915.23962322
+          "value_usd": 180824897.25747356
         }
       ]
     },
@@ -1015,17 +1015,17 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 0.95,
-      "treasury_value_usd": 192628363.82402983,
-      "nav_per_share_usd": 5.007235867533918,
-      "unrealized_pnl_usd": -168556916.48597017,
+      "m_nav": 0.93,
+      "treasury_value_usd": 180649855.49045882,
+      "nav_per_share_usd": 4.6958631528583,
+      "unrealized_pnl_usd": -180535424.8195412,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 3550,
           "avg_cost_usd": 101742.33248169014,
           "cost_usd": 361185280.31,
-          "value_usd": 192628363.82402983
+          "value_usd": 180649855.49045882
         }
       ]
     },
@@ -1038,9 +1038,9 @@
       "listed_under": [
         "solana"
       ],
-      "m_nav": 0.83,
-      "treasury_value_usd": 163973531.13681465,
-      "nav_per_share_usd": 5.026779158908456,
+      "m_nav": 0.77,
+      "treasury_value_usd": 176047123.9087735,
+      "nav_per_share_usd": 5.396907704036824,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1048,7 +1048,7 @@
           "amount": 2600948,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 163973531.13681465
+          "value_usd": 176047123.9087735
         }
       ]
     },
@@ -1061,9 +1061,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 0.59,
-      "treasury_value_usd": 158118042.8685135,
-      "nav_per_share_usd": 5.325632969636696,
+      "m_nav": 0.64,
+      "treasury_value_usd": 148285543.35188648,
+      "nav_per_share_usd": 4.9944608740952,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1071,7 +1071,7 @@
           "amount": 2914,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 158118042.8685135
+          "value_usd": 148285543.35188648
         }
       ]
     },
@@ -1085,16 +1085,39 @@
         "bitcoin"
       ],
       "m_nav": 0.17,
-      "treasury_value_usd": 157304120.2044683,
-      "nav_per_share_usd": 2.7674897995156282,
-      "unrealized_pnl_usd": -69409275.79553169,
+      "treasury_value_usd": 147522234.10333523,
+      "nav_per_share_usd": 2.5953946886582555,
+      "unrealized_pnl_usd": -79191161.89666477,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 2899,
           "avg_cost_usd": 78204,
           "cost_usd": 226713396,
-          "value_usd": 157304120.2044683
+          "value_usd": 147522234.10333523
+        }
+      ]
+    },
+    {
+      "id": "upexi",
+      "name": "Upexi",
+      "symbol": "UPXI.US",
+      "country": "US",
+      "website": "https://www.upexi.com/",
+      "listed_under": [
+        "solana"
+      ],
+      "m_nav": 1.6,
+      "treasury_value_usd": 147094949.17508626,
+      "nav_per_share_usd": 1.6681214467576124,
+      "unrealized_pnl_usd": -178246268.82491374,
+      "holdings": [
+        {
+          "coin": "solana",
+          "amount": 2173204,
+          "avg_cost_usd": 149.7057883199184,
+          "cost_usd": 325341218,
+          "value_usd": 147094949.17508626
         }
       ]
     },
@@ -1108,8 +1131,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 156381674.5185504,
-      "nav_per_share_usd": 3.4751483226344533,
+      "treasury_value_usd": 146657150.2883105,
+      "nav_per_share_usd": 3.259047784184678,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1117,53 +1140,7 @@
           "amount": 2882,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 156381674.5185504
-        }
-      ]
-    },
-    {
-      "id": "enlivex",
-      "name": "Enlivex",
-      "symbol": "ENLV.US",
-      "country": "US",
-      "website": "https://enlivex.com/",
-      "listed_under": [
-        "rain"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 151967758.69847372,
-      "nav_per_share_usd": 99.32533248266256,
-      "unrealized_pnl_usd": -70032241.30152628,
-      "holdings": [
-        {
-          "coin": "rain",
-          "amount": 78819756062,
-          "avg_cost_usd": 0.002816552741236267,
-          "cost_usd": 222000000,
-          "value_usd": 151967758.69847372
-        }
-      ]
-    },
-    {
-      "id": "the-smarter-web-company-plc",
-      "name": "The Smarter Web Company PLC",
-      "symbol": "SWC.L",
-      "country": "GB",
-      "website": "https://www.smarterwebcompany.co.uk/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 149056321.01766258,
-      "nav_per_share_usd": 0.39386001061609877,
-      "unrealized_pnl_usd": -172057841.65331483,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 2746.9990872999997,
-          "avg_cost_usd": 116896.34851193111,
-          "cost_usd": 321114162.6709774,
-          "value_usd": 149056321.01766258
+          "value_usd": 146657150.2883105
         }
       ]
     },
@@ -1180,9 +1157,9 @@
         "sui",
         "litecoin"
       ],
-      "m_nav": 1.28,
-      "treasury_value_usd": 140335982.6176354,
-      "nav_per_share_usd": 0.36139262107961323,
+      "m_nav": 1.26,
+      "treasury_value_usd": 142269923.00596476,
+      "nav_per_share_usd": 0.36637289608046136,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1190,81 +1167,58 @@
           "amount": 2596.9563,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 133249304.07418631
+          "value_usd": 134668506.81574723
         },
         {
           "coin": "coredaoorg",
           "amount": 7100000,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 49063.68305391051
+          "value_usd": 47262.86626976528
         },
         {
           "coin": "litecoin",
           "amount": 6233.43,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 242338.1258287745
+          "value_usd": 247096.81342404813
         },
         {
           "coin": "solana",
           "amount": 61000,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 3845669.117316338
+          "value_usd": 4128830.9333501416
         },
         {
           "coin": "sui",
           "amount": 4913918,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 2949607.617250079
+          "value_usd": 3178225.577173579
         }
       ]
     },
     {
-      "id": "upexi",
-      "name": "Upexi",
-      "symbol": "UPXI.US",
-      "country": "US",
-      "website": "https://www.upexi.com/",
-      "listed_under": [
-        "solana"
-      ],
-      "m_nav": 1.75,
-      "treasury_value_usd": 137006942.76112023,
-      "nav_per_share_usd": 1.5537190152088936,
-      "unrealized_pnl_usd": -188334275.23887977,
-      "holdings": [
-        {
-          "coin": "solana",
-          "amount": 2173204,
-          "avg_cost_usd": 149.7057883199184,
-          "cost_usd": 325341218,
-          "value_usd": 137006942.76112023
-        }
-      ]
-    },
-    {
-      "id": "riot-platforms",
-      "name": "Riot Platforms",
-      "symbol": "RIOT.US",
-      "country": "US",
-      "website": "https://www.riotplatforms.com/",
+      "id": "the-smarter-web-company-plc",
+      "name": "The Smarter Web Company PLC",
+      "symbol": "SWC.L",
+      "country": "GB",
+      "website": "https://www.smarterwebcompany.co.uk/",
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 63.13,
-      "treasury_value_usd": 131204333.44408567,
-      "nav_per_share_usd": 0.3496358083571009,
-      "unrealized_pnl_usd": null,
+      "m_nav": null,
+      "treasury_value_usd": 139787320.60652596,
+      "nav_per_share_usd": 0.3693680026596009,
+      "unrealized_pnl_usd": -181326842.06445146,
       "holdings": [
         {
           "coin": "bitcoin",
-          "amount": 2418,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 131204333.44408567
+          "amount": 2746.9990872999997,
+          "avg_cost_usd": 116896.34851193111,
+          "cost_usd": 321114162.6709774,
+          "value_usd": 139787320.60652596
         }
       ]
     },
@@ -1278,70 +1232,39 @@
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 130167514.80160716,
-      "nav_per_share_usd": 1.999501026130694,
-      "unrealized_pnl_usd": -324981485.19839287,
+      "treasury_value_usd": 139751924.88875252,
+      "nav_per_share_usd": 2.146726989792312,
+      "unrealized_pnl_usd": -315397075.1112475,
       "holdings": [
         {
           "coin": "solana",
           "amount": 2064717,
           "avg_cost_usd": 220.44134862065843,
           "cost_usd": 455149000,
-          "value_usd": 130167514.80160716
+          "value_usd": 139751924.88875252
         }
       ]
     },
     {
-      "id": "microcloud-hologram",
-      "name": "Microcloud Hologram",
-      "symbol": "HOLO.US",
-      "country": "KY",
-      "website": "https://www.mcholo.com",
+      "id": "enlivex",
+      "name": "Enlivex",
+      "symbol": "ENLV.US",
+      "country": "US",
+      "website": "https://enlivex.com/",
       "listed_under": [
-        "bitcoin"
+        "rain"
       ],
       "m_nav": null,
-      "treasury_value_usd": 127677335.23322314,
-      "nav_per_share_usd": 5.572995863519124,
-      "unrealized_pnl_usd": -69974664.76677686,
+      "treasury_value_usd": 137780591.5896406,
+      "nav_per_share_usd": 90.05267424159516,
+      "unrealized_pnl_usd": -84219408.41035941,
       "holdings": [
         {
-          "coin": "bitcoin",
-          "amount": 2353,
-          "avg_cost_usd": 84000,
-          "cost_usd": 197652000,
-          "value_usd": 127677335.23322314
-        }
-      ]
-    },
-    {
-      "id": "nano-labs",
-      "name": "Nano Labs",
-      "symbol": "NA.US",
-      "country": "CN",
-      "website": "https://nano.cn/",
-      "listed_under": [
-        "bitcoin",
-        "binancecoin"
-      ],
-      "m_nav": 0.44,
-      "treasury_value_usd": 121488592.74326113,
-      "nav_per_share_usd": 2.7604769993924365,
-      "unrealized_pnl_usd": 30204141.533261135,
-      "holdings": [
-        {
-          "coin": "binancecoin",
-          "amount": 128000,
-          "avg_cost_usd": 713.159775078125,
-          "cost_usd": 91284451.21,
-          "value_usd": 67241834.85252665
-        },
-        {
-          "coin": "bitcoin",
-          "amount": 1000,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 54246757.89073447
+          "coin": "rain",
+          "amount": 78819756062,
+          "avg_cost_usd": 0.002816552741236267,
+          "cost_usd": 222000000,
+          "value_usd": 137780591.5896406
         }
       ]
     },
@@ -1357,8 +1280,8 @@
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 119311768.32192008,
-      "nav_per_share_usd": 21.536420274714818,
+      "treasury_value_usd": 124745534.42149481,
+      "nav_per_share_usd": 22.517244480414227,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1366,21 +1289,44 @@
           "amount": 819.07,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 42026316.53372211
+          "value_usd": 42473927.604239665
         },
         {
           "coin": "ethereum",
           "amount": 19928.91,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 30004841.303474247
+          "value_usd": 31509661.06430533
         },
         {
           "coin": "solana",
           "amount": 749965,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 47280610.484723724
+          "value_usd": 50761945.75294982
+        }
+      ]
+    },
+    {
+      "id": "riot-platforms",
+      "name": "Riot Platforms",
+      "symbol": "RIOT.US",
+      "country": "US",
+      "website": "https://www.riotplatforms.com/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": 66.38,
+      "treasury_value_usd": 123045450.86645898,
+      "nav_per_share_usd": 0.32789386256584496,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 2418,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 123045450.86645898
         }
       ]
     },
@@ -1394,8 +1340,8 @@
         "hyperliquid"
       ],
       "m_nav": null,
-      "treasury_value_usd": 115504186.92192088,
-      "nav_per_share_usd": 7.598959665915848,
+      "treasury_value_usd": 119792884.7108368,
+      "nav_per_share_usd": 7.881110836239263,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1403,7 +1349,61 @@
           "amount": 1930000,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 115504186.92192088
+          "value_usd": 119792884.7108368
+        }
+      ]
+    },
+    {
+      "id": "microcloud-hologram",
+      "name": "Microcloud Hologram",
+      "symbol": "HOLO.US",
+      "country": "KY",
+      "website": "https://www.mcholo.com",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 119737777.4560703,
+      "nav_per_share_usd": 5.226441617462694,
+      "unrealized_pnl_usd": -77914222.5439297,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 2353,
+          "avg_cost_usd": 84000,
+          "cost_usd": 197652000,
+          "value_usd": 119737777.4560703
+        }
+      ]
+    },
+    {
+      "id": "nano-labs",
+      "name": "Nano Labs",
+      "symbol": "NA.US",
+      "country": "CN",
+      "website": "https://nano.cn/",
+      "listed_under": [
+        "bitcoin",
+        "binancecoin"
+      ],
+      "m_nav": 0.47,
+      "treasury_value_usd": 114578560.62522031,
+      "nav_per_share_usd": 2.603466499096122,
+      "unrealized_pnl_usd": 23294109.41522032,
+      "holdings": [
+        {
+          "coin": "binancecoin",
+          "amount": 128000,
+          "avg_cost_usd": 713.159775078125,
+          "cost_usd": 91284451.21,
+          "value_usd": 63684275.81484975
+        },
+        {
+          "coin": "bitcoin",
+          "amount": 1000,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 50894284.810370564
         }
       ]
     },
@@ -1416,17 +1416,17 @@
       "listed_under": [
         "ethereum"
       ],
-      "m_nav": 0.39,
-      "treasury_value_usd": 114614483.76356415,
-      "nav_per_share_usd": 2.1843812419204145,
-      "unrealized_pnl_usd": -100604404.23643585,
+      "m_nav": 0.4,
+      "treasury_value_usd": 109630674.40934703,
+      "nav_per_share_usd": 2.089397263376158,
+      "unrealized_pnl_usd": -105588213.59065297,
       "holdings": [
         {
           "coin": "ethereum",
           "amount": 70787,
           "avg_cost_usd": 3040.373062850523,
           "cost_usd": 215218888,
-          "value_usd": 114614483.76356415
+          "value_usd": 109630674.40934703
         }
       ]
     },
@@ -1439,9 +1439,9 @@
       "listed_under": [
         "ethereum"
       ],
-      "m_nav": 0.27,
-      "treasury_value_usd": 113019625.01115042,
-      "nav_per_share_usd": 8.562092803875032,
+      "m_nav": 0.28,
+      "treasury_value_usd": 108105165.28629892,
+      "nav_per_share_usd": 8.189785248962039,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1449,7 +1449,7 @@
           "amount": 69802,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 113019625.01115042
+          "value_usd": 108105165.28629892
         }
       ]
     },
@@ -1463,9 +1463,9 @@
         "bitcoin",
         "ethereum"
       ],
-      "m_nav": 12.16,
-      "treasury_value_usd": 105481359.81648655,
-      "nav_per_share_usd": 0.009702013667676887,
+      "m_nav": 12.48,
+      "treasury_value_usd": 99039240.31506032,
+      "nav_per_share_usd": 0.009109477398137097,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1473,14 +1473,14 @@
           "amount": 1826,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 99081518.96976858
+          "value_usd": 92920179.19030361
         },
         {
           "coin": "ethereum",
           "amount": 3952,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 6399840.846717975
+          "value_usd": 6119061.12475671
         }
       ]
     },
@@ -1493,9 +1493,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 1.7,
-      "treasury_value_usd": 99298565.01351397,
-      "nav_per_share_usd": 0.5956722556299578,
+      "m_nav": 1.75,
+      "treasury_value_usd": 93123728.32325059,
+      "nav_per_share_usd": 0.5586306438107415,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1503,7 +1503,7 @@
           "amount": 1830,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 99298565.01351397
+          "value_usd": 93123728.32325059
         }
       ]
     },
@@ -1517,16 +1517,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 93167014.27770682,
-      "nav_per_share_usd": 0.11924462028862656,
-      "unrealized_pnl_usd": -6807027.722293183,
+      "treasury_value_usd": 87373465.31749797,
+      "nav_per_share_usd": 0.11182944710485974,
+      "unrealized_pnl_usd": -12600576.682502031,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 1717,
           "avg_cost_usd": 58226,
           "cost_usd": 99974042,
-          "value_usd": 93167014.27770682
+          "value_usd": 87373465.31749797
         }
       ]
     },
@@ -1540,8 +1540,8 @@
         "avalanche-2"
       ],
       "m_nav": null,
-      "treasury_value_usd": 87144316.94231947,
-      "nav_per_share_usd": 8.723154849081029,
+      "treasury_value_usd": 83691693.43852061,
+      "nav_per_share_usd": 8.377546890742805,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1549,7 +1549,7 @@
           "amount": 13800000,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 87144316.94231947
+          "value_usd": 83691693.43852061
         }
       ]
     },
@@ -1564,8 +1564,8 @@
         "worldcoin-wld"
       ],
       "m_nav": null,
-      "treasury_value_usd": 84043970.28777245,
-      "nav_per_share_usd": 0.20038618604175495,
+      "treasury_value_usd": 79873891.07196935,
+      "nav_per_share_usd": 0.1904434588397257,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1573,60 +1573,14 @@
           "amount": 11068,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 17920707.280929096
+          "value_usd": 17143425.981678482
         },
         {
           "coin": "worldcoin-wld",
           "amount": 277222975,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 66123263.00684334
-        }
-      ]
-    },
-    {
-      "id": "cipher-mining",
-      "name": "Cipher Digital Inc (formerly Cipher Mining)",
-      "symbol": "CIFR.US",
-      "country": "US",
-      "website": "https://www.ciphermining.com/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": 35.23,
-      "treasury_value_usd": 81370136.83610171,
-      "nav_per_share_usd": 0.19605844598246322,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 1500,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 81370136.83610171
-        }
-      ]
-    },
-    {
-      "id": "anap-holdings",
-      "name": "Anap Holdings",
-      "symbol": "3189.T",
-      "country": "JP",
-      "website": "https://www.anap.co.jp/hd/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 77679816.69160767,
-      "nav_per_share_usd": 0.6553046793623053,
-      "unrealized_pnl_usd": -57063163.59839232,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 1431.9716,
-          "avg_cost_usd": 94096.12613127242,
-          "cost_usd": 134742980.29,
-          "value_usd": 77679816.69160767
+          "value_usd": 62730465.09029087
         }
       ]
     },
@@ -1643,17 +1597,63 @@
         "ripple",
         "dogecoin"
       ],
-      "m_nav": 1.78,
-      "treasury_value_usd": 77029905.50688592,
-      "nav_per_share_usd": 0.5168058068224483,
-      "unrealized_pnl_usd": -80641335.24311408,
+      "m_nav": 1.76,
+      "treasury_value_usd": 77850330.45272043,
+      "nav_per_share_usd": 0.522310167411744,
+      "unrealized_pnl_usd": -79820910.29727957,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 1501.2708680499998,
           "avg_cost_usd": 98103.68223643892,
           "cost_usd": 147280200.19,
-          "value_usd": 77029905.50688592
+          "value_usd": 77850330.45272043
+        }
+      ]
+    },
+    {
+      "id": "cipher-mining",
+      "name": "Cipher Digital Inc (formerly Cipher Mining)",
+      "symbol": "CIFR.US",
+      "country": "US",
+      "website": "https://www.ciphermining.com/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": 37.77,
+      "treasury_value_usd": 76330924.85512345,
+      "nav_per_share_usd": 0.18391664423083498,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 1500,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 76330924.85512345
+        }
+      ]
+    },
+    {
+      "id": "anap-holdings",
+      "name": "Anap Holdings",
+      "symbol": "3189.T",
+      "country": "JP",
+      "website": "https://www.anap.co.jp/hd/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 72869144.39618059,
+      "nav_per_share_usd": 0.6147219874825425,
+      "unrealized_pnl_usd": -61873835.89381941,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 1431.9716,
+          "avg_cost_usd": 94096.12613127242,
+          "cost_usd": 134742980.29,
+          "value_usd": 72869144.39618059
         }
       ]
     },
@@ -1667,8 +1667,8 @@
         "sui"
       ],
       "m_nav": null,
-      "treasury_value_usd": 66523778.76032108,
-      "nav_per_share_usd": 0.8661950359416808,
+      "treasury_value_usd": 68742003.95346446,
+      "nav_per_share_usd": 0.8950781764774018,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1676,7 +1676,7 @@
           "amount": 108368594,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 66523778.76032108
+          "value_usd": 68742003.95346446
         }
       ]
     },
@@ -1691,8 +1691,8 @@
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 64920474.03862211,
-      "nav_per_share_usd": 0.010732750195678183,
+      "treasury_value_usd": 67629250.15273118,
+      "nav_per_share_usd": 0.011180569127983835,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1700,14 +1700,14 @@
           "amount": 641,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 32889580.741714228
+          "value_usd": 33239878.88009282
         },
         {
           "coin": "solana",
           "amount": 508074,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 32030893.296907883
+          "value_usd": 34389371.27263836
         }
       ]
     },
@@ -1720,17 +1720,17 @@
       "listed_under": [
         "ethereum"
       ],
-      "m_nav": 0.42,
-      "treasury_value_usd": 64916418.23403418,
-      "nav_per_share_usd": 11.309480528577383,
-      "unrealized_pnl_usd": -92794581.76596582,
+      "m_nav": 0.4,
+      "treasury_value_usd": 62093641.89885078,
+      "nav_per_share_usd": 10.817707647883411,
+      "unrealized_pnl_usd": -95617358.10114922,
       "holdings": [
         {
           "coin": "ethereum",
           "amount": 40093,
           "avg_cost_usd": 3933.629311849949,
           "cost_usd": 157711000,
-          "value_usd": 64916418.23403418
+          "value_usd": 62093641.89885078
         }
       ]
     },
@@ -1744,8 +1744,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 60268148.016605996,
-      "nav_per_share_usd": 0.8791852372954923,
+      "treasury_value_usd": 56535771.676028095,
+      "nav_per_share_usd": 0.8247377341506651,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1753,7 +1753,7 @@
           "amount": 1111,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 60268148.016605996
+          "value_usd": 56535771.676028095
         }
       ]
     },
@@ -1767,8 +1767,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 59999447.55074583,
-      "nav_per_share_usd": 0.3528549020862493,
+      "treasury_value_usd": 56283711.69597151,
+      "nav_per_share_usd": 0.33100277402947254,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1776,7 +1776,7 @@
           "amount": 1106.0467,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 59999447.55074583
+          "value_usd": 56283711.69597151
         }
       ]
     },
@@ -1790,16 +1790,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 57016054.88105648,
-      "nav_per_share_usd": 0.05050450858871363,
-      "unrealized_pnl_usd": -24065311.97894352,
+      "treasury_value_usd": 53485079.045985006,
+      "nav_per_share_usd": 0.04737678956709894,
+      "unrealized_pnl_usd": -27596287.814014994,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 1051.0500000000002,
           "avg_cost_usd": 77143.20618429188,
           "cost_usd": 81081366.86,
-          "value_usd": 57016054.88105648
+          "value_usd": 53485079.045985006
         }
       ]
     },
@@ -1812,17 +1812,17 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 70.31,
-      "treasury_value_usd": 56199641.17480091,
-      "nav_per_share_usd": 6.946803606279469,
-      "unrealized_pnl_usd": -64178258.82519909,
+      "m_nav": 72.8,
+      "treasury_value_usd": 52719225.43327192,
+      "nav_per_share_usd": 6.516591524508272,
+      "unrealized_pnl_usd": -67658674.56672809,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 1036,
           "avg_cost_usd": 116194.88416988417,
           "cost_usd": 120377900,
-          "value_usd": 56199641.17480091
+          "value_usd": 52719225.43327192
         }
       ]
     },
@@ -1835,9 +1835,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 3.79,
-      "treasury_value_usd": 55640357.10094745,
-      "nav_per_share_usd": 0.6782101060573799,
+      "m_nav": 4.02,
+      "treasury_value_usd": 52194577.54310104,
+      "nav_per_share_usd": 0.6362088925292667,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1845,30 +1845,7 @@
           "amount": 1025.69,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 55640357.10094745
-        }
-      ]
-    },
-    {
-      "id": "usbc",
-      "name": "USBC",
-      "symbol": "USBC.US",
-      "country": "US",
-      "website": "https://www.usbc.xyz/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": 2.52,
-      "treasury_value_usd": 54246757.89073447,
-      "nav_per_share_usd": 0.13976080252160167,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 1000,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 54246757.89073447
+          "value_usd": 52194577.54310104
         }
       ]
     },
@@ -1882,8 +1859,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 54246757.89073447,
-      "nav_per_share_usd": 35.925005225651965,
+      "treasury_value_usd": 50894284.810370564,
+      "nav_per_share_usd": 33.70482437772885,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1891,7 +1868,30 @@
           "amount": 1000,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 54246757.89073447
+          "value_usd": 50894284.810370564
+        }
+      ]
+    },
+    {
+      "id": "usbc",
+      "name": "USBC",
+      "symbol": "USBC.US",
+      "country": "US",
+      "website": "https://www.usbc.xyz/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": 2.65,
+      "treasury_value_usd": 50887283.23674896,
+      "nav_per_share_usd": 0.13110548574418757,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 1000,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 50887283.23674896
         }
       ]
     },
@@ -1906,8 +1906,8 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 48325325.37380874,
-      "nav_per_share_usd": 0.1259915668312878,
+      "treasury_value_usd": 45419604.83752181,
+      "nav_per_share_usd": 0.11841590582313538,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1915,14 +1915,14 @@
           "amount": 802.8,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 43549297.23468163
+          "value_usd": 40852310.98246206
         },
         {
           "coin": "ethereum",
           "amount": 2949.79,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 4776028.139127112
+          "value_usd": 4567293.85505974
         }
       ]
     },
@@ -1935,9 +1935,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 104.88,
-      "treasury_value_usd": 46001250.69134283,
-      "nav_per_share_usd": 0.14315444915461142,
+      "m_nav": 108.16,
+      "treasury_value_usd": 43152416.18476312,
+      "nav_per_share_usd": 0.13428896553421024,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -1945,7 +1945,7 @@
           "amount": 848,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 46001250.69134283
+          "value_usd": 43152416.18476312
         }
       ]
     },
@@ -1959,16 +1959,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 45708318.19873287,
-      "nav_per_share_usd": 0.08575508564329537,
-      "unrealized_pnl_usd": -9291681.801267132,
+      "treasury_value_usd": 42877624.855284676,
+      "nav_per_share_usd": 0.08044431597021572,
+      "unrealized_pnl_usd": -12122375.144715324,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 842.6,
           "avg_cost_usd": 65274.15143603133,
           "cost_usd": 55000000,
-          "value_usd": 45708318.19873287
+          "value_usd": 42877624.855284676
         }
       ]
     },
@@ -1981,17 +1981,17 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 0.52,
-      "treasury_value_usd": 45187549.32298181,
-      "nav_per_share_usd": 3.484005344871381,
-      "unrealized_pnl_usd": -29157765.677018188,
+      "m_nav": 0.55,
+      "treasury_value_usd": 42389106.936211884,
+      "nav_per_share_usd": 3.2682426319361513,
+      "unrealized_pnl_usd": -31956208.063788116,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 833,
           "avg_cost_usd": 89250.07803121248,
           "cost_usd": 74345315,
-          "value_usd": 45187549.32298181
+          "value_usd": 42389106.936211884
         }
       ]
     },
@@ -2004,9 +2004,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 2.12,
-      "treasury_value_usd": 44862068.77563741,
-      "nav_per_share_usd": 0.8176065021986042,
+      "m_nav": 2.23,
+      "treasury_value_usd": 42083783.23679139,
+      "nav_per_share_usd": 0.7669725393984215,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2014,99 +2014,7 @@
           "amount": 827,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 44862068.77563741
-        }
-      ]
-    },
-    {
-      "id": "convano",
-      "name": "Convano",
-      "symbol": "6574.T",
-      "country": "JP",
-      "website": "https://www.convano.com",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": 6.34,
-      "treasury_value_usd": 41372917.308105364,
-      "nav_per_share_usd": 0.8125081953673481,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 762.68,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 41372917.308105364
-        }
-      ]
-    },
-    {
-      "id": "bitcoin-treasury-corp",
-      "name": "Bitcoin Treasury Corp",
-      "symbol": "BTCT.V",
-      "country": "CA",
-      "website": "https://btctcorp.com/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 41190105.73401359,
-      "nav_per_share_usd": 4.377269472264993,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 759.31,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 41190105.73401359
-        }
-      ]
-    },
-    {
-      "id": "aker-asa",
-      "name": "Aker ASA",
-      "symbol": "AKER.OL",
-      "country": "NO",
-      "website": "https://www.akerasa.com/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": 269.02,
-      "treasury_value_usd": 40902055.449613795,
-      "nav_per_share_usd": 0.5503505846288186,
-      "unrealized_pnl_usd": 240343.44961379468,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 754,
-          "avg_cost_usd": 53928,
-          "cost_usd": 40661712,
-          "value_usd": 40902055.449613795
-        }
-      ]
-    },
-    {
-      "id": "cimg",
-      "name": "CIMG",
-      "symbol": "CIMG",
-      "country": "CN",
-      "website": "http://www.ccmg.tech/#/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": 0.04,
-      "treasury_value_usd": 39600133.26023617,
-      "nav_per_share_usd": 0.02020105762395356,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 730,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 39600133.26023617
+          "value_usd": 42083783.23679139
         }
       ]
     },
@@ -2120,8 +2028,8 @@
         "dogecoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 38497746.96132633,
-      "nav_per_share_usd": 4.529146701332509,
+      "treasury_value_usd": 39146867.84185663,
+      "nav_per_share_usd": 4.605513863747839,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2129,7 +2037,76 @@
           "amount": 710000000,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 38497746.96132633
+          "value_usd": 39146867.84185663
+        }
+      ]
+    },
+    {
+      "id": "convano",
+      "name": "Convano",
+      "symbol": "6574.T",
+      "country": "JP",
+      "website": "https://www.convano.com",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": 6.76,
+      "treasury_value_usd": 38816053.13917342,
+      "nav_per_share_usd": 0.7622948377685275,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 762.68,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 38816053.13917342
+        }
+      ]
+    },
+    {
+      "id": "bitcoin-treasury-corp",
+      "name": "Bitcoin Treasury Corp",
+      "symbol": "BTCT.V",
+      "country": "CA",
+      "website": "https://btctcorp.com/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 38639223.03449585,
+      "nav_per_share_usd": 4.106187357544724,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 759.31,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 38639223.03449585
+        }
+      ]
+    },
+    {
+      "id": "aker-asa",
+      "name": "Aker ASA",
+      "symbol": "AKER.OL",
+      "country": "NO",
+      "website": "https://www.akerasa.com/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": 282.24,
+      "treasury_value_usd": 38374290.7470194,
+      "nav_per_share_usd": 0.5163386806649543,
+      "unrealized_pnl_usd": -2287421.2529805973,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 754,
+          "avg_cost_usd": 53928,
+          "cost_usd": 40661712,
+          "value_usd": 38374290.7470194
         }
       ]
     },
@@ -2145,8 +2122,8 @@
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 37120047.054378994,
-      "nav_per_share_usd": 1.2291406309397017,
+      "treasury_value_usd": 37682711.45110097,
+      "nav_per_share_usd": 1.2477719023543368,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2154,21 +2131,44 @@
           "amount": 656,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 33659227.71694935
+          "value_usd": 34017723.15965817
         },
         {
           "coin": "ethereum",
           "amount": 1433,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 2157515.769195535
+          "value_usd": 2265720.7195551363
         },
         {
           "coin": "solana",
           "amount": 20673,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1303303.568234109
+          "value_usd": 1399267.5718876636
+        }
+      ]
+    },
+    {
+      "id": "cimg",
+      "name": "CIMG",
+      "symbol": "CIMG",
+      "country": "CN",
+      "website": "http://www.ccmg.tech/#/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": 0.03,
+      "treasury_value_usd": 37152827.91157051,
+      "nav_per_share_usd": 0.01895262353291359,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 730,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 37152827.91157051
         }
       ]
     },
@@ -2182,16 +2182,16 @@
         "litecoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 36780381.07186307,
-      "nav_per_share_usd": 1.2094831000283812,
-      "unrealized_pnl_usd": -63220392.76813693,
+      "treasury_value_usd": 36561574.639239974,
+      "nav_per_share_usd": 1.2022878868543234,
+      "unrealized_pnl_usd": -63439199.20076003,
       "holdings": [
         {
           "coin": "litecoin",
           "amount": 929548,
           "avg_cost_usd": 107.58,
           "cost_usd": 100000773.84,
-          "value_usd": 36780381.07186307
+          "value_usd": 36561574.639239974
         }
       ]
     },
@@ -2204,9 +2204,9 @@
       "listed_under": [
         "solana"
       ],
-      "m_nav": 2.23,
-      "treasury_value_usd": 33604843.709742635,
-      "nav_per_share_usd": 0.8509709726447869,
+      "m_nav": 2.09,
+      "treasury_value_usd": 36079213.78217966,
+      "nav_per_share_usd": 0.9136291157806954,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2214,7 +2214,7 @@
           "amount": 533040,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 33604843.709742635
+          "value_usd": 36079213.78217966
         }
       ]
     },
@@ -2230,9 +2230,9 @@
         "solana",
         "binancecoin"
       ],
-      "m_nav": 2.2,
-      "treasury_value_usd": 33212919.963783894,
-      "nav_per_share_usd": 0.0030750368919937464,
+      "m_nav": 2.16,
+      "treasury_value_usd": 33664139.47714353,
+      "nav_per_share_usd": 0.0031168133046512703,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2240,28 +2240,28 @@
           "amount": 43022.4,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 21660696.28103607
+          "value_usd": 21844593.529716164
         },
         {
           "coin": "bitcoin",
           "amount": 164.7,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 8450723.788081642
+          "value_usd": 8540730.189627592
         },
         {
           "coin": "ethereum",
           "amount": 1444.2,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 2174378.418612835
+          "value_usd": 2283429.0740973675
         },
         {
           "coin": "solana",
           "amount": 14706,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 927121.4760533452
+          "value_usd": 995386.6837024128
         }
       ]
     },
@@ -2275,16 +2275,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 32802472.028948233,
-      "nav_per_share_usd": 0.3141397436214157,
-      "unrealized_pnl_usd": -29675912.841051765,
+      "treasury_value_usd": 30775265.081982978,
+      "nav_per_share_usd": 0.2947257717102373,
+      "unrealized_pnl_usd": -31703119.78801702,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 604.69,
           "avg_cost_usd": 103322.99999999999,
           "cost_usd": 62478384.87,
-          "value_usd": 32802472.028948233
+          "value_usd": 30775265.081982978
         }
       ]
     },
@@ -2298,16 +2298,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 30942350.700874943,
-      "nav_per_share_usd": 0.6103027751651863,
-      "unrealized_pnl_usd": 8942350.700874943,
+      "treasury_value_usd": 29030100.055835366,
+      "nav_per_share_usd": 0.5725857999178573,
+      "unrealized_pnl_usd": 7030100.055835366,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 570.4,
           "avg_cost_usd": 38569.42496493689,
           "cost_usd": 22000000,
-          "value_usd": 30942350.700874943
+          "value_usd": 29030100.055835366
         }
       ]
     },
@@ -2322,16 +2322,16 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 29901257.77278755,
-      "nav_per_share_usd": 2.0924603060033276,
-      "unrealized_pnl_usd": -26882947.56471245,
+      "treasury_value_usd": 28053347.1206117,
+      "nav_per_share_usd": 1.9631453548363682,
+      "unrealized_pnl_usd": -28730858.216888297,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 551.2082,
           "avg_cost_usd": 103017.70789603637,
           "cost_usd": 56784205.3375,
-          "value_usd": 29901257.77278755
+          "value_usd": 28053347.1206117
         }
       ]
     },
@@ -2344,17 +2344,17 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 113.87,
-      "treasury_value_usd": 29368652.254464734,
-      "nav_per_share_usd": 0.228265601231655,
-      "unrealized_pnl_usd": 4872652.254464734,
+      "m_nav": 121.28,
+      "treasury_value_usd": 27553656.85348652,
+      "nav_per_share_usd": 0.21415868843064292,
+      "unrealized_pnl_usd": 3057656.8534865193,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 541.39,
           "avg_cost_usd": 45246.49513289865,
           "cost_usd": 24496000,
-          "value_usd": 29368652.254464734
+          "value_usd": 27553656.85348652
         }
       ]
     },
@@ -2367,9 +2367,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 9.72,
-      "treasury_value_usd": 29293249.260996614,
-      "nav_per_share_usd": 0.3177486632063848,
+      "m_nav": 10.36,
+      "treasury_value_usd": 27482913.7976001,
+      "nav_per_share_usd": 0.298111658505262,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2377,7 +2377,7 @@
           "amount": 540,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 29293249.260996614
+          "value_usd": 27482913.7976001
         }
       ]
     },
@@ -2391,8 +2391,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 28588041.40841707,
-      "nav_per_share_usd": 0.12541915156803135,
+      "treasury_value_usd": 26821288.095065285,
+      "nav_per_share_usd": 0.11766819380128668,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2400,7 +2400,7 @@
           "amount": 527,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 28588041.40841707
+          "value_usd": 26821288.095065285
         }
       ]
     },
@@ -2414,16 +2414,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 27667696.338718656,
-      "nav_per_share_usd": 1.6142179894234923,
-      "unrealized_pnl_usd": -26701938.721281346,
+      "treasury_value_usd": 25957820.74840102,
+      "nav_per_share_usd": 1.5144586200934085,
+      "unrealized_pnl_usd": -28411814.311598983,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 510.0341,
           "avg_cost_usd": 106600,
           "cost_usd": 54369635.06,
-          "value_usd": 27667696.338718656
+          "value_usd": 25957820.74840102
         }
       ]
     },
@@ -2437,8 +2437,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 27123378.945367236,
-      "nav_per_share_usd": 18.451278194127372,
+      "treasury_value_usd": 25447142.405185282,
+      "nav_per_share_usd": 17.310981228017198,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2446,7 +2446,7 @@
           "amount": 500,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 27123378.945367236
+          "value_usd": 25447142.405185282
         }
       ]
     },
@@ -2460,9 +2460,9 @@
         "bitcoin",
         "solana"
       ],
-      "m_nav": 1.72,
-      "treasury_value_usd": 23496299.51212725,
-      "nav_per_share_usd": 0.1831641683202935,
+      "m_nav": 1.62,
+      "treasury_value_usd": 23878818.77604407,
+      "nav_per_share_usd": 0.1861460771440916,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2470,14 +2470,14 @@
           "amount": 417,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 21396185.9115364
+          "value_usd": 21624070.971916858
         },
         {
           "coin": "solana",
           "amount": 33312,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 2100113.6005908498
+          "value_usd": 2254747.8041272117
         }
       ]
     },
@@ -2491,8 +2491,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 23168790.295132693,
-      "nav_per_share_usd": 0.6292447119807901,
+      "treasury_value_usd": 21736949.04250927,
+      "nav_per_share_usd": 0.5903571168525059,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2500,7 +2500,7 @@
           "amount": 427.1,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 23168790.295132693
+          "value_usd": 21736949.04250927
         }
       ]
     },
@@ -2513,17 +2513,17 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 756.13,
-      "treasury_value_usd": 22241170.735201135,
-      "nav_per_share_usd": 0.14330651246907947,
-      "unrealized_pnl_usd": -15958104.264798865,
+      "m_nav": 799.99,
+      "treasury_value_usd": 20866656.77225193,
+      "nav_per_share_usd": 0.13445010806863358,
+      "unrealized_pnl_usd": -17332618.22774807,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 410,
           "avg_cost_usd": 93168.96341463414,
           "cost_usd": 38199275,
-          "value_usd": 22241170.735201135
+          "value_usd": 20866656.77225193
         }
       ]
     },
@@ -2536,9 +2536,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 2.79,
-      "treasury_value_usd": 21590209.64051232,
-      "nav_per_share_usd": 0.10396402773877941,
+      "m_nav": 2.97,
+      "treasury_value_usd": 20255925.354527485,
+      "nav_per_share_usd": 0.09753900589650641,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2546,7 +2546,30 @@
           "amount": 398,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 21590209.64051232
+          "value_usd": 20255925.354527485
+        }
+      ]
+    },
+    {
+      "id": "parataxis-ethereum-inc",
+      "name": "Parataxis Ethereum, Inc.",
+      "symbol": "290560.KQ",
+      "country": "KR",
+      "website": "https://parataxiseth.co.kr",
+      "listed_under": [
+        "ethereum"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 18165174.11597089,
+      "nav_per_share_usd": 0.8123959801418109,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "ethereum",
+          "amount": 11729,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 18165174.11597089
         }
       ]
     },
@@ -2559,9 +2582,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 0.34,
-      "treasury_value_usd": 19328119.836468693,
-      "nav_per_share_usd": 7.609495998609722,
+      "m_nav": 0.36,
+      "treasury_value_usd": 18133633.67793503,
+      "nav_per_share_usd": 7.139225857454736,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2569,7 +2592,7 @@
           "amount": 356.3,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 19328119.836468693
+          "value_usd": 18133633.67793503
         }
       ]
     },
@@ -2584,23 +2607,23 @@
         "litecoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 19288572.41248538,
-      "nav_per_share_usd": 9.05566779928891,
-      "unrealized_pnl_usd": 1214656.4124853797,
+      "treasury_value_usd": 18109796.729340527,
+      "nav_per_share_usd": 8.50225198560588,
+      "unrealized_pnl_usd": 35880.72934052721,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 346,
           "avg_cost_usd": 48667.07803468208,
           "cost_usd": 16838809,
-          "value_usd": 18769378.23019413
+          "value_usd": 17609422.544388216
         },
         {
           "coin": "litecoin",
           "amount": 12730,
           "avg_cost_usd": 97.02333071484682,
           "cost_usd": 1235107,
-          "value_usd": 519194.1822912512
+          "value_usd": 500374.1849523101
         }
       ]
     },
@@ -2614,8 +2637,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 19094858.777538534,
-      "nav_per_share_usd": 0.038189717555077066,
+      "treasury_value_usd": 17914788.25325044,
+      "nav_per_share_usd": 0.03582957650650088,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2623,53 +2646,7 @@
           "amount": 352,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 19094858.777538534
-        }
-      ]
-    },
-    {
-      "id": "parataxis-ethereum-inc",
-      "name": "Parataxis Ethereum, Inc.",
-      "symbol": "290560.KQ",
-      "country": "KR",
-      "website": "https://parataxiseth.co.kr",
-      "listed_under": [
-        "ethereum"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 18990962.74828491,
-      "nav_per_share_usd": 0.8493274932148887,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "ethereum",
-          "amount": 11729,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 18990962.74828491
-        }
-      ]
-    },
-    {
-      "id": "angel-studios-inc",
-      "name": "Angel Studios Inc",
-      "symbol": "ANGX.US",
-      "country": "US",
-      "website": "https://ir.angel.com/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 16442192.31668162,
-      "nav_per_share_usd": 0.08803915354830595,
-      "unrealized_pnl_usd": -2376835.6833183803,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 303.1,
-          "avg_cost_usd": 62088.51204223028,
-          "cost_usd": 18819028,
-          "value_usd": 16442192.31668162
+          "value_usd": 17914788.25325044
         }
       ]
     },
@@ -2685,9 +2662,9 @@
         "hyperliquid",
         "sui"
       ],
-      "m_nav": 81.22,
-      "treasury_value_usd": 16442000.612433601,
-      "nav_per_share_usd": 0.010963672658456205,
+      "m_nav": 78.05,
+      "treasury_value_usd": 17613651.61149196,
+      "nav_per_share_usd": 0.01174493999486021,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2695,90 +2672,21 @@
           "amount": 88.49,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 4540404.055903731
+          "value_usd": 4588762.686582548
         },
         {
           "coin": "hyperliquid",
           "amount": 194727,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 11219463.116376381
+          "value_usd": 12292529.077387305
         },
         {
           "coin": "solana",
           "amount": 10820,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 682133.4401534881
-        }
-      ]
-    },
-    {
-      "id": "pop-culture-group-co-ltd",
-      "name": "POP Culture Group Co. Ltd. ",
-      "symbol": "CPOP.US",
-      "country": "CN",
-      "website": "https://www.cpop.cn",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": 0.56,
-      "treasury_value_usd": 16274027.367220342,
-      "nav_per_share_usd": 9.516975068549907,
-      "unrealized_pnl_usd": -16725972.632779658,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 300,
-          "avg_cost_usd": 110000,
-          "cost_usd": 33000000,
-          "value_usd": 16274027.367220342
-        }
-      ]
-    },
-    {
-      "id": "bitplanet-co",
-      "name": "Bitplanet Co",
-      "symbol": "049470.KQ",
-      "country": "KR",
-      "website": "https://www.bit-planet.kr/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 16274027.367220342,
-      "nav_per_share_usd": 0.6913350623288166,
-      "unrealized_pnl_usd": -15344390.132779658,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 300,
-          "avg_cost_usd": 105394.725,
-          "cost_usd": 31618417.5,
-          "value_usd": 16274027.367220342
-        }
-      ]
-    },
-    {
-      "id": "s-science-company",
-      "name": "S-Science Company",
-      "symbol": "5721.T",
-      "country": "JP",
-      "website": "https://s-science.jp/en/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 16070093.288185235,
-      "nav_per_share_usd": 0.09042366243633376,
-      "unrealized_pnl_usd": -17929906.711814765,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 296.2406218,
-          "avg_cost_usd": 114771.56574075218,
-          "cost_usd": 34000000,
-          "value_usd": 16070093.288185235
+          "value_usd": 732359.8475221071
         }
       ]
     },
@@ -2793,8 +2701,8 @@
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 15859525.36034703,
-      "nav_per_share_usd": 0.011588899869454392,
+      "treasury_value_usd": 16109531.160073608,
+      "nav_per_share_usd": 0.011771584540904786,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2802,14 +2710,106 @@
           "amount": 284,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 14571982.731118316
+          "value_usd": 14727185.02643738
         },
         {
           "coin": "solana",
           "amount": 20423,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1287542.6292287142
+          "value_usd": 1382346.1336362285
+        }
+      ]
+    },
+    {
+      "id": "angel-studios-inc",
+      "name": "Angel Studios Inc",
+      "symbol": "ANGX.US",
+      "country": "US",
+      "website": "https://ir.angel.com/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 15426057.726023318,
+      "nav_per_share_usd": 0.08259829581293274,
+      "unrealized_pnl_usd": -3392970.2739766818,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 303.1,
+          "avg_cost_usd": 62088.51204223028,
+          "cost_usd": 18819028,
+          "value_usd": 15426057.726023318
+        }
+      ]
+    },
+    {
+      "id": "pop-culture-group-co-ltd",
+      "name": "POP Culture Group Co. Ltd. ",
+      "symbol": "CPOP.US",
+      "country": "CN",
+      "website": "https://www.cpop.cn",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": 0.61,
+      "treasury_value_usd": 15268285.443111168,
+      "nav_per_share_usd": 8.928821896556238,
+      "unrealized_pnl_usd": -17731714.556888834,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 300,
+          "avg_cost_usd": 110000,
+          "cost_usd": 33000000,
+          "value_usd": 15268285.443111168
+        }
+      ]
+    },
+    {
+      "id": "bitplanet-co",
+      "name": "Bitplanet Co",
+      "symbol": "049470.KQ",
+      "country": "KR",
+      "website": "https://www.bit-planet.kr/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 15268285.443111168,
+      "nav_per_share_usd": 0.6486102567167021,
+      "unrealized_pnl_usd": -16350132.056888832,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 300,
+          "avg_cost_usd": 105394.725,
+          "cost_usd": 31618417.5,
+          "value_usd": 15268285.443111168
+        }
+      ]
+    },
+    {
+      "id": "s-science-company",
+      "name": "S-Science Company",
+      "symbol": "5721.T",
+      "country": "JP",
+      "website": "https://s-science.jp/en/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 15076954.57829047,
+      "nav_per_share_usd": 0.08483544102121579,
+      "unrealized_pnl_usd": -18923045.42170953,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 296.2406218,
+          "avg_cost_usd": 114771.56574075218,
+          "cost_usd": 34000000,
+          "value_usd": 15076954.57829047
         }
       ]
     },
@@ -2822,9 +2822,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 141.8,
-      "treasury_value_usd": 15460325.998859325,
-      "nav_per_share_usd": 0.0033741877892026796,
+      "m_nav": 153.38,
+      "treasury_value_usd": 14504871.17095561,
+      "nav_per_share_usd": 0.0031656615256759383,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2832,30 +2832,7 @@
           "amount": 285,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 15460325.998859325
-        }
-      ]
-    },
-    {
-      "id": "lqwd-technologies-corp",
-      "name": "LQWD Technologies Corp.",
-      "symbol": "LQWD.V",
-      "country": "CA",
-      "website": "https://lqwdtech.com/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 14481358.402933428,
-      "nav_per_share_usd": 0.44792324166202996,
-      "unrealized_pnl_usd": -6179154.597066572,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 267,
-          "avg_cost_usd": 77380.19850187266,
-          "cost_usd": 20660513,
-          "value_usd": 14481358.402933428
+          "value_usd": 14504871.17095561
         }
       ]
     },
@@ -2869,8 +2846,8 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 14274390.620588265,
-      "nav_per_share_usd": 0.1166398972102326,
+      "treasury_value_usd": 13655262.328738479,
+      "nav_per_share_usd": 0.11158083288722405,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2878,7 +2855,30 @@
           "amount": 8816,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 14274390.620588265
+          "value_usd": 13655262.328738479
+        }
+      ]
+    },
+    {
+      "id": "lqwd-technologies-corp",
+      "name": "LQWD Technologies Corp.",
+      "symbol": "LQWD.V",
+      "country": "CA",
+      "website": "https://lqwdtech.com/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 13588774.04436894,
+      "nav_per_share_usd": 0.4203146936086897,
+      "unrealized_pnl_usd": -7071738.9556310605,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 267,
+          "avg_cost_usd": 77380.19850187266,
+          "cost_usd": 20660513,
+          "value_usd": 13588774.04436894
         }
       ]
     },
@@ -2892,8 +2892,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 13398949.199011415,
-      "nav_per_share_usd": 0.032562820061756134,
+      "treasury_value_usd": 12570888.348161528,
+      "nav_per_share_usd": 0.030550423709928862,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2901,7 +2901,7 @@
           "amount": 247,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 13398949.199011415
+          "value_usd": 12570888.348161528
         }
       ]
     },
@@ -2914,9 +2914,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 376.27,
-      "treasury_value_usd": 12802234.862213336,
-      "nav_per_share_usd": 0.19199512390841836,
+      "m_nav": 401.05,
+      "treasury_value_usd": 12011051.215247452,
+      "nav_per_share_usd": 0.18012974228025574,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2924,7 +2924,7 @@
           "amount": 236,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 12802234.862213336
+          "value_usd": 12011051.215247452
         }
       ]
     },
@@ -2940,8 +2940,8 @@
         "bittensor"
       ],
       "m_nav": null,
-      "treasury_value_usd": 12100315.784753527,
-      "nav_per_share_usd": 0.06813624519822922,
+      "treasury_value_usd": 11546148.257940348,
+      "nav_per_share_usd": 0.06501575684408102,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -2949,21 +2949,21 @@
           "amount": 21,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1139529.849644456
+          "value_usd": 1069040.3281128197
         },
         {
           "coin": "bittensor",
           "amount": 5027,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 889007.2330494673
+          "value_usd": 846868.1931146852
         },
         {
           "coin": "ethereum",
           "amount": 6219,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 10071778.702059604
+          "value_usd": 9630239.736712843
         }
       ]
     },
@@ -2976,17 +2976,17 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 22.19,
-      "treasury_value_usd": 12097027.009633787,
-      "nav_per_share_usd": 0.3563189104457669,
-      "unrealized_pnl_usd": -8855829.990366213,
+      "m_nav": 24.42,
+      "treasury_value_usd": 11349425.512712635,
+      "nav_per_share_usd": 0.33429824779713213,
+      "unrealized_pnl_usd": -9603431.487287365,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 223,
           "avg_cost_usd": 93959,
           "cost_usd": 20952857,
-          "value_usd": 12097027.009633787
+          "value_usd": 11349425.512712635
         }
       ]
     },
@@ -3000,16 +3000,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 11554559.430726442,
-      "nav_per_share_usd": 0.04654779611943134,
-      "unrealized_pnl_usd": -9649067.209273558,
+      "treasury_value_usd": 10840482.66460893,
+      "nav_per_share_usd": 0.04367112220363747,
+      "unrealized_pnl_usd": -10363143.975391071,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 213,
           "avg_cost_usd": 99547.54291079812,
           "cost_usd": 21203626.64,
-          "value_usd": 11554559.430726442
+          "value_usd": 10840482.66460893
         }
       ]
     },
@@ -3023,8 +3023,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 11433222.289656805,
-      "nav_per_share_usd": 0.02858162664280987,
+      "treasury_value_usd": 10728515.238026114,
+      "nav_per_share_usd": 0.0268199470977104,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -3032,7 +3032,7 @@
           "amount": 210.8,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 11433222.289656805
+          "value_usd": 10728515.238026114
         }
       ]
     },
@@ -3046,8 +3046,8 @@
         "the-open-network"
       ],
       "m_nav": null,
-      "treasury_value_usd": 11416444.618023735,
-      "nav_per_share_usd": 7.365448140660474,
+      "treasury_value_usd": 10596938.087968538,
+      "nav_per_share_usd": 6.836734250302282,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -3055,7 +3055,7 @@
           "amount": 12878195.48,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 11416444.618023735
+          "value_usd": 10596938.087968538
         }
       ]
     },
@@ -3069,8 +3069,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 10847459.477852754,
-      "nav_per_share_usd": 0.10225734801897393,
+      "treasury_value_usd": 10178856.962074112,
+      "nav_per_share_usd": 0.09595453395620392,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -3078,7 +3078,7 @@
           "amount": 200,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 10847459.477852754
+          "value_usd": 10178856.962074112
         }
       ]
     },
@@ -3092,16 +3092,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 9871188.124846008,
-      "nav_per_share_usd": 0.02655044010018023,
-      "unrealized_pnl_usd": -9271939.875153992,
+      "treasury_value_usd": 9262759.835487442,
+      "nav_per_share_usd": 0.02491395636108406,
+      "unrealized_pnl_usd": -9880368.164512558,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 182,
           "avg_cost_usd": 105182.02197802198,
           "cost_usd": 19143128,
-          "value_usd": 9871188.124846008
+          "value_usd": 9262759.835487442
         }
       ]
     },
@@ -3116,23 +3116,46 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 9611308.963303221,
-      "nav_per_share_usd": 0.18035858441176997,
-      "unrealized_pnl_usd": -12147432.116696784,
+      "treasury_value_usd": 9186358.870082546,
+      "nav_per_share_usd": 0.1723842910505263,
+      "unrealized_pnl_usd": -12572382.20991746,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 5.07,
           "avg_cost_usd": 90405.99999999999,
           "cost_usd": 458358.42,
-          "value_usd": 275115.06369987584
+          "value_usd": 258181.2126736459
         },
         {
           "coin": "ethereum",
           "amount": 5764.8,
           "avg_cost_usd": 3694.9040140160982,
           "cost_usd": 21300382.660000004,
-          "value_usd": 9336193.899603346
+          "value_usd": 8928177.6574089
+        }
+      ]
+    },
+    {
+      "id": "tao-synergies",
+      "name": "TAO Synergies",
+      "symbol": "TAOX.US",
+      "country": "US",
+      "website": "https://www.taosynergies.com/",
+      "listed_under": [
+        "bittensor"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 9109010.350649772,
+      "nav_per_share_usd": 1.217782132439809,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bittensor",
+          "amount": 54058,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 9109010.350649772
         }
       ]
     },
@@ -3146,8 +3169,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 9491527.043121161,
-      "nav_per_share_usd": 0.05845976252230328,
+      "treasury_value_usd": 8906499.841814848,
+      "nav_per_share_usd": 0.054856490772449175,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -3155,7 +3178,7 @@
           "amount": 175,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 9491527.043121161
+          "value_usd": 8906499.841814848
         }
       ]
     },
@@ -3171,53 +3194,30 @@
         "sui"
       ],
       "m_nav": null,
-      "treasury_value_usd": 9238967.564217273,
-      "nav_per_share_usd": 0.036215622924296476,
-      "unrealized_pnl_usd": -5780032.435782727,
+      "treasury_value_usd": 8814299.008663446,
+      "nav_per_share_usd": 0.03455097412356805,
+      "unrealized_pnl_usd": -6204700.991336554,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 74,
           "avg_cost_usd": 30108.108108108107,
           "cost_usd": 2228000,
-          "value_usd": 4013560.006805519
+          "value_usd": 3767094.4895404126
         },
         {
           "coin": "ethereum",
           "amount": 1744,
           "avg_cost_usd": 2591.743119266055,
           "cost_usd": 4520000,
-          "value_usd": 2823578.715639344
+          "value_usd": 2700617.1572322235
         },
         {
           "coin": "sui",
           "amount": 3701242,
           "avg_cost_usd": 2.234655285982381,
           "cost_usd": 8271000,
-          "value_usd": 2401828.841772409
-        }
-      ]
-    },
-    {
-      "id": "tao-synergies",
-      "name": "TAO Synergies",
-      "symbol": "TAOX.US",
-      "country": "US",
-      "website": "https://www.taosynergies.com/",
-      "listed_under": [
-        "bittensor"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 9148449.14863146,
-      "nav_per_share_usd": 1.223054699014901,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bittensor",
-          "amount": 54058,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 9148449.14863146
+          "value_usd": 2346587.3618908105
         }
       ]
     },
@@ -3231,16 +3231,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 9075526.972145509,
+      "treasury_value_usd": 8516140.677319307,
       "nav_per_share_usd": null,
-      "unrealized_pnl_usd": -11394277.027854491,
+      "unrealized_pnl_usd": -11953663.322680693,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 167.33,
           "avg_cost_usd": 122331.94286738778,
           "cost_usd": 20469804,
-          "value_usd": 9075526.972145509
+          "value_usd": 8516140.677319307
         }
       ]
     },
@@ -3253,9 +3253,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 49.13,
-      "treasury_value_usd": 9003391.366617786,
-      "nav_per_share_usd": 0.03259500168929761,
+      "m_nav": 51.54,
+      "treasury_value_usd": 8448451.278521514,
+      "nav_per_share_usd": 0.030585950613719187,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -3263,7 +3263,7 @@
           "amount": 166,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 9003391.366617786
+          "value_usd": 8448451.278521514
         }
       ]
     },
@@ -3278,23 +3278,23 @@
         "litecoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 8715461.21691617,
-      "nav_per_share_usd": 0.19798866917119878,
-      "unrealized_pnl_usd": 4718162.21691617,
+      "treasury_value_usd": 8180453.672902548,
+      "nav_per_share_usd": 0.1858349312335881,
+      "unrealized_pnl_usd": 4183154.6729025478,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 159.1,
           "avg_cost_usd": 25124.443746071654,
           "cost_usd": 3997299,
-          "value_usd": 8629154.014631866
+          "value_usd": 8097280.713329956
         },
         {
           "coin": "litecoin",
           "amount": 2116,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 86307.20228430399
+          "value_usd": 83172.95957259137
         }
       ]
     },
@@ -3308,16 +3308,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 8580937.057252811,
-      "nav_per_share_usd": 0.061907056181031754,
-      "unrealized_pnl_usd": -9119402.232747188,
+      "treasury_value_usd": 8052035.694133538,
+      "nav_per_share_usd": 0.05809130433686991,
+      "unrealized_pnl_usd": -9648303.59586646,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 158.211,
           "avg_cost_usd": 111878.05708831875,
           "cost_usd": 17700339.29,
-          "value_usd": 8580937.057252811
+          "value_usd": 8052035.694133538
         }
       ]
     },
@@ -3330,9 +3330,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 14.65,
-      "treasury_value_usd": 8352543.797946622,
-      "nav_per_share_usd": 0.05170573107556408,
+      "m_nav": 15.74,
+      "treasury_value_usd": 7837719.860797066,
+      "nav_per_share_usd": 0.04851875610249515,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -3340,7 +3340,7 @@
           "amount": 154,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 8352543.797946622
+          "value_usd": 7837719.860797066
         }
       ]
     },
@@ -3353,9 +3353,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 0.82,
-      "treasury_value_usd": 8070509.85152245,
-      "nav_per_share_usd": 0.034752227754908716,
+      "m_nav": 0.88,
+      "treasury_value_usd": 7573069.57978314,
+      "nav_per_share_usd": 0.03261021220248521,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -3363,7 +3363,7 @@
           "amount": 148.8,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 8070509.85152245
+          "value_usd": 7573069.57978314
         }
       ]
     },
@@ -3378,8 +3378,8 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 7693601.800510011,
-      "nav_per_share_usd": 0.07538312561738204,
+      "treasury_value_usd": 7248502.5124635445,
+      "nav_per_share_usd": 0.07102197249131437,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -3387,14 +3387,14 @@
           "amount": 112,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 6074577.307597543
+          "value_usd": 5700159.898761503
         },
         {
           "coin": "ethereum",
           "amount": 1000,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1619024.4929124678
+          "value_usd": 1548342.6137020413
         }
       ]
     },
@@ -3408,39 +3408,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 7647458.931886192,
-      "nav_per_share_usd": 0.0005125405682904874,
-      "unrealized_pnl_usd": -8881120.838113807,
+      "treasury_value_usd": 7176094.158262249,
+      "nav_per_share_usd": 0.0004809492160390873,
+      "unrealized_pnl_usd": -9352485.61173775,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 141,
           "avg_cost_usd": 117223.97,
           "cost_usd": 16528579.77,
-          "value_usd": 7647458.931886192
-        }
-      ]
-    },
-    {
-      "id": "btcs-s-a",
-      "name": "BTCS S.A.",
-      "symbol": "BTF.WA",
-      "country": "PL",
-      "website": "https://btcs.com.pl/en/index.html",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 7466951.782444983,
-      "nav_per_share_usd": 0.19430007240293995,
-      "unrealized_pnl_usd": -7965286.217555017,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 137.6719,
-          "avg_cost_usd": 112094.31990115631,
-          "cost_usd": 15432238,
-          "value_usd": 7466951.782444983
+          "value_usd": 7176094.158262249
         }
       ]
     },
@@ -3454,16 +3431,62 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 7401346.820584714,
-      "nav_per_share_usd": 0.10194692590337072,
-      "unrealized_pnl_usd": -13190273.789415285,
+      "treasury_value_usd": 7080325.535948774,
+      "nav_per_share_usd": 0.09752514512326135,
+      "unrealized_pnl_usd": -13511295.074051226,
       "holdings": [
         {
           "coin": "ethereum",
           "amount": 4571.142496,
           "avg_cost_usd": 4504.698907990462,
           "cost_usd": 20591620.61,
-          "value_usd": 7401346.820584714
+          "value_usd": 7080325.535948774
+        }
+      ]
+    },
+    {
+      "id": "btcs-s-a",
+      "name": "BTCS S.A.",
+      "symbol": "BTF.WA",
+      "country": "PL",
+      "website": "https://btcs.com.pl/en/index.html",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 7006712.888984854,
+      "nav_per_share_usd": 0.18232404082708442,
+      "unrealized_pnl_usd": -8425525.111015145,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 137.6719,
+          "avg_cost_usd": 112094.31990115631,
+          "cost_usd": 15432238,
+          "value_usd": 7006712.888984854
+        }
+      ]
+    },
+    {
+      "id": "xtao",
+      "name": "xTAO",
+      "symbol": "XTAO.U.V",
+      "country": "KY",
+      "website": "https://www.xtao.co/",
+      "listed_under": [
+        "bittensor"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 6998971.642452159,
+      "nav_per_share_usd": 0.2468773066120691,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bittensor",
+          "amount": 41538,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 6998971.642452159
         }
       ]
     },
@@ -3477,16 +3500,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 7322035.14755061,
-      "nav_per_share_usd": 0.028330567411687404,
-      "unrealized_pnl_usd": -2811856.85244939,
+      "treasury_value_usd": 6870728.449400025,
+      "nav_per_share_usd": 0.02658436235016454,
+      "unrealized_pnl_usd": -3263163.5505999746,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 135,
           "avg_cost_usd": 75065.86666666667,
           "cost_usd": 10133892,
-          "value_usd": 7322035.14755061
+          "value_usd": 6870728.449400025
         }
       ]
     },
@@ -3501,46 +3524,23 @@
         "litecoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 7208931.958473629,
-      "nav_per_share_usd": 0.3867452767421475,
-      "unrealized_pnl_usd": 5506931.958473629,
+      "treasury_value_usd": 6767226.147149005,
+      "nav_per_share_usd": 0.3630486130444745,
+      "unrealized_pnl_usd": 5065226.147149005,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 131,
           "avg_cost_usd": 12992.36641221374,
           "cost_usd": 1702000,
-          "value_usd": 7105085.957993555
+          "value_usd": 6667151.310158543
         },
         {
           "coin": "litecoin",
           "amount": 2546,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 103846.00048007465
-        }
-      ]
-    },
-    {
-      "id": "xtao",
-      "name": "xTAO",
-      "symbol": "XTAO.U.V",
-      "country": "KY",
-      "website": "https://www.xtao.co/",
-      "listed_under": [
-        "bittensor"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 7029640.029891109,
-      "nav_per_share_usd": 0.24795908394677635,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bittensor",
-          "amount": 41538,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 7029640.029891109
+          "value_usd": 100074.83699046202
         }
       ]
     },
@@ -3554,16 +3554,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 6671187.578879444,
-      "nav_per_share_usd": 0.8195562136215533,
-      "unrealized_pnl_usd": -417794.4211205561,
+      "treasury_value_usd": 6259997.031675579,
+      "nav_per_share_usd": 0.7690414043827493,
+      "unrealized_pnl_usd": -828984.968324421,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 123,
           "avg_cost_usd": 57634,
           "cost_usd": 7088982,
-          "value_usd": 6671187.578879444
+          "value_usd": 6259997.031675579
         }
       ]
     },
@@ -3576,9 +3576,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 1.5,
-      "treasury_value_usd": 5423729.738926377,
-      "nav_per_share_usd": 0.4778616510067293,
+      "m_nav": 1.6,
+      "treasury_value_usd": 5089428.481037056,
+      "nav_per_share_usd": 0.44840779568608424,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -3586,7 +3586,7 @@
           "amount": 100,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 5423729.738926377
+          "value_usd": 5089428.481037056
         }
       ]
     },
@@ -3600,8 +3600,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 5423729.738926377,
-      "nav_per_share_usd": 0.015244616726421882,
+      "treasury_value_usd": 5089428.481037056,
+      "nav_per_share_usd": 0.014304987579507156,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -3609,7 +3609,7 @@
           "amount": 100,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 5423729.738926377
+          "value_usd": 5089428.481037056
         }
       ]
     },
@@ -3622,9 +3622,9 @@
       "listed_under": [
         "chainlink"
       ],
-      "m_nav": 14.27,
-      "treasury_value_usd": 4713749.403602112,
-      "nav_per_share_usd": 0.4380807995912744,
+      "m_nav": 14.12,
+      "treasury_value_usd": 4757434.873446473,
+      "nav_per_share_usd": 0.4421407874950254,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -3632,7 +3632,7 @@
           "amount": 562535,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 4713749.403602112
+          "value_usd": 4757434.873446473
         }
       ]
     },
@@ -3646,39 +3646,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 4662780.456555007,
-      "nav_per_share_usd": 0.01281124424814542,
-      "unrealized_pnl_usd": -4203928.543444993,
+      "treasury_value_usd": 4375381.665147557,
+      "nav_per_share_usd": 0.012021600354839974,
+      "unrealized_pnl_usd": -4491327.334852443,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 85.97,
           "avg_cost_usd": 103137.24555077353,
           "cost_usd": 8866709,
-          "value_usd": 4662780.456555007
-        }
-      ]
-    },
-    {
-      "id": "belgravia-hartford-capital",
-      "name": "Belgravia Hartford Capital",
-      "symbol": "BLGV.CN",
-      "country": "CA",
-      "website": "https://belgraviahartford.com/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": 0.32,
-      "treasury_value_usd": 4508746.531969497,
-      "nav_per_share_usd": 0.32743257312777757,
-      "unrealized_pnl_usd": -4214626.468030503,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 83.13,
-          "avg_cost_usd": 104936.52111151209,
-          "cost_usd": 8723373,
-          "value_usd": 4508746.531969497
+          "value_usd": 4375381.665147557
         }
       ]
     },
@@ -3692,16 +3669,39 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 4490416.461081147,
-      "nav_per_share_usd": 0.26275110948397584,
-      "unrealized_pnl_usd": -2777583.538918853,
+      "treasury_value_usd": 4295652.008633456,
+      "nav_per_share_usd": 0.2513547108621098,
+      "unrealized_pnl_usd": -2972347.991366544,
       "holdings": [
         {
           "coin": "ethereum",
           "amount": 2773.3241,
           "avg_cost_usd": 2620.6818020295573,
           "cost_usd": 7268000,
-          "value_usd": 4490416.461081147
+          "value_usd": 4295652.008633456
+        }
+      ]
+    },
+    {
+      "id": "belgravia-hartford-capital",
+      "name": "Belgravia Hartford Capital",
+      "symbol": "BLGV.CN",
+      "country": "CA",
+      "website": "https://belgraviahartford.com/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": 0.34,
+      "treasury_value_usd": 4230841.896286105,
+      "nav_per_share_usd": 0.30725068237371855,
+      "unrealized_pnl_usd": -4492531.103713895,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 83.13,
+          "avg_cost_usd": 104936.52111151209,
+          "cost_usd": 8723373,
+          "value_usd": 4230841.896286105
         }
       ]
     },
@@ -3715,16 +3715,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 4358075.319822123,
-      "nav_per_share_usd": 0.08085482968130099,
-      "unrealized_pnl_usd": -2533617.1523778765,
+      "treasury_value_usd": 4090453.735453395,
+      "nav_per_share_usd": 0.0758896796930129,
+      "unrealized_pnl_usd": -2801238.7367466046,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 80.352,
           "avg_cost_usd": 85768.77329998008,
           "cost_usd": 6891692.4722,
-          "value_usd": 4358075.319822123
+          "value_usd": 4090453.735453395
         }
       ]
     },
@@ -3737,17 +3737,63 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 3.58,
-      "treasury_value_usd": 4241356.655840428,
-      "nav_per_share_usd": 0.0017049309224747469,
-      "unrealized_pnl_usd": -2089715.3441595724,
+      "m_nav": 3.82,
+      "treasury_value_usd": 3979933.072170978,
+      "nav_per_share_usd": 0.001599844463629448,
+      "unrealized_pnl_usd": -2351138.927829022,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 78.2,
           "avg_cost_usd": 80960,
           "cost_usd": 6331072,
-          "value_usd": 4241356.655840428
+          "value_usd": 3979933.072170978
+        }
+      ]
+    },
+    {
+      "id": "classover-holdings",
+      "name": "KIDZ AI Inc (formerly Classover Holdings)",
+      "symbol": "KIDZ.US",
+      "country": "US",
+      "website": "https://classover.com/en/investor-relations/",
+      "listed_under": [
+        "solana"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 3911762.7234607334,
+      "nav_per_share_usd": 4.712967136699679,
+      "unrealized_pnl_usd": -4638237.276539266,
+      "holdings": [
+        {
+          "coin": "solana",
+          "amount": 57793,
+          "avg_cost_usd": 147.94179225857803,
+          "cost_usd": 8550000,
+          "value_usd": 3911762.7234607334
+        }
+      ]
+    },
+    {
+      "id": "bit-origin",
+      "name": "Bit Origin",
+      "symbol": "BTOG.US",
+      "country": "SG",
+      "website": "https://bitorigin.io/investors",
+      "listed_under": [
+        "dogecoin"
+      ],
+      "m_nav": 3.26,
+      "treasury_value_usd": 3889530.5106825833,
+      "nav_per_share_usd": 0.9349832958371594,
+      "unrealized_pnl_usd": -12109790.855317418,
+      "holdings": [
+        {
+          "coin": "dogecoin",
+          "amount": 70543745,
+          "avg_cost_usd": 0.2268,
+          "cost_usd": 15999321.366,
+          "value_usd": 3889530.5106825833
         }
       ]
     },
@@ -3760,17 +3806,17 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 2.72,
-      "treasury_value_usd": 4066170.1852731053,
-      "nav_per_share_usd": 0.0023278622950600003,
-      "unrealized_pnl_usd": -4377597.894726895,
+      "m_nav": 2.88,
+      "treasury_value_usd": 3815544.532233481,
+      "nav_per_share_usd": 0.0021843803498136417,
+      "unrealized_pnl_usd": -4628223.54776652,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 74.97,
           "avg_cost_usd": 112628.62585034013,
           "cost_usd": 8443768.08,
-          "value_usd": 4066170.1852731053
+          "value_usd": 3815544.532233481
         }
       ]
     },
@@ -3786,99 +3832,30 @@
         "litecoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 3856772.4499687674,
-      "nav_per_share_usd": 0.08181528319831921,
-      "unrealized_pnl_usd": -3058349.5500312326,
+      "treasury_value_usd": 3670912.4076497485,
+      "nav_per_share_usd": 0.07787255849914612,
+      "unrealized_pnl_usd": -3244209.5923502515,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 46,
           "avg_cost_usd": 83946.06521739131,
           "cost_usd": 3861519,
-          "value_usd": 2494915.6799061336
+          "value_usd": 2341707.385389986
         },
         {
           "coin": "dogecoin",
           "amount": 21691484,
           "avg_cost_usd": 0.12843759329698234,
           "cost_usd": 2786002,
-          "value_usd": 1223381.8401216075
+          "value_usd": 1195754.969914308
         },
         {
           "coin": "litecoin",
           "amount": 3395,
           "avg_cost_usd": 78.8220913107511,
           "cost_usd": 267601,
-          "value_usd": 138474.9299410265
-        }
-      ]
-    },
-    {
-      "id": "bit-origin",
-      "name": "Bit Origin",
-      "symbol": "BTOG.US",
-      "country": "SG",
-      "website": "https://bitorigin.io/investors",
-      "listed_under": [
-        "dogecoin"
-      ],
-      "m_nav": 3.32,
-      "treasury_value_usd": 3825035.5559356753,
-      "nav_per_share_usd": 0.9194797009460758,
-      "unrealized_pnl_usd": -12174285.810064325,
-      "holdings": [
-        {
-          "coin": "dogecoin",
-          "amount": 70543745,
-          "avg_cost_usd": 0.2268,
-          "cost_usd": 15999321.366,
-          "value_usd": 3825035.5559356753
-        }
-      ]
-    },
-    {
-      "id": "bitcoin-well",
-      "name": "Bitcoin Well",
-      "symbol": "BTCW.V",
-      "country": "CA",
-      "website": "https://bitcoinwell.com/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 3741614.197695751,
-      "nav_per_share_usd": 0.010136854048104226,
-      "unrealized_pnl_usd": -4058025.802304249,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 68.986,
-          "avg_cost_usd": 113061.20082335545,
-          "cost_usd": 7799640,
-          "value_usd": 3741614.197695751
-        }
-      ]
-    },
-    {
-      "id": "stack-btc",
-      "name": "Stack BTC",
-      "symbol": "KASH.AQ",
-      "country": "GB",
-      "website": "https://www.stackbitcoin.co.uk/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 3698430.4615144194,
-      "nav_per_share_usd": 0.042325823546743184,
-      "unrealized_pnl_usd": -937059.4584855805,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 68.1898,
-          "avg_cost_usd": 67979.22739177999,
-          "cost_usd": 4635489.92,
-          "value_usd": 3698430.4615144194
+          "value_usd": 133450.05234545426
         }
       ]
     },
@@ -3892,93 +3869,16 @@
         "bittensor"
       ],
       "m_nav": null,
-      "treasury_value_usd": 3652294.738709459,
-      "nav_per_share_usd": 0.941313076986974,
-      "unrealized_pnl_usd": -4397705.261290541,
+      "treasury_value_usd": 3641696.1362684416,
+      "nav_per_share_usd": 0.9385814784197014,
+      "unrealized_pnl_usd": -4408303.863731558,
       "holdings": [
         {
           "coin": "bittensor",
           "amount": 21613,
           "avg_cost_usd": 372.46101883125897,
           "cost_usd": 8050000,
-          "value_usd": 3652294.738709459
-        }
-      ]
-    },
-    {
-      "id": "classover-holdings",
-      "name": "KIDZ AI Inc (formerly Classover Holdings)",
-      "symbol": "KIDZ.US",
-      "country": "US",
-      "website": "https://classover.com/en/investor-relations/",
-      "listed_under": [
-        "solana"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 3643487.791755133,
-      "nav_per_share_usd": 4.389744327415823,
-      "unrealized_pnl_usd": -4906512.208244868,
-      "holdings": [
-        {
-          "coin": "solana",
-          "amount": 57793,
-          "avg_cost_usd": 147.94179225857803,
-          "cost_usd": 8550000,
-          "value_usd": 3643487.791755133
-        }
-      ]
-    },
-    {
-      "id": "sbc-medical-group-holdings",
-      "name": "SBC Medical Group Holdings",
-      "symbol": "SBC.US",
-      "country": "JP",
-      "website": "https://sbc-holdings.com/en",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": 151.44,
-      "treasury_value_usd": 3579661.627691409,
-      "nav_per_share_usd": 0.034804682816639856,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 66,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 3579661.627691409
-        }
-      ]
-    },
-    {
-      "id": "btc-digital",
-      "name": "BTC Digital",
-      "symbol": "BTCT.US",
-      "country": "SG",
-      "website": "https://btct.us/",
-      "listed_under": [
-        "ethereum",
-        "litecoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 3474422.104730444,
-      "nav_per_share_usd": 0.29444255124834273,
-      "unrealized_pnl_usd": -2525577.895269556,
-      "holdings": [
-        {
-          "coin": "ethereum",
-          "amount": 2135,
-          "avg_cost_usd": 2810.304449648712,
-          "cost_usd": 6000000,
-          "value_usd": 3456876.5851810286
-        },
-        {
-          "coin": "litecoin",
-          "amount": 430,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 17545.5195494154
+          "value_usd": 3641696.1362684416
         }
       ]
     },
@@ -3993,46 +3893,69 @@
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 3415604.665399012,
-      "nav_per_share_usd": 0.009244105836149862,
-      "unrealized_pnl_usd": -828220.3946009884,
+      "treasury_value_usd": 3524266.9439220754,
+      "nav_per_share_usd": 0.009538193033430066,
+      "unrealized_pnl_usd": -719558.1160779251,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 44.2,
           "avg_cost_usd": 28054.3,
           "cost_usd": 1240000.06,
-          "value_usd": 2267893.0870261607
+          "value_usd": 2292047.810452578
         },
         {
           "coin": "solana",
           "amount": 18205,
           "avg_cost_usd": 165,
           "cost_usd": 3003825,
-          "value_usd": 1147711.5783728512
+          "value_usd": 1232219.133469497
         }
       ]
     },
     {
-      "id": "xce-connecting-excellence-group",
-      "name": "XCE Connecting Excellence Group",
-      "symbol": "XCE.AQ",
-      "country": "GB",
-      "website": "https://xce.io/",
+      "id": "bitcoin-well",
+      "name": "Bitcoin Well",
+      "symbol": "BTCW.V",
+      "country": "CA",
+      "website": "https://bitcoinwell.com/",
       "listed_under": [
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 3414505.8147259303,
-      "nav_per_share_usd": 0.00673074278479387,
-      "unrealized_pnl_usd": -861713.8652740694,
+      "treasury_value_usd": 3510993.1319282237,
+      "nav_per_share_usd": 0.009512050965642284,
+      "unrealized_pnl_usd": -4288646.868071776,
       "holdings": [
         {
           "coin": "bitcoin",
-          "amount": 62.92474228,
-          "avg_cost_usd": 67957.68286140687,
-          "cost_usd": 4276219.68,
-          "value_usd": 3414505.8147259303
+          "amount": 68.986,
+          "avg_cost_usd": 113061.20082335545,
+          "cost_usd": 7799640,
+          "value_usd": 3510993.1319282237
+        }
+      ]
+    },
+    {
+      "id": "stack-btc",
+      "name": "Stack BTC",
+      "symbol": "KASH.AQ",
+      "country": "GB",
+      "website": "https://www.stackbitcoin.co.uk/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 3470471.1023622067,
+      "nav_per_share_usd": 0.03971699590709781,
+      "unrealized_pnl_usd": -1165018.8176377933,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 68.1898,
+          "avg_cost_usd": 67979.22739177999,
+          "cost_usd": 4635489.92,
+          "value_usd": 3470471.1023622067
         }
       ]
     },
@@ -4046,39 +3969,93 @@
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 3203358.5265290006,
-      "nav_per_share_usd": 0.027034842826643604,
-      "unrealized_pnl_usd": -2592832.1334709995,
+      "treasury_value_usd": 3439226.14542917,
+      "nav_per_share_usd": 0.02902545485213242,
+      "unrealized_pnl_usd": -2356964.51457083,
       "holdings": [
         {
           "coin": "solana",
           "amount": 50811.67,
           "avg_cost_usd": 114.0720362074303,
           "cost_usd": 5796190.66,
-          "value_usd": 3203358.5265290006
+          "value_usd": 3439226.14542917
         }
       ]
     },
     {
-      "id": "atai-life-sciences-n-v",
-      "name": "AtaiBeckley Inc (formerly ATAI Life Sciences N.V.)",
-      "symbol": "ATAI.US",
-      "country": "DE",
-      "website": "https://atai.com/",
+      "id": "sbc-medical-group-holdings",
+      "name": "SBC Medical Group Holdings",
+      "symbol": "SBC.US",
+      "country": "JP",
+      "website": "https://sbc-holdings.com/en",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": 161.23,
+      "treasury_value_usd": 3359022.797484457,
+      "nav_per_share_usd": 0.03265943410291159,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 66,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 3359022.797484457
+        }
+      ]
+    },
+    {
+      "id": "btc-digital",
+      "name": "BTC Digital",
+      "symbol": "BTCT.US",
+      "country": "SG",
+      "website": "https://btct.us/",
+      "listed_under": [
+        "ethereum",
+        "litecoin"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 3323853.2646525996,
+      "nav_per_share_usd": 0.28168248005530505,
+      "unrealized_pnl_usd": -2676146.7353474004,
+      "holdings": [
+        {
+          "coin": "ethereum",
+          "amount": 2135,
+          "avg_cost_usd": 2810.304449648712,
+          "cost_usd": 6000000,
+          "value_usd": 3306940.2304737587
+        },
+        {
+          "coin": "litecoin",
+          "amount": 430,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 16913.034178840884
+        }
+      ]
+    },
+    {
+      "id": "xce-connecting-excellence-group",
+      "name": "XCE Connecting Excellence Group",
+      "symbol": "XCE.AQ",
+      "country": "GB",
+      "website": "https://xce.io/",
       "listed_under": [
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 3145763.248577299,
-      "nav_per_share_usd": 0.008482347108281559,
-      "unrealized_pnl_usd": -1854236.751422701,
+      "treasury_value_usd": 3202509.755217486,
+      "nav_per_share_usd": 0.006312851873087889,
+      "unrealized_pnl_usd": -1073709.9247825136,
       "holdings": [
         {
           "coin": "bitcoin",
-          "amount": 58,
-          "avg_cost_usd": 86206.89655172414,
-          "cost_usd": 5000000,
-          "value_usd": 3145763.248577299
+          "amount": 62.92474228,
+          "avg_cost_usd": 67957.68286140687,
+          "cost_usd": 4276219.68,
+          "value_usd": 3202509.755217486
         }
       ]
     },
@@ -4092,8 +4069,8 @@
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 2799899.29243038,
-      "nav_per_share_usd": 0.006241137917235923,
+      "treasury_value_usd": 3006059.662490926,
+      "nav_per_share_usd": 0.006700681339420726,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4101,30 +4078,30 @@
           "amount": 44412,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 2799899.29243038
+          "value_usd": 3006059.662490926
         }
       ]
     },
     {
-      "id": "mogo",
-      "name": "Orion Digital Corp (formerly Mogo)",
-      "symbol": "ORIO.TO",
-      "country": "CA",
-      "website": "https://investors.mogo.ca/",
+      "id": "atai-life-sciences-n-v",
+      "name": "AtaiBeckley Inc (formerly ATAI Life Sciences N.V.)",
+      "symbol": "ATAI.US",
+      "country": "DE",
+      "website": "https://atai.com/",
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 28.6,
-      "treasury_value_usd": 2711864.8694631886,
-      "nav_per_share_usd": 0.11403973378735023,
-      "unrealized_pnl_usd": null,
+      "m_nav": null,
+      "treasury_value_usd": 2951868.5190014928,
+      "nav_per_share_usd": 0.00795952251254245,
+      "unrealized_pnl_usd": -2048131.4809985072,
       "holdings": [
         {
           "coin": "bitcoin",
-          "amount": 50,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 2711864.8694631886
+          "amount": 58,
+          "avg_cost_usd": 86206.89655172414,
+          "cost_usd": 5000000,
+          "value_usd": 2951868.5190014928
         }
       ]
     },
@@ -4138,16 +4115,39 @@
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 2524208.947348014,
-      "nav_per_share_usd": 0.06626959693746427,
-      "unrealized_pnl_usd": -3959717.002651986,
+      "treasury_value_usd": 2710069.864596825,
+      "nav_per_share_usd": 0.07114911694924718,
+      "unrealized_pnl_usd": -3773856.085403175,
       "holdings": [
         {
           "coin": "solana",
           "amount": 40039,
           "avg_cost_usd": 161.94025699942557,
           "cost_usd": 6483925.95,
-          "value_usd": 2524208.947348014
+          "value_usd": 2710069.864596825
+        }
+      ]
+    },
+    {
+      "id": "mogo",
+      "name": "Orion Digital Corp (formerly Mogo)",
+      "symbol": "ORIO.TO",
+      "country": "CA",
+      "website": "https://investors.mogo.ca/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": 30.33,
+      "treasury_value_usd": 2544714.240518528,
+      "nav_per_share_usd": 0.10701069135906342,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 50,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 2544714.240518528
         }
       ]
     },
@@ -4161,16 +4161,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 2383729.2202581433,
-      "nav_per_share_usd": 1.792277609216649,
-      "unrealized_pnl_usd": -2616270.7797418567,
+      "treasury_value_usd": 2237348.6866932586,
+      "nav_per_share_usd": 1.6822170576641042,
+      "unrealized_pnl_usd": -2762651.3133067414,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 43.95,
           "avg_cost_usd": 113765.64277588167,
           "cost_usd": 5000000,
-          "value_usd": 2383729.2202581433
+          "value_usd": 2237348.6866932586
         }
       ]
     },
@@ -4184,16 +4184,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 2354441.0796679403,
-      "nav_per_share_usd": 0.00588610269916985,
-      "unrealized_pnl_usd": -2635558.9203320597,
+      "treasury_value_usd": 2209320.903618186,
+      "nav_per_share_usd": 0.005523302259045465,
+      "unrealized_pnl_usd": -2780679.096381814,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 43.41,
           "avg_cost_usd": 114950.47224141903,
           "cost_usd": 4990000,
-          "value_usd": 2354441.0796679403
+          "value_usd": 2209320.903618186
         }
       ]
     },
@@ -4207,16 +4207,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 2340339.3823467316,
-      "nav_per_share_usd": 0.17070309134549463,
-      "unrealized_pnl_usd": -2659660.6176532684,
+      "treasury_value_usd": 2196088.3895674897,
+      "nav_per_share_usd": 0.16018150179193943,
+      "unrealized_pnl_usd": -2803911.6104325103,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 43.15,
           "avg_cost_usd": 115874.85515643106,
           "cost_usd": 5000000,
-          "value_usd": 2340339.3823467316
+          "value_usd": 2196088.3895674897
         }
       ]
     },
@@ -4229,17 +4229,17 @@
       "listed_under": [
         "ethereum"
       ],
-      "m_nav": 13.18,
-      "treasury_value_usd": 2175014.9347257745,
-      "nav_per_share_usd": 0.1665401940831374,
-      "unrealized_pnl_usd": -1810625.0652742255,
+      "m_nav": 13.53,
+      "treasury_value_usd": 2080677.2276335855,
+      "nav_per_share_usd": 0.15931678618940165,
+      "unrealized_pnl_usd": -1904962.7723664145,
       "holdings": [
         {
           "coin": "ethereum",
           "amount": 1343.3100000000002,
           "avg_cost_usd": 2967.0292039812102,
           "cost_usd": 3985640,
-          "value_usd": 2175014.9347257745
+          "value_usd": 2080677.2276335855
         }
       ]
     },
@@ -4252,9 +4252,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 68,
-      "treasury_value_usd": 2158644.436092698,
-      "nav_per_share_usd": 0.003238387644532836,
+      "m_nav": 72.47,
+      "treasury_value_usd": 2025592.5354527482,
+      "nav_per_share_usd": 0.0030387838450789827,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4262,30 +4262,7 @@
           "amount": 39.8,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 2158644.436092698
-        }
-      ]
-    },
-    {
-      "id": "ai-fusion-capital-group",
-      "name": "AI Fusion Capital Group",
-      "symbol": "254A.T",
-      "country": "JP",
-      "website": "https://aifcg.jp/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 2048786.3986374575,
-      "nav_per_share_usd": 0.21121509264303687,
-      "unrealized_pnl_usd": -524173.4913625426,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 37.77449278,
-          "avg_cost_usd": 68113.68467566224,
-          "cost_usd": 2572959.89,
-          "value_usd": 2048786.3986374575
+          "value_usd": 2025592.5354527482
         }
       ]
     },
@@ -4300,8 +4277,8 @@
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1905137.4847776482,
-      "nav_per_share_usd": 0.03984809631411103,
+      "treasury_value_usd": 1973581.8116130838,
+      "nav_per_share_usd": 0.041279686501005726,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4309,14 +4286,37 @@
           "amount": 22.229,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1140565.5075001023
+          "value_usd": 1152713.366030551
         },
         {
           "coin": "solana",
           "amount": 12127.64,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 764571.977277546
+          "value_usd": 820868.4455825329
+        }
+      ]
+    },
+    {
+      "id": "ai-fusion-capital-group",
+      "name": "AI Fusion Capital Group",
+      "symbol": "254A.T",
+      "country": "JP",
+      "website": "https://aifcg.jp/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 1922974.1026584068,
+      "nav_per_share_usd": 0.19824475285138216,
+      "unrealized_pnl_usd": -649985.7873415933,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 37.77449278,
+          "avg_cost_usd": 68113.68467566224,
+          "cost_usd": 2572959.89,
+          "value_usd": 1922974.1026584068
         }
       ]
     },
@@ -4330,8 +4330,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1763796.911098858,
-      "nav_per_share_usd": 0.014016186515407328,
+      "treasury_value_usd": 1655485.3081061381,
+      "nav_per_share_usd": 0.013155477655007455,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4339,7 +4339,7 @@
           "amount": 32.52,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1763796.911098858
+          "value_usd": 1655485.3081061381
         }
       ]
     },
@@ -4353,8 +4353,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1676736.7787625566,
-      "nav_per_share_usd": 0.41400908117593993,
+      "treasury_value_usd": 1573016.4827945775,
+      "nav_per_share_usd": 0.3883991315542167,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4362,7 +4362,7 @@
           "amount": 30.9,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1676736.7787625566
+          "value_usd": 1573016.4827945775
         }
       ]
     },
@@ -4376,8 +4376,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1627118.9216779133,
-      "nav_per_share_usd": 0.06545128405784044,
+      "treasury_value_usd": 1527200.4687325996,
+      "nav_per_share_usd": 0.06143203816301688,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4385,7 +4385,7 @@
           "amount": 30,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1627118.9216779133
+          "value_usd": 1527200.4687325996
         }
       ]
     },
@@ -4399,16 +4399,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1598915.5270354962,
-      "nav_per_share_usd": 0.00222873325857668,
-      "unrealized_pnl_usd": -989084.4729645038,
+      "treasury_value_usd": 1500728.9939412347,
+      "nav_per_share_usd": 0.0020918707488622053,
+      "unrealized_pnl_usd": -1087271.0060587653,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 29.48,
           "avg_cost_usd": 87788.33107191316,
           "cost_usd": 2588000,
-          "value_usd": 1598915.5270354962
+          "value_usd": 1500728.9939412347
         }
       ]
     },
@@ -4422,16 +4422,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1566705.8689298911,
+      "treasury_value_usd": 1470497.2731362977,
       "nav_per_share_usd": null,
-      "unrealized_pnl_usd": -1731951.6310701089,
+      "unrealized_pnl_usd": -1828160.2268637023,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 28.88613453,
           "avg_cost_usd": 114195.18581048441,
           "cost_usd": 3298657.5,
-          "value_usd": 1566705.8689298911
+          "value_usd": 1470497.2731362977
         }
       ]
     },
@@ -4445,16 +4445,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1566373.1486019378,
-      "nav_per_share_usd": 0.1938580629457844,
-      "unrealized_pnl_usd": -1789089.7945980623,
+      "treasury_value_usd": 1470184.9845665826,
+      "nav_per_share_usd": 0.18195358719883448,
+      "unrealized_pnl_usd": -1885277.9586334175,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 28.88,
           "avg_cost_usd": 116186.39000000001,
           "cost_usd": 3355462.9432,
-          "value_usd": 1566373.1486019378
+          "value_usd": 1470184.9845665826
         }
       ]
     },
@@ -4468,8 +4468,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1559864.6729152263,
-      "nav_per_share_usd": 0.004956356993248686,
+      "treasury_value_usd": 1464076.1826916523,
+      "nav_per_share_usd": 0.004651996004993811,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4477,7 +4477,7 @@
           "amount": 28.76,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1559864.6729152263
+          "value_usd": 1464076.1826916523
         }
       ]
     },
@@ -4492,23 +4492,23 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1307012.9139470444,
-      "nav_per_share_usd": 2.4660621017868762,
-      "unrealized_pnl_usd": -901987.0860529556,
+      "treasury_value_usd": 1234949.9771611325,
+      "nav_per_share_usd": 2.3300942965304388,
+      "unrealized_pnl_usd": -974050.0228388675,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 15.1,
           "avg_cost_usd": 87774.8344370861,
           "cost_usd": 1325400,
-          "value_usd": 819376.2252205374
+          "value_usd": 768690.9025954085
         },
         {
           "coin": "ethereum",
           "amount": 301.1,
           "avg_cost_usd": 2934.5732314845563,
           "cost_usd": 883600,
-          "value_usd": 487636.688726507
+          "value_usd": 466259.07456572395
         }
       ]
     },
@@ -4522,8 +4522,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1231777.5041394834,
-      "nav_per_share_usd": 0.11642509490921393,
+      "treasury_value_usd": 1155581.688007667,
+      "nav_per_share_usd": 0.10922322192889101,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4531,7 +4531,7 @@
           "amount": 22.7,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1231777.5041394834
+          "value_usd": 1155581.688007667
         }
       ]
     },
@@ -4545,8 +4545,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1139529.849644456,
-      "nav_per_share_usd": 0.013883160936214133,
+      "treasury_value_usd": 1069040.3281128197,
+      "nav_per_share_usd": 0.013024370469210766,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4554,7 +4554,7 @@
           "amount": 21,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1139529.849644456
+          "value_usd": 1069040.3281128197
         }
       ]
     },
@@ -4568,16 +4568,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1100389.1313152541,
+      "treasury_value_usd": 1032320.7929656915,
       "nav_per_share_usd": null,
-      "unrealized_pnl_usd": -889908.1286847459,
+      "unrealized_pnl_usd": -957976.4670343085,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 20.27868929,
           "avg_cost_usd": 98147.23385408703,
           "cost_usd": 1990297.26,
-          "value_usd": 1100389.1313152541
+          "value_usd": 1032320.7929656915
         }
       ]
     },
@@ -4591,16 +4591,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1085266.5234709105,
-      "nav_per_share_usd": 0.0021425090288445343,
-      "unrealized_pnl_usd": -1270668.8765290894,
+      "treasury_value_usd": 1018133.645821733,
+      "nav_per_share_usd": 0.0020099767951627374,
+      "unrealized_pnl_usd": -1337801.754178267,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 20,
           "avg_cost_usd": 117796.76999999999,
           "cost_usd": 2355935.4,
-          "value_usd": 1085266.5234709105
+          "value_usd": 1018133.645821733
         }
       ]
     },
@@ -4615,8 +4615,8 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 1055620.1444102456,
-      "nav_per_share_usd": 0.06556646859690966,
+      "treasury_value_usd": 999075.8677087419,
+      "nav_per_share_usd": 0.06205440172103987,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4624,14 +4624,14 @@
           "amount": 10.5,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 569764.924822228
+          "value_usd": 534520.1640564098
         },
         {
           "coin": "ethereum",
           "amount": 300,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 485855.21958801756
+          "value_usd": 464555.7036523321
         }
       ]
     },
@@ -4644,9 +4644,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 19.65,
-      "treasury_value_usd": 1036429.5299147195,
-      "nav_per_share_usd": 0.002816155014305137,
+      "m_nav": 20.59,
+      "treasury_value_usd": 972317.6317597552,
+      "nav_per_share_usd": 0.0026419521010780512,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4654,30 +4654,7 @@
           "amount": 19.1,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 1036429.5299147195
-        }
-      ]
-    },
-    {
-      "id": "cdt-equity",
-      "name": "CDT Equity ",
-      "symbol": "CDT.US",
-      "country": "US",
-      "website": "https://www.cdtequity.com/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 971802.5107649474,
-      "nav_per_share_usd": 0.10427065566147505,
-      "unrealized_pnl_usd": -1030703.6792350526,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 17.9090111,
-          "avg_cost_usd": 111815.5647354532,
-          "cost_usd": 2002506.19,
-          "value_usd": 971802.5107649474
+          "value_usd": 972317.6317597552
         }
       ]
     },
@@ -4691,8 +4668,8 @@
         "litecoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 967021.3900864496,
-      "nav_per_share_usd": 0.02360315816662069,
+      "treasury_value_usd": 961268.5812663985,
+      "nav_per_share_usd": 0.023462743013580634,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4700,7 +4677,30 @@
           "amount": 24439.464,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 967021.3900864496
+          "value_usd": 961268.5812663985
+        }
+      ]
+    },
+    {
+      "id": "cdt-equity",
+      "name": "CDT Equity ",
+      "symbol": "CDT.US",
+      "country": "US",
+      "website": "https://www.cdtequity.com/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 911688.3382152444,
+      "nav_per_share_usd": 0.09782063714755841,
+      "unrealized_pnl_usd": -1090817.8517847555,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 17.9090111,
+          "avg_cost_usd": 111815.5647354532,
+          "cost_usd": 2002506.19,
+          "value_usd": 911688.3382152444
         }
       ]
     },
@@ -4714,16 +4714,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 955034.5406544013,
-      "nav_per_share_usd": 0.029108032327168586,
-      "unrealized_pnl_usd": -977226.4593455987,
+      "treasury_value_usd": 895957.6083231252,
+      "nav_per_share_usd": 0.02730745529787032,
+      "unrealized_pnl_usd": -1036303.3916768748,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 17.6,
           "avg_cost_usd": 109787.55681818181,
           "cost_usd": 1932261,
-          "value_usd": 955034.5406544013
+          "value_usd": 895957.6083231252
         }
       ]
     },
@@ -4737,8 +4737,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 851934.2209246646,
-      "nav_per_share_usd": 0.26540006882388306,
+      "treasury_value_usd": 799234.9119700604,
+      "nav_per_share_usd": 0.24898283861995651,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4746,7 +4746,7 @@
           "amount": 15.7,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 851934.2209246646
+          "value_usd": 799234.9119700604
         }
       ]
     },
@@ -4760,16 +4760,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 822436.6328634311,
-      "nav_per_share_usd": 0.31632178187055043,
-      "unrealized_pnl_usd": -731165.9171365689,
+      "treasury_value_usd": 771561.9982422132,
+      "nav_per_share_usd": 0.29675461470854353,
+      "unrealized_pnl_usd": -782040.5517577869,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 15.15639919,
           "avg_cost_usd": 102504.72625615768,
           "cost_usd": 1553602.55,
-          "value_usd": 822436.6328634311
+          "value_usd": 771561.9982422132
         }
       ]
     },
@@ -4783,16 +4783,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 813949.8926031828,
-      "nav_per_share_usd": 0.01885015962490002,
-      "unrealized_pnl_usd": 313949.8926031828,
+      "treasury_value_usd": 763849.7416380056,
+      "nav_per_share_usd": 0.01768989674937484,
+      "unrealized_pnl_usd": 263849.7416380056,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 15,
           "avg_cost_usd": 33333.333333333336,
           "cost_usd": 500000,
-          "value_usd": 813949.8926031828
+          "value_usd": 763849.7416380056
         }
       ]
     },
@@ -4806,16 +4806,16 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 768851.4503387407,
-      "nav_per_share_usd": 0.007640380108702581,
-      "unrealized_pnl_usd": -1231148.5496612592,
+      "treasury_value_usd": 735503.7791290231,
+      "nav_per_share_usd": 0.007308991147063729,
+      "unrealized_pnl_usd": -1264496.2208709768,
       "holdings": [
         {
           "coin": "ethereum",
           "amount": 474.85,
           "avg_cost_usd": 4211.856375697588,
           "cost_usd": 2000000,
-          "value_usd": 768851.4503387407
+          "value_usd": 735503.7791290231
         }
       ]
     },
@@ -4829,8 +4829,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 768589.1927596115,
-      "nav_per_share_usd": 0.014296673972463012,
+      "treasury_value_usd": 721281.0784181886,
+      "nav_per_share_usd": 0.013416686726528806,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -4838,7 +4838,7 @@
           "amount": 14.16406341,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 768589.1927596115
+          "value_usd": 721281.0784181886
         }
       ]
     },
@@ -4852,16 +4852,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 709764.3063499754,
+      "treasury_value_usd": 666076.9747083408,
       "nav_per_share_usd": null,
-      "unrealized_pnl_usd": -980833.6936500246,
+      "unrealized_pnl_usd": -1024521.0252916592,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 13.08,
           "avg_cost_usd": 129250.61162079511,
           "cost_usd": 1690598,
-          "value_usd": 709764.3063499754
+          "value_usd": 666076.9747083408
         }
       ]
     },
@@ -4875,16 +4875,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 667438.91193461,
+      "treasury_value_usd": 626152.1921803659,
       "nav_per_share_usd": null,
-      "unrealized_pnl_usd": -779334.4480653901,
+      "unrealized_pnl_usd": -820621.1678196342,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 12.3,
           "avg_cost_usd": 117623.85040650406,
           "cost_usd": 1446773.36,
-          "value_usd": 667438.91193461
+          "value_usd": 626152.1921803659
         }
       ]
     },
@@ -4898,16 +4898,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 632118.9129282492,
-      "nav_per_share_usd": 0.002297937381819352,
-      "unrealized_pnl_usd": -617881.0870717508,
+      "treasury_value_usd": 593210.8016876861,
+      "nav_per_share_usd": 0.0021564950021545877,
+      "unrealized_pnl_usd": -656789.1983123139,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 11.6491,
           "avg_cost_usd": 107304.4269514383,
           "cost_usd": 1250000,
-          "value_usd": 632118.9129282492
+          "value_usd": 593210.8016876861
         }
       ]
     },
@@ -4921,16 +4921,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 626198.7840427153,
-      "nav_per_share_usd": 0.019697979995052385,
-      "unrealized_pnl_usd": -613638.4359572846,
+      "treasury_value_usd": 587655.0679001722,
+      "nav_per_share_usd": 0.01848553217679057,
+      "unrealized_pnl_usd": -652182.1520998278,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 11.54,
           "avg_cost_usd": 107438.23396880417,
           "cost_usd": 1239837.22,
-          "value_usd": 626198.7840427153
+          "value_usd": 587655.0679001722
         }
       ]
     },
@@ -4945,23 +4945,23 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 619534.9201065123,
-      "nav_per_share_usd": 0.01211922770161409,
-      "unrealized_pnl_usd": -724365.8198934877,
+      "treasury_value_usd": 583483.659097898,
+      "nav_per_share_usd": 0.011413999591116941,
+      "unrealized_pnl_usd": -760417.0809021019,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 9.26732,
           "avg_cost_usd": 116007.26963134973,
           "cost_usd": 1075076.49,
-          "value_usd": 502875.6079146219
+          "value_usd": 471922.6658451148
         },
         {
           "coin": "ethereum",
           "amount": 72.03338,
           "avg_cost_usd": 3731.939970052773,
           "cost_usd": 268824.25,
-          "value_usd": 116659.31219189036
+          "value_usd": 111560.99325278327
         }
       ]
     },
@@ -4974,17 +4974,17 @@
       "listed_under": [
         "pump-fun"
       ],
-      "m_nav": 2.18,
-      "treasury_value_usd": 564589.7104588377,
-      "nav_per_share_usd": 0.7527862806117835,
-      "unrealized_pnl_usd": -935410.2895411623,
+      "m_nav": 2.23,
+      "treasury_value_usd": 560007.2722616657,
+      "nav_per_share_usd": 0.7466763630155542,
+      "unrealized_pnl_usd": -939992.7277383343,
       "holdings": [
         {
           "coin": "pump-fun",
           "amount": 216800000,
           "avg_cost_usd": 0.006918819188191882,
           "cost_usd": 1500000,
-          "value_usd": 564589.7104588377
+          "value_usd": 560007.2722616657
         }
       ]
     },
@@ -4998,8 +4998,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 542633.2617354552,
-      "nav_per_share_usd": 0.0005165476075539793,
+      "treasury_value_usd": 509066.8229108665,
+      "nav_per_share_usd": 0.00048459478620739316,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -5007,7 +5007,7 @@
           "amount": 10,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 542633.2617354552
+          "value_usd": 509066.8229108665
         }
       ]
     },
@@ -5021,16 +5021,16 @@
         "bittensor"
       ],
       "m_nav": null,
-      "treasury_value_usd": 497156.855655542,
-      "nav_per_share_usd": 0.024310848687312567,
-      "unrealized_pnl_usd": -665337.4943444581,
+      "treasury_value_usd": 495739.9173408493,
+      "nav_per_share_usd": 0.02424156075016378,
+      "unrealized_pnl_usd": -666754.4326591508,
       "holdings": [
         {
           "coin": "bittensor",
           "amount": 2942,
           "avg_cost_usd": 395.1374405166554,
           "cost_usd": 1162494.35,
-          "value_usd": 497156.855655542
+          "value_usd": 495739.9173408493
         }
       ]
     },
@@ -5044,8 +5044,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 488369.9355619097,
-      "nav_per_share_usd": 0.0046383316132767565,
+      "treasury_value_usd": 458309.84498280333,
+      "nav_per_share_usd": 0.004352833554780162,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -5053,7 +5053,7 @@
           "amount": 9,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 488369.9355619097
+          "value_usd": 458309.84498280333
         }
       ]
     },
@@ -5067,8 +5067,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 488369.9355619097,
-      "nav_per_share_usd": 0.00011925976629163535,
+      "treasury_value_usd": 458309.84498280333,
+      "nav_per_share_usd": 0.0001119191027574544,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -5076,7 +5076,7 @@
           "amount": 9,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 488369.9355619097
+          "value_usd": 458309.84498280333
         }
       ]
     },
@@ -5090,16 +5090,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 477517.27032720065,
-      "nav_per_share_usd": 0.00020537405556175865,
-      "unrealized_pnl_usd": -522100.6296727994,
+      "treasury_value_usd": 448125.1817609633,
+      "nav_per_share_usd": 0.00019273289511505403,
+      "unrealized_pnl_usd": -551492.7182390367,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 8.8,
           "avg_cost_usd": 113592.94318181818,
           "cost_usd": 999617.9,
-          "value_usd": 477517.27032720065
+          "value_usd": 448125.1817609633
         }
       ]
     },
@@ -5112,9 +5112,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 396.76,
-      "treasury_value_usd": 469920.4046629042,
-      "nav_per_share_usd": 0.000056671060985122436,
+      "m_nav": 420.52,
+      "treasury_value_usd": 440995.9175056752,
+      "nav_per_share_usd": 0.00005318285030223759,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -5122,7 +5122,7 @@
           "amount": 8.66,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 469920.4046629042
+          "value_usd": 440995.9175056752
         }
       ]
     },
@@ -5135,9 +5135,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 24.95,
-      "treasury_value_usd": 410773.3791337396,
-      "nav_per_share_usd": 0.013981394796927829,
+      "m_nav": 26.58,
+      "treasury_value_usd": 385489.5029466468,
+      "nav_per_share_usd": 0.013120813578851151,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -5145,7 +5145,7 @@
           "amount": 7.57,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 410773.3791337396
+          "value_usd": 385489.5029466468
         }
       ]
     },
@@ -5159,16 +5159,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 389610.68192605686,
-      "nav_per_share_usd": 0.002019231313428644,
-      "unrealized_pnl_usd": -440291.46807394316,
+      "treasury_value_usd": 365629.40966405865,
+      "nav_per_share_usd": 0.0018949438179013147,
+      "unrealized_pnl_usd": -464272.7403359414,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 7.18,
           "avg_cost_usd": 115585.25766016713,
           "cost_usd": 829902.15,
-          "value_usd": 389610.68192605686
+          "value_usd": 365629.40966405865
         }
       ]
     },
@@ -5182,16 +5182,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 380270.55349964806,
-      "nav_per_share_usd": 0.07635954889551166,
-      "unrealized_pnl_usd": 202270.55349964806,
+      "treasury_value_usd": 356864.18375738687,
+      "nav_per_share_usd": 0.07165947465007769,
+      "unrealized_pnl_usd": 178864.18375738687,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 7.007874015748,
           "avg_cost_usd": 25400.000000000113,
           "cost_usd": 178000,
-          "value_usd": 380270.55349964806
+          "value_usd": 356864.18375738687
         }
       ]
     },
@@ -5205,16 +5205,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 379843.2832148187,
-      "nav_per_share_usd": 0.0034819257788506618,
-      "unrealized_pnl_usd": -304356.7167851813,
+      "treasury_value_usd": 356463.2127644026,
+      "nav_per_share_usd": 0.0032676066803960274,
+      "unrealized_pnl_usd": -327736.7872355974,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 7,
           "avg_cost_usd": 97742.85714285714,
           "cost_usd": 684200,
-          "value_usd": 379843.2832148187
+          "value_usd": 356463.2127644026
         }
       ]
     },
@@ -5228,16 +5228,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 379025.0139766743,
-      "nav_per_share_usd": 0.001134363912179913,
-      "unrealized_pnl_usd": 21704.013976674294,
+      "treasury_value_usd": 355749.60447567113,
+      "nav_per_share_usd": 0.0010647041704596148,
+      "unrealized_pnl_usd": -1571.3955243288656,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 6.98598661,
           "avg_cost_usd": 51148.25148512559,
           "cost_usd": 357321,
-          "value_usd": 379025.0139766743
+          "value_usd": 355749.60447567113
         }
       ]
     },
@@ -5252,8 +5252,8 @@
         "solana"
       ],
       "m_nav": null,
-      "treasury_value_usd": 341373.5004629388,
-      "nav_per_share_usd": 0.003636662410386053,
+      "treasury_value_usd": 350254.7328042085,
+      "nav_per_share_usd": 0.0037312744519463997,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -5261,14 +5261,14 @@
           "amount": 5.03,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 258088.28569551103
+          "value_usd": 260837.11508091557
         },
         {
           "coin": "solana",
           "amount": 1321.0700000000002,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 83285.21476742778
+          "value_usd": 89417.61772329299
         }
       ]
     },
@@ -5282,7 +5282,7 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 336381.275522568,
+      "treasury_value_usd": 315724.5598770423,
       "nav_per_share_usd": null,
       "unrealized_pnl_usd": null,
       "holdings": [
@@ -5291,7 +5291,7 @@
           "amount": 6.2,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 336381.275522568
+          "value_usd": 315724.5598770423
         }
       ]
     },
@@ -5305,16 +5305,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 325579.9570412731,
-      "nav_per_share_usd": 0.054173037777250105,
-      "unrealized_pnl_usd": -327420.0429587269,
+      "treasury_value_usd": 305539.89665520226,
+      "nav_per_share_usd": 0.050838585133977085,
+      "unrealized_pnl_usd": -347460.10334479774,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 6,
           "avg_cost_usd": 108833.33333333333,
           "cost_usd": 653000,
-          "value_usd": 325579.9570412731
+          "value_usd": 305539.89665520226
         }
       ]
     },
@@ -5328,8 +5328,8 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 271316.6308677276,
-      "nav_per_share_usd": 0.00036437414333372856,
+      "treasury_value_usd": 254616.58054600185,
+      "nav_per_share_usd": 0.00034194622761714435,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -5337,30 +5337,7 @@
           "amount": 5,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 271316.6308677276
-        }
-      ]
-    },
-    {
-      "id": "terawulf",
-      "name": "TeraWulf",
-      "symbol": "WULF.US",
-      "country": "US",
-      "website": "https://www.terawulf.com/",
-      "listed_under": [
-        "bitcoin"
-      ],
-      "m_nav": null,
-      "treasury_value_usd": 217053.3046941821,
-      "nav_per_share_usd": 0.0004350027149812255,
-      "unrealized_pnl_usd": null,
-      "holdings": [
-        {
-          "coin": "bitcoin",
-          "amount": 4,
-          "avg_cost_usd": null,
-          "cost_usd": null,
-          "value_usd": 217053.3046941821
+          "value_usd": 254616.58054600185
         }
       ]
     },
@@ -5374,16 +5351,39 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 217020.17775649545,
-      "nav_per_share_usd": 0.010780932824465746,
-      "unrealized_pnl_usd": -199764.57224350455,
+      "treasury_value_usd": 203693.2644368015,
+      "nav_per_share_usd": 0.010118890434018951,
+      "unrealized_pnl_usd": -213091.4855631985,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 4,
           "avg_cost_usd": 104196.1875,
           "cost_usd": 416784.75,
-          "value_usd": 217020.17775649545
+          "value_usd": 203693.2644368015
+        }
+      ]
+    },
+    {
+      "id": "terawulf",
+      "name": "TeraWulf",
+      "symbol": "WULF.US",
+      "country": "US",
+      "website": "https://www.terawulf.com/",
+      "listed_under": [
+        "bitcoin"
+      ],
+      "m_nav": null,
+      "treasury_value_usd": 203693.2644368015,
+      "nav_per_share_usd": 0.00040822747747720604,
+      "unrealized_pnl_usd": null,
+      "holdings": [
+        {
+          "coin": "bitcoin",
+          "amount": 4,
+          "avg_cost_usd": null,
+          "cost_usd": null,
+          "value_usd": 203693.2644368015
         }
       ]
     },
@@ -5396,9 +5396,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 264.55,
-      "treasury_value_usd": 217020.17775649545,
-      "nav_per_share_usd": 0.004752960529051587,
+      "m_nav": 281.86,
+      "treasury_value_usd": 203693.2644368015,
+      "nav_per_share_usd": 0.004461087701200208,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -5406,7 +5406,7 @@
           "amount": 4,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 217020.17775649545
+          "value_usd": 203693.2644368015
         }
       ]
     },
@@ -5420,16 +5420,16 @@
         "bitcoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 109519.8888120049,
-      "nav_per_share_usd": 0.0005180694835004962,
-      "unrealized_pnl_usd": -131594.1011879951,
+      "treasury_value_usd": 102778.73310569671,
+      "nav_per_share_usd": 0.00048618132973366466,
+      "unrealized_pnl_usd": -138335.25689430328,
       "holdings": [
         {
           "coin": "bitcoin",
           "amount": 2.01830401,
           "avg_cost_usd": 119463.66295927836,
           "cost_usd": 241113.99,
-          "value_usd": 109519.8888120049
+          "value_usd": 102778.73310569671
         }
       ]
     },
@@ -5444,8 +5444,8 @@
         "ethereum"
       ],
       "m_nav": null,
-      "treasury_value_usd": 57484.45699929367,
-      "nav_per_share_usd": 0.0028096020038755457,
+      "treasury_value_usd": 54178.01582563148,
+      "nav_per_share_usd": 0.0026479968634228485,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -5453,14 +5453,14 @@
           "amount": 0.82,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 44495.92746230733
+          "value_usd": 41757.119209544304
         },
         {
           "coin": "ethereum",
           "amount": 8.02,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 12988.529536986336
+          "value_usd": 12420.896616087179
         }
       ]
     },
@@ -5473,9 +5473,9 @@
       "listed_under": [
         "bitcoin"
       ],
-      "m_nav": 150744.54,
-      "treasury_value_usd": 54263.32617354552,
-      "nav_per_share_usd": 0.00010755862472456992,
+      "m_nav": 162910.35,
+      "treasury_value_usd": 50923.31610920037,
+      "nav_per_share_usd": 0.0001009381885217054,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -5483,7 +5483,7 @@
           "amount": 1,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 54263.32617354552
+          "value_usd": 50923.31610920037
         }
       ]
     },
@@ -5497,8 +5497,8 @@
         "litecoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 43564.39856803655,
-      "nav_per_share_usd": 0.008575669009456013,
+      "treasury_value_usd": 43305.234025357706,
+      "nav_per_share_usd": 0.008524652367196399,
       "unrealized_pnl_usd": null,
       "holdings": [
         {
@@ -5506,7 +5506,7 @@
           "amount": 1101,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 43564.39856803655
+          "value_usd": 43305.234025357706
         }
       ]
     },
@@ -5520,7 +5520,7 @@
         "litecoin"
       ],
       "m_nav": null,
-      "treasury_value_usd": 3224.794262756566,
+      "treasury_value_usd": 3205.609966454726,
       "nav_per_share_usd": null,
       "unrealized_pnl_usd": null,
       "holdings": [
@@ -5529,7 +5529,7 @@
           "amount": 81.5,
           "avg_cost_usd": null,
           "cost_usd": null,
-          "value_usd": 3224.794262756566
+          "value_usd": 3205.609966454726
         }
       ]
     }

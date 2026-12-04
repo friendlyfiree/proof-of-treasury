@@ -687,7 +687,7 @@ export function mnavData(): MnavData | null {
 
 // ---------- flows ----------
 
-type FlowFileEvent = { sig: string; time: number; fund: string; type: "IN" | "OUT" | "STAKE" | "UNSTAKE"; sol: number; counterparty?: string; counterparty_fund?: string; validator?: string };
+type FlowFileEvent = { sig: string; time: number; fund: string; type: "IN" | "OUT" | "STAKE" | "UNSTAKE"; sol: number; counterparty?: string; counterparty_label?: string; counterparty_fund?: string; validator?: string };
 export type FlowKind = FlowFileEvent["type"];
 /** compact event for the browser: time (ms), fund index, kind, SOL, counterparty label */
 export type FlowEv = { t: number; f: number; k: FlowKind; s: number; c: string | null; sig: string };
@@ -711,6 +711,7 @@ export function flowsData(maxEvents = 1500): FlowsData | null {
   const label = (e: FlowFileEvent): string | null => {
     if (e.validator) return vnames.get(e.validator) ?? shortAddress(e.validator);
     if (e.counterparty_fund) return byRegistry.get(e.counterparty_fund)?.ticker ?? e.counterparty_fund;
+    if (e.counterparty_label) return e.counterparty_label;
     return e.counterparty ? shortAddress(e.counterparty) : null;
   };
   const events = file.events.slice(0, maxEvents).map((e) => ({ t: e.time, f: idx.get(e.fund)!, k: e.type, s: Math.round(e.sol * 10) / 10, c: label(e), sig: e.sig }));

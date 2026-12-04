@@ -20,3 +20,6 @@ Thumbs.db
 # Next.js
 next-env.d.ts
 *.tsbuildinfo
+
+# private counterparty labels (exchange, custodian and OTC addresses)
+.private/

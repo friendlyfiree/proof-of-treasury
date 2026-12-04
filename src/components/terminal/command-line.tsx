@@ -7,10 +7,10 @@ export type Entry = { key: string; label: string; name: string; href: string; ta
 
 // Function words, before or after the ticker: VERIFY ASOL, ASOL VERIFY, RCPT IB1T
 const VERBS: Record<string, { label: string; what: string; query: string }> = {
-  VERIFY: { label: "VERIFY", what: "print the proof receipt and re-check it live", query: "?verify=1" },
-  RCPT: { label: "RCPT", what: "print the proof receipt", query: "" },
-  RECEIPT: { label: "RCPT", what: "print the proof receipt", query: "" },
-  PROOF: { label: "RCPT", what: "print the proof receipt", query: "" },
+  VERIFY: { label: "VERIFY", what: "show the proof and re-check it live", query: "?verify=1" },
+  RCPT: { label: "PROOF", what: "show the proof", query: "" },
+  RECEIPT: { label: "PROOF", what: "show the proof", query: "" },
+  PROOF: { label: "PROOF", what: "show the proof", query: "" },
 };
 
 /** A verb and a holder in the query: the receipt commands for the holders that match the rest. */

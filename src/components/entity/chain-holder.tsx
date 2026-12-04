@@ -112,7 +112,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
           {h.country ? <span className="text-[12px] text-muted-foreground">{h.country}</span> : null}
           <span className="ml-auto">
             <Link href={`/receipt/${h.id}`} className="flex h-7 items-center bg-accent px-2.5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
-              PRINT PROOF RECEIPT
+              VERIFY LIVE
             </Link>
           </span>
         </div>
@@ -146,6 +146,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
         <div className="xl:col-span-7">
           <Panel code="FLOW" title="Latest transfers" meta={<Link href="/#live" className="hover:text-foreground">Live feed &rarr;</Link>} i={1}>
             {h.transfers.length ? (
+              <div className="overflow-x-auto">
               <table className="w-full text-[12px]">
                 <thead>
                   <tr className="border-b border-border">
@@ -176,6 +177,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
                   ))}
                 </tbody>
               </table>
+              </div>
             ) : (
               <p className="px-3 py-3 font-sans text-[12px] text-muted-foreground">No transfers of $1,000 or more in the last 30 days.</p>
             )}

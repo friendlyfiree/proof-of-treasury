@@ -2,13 +2,13 @@ import { ImageResponse } from "next/og";
 import * as f from "@/lib/format";
 import { type Verdict, receipt, receiptIds } from "@/lib/receipt";
 
-// Share card for a proof receipt. Images cannot read CSS variables, so colors are written out.
+// Share card for a holdings proof. Images cannot read CSS variables, so colors are written out.
 const BG = "#07080a";
 const FG = "#d9dde3";
 const MUTED = "#7f8794";
 const ACCENT = "#ffb224";
-const PAPER = "#f1eee6";
-const INK = "#17191d";
+const PAPER = "#0c0e11";
+const INK = FG;
 const TONE: Record<Verdict, { screen: string; ink: string; text: string }> = {
   verified: { screen: "#3ddc97", ink: "#0f8a55", text: "VERIFIED ON-CHAIN" },
   partial: { screen: "#ffb224", ink: "#b46a00", text: "PARTLY VERIFIED" },
@@ -17,7 +17,7 @@ const TONE: Record<Verdict, { screen: string; ink: string; text: string }> = {
   custody: { screen: FG, ink: "#3b4350", text: "HELD ON-CHAIN" },
 };
 
-export const alt = "Proof receipt: reported holdings next to what was found on-chain";
+export const alt = "Holdings proof: reported holdings next to what was found on-chain";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const dynamicParams = false;
@@ -44,7 +44,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
         <div style={{ display: "flex", flexDirection: "column", width: 600, paddingRight: 40 }}>
           <div style={{ display: "flex", alignItems: "center", fontSize: 22, letterSpacing: 4 }}>
             <div style={{ display: "flex", background: ACCENT, color: BG, padding: "2px 10px", marginRight: 14, fontWeight: 700 }}>POT</div>
-            PROOF RECEIPT
+            HOLDINGS PROOF
           </div>
           <div style={{ display: "flex", fontSize: 46, fontWeight: 700, marginTop: 44, lineHeight: 1.1 }}>{r.name}</div>
           <div style={{ display: "flex", fontSize: 120, fontWeight: 700, color: tone.screen, marginTop: 26, letterSpacing: -3 }}>{big}</div>
@@ -76,10 +76,9 @@ export default async function Image({ params }: { params: Promise<{ id: string }
               alignItems: "center",
               alignSelf: "center",
               marginTop: "auto",
-              border: `4px solid ${tone.ink}`,
-              color: tone.ink,
+              border: `2px solid ${tone.screen}`,
+              color: tone.screen,
               padding: "8px 16px",
-              transform: "rotate(-7deg)",
             }}
           >
             <div style={{ display: "flex", fontSize: 26, fontWeight: 700, letterSpacing: 3 }}>{tone.text}</div>

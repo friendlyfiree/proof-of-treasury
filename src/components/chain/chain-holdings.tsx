@@ -105,7 +105,7 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
                 &#8627;
               </span>
             ) : (
-              <Link href={`/entity/${r.id}`} className="group/n flex min-w-0 items-center gap-2.5">
+              <Link href={`/entity/${r.id}`} className="group/n flex min-h-6 min-w-0 items-center gap-2.5">
                 <Logo src={logoOf(r)} name={r.name} size={16} />
                 <span className="w-14 shrink-0 font-semibold text-accent">{r.ticker ?? "--"}</span>
                 <span className="truncate group-hover/n:underline">{r.name}</span>

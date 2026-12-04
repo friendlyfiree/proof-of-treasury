@@ -12,6 +12,8 @@ import { LiveTransfers } from "@/components/live/live-transfers";
 import * as f from "@/lib/format";
 import { CgCredit } from "@/components/cg";
 import { proofMap } from "@/lib/proof-map";
+import { feedData } from "@/lib/feed-data";
+import { MIN_USD } from "@/lib/transfers";
 
 const td = "px-3 py-1.5 whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
@@ -33,6 +35,10 @@ export default function Overview() {
   const fl = flowsData();
   const feed = liveFeed();
   const map = proofMap();
+  // the live feed's first render: the newest moves on Solana and on the other chains, $1,000 or more
+  const fd = feedData();
+  const big = (fd?.events ?? []).filter((e) => (e.usd ?? MIN_USD) >= MIN_USD);
+  const initial = [...big.filter((e) => e.chain === "solana").slice(0, 36), ...big.filter((e) => e.chain !== "solana").slice(0, 24)];
   const recent = (feed?.events ?? []).map((t) => ({ id: t.id, time: t.time, type: t.type }));
   const move = fl?.funds
     .map((fund, i) => ({ fund, net: fl.totals["30"][i].in - fl.totals["30"][i].out }))
@@ -49,56 +55,45 @@ export default function Overview() {
     <div className="space-y-3">
       <section className="relative left-1/2 -mt-4 -ml-[50vw] w-screen overflow-hidden border-b border-border">
         <div className="pm-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-[1480px] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:py-14">
+        <div className="relative mx-auto grid max-w-[1480px] grid-cols-[minmax(0,1fr)] gap-10 px-4 pt-8 pb-6 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-10">
           <div>
             <p className="flex items-center gap-2 text-[12px] tracking-[0.2em] text-muted-foreground">
               <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
               LIVE ON BITCOIN, ETHEREUM, SOLANA AND MORE
             </p>
-            <h1 className="mt-5">
+            <h1 className="mt-4">
               <span className="block text-[38px] leading-none font-medium tracking-tight tabular-nums sm:text-[56px] xl:text-[64px]">
                 <CountUp to={map.usd} format="usd" ms={1800} />
               </span>
-              <span className="mt-4 block font-sans text-[22px] leading-snug font-normal sm:text-[28px]">in crypto, proven on-chain.</span>
+              <span className="mt-3 block font-sans text-[22px] leading-snug font-normal sm:text-[28px]">in crypto, proven on-chain.</span>
             </h1>
             <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground">
               Held by {map.holders} funds, companies and governments at {(feed?.addresses ?? stats.wallets).toLocaleString("en-US")} addresses we traced. Read on every chain
               each day, checked against what they disclose, and watched live.
             </p>
-            <ul className="mt-7 max-w-xl divide-y divide-border border-y border-border bg-background/60 backdrop-blur-[2px]">
-              {findings.map((x) => (
-                <li key={x.href}>
-                  <Link href={x.href} className="group flex items-baseline gap-4 px-1 py-2.5 hover:bg-accent-soft">
-                    <span className={`w-[150px] shrink-0 text-right text-[22px] leading-none tabular-nums ${x.cls}`}>{x.big}</span>
-                    <span className="font-sans text-[14px] text-muted-foreground group-hover:text-foreground">{x.text}</span>
-                    <span className="ml-auto pr-2 text-dim group-hover:text-accent">&rarr;</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/etfs" className="flex h-10 items-center bg-accent px-4 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
-                SEE THE ETFs &rarr;
-              </Link>
-              <Link href="/treasuries" className="flex h-10 items-center border border-border-strong bg-background/60 px-4 text-[12px] tracking-wider hover:border-accent hover:text-accent">
-                STRESS TEST
-              </Link>
-              <Link href="#live" className="flex h-10 items-center border border-border-strong bg-background/60 px-4 text-[12px] tracking-wider hover:border-accent hover:text-accent">
-                LIVE TRANSFERS
-              </Link>
-            </div>
+            {fd ? (
+              <Panel id="live" code="LIVE" title="Live transfers" meta={<>Prices: <CgCredit /></>} className="mt-5" i={1}>
+                <LiveTransfers initial={initial} ctx={fd.ctx} prices={fd.prices} addresses={feed?.addresses ?? stats.wallets} hot={feed?.hot ?? 0} />
+              </Panel>
+            ) : null}
           </div>
           <ProofMap map={map} recent={recent} />
         </div>
+        <ul className="relative mx-auto mb-8 grid max-w-[1480px] divide-y divide-border border-y border-border bg-background/60 px-4 backdrop-blur-[2px] sm:px-6 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+          {findings.map((x) => (
+            <li key={x.href}>
+              <Link href={x.href} className="group flex items-baseline gap-4 px-1 py-2.5 hover:bg-accent-soft lg:px-4">
+                <span className={`shrink-0 text-[22px] leading-none tabular-nums ${x.cls}`}>{x.big}</span>
+                <span className="font-sans text-[14px] text-muted-foreground group-hover:text-foreground">{x.text}</span>
+                <span className="ml-auto pr-2 text-dim group-hover:text-accent">&rarr;</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <MethodBand map={map} addresses={feed?.addresses ?? stats.wallets} />
 
-      {feed ? (
-        <Panel id="live" code="LIVE" title="Latest transfers" meta={<>Prices: <CgCredit /></>} i={1}>
-          <LiveTransfers initial={feed.events} entities={feed.entities} prices={feed.prices} addresses={feed.addresses} hot={feed.hot} />
-        </Panel>
-      ) : null}
 
       <div className="grid gap-3 lg:grid-cols-3">
         <div className="min-w-0 lg:col-span-2">

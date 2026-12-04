@@ -191,7 +191,7 @@ export function VerifyLive({ checks }: { checks: LiveCheck[] }) {
       )}
       {target && result
         ? createPortal(
-            <div className={`rc-stamp-live border-[3px] border-double px-2.5 py-1 text-center uppercase mix-blend-multiply ${result.ok ? "border-[#1f5fbf] text-[#1f5fbf]" : "border-[#b46a00] text-[#b46a00]"}`}>
+            <div className={`border bg-card px-2.5 py-1 text-center uppercase ${result.ok ? "border-link/40 text-link" : "border-partial/40 text-partial"}`}>
               <div className="text-[13px] leading-tight font-bold tracking-[0.12em]">{result.ok ? "Re-checked live" : "Changed since snapshot"}</div>
               <div className="text-[12px] font-semibold tracking-[0.12em]">{result.at}</div>
             </div>,

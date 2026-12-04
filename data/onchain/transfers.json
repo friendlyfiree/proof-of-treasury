@@ -1,6 +1,6 @@
 {
   "note": "Transfers of attributed ETFs, treasury companies and governments over the last 30 days, worth 1000 USD or more at the current CoinGecko price, netted per entity. Solana from fetch-flows.ts, Bitcoin through Esplora, Ethereum and Arbitrum through Blockscout, Avalanche through Routescan. BNB and HYPE are not read yet.",
-  "fetched_at": "2026-12-03T14:47:57.285Z",
+  "fetched_at": "2026-12-04T10:42:43.685Z",
   "window_days": 30,
   "entities": {
     "solana:21shares-asol": {
@@ -23,10 +23,20 @@
       "ticker": "BSOL",
       "kind": "etf"
     },
+    "solana:bitwise-bsol": {
+      "name": "Bitwise Solana Staking ETF",
+      "ticker": "BSOL",
+      "kind": "etf"
+    },
     "solana:bitwise-esol": {
       "name": "Bitwise Physical Solana ETP",
       "ticker": "ESOL",
       "kind": "etf"
+    },
+    "solana:forward-industries": {
+      "name": "Forward Industries",
+      "ticker": "FWDI",
+      "kind": "treasury_company"
     },
     "solana:franklin-soez": {
       "name": "Franklin Solana ETF",
@@ -61,6 +71,11 @@
     "solana:sharps-technology": {
       "name": "SkyAI (formerly Sharps Technology)",
       "ticker": "SKYA",
+      "kind": "treasury_company"
+    },
+    "solana:solana-company": {
+      "name": "Solana Company",
+      "ticker": "HSDT",
       "kind": "treasury_company"
     },
     "solana:virtune": {
@@ -113,6 +128,11 @@
       "ticker": "FIN",
       "kind": "government"
     },
+    "bitcoin:german-government": {
+      "name": "German Government (BKA, ZIT Frankfurt)",
+      "ticker": "DEU",
+      "kind": "government"
+    },
     "bitcoin:globalx-ebtc": {
       "name": "Global X 21Shares Bitcoin ETF",
       "ticker": "EBTC",
@@ -157,6 +177,11 @@
       "name": "Silvia (formerly ProCap Financial)",
       "ticker": "BRR",
       "kind": "treasury_company"
+    },
+    "bitcoin:roswell-new-mexico": {
+      "name": "City of Roswell, New Mexico",
+      "ticker": "RSW",
+      "kind": "government"
     },
     "bitcoin:taiwan-moj": {
       "name": "Taiwan Ministry of Justice",
@@ -243,6 +268,11 @@
       "ticker": "NCIQ",
       "kind": "etf"
     },
+    "evm:hyperion-defi": {
+      "name": "Hyperion DeFi",
+      "ticker": "HYPD",
+      "kind": "treasury_company"
+    },
     "evm:hyperliquid-strategies-inc": {
       "name": "Hyperliquid Strategies Inc.",
       "ticker": "PURR",
@@ -277,14 +307,6 @@
   "hot": {
     "bitcoin": [
       {
-        "address": "bc1qsvzgp5z04p3h2ng5s7h9elkhzkpkqlftlxqcsz",
-        "id": "bitwise-bitw"
-      },
-      {
-        "address": "bc1qtfzkmtefrwpkdjceaw4tj6nlasrpd906grc24p",
-        "id": "virtune"
-      },
-      {
         "address": "1BYd4LRw6Feyfh1hKkJ2XwCH6cjkuFnMhy",
         "id": "virtune-virbtc"
       },
@@ -293,64 +315,64 @@
         "id": "virtune-virbtc"
       },
       {
+        "address": "bc1qtdz97faywwsmhfszyppj0ygny5nqnss3kgh7ew",
+        "id": "h100-group"
+      },
+      {
+        "address": "bc1qv2qz397zder2uze74xej0atjjvua5wjptf9pfv6rk9lw5n0k0tfqd06qxr",
+        "id": "bit-bbit"
+      },
+      {
+        "address": "bc1qsvzgp5z04p3h2ng5s7h9elkhzkpkqlftlxqcsz",
+        "id": "bitwise-bitw"
+      },
+      {
         "address": "36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3",
         "id": "coinshares-bitc"
       },
       {
-        "address": "37UswEdhZuHDyknPN9FfH73qkZNR2cqnso",
-        "id": "monochrome-ibtc"
+        "address": "bc1qtm2qfwqdyxzswrmv4q9vtgsaawm8yu4prpjat2vm5ayqp8w7ud7sqafmje",
+        "id": "procap-btc"
       },
       {
-        "address": "bc1qs2psqwze24fxcmknsymgn5q6lyqknel47unwmy",
-        "id": "hashdex-nciq"
-      },
-      {
-        "address": "bc1q282a62y7u6zamhalgja83gqu7rzk2sj2qafdjw",
-        "id": "bitwise-bitw"
+        "address": "bc1qtfzkmtefrwpkdjceaw4tj6nlasrpd906grc24p",
+        "id": "virtune"
       }
     ],
     "ethereum": [
       {
-        "address": "0x8ceb3a194731a9f9e592e093398afc430e825f3a",
-        "id": "bitwise-bitw"
+        "address": "0x7f1b1cb4c15d36b27f0a21079d4e577066bd7d69",
+        "id": "xtrackers-xeth"
       },
       {
-        "address": "0x3e51333158ed1768668ac5dc6ac75fe1e3074fa8",
+        "address": "0x5cb64ffeced08fffc7ab8e280d0fc389d1fa156f",
+        "id": "xtrackers-xeth"
+      },
+      {
+        "address": "0xee34fcaa27e5f9b6aec5cc193ada26fd0389587a",
         "id": "3iq-qeth"
       },
       {
-        "address": "0xf7eb579ece18fce70150875ae3ea9439541e9268",
-        "id": "globalx-eeth"
-      },
-      {
-        "address": "0x044debb5ddbcdd0aeff89a86a5ca1c82f1e33bb1",
+        "address": "0xa9fb11b6030eb7ce6d10cfe911a996b92f1f5252",
         "id": "3iq-ethq"
       }
     ],
     "solana": [
       {
-        "address": "48KZpDEKg4bjxaWqBeKm4cnBW1tKkzN7fXvTMNcoHnMw",
-        "id": "virtune"
+        "address": "AP3cG5Vkt1KmffdPo46g7CZ8qXLB1pqrkRQnJipwQMRG",
+        "id": "purpose-soll"
       },
       {
-        "address": "J7t5zNxjZtdF6CMtcDwV5NpwYw8jWZDHSXZoDYNAoTq2",
-        "id": "virtune"
+        "address": "4t92ZhHzGbW2yqbkBXJRcpCCXP2zrb1m46BTD2w2658B",
+        "id": "purpose-soll"
       },
       {
-        "address": "9TtddXUqc2hFa4TLiiCRSkKDRrNL9gCnKfnoyaFNH9V8",
-        "id": "morgan-stanley-msol"
+        "address": "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1",
+        "id": "forward-industries"
       },
       {
-        "address": "7bp8AtUvCzUVn1XvVHMVy7E6TmvSMUq4B98q3TQig2FV",
-        "id": "morgan-stanley-msol"
-      },
-      {
-        "address": "BdUMxPNuAHTSKcKrEGDfiBEQX19b7YYdVQpqY9HjXBPQ",
-        "id": "3iq-solq"
-      },
-      {
-        "address": "FsFrxhiVBJTWzzHaeJi8yhffgP4gwRiZWoR6iYf1KMn2",
-        "id": "3iq-solq"
+        "address": "FsBPVNNP9is66hr5SqxUQ7avuQp3qnJhUF7Q1Q74vpcW",
+        "id": "forward-industries"
       },
       {
         "address": "Aas6tNwbDuyntkVbWLe2aFNgWf9gFwzXV3B6ZYfVpR2G",
@@ -359,6 +381,14 @@
       {
         "address": "4MYULUXWoJHLWGhVJweaqQEeHhnhwJEBBz6Uyf3yRNKh",
         "id": "21shares-asol"
+      },
+      {
+        "address": "48KZpDEKg4bjxaWqBeKm4cnBW1tKkzN7fXvTMNcoHnMw",
+        "id": "virtune"
+      },
+      {
+        "address": "J7t5zNxjZtdF6CMtcDwV5NpwYw8jWZDHSXZoDYNAoTq2",
+        "id": "virtune"
       }
     ]
   },
@@ -431,6 +461,9 @@
         "bc1qfnqjs9vw2ujeze7uejf2nvyg42w3fz0c5hrurn",
         "bc1qkdauucvpqcwr3p7jc9tprlratf96d8vu52t7ux",
         "bc1qsdak53v6pz8z234lquxjvsef0mnk929f7grk5l"
+      ],
+      "german-government": [
+        "bc1qcatv4gxq24z8hwt67sftjlnlm6dxnk04saz5zw"
       ],
       "globalx-ebtc": [
         "bc1q2gwxvllf756qmk9hcny7xzc44eny0clyryhpvk",
@@ -547,8 +580,15 @@
         "bc1qz46re47qlyf9z384c3guc4esulkr4u4wwawtqxt7et80pwm83rus23y0a5",
         "37Xu1FLdZqd2Y3vwmgAPS9u2q7iCyTFEbX"
       ],
+      "roswell-new-mexico": [
+        "bc1q6l4g35excrwmsackchlt6km3ex08vev0w222h4"
+      ],
       "taiwan-moj": [
-        "1AM12zLWZdjkHq3MR3X3w8oKEHB4n2mEXg"
+        "1AM12zLWZdjkHq3MR3X3w8oKEHB4n2mEXg",
+        "1KiqNvpUNgBYesaTi8QamvZBVUmkr1m7yZ",
+        "37Q5RLZxEpxWqrn6rQAKbw3NNTLoBpEDmm",
+        "3JfPWfuRfad3TfW6S5eD2QDmezuiEG65Ws",
+        "3PHde7cPvhJ1DiSAXAWWYDofXthyEqpVsY"
       ],
       "us-government": [
         "36Ffa3gFRn47M26LfEe5bNXq93zyvju6ZA",
@@ -816,7 +856,55 @@
         "0xfacb52a5620ec92ab16b049adee0f238b3b93040",
         "0xfd8dfffdcc97a42dd92d42f87b897e975a3b9ad0",
         "0xfe7026a22f19b4ed8cac3617e3163b2e25855340",
-        "0xffd344f7f636ddae0923a0192b3dcb03cc26141d"
+        "0xffd344f7f636ddae0923a0192b3dcb03cc26141d",
+        "0x035701ba00979cb88ac96515f754d6ebfcd5a56a",
+        "0x0934b365e1cd854a3acee4d8f421ee02c75e45bf",
+        "0x15a324f3f4159eb633267d45b18993c1eaa0c756",
+        "0x16d1e8af243961848fc1edf18cd77f337cf5659a",
+        "0x1f17af5a646d87632be3ad3e200f7c0a3bd152b0",
+        "0x1fdffd549d16bf05ba548d97114334d7371eeb54",
+        "0x25eefe4ef86988144ea95a7a5b433fccc032759f",
+        "0x279aea951646b6d267185b783c95af7fc1e44c25",
+        "0x27a85a2e01511b9898cfb27543b8f109513e04d1",
+        "0x2a2516d71e5726c4d7f161d6bcfdbd6c680495df",
+        "0x2d874acd70f4db405e9b2654de1d9c574bf9b59f",
+        "0x370fc141c1dba3a17a03f1f8e24f115424da2409",
+        "0x3e3cedc05aba43e544939c77e71200c593cca56f",
+        "0x45cd6e66c38014fceed646bb241160ab33e8c1c0",
+        "0x46c301dab907d39727379313f2e5264f99f2f054",
+        "0x4bc0b8cb67942bf54d0760748e78dd486fcb164f",
+        "0x4c39593b208c519953ed6d6c25cc941ac16fb893",
+        "0x4fbcfbe2d74acb0809507a85b4baffa362849c9e",
+        "0x597260ef6eaf7326dffbc6cb848811845a332826",
+        "0x5a203e8a5181896b60ce3967adbf87a70db5ac74",
+        "0x5ca625b27185212ea6140639fd04b048d413faba",
+        "0x746269e02290c7c2a0d43ef0922b168e2733cc4a",
+        "0x75ce18c1aedac29b9f3cb1d6fea425fa9a0b9ee2",
+        "0x7ae98f47b553ea639a7eff8081edc10d06d3ca6e",
+        "0x7c8dce9ca4d7a0ef5090e059551279cf10876bd8",
+        "0x7d7a201b667335fe94e09a097a26e6e264ef9832",
+        "0x8ebc735191045860285482388ec22ce1a3a8ba51",
+        "0x9598f07d8ebdd2fdf7e8d13e316c90bc0ce1525d",
+        "0x95a3cac9d1e0946bd98717e89de28c9ff46ec42f",
+        "0x9a2fa476814f734b1707ba7468fa68993a3fc259",
+        "0xa0bb284caf873508bb205f77a2817731d1fd89c5",
+        "0xa7601e43c64f00f06c9b1331a631aa4b7187483f",
+        "0xb02b799cc2bf173577e87b4cbaba3821690203ba",
+        "0xbf9813476acd4db5686b2bfe839439e8f78979b1",
+        "0xc3f3ca75b3c45e5eec7a847dc44c9d6b8b347fea",
+        "0xcf2435dc69201d9160dde6cde808df7e6174fe00",
+        "0xd2c7a18267a3d08b5c3afbe4e587a1bcc2ecfb38",
+        "0xd60692d125b6de277f5be9912ae655fd29c1152f",
+        "0xd8fd95a7988c737ecfe0ef15825318d0e0bf983d",
+        "0xdc0221c5f6c24f0f6e9fe68fabb9a1b47f9c2b2c",
+        "0xe152db1f46e878a76733230f80530dcd2a5ea8e0",
+        "0xe729e9cc75f37791a723948173aaf5c52c1d7e08",
+        "0xea375d38053b696f6779586fc090fdaa33fdbfdc",
+        "0xf1ec95566f73d2ed032e826514385e4f5b29fe57",
+        "0xf60dc0c8e465bf15f2a19e8df78a76da6118a9e0",
+        "0xf73975e3d12dcf0f39ae55b2a72764b3bbcdfe46",
+        "0xf9cd2a0e259f450b22942a4ad657d10a32c02c27",
+        "0xfc729808addc8b1bc85aaa20a908dc75367e8dee"
       ],
       "avalanche-treasury-corp": [
         "0x8da8c161a493e957c0a3e44a3ce920b8ab0a2c45",
@@ -966,6 +1054,9 @@
         "0xcfe7786083abd22cb8ec7b8c00a1c5028e5a3f18",
         "0xeda11f473ed3a422ebdbe2093e1d775ddc1551fc"
       ],
+      "hyperion-defi": [
+        "0x14a2cf7a40da8dc1ef904615c0234e6ffca880a1"
+      ],
       "hyperliquid-strategies-inc": [
         "0x058226e191fae1af7f4f400c996a60c13dbe7583",
         "0x08d8983f65f2519b757160f42f6184bdf264a3a4",
@@ -1008,7 +1099,10 @@
         "0xd08ca5047fc2fde96c6527ee472dc1957ed77b79",
         "0xd61ef15192739095e7d9c0e9391a376bec241697",
         "0xddefc0647dc8ff1146bd07839beafb49eed036c5",
-        "0xe181bf09a54db70d91d0027e642057ad2baed723"
+        "0xe181bf09a54db70d91d0027e642057ad2baed723",
+        "0x504bcbc470410cf494c27ba8698bdd0fc22ac13a",
+        "0xaee9bd12bdcbdd22926aff22b4f3905343854171",
+        "0xe6a0976fafc003f612002f0d75cf7ef23d763f49"
       ],
       "virtune": [
         "0x03b08a39075f7e1c070355bce55030cce4e0f078",
@@ -1353,11 +1447,301 @@
         "HoAjWjB58dNjwii7WBgsugkMn8VSezHbkkazMSsEQQK5",
         "tFDsTJEaijK4dmSbjFqYxSYKqp6NhV2hpCnUPLdHSQo"
       ],
+      "bitwise-bsol": [
+        "2EPGwCS53Bow7zovaYgnV6j5VFMJpvNEYt326fnjJdvJ",
+        "46RKNrVdnTVtvFUpPUk4sW198tGVVMQ4G7HNz5xthcNf",
+        "ApTTq3s636tzxVPyXUrHdWrdwAVUUjLUsGnpfuKQPy7e",
+        "BNu9yzfQVJB6qRTUdxHg3aSn9iYaKLnkHUiHmScs7Nmz",
+        "3hwZUGJz9WUW28Adj7NnWk315Rvcxch2o1a7qSpDC4oa",
+        "2FXDbE6wJfYKhiKz66gb9aYChqtXT1mp1v3GevCcroHx",
+        "9Bn7g3EEX4PVPaa57ikp5eHArc7MwbjqBujgQjsiGwPD",
+        "6aUcV87QCLd4STYMXNZnjq1LWBVDnT6f4pV1pPrQH2Na",
+        "GEEWnG3Gi3uKzpvwu3DbkRvWLaSwRNLngdE7pELdGRk4",
+        "2q6QatuXxYdnnP1Ur6ijb1rf7chNvHAAGZTKQKfhuhde",
+        "CDQv73CYd3iCP9VCqo6zF1yUU5sqUkNH1ERTjuApXSiV",
+        "6yCS5tEpgWhgwdsKTcJYvQ1R21EWWdnBFZfX1wjFQ8Xw",
+        "2sFWrhP8FXjhqtEvKLqQDgVJvWPTptCnpcGgHsPiEcku",
+        "6uMziYvJvMoLThMuztFaym4L83bnJMEZtNtXRMMqsZH3",
+        "BCidvXsyHwbkpkHAen2tCGw2t5yXZFVVEouW8rPvE447",
+        "VdgkiR8X55qfZK3pKVuL9aJQPeFB7RnJ9qturHVSxWT",
+        "HHunxz8yFH1bcuefm9H5J62Yr9CW8cwb7GzMs62SiSZe",
+        "GqsakBfwxqsn1AcopH9LyuRbjYeoKyCShCoavUkURGSQ",
+        "Hu6AKyqaJfgBafqnTRt6iZc9ea9jtzEpUF1TkwsMwhgz",
+        "EiGWaitXEw7VfLuUwQr7VRo5zE6Cj4d1xQHqeP45eQga",
+        "3ZYSDi7dFRKSAuFWvZYAppBify1DUrXDnHBVEMPZhSnu",
+        "989ddHHVVbowoFRSdHaVdn1UzeXKySzYoN3xZh84B5R4",
+        "3cbUzjKUbuGvLFz5DgLNAVjNgx4qXSpjELCnZ4CporCe",
+        "HA5ij4Yb67cC3QDgrJkDhgo59XNtVtey96hFSqH6n66W",
+        "6Gm57H26Gc1acwdZQxBcu3nAtHoU2qnpbAnRVp5aJshs",
+        "AJRPKFPNP7aBNwKQe9Zy3mGU2w8a22h2rCwb2jphwbY7",
+        "F5oxHrH9kAS84iHCUUufG6UKARxHPMatLjEgWKdfns2j",
+        "DTB64JpaHcwjfyrk3ZMCwURzU8RQSzusER762aLHXoRE",
+        "7mPZ66UJxWtYKesYrNkYZUYbMUpEV461mvBRQQ67RgXJ",
+        "cpQngKNXftTdXeoWCFcXAviupuSPEesGaKETxQ9jJZp",
+        "4RSGmePTXdX1DDhjdcKmUNnbcBHb9cgQyE8UeeJvdwLX",
+        "D3wbF816zWqyr6g1ATxABjt7rooexU5MewioVek84SKG",
+        "CF3ZAdgwPrtbw7G7Wr77qbBssTCJBa3pM7GR8vEvzoHM",
+        "GUWfZmcbUk1Ts9WUPLQvePxtR83zYUuPpgcmP2tE3Pwp",
+        "7kzqNZiQStx9uoPuyArhoA6R6bFdyqBHVqB8S2UkGFXe",
+        "GuZjCeDAEdHsHFu2SDRsiX48erH7ra9rZLgRyJAQ5wWz",
+        "DN2toVyVnH5hUkcG98rHxdxAshvzvG8Qbgk9hisunjZM",
+        "HuMKvdoetyuEUbNeDYZPHnzAtjPHQyXupHRufZB2Gszg",
+        "GgGf619n8KGbST35ZvmcKhdf5uBV66Snk2gSMS2HS2BT",
+        "7uxEzTCjBGHBUZRdE4q9SKNx8ZwGmqaxBCU1JNR5RGY5",
+        "3NLPXBibRvw8LcxipTeZwg5ijSFerNMvvf5pcWmm284C",
+        "C1NcJjRB1sa8kYx7vWUZ5HLqJu13tbA3A28wGr1vVxJx",
+        "2VqkQRxsGhX6ehxBasrJDT2uPHsg8ZEqzFBSUBsmwJQg",
+        "5TENs45Jr2AtJmfBEw7GtctHJxr2MtdHdvbHksZajism",
+        "3om6KwRDWXvyktUCTe2aYLy7RUzy65pfNCaJfuhQmPaj",
+        "J4oWEiC1WutTPfTwj5GcucRUcvgEF6yePdkEfiQfKcPg",
+        "3YXhCdETu74veuqfVxqwu4J7MB6mq3p3zPMj5ZUuMDL7",
+        "7F2XDK5fjoVEZA5EzBD8teB181pdqzNPKpBV836W4qzh",
+        "8gxGGRAueS3YghoGYrCnD2h3sPcWKw6N8JMydfNVJCyu",
+        "4GpGMwaDiRG2uPadts8Nx6seYhgxD5zqVg8SBtcFTkE1",
+        "CWNnD3vdniPrdR5Dndj6StNZJuYpHzdWg9mEU9uzjD1u",
+        "8nnEJB4MpVBTWvhDuJLGKrgrvCUzDWuabXQghUvJx9Uu",
+        "FPSRkjY37gLfoYb6mDYrLbwb5RRjpNaaR18gn3Yim1Ck",
+        "5rWbMctnTPno1vuqdhkmKmBcVypv9K9vi2F4dBh1w4yi",
+        "BXU1YrPPL98yhFUD83kap7HfH4GUTnGjLgtxRmCjvHvv",
+        "8Bgcdy7EE7sakRpDgdU9GQ6bcM9UZYkjuTkJWaZrcBGA",
+        "Gb3zEWDGJyqQpMWse5TVNsgfsGog2Uog4ofEHQmGkVRW",
+        "J66WgMSW88qAibTrA7CfRv5DmqGkRmu6kH47nMcg4emu",
+        "3ekcdkW3seiayy8eX2NajVoUTNCQpxJDWjgfxem6CYu3",
+        "9xpHYRPsuF6L3FWNNs5yGrBMEG6XwoP7JpHVr93EmFn7",
+        "Doj63uBtywmG6jbKFjzMJHF4pPk96jTqW5VUTPdYDrcf",
+        "AAyf1KECugwHK5t5fFc58QdYobVn1dGw5cbHnNgjLzcs",
+        "FgtAiwtSpuYSQc6ZNbE697XDQJPPNr8RqBbfdK15UPag",
+        "4f4qTt9a65wZb99DRsFRE4GoYNi9Tjm7ujcLpByiVVfZ",
+        "CjaL4sZiTRacU3Jt6QDEcPHTGaFz7ETrBoJxbegzcQz7",
+        "94wDWzMewk4xpngT769tL4Tqp8CViDyUmZE2nvzFddvX",
+        "4pBbo244NeXtKR1iSSbSjshyxQUNnGS1YZQy1Q5MANLx",
+        "GMkozQsQwv2FKkLruX3nxFaWaKrgpLK7mkouTmwvfBWd",
+        "84Y6CQjzPE7nGLyNGdpjRBe48kJ3DvRHe5VhQSqddfF3",
+        "2sMQPBfttMjVwNABWcMYzaaedZFgvhBguAGXWTGTKRv5",
+        "6kphYSeDpHYvKfN1eu1AJm9TwgAU2EXSK53QnzMT78WM",
+        "7MAqhepqv6rCCfRAWZcAfS8JtbPsZVrPv9v7qaZoA7hS",
+        "B81AEBFyDNknuLW5o8sPNDmKf34zd6EPZwuqWHGVd7Sh",
+        "CBiZyCaLhURx2TYmWP492XzYX3TAFHPZa8Ts8rs7ZUoa",
+        "FsKmgKAPERnNL8jEALAR6HJvwKaihQRqZM3YgageGos2",
+        "GNphgZuUgTZSFDjYRCa6V3Ma3VnyMxxBfbo5M1uHvPns",
+        "9zMdCcSDN9nVg4A6v5EXsxF2R2h4JbZPdwhdcNj7pvRf",
+        "Gx3ddAtabj9NhNbLjhNPPvHutm7czdts8vH6GEXYz6UE",
+        "448W5ZfpfkcFzfq1PayjkehDCEaw99vGAHPFYs2Wgt1i",
+        "Cus6C1Y3ZaAMoFwUsEt8BPuTB5CLwT5rGFkuZpk2jsKo",
+        "AjLeGZA2SXzEyfDvX6Xdu9mN7ZuK3FUrx3StPwuD2YQQ",
+        "nFnkq5vFx3wRykAs5yhhmDdSN44KgQ5D3MKiytEfzDr",
+        "AdDUvYHBXm4wg7K3qAdAKZgsydj8TPDACrwgTTYvTHyP",
+        "BTyMqFT62h61pLUCWGGoFmuqDWDBqQXeaMH9aEh5chgY",
+        "712M1UwNahd4ZGD9bmp3fhVwERiL1iAMvRV72msswfP7",
+        "5nVSt25CfG2HWiigxW4KnQJGMdS4WMKM1deVZ8EM5kay",
+        "FXk3h1WMxd8Xs6fVYhiuVCFSDtLkE4KS7eK7zV6Y8uuG",
+        "Ah5RaT8BiYj2p8RGuupwgVw9egkvgEquGcwHeC9ajfzE",
+        "9CCqqvBbFZ2ni67gFWUPEG6VpQngpjTcdbbKPqvCWd5p",
+        "Ff3EYvLCYC51bSenmBALWTTCB6HD3MjHikhPn3Rff364",
+        "GVMNegotG2MaGF4cVEy1C1ijdqfooF7DASHqKhw5p4Ah",
+        "26pHHg6iBkz2CSAb8NNaUF1nGfwP3F5En6k2GFStNAw1",
+        "5MAYmZuy41FRF9jJWUEYPgXzUH16utMGcqCBfiRPacmQ",
+        "64ez1JutQsZuvP2cNZvRMiLDZvc79UEewB4wnuXdgtBU",
+        "67MuD16Y2tcY8rPgNjey9zAGrgSjq6Rvo7mAm5jPpXYU",
+        "81jDWdUXg15ProgTfCabSbta2PsSkdt8N1bJrKvhkLrq",
+        "C9ZtSfrr3125BfKBeTxDkNA7fdyyv3ZDgg1tWXVeJhoE",
+        "Dbs3kqKkqXJzVkHNg7rxZTuF9qZmGFDCPnwKcDigvEgC",
+        "Dzm5HevE39AMxY8Jec1XHKEJDavZfDbdsuSTgjL9pHM5",
+        "G7CDyMAJNHRd3BsCGxagK4uYquUPhWRNj7STBK3Hjwcr",
+        "HZGPaAr1YCLGjkxMYopNffYkDkWMuuWa2Fp4CxaYwoBx",
+        "4rWab9EiPxySn9qMh4JNyDYma9i3r9yinRydUrTExjwc",
+        "6AWEBm2KEiYGL4fvjAuh1UQuSJD4r5ihoEJctr9WwwXz",
+        "CbcRyS7L7n3y7yqBirYfGtXn1a9HwhkgwQfjRjCijhvJ",
+        "FeLi9nnjVpFKrhPiHpwcbjiickagKMy3fE1MN8ddw1v3",
+        "4aTjxfjf2Q4azaEfVKnP2RzmUgqpnLdbgC9hUDJpe4sC",
+        "73YJHjrvBEzVeynV7pbMAUnMivF7gv2i2NFNby6oBiJU",
+        "5sb5rT2Ti68Z28Mr6y26ByGxLSVZRf1iGEWsqjtL1rgo",
+        "5wAqFyD7rQwhHHjvrjoM9H7dqkUhNm46yW1f9MF79faz",
+        "DprNTVzv6CNpAH9L1WqwjHCdh1oN8mRHMLkoJwAJZuiY",
+        "H9Yt9yczA3YZf8pa7Tuwh1zBJy4GNwhBcdiYqP9ho8nS",
+        "7hpSzB7KLWPWuioksmB2z9CYVqWZCsQJ7znpzUz12fDv",
+        "6rEZE8gYxMpmrKpDvi6TSwVscRTWnDfi58jZ36WB982K",
+        "7nTZQwhN9RRJWhDsZcqXEvz2NV9KTgM74DhcBpNsc5dW",
+        "HqJgbZpsWp9UgovgZzAinqKDuLjUFfKjXVBeEyZsTdsT",
+        "DdicZ4GXj7q8A6DZYcbmrUyNWvnssjia7wU5xWW48Fi1",
+        "GoTQeDa8mmSxuAXucF8LtRwWhZr6TDYepn1vf6D8YuxB",
+        "Gv3UNKiawtaExPTVDnKZ8VWU1YL6XisdqCJurGMbc3Xt",
+        "HBX1Tyv1ErpcQNxWet8eNnCgqZV8wynGUgVx9wPhsDod",
+        "2BcRkhbGyWVaQ1Hvqbc6JNbMLPnvDXNUun6GBHxZD4Q2",
+        "HBi4uWiLpdM8U1oWB9Xgu5Lg7JcWqYpvPMyEXmWUDHaZ",
+        "8wJuGGQwGpfRZCWrJQi738ZY2L3jNSdyVw5U1MRueUiT",
+        "CLPRCMLyewCQytjPSTjcXutoMkzYGJatgHx8XP1CtqiB",
+        "DnTWWgYjRuj1Vb49J3cQKyYaAdZUDGddrEGPYx79pXay",
+        "9qGGSj9dpukruiVSBLTD2VhsnG73LmdvDJgcLP9E2H5W",
+        "3Fe6JENtHfTGktH8iDjkZnAQSifsU1P82MhzWubrdrjq",
+        "E7JYd74Y8xTCn9pqbikCswzs6bACw46MX7mxQTkojxVK",
+        "DsjJnNrRvmvehQhq74HqPV75vYvxTbaphUHVE8gAkajW",
+        "6LdTyuo6xRebW3psNaTUabwR5HZu1xXBGPCXtzpRV3mj",
+        "6CUcNs2QGqwGk1XRoB78XEtN7QHXMWdqh4tGUcAmYF44",
+        "HDp8xqiCRntdeMK9mR1idBYiQYKaxXENGCjnexEQWYTL",
+        "8xVdKma2AzfkCxvVuA5REkAzi7jBq1TVkMDhNJ9ButUp",
+        "2QXiY2VgynWryKuqVprh3Aj4uzFooDVq92Eio9U7gt1s",
+        "2tuzhMxW7VFtmVyTwyCyHjXPh7UZD9M99LYzMEH5v2pk",
+        "3PoovdzFH8fYHLuRg2VgjhHNmUnpLzqcWFsKPyQxP8gU",
+        "EFUDtRxjmoTpAKDpwv3kXhD6Hx5deRzntR937QNQaD59",
+        "EjxkFnK9HCnJnmEnosEYoL4RpzeY6KWiTxb6ppBABUjy",
+        "EgSjNqMSmnJxHXGhkZhHkDzUqdWX1yK1Yrhy1xc678RZ",
+        "A4k8sQHWndkJZJQQZnJCxuWivXAnyM9HKcLgezmaiuBH",
+        "DTUaLQjHLWMadwuxqSHhdunuufPdm1Z76sn5uiC6M6ZY",
+        "juWfnkGLRgptU54R3PjsktiTmTHQWbnfFFV3LfiffcQ",
+        "8MPuUuAqMzXCKatZTArRnBpgtueM75tVFetm4SCyQBni",
+        "6xrszA5YqTWokUrhb5eawPn5hPjvss6M5pAiBtAtx9cd",
+        "FwTNm8MsEjmeCaPyVvJSKxnWHUXnaur6dfZVPNT5Y5xQ",
+        "EdP3seBs1gyAEC97VjS3KpM8MmBFT9nZmLNYZwF3oJxf",
+        "92gF4Myv5NDM2AXZCio2Qydfbgji7T7LYjaCNTXLBdDv",
+        "2udYMix9XjbUE89x47fNAsAXwjyy2LoxCdGY1rKJFUcJ",
+        "48QiQs431K4uSCStZrbvb5g4oXxwy45YfQwxbgLh7sDr",
+        "AcTyNdVoFeRcvCck3YRkcYUYXQDpaqR1QeyYQUwriD7x",
+        "4ahjDdSfbitcwbJPkd3kV6V2LXZmDS1ownf2YP5eCjRk",
+        "BQ3fSN5MVgUJrjycLzXdMLMuMPTAFsvru1bLJBNkDpkz",
+        "GcrRE9MpDU1GjYKBBuC9st1UVkBABa2DZS5ZxQSQ3JSJ",
+        "6Ezn3NGkEL6obKUxvdRm7oRpqTZpSL66f8AkKCzsCNqB",
+        "AHVGYttPiuuzQoBtLQzuhYkjLCZtbZrLKoGufiNtVSEy",
+        "Atv29Vc2V4F7MqoTFCY56szjJs3xsYUM3ga1uMoCBytZ",
+        "7mgfW8pTW3FiejuwFtsxU5Ls9qLeMhkgDJn9HLXNUh6g",
+        "Fawg2n17fqUBjZir15fZ5YGSKDoUVGEZsJwjLtYePuiH",
+        "CjG6EoaMyU8ioKrUuQPegyAUbUhHhf78iaQow45piTnA",
+        "3V5SEmbxVQ7jdCngUpndEa82kfTHPShd25B5qzPr5pHY",
+        "Ft1DqTsQtcduDhrBtFZaerakW7paS5jP85uyEbY9MXSZ",
+        "9tGVJn8eTJBAp9ximZV7THKaPWrg54iSAqGAUG1FJvPY",
+        "2ez6n1FmKPr6jU1U63pwkHF2237hbU43b3Rt8HnWA7jn",
+        "59YRXi4MehUoV5pB43aSAb8dGVSN6vhggUseaQuatH48",
+        "BCHqgfTqoDsK7Q3RCMcDKgatkHNtzA78LQHq8cPPX8YG",
+        "3q4mrJQxHy7ECrcw8qLzpmV3JtKNNnAe13p5Z45f6c6W",
+        "2j51HLWVwRfNMv3Y1tRrmfunJPHqNWuDaQGnqukS4UeQ",
+        "2sBUsSW2AGXnU2JZZoDm9VJx5ngVemRQryWMQcjvyXJ3",
+        "3CyjCFFZsuH13WmbtF7scm2o31P7ZxPCYVg1j1DDTG29",
+        "9noRyLo67CGhzA3eektXr37Fv8xYQsSPcxMz325Afq5P",
+        "7CmmYMbRkLsQVt37SMwBdpf2VDHmSnKxUrfxeZjf3LuW",
+        "4YsXDbHYkU9LCo6YEm8FtYTsD5PQM4XAYjPuPizDGt4N",
+        "Dj35iocFPHcoemAx1deaTw3TCPKfQbMdLYvo9hxZAvQS",
+        "7pg6oTGRw8VkncwGyG6jYhowGdgXL2neYTUZGSpWAca6",
+        "NkhaU7AgRp3CuY3N3b9T6ZuNRQHBSfhZZFSkkxrJCx7",
+        "65fS5qCxuxWZPGPMFDP6awYgXJL9yWpLxmr3GknbKFeh",
+        "yUKXm7hnMobnk5B6RQ6hnj6qP4j1CH4vxaA1sjGVp2v",
+        "2sdGLTHEYYKedS8xzwmaAgrVxNVuVFSJrKiDmKtaLpML",
+        "5rMHJniyoWmNUw2pBxvSHto4bZYWJ7NZjto95jDbcUi3",
+        "CqgB4mKvZ6iNFXkMs5qKx6wWwri11piAeK7gbnTr9Szw",
+        "HH4SCLAN4YJ69fpfJaHA8au9EbPZwgMrkLkAVcoW9LLi",
+        "9weQqRiTxLEuUGeumPhvHnQ5oU86d1sAxM1oJfFuRPbR",
+        "9uD1Uo7G1brBwBzVQwtc2TKt4X7BFdzNZ9GEQ2KudWmv",
+        "AtYPpGWT3wRJ5mB3KnTLW31wuRN91pwMrfV3zNEriXkt",
+        "5eGymyUxYxCyrpb7WVzvmgstxteFzW7cNpZ7Sv5hc5gw",
+        "BwcAxLW1ugVhY9pBDUCTsPZ4mcejgG4eaFk2eGoGGWyP",
+        "FkSJwTaeXVKdcfvyez4Yu11xhNKYXwJ7PEmKTLEYbXXD",
+        "G7ArEnu2iK1m2t2FcJoVsgtHyewEm5rAg9TaLAJ5wiei",
+        "6bQS7eLnxs19mN2M48K6YYhTjVQ43Hhycai9TugRNVaV",
+        "6ernbx4LM2fFhy4hkn6ND2wuvXMSht8wVu2yL7Xa6i3t",
+        "GXQzcrVg4TyCdMmfjNjrESfL7Lgwd3okDzVSUTZm7ACY",
+        "CkoVwUHvq4Q1SrBbrpgBtaePQpfetJCwb7Wrc2ydXh5E",
+        "Dsu7m5wKMBtsBQv5rvEipAnhhy2A1MVpB5u2vVcnyFLG",
+        "BzURqZGkDYMv7MHZX4R66LrZHPE8wLr8c8nJhh8YkLFU",
+        "7tuGZAdWwXMb5oLsHpRxEJN5ynCU5C2wZAbbvkyqB5aM",
+        "6haM96SQsD66apaSiJTYtEgWsqxvQzckV4a1fKhZL9zG",
+        "GKbnxMNq1y7fkb4y8uXXBnHKbYsbKVc6npvfBHpnAu28",
+        "5ZC171UqpShcvoAJyB8S3jXLxaQPxgcR5mBzudac1Bj6",
+        "99sD85gUYT6oXoANmHLJkQ19eeXMmUzcCEmaDvGcP7YC",
+        "DLFNyosEMCj6cYr3Ea5RGZN3nYpJy6wvgih6xfzwGYx",
+        "28Sm4Tcfc19FN7cKWDxBhYUobzLCThYHJFv9YHVxdGyb",
+        "AyC34E8WseZzfBfirwicu63731iru9Db12dGDqikVFhw",
+        "5dXnrrusoE7eYyppXKfp7axe19aUGLcRJGMK6Ly5h3Z4",
+        "62q7Bp5EGxDNBo9fq5V1m4LS6M7vmmJiqP72CGhNmY2A",
+        "8J5CCkS5vheF8iiFzPaKcDBkeDHLF7im4gwFeqKv1a6x",
+        "AfVC6WhXjz2E1uWdfQksTPwcDdPxrhd6RbwrgVa9LhuU",
+        "BipcpFFPAGLkGpNfE6YEaeFQnpPxTdZixuaJCvLWC6yu",
+        "FDUG79EiuCq85Az2o2bsRusZ377gmTi2zADrgraAqxQT",
+        "HRKeEobDapNXptEjBYph3VQ2TJcB18rME1smCJinnict",
+        "3W4WL1RHoGeasCUoUxPEcPHLLwxbGqJazWSzh1XHdhio",
+        "S2mEvBHAsmzGAuFZD2ftczzPQc5KtyDvALPCvXzxRWp",
+        "FKdG2VrQxuwAgv9mz1u9GFr2Fi5fxTMSYzyY3xig7Btm",
+        "BWvC8NzAGaddkTg7ApQ2u5czdmxE8GgBE2E8WpvzARi4",
+        "Dkj8eC8H5JMVGjaYmeEMrDWzjWdCbYvUvdmnJFxrgD8c",
+        "ExiLHsWiZM3BuR8yNVmTWPqWFt2HKcPHQRyGFQBiCm4b",
+        "9QrrEaXhRazfJgR5iUrhdKk2H2kFKaY6EhtA9Vwxg6cw",
+        "2DQ13ikZ7WBYNxCztVvYEbuugDE3VsXruoXxaF4D7Jhu",
+        "kgq5DfjNxTvUx9KDgNdwveeuNxUHqvLPy3tLdhRyXq7",
+        "HcRnF1TU5GCkQC2i1vG6uLZDzMcNqj5ZqX5hs5pPcZ8t",
+        "FxHzSecrjrBuUjdnwCggq5qCSQHcDqNsYPkYxLomvGqs",
+        "268sNTKR9QKBQz8U5hgreJ4J74CXN5gK9QC27JqYeuuB",
+        "EnHNkNMd94SZoLtKWoM1CSszYswj8Cjjt4G6pYaNGPWE",
+        "78m87LeK45KDNsPAXijZz2U34irGSyEjbbu5zXPUkWH5",
+        "ByqvZRHf3hbb66nRzuUun5TVK6fDEJaCPzEBRdXxiN5N",
+        "5hkWP4WpnZio6veJqL4Jh88vMng1xm9BY677EpxcDeSX",
+        "FfoJRRMQFK3Fh2gaXKD4X5RxWsvNhptXTPtPckbJiJAB",
+        "9AhV4wW6H196S8YVJsuBox6NVPHFvYNPegJgurpApHPt",
+        "THM8fZuDFdf3dSSoo5jUPF64EppjqD8rKAhvuiT2aXJ",
+        "CK6e2w7DtuSpNc8NmS1fVUTWAb3X958gUBoy5vYtxNzg",
+        "49i481ewfS9SfmwgF2vG56AxL8eCTnkEkxTYoaZwHxTp",
+        "6w6Rb3EhNNsydm1ZucTF1sGBK5XgXY3RLZNuEH1fZHTM",
+        "ET5qBznHUDwgRfFdxFdTiKYhkXGX8cZwMWCn5KuJEXUN",
+        "3D6eVjpTgx43EqkbkiPvWK2uAu1RYY7JBzAtdKZTbjMW",
+        "CToyeXAwUHJarEtW9ofP4SZWW9BpzgWcShwNHAcMnf9k",
+        "FirfWi4jD3JRTJXgWitM4zvT6RGZrFcKkGEZK6jj8Kh6",
+        "8mBN5PuYwCd1FUvxvFGj7dB72PZZTHVC22niL8J6y2Eh",
+        "9vUmPiL8mALRiH5pBteBX3Wf1TwdXJnyKifHn277joet",
+        "2ZdDyoScstHWfKMAfHjRH5e91tdh2pJ6YV8WmEF9gswR",
+        "Fmnbxby2HkqonM52NdnbeS5VuVLT7AeRs9zstzw8SgMU",
+        "E9PF9m8pYmSQVmbz14CnxW968rAATQYWxgRk77q6J1T7",
+        "149dWyzPmHoPMmZHRqZTWsJL35XcoQcEtCnEsaDdoinN",
+        "9Lqp6z7wDXEZaoJmRFxngP3yBxDTM4G5B1KnKNoWweZX",
+        "7ZoYe78iwTWkPP7u2LHzHb61YAJAuiPrZ7vHo2VYgbTt",
+        "AL5DkCDXdqqQ9SeU5xZY9jVSqmKKPc5kgR1g7crGm37a",
+        "3rnZWK8Z7jSpQGther3Hm3pQNd2ZhrLnKXep3UqKaM2c",
+        "DMjbvu7HVzKLySeHti453MP8U1ESNTxHVPq3FzwDLvtz",
+        "471t97WkgFR268gV2NC7oduk6kvx9oAuJEmRmD1G79hs",
+        "J7ASNBKtJuuE7DjX3VMjrWRmRuh3QpgqBtknHAhATPqC",
+        "FqBCh52iZmxGFoNC253nrZ2yChfa7WdutMTGbbEC9sA9",
+        "4sUhQhWg1wqoKK8WaeiGH5fwtseEyYz5UNPFwv2WuuXn",
+        "2h7baxmY9ux4DNia27TYWr5NLmXFW1JYUkAQ8DbWJMcC",
+        "HbNTH8J1DfsFq3vNEjEPYTfQmdSa5MWBNrNbZ6sRgSag",
+        "8whQNaoDehGfs5FdtrjhvPiv5bBnjTqocqPjpufjg8Qi",
+        "2YyrDRUmsx29wpxWUJmoDx4s7HbXjmQL7Vw1piQrtNtb",
+        "8yBNW263vNr1D5fTGzSR82ot2DWS7VyTj4XvAf7sTH4F",
+        "Z8nTXzTu8XQrNMiKprv8RmDkUbWvDH2g45guQZY1bHQ",
+        "2v7VuAkpS8J78JywD1DXrD36ftSSgzWkJD6b54LUQ1bU",
+        "FmrWzxiLr8niCkWm1faagHMXJU2XBpY3AzxafMDDFRMB",
+        "C7qbG4xnU5ZDjSDdL4zgFScdCLqBmPU4P8f4YEQ6BKpF",
+        "68CFzrbcMxZHgkiJWRHq9d6Pm1iRAFfv169hCZhUVHkH",
+        "ANTktbF9CiuJdh73W3LqWUg3EZeF5E6BcHjsPZnRS7ct",
+        "DKeNYGJc5EVAM49ABt6xUwxmBNq8U68TJFS4KucycQ7n",
+        "27a2vtmyzt5kvLVjTiuYDKnbiKkJKp35ihgcmJveACDR",
+        "Dy7gapQY6twTt2D79oZtdyPgBHtKAFWMtp2mJaWvWuwt",
+        "1QN5eugihsUkoHmZ8MRNg3wQDJxLdd2tQSBS7mzDD2d",
+        "4ED3d1GgSC2Zey4CV71VXj5kUor5GdRXcUutTcCgn34N",
+        "7NwAb9FXjBQ93XdY6bcTQGT1onPZ4QGyyMQMe1C5Xd6j",
+        "GsrtqjkpDCLxtXZfkdZrns9vAFqPNRQEkJ4UiFJCDF3Q",
+        "4qftfj3Uv2ciBPA22sWNP4DckrBnTHkp4yyfLmqQug6Q",
+        "BxqUggR1CgNWNCS5iEyWVfHYKbPvVjvHnQivErLSLUiW",
+        "6L9h6eXkzq3DcvdSsBzWQuPofMgNNYqaXcTQvxUajQCn",
+        "8Kkse4JfgtVKFkBrFyp6m39LkEpKVttcxkxZt4mRrMta",
+        "AH12uVFT3SZ9mjt7VGcDW3odrF4ZzENM3MZKSG6jmirR",
+        "DCDjh6jTJgPZeDt3yeYA4vKkokcbYdMjqTqRp8LRRBVC",
+        "DVeRwy9uozo5MDHVPXJSHJybkRRetFXuFe1N3V1VvXLh",
+        "GtchSeSLBgZtfSTgjEv2fsE54UDFDEiZzpZzw9x32qjF",
+        "2115zj8u9fMcRC3g7VchmYMmb8AVht438wLvoS9hona2",
+        "EBGZa5kpDqiBBfrNe5tJ1A8dFmmYKDjakcT1t79ZKf6X",
+        "CGF8vF2Tv4njced574ry7Et4SLUhwydpLP4Cdu41NgbH"
+      ],
       "bitwise-esol": [
         "6TN5nwnvgFKKrxdHzFSp9VP3xsbFUpX6np63mThP11bk",
         "Ag44TCVU5BiR2fy1NZ8QnGjzZaMonj6PHfZPVHDEjZCo",
         "FrpzcDvzXY1rkZPMtaK9ExBQ8LsHG4PDzRi44q1oQesB",
         "WBBwDtv3fst5iMDBQV9T1iErrjx598FTxZR4Praocmp"
+      ],
+      "forward-industries": [
+        "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1",
+        "HjfJWRiV2UFooLuvBTLmfZ9JgHBYYcYsAEcdzyDeSXNt",
+        "Gft3xmznZdiMeSDz9m6MpBZCs4Gghk6Vj5pm4HgcsuKb",
+        "FsBPVNNP9is66hr5SqxUQ7avuQp3qnJhUF7Q1Q74vpcW",
+        "26de9hfRYYCmGrGkYb8z48yDd49UZeXfXei6ms39azzY",
+        "CepFkdRh8oH7DJ3bcLSGMvprq9KhqScPESJxQkQYdFYn",
+        "8vxjr5ru9JrxWwvZ6BcVx3grMfFerCuKHeHRJwC6pHqR",
+        "96LHAJCo1AaKQKmRXAQ2pWDTRz7v7qWSiSRziEzXPkeR"
       ],
       "franklin-soez": [
         "46fTxBfhh4nR4WMMbDiEEswc7fbt81QJVL2kQ1vMPgYZ",
@@ -1415,6 +1799,270 @@
         "JB1hUV3Nn9ufCkZwWWgVfcPgcbNasAgFbN1qLyd5fZvV",
         "KTP6Qqjk3gAMqMFJWUDNMMwXsaNTtPHc8cYaDkNDpBP",
         "s7DJn87PnGgf1aQX3qoNyVpQockjhtwpQnowMN7y5JS",
+        "17bwW62jvSP6iZ5pPxDUXR5sSaHjzfsmYScwG4JoZF4",
+        "6duF3EUZYw2gNAsSeE8vqmiFAtCocBTSNfZgnQsWV34",
+        "9oYtayrSPg6T8YNSED6kV67MJZYjdVKe9gQLvnkfM1f",
+        "bFhVFXaG5FGd6gLWPju2TYw8apngvEmMDmiqSKbe1pb",
+        "hNepRVM3ka96DS9zc7jEGEbyXdwHcGq6w9Hqng3zzoe",
+        "uVfABvKzggbLb9DifDveDsvJ6H89xaAn8SbvqGWEC7x",
+        "xR9PoyDBowPAWaBgLM7RrZpRW1EwgPJDPwaGVHGZjib",
+        "25JQisCwLwW8w9yU52oiKm1tURqsGrSSHuYndG2bqbBB",
+        "2v17WBJVZxFQEomRPpNsGQfPYdCCPbbRtBYhuYEeBzAp",
+        "3DB8XEPz9vz4Nt7Exm8J4bKWHVbpWSxG1oHic1YxShbQ",
+        "3UmTxdauWCmudFmUWK8ggg4VNfMPFqc52cJsPL2Zc7Wx",
+        "3hMbpUPAh9Uhv6stdSYE1cxQJrzY9AxchN6YyG2t6Dms",
+        "3qtLrcwoHofV5327dSmeuxPVZaxWuABJP555C9yeH7rM",
+        "46A64giYobdiBH2dpTVjbnFySNhaTT7mZXZq4Pb7rXae",
+        "46ZUbfmBF4kATBV8FJcUN8HWY8m2fXQ5mHymb3HJjvyw",
+        "49QjYhByK92afH8Y5JjJ3tsMRUASt9soiikf3zDouKvh",
+        "4CSuESrRAwsGkAihk9JSF3CX7jXqk4xgNUf43u6uCC3F",
+        "56rp2aG4Swy8e25B6W36jUDJohA47t5pquzKACq9qxmv",
+        "57UrfjKMzv2EDWGpYBDo2K6teePryVZfQi8UfBvaHFr7",
+        "5PCPsexLAu5mmt9tqTurSJqegR2Wp8PKHCr1onpoy96w",
+        "5bZKHEE4LwTkhqhBpY3oiJjrxoijMkFRZCNN7F8gx8ti",
+        "6VSkZNeCFfsVYk7c8pqc1QJCuGCK2v9b5WUDvREN7JcQ",
+        "793xQKvFVxZ4WpW4F43zyjNSJ8XZ93McvjB8RbJ2PsNU",
+        "7RQW4ouMvauWihxamVDcs1Df3mTQ2N2ZAuPLDriygBwg",
+        "7aSwnFwQiKQQh6Q6uANBmb2NgTzJj2iymxFkDK7UYsqV",
+        "7bs9hf4YsHRZ8CpJe73vv8SDC1HBcjZwRtuweiAmRSAC",
+        "7mZ6c7Vbt2MoWgMPbWKzpoj8iiesVsqBRg2zDg9a3dK9",
+        "7yZC9nJd59TEF4QKJMFP5hytR3vW6dTAzTogtkutdJVy",
+        "88WKodqskhUwB8ri6yn9PqCEe3Du7qLTHoSEF9idq1pA",
+        "8GbPP8EaLqd5TpuZecMKKPMJUN18zn9amErdMnPWoAtL",
+        "8Q4z5XnCfXzf5S2fucnTmUXD7JN31jqSbUvW5UAmfaa6",
+        "8Y8j8d7hwD2CunzsYUQHN8DK9fzRWiWZpiw7GXx3UHmD",
+        "8YGg7hxYfNCvTuiKciE1t8hTf37pp8Z7A4VzKDuxjK9r",
+        "8dRP2VFdsJSYft25wxxQVpHHQyvL9pC3dxEGSiot8qRM",
+        "8k5VXSSqA7LpC1GudD4GkrMPaSivgAA9AENfvesz2mu7",
+        "94r4skKbnAAg5GXoZx1hcP64b4yqw1yREknwDqw8aCeU",
+        "9BEznw8UnnF9kNmW1kMgF6cJCxvisav4rmSXHXeRWXL5",
+        "9pEFXPqEviHvV4oyPXCgiyLsweWLWbQLqYBHv4z44Eb8",
+        "9v9BoRJVSGqkJeXubQphMYow4FtofYe8pPsJkmwwAoV3",
+        "A3XveeERwPGjcfDeyVgqGA2L6QFY6rRdS7cwJ72ybr2k",
+        "AQpxWZjN9YNQJGUAxzP8jQE4QbULs2BUX7Wd6UxDFJFL",
+        "AQyqCphxwV6fP9W5QVPFpHBfx2hkKiSaRMCdkTXsMPyF",
+        "ASRm6HFFYMdJ35m39ztKpybDUapVuuGx4KqvJyMSLDDc",
+        "AWdkzC5A46tCKgMsdxfeKk7tzuBX4R7DkLCVLXicDwB8",
+        "AoNZGeCatND6mtnpAX4NgTuRiVqLcSQ35WSvdkqStR2E",
+        "Ay97aHMZEcKU9W6CZ6WyXzf4NDVjGNERGjY45N2kAYTi",
+        "B85sLewpCw4QKNaxttr8d49A6FzFjRY4nPfDNDt81Fjn",
+        "BvaEaMzxgQ8oeNPMU2JD97ki31pX9c7P1tREc7Za8GJU",
+        "C6PUJhvYiNozpxbkptHKjtMyPyJbGezc4rdJEkJKY6De",
+        "CFBPW8Q6R5GEuPJiq5xUDxCxXWs3YkCieQopzSGbabaH",
+        "CNrAro4b572GGNxw94gZPrQv3FeDQ5dcq1nYPVwtLNeo",
+        "CP4azV1p4GVHztVs3DRm7E2MDdjRj4rd8F2XECNQyeJT",
+        "CPBtSDM4JC29r51r8mA35tEQNhL6Zmjx6mMNAmPjbAgP",
+        "CQcZhRSxUMAgTbQudx17yzrr4dLaHcxeeb9dZMqck2J9",
+        "CT2jaZMwiP2sz4q87x9h1zT2mxk6AM7DCUCaicQTevnG",
+        "CfKFPVTNqUeph3PdGornqFdxca5ee1i6Avxthjf3XPqA",
+        "DAvcxgoYK4x6PX8a1xoY2tb1p5TR89dALQ1dJPNnaJUK",
+        "DFf7bQzNFPAgVtFLuQv9Wak8WXGZTPHPGi7YxrS7x4Pd",
+        "DrBAh6p6tHttaKY5yGgvfaVR7NF16UU9PaPuksBpHKMY",
+        "E6fhMKXkLBkKDVpeehMnpps3VKc3L911nKmojnjKbaKM",
+        "EJ7addaGTrSYYkGdYU64LkyLvbqC3HSYrrDB1W51AgWA",
+        "EbESVBVeU5vRY1N9Gi5cSTEFR1AVv1tXBKjcShGE2nnb",
+        "EkY8HMgia6vbgd2mdQ1tf6d5cxNqqAS9TdspMSi4Eud5",
+        "F4gbydtjhvNkaAZ1LmBNmfwFRrtnHKHvEfCKVMUFAXKP",
+        "F6AoWDMHLbo4LLsDbbtqAZNxmfUf4RZN4pDpbxnRM7Ty",
+        "FBh4ETtuboSos7JFvqiWe1ySZ6AM84E5hYRQYVA5K3Ts",
+        "FCigbWRbaDd3b3FFTySVdeNtqhB1K9XKafJYCt9PL5T6",
+        "FUGEbCUuVR8E5qdsNCajzu6RJSLNe1vPjstwtQr86yN4",
+        "Fy3q2DUPVrqKcTbkGsEfadY4RBD8o3LaCdViQBegHwwV",
+        "GHQz2m4vg6Ks5zbkvKfhiyHr24NN7ayTwQBbyJsHmAN3",
+        "GRDHs62gEqpvjZVwEFendxAdB3H8jxGHLzsteGNLc8Rf",
+        "GgEJYBzT1fs7LFbzvvjcqR8N8REMASHQ9V7oxR8kBTdm",
+        "HefRovhy6d2rxjofFptNozskd6uKJejhJcCpRp7B5Ph8",
+        "HsKCL8fbBcMYH1Gs1c26KFqMRkcxeRyUYpP3RVYXwZRY",
+        "HzgeKY7FDP2eqg32bpsT3prYVKhvCsWs3ZN86EY2TShz",
+        "J1ZUDtNBpnJJpV2Pmz7ZsHpfkqiH1KdixJMtZRr6rs1m",
+        "J55wYTCCpMoqUWeT1Y2JwHJHXEovKqVjRqEtY89ryWxC",
+        "J87g1P4vD9gpVLQGyH598ozcAzi6KXvze8PgyZbKFuHM",
+        "J9SL4q2N4MsLypjZwiZ2V8mc6x7bQMkSUfJR2FKRV8UJ",
+        "RzWLqLKUtomxkM8oZWgD6jvuX8gb3V1TJSi9E7d8e8U",
+        "e4AC9hTqBND6ivGd1DcNxSHoYGvzhVkEPzguPm5rX1t",
+        "22G215YCZd8yCWVMbJvnWHaD29QdnY1kVQJLT56V3Cqz",
+        "2AqhbDdQjLJdKGnh4ZEUyQrZrCED78aEN3wZBmXBLGbx",
+        "2Yekjr8gjMouPZw8zJ21DpSFUbsGenensDSFL1q447Y5",
+        "2sudJnT8niwZpkoKSbxW3SAV2RLQSTRwRaT4hJZ5UDud",
+        "3Yq7QGPH4qsBv1RRYR7RYhNq4Adqpr4n5x42NY9fv4HF",
+        "4sJjADQdc3AT6zCzezQMrMARdvax3ouMqg3aseUxvq7r",
+        "517KtADcEWtHbQ97C8b8LSvLGEyVmxd2BM18v2t9oYAy",
+        "51BLN6pmJ5FvqXH532mc6k2sZ5oommmViK9BEZqzC4H6",
+        "5DEFuShb8ZF3e46vFKx1WyLx5865L51fqCErGvkECLBK",
+        "5EDWN78pjV5ZYJ6gm9RDjzim7erGfZvgEzPLZVM7rNvT",
+        "6EJYWgsR3xZidmP94Aomei3yTs4KnB4rmFTJHQPFr3ky",
+        "6F7KAETxX9HabFf8gLLzWL8kCPLVHfJnYVd5BFfZcAn8",
+        "6pzhdDRKiFkF3KWhaV82suPnsuPVjzTk3XvbTuoSabkY",
+        "7Ez3vnwFM6ZiY8rkWZAGht1GZfQKRnCYvgRSLnTNPMcD",
+        "7jAqjXKFnhqLcpYPATCMBMWrQUG3jfFvZX3fK8KLBo6S",
+        "8VVrmNJBE2NDYPq4kNfvfv1MTGBGELMUxvpd4crCh2jh",
+        "8Zoip59uJQSCHykSHpPYFSnm9vaXog622zdheWFWZVBU",
+        "9zEZYsBDZgSZ92HfFMMqxSEhCKWQsAWVKzhB2YiuJSbr",
+        "A76BTndqJsuCx6hr6xtqAbYeKKSH3LnSBsQaQCyqUesA",
+        "ACq6g4es2qApd3zHK8BPjbEuAZeCeJDJU5SPzS69ov7V",
+        "AFdMfmzoAdXWb8dDNM8MdT6pBAxDULDJb6EgtLDuW4nx",
+        "AK6GSQLUf4qWFUPgJC173TSpJyQKiikgVqiMEg8zz7qY",
+        "ATDfJcBeVmaXLgFirvZ1MQyjoRLget35YPgsCAfSeZnC",
+        "AesBVQDiP7km6pyS8fq742sGTz3bfBhdEuzjMEwSXzf2",
+        "Ar3xhLCfe73177B38dfpeJiKCmCCwoi2zvUrL3UVeJUS",
+        "AvySVBaaVtHqTt9VuyUyBT58NVqWaeE9H1kNzzv2vVKK",
+        "B1FnBcHoESMkrgL9ZUi9LykodqvGabxGFVyRzvvZCjwP",
+        "CCm8q8hxfurFhgDc97uBcrwx3xKaPYZPnA3dMtdwrceJ",
+        "CQ2MEWAshALkssCS5qFHa8Dr8cJYrVBWPtchDrXPjqjG",
+        "DFTp8VGNfLDA6t8auuugXJqBMdAi6kNk7vWgbrH88jN8",
+        "DGGKApt749SnzcfbghEEPWGbPwzbY6Z2E5z6Jox79Acb",
+        "Dh34xGmkMcQZkqPB99WCc75zRGcJBoEvpGGYipxUUHz6",
+        "Dh7ugzmW9VVAgs4wpr1FuePcCK4X7kFoNAK489DywLWk",
+        "EyEwXqAGCkvStKfFTzXxENMVVNN6VR7Md1JZzAELa581",
+        "FKFKkbqoMzKaDEALT629Ch8bgFhzzvFuc5DmtBzQwurw",
+        "FMgnXV4TDLXYUR9eF74omRTRGuKKpFLt4aK5pucXrb5Q",
+        "FR74UVHTLTFbVQN3HJyUoQNb8CnXWBjgFRJJAkGe4wSZ",
+        "FqqwmC3PL9G4Z9Xo6GjQyxfHbhb6W9mumFuNif1Tqgki",
+        "Fv9rwgEqqH3sCoCpcXGa8fQ3V26yWpmSA9DaUpBpSegW",
+        "FywQLaHAFATzRWanvrsDAzQ2qJUt4k5nQaaKLzuuGXHu",
+        "G6Lo6QE5sk8PdSPH4HeQhoXqvQpvXw3rMVvwCZCeKdXt",
+        "GVMWbkt5GMR5qM7weNCgnCnzLZWn6CxhU246mFLQFHWZ",
+        "GjFCU9M46E4KZW7cq7ZtyUnqCNWBhtyX7QGocvhcEGfT",
+        "H96AhYp7mEATyGr2fRJJa5aBJegBsdeLgDQafuMY7BUu",
+        "HPKf559KV8U8EqmAhpyHVjtpwNNWAFDmkMGWXQo36aZp",
+        "HgadX6mUW3TKBcPJFiHF29wrBhHgfVosv5cDyageFWhg",
+        "2JrSSm4kNyAAV4sVRTeA9Jiz5XXUoqWnxNLLF2JiWeCC",
+        "2QteCWjx8wW6rh2p5BJwnkoL2GcFjVGqV99nVNCQGTAz",
+        "32WdSDtJxVhM9NPGyLxqGYV9N4GRdmztg4FPm3R1ziDN",
+        "7VohGEFZHKZBX7ZEceqa9ydDYK8XXbomkxKQpB4e1c5q",
+        "B6KSGmhaJfm4JiV6fmW7P3XiyRy3DhmwB1iWmT35NFAk",
+        "Gx6C6rzfNia4NVdQczdvSyxSd44UtXsGJVsHuisRjaPa",
+        "JBw8bxL4e3YPMEjhqEsHmBY4SPqcAaqDaT3YJCnddigN",
+        "EMRUYcfuFp827pZCRkie82LkZgcAcGKRMdSPAhr8n9NB",
+        "Eejoes4ExFMt7DS9LEDF6ZKr451vsKbwLkTstuzUL8n7",
+        "67bGWoRL2ju7BBaBaEWnJ4sKaW8TDueqETqSBXj7rZSi",
+        "7aGMXmp72WHf6KY83UYnbBnzpnaZZZxw8fBvuW5czLTc",
+        "63f7PS9goZWAoCPmtfwT3Hun5q1qiCnpiVGavLEnU2qB",
+        "13n8UCE3GzKx7jYNcJ35yVMEgpfBc6sHXmKa2NkbPvQ5",
+        "HHfkMVhK9r9PDYHgdM2uDGQ2Kk6XeHDwGhsrJBBU7PzP",
+        "9mbH7ZrSNd4oQ5ZjWzycVBboW8hpj5FRbf39uKr6HSp1",
+        "9pzgLGs9Z3SiCGe87q1B4fS2L3UdAzGzyuALpT6a4mHg",
+        "243pUAqt9Vqcd85DiZ9dnpeGbibM12yF5syVDnsniHmN",
+        "C8D3XwfW77iqcj3gf4czhhGEiW61CVRVbzvW4mkMR3aW",
+        "5P5WrMnE9qfnBcV77Kmbmze3j7xETnuWASZhcmc5TwRQ",
+        "85qMecpBez3HSszivUecLKqvDBS4AQ93AtuMjTQuRAXc",
+        "2LbXhuvFdcTsLkrfgbWJgH2YD6gnEFRC6sz5tRBs7naN",
+        "C3qLPfZu6EbGadZ8zodM5jzVHPggUkSgQaF2mRa8pe7w",
+        "2XsvVhaZdnhnj715xe7TAmbe9bZmysGu4gVovFHDYqSP",
+        "F5oUchctfvpi6P3tKiSoV5yWLx2uPbC71qyWitd8iDFo",
+        "Acu1uqEoKhKSjJpL5GQiVqTnE1dRy4UQC7Nqvp4VfAEA",
+        "D1xGrmzaGgtkn8mJd5uSPfFKA2ynVqvAxk5KmCoLD4Zi",
+        "A3AFoSbDmyb77NxBj9r7P3zfEoKzdUqnVszq4Yg99stf",
+        "HciS8kA6efEcsJjk6CpsXZx5oRHpityaFFmystT8SwPW",
+        "2seLFKSzFdXR2HbKWCaST5gtpbRmYULyj4cXyCuWaRmW",
+        "7iB1xS8BtFBFnizgskVDSMBEbZmrdRmJJhtWLSU46PQm",
+        "F9AC23wKE8vY3E9NaTqiYAjJ4mG93TJtcUUcGJ9ktbgb",
+        "CrjxUsKiKcBdN49maHfL3H4Rwd8PzmyJPhr4rF9zibhs",
+        "CJiMxrvo1ZWNzoxDaSyjiWmMsHfWbFHZvTe6iheZytZb",
+        "3Z7zg5i7sR1Xa93ifHEV5urQcYW1axb54PFNRhHd7kUw",
+        "4CMj9ZEeaZ2dxCMVsSDWSxTxQembDCfASxnfUWAPPcVK",
+        "6pAmqaPfQwEiz4FknEZ43Mqmtv9fbzJvLwkLnPyJYA72",
+        "7onCbB8pXPyZSpKVnVyWncPgrKpo4AK7qVAxXhP3x2Ld",
+        "2GfBCefTHf71D4PCspXg1aQ3eUQ8t1bWt9H96bQDALAX",
+        "E1xEWVT9vzTasSDUAunMDMfgJmG3UBYYq3afJizRE1qV",
+        "4knBVMPq29xWKjDuNKjz5ovGBvSBrAshNV3uWPC3v7Cn",
+        "2Y8pZ5pbuZot2pJQLu1yW9URw8e3Z3uFLCwcPrMcMd2q",
+        "3v9khW5b5uGJ1DyU7wma98HMiin99J99YByC3EHr2Ehx",
+        "HdDwr7dALFCjY6wtQtGQQrkpmerLxrtWGFsBtZqCUY6Z",
+        "EF8EeeLgP6txB31Ruz3Fov65wi1AdCWBJgjsG1SX7Np2",
+        "7FmLjpCWNoYGgALMPhvHGG2ggWCXW2at1z3LU1ys6jib",
+        "3d2q9CTi1WesL8PfSs5s5E4FwYoxVcdowAkwDKwwvke2",
+        "AmhpBmH8EJrgfgnM6nL9p5XLjptkyHwE51tPNud3SS1h",
+        "9cuDPGyJQQp7aKa8aPZYYiLGszVtxWtPpzgeAtTqf6gB",
+        "Bx1gH3DoDUpYYHGCpQojoxk1FEvvbuygAtsY6VBivT7J",
+        "3Cc5fxaRF9NfRaPcbXF3MLapkwrvMdV8AP3jaNqBtvn4",
+        "EWHsJw5oSsoJgdnyeJLBN4iAy47ubWpuy2TPy1AWYVZx",
+        "5F2u2V8xuARisVWmR2fqZDJKx2qdoynTe8WRozV4GA6g",
+        "8dd8to6CHmyEYCHpgkrk9nSihcqrnUmF7pLfBWkPy6vs",
+        "81DCZjXs3ctSWH9ieVznMBYDN4KHaf3uLZVGwvod8442",
+        "7e7JH6vvjLSgYEMgHvHGo3KzSEbhEzJH8TbbMkHbVq7N",
+        "B5wegHEHvw7bUVUkywEKoo5fryGJFrYCP8e2qcUzw4iV",
+        "EhXEHKnANxSGtarTRYuTdix2K6X47BTYsCKpLNdnUDTN",
+        "B83spDU2KAJpv46w7zm583C9stzoT7pNKNJaVWunkzvK",
+        "13uyCXnpsec16mNWnXjZjr2ThgVkcMuS2RWwAHWSp2Db",
+        "CT2QW2YzHcL1BTuxaXJn7Z22xekiUp9Ff5HBaMge3aPL",
+        "B7LthJzNpk58pHhQPAjycMkH37NhCwoMfeDCD3HUUZpJ",
+        "EvgQQgJGjVFqrFwxWB5L7jvQjBJW9KNTvAyWRVMzFCHL",
+        "5gVYmayyG8kLqpw7NZSSMoUACe7FpJKpDfuJiLfj38uT",
+        "Cr6edzAfCiiaWKJRLL6XFApZ7N2uogLtjjQ2dnf98haa",
+        "95NXuAvmaaRG1EFKK7ovDzgeEdwzu6QwtiTPy2sPe6vJ",
+        "H6qkhQqfnvDo2TPEZ62DmfsF16PxYJuQkTe1YtvTkq53",
+        "4DTEkirBHbvXGr7vvov8A31nh9oDSBLccLPGyLSstKxp",
+        "9KhZsQBY1fX87rSfqZ7gDdJo5vBrRLej81n71w4RPaMD",
+        "KNeBxDJ9JfBs1sAqyTRbBPTAaoPaaMctCnZAEeMLmeB",
+        "D4iPnXqinC8KLvBN41LPCNB3StAx5kfgWpWZdf22Bo9n",
+        "Db6wFYxMhv1bkJvKsfPnH8bNYixiaqbpB73zH6yTUdpq",
+        "J6p8pC6EpXxsCNQjsRhLNcVa4xqobopna6Fetc7rjUNn",
+        "ByuXeaByySEncfFmNDZ2e3FPKdxcom6wRF2HRUtXcZt5",
+        "6ds2CbpSN4c6tQBUZxpEXs6Bh1VGPpEL2WKyeDwkVYHW",
+        "9QxWdcC2bvSzMznLiaNveX4SBWmi2kgqEacSfUYPWDJe",
+        "CFTyNqp9JKbFJNsXoToi5wo4iz7tF2rMJ7JktkEQyjkX",
+        "6jRNtDzRtaQxTf1wx2DAfDUtv4ZtKEB6iRtN3SBP78q1",
+        "63ZbtEjVMDuFwxrrvgWsuJzA6yTyLa54uvfbfvHkEnXe",
+        "Ch6RHZ88DH8TvHbf2TggD6ZojsBua1wSie7XZqJgSXCd",
+        "9ZhnnfTK57mCmkXEdQ1HKWFRrYbNa3XAffwrB9LmWvuN",
+        "4nLJExEjy5dEAcaLBrfMjMVrxEAW7KqxnPFCPnvrL6rb",
+        "2RrQBUhBQYURpWMNno5k7vZXcWGMjvqTJW3oLKUcJsSY",
+        "9fE7F9jNMfyon4etFUcmDVkvZkeVyPoS4eGs42AMFk64",
+        "8zDUtGMv2LtUCKfbEsSUMvVLgJMzx3kroH9ZZML9ThfA",
+        "Hn7wxEfUUd6Qe65R8zSUQpXTibEbLUTke2UAaZnwFDmu",
+        "8PmdwFC9DyPThDyJVYtFxPYphU2eKoi9HcQu6sKu1zeU",
+        "2p6FRuWcc8vPdBxChDbqXja9ZoRBmNe4XdUZSgtCD2pC",
+        "4ysKyWhyDTgmvhw7Ay59WmGKTXXecQfPw7TjboKbnmMY",
+        "3c3XZov1wkGYw7T4jMry4m2zSUZUuMPyN3xb9uqEYy56",
+        "D1gGvcaQJHRqEoj781DKHzqx2Z8zzHTBxDu3kvFghoCr",
+        "3mVWAERzTvFP386vkN32QY5U1RFLStWa5j6zUcTEsDj9",
+        "5JLubKmyTNqHsQHWoTjjMV7LnSty5gzHj2ArnWLu2wZb",
+        "B4PARqbSZAw5nYD57JXFQb9M1bc1n9Y3ectYoCjxzYFA",
+        "DeWppqY5ionuR6gAPvc85nZjKW5yfJUsrbE462iC4e84",
+        "8F45tPEWs933gmRwtRQRU1WNBSG4tX7GZrFUnVUwcV1",
+        "Ct6jtUK28L9Ud7CufUx5ScZ5Kv2pPhChHGArjnRkqotB",
+        "3nZusrYu7bSdWHrdaHCmCu6tHbu9WWZD8wa4K4pXSZUJ",
+        "GdJ7H5FQqiDbzUbVR5y38EMDkBc9J2qrqJe3kYz6bZ7N",
+        "tDZrHPZoNsz58eiJ7Vnr3vkwoDNtdDDR4zsLHoZvuD9",
+        "CPt9eokTe5SY5oCKf2M4ETAApdVXy4mZbWDC6Rfmy3Gg",
+        "67HFg36x2patsnPNzp4danYRX8TToMxggWzjg4tsSKTU",
+        "B5HZQed3bNW5f687tjhRVXTLoaxDQzjy3YfkoLauNDJX",
+        "819MijbmZzYhMeGqc9Ja8zopVzqkQbgNN1mAJPTPbQBm",
+        "6rB2xCRYpi3o1qbTbCGhmU7cWkCHiv9CiehpEkokvxpM",
+        "6ajEeFihJBQZzsgPUausJ4wcke7AGKS7aSVUAjz3vhN8",
+        "7NkVvZA2R1fUmaPR5Riu1wjGp3uDzM6zb72cGM1ZxiiB",
+        "FJphzavUmkt5QNSAfwXQWgig8SUSZRadCwAoytEyzBbj",
+        "Gp7tK3wyUaB6uYU4XjHgAWj2AfUmcR5f16SKzdXtaHoc",
+        "HehidVNaQt2WL4iphyRvyerqifGzdV7YSCaoaeRA9a97",
+        "5qjYh9g5DLKJLu5HQA9zJnJhzkNRQzcFqzmXNnZfVsgE",
+        "G1PJcik5M7F8CsUoiwmfDBAfwoATYWGKSdv9j6aHHYNm",
+        "DbZUTA4uXaSRomoLJJmHfsB21sg9AfKGKpnXoCj2PhDp",
+        "35nSvva3CGkJG1Dyy5WiFMHFMKrCbxKafT7n6LUiybFk",
+        "14BN5dra9Uzfzc1LNaRngoAKzkoNCeNzZc9HFFEZXKwS",
+        "GE6aLTu2o7vcfsWEMiyWUBFL2poo88cFSsGSMNCDfxvL",
+        "3DYxdXG1U9iDgKsdZveVk8f7WA5LnH5jWrUo3iahvc5m",
+        "DojcFsz35bPSn4ExiprBNYfNUGHnsa3HQme7f2dt5xAC",
+        "fA4anCC4ThNi66N9PBuJLhuyD6GMMxcqNLidaE6cn2H",
+        "9aBmihzfdDaPdMG6v8YYRaHvVLJ9S4eqEpN7hprKhtDf",
+        "Mjqpa6isdJro73WiT9G2dpoTX4KFqaFjTp76HcMMrXj",
+        "9pmveVPxxzV1hoi1JqDDxGR4UBuD8ztg3C1g7aw9V2ta",
+        "5hqkqfzbwkCEXoyE4YTKdFR1LYAd4vj31pu6dSVEmq2w",
+        "4Pw79wswtUbZAycuQhDH4gqqtA7nFyZepZFQ6o4MSUNo",
+        "DrU3VxTCxMKFF3uaWy8XTYfVqMHxhZ8qNWLwdUSXgp6r",
+        "6pn1nSGno922KJeqsUL2aukfJNtBod8FtPRkU5Yg5B3v",
+        "9quxAQwy4kF3BF4bckuEYM2Wwqs9we7X6ruBcmJSCS89",
+        "2QDAwfTodQiVay6n7qMXpAPE9vQDxgjFe144GUxZXxFw",
+        "HLBFq33rDcDmzrut4u2MT3vVJkdV4x5oEa9BN7hEbVLy",
+        "AaxGGzJ5H83nGrQZQwewD1ZMsvNrwaeLFfwJNGy7pPJ7",
+        "84bxGDswNyVMgXtbEjekeotQqj84np9jbjJBK9m5XBGU",
+        "ie8XNQxJnPQRM6HpRXjQm8MFq6p7AQbtGpThdZRn8Q3",
+        "7NRDPLFzyD3DSoopEXWTyeCWwjbSqNXAioemmBD3DWqj",
+        "BGCjNNuRRRqiBMV6sZZTDdveJFbkJR3GkB2wHdaGkvkL",
+        "EEMsVkNRvY4YQeDkoCsxXGJTF9rrMTBect4F9GmGK8Nz",
+        "BXgDEmULYGQjgBUvFdkw5E8B7xZYzq6HwvHK4RyuWmoe",
+        "3QJXuZndndZm2tMtCfP8xmp6nAd5vWRfrLHFifJzuR26",
+        "EEUsiLzYXVEy4aoF9iWJzq9WHVpBFQzGSxmbMmCLXnPe",
         "6SfoP4qo8pGTjngTg3XduzTF3FtqmacXGdP1gmRN4fqw",
         "xCNWtcPJ3Jj1AHm6uARWidNx6QtWtDUPaZEgUu6MzuT",
         "7YX2AYscAAWHgEhphdj7oDdsNyGbwsbEMYNTVrCib6jh"
@@ -1539,6 +2187,46 @@
         "72aSNbcPea1QN7NbxmEuQqDmBVowZpvFi1AvNdUekX5C",
         "HHSNLApE2Txh6U2p2QsmfocE2fzoBk9fY5Vir9ndHM23",
         "2GyX8DstiunfrMHVT78yWwqRoSraeaHpnUXAzC8fT1aX"
+      ],
+      "solana-company": [
+        "Nw5Trj8i5jKzuJufc9iNp5azTYtk8pnAc2yhsm6BqRv",
+        "DmvUaMVvyruwN4oi6D7hUuXFQhbSqnqJX6vJpfRYBqxB",
+        "9mZ5H4VEX858rmB6hNVGWvsxRSWsXgKNfLLzMDFnzZto",
+        "AMTdpu1npRe16Mkr9Wnz8uNyHN7oQ5xSzCcv4tt49zkK",
+        "9ggSjgTeNnvSGQYmMQJ1TwjiRmUFGCFfdUG54Gg2QCe3",
+        "DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio",
+        "BsnXPFsKpXSoHq5LLg2MhEhiyLwbx8h6fbemsm6gKeuo",
+        "98k8sDazxJbdvb6ENaapRmamyZoCDJY5FZjvakMfrL8X",
+        "BPA6SSHNWAVgr4RNxEUQUmMyejS71Jvkv1nF3Lpi8Lqj",
+        "EUJqnixJ8YPSE3Sq25KgPGCE396Nn2uKMdSvwN947Mw8",
+        "696u2wo1Lo7ydcg44JS9PcYUDcWRXZAfKMZ3V92Dm4xM",
+        "DAtyhwj3AExisi2FS3Jw4ZU4Pq5PvATJ6fHzgsadzMHF",
+        "EPQeWzfjpBEFPXt4iQXnwqR2VZPs5PyoYb4EAfWozSt",
+        "CZXzGm4w6g4GM7GBGNNDy6FLRju6ezQiWBpkH2hp4m7i",
+        "E3RqCFPEvZv5Ys7c9bh2FTnefGnbMJDGpnZig2gyivNZ",
+        "EZiPbTnd6MGLBg5Y8E6KHQNCSEkhwVnHNuZG5LMNLdaW",
+        "6FUZFQSjtakAHTP4cm9keLpa5ML1H5RUvtzBbPBuDfoM",
+        "Bn2g1Ag7zpnAmQovEcnWwvWTvnXz7uWXGrPw53C8vWxG",
+        "5T8akH8ngB2SKjVMKb4prisVratNpFgnUbYZLXHZhFDV",
+        "5FpKPD33CwdycDPgrnmURM1NwraV83zPjT14RZP1zabE",
+        "CzH4MG9crFyCjhdjHoNEQiQS2PCxPqxPygrXoZMHzhF2",
+        "AqQFkGBBsWpy3yWasRJQCeqjJcMWEEixKWP8DsJ5Kf7P",
+        "G4gHQYkMN1Y19hrLHWaPdXYz4pHM88c8ba8jtdb4sp1N",
+        "Eye5zMg7iJYCVhPftPD5zHvpgekPNBMpzZPPGm5LaaVJ",
+        "CV1d7H9NfbySrY3A1RFt4BNUmvsQ32Q2CjLtaskkPK3A",
+        "BEN7c5bX7XiMuwiXWtLPuGfQaFyu7cSRWw6bG1RwipBA",
+        "4icrQvfpmkwpMxcoToiFV7A7CczWEFLyPCWjwcH9tP5E",
+        "77uzAAFWrE1GPwqHsRg9MQsKNdD5QLxHSbdTrbAeiZmD",
+        "4yf8yvrd2DWbvcrbqvUHua7GfGQNoP2dbtqfCBkrzzzd",
+        "2cVSaLrpku6bQ4ZZn1m8G2NcQq1MF59aJCce1FobJXYg",
+        "4ktFKCM61nvbTZNWr8xkPrEMfbAkbhyBEwum6vVQ3XN1",
+        "G4BAnL9MRkA61f9rNerAUMuWtzGhYbGrJXvrsHuJzdm6",
+        "GeUL4MNWkqQuYjTw5shqVAhaJPGWnUVfkNoSao1Z3yyE",
+        "HFBgUNRSjTe6nWhMRjnMEwqurhiLqkiHvYCeRazdTpST",
+        "S5uc8aApXstfiuiijR8z5p8AoeBXh3FADAwwvncmfZD",
+        "4iCRThnj9Y1RHFL3KWjM5gtz6UX6m77aouMxwoh8jTxU",
+        "9d1qCobgdATmHSy1P4odXKiAeACdMaRJZGFtwywQfLP1",
+        "CvB2zxMCXDLapYkkizbjqbxPGbD8m2uDfMevhJx5sXpk"
       ],
       "virtune": [
         "13oFJ7FTKHsRWhad7hgzBNgKcdddroxtpKYP4yhhPdHX",
@@ -1743,6 +2431,114 @@
   "wst_rate": 1.2508278575867855,
   "events": [
     {
+      "chain": "bitcoin",
+      "tx": "b30413da7ab7e93398f82c69b40de92fdddbf4cb9e05fdce04f86bc029932ac9",
+      "time": 1796377978000,
+      "id": "virtune-virbtc",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 32.97382562
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "purpose-soll",
+      "type": "IN",
+      "amount": 706.92,
+      "time": 1796342034000,
+      "tx": "4GsxQFPEL34j41eufLjZM4jW7R5obRd2N1MQPDJzzVGYz7vp1UqPSmxA6STdXBcirTyFSW7HvgNmFKzXFCWWmRYQ"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "forward-industries",
+      "type": "IN",
+      "amount": 52986.018113033,
+      "time": 1796331042000,
+      "tx": "PF3RW6bERwVjB5NV14RY1CvcMByqGZMBd8q1RmV8JdspzU8CQ6Y6rkokTAkJQrphcMw1HeoJRevRXPhX2qk4tGE"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "21shares-asol",
+      "type": "IN",
+      "amount": 93.912067532,
+      "time": 1796330048000,
+      "tx": "5hDgDPLfakehhYcNut7pU21Rw4GZPtHkZ3ubUy55Z4nt5rttCbp4JGcRztBATf9Qb4tWUXLtiUCzaNJ1hPbEmCmK"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "OUT",
+      "amount": 12501.0000085,
+      "time": 1796322876000,
+      "tx": "3dNci3r2iTXgpK5L1U9gCjepYrNvxi3Ayfcwgp91fd3ry4FAYuhSmMJ7juzvnmczHNQfEndYGt5MyfvG769wT9Q5"
+    },
+    {
+      "chain": "ethereum",
+      "tx": "0x5ece778cf87c360c57c435deb4a7e67de3c77e98c94be55f62d5a781706b4823",
+      "time": 1796322791000,
+      "id": "3iq-qeth",
+      "coin": "ethereum",
+      "type": "OUT",
+      "amount": 19.3499126189638
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "89349297f424d696b6c6b6b795001f46819555a6e97820faf121c2cd5d3f06b4",
+      "time": 1796314916000,
+      "id": "bitwise-bitw",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 14.74152365
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "398b7c7bc85dc9fcbd3223747c89258587a62ab5e60ba0d7d0d29b55542223e1",
+      "time": 1796314050000,
+      "id": "coinshares-bitc",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 9.619001
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "cd9632232d966b525d625c01c528b0d81699fe60ce4de661751ddda7533dec5d",
+      "time": 1796314050000,
+      "id": "coinshares-bitc",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 24.0475025
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "fa8f2c4c528f8b9d9cc01c1abed95314ac012e13c92899f067e6a10f4506a175",
+      "time": 1796312177000,
+      "id": "procap-btc",
+      "coin": "bitcoin",
+      "type": "OUT",
+      "amount": 55.00492396
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "3iq-solq",
+      "type": "IN",
+      "amount": 2013.45107767,
+      "time": 1796310076000,
+      "tx": "4jtFhoUzdW3eKd1MRvBXCuXSSXLcUgMDnStY42wfBfCPdUPahF56JSRpP87eHcM6cWX1NGygD5zb43JFCtXgCWfh"
+    },
+    {
+      "chain": "ethereum",
+      "tx": "0x10af06b702de6ceb492cd65f59323dc54d65ad8684ee68c38872095f7ed6d649",
+      "time": 1796309879000,
+      "id": "3iq-ethq",
+      "coin": "ethereum",
+      "type": "IN",
+      "amount": 388.05442722
+    },
+    {
       "chain": "solana",
       "coin": "solana",
       "id": "morgan-stanley-msol",
@@ -1815,6 +2611,15 @@
       "amount": 0.9858332
     },
     {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 259628.99005301,
+      "time": 1796250794000,
+      "tx": "4JFMbnNzKJEzgNkob8ra1LFFTkb5xsc6jxJL23yGWify2W41UPeKPGM6odXEKjtW4qRyAektdFYwt8vLc88E6FbZ"
+    },
+    {
       "chain": "ethereum",
       "tx": "0xea475e75462ec6bc6ebd4a0388be360a663a8a31ac10c0714ab50d2461f6e9d1",
       "time": 1796243531000,
@@ -1876,6 +2681,15 @@
       "coin": "avalanche-2",
       "type": "IN",
       "amount": 221.02
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 71.03,
+      "time": 1796228489000,
+      "tx": "2wgnVy8JXeSSLbdJcuA5o7ZW9cqKF9ZKojwhfqNBcP1pgTDve73AVhsSSV4EHuja8DbsnPUFVvYR7QAJASHEdbvA"
     },
     {
       "chain": "ethereum",
@@ -1975,6 +2789,24 @@
       "coin": "bitcoin",
       "type": "IN",
       "amount": 0.03320698
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "grayscale-gsol",
+      "type": "IN",
+      "amount": 1597.891556409,
+      "time": 1796152142000,
+      "tx": "2GQUdrixcmwRNhuGaTRes4eckDcofKaaL6f49JNWzs9pQgN38uYU9Kd7LoWxJAbbobwkGKs5ZB6YUJCCZjUA9qYH"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "grayscale-gsol",
+      "type": "IN",
+      "amount": 3184.43896231,
+      "time": 1796152081000,
+      "tx": "2f2ye4sYYmniBnxrCpRnPvdkwsj4JpuEHRubLZ4zsFHXy2fqbU2JzS4WCoM3ALFbf1RJEjMcKkwhrAdKuLx14r7i"
     },
     {
       "chain": "solana",
@@ -2152,6 +2984,15 @@
       "coin": "solana",
       "id": "virtune",
       "type": "IN",
+      "amount": 15.140074,
+      "time": 1796126765000,
+      "tx": "n2955z18KWHMC8hecjS1USHxrtRnHJ9cWLfTR17QX35FYEPrn7j2yMitqqBKxxtwoMC34XbpYDDsYbeWfbMULjY"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "virtune",
+      "type": "IN",
       "amount": 22.043846,
       "time": 1796126763000,
       "tx": "2DDUZaHzMjRU4ggmbkPwU8bvGgHs6Y5ome4cVhVW61C9BKLGEnZ4dgD84bNSqsWyFwraTqZcM8BpQsouqsnuRx8J"
@@ -2247,6 +3088,24 @@
       "tx": "3nzZLtkSZSkYZqPRhSSKdX4MtGDk3bJdMULN1GCR7SjJdmKa2H4KLAY9ypS3mGRSDUdPcQvbyVJPFMvLLpfrpT5L"
     },
     {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "OUT",
+      "amount": 110.0000085,
+      "time": 1796072149000,
+      "tx": "K2BbeuJJJmLJCYtH6bhveKJPWGppc2dd1wn9QK9A4fMNX6njQreFZCas42LLWTqCdGNQ9Z7X1kiJeb9Cz3VmjoN"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "OUT",
+      "amount": 130.0000085,
+      "time": 1796072126000,
+      "tx": "8avYQ1n3LyDckztA5xT7xDo6Bx8GLQL111o3vtJpuc1sHnBoDC9fMPwDMM1KVkwPnTC3T7wCtt49RXTBDsDWRrD"
+    },
+    {
       "chain": "bitcoin",
       "tx": "4ed38a5ef2a1f61cb8a8d875789803fbf39493dbd1721844b4e8c04deb2d10bf",
       "time": 1796063540000,
@@ -2292,6 +3151,15 @@
       "amount": 2.032733
     },
     {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "franklin-soez",
+      "type": "OUT",
+      "amount": 15.282980001,
+      "time": 1796053761000,
+      "tx": "5KnFdbyGrtzYe9NUvcabU9ZzKN221gnESu714HEUHkupsMiFfhptp6NBDbFtnb3xEFHEXzoGEAUnphEg76EZF31u"
+    },
+    {
       "chain": "bitcoin",
       "tx": "20d17b69b2044ac913eb0f982e793d5e8cd357a0f1187144288efa9dba3ba11e",
       "time": 1796053429000,
@@ -2308,6 +3176,15 @@
       "coin": "ethereum",
       "type": "OUT",
       "amount": 16256
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "OUT",
+      "amount": 139.0000085,
+      "time": 1796051973000,
+      "tx": "4iRhEvjSk2bQPkVZfzKQ6u3UW1UqRsEukTxT1FgkpspkTByUBiodcqLhfMdarVQRHPx9wrwh7YGx6T3Myzr4ANjL"
     },
     {
       "chain": "solana",
@@ -2393,11 +3270,38 @@
     {
       "chain": "solana",
       "coin": "solana",
+      "id": "solana-company",
+      "type": "OUT",
+      "amount": 277121.749656106,
+      "time": 1795922880000,
+      "tx": "4owR1t2yQpj3VdCYrEyuAtWNjU2yjNamRLjXywt4N68Dtspm8HASWJ1c3iiMkeFvqYkNNToxBNZessHAKE3fdK5M"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 218568,
+      "time": 1795908938000,
+      "tx": "3AdUDnDgchEXtoHBJJ5N3cna8ZaVyV2pTGeYVWkyXBfebszfznYiCkFWzodNjcyrvhc5oZo1xm3QNXX9NqwiKLjx"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
       "id": "virtune",
       "type": "IN",
       "amount": 3100.0170312190003,
       "time": 1795842842000,
       "tx": "5nUdb9RTtov9p5UfbZu5Q5pscmrQDoCY2jS7wzPWVVW3g9SkQanX3CBF7B82uBmChnSLpJBuG1cijdRsC61H4cJC"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "OUT",
+      "amount": 218569.277725385,
+      "time": 1795813300000,
+      "tx": "LzdLkyZLdsn1QkCydS9Vwj3DxVB1yaPnSzV53BTPS3CBx13Cys3NoBocAqu1eX3siX624DPxm8QrZvmHhveuMfE"
     },
     {
       "chain": "ethereum",
@@ -2598,6 +3502,15 @@
       "tx": "2DMGqo29QoRNiDPn2oGFjd8UXSmcB9yDKpScNV2tUwZzpGik5NKvAaLmQQekF6a3ieugCWaNPTiHS2be99ni4j5P"
     },
     {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 58552.498595626,
+      "time": 1795717687000,
+      "tx": "2NTo5ZYHRXnkjp1fWyEwG23yGw61PbaPCTQu9NrjQxrnJ9EftzHvggfRsaBXyRwBdaCRWFrAyHYfcqx3UHibEGot"
+    },
+    {
       "chain": "bitcoin",
       "tx": "c7ff88e0888c8dce8797940794f724da7bda4cc97c7445cab4a1182b43d1f696",
       "time": 1795696959000,
@@ -2668,6 +3581,15 @@
       "amount": 2497.39827646,
       "time": 1795671543000,
       "tx": "2kuPB8bc4ko1SR1uW6nNYTM6ecmunP1SCaPC3C2K8XbbowSRsPzcmE9SA4HZ4h79Wbq5amkYwHF3yhacxPrfptiz"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "OUT",
+      "amount": 73160.0000085,
+      "time": 1795645064000,
+      "tx": "jU2zekiuCH3m5oGQYD3XsqAEnuRbyJtxYdm8Qiaesijf9gXxBLYBDAMnqhug5CS1E52YAJAW5jityFFzSa252Hq"
     },
     {
       "chain": "solana",
@@ -2749,15 +3671,6 @@
       "amount": 66841.307129,
       "time": 1795628822000,
       "tx": "45JdCjrHHKfQSQSqvesPgqn3NZ4Vm2f9fTiX2cYmbE2RF1uhqjnBJgR6Yrxob9Ca5rZsBXZ2pG2ZBztXq9o4Xixk"
-    },
-    {
-      "chain": "ethereum",
-      "tx": "0x6fc5d45016f58e81bffc45e4f5d9d10c7d2c3a150e3077232369370eead89127",
-      "time": 1795628051000,
-      "id": "3iq-ethq",
-      "coin": "ethereum",
-      "type": "OUT",
-      "amount": 388.79031462
     },
     {
       "chain": "solana",
@@ -2969,6 +3882,15 @@
     {
       "chain": "solana",
       "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 75.813577826,
+      "time": 1795555636000,
+      "tx": "JfQzaLtepAjrXTDJa8BnNuAUcLmCuQZxd7T2AW4j7j9is2gki1Y6dEeK5dzftnQvHGvbw9YpHywCHTxmQUYF261"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
       "id": "21shares-asol",
       "type": "OUT",
       "amount": 3342.0653612,
@@ -3118,6 +4040,15 @@
       "coin": "ethereum",
       "type": "IN",
       "amount": 9.6205603023
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "grayscale-gsol",
+      "type": "OUT",
+      "amount": 3327.49773632,
+      "time": 1795442824000,
+      "tx": "48q81nmyXUwsv2UikxeNf8npPEeVgqUAuV4YRzoLo7iz4mkhkJ6oNiuvokTvcuZuJMsvq7tMFLuTwNgfa6tNFcqT"
     },
     {
       "chain": "solana",
@@ -3298,6 +4229,33 @@
       "amount": 2085.08658,
       "time": 1795111407000,
       "tx": "2jyDtMLcQvpepesKSkwYy4jSMft8WcYVDkza5YrXnyL11mKAyZGUw1xU8aYQTQqKrLTTngLH1B8nHdiS7Em5C5pL"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "franklin-soez",
+      "type": "IN",
+      "amount": 15.28298,
+      "time": 1795109267000,
+      "tx": "2gMLCpLJvvN9XiejVE2B7Qdk1qo53jtv4TdV3HzkHBj6zaTQRwfdcZme7Mk6zsTmbYGoBPMwgM21ck8fxD5KrKWi"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "forward-industries",
+      "type": "OUT",
+      "amount": 105770.231889144,
+      "time": 1795106102000,
+      "tx": "3NYoWGGrXzVaf2Po8oAqd44Bg3Htdk3g1PadD1DqsZJ2GQ1N4XRnXqtXUiqiwCuCppY5isaXKdEHTMS2F4WHa6nW"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "forward-industries",
+      "type": "IN",
+      "amount": 105768.47380608,
+      "time": 1795104058000,
+      "tx": "57HwFYxiEt6UhVh1typPsqnB4LvjiUqE5L1T8TPDmppxcyTMkHVYJHVXEHnuWyzYyrRNZMHfqa9mvYp92AiQ5eBY"
     },
     {
       "chain": "bitcoin",
@@ -3534,6 +4492,159 @@
       "tx": "CsAhGS5PBf6K8EZvkpmfvWF6ADDDBKV4nKAhQF8BDAEoSGmpDp7xA6BnhzFuTRjJQ1uneEfChBkgtXJdbKNxCXE"
     },
     {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "OUT",
+      "amount": 81625.0000085,
+      "time": 1794935251000,
+      "tx": "4Umqp6vXCuPzvPdJNjgSJSq1ufr6syFJGExh3vNJmxxtZbp93x5N7zR3EB2mZh5NTvd8cN6c4EpMDh7GiDTJ3PDH"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "OUT",
+      "amount": 40005.0000085,
+      "time": 1794934930000,
+      "tx": "DbGJ54Rk6hxs9tXVao4bUZEJru7MjazyKcRrvU9SCrCfD6wkwK3wmbGwZ51r8R8cE8QbX35cyH7rz6HceohnJRs"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "IN",
+      "amount": 390.46875516,
+      "time": 1794934502000,
+      "tx": "3c2DrjgXsVhSTySPPN75CSpUThxJLXyZ7HqgjrosJpHeza5hzZquoDMvbeVirngiLxvkTK1aQAopquedp4fQUXEt"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "OUT",
+      "amount": 226717.0000085,
+      "time": 1794933815000,
+      "tx": "5BrAefVf7BC8XQMpGqTCXWct1wumenFqTUrjRHB8hLFxautfrhMhqm5xdGS6BAYS5eRkqFSmcBZo7GCTeSS2Fuch"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "OUT",
+      "amount": 110384.0000085,
+      "time": 1794933746000,
+      "tx": "4S3KBoSesr5ypxs6ED1D7sgMgaJDN1LAVtfnJ1wptNSw4H9FMSkD6VPaWNURk7f2osoyEnuQSProbHKCK8CPjppp"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "IN",
+      "amount": 27708.854461,
+      "time": 1794933720000,
+      "tx": "5GCLiY7vPSniydFBVTeeiQvuE2M5Hm8V57S6NxfKAyG23XMwRdt2h16DRNK2cbVHCE6Fs8e3ocqqaTaZYZ3oB8bf"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "IN",
+      "amount": 34636.06807625,
+      "time": 1794933241000,
+      "tx": "3z1RtW6Ac2j53U2LgDJEdSqZ4rYigVrh1rrg4ry4uuJLDThjcyetXKG23F6ZC6SHWywnQt2ZQiZcQTsYdk97NazR"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "IN",
+      "amount": 41563.2816915,
+      "time": 1794933121000,
+      "tx": "2wLhtbXRUGi9NMhETYjncNBhgo5FfZReohnFXkbzUYLN8Ed4bNqbBNZX1m9LtbwbrQ6k5qzuSbUcwzNn2DcGRCe3"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "IN",
+      "amount": 11083.5417844,
+      "time": 1794933002000,
+      "tx": "4mCokbGrbtz3jX1bX8RvJqegecxWVqLdLMFu6rH54ErdHLyAQ4JEkFaRSLAeq8rpEVUJF3KtwmE1aZBuxGkXa2bA"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "IN",
+      "amount": 6927.21361525,
+      "time": 1794932881000,
+      "tx": "4EnF7qzKxYRmZWF74iDCwYpFS59zQZs16Arqx9qo1ZFy9QwEwJifQRJM5oPXNZH6zeF6sF926f3WqLeQ5XSJazfE"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "IN",
+      "amount": 6927.21361525,
+      "time": 1794932761000,
+      "tx": "2sEsmJQt18zLHa3Y1hYkaxbQPrJSTJuvmrRsYFBYrKMPams96WLAm76uFTjmLfgVSnk7i5gzSQtDquciNpYUCYak"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "IN",
+      "amount": 5541.7708922,
+      "time": 1794932581000,
+      "tx": "7bbzuSbwPcLezuGnfzx2EZb8BcMSjr8PyvH7mHJ8YXhxntd8LmxXFBFCcWk2Co7CB6eUoRj36eXdYaiYogVNSzy"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "IN",
+      "amount": 5541.7708922,
+      "time": 1794932461000,
+      "tx": "mjLzqobobKEi1FTBdfDt2JjHHbz9t7DquEdeJ1qcJAoC1nNQ4GvqNoruo2f2XtBzDm15JnNAo9oZYe7w1hNor3j"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "IN",
+      "amount": 4156.32816915,
+      "time": 1794932341000,
+      "tx": "pYSNyCYnCQ9G4W63GEax4BM1dK3G6LBewRHaRp7skaXN3FykjMoNGLes2PnNwFNLr12kKkMMJXyoTDcsKNsm68Q"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "IN",
+      "amount": 2770.8854461,
+      "time": 1794932223000,
+      "tx": "3ETpybTNaqYqjtZo82GaxoUJ66eE8sUSd8CUSTZGG2SkoxwPF6Z7vAukQvPSLQf9uSNhn287nD6FMLozdybsST1U"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "IN",
+      "amount": 2770.8854461,
+      "time": 1794932101000,
+      "tx": "BmdU6YXwLiqXCW2Y8hmRKkgA2KH2CTyigJYproyUVBSs2iT5dBxwCuie2hiVEbYMXAJrCnQbXF5WEANtNfDyFcV"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 226671.712018419,
+      "time": 1794932039000,
+      "tx": "2wenUGVaAHAzVoTbCDuNH46ZK6NiikSVCqKizAkG6XvCJr93icpY2RDZxVCUrcATjfgy6rdT6R4Q5C9fsX2T3h6r"
+    },
+    {
       "chain": "bitcoin",
       "tx": "01c8ce26fae28bf4100e1973f31da060219870ee9af72e25a3ebe74801e22250",
       "time": 1794931134000,
@@ -3676,6 +4787,69 @@
       "coin": "bitcoin",
       "type": "IN",
       "amount": 0.96223965
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 68.710202641,
+      "time": 1794874343000,
+      "tx": "3F3GtuEbBuinyJEUDpNMtY18GihLQm7tqFA1YKiXysdnZciUaCjTGZcYqxb82Mf9q8V3yzFRGbLvwKZV4nFRnFgt"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 52864.442572724,
+      "time": 1794874320000,
+      "tx": "nVmLwDKmXEqGTFoWJNZEKCSNtXrMJ2ET6TzvjwyXLvUuCF9XEZTRuKmFGY7qzkW3oXG9fD3zjscdfNtcgRjKmmj"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 27003.981573923,
+      "time": 1794874308000,
+      "tx": "2p7j28NNECLCvwr51hvc7PoDu8LM9Aq35rhX6d74Xwb76wgqDbuCk19d6WWKWQGnnrSER9xbzqLXZS4WEsbYonFf"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 32.558699745,
+      "time": 1794874291000,
+      "tx": "2pNSXysd3sg7yWd4JGtkbA2wzrn2b2c3EEVmTUQrAc2xSWRasmrwvG7LPHinj6ZQ4zWSzYFhkk87BWqhbbrr8cJ1"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 1535.11552572,
+      "time": 1794874287000,
+      "tx": "5FxwfZi1PzjB9GJnPoG8gucnkv1wYPptEiM7KqJyoqWj32hQdEfgW81nLBtk7pCSofPLMrAxwBgPJGU1HsaToDnu"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 40006.031246629,
+      "time": 1794873926000,
+      "tx": "62W3HiDYVyAtzZP2ScMdoXXuDFpmfuPmDRG7Er1iTjpjacaPKVpG2wBW23nHJEGCvFkvM195Z5sbdTLjqjL4vSay"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 110307.986255574,
+      "time": 1794873921000,
+      "tx": "F8m4r8kTwn5FZGQCYTws7tmU6KxFbvyMUnsTrbeuGDmrRsvb9ir2XabEad5YiZtDuD4PfybtGsjsZhwxvUJZ2F8"
     },
     {
       "chain": "ethereum",
@@ -3822,6 +4996,96 @@
       "tx": "56QXA5Kp8TXLV12LxmnoJWiADECcsWJfHESdsuCoyQiMrrHAHeC27hwxqMjhqVUvJ266dScN2R1wm1ikK4XDfQjX"
     },
     {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 18.432729659,
+      "time": 1794595843000,
+      "tx": "3SpsAW7ehKxchVdSZcFVLPGXBqQ8uxgBpAv9vpCxjHY3z1sVBwzn5oE6zQj3kHDwURL6yeiWQGUyT5Lkr3PnHQfb"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 38.461513991,
+      "time": 1794594610000,
+      "tx": "5nfDKbT21NApePzFvoDgstcgzoZoZSMTcugsi1erEaji5TpWxa9o2LbxahhHRTK7bNAeK5DhrhXSNwCjbsDSXtRt"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 38.088971368,
+      "time": 1794594593000,
+      "tx": "2gj75JoSxkNuu1NEhXiEA4qeSJGXMJZATumhzoyxUkfrKvqosc3nTd4TuMW8YNJ2kNywuFiVcpAxrfGPPxXE2doD"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "grayscale-gsol",
+      "type": "IN",
+      "amount": 66.361509,
+      "time": 1794593521000,
+      "tx": "6iTEMkBxiKL5H1Qyuw4yfWeU47d7G1kS3enS8Fgp8182uNY3FtwLVYLT7HccSDdLpMfo13mAvzyXAvByXGBhUBx"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "grayscale-gsol",
+      "type": "IN",
+      "amount": 240.4392661,
+      "time": 1794593521000,
+      "tx": "4LKkhVUTndQuhE2YgtgccHjDt63a49a12TzgPC1mHzybmtVtMTbRREy78eM8v4aPBmKcMcgJeb9xbiWR45KDnTpo"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "IN",
+      "amount": 21407.887803316,
+      "time": 1794593463000,
+      "tx": "3Jh8NioUK3cyt25rUyDFwYzraBmWpcNFsMUwE2s21HgmtqkaQuNo8oWh53VwoKFr4BvDRpbAQwLFjukMRazqvWbQ"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "grayscale-gsol",
+      "type": "IN",
+      "amount": 367.1181068,
+      "time": 1794593462000,
+      "tx": "FHWTmfWrwigMTtxjkoJNhxZGhYUU4CgCtwMJXinkJj2rwPMBxB4TSc9ihgJYMv3QSxcurjwmqW6ngJE6ckLwn9V"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "grayscale-gsol",
+      "type": "IN",
+      "amount": 907.61359977,
+      "time": 1794592563000,
+      "tx": "33eC3Ufq9BHZPB3a7RFhRtJpa7FPuqPcLs1jUgtYDHbR5q8mrdkcvAkcTSisb57pnxwvRFszJxFSzAKY1PKjL4FU"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "grayscale-gsol",
+      "type": "IN",
+      "amount": 3929.394175199,
+      "time": 1794592562000,
+      "tx": "63gRXWQtKJF4sezeZsHwpvNHNxWR8icCHgnEGE9qdZeumRD44f1UZ7xocWTzYNLYxXzwSGVYRnq8xdzA949xrLeh"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "grayscale-gsol",
+      "type": "IN",
+      "amount": 2730.904756145,
+      "time": 1794592562000,
+      "tx": "44wuDmLpceAXgKk3AkSztTVAdCtA41LZYQsmVsxXK9hZrQBeGU86PCwSPW2JDsUc1hFzbszrDMMBnZHVAkjEXUUd"
+    },
+    {
       "chain": "bitcoin",
       "tx": "4eb9f9d8fd66d4ec200756df12626b68c62b211d8ef11c31bcb6dd307358c17b",
       "time": 1794591728000,
@@ -3849,6 +5113,15 @@
       "amount": 4.60782241
     },
     {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "forward-industries",
+      "type": "OUT",
+      "amount": 884850.000016056,
+      "time": 1794587555000,
+      "tx": "24cbKnazsgvNLfD7oJ3sUWGYnAsUnuYidJfjWvpYkKPKwVCdSrU15X7a7UDFcjcfsiGSxLa2Y8znxf92M8mYsoxQ"
+    },
+    {
       "chain": "bitcoin",
       "tx": "ae10de937aa67d3a67c32d3b3c40aff4da13f1b88c8a2f41effb7b9f1d4f324e",
       "time": 1794585816000,
@@ -3856,6 +5129,15 @@
       "coin": "bitcoin",
       "type": "OUT",
       "amount": 0.16216619999998727
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "forward-industries",
+      "type": "IN",
+      "amount": 791780.437827301,
+      "time": 1794585729000,
+      "tx": "CnJa4vTdcMJY5eFaCERtGXPiQaSRqsHnS7tJA62h7Bep7ZnTMVERpd3UK6CZJXpcgvcYvz4jy9sTbcv8RSdmcSq"
     },
     {
       "chain": "solana",
@@ -3966,6 +5248,15 @@
       "amount": 1.4963868000000105
     },
     {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "forward-industries",
+      "type": "IN",
+      "amount": 17758.999989895,
+      "time": 1794549548000,
+      "tx": "3qpcbRiWPBhtig5dvEDBuHhvqqpxe24UqFnx4dGtECcAuSue4exML1ZHeyv42zfcYbfh5bX2Q2i2L4iy8PfoYSqi"
+    },
+    {
       "chain": "bitcoin",
       "tx": "4412bf2b459001d0f7a561e533f87709fdd54c21cef84c965c9a8b9eb09857c1",
       "time": 1794549020000,
@@ -3982,6 +5273,15 @@
       "coin": "tether",
       "type": "IN",
       "amount": 57039.115778
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 23.08,
+      "time": 1794521875000,
+      "tx": "3Dfeuv7rkUoBVk2jDZMPLCyGJKuXCCPVZUqYGE14i2RntQtjLPL1j11ZgQBNj951Fkc2QCvT6vZ2DEcrQzjQ5fH6"
     },
     {
       "chain": "bitcoin",
@@ -4067,6 +5367,15 @@
     {
       "chain": "solana",
       "coin": "solana",
+      "id": "forward-industries",
+      "type": "IN",
+      "amount": 93068.24316578,
+      "time": 1794502876000,
+      "tx": "4MbNdjA7kbS9dPgfXe5LZgXFSbJw5Up9kBF1z5rLgeLAdW9XLaNS3AdSGmQZGxHgbiD7FJGsDxjQy6tGmisGfmeG"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
       "id": "morgan-stanley-msol",
       "type": "IN",
       "amount": 72.56665265,
@@ -4108,6 +5417,15 @@
       "amount": 150.000005,
       "time": 1794493081000,
       "tx": "3Bn4HyUrKC1CtzEJsyDALfYPYohbTza8miUL29rk27J2fxip8ABHAKtwWmws8uou5oNmMEwrE16sZ9fwiQWL9HNp"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "OUT",
+      "amount": 2770.405573813,
+      "time": 1794489423000,
+      "tx": "5hjTFJKv1L6VMqCkxjVAs2WbA6aU4kmMdgYEAKJaX9ZKv6wW2DaQctyyR8w2uKsaws1snZszxAaKsqtZWnfCcceE"
     },
     {
       "chain": "bitcoin",
@@ -4346,6 +5664,24 @@
     {
       "chain": "solana",
       "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "OUT",
+      "amount": 785.072632993,
+      "time": 1794406622000,
+      "tx": "3uhXzj3xemD41uEGGuUtqbYyMF6G8SibSuNyo6vXKGox4JpP6UEm9sFoQTnf4qGZtCqYoDR4Fq2ihAovqyp9cTPL"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "OUT",
+      "amount": 2769.995643401,
+      "time": 1794406562000,
+      "tx": "5v3UJCH1BGm1qyPGz3GsDQg7F98CajspZFiBrTVPaqwYWnV39R7yLQS3vr7JL1vFCs3p3w6g8Pg3xSKJnr9gi9wM"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
       "id": "virtune",
       "type": "OUT",
       "amount": 3580.6099286119997,
@@ -4407,6 +5743,15 @@
       "tx": "8MXcMzh764CtnwucRo7sBMEiumvYykbwHPY74yMXpMJTWyoYzo5tmJeYcPUovZarzz2npnUEH4oLqKnFdtcDkgv"
     },
     {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "grayscale-gsol",
+      "type": "OUT",
+      "amount": 3870.6811049,
+      "time": 1794319501000,
+      "tx": "2vKVdcmQ9Yt3cChgBu5DxmheXtW91UPwq47DuYJomrMcZZYFhCD78ekoR3BPYiquS9jcZzKbA1xLCLkrqNK9RMGK"
+    },
+    {
       "chain": "bitcoin",
       "tx": "7d7a1841247e6a7887f89b1840efab57b3b926e23dc9d0985f5ba4b4359c9ae4",
       "time": 1794307261000,
@@ -4441,15 +5786,6 @@
       "coin": "bitcoin",
       "type": "IN",
       "amount": 70.67996
-    },
-    {
-      "chain": "bitcoin",
-      "tx": "bca8822102d156a9ccb96002fc021f420c2915508061a3391add4fd51dad7372",
-      "time": 1794300746000,
-      "id": "coinshares-bitc",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 15.3918736
     },
     {
       "chain": "bitcoin",
@@ -4499,6 +5835,33 @@
     {
       "chain": "solana",
       "coin": "solana",
+      "id": "solana-company",
+      "type": "OUT",
+      "amount": 41208.0000085,
+      "time": 1794260090000,
+      "tx": "36r3eDU6x8it7u2xQsh1K3XwYoFwjGCvc8cr9twArLphVqJMmFHdYbCpqjkp7gUX9ovLyukLcWjwcPXDySjF39rc"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 40005.879554534,
+      "time": 1794256892000,
+      "tx": "5UMLp8YMoGdoXUcZxbcLqHPtu71y6TEu72Hfm49y4wXvo8GrzzhCbZf4HXUrwtj8EDdQdKhDsFZeyMHueN9KAqqX"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "solana-company",
+      "type": "IN",
+      "amount": 1062.405756246,
+      "time": 1794256873000,
+      "tx": "wF9TuUYf5hZaYqQ9buHFWH1mmbqKBQUyAN5YCa1VRnRTVvh9as5PMbAKgN3p2Za8tvPNph57ZwV9tWnP7UUg1kf"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
       "id": "21shares-asol",
       "type": "IN",
       "amount": 93.885154691,
@@ -4533,22 +5896,22 @@
       "tx": "592b2hnWvDZ7FK1tEQ6vyh42Z5NWWHZS5yeDU4rC9zwF8ri3sqtNvTL6ZjqmwXcqWHXC9pqWKnCSuGmwtBDjHFGA"
     },
     {
-      "chain": "bitcoin",
-      "tx": "b7c0528d328498ad59da3481c6a75ffd803ad2665aef368894fea5523f7c1aa0",
-      "time": 1794239777000,
-      "id": "coinshares-bitc",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 6.7340567
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "OUT",
+      "amount": 4151.56140497,
+      "time": 1794240603000,
+      "tx": "2vBWUYwwBmbND4qjtvs1EMNPVii4NfGKJMbCeXpe5CGj2xWi2WZYUTFqFPNmbtys1vMtWPDgUG13kYNRBRQcYHBM"
     },
     {
-      "chain": "bitcoin",
-      "tx": "83a8caa2535a7e3877cbd6586279fec5bd637d4fa0218369a715bbdec8d5dcb1",
-      "time": 1794239777000,
-      "id": "coinshares-bitc",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 38.479844
+      "chain": "solana",
+      "coin": "solana",
+      "id": "bitwise-bsol",
+      "type": "OUT",
+      "amount": 11076.627519196,
+      "time": 1794240602000,
+      "tx": "5BzL9CpECAqqoWArVpU4EARbvJVqM1fcF8f3wHdMd4i47yZnVgmpkMNeGZpfUpgEbtsvBP9xaBdDK3bLaNyDypYa"
     },
     {
       "chain": "ethereum",
@@ -4687,15 +6050,6 @@
     },
     {
       "chain": "bitcoin",
-      "tx": "5ed4f678ad3476887b86d599170278bf563c40f728b2169f389ea5caa9ae0908",
-      "time": 1793968372000,
-      "id": "coinshares-bitc",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 7.6960648
-    },
-    {
-      "chain": "bitcoin",
       "tx": "4a2d47b6b29f06fda46603c2657818fe9bcd4975132e3569bdd5d9a2c1f13301",
       "time": 1793960542000,
       "id": "ishares-ib1t",
@@ -4776,15 +6130,6 @@
       "amount": 6.8061924038769
     },
     {
-      "chain": "ethereum",
-      "tx": "0xc5b7f1f1f977c39040f4bf2649791b483e640dea4c8795e7b537201d6f869aff",
-      "time": 1793895131000,
-      "id": "3iq-qeth",
-      "coin": "ethereum",
-      "type": "IN",
-      "amount": 6.23154575337964
-    },
-    {
       "chain": "bitcoin",
       "tx": "03ed141598511e4493825531398fd69702c232aeedd7ebdd3395b4adadd5b8d2",
       "time": 1793895088000,
@@ -4810,15 +6155,6 @@
       "amount": 1148.5525212,
       "time": 1793892841000,
       "tx": "2Y8VE7kcBPosHtq53wRuKvG26ArVFxXjLLdW3FeXQdHEp86v7HV84T2CGiGkBYdugJqoPGCEaB1ytqqVW3pK1RUH"
-    },
-    {
-      "chain": "bitcoin",
-      "tx": "df57fd2322a12f9ab6fa9806654d68145b8a54d470deae390b5e51d4fdaec3d2",
-      "time": 1793892467000,
-      "id": "coinshares-bitc",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 14.4301815
     },
     {
       "chain": "avalanche",
@@ -4884,24 +6220,6 @@
       "tx": "AhgA8gRzMKaVRPcw6pcAGFCEvTZKg1HoWzD6fJqUEqU8SB9UEn5eM2pg7hxfiJwxJs3wrHGLbtmGXpPZhajx4N9"
     },
     {
-      "chain": "bitcoin",
-      "tx": "e1697e6665d2d6c038e2e4702e7ba5fdb83689bc67d2ac8ce9e2127cdcbb3ce8",
-      "time": 1793795644000,
-      "id": "coinshares-bitc",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 9.620161
-    },
-    {
-      "chain": "bitcoin",
-      "tx": "c71c220da56f2a3477153bc35b262b681743dc01d8f0b962860e0c82943e0369",
-      "time": 1793795644000,
-      "id": "coinshares-bitc",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 5.7721206
-    },
-    {
       "chain": "ethereum",
       "tx": "0x6aa6ff9de856d70f571567c93f72534b0007178ae7c47a5aa399838fcc069144",
       "time": 1793790611000,
@@ -4927,78 +6245,6 @@
       "coin": "ethereum",
       "type": "OUT",
       "amount": 89.0724652141844
-    },
-    {
-      "chain": "bitcoin",
-      "tx": "0969f14956680f2ee1cd99c13d033691a308116420580a3fd440869722f3232c",
-      "time": 1793787020000,
-      "id": "ishares-ib1t",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 28.9304
-    },
-    {
-      "chain": "bitcoin",
-      "tx": "3da2f9ab5c8e8bf377c11ada073bd9a7dd6778a21cd72e1eefdfbaf0177c6f94",
-      "time": 1793785546000,
-      "id": "coinshares-bitc",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 2.21263703
-    },
-    {
-      "chain": "bitcoin",
-      "tx": "91832c16755e7148fac2e116b5c66acbe5f4d8ad380ff2ef7b5023f66b57c995",
-      "time": 1793785546000,
-      "id": "virtune",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 4.48365371
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "3iq-solq",
-      "type": "OUT",
-      "amount": 2100.65980161,
-      "time": 1793727658000,
-      "tx": "3YRGEJWPj6fAcqEjgpM9Sakb9aADuSyqVSj1hnDocr1wvk9tMqm1dfxG5iTrMmo5RuKg5FkHeVucQALPmWD7M1NC"
-    },
-    {
-      "chain": "bitcoin",
-      "tx": "fc63a4600e3c7a30f4ccf14cb1a79716ed05b37df4062c71f52b76dc53392ce8",
-      "time": 1793724151000,
-      "id": "bitwise-bitw",
-      "coin": "bitcoin",
-      "type": "OUT",
-      "amount": 9.838052800000007
-    },
-    {
-      "chain": "ethereum",
-      "tx": "0xd51bca7093580913d3331947eb9e4a0d335c04f440f9e2aa20bc18cbb86938e5",
-      "time": 1793721671000,
-      "id": "globalx-eeth",
-      "coin": "ethereum",
-      "type": "IN",
-      "amount": 86.6143974501
-    },
-    {
-      "chain": "ethereum",
-      "tx": "0x176b7af5f6741a5c3b9d20e366272854b063a5b60a68f39993fd77883dae11bb",
-      "time": 1793721131000,
-      "id": "agrasc-france",
-      "coin": "usd-coin",
-      "type": "OUT",
-      "amount": 341176.330574
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "morgan-stanley-msol",
-      "type": "OUT",
-      "amount": 8148.37244795,
-      "time": 1793716922000,
-      "tx": "5Q6RoPJPwkDeyXzAZM4aqLepNZBZMtNYGCZzt8XsSM2HdK8X2aRRGJPSTgL3amsVFdNw8N8GVpazAZm7M6QnWhVH"
     }
   ]
 }
