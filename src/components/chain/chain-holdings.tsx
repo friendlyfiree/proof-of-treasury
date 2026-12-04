@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CgCredit } from "@/components/cg";
 import { Logo } from "@/components/logo";
 import { Panel } from "@/components/terminal/panel";
+import { Stamp } from "@/components/stamp";
 import { CoverageBar, ExtLink } from "@/components/ui";
 import { type ChainRow, chainRows, read } from "@/lib/data";
 import * as f from "@/lib/format";
@@ -36,21 +37,13 @@ const COPY: Record<Kind, { id: string; title: string; who: string; figure: strin
 };
 
 const amt = (n: number | null | undefined) => (n === null || n === undefined ? "--" : f.sol(n));
-const grid = "grid grid-cols-[minmax(0,1fr)_40px_72px_70px] items-baseline gap-x-3 sm:grid-cols-[minmax(0,1fr)_44px_88px_80px_160px_44px]";
+const grid = "grid grid-cols-[minmax(0,1fr)_40px_72px_70px] items-baseline gap-x-3 sm:grid-cols-[minmax(0,1fr)_48px_96px_84px_220px_48px]";
 
 function Status({ r }: { r: ChainRow }) {
   const c = r.coverage;
-  const [label, cls] =
-    c === null
-      ? [COPY[r.kind as Kind]?.none ?? "No disclosed figure", "border-border-strong bg-none-bg text-none"]
-      : c < 0.01
-        ? ["Not yet verified on-chain", "border-border-strong bg-none-bg text-none"]
-        : c > 1.1
-          ? ["Above disclosed", "border-link/40 text-link"]
-          : c >= 0.98
-            ? ["Verified on-chain", "border-verified/40 bg-verified-bg text-verified"]
-            : ["Partly verified", "border-partial/40 bg-partial-bg text-partial"];
-  return <span className={`inline-flex border px-1.5 py-px text-xs font-medium whitespace-nowrap ${cls}`}>{label}</span>;
+  if (c === null) return <span className="text-dim">{COPY[r.kind as Kind]?.none ?? "No disclosed figure"}</span>;
+  if (c < 0.01) return <span className="text-dim">Not yet verified on-chain</span>;
+  return <Stamp kind={c > 1.1 ? "above" : c >= 0.98 ? "verified" : "partial"} />;
 }
 
 /** Our RPC reading next to CoinGecko's on-chain wallet balances API for the same addresses. */
@@ -107,8 +100,8 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
             ) : (
               <Link href={`/entity/${r.id}`} className="group/n flex min-w-0 items-center gap-2.5">
                 <Logo src={logoOf(r)} name={r.name} size={16} />
-                <span className="w-14 shrink-0 font-semibold text-accent">{r.ticker ?? "--"}</span>
-                <span className="truncate group-hover/n:underline">{r.name}</span>
+                <span className="w-16 shrink-0 font-semibold">{r.ticker ?? "--"}</span>
+                <span className="hidden truncate group-hover/n:underline sm:inline">{r.name}</span>
               </Link>
             )}
             <span className="text-muted-foreground">{coinLabel(r.coin)}</span>
@@ -124,6 +117,10 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
                 <span className="flex items-center justify-end gap-2">
                   {amt(r.disclosed.amount)}
                   {r.coverage !== null && r.coverage > 1.1 ? <span className="w-[72px] text-link">{f.pct(r.coverage, { decimals: 0 })}</span> : <CoverageBar coverage={r.coverage} />}
+                </span>
+              ) : (usd(r) ?? 0) < f.DUST_USD ? (
+                <span className="text-dim" title="The attributed addresses now hold less than $1,000. Open the row for the addresses.">
+                  emptied
                 </span>
               ) : (
                 <span className="text-dim">{kind === "government" ? "not tracked" : "not sourced yet"}</span>
@@ -166,7 +163,8 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
       })}
       <p className="border-t border-border px-3 py-2 font-sans text-xs text-dim">
         Addresses attributed by our analyst, read on each chain: Bitcoin through mempool.space or blockstream.info, EVM chains through public RPC nodes (cross-checked with
-        CoinGecko&apos;s on-chain wallet balances API), Hyperliquid through its API. {kind === "etf" ? "Issuer figures are read from each issuer's own page or API; the rest are being added." : <>{kind === "government" ? "Government figures" : "Disclosed holdings"}: <CgCredit />.</>}{" "}
+        CoinGecko&apos;s on-chain wallet balances API), Hyperliquid through its API. {kind === "etf" ? "Issuer figures are read from each issuer's own page or API; the rest are being added. " : kind === "government" ? "Government figures come from CoinGecko. " : "Disclosed holdings come from CoinGecko. "}
+        Prices: <CgCredit />.{" "}
         {kind === "government" ? "Mostly seized coins held in custody; Tron balances are not read yet. " : null}Click a row for its addresses.
       </p>
     </Panel>
