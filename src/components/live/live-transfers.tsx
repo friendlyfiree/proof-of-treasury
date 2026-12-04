@@ -98,10 +98,10 @@ export function LiveTransfers(props: { initial: Transfer[]; entities: Record<str
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border px-3 py-2 text-[11px]">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border px-3 py-2 text-xs">
         <p className="flex items-center gap-2 text-muted-foreground" aria-live="polite">
           <span className={`live-dot inline-block size-1.5 rounded-full ${failed ? "bg-negative" : "bg-positive"}`} aria-hidden />
-          <span className="font-semibold tracking-wider text-foreground">LIVE</span>
+          <span className="font-semibold text-foreground">LIVE</span>
           {failed ? (
             <span className="text-negative">live check failed, retrying</span>
           ) : (
@@ -121,7 +121,7 @@ export function LiveTransfers(props: { initial: Transfer[]; entities: Record<str
                 setShown(PAGE);
               }}
               aria-pressed={filter === x.k}
-              className={`border px-2 py-0.5 text-[10px] uppercase tracking-wider transition-colors ${filter === x.k ? "border-accent bg-accent-soft text-accent" : "border-border text-muted-foreground hover:text-foreground"}`}
+              className={`border px-2 py-0.5 text-xs transition-colors ${filter === x.k ? "border-accent bg-accent-soft text-accent" : "border-border text-muted-foreground hover:text-foreground"}`}
             >
               {x.label}
             </button>
@@ -129,23 +129,23 @@ export function LiveTransfers(props: { initial: Transfer[]; entities: Record<str
         </div>
       </div>
 
-      <dl className="grid grid-cols-3 border-b border-border text-[11px]">
+      <dl className="grid grid-cols-3 border-b border-border text-xs">
         {[
           { l: "In, last 7 days", v: f.usd(week.in), cls: "text-positive" },
           { l: "Out, last 7 days", v: f.usd(week.out), cls: "text-negative" },
           { l: "Transfers", v: String(week.n), cls: "" },
         ].map((k, i) => (
           <div key={k.l} className={`px-3 py-2 ${i ? "border-l border-border" : ""}`}>
-            <dt className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{k.l}</dt>
-            <dd className={`mt-0.5 text-[16px] tabular-nums ${k.cls}`}>{k.v}</dd>
+            <dt className="text-xs text-muted-foreground">{k.l}</dt>
+            <dd className={`mt-0.5 text-base tabular-nums ${k.cls}`}>{k.v}</dd>
           </div>
         ))}
       </dl>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] text-[12px]">
+        <table className="w-full min-w-[640px] text-xs">
           <thead>
-            <tr className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+            <tr className="text-xs text-muted-foreground">
               <th className="h-7 px-3 text-left font-medium">When</th>
               <th className="h-7 px-3 text-left font-medium">Who</th>
               <th className="h-7 px-3 text-left font-medium">Chain</th>
@@ -173,7 +173,7 @@ export function LiveTransfers(props: { initial: Transfer[]; entities: Record<str
                   </td>
                   <td className="px-3 py-1.5 text-muted-foreground">{CHAIN[t.chain]}</td>
                   <td className="px-3 py-1.5">
-                    <span className={`inline-flex border px-1.5 text-[10px] font-medium tracking-wider ${t.type === "IN" ? "border-positive/40 bg-verified-bg text-positive" : "border-negative/40 bg-negative/10 text-negative"}`}>{t.type}</span>
+                    <span className={`inline-flex border px-1.5 text-xs font-medium ${t.type === "IN" ? "border-positive/40 bg-verified-bg text-positive" : "border-negative/40 bg-negative/10 text-negative"}`}>{t.type}</span>
                   </td>
                   <td className="px-3 py-1.5 text-right whitespace-nowrap tabular-nums">
                     {f.sol(t.amount)} <span className="text-muted-foreground">{coinLabel(t.coin)}</span>
@@ -191,12 +191,12 @@ export function LiveTransfers(props: { initial: Transfer[]; entities: Record<str
         </table>
       </div>
       {list.length > shown ? (
-        <button type="button" onClick={() => setShown((n) => n + PAGE)} className="w-full border-t border-border py-1.5 text-[11px] uppercase tracking-wider text-muted-foreground hover:bg-muted/60 hover:text-foreground">
+        <button type="button" onClick={() => setShown((n) => n + PAGE)} className="w-full border-t border-border py-1.5 text-xs text-muted-foreground hover:bg-muted/60 hover:text-foreground">
           Show {Math.min(PAGE, list.length - shown)} more
         </button>
       ) : null}
-      {!list.length ? <p className="border-t border-border px-3 py-3 text-[12px] text-muted-foreground">No transfers in this group over the last 30 days.</p> : null}
-      <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
+      {!list.length ? <p className="border-t border-border px-3 py-3 text-xs text-muted-foreground">No transfers in this group over the last 30 days.</p> : null}
+      <p className="border-t border-border px-3 py-2 font-sans text-xs text-dim">
         Transfers of $1,000 or more by attributed addresses over the last 30 days, netted per holder: moves between a holder&apos;s own addresses cancel out. The {polled}{" "}
         most recently active addresses are checked every {LIVE_POLL_SECONDS} s on Bitcoin (mempool.space), Ethereum (Blockscout) and Solana; all {props.addresses.toLocaleString("en-US")} are
         re-read daily (Arbitrum and Avalanche too). Values at the current price. BNB and HYPE transfers are not read yet.

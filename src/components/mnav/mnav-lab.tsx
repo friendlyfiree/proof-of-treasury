@@ -22,10 +22,10 @@ const PRESETS = [
   { label: "2X", v: 100 },
 ];
 
-const th = "h-7 px-2.5 text-left text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap select-none";
+const th = "h-7 px-2.5 text-left text-xs font-medium text-muted-foreground whitespace-nowrap select-none";
 const td = "px-2.5 py-1.5 whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
-const chip = "h-6 border px-2 text-[10px] font-semibold tracking-wider transition-colors";
+const chip = "h-6 border px-2 text-xs font-semibold transition-colors";
 
 const dist = (target: number | null, price: number | null) => (target !== null && price ? target / price - 1 : null);
 const tone = (x: number | null, flip = false) => (x === null || x === 0 ? "" : (x > 0) !== flip ? "text-positive" : "text-negative");
@@ -53,7 +53,7 @@ function Curve({ c, base, live, s }: { c: MnavCompany; base: Prices; live: Price
   const pad = { l: 30, r: 8, t: 10, b: 20 };
   const xs = (x: number) => pad.l + ((x + 80) / 280) * (W - pad.l - pad.r);
   if (!pts.some((p) => p.risk !== null)) {
-    return <p className="px-3 py-4 font-sans text-[12px] text-muted-foreground">CoinGecko has neither cost nor mNAV for this company, so there is no risk score.</p>;
+    return <p className="px-3 py-4 font-sans text-xs text-muted-foreground">CoinGecko has neither cost nor mNAV for this company, so there is no risk score.</p>;
   }
   const ys = (y: number) => pad.t + (1 - y / 100) * (H - pad.t - pad.b);
   const path = pts.filter((p) => p.risk !== null).map((p, i) => `${i ? "L" : "M"}${xs(p.shock).toFixed(1)},${ys(p.risk!).toFixed(1)}`).join(" ");
@@ -227,7 +227,7 @@ export function MnavLab({ data }: { data: MnavData }) {
 
   const Sort = ({ k, children, right = true }: { k: SortKey; children: React.ReactNode; right?: boolean }) => (
     <th className={`${th} ${right ? "text-right" : ""}`} aria-sort={sort.key === k ? (sort.desc ? "descending" : "ascending") : undefined}>
-      <button type="button" onClick={() => sortBy(k)} className={`uppercase tracking-[0.12em] hover:text-foreground ${sort.key === k ? "text-accent" : ""}`}>
+      <button type="button" onClick={() => sortBy(k)} className={` hover:text-foreground ${sort.key === k ? "text-accent" : ""}`}>
         {children}
         {sort.key === k ? (sort.desc ? " ↓" : " ↑") : ""}
       </button>
@@ -237,7 +237,7 @@ export function MnavLab({ data }: { data: MnavData }) {
   return (
     <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
       <Panel
-        code="LAB"
+       
         title="mNAV Lab: what happens to treasury companies if crypto moves"
         meta={
           <span className="flex items-center gap-1.5">
@@ -251,7 +251,7 @@ export function MnavLab({ data }: { data: MnavData }) {
         <div className="grid divide-border lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:divide-x">
           <div className="px-4 py-3">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[10px] tracking-[0.16em] text-muted-foreground">ALL COINS</span>
+              <span className="mr-1 text-xs text-muted-foreground">ALL COINS</span>
               {PRESETS.map((p) => (
                 <button
                   key={p.label}
@@ -268,7 +268,7 @@ export function MnavLab({ data }: { data: MnavData }) {
                 const v = shocks[c] ?? 0;
                 const p = live[c];
                 return (
-                  <label key={c} className="grid grid-cols-[44px_minmax(0,1fr)_150px] items-center gap-3 text-[12px]">
+                  <label key={c} className="grid grid-cols-[44px_minmax(0,1fr)_150px] items-center gap-3 text-xs">
                     <span className="font-semibold text-accent">{coinLabel(c)}</span>
                     <input
                       type="range"
@@ -287,7 +287,7 @@ export function MnavLab({ data }: { data: MnavData }) {
                   </label>
                 );
               })}
-              <label className="grid grid-cols-[44px_minmax(0,1fr)_150px] items-center gap-3 border-t border-border pt-2 text-[12px]">
+              <label className="grid grid-cols-[44px_minmax(0,1fr)_150px] items-center gap-3 border-t border-border pt-2 text-xs">
                 <span className="font-semibold text-link">STOCK</span>
                 <input type="range" min={0} max={2} step={0.1} value={beta} onChange={(e) => setBeta(Number(e.target.value))} className="w-full accent-[var(--link)]" aria-label="Share price reaction" />
                 <span className="text-right text-muted-foreground tabular-nums">
@@ -304,9 +304,9 @@ export function MnavLab({ data }: { data: MnavData }) {
               { l: "mNAV below 1", v: <span className={kpi.below ? "text-negative" : ""}>{kpi.below}</span>, n: `of ${kpi.withMnav}, ${kpi.belowNow} today` },
             ].map((k) => (
               <div key={k.l} className="px-4 py-3">
-                <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</p>
+                <p className="text-xs text-muted-foreground">{k.l}</p>
                 <p className="mt-1 text-[22px] font-medium tabular-nums">{k.v}</p>
-                <p className="mt-0.5 text-[11px] text-dim">{k.n}</p>
+                <p className="mt-0.5 text-xs text-dim">{k.n}</p>
               </div>
             ))}
           </div>
@@ -314,7 +314,7 @@ export function MnavLab({ data }: { data: MnavData }) {
       </Panel>
 
       <Panel
-        code="TRSY"
+       
         title={`${rows.length} treasury companies`}
         meta={
           <span className="flex items-center gap-3">
@@ -355,11 +355,11 @@ export function MnavLab({ data }: { data: MnavData }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="SEARCH COMPANY"
             aria-label="Search company"
-            className="ml-auto h-6 w-40 border border-border-strong bg-[#050607] px-2 text-[11px] uppercase placeholder:text-dim focus:border-accent focus:outline-none"
+            className="ml-auto h-6 w-40 border border-border-strong bg-[#050607] px-2 text-xs placeholder:text-dim focus:border-accent focus:outline-none"
           />
         </div>
         <div className="max-h-[620px] overflow-auto">
-          <table className="w-full text-[12px]">
+          <table className="w-full text-xs">
             <thead className="sticky top-0 z-10 bg-panel-head">
               <tr>
                 <Sort k="name" right={false}>
@@ -409,15 +409,15 @@ export function MnavLab({ data }: { data: MnavData }) {
             </tbody>
           </table>
         </div>
-        <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
+        <p className="border-t border-border px-3 py-2 font-sans text-xs text-dim">
           {RISK_NOTE} To cost: how far the main coin can move before holdings are worth what was paid. To mNAV 1: how far it can move before the company is valued at its crypto, share
           price unchanged. Red means that line is already crossed.
         </p>
       </Panel>
 
       {selected ? (
-        <Panel code="STRS" title={selected.c.name} meta={`${coinLabel(selected.r.main)} stress test`} className="xl:col-span-4 xl:self-start" i={2}>
-          <dl className="grid grid-cols-2 border-b border-border text-[12px]">
+        <Panel title={selected.c.name} meta={`${coinLabel(selected.r.main)} stress test`} className="xl:col-span-4 xl:self-start" i={2}>
+          <dl className="grid grid-cols-2 border-b border-border text-xs">
             {[
               { l: "mNAV now", v: f.ratio(selected.r.mnavNow), cls: mnavTone(selected.r.mnavNow) },
               { l: "In scenario", v: f.ratio(selected.r.mnav), cls: mnavTone(selected.r.mnav) },
@@ -436,18 +436,18 @@ export function MnavLab({ data }: { data: MnavData }) {
               { l: "Unrealized P&L", v: f.usd(selected.r.pnl), cls: tone(selected.r.pnl) },
             ].map((k, i) => (
               <div key={k.l} className={`px-3 py-2 ${i % 2 ? "border-l border-border" : ""} ${i > 1 ? "border-t border-border" : ""}`}>
-                <dt className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{k.l}</dt>
-                <dd className={`mt-0.5 text-[15px] tabular-nums ${k.cls ?? ""}`}>{k.v}</dd>
+                <dt className="text-xs text-muted-foreground">{k.l}</dt>
+                <dd className={`mt-0.5 text-base tabular-nums ${k.cls ?? ""}`}>{k.v}</dd>
               </div>
             ))}
           </dl>
           <div className="px-2 py-2">
-            <p className="px-1 pb-1 text-[10px] tracking-[0.14em] text-muted-foreground">RISK AS {coinLabel(selected.r.main)} MOVES</p>
+            <p className="px-1 pb-1 text-xs text-muted-foreground">RISK AS {coinLabel(selected.r.main)} MOVES</p>
             <Curve c={selected.c} base={base} live={live} s={scenario} />
           </div>
           <PurchaseHistory id={selected.c.id} coin={selected.r.main} livePrice={live[selected.r.main] ?? null} />
           {selected.c.page ? (
-            <Link href={`/entity/${selected.c.id}`} className="block border-t border-border px-3 py-2 text-[11px] tracking-wider text-accent hover:bg-accent-soft">
+            <Link href={`/entity/${selected.c.id}`} className="block border-t border-border px-3 py-2 text-xs text-accent hover:bg-accent-soft">
               FILINGS AND ON-CHAIN CHECK &rarr;
             </Link>
           ) : null}

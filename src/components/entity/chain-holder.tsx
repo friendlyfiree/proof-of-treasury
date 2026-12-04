@@ -10,7 +10,7 @@ import type { ChainHolder } from "@/lib/holder";
 import { coinLabel } from "@/lib/mnav";
 import { TX_URL } from "@/lib/transfers";
 
-const th = "h-7 px-3 text-left text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
+const th = "h-7 px-3 text-left text-xs font-medium text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
 const td = "px-3 py-1.5 whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
@@ -32,7 +32,7 @@ export function CoinTable({ h }: { h: ChainHolder }) {
   const gov = h.kind === "government";
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-[12px]">
+      <table className="w-full text-xs">
         <thead>
           <tr className="border-b border-border">
             <th className={th}>Coin</th>
@@ -48,18 +48,18 @@ export function CoinTable({ h }: { h: ChainHolder }) {
             <tr key={r.key} className="border-b border-border last:border-0 align-top">
               <td className={td}>
                 <span className="font-semibold text-accent">{coinLabel(r.coin)}</span>
-                <span className="hidden max-w-[260px] font-sans text-[11px] whitespace-normal text-dim sm:block">{WHERE[r.coin]}</span>
+                <span className="hidden max-w-[260px] font-sans text-xs whitespace-normal text-dim sm:block">{WHERE[r.coin]}</span>
               </td>
               <td className={tdNum}>
                 {amt(r.onchain)}
                 {r.coingecko_wallets != null ? (
-                  <span className="block text-[10px] text-dim">CoinGecko wallet API {amt(r.coingecko_wallets)}</span>
+                  <span className="block text-xs text-dim">CoinGecko wallet API {amt(r.coingecko_wallets)}</span>
                 ) : null}
               </td>
               <td className={`${tdNum} text-muted-foreground`}>{f.usd(r.usd)}</td>
               <td className={tdNum}>{r.disclosed ? amt(r.disclosed.amount) : <span className="text-dim">{gov ? "not tracked" : "not sourced yet"}</span>}</td>
               <td className={td}>{gov ? <span className="tabular-nums">{f.pct(r.coverage)}</span> : <CoverageBar coverage={r.coverage} />}</td>
-              <td className={`${td} text-[11px]`}>
+              <td className={`${td} text-xs`}>
                 {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
                   <ExtLink href={r.disclosed.source_url}>Issuer, {f.day(r.disclosed.as_of)}</ExtLink>
                 ) : r.disclosed?.source === "coingecko" ? (
@@ -93,7 +93,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
       note: h.kind === "government" ? (cg ? `of CoinGecko's ${coinLabel(cg.coin)} figure` : "no CoinGecko figure") : "on-chain / disclosed, by value",
     },
     { l: "Addresses", v: h.addresses.toLocaleString("en-US"), note: "attributed by our analyst" },
-    { l: "Net flow, 30d", v: <span className={net > 0 ? "text-positive" : net < 0 ? "text-negative" : ""}>{month.length ? `${net > 0 ? "+" : net < 0 ? "-" : ""}${f.usd(Math.abs(net))}` : "--"}</span>, note: `${month.length} transfers of $1,000+` },
+    { l: "Net flow, 30d", v: <span className={net > 0 ? "text-positive" : net < 0 ? "text-negative" : ""}>{month.length ? f.signed(net, (x) => f.usd(x)) : "--"}</span>, note: `${month.length} transfers of $1,000+` },
   ];
   const addresses = h.coins.flatMap((r) => r.addresses.map((a) => ({ ...a, coin: r.coin }))).sort((a, b) => (usdOf(b.coin, b.amount) ?? 0) - (usdOf(a.coin, a.amount) ?? 0));
 
@@ -101,17 +101,17 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
     <div className="space-y-3">
       <header className="border border-border bg-card">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-4 py-3">
-          <Link href={back.href} className="text-[11px] tracking-wider text-muted-foreground hover:text-accent">
+          <Link href={back.href} className="text-xs text-muted-foreground hover:text-accent">
             &larr; {back.label}
           </Link>
           <Logo src={logoOf(h)} name={h.name} size={28} />
           {h.ticker && <span className="text-[22px] font-semibold tracking-tight text-accent">{h.ticker}</span>}
           <h1 className="font-sans text-[20px] font-medium tracking-tight">{h.name}</h1>
           {h.kind !== "government" ? <CoverageBadge coverage={h.coverage} /> : null}
-          <span className="border border-border-strong px-1.5 text-[10px] tracking-wider text-muted-foreground">{back.tag}</span>
-          {h.country ? <span className="text-[11px] text-muted-foreground">{h.country}</span> : null}
+          <span className="border border-border-strong px-1.5 text-xs text-muted-foreground">{back.tag}</span>
+          {h.country ? <span className="text-xs text-muted-foreground">{h.country}</span> : null}
           <span className="ml-auto">
-            <Link href={`/receipt/${h.id}`} className="flex h-7 items-center bg-accent px-2.5 text-[11px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
+            <Link href={`/receipt/${h.id}`} className="flex h-7 items-center bg-accent px-2.5 text-xs font-semibold text-accent-foreground hover:brightness-110">
               PRINT PROOF RECEIPT
             </Link>
           </span>
@@ -119,34 +119,34 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
         <dl className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
           {kpis.map((k) => (
             <div key={k.l} className="min-w-0 px-4 py-2.5">
-              <dt className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
+              <dt className="text-xs text-muted-foreground">{k.l}</dt>
               <dd className="mt-1 text-[20px] tabular-nums">{k.v}</dd>
-              <dd className="text-[11px] text-dim">{k.note}</dd>
+              <dd className="text-xs text-dim">{k.note}</dd>
             </div>
           ))}
         </dl>
         {gap ? (
-          <p className="border-t border-border bg-partial-bg px-4 py-2 font-sans text-[12px]">
+          <p className="border-t border-border bg-partial-bg px-4 py-2 font-sans text-xs">
             Part of the disclosed holdings is not yet verified on-chain. Usually some custody addresses are not attributed yet, or coins are staked where we do not read them
             yet; it is not a finding about the {h.kind === "etf" ? "fund" : "company"}.
           </p>
         ) : null}
         {h.kind === "government" ? (
-          <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-muted-foreground">
+          <p className="border-t border-border px-4 py-2 font-sans text-xs text-muted-foreground">
             Mostly seized coins held in custody. CoinGecko&apos;s figure covers all known holdings of this government; these addresses are the part we attributed.
           </p>
         ) : null}
       </header>
 
-      <Panel code="HOLD" title="Disclosed vs on-chain" meta="Issuer or CoinGecko figure and attributed addresses, daily" i={0}>
+      <Panel title="Disclosed vs on-chain" meta="Issuer or CoinGecko figure and attributed addresses, daily" i={0}>
         <CoinTable h={h} />
       </Panel>
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div className="xl:col-span-7">
-          <Panel code="FLOW" title="Latest transfers" meta={<Link href="/#live" className="hover:text-foreground">Live feed &rarr;</Link>} i={1}>
+          <Panel title="Latest transfers" meta={<Link href="/#live" className="hover:text-foreground">Live feed &rarr;</Link>} i={1}>
             {h.transfers.length ? (
-              <table className="w-full text-[12px]">
+              <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-border">
                     <th className={th}>When</th>
@@ -163,7 +163,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
                       <td className={`${td} text-muted-foreground`}>{ago(t.time, h.transfers_at)}</td>
                       <td className={`${td} capitalize`}>{t.chain}</td>
                       <td className={td}>
-                        <span className={`border px-1 text-[10px] ${t.type === "IN" ? "border-positive/40 text-positive" : "border-negative/40 text-negative"}`}>{t.type}</span>
+                        <span className={`border px-1 text-xs ${t.type === "IN" ? "border-positive/40 text-positive" : "border-negative/40 text-negative"}`}>{t.type}</span>
                       </td>
                       <td className={tdNum}>
                         {amt(t.amount)} <span className="text-dim">{coinLabel(t.coin)}</span>
@@ -177,17 +177,17 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
                 </tbody>
               </table>
             ) : (
-              <p className="px-3 py-3 font-sans text-[12px] text-muted-foreground">No transfers of $1,000 or more in the last 30 days.</p>
+              <p className="px-3 py-3 font-sans text-xs text-muted-foreground">No transfers of $1,000 or more in the last 30 days.</p>
             )}
           </Panel>
         </div>
         <div className="xl:col-span-5">
-          <Panel code="ADDR" title="Attributed addresses" meta={`${h.addresses} addresses`} i={2}>
+          <Panel title="Attributed addresses" meta={`${h.addresses} addresses`} i={2}>
             <ul className="divide-y divide-border">
               {addresses.slice(0, 40).map((a) => {
                 const w = h.wallets.get(a.address.toLowerCase());
                 return (
-                  <li key={`${a.coin}:${a.address}`} className="px-3 py-1.5 text-[11px]">
+                  <li key={`${a.coin}:${a.address}`} className="px-3 py-1.5 text-xs">
                     <div className="flex items-baseline justify-between gap-3">
                       <ExtLink href={(EXPLORER[a.coin] ?? EXPLORER.ethereum)(a.address)} className="truncate">
                         {f.shortAddress(a.address)}
@@ -197,7 +197,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
                       </span>
                     </div>
                     {w ? (
-                      <p className="mt-0.5 font-sans text-[11px] text-dim">
+                      <p className="mt-0.5 font-sans text-xs text-dim">
                         {[w.custodian, w.role !== "unclassified" ? w.role : null, `confidence ${Math.round(w.confidence * 100)}%`].filter(Boolean).join(", ")}
                       </p>
                     ) : null}
@@ -205,7 +205,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
                 );
               })}
             </ul>
-            {addresses.length > 40 ? <p className="border-t border-border px-3 py-2 text-[11px] text-dim">and {addresses.length - 40} more addresses</p> : null}
+            {addresses.length > 40 ? <p className="border-t border-border px-3 py-2 text-xs text-dim">and {addresses.length - 40} more addresses</p> : null}
           </Panel>
         </div>
       </div>

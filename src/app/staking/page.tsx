@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Which validators the SOL funds stake with, how much of their SOL is staked, and how many keys control it.",
 };
 
-const th = "h-7 px-3 text-left text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
+const th = "h-7 px-3 text-left text-xs font-medium text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
 const td = "px-3 py-2 align-top";
 const tdNum = `${td} text-right tabular-nums whitespace-nowrap`;
@@ -40,31 +40,31 @@ export default function Validators() {
       <header className="border border-border bg-card">
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-border px-4 py-3">
           <h1 className="font-sans text-[20px] font-medium tracking-tight">Validators</h1>
-          <p className="font-sans text-[12px] text-muted-foreground">Who the SOL funds stake with, read on Solana. Active delegations as of {f.day(fetched_at)}.</p>
+          <p className="font-sans text-xs text-muted-foreground">Who the SOL funds stake with, read on Solana. Active delegations as of {f.day(fetched_at)}.</p>
         </div>
         <dl className="grid grid-cols-2 divide-border sm:grid-cols-5 sm:divide-x">
           {kpis.map((k) => (
             <div key={k.l} className="min-w-0 px-4 py-2.5">
-              <dt className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
+              <dt className="text-xs text-muted-foreground">{k.l}</dt>
               <dd className={`mt-1 text-[20px] tabular-nums ${k.tone ?? ""}`}>{k.v}</dd>
-              <dd className="text-[11px] text-dim">{k.note}</dd>
+              <dd className="text-xs text-dim">{k.note}</dd>
             </div>
           ))}
         </dl>
       </header>
 
-      <Panel code="NET" title="Funds and the validators they stake with" meta="Each line is a fund's active stake at a validator, read on Solana" i={1}>
+      <Panel title="Funds and the validators they stake with" meta="Each line is a fund's active stake at a validator, read on Solana" i={1}>
         <div className="relative h-[360px] sm:h-[460px]">
           <Constellation data={constellation()} />
         </div>
       </Panel>
 
-      <Panel code="VAL" title="Where the funds stake" meta={`${validators.length} validators, Solana mainnet`} i={1}>
+      <Panel title="Where the funds stake" meta={`${validators.length} validators, Solana mainnet`} i={1}>
         {validators.length === 0 ? (
-          <p className="px-3 py-3 text-[12px] text-muted-foreground">No delegations found yet for the tracked funds.</p>
+          <p className="px-3 py-3 text-xs text-muted-foreground">No delegations found yet for the tracked funds.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-[12px]">
+            <table className="w-full min-w-[820px] text-xs">
               <thead>
                 <tr>
                   <th className={th}>Validator</th>
@@ -82,19 +82,19 @@ export default function Validators() {
                   return (
                     <tr key={v.vote} className={tr}>
                       <td className={td}>
-                        <div className={v.name ? "font-sans text-[13px] text-foreground" : "font-sans text-[13px] text-muted-foreground"}>
+                        <div className={v.name ? "font-sans text-sm text-foreground" : "font-sans text-sm text-muted-foreground"}>
                           {v.name ?? "No public name"}
                           {v.name_source === "label" && v.label_source ? (
-                            <ExtLink href={v.label_source} className="ml-1.5 text-[10px] tracking-wider">
+                            <ExtLink href={v.label_source} className="ml-1.5 text-xs">
                               LABEL
                             </ExtLink>
                           ) : null}
                         </div>
-                        <ExtLink href={solscan(v.vote)} className="text-[11px] text-muted-foreground">
+                        <ExtLink href={solscan(v.vote)} className="text-xs text-muted-foreground">
                           {f.shortAddress(v.vote)}
                         </ExtLink>
                         {mostlyFunds ? (
-                          <div className="mt-0.5 text-[11px] text-partial">
+                          <div className="mt-0.5 text-xs text-partial">
                             {f.pct(v.tracked_share, { decimals: 0 })} of its stake is from {v.entities.length > 2 ? "these funds" : v.entities.map((e) => e.name).join(" and ")}
                           </div>
                         ) : null}
@@ -122,7 +122,7 @@ export default function Validators() {
                       <td className={tdNum}>{f.pct(share(v.tracked_sol))}</td>
                       <td className={tdNum}>
                         {f.sol(v.validator_stake_sol)}
-                        {v.tracked_share !== null && <div className="text-[11px] text-dim">{f.pct(v.tracked_share, { decimals: 0 })} from these funds</div>}
+                        {v.tracked_share !== null && <div className="text-xs text-dim">{f.pct(v.tracked_share, { decimals: 0 })} from these funds</div>}
                       </td>
                       <td className={tdNum}>{v.commission === null ? "--" : `${v.commission}%`}</td>
                     </tr>
@@ -132,15 +132,15 @@ export default function Validators() {
             </table>
           </div>
         )}
-        <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
+        <p className="border-t border-border px-3 py-2 font-sans text-xs text-dim">
           Names come from each validator&apos;s own on-chain validator info. A validator that publishes none stays unnamed here; most of these run almost only on one
           fund&apos;s stake.
         </p>
       </Panel>
 
-      <Panel code="CTRL" title="Staking and control per fund" meta="A stake account is controlled by its withdraw authority" i={2}>
+      <Panel title="Staking and control per fund" meta="A stake account is controlled by its withdraw authority" i={2}>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] text-[12px]">
+          <table className="w-full min-w-[760px] text-xs">
             <thead>
               <tr>
                 <th className={th}>Fund</th>
@@ -159,7 +159,7 @@ export default function Validators() {
                     <Link href={`/entity/${c.id}`} className="font-semibold text-accent hover:underline">
                       {c.ticker ?? c.name}
                     </Link>
-                    {c.ticker ? <span className="ml-1.5 text-[11px] text-muted-foreground">{f.shortName(c.name, "etf")}</span> : null}
+                    {c.ticker ? <span className="ml-1.5 text-xs text-muted-foreground">{f.shortName(c.name, "etf")}</span> : null}
                   </td>
                   <td className={tdNum}>{f.sol(c.onchain_sol)}</td>
                   <td className={tdNum}>{f.pct(c.staked_share)}</td>
@@ -172,7 +172,7 @@ export default function Validators() {
             </tbody>
           </table>
         </div>
-        <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
+        <p className="border-t border-border px-3 py-2 font-sans text-xs text-dim">
           Few controlling keys is normal for a custodian and says nothing about how the keys are secured. Only attributed wallets are counted; see the{" "}
           <Link href="/methodology" className="underline">
             methodology

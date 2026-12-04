@@ -50,16 +50,16 @@ export default async function ReceiptPage({ params }: Props) {
       <div className="pm-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1180px] gap-10 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_440px] lg:items-start lg:py-14">
         <div className="lg:order-1 lg:pt-6">
-          <p className="flex items-center gap-2 text-[11px] tracking-[0.2em] text-muted-foreground">
+          <p className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="bg-accent px-1.5 font-semibold text-accent-foreground">RCPT</span>
             PROOF RECEIPT, {chains.join(", ").toUpperCase()}
           </p>
           <h1 className="mt-5 font-sans text-[30px] leading-tight font-medium tracking-tight sm:text-[40px]">{r.name}</h1>
-          <p className="mt-4 max-w-xl font-sans text-[16px] leading-relaxed text-muted-foreground">{headline(r)}</p>
+          <p className="mt-4 max-w-xl font-sans text-base leading-relaxed text-muted-foreground">{headline(r)}</p>
           {r.coverage !== null ? (
             <p className={`mt-6 text-[56px] leading-none font-medium tabular-nums sm:text-[72px] ${r.verdict === "verified" ? "text-verified" : r.verdict === "above" ? "text-link" : "text-partial"}`}>
               {f.pct(r.coverage)}
-              <span className="ml-3 align-middle font-sans text-[15px] tracking-normal text-muted-foreground">of what it reports, found on-chain</span>
+              <span className="ml-3 align-middle font-sans text-base tracking-normal text-muted-foreground">of what it reports, found on-chain</span>
             </p>
           ) : null}
           {checks.length ? (
@@ -73,9 +73,9 @@ export default async function ReceiptPage({ params }: Props) {
           <ol className="mt-10 grid max-w-xl gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             {STEPS.map(([t, d], i) => (
               <li key={t} className="border-t border-border pt-3">
-                <div className="text-[11px] tracking-[0.16em] text-accent">0{i + 1}</div>
-                <div className="mt-1 text-[13px] font-semibold">{t}</div>
-                <p className="mt-1 font-sans text-[13px] leading-relaxed text-muted-foreground">{d}</p>
+                <div className="text-xs text-accent">0{i + 1}</div>
+                <div className="mt-1 text-sm font-semibold">{t}</div>
+                <p className="mt-1 font-sans text-sm leading-relaxed text-muted-foreground">{d}</p>
               </li>
             ))}
           </ol>
