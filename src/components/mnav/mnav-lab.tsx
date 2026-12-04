@@ -14,6 +14,8 @@ import { PurchaseHistory } from "./purchase-history";
 type SortKey = "nav" | "risk" | "pnlPct" | "mnav" | "breakEven" | "mnavOne" | "name";
 type Row = { c: MnavCompany; r: Result; price: number | null };
 
+/** above this the company's crypto is a small part of its value and the exact multiple only distracts */
+const HIGH_MNAV = 10;
 const PRESETS = [
   { label: "CRASH", v: -50 },
   { label: "BEAR", v: -25 },
@@ -428,9 +430,11 @@ export function MnavLab({ data }: { data: MnavData }) {
                       <Risk score={r.risk} partial={r.riskParts.cost === null || r.riskParts.valuation === null} />
                     </td>
                     <td className={`${tdNum} ${tone(r.pnlPct)}`}>{f.pct(r.pnlPct, { signed: true, decimals: 0 })}</td>
-                    <td className={`${tdNum} ${mnavTone(r.mnav)}`}>{f.ratio(r.mnav)}</td>
+                    <td className={`${tdNum} ${mnavTone(r.mnav)}`} title={r.mnav !== null && r.mnav > HIGH_MNAV ? `${f.ratio(r.mnav)}: crypto is a small part of this company, so mNAV says little here` : undefined}>
+                      {r.mnav !== null && r.mnav > HIGH_MNAV ? `${HIGH_MNAV}x+` : f.ratio(r.mnav)}
+                    </td>
                     <td className={`${tdNum} ${toCost === null ? "" : toCost > 0 ? "text-negative" : "text-muted-foreground"}`}>{f.pct(toCost, { signed: true, decimals: 0 })}</td>
-                    <td className={`${tdNum} ${toOne === null ? "" : toOne > 0 ? "text-negative" : "text-muted-foreground"}`}>{f.pct(toOne, { signed: true, decimals: 0 })}</td>
+                    <td className={`${tdNum} ${toOne === null ? "" : toOne > 0 ? "text-negative" : "text-muted-foreground"}`}>{toOne !== null && toOne > 9.99 ? ">+999%" : f.pct(toOne, { signed: true, decimals: 0 })}</td>
                   </tr>
                 );
               })}

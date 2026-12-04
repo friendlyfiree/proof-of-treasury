@@ -62,7 +62,7 @@ export function Constellation({ data }: { data: Data }) {
         n.y = cy + Math.sin(n.a - spin * 0.6) * h * 0.2;
       });
       vals.forEach((n) => {
-        n.x = cx + Math.cos(n.a + spin) * w * 0.43;
+        n.x = cx + Math.cos(n.a + spin) * w * 0.38;
         n.y = cy + Math.sin(n.a + spin) * h * 0.4;
       });
     };
