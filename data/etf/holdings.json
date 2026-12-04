@@ -1,7 +1,7 @@
 {
   "note": "SOL held as reported by each issuer. Not yet compared with on-chain balances.",
-  "updated_at": "2026-12-03T16:09:41.750Z",
-  "total_sol_held": 18414745.246663146,
+  "updated_at": "2026-12-04T09:39:48.361Z",
+  "total_sol_held": 18412980.09685719,
   "funds": [
     {
       "ticker": "BSOL",
@@ -11,13 +11,13 @@
       "listing": "US",
       "page_url": "https://www.bitwiseetfs.com/single-asset/bsol",
       "method": "bitwise_page",
-      "as_of": "2026-12-02",
-      "sol_held": 10020373.21,
-      "sol_per_share": 0.13888251157311157,
+      "as_of": "2026-12-03",
+      "sol_held": 10021801.1,
+      "sol_per_share": 0.13890230214830215,
       "shares_outstanding": 72150000,
       "source_url": "https://www.bitwiseetfs.com/single-asset/bsol",
       "status": "ok",
-      "fetched_at": "2026-12-03T16:09:41.057Z"
+      "fetched_at": "2026-12-04T09:39:47.684Z"
     },
     {
       "ticker": "GSOL",
@@ -33,7 +33,7 @@
       "shares_outstanding": 17334135,
       "source_url": "https://etfs.grayscale.com/gsol",
       "status": "ok",
-      "fetched_at": "2026-12-03T16:09:41.064Z"
+      "fetched_at": "2026-12-04T09:39:47.686Z"
     },
     {
       "ticker": "MSOL",
@@ -49,7 +49,7 @@
       "shares_outstanding": null,
       "source_url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html",
       "status": "ok",
-      "fetched_at": "2026-12-03T16:09:41.066Z"
+      "fetched_at": "2026-12-04T09:39:47.686Z"
     },
     {
       "ticker": "SOEZ",
@@ -65,7 +65,7 @@
       "shares_outstanding": null,
       "source_url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/",
       "status": "ok",
-      "fetched_at": "2026-12-03T16:09:41.069Z"
+      "fetched_at": "2026-12-04T09:39:47.687Z"
     },
     {
       "ticker": "TSOL",
@@ -75,13 +75,13 @@
       "listing": "US",
       "page_url": "https://www.21shares.com/en-us/products-us/tsol",
       "method": "21shares_api",
-      "as_of": "2026-12-02",
-      "sol_held": 49944.988,
-      "sol_per_share": 0.09790122422214999,
+      "as_of": "2026-12-03",
+      "sol_held": 49951.248,
+      "sol_per_share": 0.09791118749293,
       "shares_outstanding": 510000,
       "source_url": "https://www.21shares.com/en-us/products-us/tsol",
       "status": "ok",
-      "fetched_at": "2026-12-03T16:09:41.573Z"
+      "fetched_at": "2026-12-04T09:39:48.171Z"
     },
     {
       "ticker": "ASOL",
@@ -91,13 +91,13 @@
       "listing": "CH",
       "page_url": "https://www.21shares.com/en-eu/product/asol",
       "method": "21shares_api",
-      "as_of": "2026-12-02",
-      "sol_held": 4464745.014914784,
-      "sol_per_share": 0.668775466584,
-      "shares_outstanding": 6676000,
+      "as_of": "2026-12-03",
+      "sol_held": 4468262.079828828,
+      "sol_per_share": 0.668801388988,
+      "shares_outstanding": 6681000,
       "source_url": "https://www.21shares.com/en-eu/product/asol",
       "status": "ok",
-      "fetched_at": "2026-12-03T16:09:41.741Z"
+      "fetched_at": "2026-12-04T09:39:48.342Z"
     },
     {
       "ticker": "QSOL",
@@ -113,7 +113,7 @@
       "shares_outstanding": null,
       "source_url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html",
       "status": "ok",
-      "fetched_at": "2026-12-03T16:09:41.743Z"
+      "fetched_at": "2026-12-04T09:39:48.343Z"
     },
     {
       "ticker": "SOLQ",
@@ -129,7 +129,7 @@
       "shares_outstanding": null,
       "source_url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf",
       "status": "ok",
-      "fetched_at": "2026-12-03T16:09:41.744Z"
+      "fetched_at": "2026-12-04T09:39:48.344Z"
     },
     {
       "ticker": "SOLL",
@@ -145,7 +145,7 @@
       "shares_outstanding": null,
       "source_url": "https://www.purposeinvest.com/funds/purpose-solana-etf",
       "status": "ok",
-      "fetched_at": "2026-12-03T16:09:41.745Z"
+      "fetched_at": "2026-12-04T09:39:48.345Z"
     },
     {
       "ticker": "NCIQ",
@@ -161,7 +161,7 @@
       "shares_outstanding": null,
       "source_url": "https://www.hashdex-etfs.com/nciq",
       "status": "ok",
-      "fetched_at": "2026-12-03T16:09:41.746Z"
+      "fetched_at": "2026-12-04T09:39:48.346Z"
     },
     {
       "ticker": "VIRSOL",
@@ -171,13 +171,13 @@
       "listing": "SE",
       "page_url": "https://www.virtune.com/en/product/solana",
       "method": "issuer_page",
-      "as_of": "2026-12-02",
-      "sol_held": 306441.22488,
+      "as_of": "2026-12-03",
+      "sol_held": 302450.98016,
       "sol_per_share": null,
       "shares_outstanding": null,
       "source_url": "https://www.virtune.com/en/product/solana",
       "status": "ok",
-      "fetched_at": "2026-12-03T16:09:41.748Z"
+      "fetched_at": "2026-12-04T09:39:48.347Z"
     },
     {
       "ticker": "BSOL.DE",
@@ -187,13 +187,13 @@
       "listing": "DE",
       "page_url": "https://bitwiseinvestments.eu/products/bitwise-solana-staking-etp/",
       "method": "issuer_page",
-      "as_of": "2026-12-03",
-      "sol_held": 89402.61,
+      "as_of": "2026-12-04",
+      "sol_held": 89409.82,
       "sol_per_share": null,
       "shares_outstanding": null,
       "source_url": "https://bitwiseinvestments.eu/products/bitwise-solana-staking-etp/",
       "status": "ok",
-      "fetched_at": "2026-12-03T16:09:41.749Z"
+      "fetched_at": "2026-12-04T09:39:48.358Z"
     },
     {
       "ticker": "ESOL",
@@ -203,13 +203,13 @@
       "listing": "DE",
       "page_url": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/",
       "method": "issuer_page",
-      "as_of": "2026-12-03",
-      "sol_held": 142495.41,
+      "as_of": "2026-12-04",
+      "sol_held": 139762.08,
       "sol_per_share": null,
       "shares_outstanding": null,
       "source_url": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/",
       "status": "ok",
-      "fetched_at": "2026-12-03T16:09:41.750Z"
+      "fetched_at": "2026-12-04T09:39:48.361Z"
     }
   ]
 }

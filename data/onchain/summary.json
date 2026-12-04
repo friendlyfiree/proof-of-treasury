@@ -1,7 +1,7 @@
 {
   "note": "On-chain SOL held by registry wallets and the stake accounts they control, compared with disclosed holdings. A gap means not yet verified on-chain, not a finding about the entity.",
-  "slot": 477253325,
-  "fetched_at": "2026-12-04T05:17:58.573Z",
+  "slot": 477326644,
+  "fetched_at": "2026-12-04T09:39:50.587Z",
   "shared_stake_accounts": [],
   "entities": [
     {
@@ -22,10 +22,10 @@
         "stake_account": 71
       },
       "comparison": {
-        "disclosed_sol": 4464745.014914784,
-        "disclosed_as_of": "2026-12-02",
+        "disclosed_sol": 4468262.079828828,
+        "disclosed_as_of": "2026-12-03",
         "disclosed_source": "https://www.21shares.com/en-eu/product/asol",
-        "coverage": 1.0017
+        "coverage": 1.0009
       }
     },
     {
@@ -47,10 +47,10 @@
         "wallet": 16
       },
       "comparison": {
-        "disclosed_sol": 49944.988,
-        "disclosed_as_of": "2026-12-02",
+        "disclosed_sol": 49951.248,
+        "disclosed_as_of": "2026-12-03",
         "disclosed_source": "https://www.21shares.com/en-us/products-us/tsol",
-        "coverage": 1.0014
+        "coverage": 1.0013
       }
     },
     {
@@ -98,10 +98,10 @@
         "not_found": 3
       },
       "comparison": {
-        "disclosed_sol": 89402.61,
-        "disclosed_as_of": "2026-12-03",
+        "disclosed_sol": 89409.82,
+        "disclosed_as_of": "2026-12-04",
         "disclosed_source": "https://bitwiseinvestments.eu/products/bitwise-solana-staking-etp/",
-        "coverage": 1.0584
+        "coverage": 1.0583
       }
     },
     {
@@ -122,10 +122,10 @@
         "stake_account": 139
       },
       "comparison": {
-        "disclosed_sol": 10020373.21,
-        "disclosed_as_of": "2026-12-02",
+        "disclosed_sol": 10021801.1,
+        "disclosed_as_of": "2026-12-03",
         "disclosed_source": "https://www.bitwiseetfs.com/single-asset/bsol",
-        "coverage": 1.0004
+        "coverage": 1.0002
       }
     },
     {
@@ -147,10 +147,10 @@
         "stake_account": 2
       },
       "comparison": {
-        "disclosed_sol": 142495.41,
-        "disclosed_as_of": "2026-12-03",
+        "disclosed_sol": 139762.08,
+        "disclosed_as_of": "2026-12-04",
         "disclosed_source": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/",
-        "coverage": 1.009
+        "coverage": 1.0287
       }
     },
     {
@@ -160,9 +160,9 @@
       "ticker": "FWDI",
       "wallet_sol": 17760.1639,
       "stake_sol": 52986.0698,
-      "lst_sol": 3739461.0816,
+      "lst_sol": 3739460.9251,
       "lst_unvalued": [],
-      "total_sol": 3810207.3152,
+      "total_sol": 3810207.1587,
       "active_stake_sol": 0,
       "staked_share": 0,
       "stake_accounts": 2,
@@ -349,11 +349,11 @@
       "name": "Solana Company",
       "kind": "treasury_company",
       "ticker": "HSDT",
-      "wallet_sol": 424.5154,
+      "wallet_sol": 424.5137,
       "stake_sol": 1379323.3647,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 1379747.8801,
+      "total_sol": 1379747.8784,
       "active_stake_sol": 1379259.3362,
       "staked_share": 0.9996,
       "stake_accounts": 26,
@@ -383,10 +383,10 @@
         "wallet": 98
       },
       "comparison": {
-        "disclosed_sol": 306441.22488,
-        "disclosed_as_of": "2026-12-02",
+        "disclosed_sol": 302450.98016,
+        "disclosed_as_of": "2026-12-03",
         "disclosed_source": "https://www.virtune.com/en/product/solana",
-        "coverage": 0.9873
+        "coverage": 1.0003
       }
     }
   ]

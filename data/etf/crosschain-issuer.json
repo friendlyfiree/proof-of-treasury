@@ -1,17 +1,17 @@
 {
   "note": "Holdings reported by each issuer, read from its own page or API (pipeline/lib/etp-sources.ts). Key: <entity_id>:<coingecko coin id>.",
-  "fetched_at": "2026-12-03T17:09:24.787Z",
+  "fetched_at": "2026-12-04T09:39:46.423Z",
   "entries": {
     "globalx-ebtc:bitcoin": {
-      "amount": 1364.611940461,
-      "as_of": "2026-12-02",
+      "amount": 1364.59511753133,
+      "as_of": "2026-12-03",
       "source_url": "https://www.globalxetfs.com.au/funds/ebtc/",
       "note": "coin per share times shares outstanding",
       "method": "21shares_api"
     },
     "globalx-eeth:ethereum": {
-      "amount": 12801.719442789392,
-      "as_of": "2026-12-02",
+      "amount": 12868.903399260129,
+      "as_of": "2026-12-03",
       "source_url": "https://www.globalxetfs.com.au/funds/eeth/",
       "note": "coin per share times shares outstanding",
       "method": "21shares_api"
@@ -29,29 +29,29 @@
       "method": "hashdex"
     },
     "bitwise-bitw:bitcoin": {
-      "amount": 6527.558398971905,
-      "as_of": "2026-12-02",
+      "amount": 6493.158000831387,
+      "as_of": "2026-12-03",
       "source_url": "https://bitwiseinvestments.com/crypto-funds/bitw",
       "note": "market value divided by price, both from the issuer's holdings table",
       "method": "bitwise_index"
     },
     "bitwise-bitw:ethereum": {
-      "amount": 39685.642722399316,
-      "as_of": "2026-12-02",
+      "amount": 39476.49837705994,
+      "as_of": "2026-12-03",
       "source_url": "https://bitwiseinvestments.com/crypto-funds/bitw",
       "note": "market value divided by price, both from the issuer's holdings table",
       "method": "bitwise_index"
     },
     "ishares-ib1t:bitcoin": {
-      "amount": 20661.12345094326,
-      "as_of": "2026-12-02",
+      "amount": 20740.118211567966,
+      "as_of": "2026-12-03",
       "source_url": "https://www.ishares.com/uk/individual/en/products/337088/ishares-bitcoin-etp-ib1t",
       "note": "series value divided by the index level (CME CF Bitcoin Reference Rate), both from the issuer's page",
       "method": "ishares"
     },
     "virtune-virbtc:bitcoin": {
       "amount": 991.23,
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "source_url": "https://www.virtune.com/en/product/bitcoin",
       "note": "collateral in custody, from the issuer's product page",
       "method": "virtune"
@@ -85,8 +85,8 @@
       "method": "dda"
     },
     "nxtassets:bitcoin": {
-      "amount": 549.6971516299999,
-      "as_of": "2026-12-02",
+      "amount": 549.68613261,
+      "as_of": "2026-12-03",
       "source_url": "https://nxtassets.com/asset/de000nxta018/",
       "note": "units outstanding times the coin entitlement (Bezugswert), added up over the issuer's 2 BTC products",
       "method": "nxtassets"
@@ -105,29 +105,29 @@
       "method": "hashdex"
     },
     "virtune:solana": {
-      "amount": 306441.22488,
-      "as_of": "2026-12-02",
+      "amount": 302450.98016,
+      "as_of": "2026-12-03",
       "source_url": "https://www.virtune.com/en/product/solana",
       "note": "ETPs outstanding times SOL per ETP, both from the issuer's product page",
       "method": "virtune"
     },
     "bitwise-bsol-eu:solana": {
-      "amount": 89402.61,
-      "as_of": "2026-12-03",
+      "amount": 89409.82,
+      "as_of": "2026-12-04",
       "source_url": "https://bitwiseinvestments.eu/products/bitwise-solana-staking-etp/",
       "note": "assets in cold storage, from the issuer's product page",
       "method": "bitwise_eu"
     },
     "bitwise-esol:solana": {
-      "amount": 142495.41,
-      "as_of": "2026-12-03",
+      "amount": 139762.08,
+      "as_of": "2026-12-04",
       "source_url": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/",
       "note": "assets in cold storage, from the issuer's product page",
       "method": "bitwise_eu"
     },
     "nxtassets:ethereum": {
-      "amount": 8580.75961312,
-      "as_of": "2026-12-02",
+      "amount": 8580.523362580001,
+      "as_of": "2026-12-03",
       "source_url": "https://nxtassets.com/asset/de000nxta026/",
       "note": "units outstanding times the coin entitlement (Bezugswert), from the issuer's page",
       "method": "nxtassets"
