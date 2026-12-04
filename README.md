@@ -1,69 +1,75 @@
 # Proof of Treasury
 
-Public companies and ETFs say how much SOL they hold. Proof of Treasury shows how much of it can be seen on Solana right now, with every number linked to its source.
+SOL ETFs, ETPs and treasury companies say how much SOL they hold. Proof of Treasury shows how much of it sits at addresses anyone can check on Solana, with every figure linked to its source.
+
+On 3 Dec 2026, **10 of 13 SOL ETFs and ETPs hold what they report** (98% or more found on-chain). The other three are not fully attributed yet, which is not a finding about the funds.
 
 Live site: https://proof-of-treasury.vercel.app
 
-## Screenshots
+![Home: the SOL fund receipt, 10 of 13 funds verified on Solana](docs/screenshots/home.png)
 
-| Every fund and company, disclosed vs on-chain | One fund, verified on-chain |
+## What it shows
+
+- **Live.** The SOL fund receipt: each fund's reported SOL next to the SOL at its attributed addresses on Solana, stamped VERIFIED when 98% or more is found. Below it, this week in three sentences built from the data, transfers as they happen (with label, counterparty, share of the fund and value at that hour's CoinGecko price), and 30 days of net flows by day and by fund.
+- **ETFs.** Every SOL ETF and ETP: reported, found, coverage and staked share; who controls the keys (withdraw authorities) and which validators the funds stake with. Funds that hold BTC, ETH and other coins are checked on their own chains.
+- **Treasuries.** The mNAV Lab: 219 treasury companies holding 21 coins, from CoinGecko. Move any coin and see holdings value, profit or loss, mNAV, how far each coin can fall before a company is below cost or valued under its crypto, and a risk score from 0 to 100. Scenarios are shareable links and export to CSV. Then the 24 SOL treasury companies with average cost and latest filings, and government wallets.
+- **Staking.** How concentrated the funds' stake is, validator by validator, with on-chain commission and custody keys.
+- **Holder pages.** Reported and found over time, every address and stake account with its evidence, validators and transactions on Solana. For companies, every purchase from its filings on the SOL price chart, with the average purchase price.
+- **Proof receipts and Verify live.** Every holder prints a receipt. Verify live has your browser re-read every address from Solana at the current slot and stamps the receipt when the total still matches.
+
+| A fund, verified on Solana | Verify live: re-read from the chain in your browser |
 | --- | --- |
-| ![Home page with the ETF table](docs/screenshots/home.png) | ![21Shares TSOL entity page](docs/screenshots/entity.png) |
-| **A gap, stated plainly** | **Insights: validators and control** |
-| ![Grayscale GSOL entity page, partly verified](docs/screenshots/partial.png) | ![Insights page](docs/screenshots/insights.png) |
+| ![21Shares ASOL holder page](docs/screenshots/fund.png) | ![ASOL proof receipt re-checked live](docs/screenshots/receipt.png) |
 
-## What it does
+![Treasuries: the mNAV Lab across 219 companies](docs/screenshots/treasuries.png)
 
-- **Disclosed holdings.** SOL held by 24 public treasury companies (with every purchase and the filing behind it) and by the SOL ETFs and ETPs, read from the issuers.
-- **On-chain holdings.** Wallets attributed to each company or fund by an on-chain analyst, with evidence and confidence, read on Solana mainnet: native SOL, stake accounts (including those found through their withdraw authority) and liquid staking tokens.
-- **Coverage.** On-chain SOL divided by disclosed SOL. Four funds verify at about 100% today.
-- **Time series.** A daily job refreshes everything and commits the data, so the git history is the record.
-- **Staking.** Validator concentration, staked share and controlling keys across funds.
-- **Treasuries: mNAV Lab and risk score.** Move BTC, ETH, SOL and the other coins and see, for all 219 treasury companies CoinGecko tracks across 20 coins (AVAX, BNB, HYPE, XRP, WLD and more), the value of their holdings, profit or loss, mNAV, and how far each coin can fall before a company is below cost or valued at less than its crypto. Each company gets a risk score from 0 to 100: half how close its holdings are to their cost (0 when the coin is 50% above break-even, 50 at break-even, 100 at 50% below), half how far the stock trades below its crypto (0 at mNAV 1.5 or more, 100 at 0.5 or less). The score moves with the scenario, and a curve shows it across the main coin's price. Each company also shows every reported purchase and sale since its first one, on the coin's price chart, with its running average cost. Scenarios are shareable links and export to CSV.
-- **Flows.** Every transaction that moves SOL into or out of an attributed fund, read from Solana: deposits, withdrawals, new delegations and unstakes, with net flows per fund for 24 hours, 7 and 30 days, a time-lapse replay and a link to each transaction. Moves between a fund's own wallet and stake accounts cancel out and are not counted.
-- **Latest transfers, live.** On the home page: every transfer of $1,000 or more by an attributed ETF, treasury company or government over the last 30 days, on Solana, Bitcoin, Ethereum and Arbitrum, netted per holder so moves between its own addresses cancel out. The most recently active addresses are checked again every 10 seconds, so new transfers appear as they land (Bitcoin ones while still pending), with in and out totals for the last 7 days and a filter for ETFs, treasuries and governments.
-- **Governments.** Seized and held coins of the U.S. Government, Taiwan's Ministry of Justice, France's AGRASC, the Czech Ministry of Justice, Finnish Customs and the Swiss and German authorities behind the Cryptomixer seizure, read on Bitcoin and Ethereum (BTC, ETH, USDT, USDC) next to CoinGecko's figure where it has one.
+## How it works
+
+```mermaid
+flowchart LR
+  CG["CoinGecko API<br/>treasuries, purchases, prices"] --> P["pipeline/<br/>daily job"]
+  IS["Issuer pages<br/>fund holdings"] --> P
+  REG["data/registry/<br/>attributed wallets and evidence"] --> P
+  SOL["Solana mainnet<br/>Helius RPC"] --> P
+  OC["Bitcoin and EVM chains<br/>Esplora, public RPC"] --> P
+  P --> D[("data/<br/>JSON committed daily")]
+  D --> S["Next.js site<br/>built from data/"]
+  S --> B["Browser"]
+  B -->|Verify live| R["/api/rpc<br/>read-only proxy"] --> SOL
+  B -->|transfers as they happen| L["/api/live"] --> SOL
+  B -->|mNAV Lab prices| PR["/api/prices"] --> CG
+```
+
+A GitHub Action (`.github/workflows/refresh.yml`) runs `npm run refresh` every day at 06:00 UTC and commits `data/`, so the git history is the time series. The site reads only that data, plus three small server routes for what has to be live.
 
 ## How CoinGecko API is used
 
-- `/companies/public_treasury/solana`, `/entities/list`: the list of SOL treasury companies and their ids.
-- `/public_treasury/{entity_id}`: holdings, cost basis, unrealized PnL and mNAV per company, and the company website, which is where each company logo on the site is read from.
-- `/public_treasury/{entity_id}/transaction_history`: every purchase with its filing link, which the site shows as a timeline.
-- `/public_treasury/{entity_id}/solana/holding_chart`: holding history for the charts.
-- `/coins/solana/market_chart` and `/simple/price`: SOL price history, used to value purchases that CoinGecko reports without a USD value and to estimate cost basis.
-- `/onchain/networks/solana/tokens/multi`: prices of liquid staking tokens, used to convert them to SOL.
-- `/companies/public_treasury/{coin}` for all 20 coins that have treasury companies, and `/public_treasury/{entity_id}`: 219 treasury companies with their holdings, cost and mNAV, for the Treasuries page.
-- `/public_treasury/{entity_id}/transaction_history` for every company and coin (about 1,900 purchases and sales) and `/coins/{coin}/market_chart` daily prices: the purchase history chart, and the average cost where a company profile has none. Purchases CoinGecko lists without a USD value are valued at that day's price and marked.
-- `/simple/price` from the server every minute (`/api/prices`, cached for 60 seconds): live prices of all 20 treasury coins that drive the mNAV Lab scenarios. The live transfers feed (`/api/live`) values each transfer at the same live prices.
-- `/public_treasury/{entity_id}` for governments (`united-states`, `finland`): the government figure each attributed government wallet set is compared with.
-- `/onchain/wallets/{address}/balances` for every attributed EVM address: a second, independent reading of ETH (with stETH, wstETH and WETH), USDT, USDC, WLD, BNB, AVAX and RAIN next to our own RPC reading. Today all 22 entity and coin rows match.
+- `/companies/public_treasury/{coin}` for each of the 21 treasury coins, and `/public_treasury/{entity_id}`: 219 companies with holdings, cost basis, mNAV and website (where each logo is read from). This drives the mNAV Lab and the SOL treasury companies table.
+- `/entities/list`: entity ids for companies and governments.
+- `/public_treasury/{entity_id}/transaction_history`: 1,982 purchases and sales with the filing behind each one. They give the purchase charts, the estimated average cost where a company has no cost basis, the company trade in "This week" and the latest filings.
+- `/public_treasury/{entity_id}/solana/holding_chart`: the reported holdings over time on each company page.
+- `/coins/{coin}/market_chart`, daily: values purchases that CoinGecko lists without a USD value, and replaces values more than 2x off that day's price (marked on the site).
+- `/coins/{coin}/market_chart`, hourly over the last 30 days: values each transfer at the price of its own hour.
+- `/simple/price`: live prices for the mNAV Lab, from the server through `/api/prices` and cached for 60 seconds, so the key never reaches the browser. Without a key the lab keeps the prices of the last snapshot.
+- `/onchain/networks/solana/tokens/multi`: liquid staking token prices, to convert them to SOL.
+- `/onchain/wallets/{address}/balances`: a second, independent reading of every attributed EVM address next to our own RPC reading.
+- `/public_treasury/{entity_id}` for governments: the figure each government wallet set is compared with.
 
-The client switches between a Pro and a Demo key (`COINGECKO_API_PLAN`) and caches every response, so the site keeps working on a free Demo key.
+The client switches between a Pro and a Demo key (`COINGECKO_API_PLAN`) and caches every response, so the pipeline also runs on a free Demo key.
 
 ## How Solana is used
 
 Through Helius RPC on mainnet:
 
 - `getMultipleAccounts` classifies every attributed address (wallet, stake account, token account).
-- `getProgramAccounts` on the Stake program, filtered by withdraw authority, finds the stake accounts each wallet controls, with their validator and status.
+- `getProgramAccounts` on the Stake program, filtered by withdraw authority, finds the stake accounts each wallet controls, with their validator and state.
 - `getTokenAccountsByOwner` finds liquid staking token balances.
-- `getSignaturesForAddress` and `getTransaction` (jsonParsed) on every attributed address and stake account, read incrementally from the last seen signature, give the Flows page: SOL balance changes of the fund's own accounts per transaction, plus Stake program `delegate`, `deactivate`, `initialize` and `split` instructions.
-- `getSignaturesForAddress` every few seconds on the most recently active fund addresses (`/api/live`), and `getTransaction` once per new signature, feed the live transfers on the home page with the same per-fund netting as the Flows page (`src/lib/sol-events.ts`).
-- `getVoteAccounts` and the validator info that validators publish through the Config program give each validator's name, stake and commission, used on the Validators page. A validator that publishes no name stays unnamed; the page shows how much of its stake comes from the tracked funds. Names with a public source can be added in `data/registry/validator-labels.json`.
+- `getSignaturesForAddress` and `getTransaction` (jsonParsed) on every attributed address and stake account, read incrementally, give each fund's flows: its own accounts' SOL balance changes per transaction, netted so moves between its own accounts cancel out, plus Stake program `delegate`, `deactivate`, `initialize` and `split`.
+- `getSignaturesForAddress` every few seconds on the most recently active fund addresses (`/api/live`) feeds the transfers on the home page as they land.
+- `getVoteAccounts` and the validator info published through the Config program give each validator's name, stake and commission. A validator that publishes no name is described from what is known: a fund's dedicated validator when most of its stake comes from one fund, else its vote address.
+- Verify live on a receipt reads every attributed address from the browser through `/api/rpc`, a proxy that allows only read methods.
 
-In the site (built from 3 Dec):
-
-- VERIFY LIVE on a receipt reads every attributed address from the browser through `/api/rpc`, a small proxy that allows only read methods, so the Helius key never reaches the browser.
-
-## Beyond Solana: Bitcoin and EVM chains
-
-The same check runs on other chains for funds and companies whose addresses our analyst has attributed: `data/registry/btc/` for Bitcoin, `data/registry/evm/` for EVM chains (each entity lists the coins to read).
-
-- `npm run fetch:btc` reads confirmed balances through the public Esplora API ([mempool.space](https://mempool.space/docs/api/rest), blockstream.info as fallback).
-- `npm run fetch:evm` reads ETH (with stETH, wstETH and WETH), USDT and USDC on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain and RAIN on Arbitrum through public RPC nodes, and HYPE (spot, staked and on HyperEVM) through the Hyperliquid API. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.
-- `npm run fetch:transfers` collects the last 30 days of transfers of every attributed address: Bitcoin through Esplora, Ethereum (native ETH and known tokens only, so airdropped spam is ignored) and Arbitrum through the [Blockscout API](https://docs.blockscout.com/devs/apis), Solana from the Flows data. It writes `data/onchain/transfers.json`, including the most recently active addresses that `/api/live` polls (cached for 15 seconds, so the chains see the same load however many people watch). Avalanche (native AVAX) comes from Routescan's free API. BNB and HYPE transfers are not read yet.
-
-Governments are entities of kind `government` in the same folders. Each total is compared with the disclosed figure: CoinGecko `/public_treasury` holdings for companies and governments, and for ETFs the issuer's own figure. `npm run fetch:etps` reads it daily from the issuer's page or API (21Shares, Hashdex, Bitwise, iShares, Virtune, 3iQ, DigitalX, nxtAssets, DDA; `pipeline/lib/etp-sources.ts`, written to `data/etf/crosschain-issuer.json`), and figures that issuers only show in the browser are copied by hand, with their page and date, into `data/etf/crosschain-manual.json`. Results are in `data/onchain/btc.json` and `data/onchain/evm.json`, with one point per day in the matching `-history.json` files.
+Bitcoin and EVM chains get the same check for holders whose addresses are attributed there: confirmed BTC through the public Esplora API, ETH (with stETH, wstETH and WETH), USDT, USDC, AVAX, BNB, WLD and RAIN through public RPC nodes, and HYPE through the Hyperliquid API.
 
 ## Setup
 
@@ -71,17 +77,24 @@ Requires Node 24.
 
 ```bash
 npm install
-cp .env.example .env    # add your CoinGecko and Helius keys
-npm run refresh         # fetch CoinGecko, issuer and on-chain data into data/
-npm run dev             # site on http://localhost:3000
+npm run dev             # http://localhost:3000
 ```
 
-`.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY`, and `HELIUS_API_KEY`. The repository already contains the latest data, so `npm run dev` works without keys.
+That is all: the repository contains the latest data, so the site runs without any key. Verify live then reads from Solana's public RPC, and the mNAV Lab uses the snapshot prices.
+
+To fetch fresh data, add keys first:
+
+```bash
+cp .env.example .env    # then fill in the keys
+npm run refresh         # CoinGecko, issuer and on-chain data into data/
+```
+
+`.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY` and `HELIUS_API_KEY`. `npm run typecheck` checks the pipeline and the site.
 
 ## Layout
 
 - `pipeline/`: scripts that fetch data and write JSON to `data/`.
-- `data/registry/`: attributed wallets with evidence (`npm run check:registry` validates them).
+- `data/registry/`: attributed wallets with evidence and confidence (`npm run check:registry` validates them).
 - `src/`: the Next.js site, generated at build time from `data/`.
 
-Data by CoinGecko API.
+Not financial advice. Data provided by CoinGecko.
