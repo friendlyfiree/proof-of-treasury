@@ -89,12 +89,17 @@ export function solInt(n: number | null | undefined): string {
   return minus(noNegZero(grouped(Math.round(n), 0)));
 }
 
-/** 2026-12-02 -> 2 Dec 2026 */
+export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** 2026-12-02 -> 2 Dec 2026 (fixed three-letter months, whatever the runtime locale data says) */
 export function day(iso: string | null | undefined): string {
   if (!iso) return DASH;
   const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
-  return Number.isNaN(d.getTime()) ? DASH : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  return Number.isNaN(d.getTime()) ? DASH : `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
+
+/** ms -> Sep 2025 */
+export const monthYear = (ms: number) => { const d = new Date(ms); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 
 /** 2026-12-02 -> 2 Dec, for date columns inside one year */
 export function dayShort(iso: string | null | undefined): string {

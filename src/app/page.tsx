@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CgCredit } from "@/components/cg";
 import { DailyFlows } from "@/components/live/daily-flows";
 import { FundFlows } from "@/components/live/fund-flows";
 import { LiveFeed } from "@/components/live/live-feed";
@@ -54,9 +55,16 @@ export default function Live() {
 
       {week.length ? (
         <section aria-labelledby="week">
-          <h2 id="week" className="pb-2 text-base font-semibold">
-            This week
-          </h2>
+          <div className="flex items-baseline justify-between gap-4 pb-2">
+            <h2 id="week" className="text-base font-semibold">
+              This week
+            </h2>
+            {week.some((w) => w.source) ? (
+              <p className="text-xs text-muted-foreground">
+                Company trades: <CgCredit />
+              </p>
+            ) : null}
+          </div>
           <ol className="rule">
             {week.map((w, i) => (
               <li key={w.text} className="border-b border-border">

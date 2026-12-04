@@ -17,14 +17,14 @@ const tdNum = `${td} text-right tabular-nums`;
 
 const BACK = {
   etf: { href: "/etfs#chains", label: "ETFs", tag: "ETF / ETP" },
-  treasury_company: { href: "/treasuries#chains-companies", label: "TREASURIES", tag: "TREASURY CO." },
-  government: { href: "/treasuries#chains-governments", label: "GOVERNMENTS", tag: "GOVERNMENT" },
+  treasury_company: { href: "/treasuries#chains-companies", label: "Treasuries", tag: "Treasury company" },
+  government: { href: "/treasuries#chains-governments", label: "Governments", tag: "Government" },
 } as const;
 
 const amt = (n: number | null | undefined) => (n === null || n === undefined ? "--" : f.sol(n));
 const ago = (t: number, now: number) => {
   const h = Math.round((now - t) / 3_600_000);
-  return h < 1 ? "just now" : h < 48 ? `${h}h ago` : `${Math.round(h / 24)}d ago`;
+  return h < 1 ? "now" : h < 48 ? `${h} h ago` : `${Math.round(h / 24)} d ago`;
 };
 
 /** Each coin of a holder on Bitcoin and EVM chains: what it discloses next to what its attributed addresses hold. */
@@ -112,7 +112,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
           {h.country ? <span className="text-xs text-muted-foreground">{h.country}</span> : null}
           <span className="ml-auto">
             <Link href={`/receipt/${h.id}`} className="flex h-7 items-center bg-accent px-2.5 text-xs font-semibold text-accent-foreground hover:brightness-110">
-              PRINT PROOF RECEIPT
+              Print proof receipt
             </Link>
           </span>
         </div>

@@ -70,7 +70,7 @@ export function HoldingChart({ points, onchain = [], label }: { points: Series; 
           <g>
             <line x1={pad.l} x2={W - pad.r} y1={y(level)} y2={y(level)} className="stroke-foreground" strokeWidth={1} strokeDasharray="5 4" />
             <text x={W - pad.r} y={y(level) - 5} textAnchor="end" className="fill-foreground font-mono text-[9px]">
-              {`DISCLOSED ${f.sol(level)}`}
+              {`Reported ${f.sol(level)}`}
             </text>
           </g>
         )}
@@ -89,13 +89,13 @@ export function HoldingChart({ points, onchain = [], label }: { points: Series; 
         {points.length > 0 && (
           <span className="flex items-center gap-1.5">
             <span aria-hidden className={`inline-block w-4 ${level !== null ? "border-t border-dashed border-foreground" : "h-0.5 bg-foreground"}`} />
-            Disclosed{last ? <>, <span className="font-mono tabular-nums">{f.sol(last[1])}</span> SOL</> : null}
+            Reported{last ? <>, <span className="font-mono tabular-nums">{f.sol(last[1])}</span> SOL</> : null}
           </span>
         )}
         {onchain.length > 0 && (
           <span className="flex items-center gap-1.5">
             <span aria-hidden className="inline-block size-2 rounded-full bg-link" />
-            On-chain{lastChain ? <>, <span className="font-mono tabular-nums">{f.sol(lastChain[1])}</span> SOL</> : null}
+            Found on-chain{lastChain ? <>, <span className="font-mono tabular-nums">{f.sol(lastChain[1])}</span> SOL</> : null}
           </span>
         )}
         <span>{label}</span>

@@ -1,178 +1,111 @@
 import Link from "next/link";
-import { Logo } from "@/components/logo";
-import { rowLogo } from "@/lib/logos";
 import { CgCredit } from "@/components/cg";
+import { Logo } from "@/components/logo";
 import { Panel } from "@/components/terminal/panel";
-import {
-  Change,
-  CoverageBadge,
-  ExtLink,
-  Num,
-  Sol,
-  SolChange,
-  Usd,
-} from "@/components/ui";
-import { type Row, latestPurchases, rows, solPrice } from "@/lib/data";
+import { Change, CoverageBadge, ExtLink, SolChange, TERMS, Term } from "@/components/ui";
+import { latestPurchases, rows, solPrice } from "@/lib/data";
 import * as f from "@/lib/format";
+import { logoOf, rowLogo } from "@/lib/logos";
 
-const th =
-  "h-7 px-3 text-left text-xs font-medium text-muted-foreground whitespace-nowrap";
+const th = "h-9 px-3 text-left text-xs font-medium text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
-const td = "px-3 py-1.5 align-middle whitespace-nowrap";
+const td = "px-3 py-2 align-middle whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
-const tr = "border-t border-border transition-colors hover:bg-muted/60";
+const tr = "border-b border-border transition-colors duration-150 hover:bg-muted/50";
 
-function Name({ r }: { r: Row }) {
-  return (
-    <td className={td}>
-      <Link
-        href={`/entity/${r.id}`}
-        className="group flex items-center gap-2.5"
-      >
-        <Logo src={rowLogo(r)} name={r.name} size={16} />
-        <span className="w-12 shrink-0 font-semibold text-accent">
-          {r.ticker ?? "--"}
-        </span>
-        <span className="max-w-[260px] truncate text-foreground group-hover:underline">
-          {r.name}
-        </span>
-      </Link>
-    </td>
-  );
-}
-
-function AsOf({ r }: { r: Row }) {
-  if (!r.disclosed) return <td className={`${td} text-dim`}>--</td>;
-  const d = f.day(r.disclosed.as_of).toUpperCase();
-  return (
-    <td className={`${td} text-muted-foreground`}>
-      {r.disclosed.source_url ? (
-        <ExtLink href={r.disclosed.source_url}>{d}</ExtLink>
-      ) : (
-        d
-      )}
-    </td>
-  );
-}
-
-/** SOL treasury companies: disclosed holdings next to what we can see on Solana, and their latest filings. */
+/** SOL treasury companies: what they report next to what we can see on Solana, and their latest filings. */
 export function SolCompanies() {
   const companies = rows()
     .filter((r) => r.kind === "company")
     .sort((a, b) => (b.disclosed?.sol ?? 0) - (a.disclosed?.sol ?? 0));
   const price = solPrice();
-  const buys = latestPurchases(9);
+  const buys = latestPurchases(8);
 
   return (
-    <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
-      <Panel
-        id="trsy"
-       
-        title="SOL treasury companies on Solana"
-        meta={
-          <>
-            Holdings and purchases from filings. <CgCredit />
-          </>
-        }
-        className="xl:col-span-8"
-        i={2}
-      >
+    <div className="space-y-14">
+      <Panel id="trsy" title="SOL treasury companies on Solana" meta={<>Holdings and purchases from filings: <CgCredit /></>}>
         <div className="overflow-x-auto">
-          <table className="w-full text-xs">
+          <table className="w-full text-sm">
             <thead>
-              <tr>
+              <tr className="border-b border-border">
                 <th className={th}>Company</th>
-                <th className={thNum}>SOL held</th>
+                <th className={thNum}>Reported, SOL</th>
                 <th className={th}>As of</th>
                 <th className={thNum}>Value</th>
-                <th className={thNum}>Avg cost</th>
-                <th className={thNum}>Vs cost</th>
-                <th className={thNum}>mNAV</th>
-                <th className={th}>On-chain</th>
+                <th className={thNum}>Average cost</th>
+                <th className={thNum}>Price vs cost</th>
+                <th className={thNum}>
+                  <Term note={TERMS.mnav}>mNAV</Term>
+                </th>
+                <th className={th}>Found on Solana</th>
               </tr>
             </thead>
             <tbody>
               {companies.map((r) => (
                 <tr key={r.id} className={tr}>
-                  <Name r={r} />
-                  <td className={tdNum}>
-                    <Sol n={r.disclosed?.sol} />
+                  <td className={td}>
+                    <Link href={`/entity/${r.id}`} className="group flex items-center gap-2.5">
+                      <Logo src={rowLogo(r)} name={r.name} size={16} />
+                      <span className="w-16 shrink-0 font-semibold group-hover:underline">{r.ticker ?? "--"}</span>
+                      <span className="max-w-[240px] truncate text-muted-foreground">{r.name}</span>
+                    </Link>
                   </td>
-                  <AsOf r={r} />
-                  <td className={tdNum}>
-                    <Usd n={r.value_usd} />
+                  <td className={tdNum}>{f.solInt(r.disclosed?.sol)}</td>
+                  <td className={`${td} text-muted-foreground`}>
+                    {r.disclosed?.source_url ? <ExtLink href={r.disclosed.source_url}>{f.day(r.disclosed.as_of)}</ExtLink> : f.day(r.disclosed?.as_of)}
                   </td>
+                  <td className={tdNum}>{f.usd(r.value_usd)}</td>
                   <td className={tdNum}>
-                    <Usd n={r.avg_cost_usd} mode="detailed" />
+                    {f.usd(r.avg_cost_usd, "detailed")}
                     {r.cost_basis_estimated ? (
-                      <span
-                        className="ml-1 text-dim"
-                        title="Estimated from purchases"
-                      >
+                      <span className="ml-1 text-dim" title="Estimated from purchases">
                         e
                       </span>
-                    ) : null}
+                    ) : (
+                      <span className="ml-1 opacity-0" aria-hidden="true">
+                        e
+                      </span>
+                    )}
                   </td>
                   <td className={tdNum}>
-                    <Change
-                      r={
-                        r.avg_cost_usd && price
-                          ? price.usd / r.avg_cost_usd - 1
-                          : null
-                      }
-                    />
+                    <Change r={r.avg_cost_usd && price ? price.usd / r.avg_cost_usd - 1 : null} />
                   </td>
-                  <td className={tdNum}>
-                    <Num value={r.m_nav}>{f.ratio(r.m_nav)}</Num>
-                  </td>
+                  <td className={`${tdNum} ${r.m_nav !== null && r.m_nav < 1 ? "text-negative" : ""}`}>{f.ratio(r.m_nav)}</td>
                   <td className={td}>
-                    <CoverageBadge coverage={r.coverage} />
+                    {r.onchain_sol !== null && r.coverage !== null ? (
+                      <span className="flex items-center gap-2 tabular-nums">
+                        {f.pct(r.coverage)} <CoverageBadge coverage={r.coverage} />
+                      </span>
+                    ) : (
+                      <CoverageBadge coverage={null} />
+                    )}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="border-t border-border px-3 py-2 font-sans text-xs text-dim">
-          e = estimated: CoinGecko reports no cost basis, so each purchase is
-          valued at its reported price or that day&apos;s SOL price.
+        <p className="mt-3 max-w-3xl text-xs text-muted-foreground">
+          e: estimated. CoinGecko reports no cost basis for the company, so each reported purchase is valued at its own price or that day&apos;s SOL price. Price vs cost uses the
+          SOL price of {f.day(price?.day)}.
         </p>
       </Panel>
 
-      <Panel
-       
-        title="Latest treasury filings"
-        meta={<CgCredit />}
-        className="xl:col-span-4"
-        i={3}
-      >
+      <Panel title="Latest treasury filings" meta={<CgCredit />}>
         <ul>
           {buys.map((b, i) => (
-            <li
-              key={`${b.id}-${b.day}-${i}`}
-              className="border-t border-border px-3 py-2 first:border-t-0 hover:bg-muted/60"
-            >
-              <div className="flex items-baseline justify-between gap-3 text-xs">
-                <Link
-                  href={`/entity/${b.id}`}
-                  className="min-w-0 truncate hover:underline"
-                >
-                  <span className="font-semibold text-accent">
-                    {b.ticker ?? "--"}
-                  </span>{" "}
-                  <span className="text-foreground">{b.name}</span>
-                </Link>
+            <li key={`${b.id}-${b.day}-${i}`} className="grid grid-cols-[6.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 border-b border-border py-2 text-sm sm:grid-cols-[7rem_minmax(0,1fr)_9rem_6rem_4rem]">
+              <span className="text-muted-foreground tabular-nums">{f.day(b.day)}</span>
+              <Link href={`/entity/${b.id}`} className="group flex min-w-0 items-center gap-2">
+                <Logo src={logoOf({ id: b.id, name: b.name, kind: "treasury_company" })} name={b.name} size={16} />
+                <span className="font-semibold group-hover:underline">{b.ticker ?? "--"}</span>
+                <span className="truncate text-muted-foreground">{b.name}</span>
+              </Link>
+              <span className="text-right">
                 <SolChange n={b.holding_net_change} />
-              </div>
-              <div className="mt-0.5 flex items-baseline justify-between gap-3 text-xs text-muted-foreground">
-                <span className="tabular-nums">
-                  {f.day(b.day).toUpperCase()}
-                  {b.value_usd ? <> &middot; {f.usd(b.value_usd)}</> : null}
-                </span>
-                {b.source_url ? (
-                  <ExtLink href={b.source_url}>FILING</ExtLink>
-                ) : null}
-              </div>
+              </span>
+              <span className="hidden text-right text-muted-foreground tabular-nums sm:block">{b.value_usd ? f.usd(b.value_usd) : "--"}</span>
+              <span className="hidden text-right sm:block">{b.source_url ? <ExtLink href={b.source_url}>Filing</ExtLink> : null}</span>
             </li>
           ))}
         </ul>

@@ -93,3 +93,32 @@ export function Risk({ score, partial = false }: { score: number | null; partial
     </span>
   );
 }
+
+/** Short definitions for the terms the tables use, shown by Term. */
+export const TERMS = {
+  coverage: "Coverage: SOL found at the addresses attributed to the holder, divided by the SOL it reports. 98% or more is verified.",
+  staked: "Share of the SOL found that sits in stake accounts.",
+  etp: "ETP: exchange-traded product. In Europe most SOL funds are notes backed by SOL, listed like an ETF.",
+  mnav: "mNAV: the company's market value divided by the value of the crypto it holds. Under 1, the stock trades below its crypto.",
+  risk: RISK_NOTE,
+  keys: "Keys: withdraw authorities that control the fund's stake accounts. Fewer keys, fewer signers.",
+  topKey: "Share of the fund's SOL controlled by its largest key.",
+  ofStake: "Share of the validator's whole stake that comes from the funds and companies we trace.",
+  commission: "On-chain commission: the share of staking rewards the validator keeps, as set in its vote account.",
+} as const;
+
+/** A term with its definition on hover or keyboard focus. */
+export function Term({ children, note, align = "center" }: { children: ReactNode; note: string; align?: "left" | "center" | "right" }) {
+  const pos = align === "left" ? "left-0" : align === "right" ? "right-0" : "left-1/2 -translate-x-1/2";
+  return (
+    <span tabIndex={0} className="group/term relative cursor-help underline decoration-dim decoration-dotted underline-offset-4 outline-none focus-visible:text-foreground">
+      {children}
+      <span
+        role="tooltip"
+        className={`pointer-events-none absolute top-full z-30 mt-1.5 hidden w-64 border border-border-strong bg-card p-2.5 text-left font-sans text-xs leading-snug font-normal whitespace-normal text-foreground normal-case no-underline shadow-lg group-hover/term:block group-focus-visible/term:block ${pos}`}
+      >
+        {note}
+      </span>
+    </span>
+  );
+}

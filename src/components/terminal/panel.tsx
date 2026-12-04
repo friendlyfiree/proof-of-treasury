@@ -34,7 +34,7 @@ export function Panel({
 }
 
 /** A receipt line: label, dotted leader, figure. note sits under it in small type. */
-export function Kpi({ label, value, note, tone = "" }: { label: string; value: ReactNode; note?: ReactNode; tone?: string }) {
+export function Kpi({ label, value, note, tone = "" }: { label: ReactNode; value: ReactNode; note?: ReactNode; tone?: string }) {
   return (
     <div className="min-w-0 py-2">
       <p className="flex items-baseline gap-2">
