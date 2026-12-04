@@ -20,12 +20,14 @@ function bars(seed: string): number[] {
 }
 
 /** label .......... figure */
-function Line({ label, value, strong = false }: { label: React.ReactNode; value: React.ReactNode; strong?: boolean }) {
+function Line({ label, value, strong = false, num }: { label: React.ReactNode; value: React.ReactNode; strong?: boolean; num?: string }) {
   return (
     <div className={`flex items-baseline gap-2 ${strong ? "font-semibold" : ""}`}>
       <span className="min-w-0 truncate">{label}</span>
       <span className="min-w-3 flex-1 translate-y-[-3px] border-b border-dotted border-paper-rule" aria-hidden="true" />
-      <span className="shrink-0 tabular-nums">{value}</span>
+      <span className="shrink-0 tabular-nums" data-num={num}>
+        {value}
+      </span>
     </div>
   );
 }
@@ -139,7 +141,7 @@ export function ReceiptPaper({ r }: { r: Receipt }) {
           {r.usd !== null ? <Line label="Value on-chain" value={f.usd(r.usd, "detailed")} /> : null}
           {r.coverage !== null ? (
             <div className="mt-1 text-base">
-              <Line strong label="Coverage" value={f.pct(r.coverage)} />
+              <Line strong label="Coverage" num={`${r.sections.length > 1 ? "all" : "cov"}:${r.id}`} value={f.pct(r.coverage)} />
             </div>
           ) : null}
           {r.usd !== null ? <div className="text-paper-dim">Prices: data provided by CoinGecko</div> : null}

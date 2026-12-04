@@ -47,14 +47,16 @@ export function EtfReceipt({ data }: { data: EtfReceiptData }) {
           <ul>
             {lines.map((l, i) => (
               <li key={l.id} className="pl" style={at(i + 2)}>
-                <Link href={`/entity/${l.id}`} className="flex items-baseline gap-2 decoration-paper-dim underline-offset-2 hover:underline">
+                <Link href={`/entity/${l.id}`} className="flex items-baseline gap-2 py-[1.5px] decoration-paper-dim underline-offset-2 hover:underline">
                   <span className="w-[4.25rem] shrink-0 font-semibold">{l.ticker}</span>
                   <span className="min-w-0 truncate font-sans">{l.issuer}</span>
                   <span className="min-w-3 flex-1 translate-y-[-3px] border-b border-dotted border-paper-rule" aria-hidden="true" />
                   {l.coverage === null ? (
                     <span className="shrink-0 text-paper-dim">not yet attributed</span>
                   ) : (
-                    <span className={`shrink-0 tabular-nums ${l.coverage >= VERIFIED_AT ? "" : "text-ink-partial"}`}>{f.pct(l.coverage)}</span>
+                    <span className={`shrink-0 tabular-nums ${l.coverage >= VERIFIED_AT ? "" : "text-ink-partial"}`} data-num={`cov:${l.id}`}>
+                      {f.pct(l.coverage)}
+                    </span>
                   )}
                 </Link>
               </li>

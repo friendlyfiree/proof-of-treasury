@@ -1,0 +1,26 @@
+name: Check site
+
+# On every pull request: typecheck, build, then npm run check:site with Lighthouse
+# (no console errors, no NaN, no overflow at 390 px, 12 px minimum, same figure on every page,
+# Lighthouse performance 90+ and accessibility 95+). Scores land in the job summary.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run check:site -- --lighthouse

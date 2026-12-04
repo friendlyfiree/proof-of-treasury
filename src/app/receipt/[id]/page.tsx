@@ -46,6 +46,9 @@ export default async function ReceiptPage({ params }: Props) {
   const url = `${SITE}/receipt/${r.id}`;
   const chains = [...new Set(r.sections.map((s) => s.chain))];
   const tone = r.verdict === "verified" ? "text-verified" : r.verdict === "above" ? "text-link" : "text-partial";
+  // a fund holding several coins is measured by value across all of them
+  const multi = r.sections.length > 1;
+  const units = r.sections.map((x) => x.unit).join(", ").replace(/, ([^,]+)$/, " and $1");
   const checks: LiveCheck[] = r.sections.flatMap((s) => (s.check ? [{ coin: s.coin, unit: s.unit, ...s.check, receipt: s.total }] : []));
   return (
     <section className="relative left-1/2 -mt-4 -ml-[50vw] w-screen overflow-hidden">
@@ -62,7 +65,10 @@ export default async function ReceiptPage({ params }: Props) {
           <h1 className="mt-5 font-serif text-[30px] leading-[1.1] font-medium text-balance sm:text-[2.5rem]">
             {r.coverage !== null ? (
               <>
-                <span className={tone}>{f.pct(r.coverage)}</span> of what {r.ticker ?? r.name} reports, found at addresses anyone can check.
+                <span className={tone} data-num={`${multi ? "all" : "cov"}:${r.id}`}>
+                  {f.pct(r.coverage)}
+                </span>{" "}
+                of what {r.ticker ?? r.name} reports{multi ? ` in ${units}, by value,` : ""} found at addresses anyone can check.
               </>
             ) : (
               r.name
