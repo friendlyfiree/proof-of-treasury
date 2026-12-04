@@ -1,25 +1,36 @@
 # Proof of Treasury
 
-SOL ETFs, ETPs and treasury companies say how much SOL they hold. Proof of Treasury shows how much of it sits at addresses anyone can check on Solana, with every figure linked to its source.
+Funds, companies and governments say how much crypto they hold. Proof of Treasury shows how much of it sits at addresses anyone can check on-chain, with every figure linked to its source, and lets your own browser re-read the chain to check it.
 
-On 4 Dec 2026, **12 of 13 SOL ETFs and ETPs hold what they report** (98% or more found on-chain). The other one is not fully attributed yet, which is not a finding about the fund.
+On 4 Dec 2026 it traces **about $5.4B in crypto held by 50 funds, companies and governments at 1,908 addresses** on Solana, Bitcoin, Ethereum, Hyperliquid and five more chains. **12 of 13 SOL ETFs and ETPs hold what they report** (98% or more found on-chain). The other one is not fully attributed yet, which is not a finding about the fund.
 
 Live site: https://proof-of-treasury.vercel.app
 
-![Home: the SOL fund receipt, 12 of 13 funds verified on Solana](docs/screenshots/home.png)
+![Home: the total proven on-chain, the proof map and live transfers](docs/screenshots/home.png)
+
+## See it move
+
+**VERIFY LIVE.** Type `verify bsol` in the command line. Your browser re-reads all 139 stake accounts of the Bitwise Solana Staking ETF on Solana, adds them up and prints a slip, stamped when the total still matches the proof.
+
+![Typing verify bsol: the browser re-reads 139 stake accounts and prints a stamped slip](docs/gifs/verify-live.gif)
+
+| The total re-priced at CoinGecko prices, then Replay | The mNAV Lab: crash crypto by half |
+| --- | --- |
+| ![The headline total counts up and re-prices, then Replay plays the latest real moves and flashes each holder on the map](docs/gifs/live-home.gif) | ![Crash, bull and now presets moving 219 treasury companies](docs/gifs/stress-test.gif) |
 
 ## What it shows
 
-- **Live.** The SOL fund receipt: each fund's reported SOL next to the SOL at its attributed addresses on Solana, stamped VERIFIED when 98% or more is found. Below it, this week in three sentences built from the data, transfers as they happen (with label, counterparty, share of the fund and value at that hour's CoinGecko price), and 30 days of net flows by day and by fund.
-- **ETFs.** Every SOL ETF and ETP: reported, found, coverage and staked share; who controls the keys (withdraw authorities) and which validators the funds stake with. Funds that hold BTC, ETH and other coins are checked on their own chains.
-- **Treasuries.** The mNAV Lab: 219 treasury companies holding 21 coins, from CoinGecko. Move any coin and see holdings value, profit or loss, mNAV, how far each coin can fall before a company is below cost or valued under its crypto, and a risk score from 0 to 100. Scenarios are shareable links and export to CSV. Then the 24 SOL treasury companies with average cost and latest filings, and government wallets.
-- **Staking.** How concentrated the funds' stake is, validator by validator, with on-chain commission and custody keys.
-- **Holder pages.** Reported and found over time, every address and stake account with its evidence, validators and transactions on Solana. For companies, every purchase from its filings on the SOL price chart, with the average purchase price.
-- **Proof receipts and Verify live.** Every holder prints a receipt. Verify live has your browser re-read every address from Solana at the current slot and stamps the receipt when the total still matches.
+- **Live (F1).** The value proven on-chain, re-priced every minute at CoinGecko prices. The proof map: every holder as a tile sized by the value found at its addresses and filled up to the share of its disclosed holdings found there. Transfers on every chain as they happen, filtered by SOL, ETFs, treasuries or governments, with label, counterparty, share of holdings and value at that hour's CoinGecko price. A payment that repeats is named, such as Operation Olympia's monthly custodian fee. Replay plays the latest real moves again, oldest first, each with its own time, for when the chain is quiet. Then the proof leaderboard, treasury company risk, the latest filings and government wallets.
+- **Command line.** Type a ticker (`asol`) to open a holder, or `verify asol` to open its proof and re-read the chain.
+- **ETFs (F2).** Every SOL ETF and ETP: reported, found, coverage and staked share; who controls the keys (withdraw authorities) and which validators the funds stake with. Funds that hold BTC, ETH and other coins are checked on their own chains.
+- **Treasuries (F3).** The mNAV Lab: 219 treasury companies holding 21 coins, from CoinGecko. Move any coin and see holdings value, profit or loss, mNAV, how far each coin can fall before a company is below cost or valued under its crypto, and a risk score from 0 to 100. Scenarios are shareable links and export to CSV. Then the 24 SOL treasury companies with average cost and latest filings, and government wallets.
+- **Staking (F4).** How concentrated the funds' stake is, validator by validator, with on-chain commission and custody keys.
+- **Holder pages.** Reported and found over time, every address and stake account with its evidence, validators and transactions. For companies, every purchase from its filings on the price chart, with the average purchase price.
+- **Proofs and VERIFY LIVE.** Every holder has a proof page. VERIFY LIVE has your browser re-read every attributed address on Solana, Bitcoin, Ethereum, BNB Chain, Avalanche, Arbitrum, Optimism, World Chain or Hyperliquid, then prints a slip with what it found next to what the proof said.
 
-| A fund, verified on Solana | Verify live: re-read from the chain in your browser |
+| A fund, verified on Solana | VERIFY LIVE: re-read from the chain in your browser |
 | --- | --- |
-| ![21Shares ASOL holder page](docs/screenshots/fund.png) | ![ASOL proof receipt re-checked live](docs/screenshots/receipt.png) |
+| ![21Shares ASOL holder page](docs/screenshots/fund.png) | ![BSOL proof re-checked live, with the printed slip](docs/screenshots/receipt.png) |
 
 ![Treasuries: the mNAV Lab across 219 companies](docs/screenshots/treasuries.png)
 
@@ -35,9 +46,10 @@ flowchart LR
   P --> D[("data/<br/>JSON committed daily")]
   D --> S["Next.js site<br/>built from data/"]
   S --> B["Browser"]
-  B -->|Verify live| R["/api/rpc<br/>read-only proxy"] --> SOL
+  B -->|VERIFY LIVE| R["/api/rpc<br/>read-only proxy"] --> SOL
+  B -->|VERIFY LIVE, other chains| OC
   B -->|transfers as they happen| L["/api/live"] --> SOL
-  B -->|mNAV Lab prices| PR["/api/prices"] --> CG
+  B -->|live prices, each minute| PR["/api/prices"] --> CG
 ```
 
 A GitHub Action (`.github/workflows/refresh.yml`) runs `npm run refresh` every day at 06:00 UTC and commits `data/`, so the git history is the time series. The site reads only that data, plus three small server routes for what has to be live.
@@ -50,7 +62,7 @@ A GitHub Action (`.github/workflows/refresh.yml`) runs `npm run refresh` every d
 - `/public_treasury/{entity_id}/solana/holding_chart`: the reported holdings over time on each company page.
 - `/coins/{coin}/market_chart`, daily: values purchases that CoinGecko lists without a USD value, and replaces values more than 2x off that day's price (marked on the site).
 - `/coins/{coin}/market_chart`, hourly over the last 30 days: values each transfer at the price of its own hour.
-- `/simple/price`: live prices for the mNAV Lab, from the server through `/api/prices` and cached for 60 seconds, so the key never reaches the browser. Without a key the lab keeps the prices of the last snapshot.
+- `/simple/price`: live prices, from the server through `/api/prices` and `/api/live`, cached for 60 seconds so the key never reaches the browser. They re-price the headline total, the ticker, live transfers and the mNAV Lab every minute while the tab is open. Without a key the site keeps the prices of the last snapshot.
 - `/onchain/networks/solana/tokens/multi`: liquid staking token prices, to convert them to SOL.
 - `/onchain/wallets/{address}/balances`: a second, independent reading of every attributed EVM address next to our own RPC reading.
 - `/public_treasury/{entity_id}` for governments: the figure each government wallet set is compared with.
@@ -67,9 +79,9 @@ Through Helius RPC on mainnet:
 - `getSignaturesForAddress` and `getTransaction` (jsonParsed) on every attributed address and stake account, read incrementally, give each fund's flows: its own accounts' SOL balance changes per transaction, netted so moves between its own accounts cancel out, plus Stake program `delegate`, `deactivate`, `initialize` and `split`.
 - `getSignaturesForAddress` every few seconds on the most recently active fund addresses (`/api/live`) feeds the transfers on the home page as they land.
 - `getVoteAccounts` and the validator info published through the Config program give each validator's name, stake and commission. A validator that publishes no name is described from what is known: a fund's dedicated validator when most of its stake comes from one fund, else its vote address.
-- Verify live on a receipt reads every attributed address from the browser through `/api/rpc`, a proxy that allows only read methods.
+- VERIFY LIVE reads every attributed address and stake account from the browser through `/api/rpc`, a proxy that allows only read methods.
 
-Bitcoin and EVM chains get the same check for holders whose addresses are attributed there: confirmed BTC through the public Esplora API, ETH (with stETH, wstETH and WETH), USDT, USDC, AVAX, BNB, WLD and RAIN through public RPC nodes, and HYPE through the Hyperliquid API.
+Bitcoin and EVM chains get the same check for holders whose addresses are attributed there: confirmed BTC through the public Esplora API, ETH (with stETH, wstETH and WETH), USDT, USDC, AVAX, BNB, WLD and RAIN through public RPC nodes, and HYPE through the Hyperliquid API. VERIFY LIVE reads the same public endpoints straight from the browser, so no server of ours sits between you and the chain.
 
 ## Setup
 
@@ -80,7 +92,7 @@ npm install
 npm run dev             # http://localhost:3000
 ```
 
-That is all: the repository contains the latest data, so the site runs without any key. Verify live then reads from Solana's public RPC, and the mNAV Lab uses the snapshot prices.
+That is all: the repository contains the latest data, so the site runs without any key. VERIFY LIVE then reads from Solana's public RPC, and prices stay at the last snapshot.
 
 To fetch fresh data, add keys first:
 
@@ -91,10 +103,13 @@ npm run refresh         # CoinGecko, issuer and on-chain data into data/
 
 `.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY` and `HELIUS_API_KEY`. `npm run typecheck` checks the pipeline and the site.
 
+The GIFs above are recorded from a running site with `npm run build && npm start`, then `node scripts/record-gifs.mjs` (needs Chrome or Edge).
+
 ## Layout
 
 - `pipeline/`: scripts that fetch data and write JSON to `data/`.
 - `data/registry/`: attributed wallets with evidence and confidence (`npm run check:registry` validates them).
 - `src/`: the Next.js site, generated at build time from `data/`.
+- `scripts/`: site checks, and the recorder for the README GIFs.
 
 Not financial advice. Data provided by CoinGecko.

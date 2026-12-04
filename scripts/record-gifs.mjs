@@ -1,0 +1,85 @@
+// Records the README GIFs from a running site: npm run build && npm start, then node scripts/record-gifs.mjs
+// BASE picks another site (BASE=https://proof-of-treasury.vercel.app); names pick scenes (node scripts/record-gifs.mjs verify-live).
+// Frames are screenshots; sharp joins them into a GIF.
+import { mkdirSync } from "node:fs";
+import { chromium } from "playwright-core";
+import sharp from "sharp";
+
+const BASE = process.env.BASE ?? "http://localhost:3000";
+const W = 1280;
+const H = 800;
+const OUT = "docs/gifs";
+const only = process.argv.slice(2);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch({ channel: "msedge" }));
+const page = await browser.newPage({ viewport: { width: W, height: H }, reducedMotion: "no-preference", colorScheme: "dark" });
+mkdirSync(OUT, { recursive: true });
+
+/** Screenshots the page while run() plays, then writes a looping GIF with each frame shown as long as it was on screen. */
+async function record(name, run, { fps = 8, width = 960, hold = 2500 } = {}) {
+  if (only.length && !only.includes(name)) return;
+  const frames = [];
+  let on = true;
+  const loop = (async () => {
+    while (on) {
+      const t = Date.now();
+      frames.push({ buf: await page.screenshot({ type: "png" }), t });
+      const wait = 1000 / fps - (Date.now() - t);
+      if (wait > 0) await sleep(wait);
+    }
+  })();
+  await run();
+  on = false;
+  await loop;
+  const delay = frames.map((f, i) => (i < frames.length - 1 ? Math.max(40, frames[i + 1].t - f.t) : hold));
+  const small = await Promise.all(frames.map((f) => sharp(f.buf).resize(width).png().toBuffer()));
+  await sharp(small, { join: { animated: true } }).gif({ delay, loop: 0, colours: 96, effort: 8, dither: 0 }).toFile(`${OUT}/${name}.gif`);
+  console.log(`${name}.gif: ${frames.length} frames`);
+}
+
+// 1. Type VERIFY BSOL in the command line: the proof opens, the browser re-reads 139 stake accounts, the slip prints and is stamped
+if (!only.length || only.includes("verify-live")) {
+  await page.goto(BASE, { waitUntil: "load" });
+  await sleep(1500);
+}
+await record("verify-live", async () => {
+  await sleep(400);
+  await page.getByRole("combobox", { name: /ticker or command/i }).click();
+  await page.keyboard.type("verify bsol", { delay: 110 });
+  await sleep(500);
+  await page.keyboard.press("Enter");
+  await page.waitForSelector(".vl-stamp", { timeout: 60_000 });
+  await page.locator(".vl-slot").scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollBy(0, 160));
+  await sleep(3000);
+});
+
+// 2. The home page: the total counts up and re-prices at live CoinGecko prices, the proof map fills,
+// then Replay plays the latest real moves again, oldest first, flashing each holder on the map
+await page.goto("about:blank");
+await record(
+  "live-home",
+  async () => {
+    await page.goto(BASE, { waitUntil: "commit" });
+    await sleep(3800);
+    await page.getByRole("button", { name: /replay/i }).click();
+    await sleep(10_500);
+  },
+  { fps: 6 },
+);
+
+// 3. The stress test: crash crypto by half and watch treasury companies cross mNAV 1 and their risk go red
+if (!only.length || only.includes("stress-test")) await page.goto(`${BASE}/treasuries`, { waitUntil: "load" });
+await sleep(1500);
+await record("stress-test", async () => {
+  await sleep(600);
+  await page.getByRole("button", { name: /CRASH/i }).first().click();
+  await sleep(2600);
+  await page.getByRole("button", { name: /BULL/i }).first().click();
+  await sleep(2200);
+  await page.getByRole("button", { name: /NOW/i }).first().click();
+  await sleep(1200);
+});
+
+await browser.close();
