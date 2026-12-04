@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Logo } from "@/components/logo";
 import { Panel } from "@/components/terminal/panel";
 import type { MnavCompany, MnavData } from "@/lib/data";
@@ -107,7 +107,7 @@ function Curve({ c, base, live, s }: { c: MnavCompany; base: Prices; live: Price
   );
 }
 
-const FIRST_ROWS = 40; // the table scrolls; the rest render on "Show all" or with a search
+const FIRST_ROWS = 25; // the table scrolls; the rest render on "Show all" or with a search
 
 export function MnavLab({ data }: { data: MnavData }) {
   const base: Prices = useMemo(() => Object.fromEntries(Object.entries(data.prices).map(([k, v]) => [k, v.usd])), [data.prices]);
@@ -121,7 +121,7 @@ export function MnavLab({ data }: { data: MnavData }) {
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: "nav", desc: true });
   const [sel, setSel] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const [ready, setReady] = useState(false);
+  const ready = useRef(false); // a ref, not state: reading the link must not draw the table a second time
   const [full, setFull] = useState(false);
 
   // scenario from the URL, so a shared link opens the same view
@@ -131,7 +131,6 @@ export function MnavLab({ data }: { data: MnavData }) {
     setBeta(u.beta);
     setCoin(u.coin);
     setSel(u.sel);
-    setReady(true);
   }, []);
 
   // live prices, refreshed every minute
@@ -169,7 +168,11 @@ export function MnavLab({ data }: { data: MnavData }) {
   const scenario: Scenario = useMemo(() => ({ shocks, beta }), [shocks, beta]);
 
   useEffect(() => {
-    if (!ready) return; // do not overwrite a shared link before it has been read
+    // the first run comes before the shared link has been read: do not overwrite it
+    if (!ready.current) {
+      ready.current = true;
+      return;
+    }
     const q = new URLSearchParams();
     for (const c of SLIDERS) if (shocks[c]) q.set(coinLabel(c).toLowerCase(), String(shocks[c]));
     if (beta !== 1) q.set("beta", String(beta));
@@ -177,7 +180,7 @@ export function MnavLab({ data }: { data: MnavData }) {
     if (sel) q.set("sel", sel);
     const s = q.toString();
     window.history.replaceState(null, "", s ? `?${s}` : window.location.pathname);
-  }, [ready, shocks, beta, coin, sel]);
+  }, [shocks, beta, coin, sel]);
 
   const all: Row[] = useMemo(
     () => data.companies.map((c) => ({ c, r: simulate(c, base, live, scenario), price: null as number | null })).map((x) => ({ ...x, price: live[x.r.main] ?? null })),

@@ -16,9 +16,16 @@ export default function MnavPage() {
   return (
     <div className="space-y-3">
       <MnavLab data={data} />
-      <SolCompanies />
-      <ChainHoldings kind="treasury_company" i={4} />
-      <ChainHoldings kind="government" i={5} />
+      {/* below the first screen: laid out once scrolled near, so the first paint does not wait for these tables */}
+      <div className="[content-visibility:auto] [contain-intrinsic-size:auto_1200px]">
+        <SolCompanies />
+      </div>
+      <div className="[content-visibility:auto] [contain-intrinsic-size:auto_620px]">
+        <ChainHoldings kind="treasury_company" i={4} />
+      </div>
+      <div className="[content-visibility:auto] [contain-intrinsic-size:auto_620px]">
+        <ChainHoldings kind="government" i={5} />
+      </div>
     </div>
   );
 }
