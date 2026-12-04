@@ -21,9 +21,9 @@ export function ReceiptActions({ url, text, card, back }: { url: string; text: s
         href={`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex h-10 items-center bg-accent px-4 text-xs font-semibold text-accent-foreground hover:brightness-110"
+        className="flex h-10 items-center bg-accent px-4 text-sm font-semibold text-accent-foreground hover:brightness-110"
       >
-        SHARE ON X
+        Share on X
       </a>
       <button
         type="button"
@@ -35,16 +35,16 @@ export function ReceiptActions({ url, text, card, back }: { url: string; text: s
           })
         }
       >
-        {copied ? "COPIED" : "COPY LINK"}
+        {copied ? "Copied" : "Copy link"}
       </button>
       <a href={card} download className={btn}>
-        DOWNLOAD CARD
+        Download card
       </a>
       <button type="button" className={btn} onClick={again}>
-        PRINT AGAIN
+        Print again
       </button>
       <Link href={back} className={btn}>
-        ALL ADDRESSES &rarr;
+        All addresses
       </Link>
     </div>
   );

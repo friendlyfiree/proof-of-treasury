@@ -24,7 +24,8 @@ const amountText = (e: FeedEvent) => {
   const sign = e.type === "OUT" ? f.MINUS : e.type === "IN" ? "+" : "";
   return `${sign}${n} ${UNIT[e.coin] ?? e.coin.toUpperCase()}`;
 };
-const dayLabel = (ms: number) => new Date(ms).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const dayLabel = (ms: number) => `${WEEKDAYS[new Date(ms).getUTCDay()]} ${f.day(new Date(ms).toISOString())}`;
 const timeLabel = (ms: number) => new Date(ms).toISOString().slice(11, 16);
 
 function shareText(e: FeedEvent, d: Described): string {
