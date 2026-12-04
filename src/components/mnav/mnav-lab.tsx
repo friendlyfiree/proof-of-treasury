@@ -129,8 +129,8 @@ export function MnavLab({ data }: { data: MnavData }) {
     const load = () =>
       fetch("/api/prices")
         .then((r) => (r.ok ? r.json() : null))
-        .then((d: { at: string; prices: Record<string, { usd: number | null; change_24h: number | null }> } | null) => {
-          if (!alive || !d) return;
+        .then((d: { live: boolean; at: string; prices: Record<string, { usd: number | null; change_24h: number | null }> } | null) => {
+          if (!alive || !d?.live) return;
           setLive((p) => ({ ...p, ...Object.fromEntries(Object.entries(d.prices).filter(([, v]) => v.usd).map(([k, v]) => [k, v.usd])) }));
           setChange((p) => ({ ...p, ...Object.fromEntries(Object.entries(d.prices).map(([k, v]) => [k, v.change_24h])) }));
           setLiveAt(d.at);
@@ -245,7 +245,7 @@ export function MnavLab({ data }: { data: MnavData }) {
         meta={
           <span className="flex items-center gap-1.5">
             <span className="size-1.5 bg-positive" aria-hidden="true" />
-            {liveAt ? `Prices live, ${liveAt.slice(11, 16)} UTC` : "Prices"} &middot; <CgLogo height={13} />
+            {liveAt ? `Prices live, ${liveAt.slice(11, 16)} UTC` : `Prices of ${f.day(data.fetched_at)}`} &middot; <CgLogo height={13} />
           </span>
         }
         className="xl:col-span-12"

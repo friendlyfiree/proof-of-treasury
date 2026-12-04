@@ -9,7 +9,7 @@ import { type Prices, simulate } from "@/lib/mnav";
 
 export const metadata: Metadata = {
   title: "Treasury companies",
-  description: "Every crypto treasury company: mNAV, profit or loss and distance to cost as BTC, ETH, SOL and 17 other coins move. Plus SOL treasuries and governments checked on their own chains.",
+  description: "Every crypto treasury company: mNAV, profit or loss and distance to cost as BTC, ETH, SOL and 18 other coins move. Plus SOL treasuries and governments checked on their own chains.",
 };
 
 export default function Treasuries() {
