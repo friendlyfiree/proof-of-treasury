@@ -1,19 +1,19 @@
 {
   "entity_id": "21shares-asol",
   "name": "21Shares Solana Staking ETP",
-  "slot": 477000731,
-  "fetched_at": "2026-12-03T14:15:05.498Z",
+  "slot": 477253325,
+  "fetched_at": "2026-12-04T05:17:58.573Z",
   "address_kinds": {
     "stake_account": 71
   },
   "totals": {
     "wallet_sol": 0,
-    "stake_sol": 4472193.102,
+    "stake_sol": 4472287.014,
     "lst_sol": 0,
     "lst_unvalued": [],
-    "total_sol": 4472193.102,
-    "active_stake_sol": 4423688.5439,
-    "staked_share": 0.9892,
+    "total_sol": 4472287.014,
+    "active_stake_sol": 4397777.2858,
+    "staked_share": 0.9833,
     "stake_accounts": 71,
     "stake_accounts_via_authority": 0
   },
@@ -26,7 +26,7 @@
   "validators": [
     {
       "voter": "9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu",
-      "delegated_sol": 2988753.8956
+      "delegated_sol": 2962842.6376
     },
     {
       "voter": "71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ",
@@ -309,8 +309,8 @@
       "address": "Aas6tNwbDuyntkVbWLe2aFNgWf9gFwzXV3B6ZYfVpR2G",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 325670410501642,
-      "sol": 325670.4105
+      "lamports": 325764322569174,
+      "sol": 325764.3226
     },
     {
       "address": "Ady7qfsXhvU3Yo8rvUXxAnpASBATYGR7TWvxWc8oDsze",
@@ -547,7 +547,7 @@
   "stake_accounts": [
     {
       "address": "Aas6tNwbDuyntkVbWLe2aFNgWf9gFwzXV3B6ZYfVpR2G",
-      "lamports": 325670410501642,
+      "lamports": 325764322569174,
       "staker": "8dTm2JzixW1cjPqzU2JPcGiVw2AGC5HpzF8i47hDRv7n",
       "withdrawer": "8dTm2JzixW1cjPqzU2JPcGiVw2AGC5HpzF8i47hDRv7n",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
@@ -556,7 +556,7 @@
       "activation_epoch": "697",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 325670.4105
+      "sol": 325764.3226
     },
     {
       "address": "4MYULUXWoJHLWGhVJweaqQEeHhnhwJEBBz6Uyf3yRNKh",
@@ -967,10 +967,10 @@
       "staker": "G4qm7aSQ5dKZQo1CPaYaXwtcjN5NhqoSnkt9pE9RCEVM",
       "withdrawer": "G4qm7aSQ5dKZQo1CPaYaXwtcjN5NhqoSnkt9pE9RCEVM",
       "voter": "9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu",
-      "status": "active",
-      "delegated_lamports": 25911258047297,
+      "status": "deactivated",
+      "delegated_lamports": 0,
       "activation_epoch": "872",
-      "deactivation_epoch": "18446744073709551615",
+      "deactivation_epoch": "1104",
       "found_via": "registry",
       "sol": 25931.5391
     },

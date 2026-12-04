@@ -1,24 +1,29 @@
 {
   "entity_id": "purpose-soll",
   "name": "Purpose Solana ETF",
-  "slot": 477000731,
-  "fetched_at": "2026-12-03T14:15:05.498Z",
+  "slot": 477253325,
+  "fetched_at": "2026-12-04T05:17:58.573Z",
   "address_kinds": {
     "stake_account": 9,
     "wallet": 11
   },
   "totals": {
-    "wallet_sol": 6553.0903,
+    "wallet_sol": 7260.0103,
     "stake_sol": 265021.7869,
     "lst_sol": 0,
     "lst_unvalued": [],
-    "total_sol": 271574.8771,
+    "total_sol": 272281.7971,
     "active_stake_sol": 225751.7528,
-    "staked_share": 0.8313,
+    "staked_share": 0.8291,
     "stake_accounts": 9,
     "stake_accounts_via_authority": 0
   },
-  "comparison": null,
+  "comparison": {
+    "disclosed_sol": 272049.410694,
+    "disclosed_as_of": "2026-12-02",
+    "disclosed_source": "https://www.purposeinvest.com/funds/purpose-solana-etf",
+    "coverage": 1.0009
+  },
   "validators": [
     {
       "voter": "purPoSEsip98bLpbh4K7GKZYSdRmEJJKdxSvL6sg3uX",
@@ -121,8 +126,8 @@
       "address": "Dwd5e6wW3Bf7G7xfhhy8TLFHWuTuFGZEkAxnbPYUCAHr",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
-      "lamports": 6552487207786,
-      "sol": 6552.4872
+      "lamports": 7259407207786,
+      "sol": 7259.4072
     },
     {
       "address": "ESZcrtFabSnfouhnp5UsRx1VRBhbR9W6dHqv34icUJob",

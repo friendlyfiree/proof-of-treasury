@@ -1,8 +1,8 @@
 {
   "entity_id": "bitwise-esol",
   "name": "Bitwise Physical Solana ETP",
-  "slot": 477000731,
-  "fetched_at": "2026-12-03T14:15:05.498Z",
+  "slot": 477253325,
+  "fetched_at": "2026-12-04T05:17:58.573Z",
   "address_kinds": {
     "wallet": 2,
     "stake_account": 2
@@ -18,7 +18,12 @@
     "stake_accounts": 2,
     "stake_accounts_via_authority": 0
   },
-  "comparison": null,
+  "comparison": {
+    "disclosed_sol": 142495.41,
+    "disclosed_as_of": "2026-12-03",
+    "disclosed_source": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/",
+    "coverage": 1.009
+  },
   "validators": [],
   "wallets": [
     {

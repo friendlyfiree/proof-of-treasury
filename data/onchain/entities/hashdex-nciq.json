@@ -1,8 +1,8 @@
 {
   "entity_id": "hashdex-nciq",
   "name": "Hashdex Nasdaq CME Crypto Index ETF",
-  "slot": 477000731,
-  "fetched_at": "2026-12-03T14:15:05.498Z",
+  "slot": 477253325,
+  "fetched_at": "2026-12-04T05:17:58.573Z",
   "address_kinds": {
     "stake_account": 9
   },
@@ -17,7 +17,12 @@
     "stake_accounts": 9,
     "stake_accounts_via_authority": 0
   },
-  "comparison": null,
+  "comparison": {
+    "disclosed_sol": 142832.23,
+    "disclosed_as_of": "2026-12-02",
+    "disclosed_source": "https://www.hashdex-etfs.com/nciq",
+    "coverage": 0.3348
+  },
   "validators": [
     {
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
