@@ -11,7 +11,7 @@ import { receiptIds } from "@/lib/receipt";
 import "./globals.css";
 
 // Headlines in an editorial serif, interface in a newsroom grotesk, every figure in a thermal-printer mono.
-const news = Newsreader({ subsets: ["latin"], axes: ["opsz"], variable: "--font-news", display: "swap" });
+const news = Newsreader({ subsets: ["latin"], variable: "--font-news", display: "swap" });
 const grotesk = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
 const martian = Martian_Mono({ subsets: ["latin"], axes: ["wdth"], variable: "--font-martian", display: "swap" });
 
@@ -67,9 +67,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <header className="z-40 border-b border-border bg-background lg:sticky lg:top-0">
           <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4 sm:gap-8 sm:px-6">
-            <Link href="/" className="shrink-0 font-serif text-lg font-semibold tracking-tight" aria-label="Proof of Treasury, home">
-              <span className="sm:hidden">PoT</span>
-              <span className="hidden sm:inline">Proof of Treasury</span>
+            <Link href="/" className="shrink-0 font-serif text-lg font-semibold tracking-tight">
+              <span className="sm:hidden" aria-hidden="true">
+                PoT
+              </span>
+              <span className="sr-only sm:not-sr-only">Proof of Treasury</span>
             </Link>
             <FnNav sections={Object.fromEntries(entries.filter((e) => e.tag !== "CMD").map((e) => [e.key, e.tag === "ETF" ? "/etfs" : "/treasuries"]))} />
             <div className="ml-auto hidden w-[320px] md:block">

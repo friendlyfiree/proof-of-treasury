@@ -93,7 +93,10 @@ export function feedData(): FeedData | null {
   const other: FeedEvent[] = transfers.events
     .filter((t) => t.chain !== "solana")
     .map((t) => ({ chain: t.chain, coin: t.coin, id: t.id, type: t.type, amount: t.amount, time: t.time, tx: t.tx, ...(t.pending ? { pending: true } : {}), usd: valueAt(t.coin, t.amount, t.time) }));
-  const events = [...sol, ...other].sort((a, b) => b.time - a.time);
+  // amounts to 0.0001 and values to the dollar: all the page shows, and a lighter page
+  const events = [...sol, ...other]
+    .sort((a, b) => b.time - a.time)
+    .map((e) => ({ ...e, amount: Math.round(e.amount * 1e4) / 1e4, usd: e.usd === null || e.usd === undefined ? e.usd : Math.round(e.usd) }));
   // keep only holders the feed shows, so the page carries no unused names
   const used = new Set(events.map((e) => `${familyOf(e.chain)}:${e.id}`));
   for (const e of events) if (e.cpFund) used.add(`solana:${e.cpFund}`);
