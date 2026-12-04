@@ -103,7 +103,7 @@ export function PricePoller() {
       }
       if (!stop) timer = setTimeout(poll, 60_000);
     };
-    const start = () => (timer = setTimeout(poll, 1500));
+    const start = () => (timer = setTimeout(poll, 3500)); // after the page has settled
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
     return () => {
@@ -149,7 +149,8 @@ export function LivePrice({ coin, usd }: { coin: string; usd: number }) {
   return (
     <>
       <span className={`tabular-nums transition-colors duration-700 ${tone === "up" ? "text-positive" : tone === "down" ? "text-negative" : "text-foreground"}`}>{f.usd(p, "detailed")}</span>
-      {ch !== null ? <span className={`tabular-nums ${ch >= 0 ? "text-positive" : "text-negative"}`}>{f.pct(ch / 100, { signed: true, decimals: 1 })}</span> : null}
+      {/* the change keeps its room from the first paint, so the ticker does not move when it arrives */}
+      <span className={`inline-block min-w-[6ch] tabular-nums ${ch === null ? "" : ch >= 0 ? "text-positive" : "text-negative"}`}>{ch !== null ? f.pct(ch / 100, { signed: true, decimals: 1 }) : null}</span>
     </>
   );
 }

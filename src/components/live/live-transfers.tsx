@@ -27,6 +27,8 @@ const SIDE: Record<FeedEvent["type"], string> = {
   UNSTAKE: "border-border-strong text-muted-foreground",
 };
 
+const LIVE_FIRST_MS = 4000;
+
 const sort = (list: FeedEvent[]) => list.sort((a, b) => b.time - a.time);
 
 /** Transfers, stakes and unstakes of the funds and companies we trace, newest first: the daily files, topped up from /api/live every 10 s while the tab is visible. */
@@ -92,14 +94,15 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
       id = undefined;
     };
     const onVisible = () => (document.visibilityState === "hidden" ? pause() : start());
-    // the first live check waits for the page to finish loading, so it never competes with the first paint
+    // the first live check waits until the page has settled, so the first screen stays still while it is read
+    // and moves since the daily read arrive a few seconds later, as live ones do
     let first: ReturnType<typeof setTimeout> | undefined;
     const begin = () => {
       first = setTimeout(() => {
         if (stop) return;
         if (document.visibilityState !== "hidden") start();
         document.addEventListener("visibilitychange", onVisible);
-      }, 1500);
+      }, LIVE_FIRST_MS);
     };
     if (document.readyState === "complete") begin();
     else window.addEventListener("load", begin, { once: true });
