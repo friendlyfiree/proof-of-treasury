@@ -24,7 +24,7 @@ export type Wallet = {
   added: string;
   /**
    * Bitcoin only: the holder spends this address forward to a fresh one (a UTXO chain, such as a cold chain that pays a
-   * monthly fee). Once it is empty, the daily read follows its change to the address that holds the coins now.
+   * monthly fee). Once it is empty, the daily read follows its coins to the address that holds them now.
    */
   follow?: boolean;
 };

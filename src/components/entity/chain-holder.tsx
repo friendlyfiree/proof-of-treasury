@@ -214,7 +214,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
                         {[w.custodian, w.role !== "unclassified" ? w.role : null, `confidence ${Math.round(w.confidence * 100)}%`].filter(Boolean).join(", ")}
                       </p>
                     ) : a.from ? (
-                      <p className="mt-0.5 font-sans text-[12px] text-dim">followed from {f.shortAddress(a.from)}: the same coins, moved on to a fresh change address</p>
+                      <p className="mt-0.5 font-sans text-[12px] text-dim">followed from {f.shortAddress(a.from)}: the same coins, moved on to a fresh address</p>
                     ) : null}
                   </li>
                 );
