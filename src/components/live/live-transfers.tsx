@@ -145,7 +145,7 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border px-3 py-2 text-[12px]">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-auto items-center gap-2">
         <p className="flex items-center gap-2 text-muted-foreground" aria-live="polite">
           <span className={`live-dot inline-block size-1.5 rounded-full ${failed ? "bg-negative" : replay ? "bg-accent" : "bg-positive"}`} aria-hidden />
           <span className="font-semibold tracking-wider text-foreground">{replay ? "REPLAY" : "LIVE"}</span>
@@ -164,7 +164,7 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
               type="button"
               onClick={() => setReplay(replay ? null : { n: Math.min(REPLAY, list.length), shown: 0 })}
               title="Plays the latest moves of this group again, oldest first, each with its real time"
-              className="border border-border px-1.5 text-[12px] tracking-wider text-muted-foreground uppercase transition-colors hover:border-accent hover:text-accent"
+              className="ml-auto border border-border px-1.5 text-[12px] tracking-wider text-muted-foreground uppercase transition-colors hover:border-accent hover:text-accent"
             >
               {replay ? "Stop" : "▸ Replay"}
             </button>

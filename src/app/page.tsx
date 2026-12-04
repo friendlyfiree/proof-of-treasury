@@ -72,7 +72,7 @@ export default function Overview() {
             </h1>
             <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground">
               Held by {map.holders} funds, companies and governments at {(feed?.addresses ?? stats.wallets).toLocaleString("en-US")} addresses we traced. Read on every chain
-              each day, checked against what they disclose, and watched live. Valued at live CoinGecko prices, <RepricedAt />.
+              each day, checked against what they disclose, and watched live. Valued at live CoinGecko prices, <RepricedAt />
             </p>
             {fd ? (
               <Panel id="live" code="LIVE" title="Live transfers" meta={<>Prices: <CgCredit /></>} className="mt-5" i={1}>

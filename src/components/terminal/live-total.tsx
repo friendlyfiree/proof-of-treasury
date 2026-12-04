@@ -35,7 +35,7 @@ export function LiveTotal({ amounts, prices }: { amounts: Record<string, number>
       const quick = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const t0 = performance.now();
       const tick = (t: number) => {
-        const p = quick ? 1 : Math.min((t - t0) / 900, 1);
+        const p = quick ? 1 : Math.min(Math.max((t - t0) / 900, 0), 1);
         const v = start + (to - start) * (1 - Math.pow(1 - p, 3));
         setShown(v);
         from.current = v;
@@ -63,7 +63,10 @@ export function LiveTotal({ amounts, prices }: { amounts: Record<string, number>
   );
 }
 
-/** "re-priced 14:03:22 UTC" next to the headline, following the same events. */
+/**
+ * "re-priced 14:03:22 UTC." at the end of the lead, following the same events. It keeps the width of its longest text
+ * from the first paint, so the lead never reflows and nothing below it moves when the time comes in.
+ */
 export function RepricedAt() {
   const [time, setTime] = useState<string | null>(null);
   useEffect(() => {
@@ -71,12 +74,15 @@ export function RepricedAt() {
     window.addEventListener(PRICE_EVENT, on);
     return () => window.removeEventListener(PRICE_EVENT, on);
   }, []);
-  return time ? (
-    <span className="tabular-nums" aria-live="polite">
-      re-priced {time} UTC
+  return (
+    <span className="relative inline-block whitespace-nowrap tabular-nums">
+      <span className="invisible" aria-hidden="true">
+        re-priced 00:00:00 UTC.
+      </span>
+      <span className="absolute inset-0" aria-live="polite">
+        {time ? `re-priced ${time} UTC.` : "re-priced each minute."}
+      </span>
     </span>
-  ) : (
-    <span>at the CoinGecko price</span>
   );
 }
 
