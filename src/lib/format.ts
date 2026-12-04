@@ -1,7 +1,11 @@
 // Number display rules: null/NaN shows "--", never -0, never scientific notation,
-// compact values abbreviate (K/M/B/T), detailed values show the full number.
+// compact values abbreviate (K/M/B/T), detailed values show the full number,
+// negatives carry a true minus sign (U+2212), never a hyphen.
 
 const DASH = "--";
+export const MINUS = "−";
+/** Swap a leading hyphen-minus for the typographic minus. */
+const minus = (s: string) => s.replace(/^([<>]?)-/, `$1${MINUS}`);
 const ok = (n: number | null | undefined): n is number => typeof n === "number" && Number.isFinite(n);
 const noNegZero = (s: string) => (/^-[0.,%x$]*$/.test(s.replace(/[A-Z]/g, "")) ? s.slice(1) : s);
 
@@ -36,9 +40,9 @@ export function sol(n: number | null | undefined, mode: "compact" | "detailed" =
   if (!ok(n)) return DASH;
   if (n === 0) return "0";
   const a = Math.abs(n);
-  if (a < 0.0001) return n > 0 ? "<0.0001" : ">-0.0001";
-  if (mode === "compact" && a >= 1000) return noNegZero(abbreviate(n, 2));
-  return noNegZero(grouped(n, a >= 1 ? 2 : 4));
+  if (a < 0.0001) return n > 0 ? "<0.0001" : `>${MINUS}0.0001`;
+  if (mode === "compact" && a >= 1000) return minus(noNegZero(abbreviate(n, 2)));
+  return minus(noNegZero(grouped(n, a >= 1 ? 2 : 4)));
 }
 
 /** USD value. Compact: $594.8M. Detailed: $594,753,136 */
@@ -46,8 +50,8 @@ export function usd(n: number | null | undefined, mode: "compact" | "detailed" =
   if (!ok(n)) return DASH;
   if (n === 0) return "$0.00";
   const a = Math.abs(n);
-  if (a < 0.01) return n > 0 ? "<$0.01" : ">-$0.01";
-  const sign = n < 0 ? "-" : "";
+  if (a < 0.01) return n > 0 ? "<$0.01" : `>${MINUS}$0.01`;
+  const sign = n < 0 ? MINUS : "";
   if (mode === "compact" && a >= 1000) return `${sign}$${abbreviate(a, 1)}`;
   return `${sign}$${grouped(a, a >= 1000 ? 0 : 2)}`;
 }
@@ -71,6 +75,20 @@ export function ratio(n: number | null | undefined): string {
   return `${n.toFixed(2)}x`;
 }
 
+/** A signed amount: +1,250 or −1,250, formatted by fn. */
+export function signed(n: number | null | undefined, fn: (x: number) => string): string {
+  if (!ok(n)) return DASH;
+  const t = fn(Math.abs(n));
+  return n > 0 ? `+${t}` : n < 0 ? `${MINUS}${t}` : t;
+}
+
+/** Whole SOL with thousands separators, for columns that must line up: 4,464,745 */
+export function solInt(n: number | null | undefined): string {
+  if (!ok(n)) return DASH;
+  if (n !== 0 && Math.abs(n) < 1) return minus(n.toFixed(2));
+  return minus(noNegZero(grouped(Math.round(n), 0)));
+}
+
 /** 2026-12-02 -> 2 Dec 2026 */
 export function day(iso: string | null | undefined): string {
   if (!iso) return DASH;
@@ -78,7 +96,29 @@ export function day(iso: string | null | undefined): string {
   return Number.isNaN(d.getTime()) ? DASH : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
-export const shortAddress = (a: string) => `${a.slice(0, 4)}...${a.slice(-4)}`;
+/** 2026-12-02 -> 2 Dec, for date columns inside one year */
+export function dayShort(iso: string | null | undefined): string {
+  const d = day(iso);
+  return d === DASH ? d : d.replace(/ d{4}$/, "");
+}
+
+/** ISO time -> 3 Dec 2026, 14:15 UTC */
+export function stamp(iso: string | null | undefined): string {
+  if (!iso || iso.length < 16) return day(iso);
+  return `${day(iso)}, ${iso.slice(11, 16)} UTC`;
+}
+
+/** Milliseconds ago -> "now", "12 min ago", "8 h ago", "3 d ago" */
+export function ago(ms: number): string {
+  const m = Math.max(0, Math.round(ms / 60_000));
+  if (m < 1) return "now";
+  if (m < 60) return `${m} min ago`;
+  const h = Math.round(m / 60);
+  if (h < 48) return `${h} h ago`;
+  return `${Math.round(h / 24)} d ago`;
+}
+
+export const shortAddress = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 
 const LEGAL = /,?\s+(Inc\.?|Corp\.?|Corporation|Ltd\.?|Limited|PLC|S\.A\.|AG|SE|N\.V\.|Co\.,?\s*Ltd\.?|Co\.?|Holdings?|Group|L\.P\.)$/i;
 

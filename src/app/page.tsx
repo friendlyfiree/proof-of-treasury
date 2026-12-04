@@ -51,7 +51,7 @@ export default function Overview() {
         <div className="pm-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-[1480px] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:py-14">
           <div>
-            <p className="flex items-center gap-2 text-[11px] tracking-[0.2em] text-muted-foreground">
+            <p className="flex items-center gap-2 text-xs text-muted-foreground">
               <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
               LIVE ON BITCOIN, ETHEREUM, SOLANA AND MORE
             </p>
@@ -61,7 +61,7 @@ export default function Overview() {
               </span>
               <span className="mt-4 block font-sans text-[22px] leading-snug font-normal sm:text-[28px]">in crypto, proven on-chain.</span>
             </h1>
-            <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground">
+            <p className="mt-3 max-w-xl font-sans text-base leading-relaxed text-muted-foreground">
               Held by {map.holders} funds, companies and governments at {(feed?.addresses ?? stats.wallets).toLocaleString("en-US")} addresses we traced. Read on every chain
               each day, checked against what they disclose, and watched live.
             </p>
@@ -70,20 +70,20 @@ export default function Overview() {
                 <li key={x.href}>
                   <Link href={x.href} className="group flex items-baseline gap-4 px-1 py-2.5 hover:bg-accent-soft">
                     <span className={`w-[150px] shrink-0 text-right text-[22px] leading-none tabular-nums ${x.cls}`}>{x.big}</span>
-                    <span className="font-sans text-[14px] text-muted-foreground group-hover:text-foreground">{x.text}</span>
+                    <span className="font-sans text-sm text-muted-foreground group-hover:text-foreground">{x.text}</span>
                     <span className="ml-auto pr-2 text-dim group-hover:text-accent">&rarr;</span>
                   </Link>
                 </li>
               ))}
             </ul>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/etfs" className="flex h-10 items-center bg-accent px-4 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
+              <Link href="/etfs" className="flex h-10 items-center bg-accent px-4 text-xs font-semibold text-accent-foreground hover:brightness-110">
                 SEE THE ETFs &rarr;
               </Link>
-              <Link href="/treasuries" className="flex h-10 items-center border border-border-strong bg-background/60 px-4 text-[12px] tracking-wider hover:border-accent hover:text-accent">
+              <Link href="/treasuries" className="flex h-10 items-center border border-border-strong bg-background/60 px-4 text-xs hover:border-accent hover:text-accent">
                 STRESS TEST
               </Link>
-              <Link href="#live" className="flex h-10 items-center border border-border-strong bg-background/60 px-4 text-[12px] tracking-wider hover:border-accent hover:text-accent">
+              <Link href="#live" className="flex h-10 items-center border border-border-strong bg-background/60 px-4 text-xs hover:border-accent hover:text-accent">
                 LIVE TRANSFERS
               </Link>
             </div>
@@ -95,28 +95,28 @@ export default function Overview() {
       <MethodBand map={map} addresses={feed?.addresses ?? stats.wallets} />
 
       {feed ? (
-        <Panel id="live" code="LIVE" title="Latest transfers" meta={<>Prices: <CgCredit /></>} i={1}>
+        <Panel id="live" title="Latest transfers" meta={<>Prices: <CgCredit /></>} i={1}>
           <LiveTransfers initial={feed.events} entities={feed.entities} prices={feed.prices} addresses={feed.addresses} hot={feed.hot} />
         </Panel>
       ) : null}
 
       <div className="grid gap-3 lg:grid-cols-3">
         <div className="min-w-0 lg:col-span-2">
-          <Panel code="PROOF" title="Proof leaderboard" meta={<Link href="/etfs" className="hover:text-foreground">All ETFs &rarr;</Link>} i={1}>
+          <Panel title="Proof leaderboard" meta={<Link href="/etfs" className="hover:text-foreground">All ETFs &rarr;</Link>} i={1}>
             <ProofBoard list={map.list} />
           </Panel>
         </div>
 
-        <Panel code="MNAV" title="Treasury companies" meta={<Link href="/treasuries" className="hover:text-foreground">Stress test &rarr;</Link>} i={2}>
-          <Link href="/treasuries" className="block border-b border-border px-3 py-2 text-[12px] hover:bg-accent-soft">
+        <Panel title="Treasury companies" meta={<Link href="/treasuries" className="hover:text-foreground">Stress test &rarr;</Link>} i={2}>
+          <Link href="/treasuries" className="block border-b border-border px-3 py-2 text-xs hover:bg-accent-soft">
             <span className="text-negative tabular-nums">{belowOne}</span>
             <span className="text-muted-foreground"> of {withMnav.length} crypto treasury companies trade below the crypto they hold (mNAV under 1). </span>
             <span className="text-accent">Open mNAV Lab</span>
           </Link>
           <div className="overflow-x-auto">
-          <table className="w-full text-[12px]">
+          <table className="w-full text-xs">
             <thead>
-              <tr className="text-[10px] tracking-[0.12em] text-muted-foreground">
+              <tr className="text-xs text-muted-foreground">
                 <th className={`${td} text-left font-medium`}>CO.</th>
                 <th className={`${td} text-right font-medium`}>SOL</th>
                 <th className={`${td} text-right font-medium`}>VS COST</th>
@@ -136,7 +136,7 @@ export default function Overview() {
                       <Link href={`/entity/${r.id}`} className="font-semibold text-accent hover:underline">
                         {r.ticker}
                       </Link>
-                      <span className="ml-1.5 hidden max-w-[16ch] truncate align-bottom text-[11px] text-muted-foreground 2xl:inline-block" title={r.name}>{f.shortName(r.name)}</span>
+                      <span className="ml-1.5 hidden max-w-[16ch] truncate align-bottom text-xs text-muted-foreground 2xl:inline-block" title={r.name}>{f.shortName(r.name)}</span>
                     </td>
                     <td className={tdNum}>{f.sol(r.disclosed?.sol)}</td>
                     <td className={`${tdNum} ${vs === null ? "" : vs >= 0 ? "text-positive" : "text-negative"}`}>{f.pct(vs, { signed: true, decimals: 0 })}</td>
@@ -154,22 +154,22 @@ export default function Overview() {
       </div>
 
       <div className="grid gap-3 lg:grid-cols-2">
-        <Panel code="FILE" title="Latest filings" meta={<CgCredit />} i={3}>
+        <Panel title="Latest filings" meta={<CgCredit />} i={3}>
           <ul>
             {buys.map((b, i) => (
-              <li key={`${b.id}-${b.day}-${i}`} className="flex items-baseline justify-between gap-3 border-t border-border px-3 py-1.5 text-[12px] first:border-t-0 hover:bg-muted/60">
+              <li key={`${b.id}-${b.day}-${i}`} className="flex items-baseline justify-between gap-3 border-t border-border px-3 py-1.5 text-xs first:border-t-0 hover:bg-muted/60">
                 <span className="min-w-0 truncate">
                   <span className="text-muted-foreground tabular-nums">{b.day.slice(5)}</span>{" "}
                   <Logo src={logoOf({ id: b.id, name: b.name, kind: "treasury_company" })} name={b.name} size={14} className="mx-1 -mt-0.5" />
                   <Link href={`/entity/${b.id}`} className="font-semibold text-accent hover:underline">
                     {b.ticker}
                   </Link>{" "}
-                  <span className="text-[11px] text-muted-foreground">{f.shortName(b.name)}</span>
+                  <span className="text-xs text-muted-foreground">{f.shortName(b.name)}</span>
                 </span>
                 <span className="flex items-baseline gap-3">
                   <SolChange n={b.holding_net_change} />
                   {b.source_url ? (
-                    <ExtLink href={b.source_url} className="text-[10px]">
+                    <ExtLink href={b.source_url} className="text-xs">
                       SRC
                     </ExtLink>
                   ) : null}
@@ -178,7 +178,7 @@ export default function Overview() {
             ))}
           </ul>
         </Panel>
-        <Panel code="GOV" title="Governments" meta={<Link href="/treasuries#chains-governments" className="hover:text-foreground">Seized coins in custody &rarr;</Link>} i={4}>
+        <Panel title="Governments" meta={<Link href="/treasuries#chains-governments" className="hover:text-foreground">Seized coins in custody &rarr;</Link>} i={4}>
           <GovernmentList list={map.list} />
         </Panel>
       </div>

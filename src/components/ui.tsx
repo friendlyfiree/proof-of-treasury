@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { NOT_YET, Stamp } from "@/components/stamp";
 import * as f from "@/lib/format";
 
 /** Numbers always render in tabular monospace; the title carries the raw value. */
@@ -27,13 +28,12 @@ export function Change({ r }: { r: number | null | undefined }) {
   );
 }
 
-/** Signed change in SOL: +1,250.00 or -300.50, "--" when unknown. */
+/** Signed change in SOL: +1,250 or −300, "--" when unknown. */
 export function SolChange({ n }: { n: number | null | undefined }) {
   const tone = n === null || n === undefined || n === 0 ? "" : n > 0 ? "text-positive" : "text-negative";
-  const text = f.sol(n, "detailed");
   return (
     <Num value={n} className={tone}>
-      {n !== null && n !== undefined && n > 0 ? `+${text}` : text}
+      {f.signed(n, (x) => f.solInt(x))}
     </Num>
   );
 }
@@ -45,45 +45,29 @@ export function coverageLevel(c: number | null): CoverageLevel {
   return c >= 0.98 ? "verified" : "partial";
 }
 
-const LEVEL = {
-  verified: { label: "Verified on-chain", short: "Verified", cls: "border-verified/40 bg-verified-bg text-verified" },
-  partial: { label: "Partly verified", short: "Partly verified", cls: "border-partial/40 bg-partial-bg text-partial" },
-  none: { label: "Not yet verified on-chain", short: "Not yet verified", cls: "border-border-strong bg-none-bg text-none" },
-} as const;
-
-/** short: for a Status column, where the header already says what is verified */
-export function CoverageBadge({ coverage, short = false }: { coverage: number | null; short?: boolean }) {
-  const l = LEVEL[coverageLevel(coverage)];
-  return <span className={`inline-flex items-center border px-1.5 py-px text-[10px] font-medium uppercase tracking-wider whitespace-nowrap ${l.cls}`} title={l.label}>{short ? l.short : l.label}</span>;
+/** Status of a holder: the stamp when on-chain balances back the figure, plain words otherwise. */
+export function CoverageBadge({ coverage, size = "sm" }: { coverage: number | null; short?: boolean; size?: "sm" | "md" }) {
+  if (coverage === null) return <span className="text-xs text-dim">{NOT_YET}</span>;
+  return <Stamp kind={coverage > 1.02 ? "above" : coverage >= 0.98 ? "verified" : "partial"} size={size} />;
 }
 
 export function CoverageBar({ coverage }: { coverage: number | null }) {
-  if (coverage === null) return <span className="text-muted-foreground">--</span>;
+  if (coverage === null) return <span className="text-dim">--</span>;
   const level = coverageLevel(coverage);
   const width = Math.min(coverage, 1) * 100;
   return (
     <span className="inline-flex items-center gap-2">
-      <span className="h-1 w-14 overflow-hidden bg-muted" aria-hidden="true">
-        <span className={`block h-full ${level === "verified" ? "bg-verified" : "bg-partial"}`} style={{ width: `${width}%` }} />
+      <span className="h-1 w-12 overflow-hidden bg-muted" aria-hidden="true">
+        <span className={`block h-full origin-left ${level === "verified" ? "bg-verified" : "bg-partial"}`} style={{ transform: `scaleX(${width / 100})` }} />
       </span>
-      <Num value={coverage}>{f.pct(coverage)}</Num>
+      <Num value={coverage} className="w-[7ch] text-right">{f.pct(coverage)}</Num>
     </span>
-  );
-}
-
-export function Stat({ label, value, note }: { label: string; value: ReactNode; note?: ReactNode }) {
-  return (
-    <div className="border border-border bg-card p-4">
-      <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
-      <p className="mt-1.5 text-2xl font-medium tracking-tight tabular-nums">{value}</p>
-      {note ? <p className="mt-1 text-xs text-muted-foreground">{note}</p> : null}
-    </div>
   );
 }
 
 export function ExtLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={`text-link underline-offset-2 hover:underline ${className}`}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`underline decoration-border-strong underline-offset-4 transition-colors duration-[var(--dur-ui)] hover:text-accent hover:decoration-accent ${className}`}>
       {children}
     </a>
   );

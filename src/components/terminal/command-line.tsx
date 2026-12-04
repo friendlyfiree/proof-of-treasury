@@ -86,8 +86,8 @@ export function CommandLine({ entries }: { entries: Entry[] }) {
 
   return (
     <div className="relative w-full max-w-xl">
-      <label className="flex h-8 items-center border border-border-strong bg-[#050607] focus-within:border-accent">
-        <span className="px-2 text-[11px] font-semibold text-accent" aria-hidden="true">
+      <label className="flex h-8 items-center border border-border-strong bg-card transition-colors duration-[var(--dur-ui)] focus-within:border-accent">
+        <span className="pl-2.5 pr-1.5 font-mono text-xs text-accent" aria-hidden="true">
           &gt;
         </span>
         <input
@@ -115,27 +115,19 @@ export function CommandLine({ entries }: { entries: Entry[] }) {
               input.current?.blur();
             }
           }}
-          placeholder="TICKER OR COMMAND, e.g. VERIFY ASOL <GO>"
+          placeholder="ASOL, VERIFY ASOL, FLOW"
           aria-label="Ticker or command"
           role="combobox"
           aria-expanded={open && results.length > 0}
           aria-controls="cmd-results"
           autoComplete="off"
           spellCheck={false}
-          className="h-full min-w-0 flex-1 bg-transparent text-[12px] uppercase tracking-wide text-foreground placeholder:text-dim focus:outline-none"
+          className="h-full min-w-0 flex-1 bg-transparent font-mono text-xs text-foreground placeholder:text-dim focus:outline-none"
         />
-        <kbd className="mr-1.5 hidden border border-border-strong px-1.5 text-[10px] text-muted-foreground sm:block">/</kbd>
-        <button
-          type="button"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={() => go(results[sel])}
-          className="flex h-full items-center bg-accent px-3 text-[11px] font-semibold tracking-wider text-accent-foreground hover:brightness-110"
-        >
-          GO
-        </button>
+        <kbd className="mr-2 hidden border border-border-strong px-1.5 text-xs text-muted-foreground sm:block" title="Press / to search">/</kbd>
       </label>
       {open && results.length > 0 ? (
-        <ul id="cmd-results" role="listbox" className="absolute inset-x-0 top-9 z-50 border border-border-strong bg-[#0a0c0f] shadow-2xl shadow-black/60">
+        <ul id="cmd-results" role="listbox" className="absolute inset-x-0 top-9 z-50 border border-border-strong bg-card shadow-2xl shadow-black/60">
           {results.map((e, i) => (
             <li key={e.key} role="option" aria-selected={i === sel}>
               <button
@@ -143,11 +135,11 @@ export function CommandLine({ entries }: { entries: Entry[] }) {
                 onMouseDown={(ev) => ev.preventDefault()}
                 onMouseEnter={() => setSel(i)}
                 onClick={() => go(e)}
-                className={`flex w-full items-center gap-3 px-3 py-1.5 text-left text-[12px] ${i === sel ? "bg-accent-soft" : ""}`}
+                className={`flex w-full items-center gap-3 px-3 py-1.5 text-left text-xs ${i === sel ? "bg-accent-soft" : ""}`}
               >
-                <span className="w-24 shrink-0 truncate font-semibold text-accent">{e.label}</span>
+                <span className="w-24 shrink-0 truncate font-mono font-semibold text-accent">{e.label}</span>
                 <span className="min-w-0 flex-1 truncate text-foreground">{e.name}</span>
-                <span className="text-[10px] tracking-wider text-muted-foreground">{e.tag}</span>
+                <span className="text-xs text-muted-foreground">{e.tag}</span>
               </button>
             </li>
           ))}

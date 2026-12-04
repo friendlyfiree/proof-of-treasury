@@ -60,16 +60,16 @@ export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time
                     aria-hidden="true"
                   />
                 ) : null}
-                <span className={`relative min-w-0 items-center gap-1.5 leading-none font-semibold ${tn.text} ${fit(t) === 3 ? "text-[13px] sm:text-[15px]" : fit(t) === 2 ? "text-[11px] sm:text-[12px]" : "text-[10px]"} ${show(t, 1, "flex")}`}>
+                <span className={`relative min-w-0 items-center gap-1.5 leading-none font-semibold ${tn.text} ${fit(t) === 3 ? "text-sm sm:text-base" : fit(t) === 2 ? "text-xs sm:text-xs" : "text-xs"} ${show(t, 1, "flex")}`}>
                   <span className={show(t, 2)}>
                     <Logo src={t.logo} name={t.name} size={fit(t) === 3 ? 18 : 14} />
                   </span>
                   <span className="truncate">{t.label}</span>
                 </span>
-                <span className={`relative mt-1 truncate font-sans text-[11px] text-muted-foreground ${show(t, 3)}`}>{t.name}</span>
-                <span className={`relative mt-auto items-baseline justify-between gap-2 text-[11px] tabular-nums ${show(t, 2, "flex")}`}>
+                <span className={`relative mt-1 truncate font-sans text-xs text-muted-foreground ${show(t, 3)}`}>{t.name}</span>
+                <span className={`relative mt-auto items-baseline justify-between gap-2 text-xs tabular-nums ${show(t, 2, "flex")}`}>
                   <span className="truncate">{f.usd(t.usd)}</span>
-                  <span className={`truncate text-[10px] text-dim ${show(t, 3)}`}>{cov ?? coins}</span>
+                  <span className={`truncate text-xs text-dim ${show(t, 3)}`}>{cov ?? coins}</span>
                 </span>
                 <span className="pm-dot live-dot absolute top-1.5 right-1.5 hidden size-1.5" aria-hidden="true" />
               </span>
@@ -78,13 +78,13 @@ export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time
         })}
         {map.rest ? (
           <div role="listitem" style={box(map.rest, map.tiles.length)} className="pm-tile absolute p-[2px]" title={`${map.rest.count} smaller holders, ${f.usd(map.rest.usd)} on-chain`}>
-            <span className="flex h-full w-full items-center justify-center border border-border bg-background/60 text-center text-[10px] leading-tight text-dim">
+            <span className="flex h-full w-full items-center justify-center border border-border bg-background/60 text-center text-xs leading-tight text-dim">
               <span className={show(map.rest, 1)}>+{map.rest.count}</span>
             </span>
           </div>
         ) : null}
       </div>
-      <figcaption className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] tracking-wider text-muted-foreground uppercase">
+      <figcaption className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
         {(["verified", "partial", "above", "none", "government"] as const).map((k) => (
           <span key={k} className="flex items-center gap-1.5">
             <span className={`size-2.5 border ${TONE[k].box} ${TONE[k].swatch}`} aria-hidden="true" />
@@ -95,7 +95,7 @@ export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time
           <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
           Moved coins in the last 24 h
         </span>
-        <span className="w-full font-sans text-[11px] tracking-normal text-dim normal-case">
+        <span className="w-full font-sans text-xs tracking-normal text-dim normal-case">
           Each tile is a holder, sized by the value found at the addresses we attributed to it, on every chain we read, and filled up to the share of its disclosed holdings found there. Prices: <CgCredit />.
         </span>
       </figcaption>

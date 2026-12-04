@@ -182,7 +182,7 @@ export function FlowReplay({ funds, events, from, to, loopMs, playing }: { funds
           ctx.font = `11px ${font}`;
           ctx.textAlign = "left";
           ctx.fillStyle = n > 0 ? C.IN : C.OUT;
-          ctx.fillText(`${n > 0 ? "+" : "-"}${f.sol(Math.abs(n))}`, mid + 42, y + 4);
+          ctx.fillText(`${n > 0 ? "+" : "2212"}${f.sol(Math.abs(n))}`, mid + 42, y + 4);
         }
       }
 

@@ -22,9 +22,9 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
     return () => ctl.abort();
   }, [id]);
 
-  if (data === null) return <p className="px-3 py-3 text-[11px] text-dim">Loading purchases...</p>;
+  if (data === null) return <p className="px-3 py-3 text-xs text-dim">Loading purchases...</p>;
   const rows = data === "none" ? [] : data.rows.filter((r) => r[1] === coin);
-  if (data === "none" || !rows.length) return <p className="px-3 py-3 font-sans text-[12px] text-muted-foreground">CoinGecko lists no {coinLabel(coin)} purchases for this company.</p>;
+  if (data === "none" || !rows.length) return <p className="px-3 py-3 font-sans text-xs text-muted-foreground">CoinGecko lists no {coinLabel(coin)} purchases for this company.</p>;
 
   const prices = data.prices[coin] ?? [];
   const buys = rows.filter((r) => r[3] > 0);
@@ -62,8 +62,8 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
 
   return (
     <div className={heading ? "border-t border-border" : ""}>
-      {heading && <p className="px-3 pt-2 text-[10px] tracking-[0.14em] text-muted-foreground">EVERY {coinLabel(coin)} PURCHASE</p>}
-      <p className="px-3 pt-1 font-sans text-[12px]">
+      {heading && <p className="px-3 pt-2 text-xs text-muted-foreground">EVERY {coinLabel(coin)} PURCHASE</p>}
+      <p className="px-3 pt-1 font-sans text-xs">
         {buys.length} buy{buys.length === 1 ? "" : "s"}{sells.length ? `, ${sells.length} sell${sells.length === 1 ? "" : "s"}` : ""} since {rows[0][0].slice(0, 4)}. Average cost <span className="text-positive">{f.usd(avg, "detailed")}</span>, now{" "}
         <span className={vsAvg !== null && vsAvg < 0 ? "text-negative" : "text-foreground"}>{f.usd(livePrice, "detailed")}</span>
         {vsAvg !== null && <span className="text-muted-foreground"> ({f.pct(vsAvg, { signed: true, decimals: 0 })})</span>}.
@@ -93,7 +93,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
         )}
         {livePrice !== null && <circle cx={xs(t1)} cy={ys(livePrice)} r={2.5} className="fill-foreground" />}
       </svg>
-      <p className="flex flex-wrap gap-x-3 px-3 pb-1 text-[10px] text-muted-foreground">
+      <p className="flex flex-wrap gap-x-3 px-3 pb-1 text-xs text-muted-foreground">
         <span>
           <span className="text-accent">&#9679;</span> buy
         </span>
@@ -107,13 +107,13 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
         </span>
         <span>── {coinLabel(coin)} price</span>
       </p>
-      <table className="w-full text-[11px]">
+      <table className="w-full text-xs">
         <tbody>
           {recent.map((r, i) => (
             <tr key={i} className="border-t border-border">
               <td className="px-3 py-1 text-muted-foreground tabular-nums">{r[0]}</td>
               <td className={`px-2 py-1 text-right tabular-nums ${r[3] > 0 ? "text-positive" : "text-negative"}`}>
-                {r[3] > 0 ? "+" : "-"}
+                {r[3] > 0 ? "+" : "2212"}
                 {Math.abs(r[3]).toLocaleString("en-US", { maximumFractionDigits: 2 })}
               </td>
               <td className="px-2 py-1 text-right tabular-nums">
@@ -131,7 +131,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
           ))}
         </tbody>
       </table>
-      <p className="border-t border-border px-3 py-1.5 text-[10px] text-dim">
+      <p className="border-t border-border px-3 py-1.5 text-xs text-dim">
         {estimated ? "* valued at that day's price where CoinGecko gives no USD value. " : ""}
         {fixed ? "† CoinGecko's USD value implies a price over 2x off that day's market, so the day's price is used. " : ""}
         <CgCredit />

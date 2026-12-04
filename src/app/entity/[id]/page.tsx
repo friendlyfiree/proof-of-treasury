@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: r ? `${r.name}${r.ticker ? ` (${r.ticker})` : ""}` : "Not found" };
 }
 
-const th = "h-7 px-3 text-left text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
+const th = "h-7 px-3 text-left text-xs font-medium text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
 const td = "px-3 py-1.5 whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
@@ -107,7 +107,7 @@ export default async function EntityPage({ params }: Props) {
         ]
       : [
           { l: "Staked", v: f.pct(r.staked_share), note: "of on-chain SOL" },
-          { l: "Net flow, 30d", v: <span className={net30 === null || net30 === 0 ? "" : net30 > 0 ? "text-positive" : "text-negative"}>{net30 === null ? "--" : `${net30 > 0 ? "+" : net30 < 0 ? "-" : ""}${f.sol(Math.abs(net30))}`}</span>, note: t30 ? `${t30.count} transactions` : "no data" },
+          { l: "Net flow, 30d", v: <span className={net30 === null || net30 === 0 ? "" : net30 > 0 ? "text-positive" : "text-negative"}>{f.signed(net30, (x) => f.sol(x))}</span>, note: t30 ? `${t30.count} transactions` : "no data" },
         ]),
   ];
 
@@ -115,23 +115,23 @@ export default async function EntityPage({ params }: Props) {
     <div className="space-y-3">
       <header className="border border-border bg-card">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-4 py-3">
-          <Link href={r.kind === "etf" ? "/etfs" : "/treasuries#trsy"} className="text-[11px] tracking-wider text-muted-foreground hover:text-accent">
+          <Link href={r.kind === "etf" ? "/etfs" : "/treasuries#trsy"} className="text-xs text-muted-foreground hover:text-accent">
             &larr; {r.kind === "etf" ? "ETFs" : "TREASURIES"}
           </Link>
           <Logo src={rowLogo(r)} name={r.name} size={28} />
           {r.ticker && <span className="text-[22px] font-semibold tracking-tight text-accent">{r.ticker}</span>}
           <h1 className="font-sans text-[20px] font-medium tracking-tight">{r.name}</h1>
           <CoverageBadge coverage={r.coverage} />
-          <span className="border border-border-strong px-1.5 text-[10px] tracking-wider text-muted-foreground">{r.kind === "etf" ? "ETF / ETP" : "TREASURY CO."}</span>
-          <span className="text-[11px] text-muted-foreground">{[r.issuer, r.country].filter(Boolean).join(", ")}</span>
+          <span className="border border-border-strong px-1.5 text-xs text-muted-foreground">{r.kind === "etf" ? "ETF / ETP" : "TREASURY CO."}</span>
+          <span className="text-xs text-muted-foreground">{[r.issuer, r.country].filter(Boolean).join(", ")}</span>
           <span className="ml-auto flex items-center gap-3">
             {r.kind === "company" && (
-              <Link href={`/treasuries?sel=${r.id}`} className="text-[11px] tracking-wider text-accent hover:underline">
+              <Link href={`/treasuries?sel=${r.id}`} className="text-xs text-accent hover:underline">
                 STRESS TEST &rarr;
               </Link>
             )}
             {oc ? (
-              <Link href={`/receipt/${r.id}`} className="flex h-7 items-center bg-accent px-2.5 text-[11px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
+              <Link href={`/receipt/${r.id}`} className="flex h-7 items-center bg-accent px-2.5 text-xs font-semibold text-accent-foreground hover:brightness-110">
               PRINT PROOF RECEIPT
             </Link>
             ) : null}
@@ -140,14 +140,14 @@ export default async function EntityPage({ params }: Props) {
         <dl className="grid grid-cols-2 divide-border sm:grid-cols-5 sm:divide-x">
           {kpis.map((k) => (
             <div key={k.l} className="min-w-0 px-4 py-2.5">
-              <dt className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
+              <dt className="text-xs text-muted-foreground">{k.l}</dt>
               <dd className="mt-1 text-[20px] tabular-nums">{k.v}</dd>
-              <dd className="text-[11px] text-dim">{k.note}</dd>
+              <dd className="text-xs text-dim">{k.note}</dd>
             </div>
           ))}
         </dl>
         {gap !== null && gap > 0 ? (
-          <p className="border-t border-border bg-partial-bg px-4 py-2 font-sans text-[12px]">
+          <p className="border-t border-border bg-partial-bg px-4 py-2 font-sans text-xs">
             About {f.sol(gap)} SOL of the disclosed figure is not yet verified on-chain. Usually some custody wallets are not attributed yet; it is not a finding about the{" "}
             {r.kind === "etf" ? "fund" : "company"}.
           </p>
@@ -157,11 +157,11 @@ export default async function EntityPage({ params }: Props) {
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div className="space-y-3 xl:col-span-8">
           {other ? (
-            <Panel code="XCH" title="On other chains" meta={`${f.usd(other.usd)} at ${other.addresses} more addresses`} i={0}>
+            <Panel title="On other chains" meta={`${f.usd(other.usd)} at ${other.addresses} more addresses`} i={0}>
               <CoinTable h={other} />
             </Panel>
           ) : null}
-          <Panel code="HOLD" title="Disclosed vs on-chain" meta={c ? <CgCredit /> : "Issuer figure and attributed wallets, daily"} i={0}>
+          <Panel title="Disclosed vs on-chain" meta={c ? <CgCredit /> : "Issuer figure and attributed wallets, daily"} i={0}>
             {c ? (
               <HoldingChart points={c.holding_chart.holdings} onchain={chainSeries} label="Disclosed: company filings. On-chain: attributed wallets, daily." />
             ) : rebuilt.length > 2 ? (
@@ -178,12 +178,12 @@ export default async function EntityPage({ params }: Props) {
           </Panel>
 
           {r.kind === "company" && c ? (
-            <Panel code="BUYS" title="Every SOL purchase" meta={`${c.transactions.length} filings`} i={1}>
+            <Panel title="Every SOL purchase" meta={`${c.transactions.length} filings`} i={1}>
               <PurchaseHistory id={r.id} coin="solana" livePrice={price?.usd ?? null} heading={false} />
               <details className="border-t border-border">
-                <summary className="cursor-pointer px-3 py-2 text-[11px] tracking-wider text-muted-foreground hover:text-foreground">ALL {c.transactions.length} FILINGS</summary>
+                <summary className="cursor-pointer px-3 py-2 text-xs text-muted-foreground hover:text-foreground">ALL {c.transactions.length} FILINGS</summary>
                 <div className="max-h-[360px] overflow-auto">
-                  <table className="w-full text-[12px]">
+                  <table className="w-full text-xs">
                     <thead className="sticky top-0 bg-panel-head">
                       <tr>
                         <th className={th}>Date</th>
@@ -216,9 +216,9 @@ export default async function EntityPage({ params }: Props) {
           ) : null}
 
           {tx.length || r.kind === "etf" ? (
-            <Panel code="FLOW" title="Transactions on Solana" meta={<Link href="/flows" className="hover:text-foreground">All funds &rarr;</Link>} i={2}>
+            <Panel title="Transactions on Solana" meta={<Link href="/flows" className="hover:text-foreground">All funds &rarr;</Link>} i={2}>
               {t30 && (
-                <div className="grid grid-cols-4 divide-x divide-border border-b border-border text-[12px]">
+                <div className="grid grid-cols-4 divide-x divide-border border-b border-border text-xs">
                   {[
                     { l: "In, 30d", v: f.sol(t30.in), cls: "text-positive" },
                     { l: "Out, 30d", v: f.sol(t30.out), cls: "text-negative" },
@@ -226,8 +226,8 @@ export default async function EntityPage({ params }: Props) {
                     { l: "Unstaked", v: f.sol(t30.unstaked), cls: "" },
                   ].map((k) => (
                     <div key={k.l} className="px-3 py-2">
-                      <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{k.l}</p>
-                      <p className={`mt-0.5 text-[15px] tabular-nums ${k.cls}`}>{k.v}</p>
+                      <p className="text-xs text-muted-foreground">{k.l}</p>
+                      <p className={`mt-0.5 text-base tabular-nums ${k.cls}`}>{k.v}</p>
                     </div>
                   ))}
                 </div>
@@ -236,9 +236,9 @@ export default async function EntityPage({ params }: Props) {
                 <ul className="max-h-[300px] overflow-auto">
                   {tx.slice(0, 30).map((e) => (
                     <li key={`${e.sig}-${e.k}`} className="border-t border-border first:border-t-0 hover:bg-muted/60">
-                      <a href={`https://solscan.io/tx/${e.sig}`} target="_blank" rel="noopener noreferrer" className="flex items-baseline gap-3 px-3 py-1.5 text-[12px]">
-                        <span className="w-14 shrink-0 text-[11px] text-dim tabular-nums">{ago(e.t, now)}</span>
-                        <span className={`w-[62px] shrink-0 text-[10px] font-semibold tracking-wider ${e.k === "IN" ? "text-positive" : e.k === "OUT" ? "text-negative" : e.k === "STAKE" ? "text-accent" : "text-muted-foreground"}`}>{e.k}</span>
+                      <a href={`https://solscan.io/tx/${e.sig}`} target="_blank" rel="noopener noreferrer" className="flex items-baseline gap-3 px-3 py-1.5 text-xs">
+                        <span className="w-14 shrink-0 text-xs text-dim tabular-nums">{ago(e.t, now)}</span>
+                        <span className={`w-[62px] shrink-0 text-xs font-semibold ${e.k === "IN" ? "text-positive" : e.k === "OUT" ? "text-negative" : e.k === "STAKE" ? "text-accent" : "text-muted-foreground"}`}>{e.k}</span>
                         <span className="tabular-nums">{f.sol(e.s, "detailed")} SOL</span>
                         <span className="ml-auto truncate text-muted-foreground">{e.c ?? ""}</span>
                       </a>
@@ -248,14 +248,14 @@ export default async function EntityPage({ params }: Props) {
               ) : (
                 <p className="px-3 py-3 text-muted-foreground">No transactions of 1 SOL or more in the last 32 days.</p>
               )}
-              <p className="border-t border-border px-3 py-1.5 font-sans text-[11px] text-dim">OUT means SOL left the wallets attributed to this fund: a redemption, or a move to a wallet not yet attributed.</p>
+              <p className="border-t border-border px-3 py-1.5 font-sans text-xs text-dim">OUT means SOL left the wallets attributed to this fund: a redemption, or a move to a wallet not yet attributed.</p>
             </Panel>
           ) : null}
 
           {fl.length >= 3 ? (
-            <Panel code="SNAP" title="Daily snapshots" meta="Change from one recorded day to the next" i={3}>
+            <Panel title="Daily snapshots" meta="Change from one recorded day to the next" i={3}>
               <div className="max-h-[320px] overflow-auto">
-                <table className="w-full text-[12px]">
+                <table className="w-full text-xs">
                   <thead className="sticky top-0 bg-panel-head">
                     <tr>
                       <th className={th}>Day</th>
@@ -288,12 +288,12 @@ export default async function EntityPage({ params }: Props) {
 
         <div className="space-y-3 xl:col-span-4">
           {sim ? (
-            <Panel code="RISK" title="Risk score" meta={<Link href={`/treasuries?sel=${r.id}`} className="hover:text-foreground">Stress test &rarr;</Link>} i={1}>
+            <Panel title="Risk score" meta={<Link href={`/treasuries?sel=${r.id}`} className="hover:text-foreground">Stress test &rarr;</Link>} i={1}>
               <div className="flex items-baseline gap-3 px-4 pt-3">
                 <span className={`text-[34px] leading-none tabular-nums ${sim.risk === null ? "text-dim" : sim.risk >= 67 ? "text-negative" : sim.risk >= 34 ? "text-accent" : "text-positive"}`}>{sim.risk ?? "--"}</span>
                 <span className="text-muted-foreground">{riskLevel(sim.risk) ?? ""}</span>
               </div>
-              <dl className="grid grid-cols-2 gap-px px-4 py-3 text-[12px]">
+              <dl className="grid grid-cols-2 gap-px px-4 py-3 text-xs">
                 <dt className="text-muted-foreground">From cost</dt>
                 <dd className="text-right tabular-nums">{sim.riskParts.cost === null ? "--" : Math.round(sim.riskParts.cost * 100)}</dd>
                 <dt className="text-muted-foreground">From valuation</dt>
@@ -301,12 +301,12 @@ export default async function EntityPage({ params }: Props) {
                 <dt className="text-muted-foreground">mNAV</dt>
                 <dd className="text-right tabular-nums">{f.ratio(sim.mnav)}</dd>
               </dl>
-              <p className="border-t border-border px-4 py-2 font-sans text-[11px] text-dim">{RISK_NOTE}</p>
+              <p className="border-t border-border px-4 py-2 font-sans text-xs text-dim">{RISK_NOTE}</p>
             </Panel>
           ) : null}
 
           {oc ? (
-            <Panel code="CHAIN" title="On Solana" meta={`slot ${oc.slot.toLocaleString("en-US")}`} i={2}>
+            <Panel title="On Solana" meta={`slot ${oc.slot.toLocaleString("en-US")}`} i={2}>
               {[
                 { l: "Stake accounts", v: oc.stake_sol, note: `${oc.stake_account_count} accounts` },
                 { l: "Wallets", v: oc.wallet_sol, note: `${oc.wallets.filter((w) => w.kind === "wallet").length} wallets` },
@@ -314,33 +314,33 @@ export default async function EntityPage({ params }: Props) {
               ].map((x) => (
                 <div key={x.l} className="flex items-baseline gap-3 border-t border-border px-4 py-2 first:border-t-0">
                   <span className="min-w-0 flex-1">
-                    {x.l} <span className="text-[11px] text-dim">{x.note}</span>
+                    {x.l} <span className="text-xs text-dim">{x.note}</span>
                   </span>
                   <span className="tabular-nums">{f.sol(x.v)}</span>
-                  <span className="w-12 text-right text-[11px] text-muted-foreground tabular-nums">{oc.total_sol ? f.pct(x.v / oc.total_sol, { decimals: 0 }) : ""}</span>
+                  <span className="w-12 text-right text-xs text-muted-foreground tabular-nums">{oc.total_sol ? f.pct(x.v / oc.total_sol, { decimals: 0 }) : ""}</span>
                 </div>
               ))}
-              <div className="border-t border-border px-4 py-2 text-[12px]">
+              <div className="border-t border-border px-4 py-2 text-xs">
                 Staked <span className="text-accent tabular-nums">{f.pct(oc.staked_share)}</span>
                 <span className="text-dim"> of on-chain SOL is in active stake</span>
               </div>
             </Panel>
           ) : (
-            <Panel code="CHAIN" title="On Solana" i={2}>
-              <p className="px-4 py-3 font-sans text-[12px] text-muted-foreground">
+            <Panel title="On Solana" i={2}>
+              <p className="px-4 py-3 font-sans text-xs text-muted-foreground">
                 No wallets are attributed to this {r.kind === "etf" ? "fund" : "company"} yet, so its holdings are not yet verified on-chain.
               </p>
             </Panel>
           )}
 
           {oc?.validators.length ? (
-            <Panel code="VAL" title="Validators" meta={`${oc.validators.length} validators`} i={3}>
+            <Panel title="Validators" meta={`${oc.validators.length} validators`} i={3}>
               <ul>
                 {oc.validators.slice(0, 10).map((v) => {
                   const share = v.delegated_sol / (oc.active_stake_sol || 1);
                   return (
                     <li key={v.voter} className="border-t border-border px-4 py-1.5 first:border-t-0">
-                      <div className="flex items-baseline gap-2 text-[12px]">
+                      <div className="flex items-baseline gap-2 text-xs">
                         <ExtLink href={solscan(v.voter)} className="min-w-0 flex-1 truncate">
                           {names[v.voter] ?? f.shortAddress(v.voter)}
                         </ExtLink>
@@ -358,23 +358,23 @@ export default async function EntityPage({ params }: Props) {
           ) : null}
 
           {oc ? (
-            <Panel code="ADDR" title="Attributed addresses" meta={`${oc.wallets.length} addresses, ${oc.stake_accounts.length} stake accounts`} i={4}>
+            <Panel title="Attributed addresses" meta={`${oc.wallets.length} addresses, ${oc.stake_accounts.length} stake accounts`} i={4}>
               <details>
-                <summary className="cursor-pointer px-4 py-2 text-[11px] tracking-wider text-muted-foreground hover:text-foreground">ADDRESSES AND EVIDENCE</summary>
+                <summary className="cursor-pointer px-4 py-2 text-xs text-muted-foreground hover:text-foreground">ADDRESSES AND EVIDENCE</summary>
                 <ul className="max-h-[360px] overflow-auto">
                   {oc.wallets.map((w) => {
                     const ev = evidence.get(w.address);
                     return (
-                      <li key={w.address} className="border-t border-border px-4 py-1.5 text-[12px]">
+                      <li key={w.address} className="border-t border-border px-4 py-1.5 text-xs">
                         <div className="flex items-baseline gap-2">
                           <ExtLink href={solscan(w.address)} className="font-mono">
                             {f.shortAddress(w.address)}
                           </ExtLink>
-                          <span className="text-[11px] text-dim">{KIND_LABEL[w.kind] ?? w.kind}</span>
+                          <span className="text-xs text-dim">{KIND_LABEL[w.kind] ?? w.kind}</span>
                           <span className="ml-auto tabular-nums">{f.sol(w.sol)}</span>
                         </div>
                         {ev ? (
-                          <p className="text-[11px] text-muted-foreground">
+                          <p className="text-xs text-muted-foreground">
                             {ev.label_status === "manual_verified" ? "Analyst verified" : "Found by heuristic"}, {f.pct(ev.confidence, { decimals: 0 })}
                             {ev.evidence.slice(0, 2).map((e, i) => (
                               <span key={i}>
@@ -391,14 +391,14 @@ export default async function EntityPage({ params }: Props) {
               </details>
               {oc.stake_accounts.length ? (
                 <details className="border-t border-border">
-                  <summary className="cursor-pointer px-4 py-2 text-[11px] tracking-wider text-muted-foreground hover:text-foreground">STAKE ACCOUNTS</summary>
+                  <summary className="cursor-pointer px-4 py-2 text-xs text-muted-foreground hover:text-foreground">STAKE ACCOUNTS</summary>
                   <ul className="max-h-[360px] overflow-auto">
                     {oc.stake_accounts.map((s) => (
-                      <li key={s.address} className="flex items-baseline gap-2 border-t border-border px-4 py-1.5 text-[12px]">
+                      <li key={s.address} className="flex items-baseline gap-2 border-t border-border px-4 py-1.5 text-xs">
                         <ExtLink href={solscan(s.address)} className="font-mono">
                           {f.shortAddress(s.address)}
                         </ExtLink>
-                        <span className="min-w-0 truncate text-[11px] text-dim">{s.voter ? (names[s.voter] ?? f.shortAddress(s.voter)) : s.status}</span>
+                        <span className="min-w-0 truncate text-xs text-dim">{s.voter ? (names[s.voter] ?? f.shortAddress(s.voter)) : s.status}</span>
                         <span className="ml-auto tabular-nums">{f.sol(s.sol)}</span>
                       </li>
                     ))}

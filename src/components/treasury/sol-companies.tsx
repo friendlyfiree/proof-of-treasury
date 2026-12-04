@@ -16,7 +16,7 @@ import { type Row, latestPurchases, rows, solPrice } from "@/lib/data";
 import * as f from "@/lib/format";
 
 const th =
-  "h-7 px-3 text-left text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
+  "h-7 px-3 text-left text-xs font-medium text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
 const td = "px-3 py-1.5 align-middle whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
@@ -67,7 +67,7 @@ export function SolCompanies() {
     <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
       <Panel
         id="trsy"
-        code="TRSY"
+       
         title="SOL treasury companies on Solana"
         meta={
           <>
@@ -78,7 +78,7 @@ export function SolCompanies() {
         i={2}
       >
         <div className="overflow-x-auto">
-          <table className="w-full text-[12px]">
+          <table className="w-full text-xs">
             <thead>
               <tr>
                 <th className={th}>Company</th>
@@ -133,14 +133,14 @@ export function SolCompanies() {
             </tbody>
           </table>
         </div>
-        <p className="border-t border-border px-3 py-2 font-sans text-[11px] text-dim">
+        <p className="border-t border-border px-3 py-2 font-sans text-xs text-dim">
           e = estimated: CoinGecko reports no cost basis, so each purchase is
           valued at its reported price or that day&apos;s SOL price.
         </p>
       </Panel>
 
       <Panel
-        code="FILE"
+       
         title="Latest treasury filings"
         meta={<CgCredit />}
         className="xl:col-span-4"
@@ -152,7 +152,7 @@ export function SolCompanies() {
               key={`${b.id}-${b.day}-${i}`}
               className="border-t border-border px-3 py-2 first:border-t-0 hover:bg-muted/60"
             >
-              <div className="flex items-baseline justify-between gap-3 text-[12px]">
+              <div className="flex items-baseline justify-between gap-3 text-xs">
                 <Link
                   href={`/entity/${b.id}`}
                   className="min-w-0 truncate hover:underline"
@@ -164,7 +164,7 @@ export function SolCompanies() {
                 </Link>
                 <SolChange n={b.holding_net_change} />
               </div>
-              <div className="mt-0.5 flex items-baseline justify-between gap-3 text-[11px] text-muted-foreground">
+              <div className="mt-0.5 flex items-baseline justify-between gap-3 text-xs text-muted-foreground">
                 <span className="tabular-nums">
                   {f.day(b.day).toUpperCase()}
                   {b.value_usd ? <> &middot; {f.usd(b.value_usd)}</> : null}
