@@ -1,6 +1,6 @@
 {
-  "note": "Company logos come from the website listed on each company's CoinGecko profile (Data by CoinGecko API); fund logos from the issuer's site; flags from flagcdn.com.",
-  "fetched_at": "2026-12-04T09:39:25.612Z",
+  "note": "Company logos come from the website listed on each company's CoinGecko profile (Data by CoinGecko API); fund logos from the issuer's site; flags from flagcdn.com; validator logos from the icon or website each validator publishes in its on-chain validator info.",
+  "fetched_at": "2026-12-04T16:54:30.321Z",
   "logos": {
     "333d": {
       "file": "/logos/333d.png",
@@ -1091,6 +1091,66 @@
       "file": "/logos/usbc.png",
       "source": "coingecko_website",
       "from": "https://www.usbc.xyz/"
+    },
+    "validator-4AUED4uj6nSTuANzaAUnGBPJQRmhpDYDwoWJNkoUUBBW": {
+      "file": "/logos/validator-4AUED4uj6nSTuANzaAUnGBPJQRmhpDYDwoWJNkoUUBBW.png",
+      "source": "validator_info",
+      "from": "https://stake.anagram.xyz/ANAGRAM_LOGO.png"
+    },
+    "validator-4PsiLMyoUQ7QRn1FFiFCvej4hsUTFzfvJnyN4bj1tmSN": {
+      "file": "/logos/validator-4PsiLMyoUQ7QRn1FFiFCvej4hsUTFzfvJnyN4bj1tmSN.png",
+      "source": "validator_info",
+      "from": "https://stakin-data.s3.eu-west-2.amazonaws.com/logo_black.png"
+    },
+    "validator-6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9": {
+      "file": "/logos/validator-6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9.png",
+      "source": "validator_info",
+      "from": "https://static-assets.coinbase.com/email/coinbase-logo-round.png"
+    },
+    "validator-8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD": {
+      "file": "/logos/validator-8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD.png",
+      "source": "validator_info",
+      "from": "https://bitwiseinvestments.com"
+    },
+    "validator-AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H": {
+      "file": "/logos/validator-AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H.png",
+      "source": "validator_info",
+      "from": "https://static-assets.coinbase.com/email/coinbase-logo-round.png"
+    },
+    "validator-ANCVpxEySGWWLqqkVKw2xWYDE9UP4fmZWMCBr5t96jch": {
+      "file": "/logos/validator-ANCVpxEySGWWLqqkVKw2xWYDE9UP4fmZWMCBr5t96jch.png",
+      "source": "validator_info",
+      "from": "https://anchorage.com"
+    },
+    "validator-CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1": {
+      "file": "/logos/validator-CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1.png",
+      "source": "validator_info",
+      "from": "https://hosted-assets-container-pbmv.s3.ca-central-1.amazonaws.com/f.png"
+    },
+    "validator-Chorus6Kis8tFHA7AowrPMcRJk3LbApHTYpgSNXzY5KE": {
+      "file": "/logos/validator-Chorus6Kis8tFHA7AowrPMcRJk3LbApHTYpgSNXzY5KE.png",
+      "source": "validator_info",
+      "from": "https://bitwiseinvestments.com/bitwise-full-square.png"
+    },
+    "validator-GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK": {
+      "file": "/logos/validator-GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK.png",
+      "source": "validator_info",
+      "from": "https://static-assets.coinbase.com/email/coinbase-logo-round.png"
+    },
+    "validator-he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk": {
+      "file": "/logos/validator-he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk.png",
+      "source": "validator_info",
+      "from": "https://helius-docs.s3.us-east-2.amazonaws.com/orange360x360.png"
+    },
+    "validator-HMV14UAuULSwqmZhsKHzaVkYAd94iWpEeURgbUegfQLc": {
+      "file": "/logos/validator-HMV14UAuULSwqmZhsKHzaVkYAd94iWpEeURgbUegfQLc.png",
+      "source": "validator_info",
+      "from": "https://www.hellomoon.io"
+    },
+    "validator-hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT": {
+      "file": "/logos/validator-hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT.png",
+      "source": "validator_info",
+      "from": "https://www.solanacompany.co/"
     },
     "value-creation": {
       "file": "/logos/value-creation.png",

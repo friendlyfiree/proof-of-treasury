@@ -1,6 +1,6 @@
 // Names and stake of the validators our entities delegate to, from Solana itself:
 // getVoteAccounts (stake, commission, identity) and the on-chain validator info
-// published through the Config program (name, website).
+// published through the Config program (name, website, icon).
 import { existsSync, readdirSync } from "node:fs";
 import { readJson, writeJson } from "./lib/io.ts";
 import { LAMPORTS_PER_SOL, rpc } from "./lib/solana.ts";
@@ -39,6 +39,7 @@ for (const v of all) {
   validators[v.votePubkey] = {
     name: info?.name?.trim() || null,
     website: info?.website?.trim() || null,
+    icon: info?.iconUrl?.trim() || null,
     identity: v.nodePubkey,
     commission: v.commission,
     activated_stake_sol: Math.round(v.activatedStake / LAMPORTS_PER_SOL),

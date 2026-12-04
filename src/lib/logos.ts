@@ -5,12 +5,20 @@ import { join } from "node:path";
 
 let logos: Record<string, { file: string }> | null = null;
 
+function load(): Record<string, { file: string }> {
+  const p = join(process.cwd(), "data", "logos.json");
+  return existsSync(p) ? (JSON.parse(readFileSync(p, "utf8")) as { logos: Record<string, { file: string }> }).logos : {};
+}
+
+/** Icon a validator publishes in its on-chain validator info, stored by fetch-logos. */
+export function validatorLogo(vote: string): string | null {
+  logos ??= load();
+  return logos[`validator-${vote}`]?.file ?? null;
+}
+
 /** Logo of a holder: the issuer's for a fund, the company's own (from the site on its CoinGecko profile), a flag for a government. */
 export function logoOf(h: { id: string; name: string; kind?: string | null; registry_id?: string | null }): string | null {
-  if (!logos) {
-    const p = join(process.cwd(), "data", "logos.json");
-    logos = existsSync(p) ? (JSON.parse(readFileSync(p, "utf8")) as { logos: Record<string, { file: string }> }).logos : {};
-  }
+  logos ??= load();
   const gov = GOV_FLAGS[h.id] ?? (h.registry_id ? GOV_FLAGS[h.registry_id] : undefined);
   if (gov) return logos[flagKey(gov)]?.file ?? null;
   if (h.kind === "etf") {
