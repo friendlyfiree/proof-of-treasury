@@ -32,7 +32,7 @@ export default function Methodology() {
       <p className={P}>
         Wallets are attributed to a company or fund by an on-chain analyst, each with its evidence and a confidence level. For every attributed
         address, the site reads Solana mainnet through RPC: native SOL in wallets, stake accounts attributed directly, stake accounts whose withdraw
-        authority is an attributed wallet, and liquid staking tokens (valued at their CoinGecko price relative to SOL).
+        authority is an attributed wallet, and liquid staking tokens, valued at their CoinGecko price relative to SOL, or, when a token trades only in a near-empty pool (Forward Industries&apos; fwdSOL), at the SOL its stake pool holds per token, read on Solana.
       </p>
       <p className={P}>
         Coverage is the SOL found on-chain divided by the SOL reported. 98% or more is shown as verified on-chain. A lower figure means some custody wallets are not

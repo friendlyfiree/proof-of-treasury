@@ -302,7 +302,7 @@ export default async function EntityPage({ params }: Props) {
               {[
                 { l: "Stake accounts", v: oc.stake_sol, note: `${oc.stake_account_count} accounts` },
                 { l: "Wallets", v: oc.wallet_sol, note: `${oc.wallets.filter((w) => w.kind === "wallet").length} wallets` },
-                { l: "Liquid staking tokens", v: oc.lst_sol, note: "at the CoinGecko price ratio" },
+                { l: "Liquid staking tokens", v: oc.lst_sol, note: `${[...new Set((oc.lst_holdings ?? []).map((t) => t.symbol))].join(", ")}, in SOL` },
               ].filter((x) => x.v > 0).map((x) => (
                 <div key={x.l} className="flex items-baseline gap-3 border-t border-border px-4 py-2 first:border-t-0">
                   <span className="min-w-0 flex-1">
@@ -315,6 +315,12 @@ export default async function EntityPage({ params }: Props) {
               <div className="border-t border-border px-4 py-2 text-xs">
                 Staked <span className="tabular-nums">{f.pct(oc.staked_share)}</span>
                 <span className="text-dim"> of on-chain SOL is in active stake</span>
+                {oc.lst_sol > 0 && oc.total_sol ? (
+                  <>
+                    , <span className="tabular-nums">{f.pct(oc.lst_sol / oc.total_sol)}</span>
+                    <span className="text-dim"> in liquid staking tokens, staked through their pool</span>
+                  </>
+                ) : null}
               </div>
             </Panel>
           ) : (
