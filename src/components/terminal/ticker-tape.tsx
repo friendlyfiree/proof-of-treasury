@@ -3,6 +3,10 @@ import { Logo } from "@/components/logo";
 import { rows, solPrice } from "@/lib/data";
 import * as f from "@/lib/format";
 import { rowLogo } from "@/lib/logos";
+import { type LastMoveInfo, UNIT, holderKey } from "@/lib/feed";
+import { feedData } from "@/lib/feed-data";
+import { MIN_USD } from "@/lib/transfers";
+import { LastMove } from "./last-move";
 
 type Item = { key: string; href?: string; logo?: string | null; label: string; name?: string; value: string; delta?: { text: string; up: boolean } | null };
 
@@ -68,17 +72,32 @@ function Row({ list, hidden }: { list: Item[]; hidden?: boolean }) {
   );
 }
 
-/** Scrolling tape of real figures. The list is rendered twice so the loop has no seam. */
+/** The newest move in the daily files, and the names the ticker needs to show a newer one. */
+function lastMove(): { initial: LastMoveInfo; names: Record<string, { who: string; href: string }> } | null {
+  const feed = feedData();
+  if (!feed) return null;
+  const names = Object.fromEntries(Object.entries(feed.ctx.holders).map(([k, h]) => [k, { who: h.ticker ?? f.shortName(h.name, h.kind), href: h.href }]));
+  const e = feed.events.find((x) => (x.usd ?? MIN_USD) >= MIN_USD && names[holderKey(x)]);
+  if (!e) return null;
+  const n = names[holderKey(e)];
+  return { initial: { ...n, type: e.type, amount: `${f.sol(e.amount)} ${UNIT[e.coin] ?? e.coin}`, time: e.time }, names };
+}
+
+/** Scrolling tape of real figures, after the last move. The list is rendered twice so the loop has no seam. */
 export function TickerTape() {
   const list = items();
+  const last = lastMove();
   return (
-    <div className="tape relative h-7 overflow-hidden border-b border-border bg-[#050607] text-[12px] leading-7" aria-label="Holdings ticker">
-      <div className="tape-track flex">
-        <Row list={list} />
-        <Row list={list} hidden />
+    <div className="tape flex h-7 overflow-hidden border-b border-border bg-[#050607] text-[12px] leading-7" aria-label="Holdings ticker">
+      {last ? <LastMove initial={last.initial} names={last.names} /> : null}
+      <div className="relative min-w-0 flex-1 overflow-hidden">
+        <div className="tape-track flex">
+          <Row list={list} />
+          <Row list={list} hidden />
+        </div>
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#050607] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#050607] to-transparent" />
       </div>
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#050607] to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#050607] to-transparent" />
     </div>
   );
 }
