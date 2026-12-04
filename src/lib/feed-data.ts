@@ -2,7 +2,6 @@ import "server-only";
 import { chainRows, insights, onchainEntity, read, rows, type ValidatorInsight } from "./data";
 import { type FeedCtx, type FeedEvent, type FeedHolder, familyOf } from "./feed";
 import * as f from "./format";
-import { labelIndex } from "./labels";
 import { logoOf } from "./logos";
 import type { Chain, Transfer, TransferEntity } from "./transfers";
 
@@ -10,7 +9,7 @@ import type { Chain, Transfer, TransferEntity } from "./transfers";
 // and validator (data/onchain/flows.json), other chains from data/onchain/transfers.json, each valued at
 // the CoinGecko price of its hour (data/coingecko/hourly.json).
 
-type FlowFileEvent = { sig: string; time: number; fund: string; type: FeedEvent["type"]; sol: number; counterparty?: string; counterparty_fund?: string; validator?: string };
+type FlowFileEvent = { sig: string; time: number; fund: string; type: FeedEvent["type"]; sol: number; counterparty?: string; counterparty_label?: string; counterparty_kind?: string; counterparty_fund?: string; validator?: string };
 
 /** What a validator is called on the site: its own on-chain name, a sourced label, or what we know about it. */
 export function validatorLabel(v: ValidatorInsight): string {
@@ -74,8 +73,7 @@ export function feedData(): FeedData | null {
 
   const validators: Record<string, string> = {};
   for (const v of insights().validators) validators[v.vote] = validatorLabel(v);
-  const labels = Object.fromEntries(Object.entries(labelIndex()).map(([a, l]) => [a, { label: l.label, kind: l.kind, org: l.org }]));
-  const forwards = read<{ forwards: Record<string, { to: string }> }>("onchain/forwards.json")?.forwards ?? {};
+  const forwards = read<{ forwards: Record<string, { org: string }> }>("onchain/forwards.json")?.forwards ?? {};
 
   const since = Date.parse(transfers.fetched_at) - transfers.window_days * 86_400_000;
   const sol: FeedEvent[] = flows.events
@@ -90,7 +88,8 @@ export function feedData(): FeedData | null {
       tx: e.sig,
       cp: e.validator ?? e.counterparty ?? null,
       cpFund: e.counterparty_fund ?? null,
-      ...(forwards[e.sig] ? { fwd: forwards[e.sig].to } : {}),
+      ...(e.counterparty_label ? { cpLabel: { label: e.counterparty_label, kind: e.counterparty_kind ?? "exchange" } } : {}),
+      ...(forwards[e.sig] ? { fwd: forwards[e.sig].org } : {}),
       usd: valueAt("solana", e.sol, e.time),
     }));
   const other: FeedEvent[] = transfers.events
@@ -107,7 +106,7 @@ export function feedData(): FeedData | null {
   const usedVotes = new Set(events.filter((e) => e.type === "STAKE" || e.type === "UNSTAKE").map((e) => e.cp));
   return {
     events,
-    ctx: { holders: shown, validators: Object.fromEntries(Object.entries(validators).filter(([v]) => usedVotes.has(v))), labels },
+    ctx: { holders: shown, validators: Object.fromEntries(Object.entries(validators).filter(([v]) => usedVotes.has(v))) },
     fetched_at: transfers.fetched_at > flows.fetched_at ? transfers.fetched_at : flows.fetched_at,
     prices: Object.fromEntries(Object.entries(snap).map(([c, p]) => [c, p.usd])),
   };

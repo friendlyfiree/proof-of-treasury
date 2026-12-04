@@ -17,7 +17,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60 # a day that adds many addresses reads their 32 days of history once
     steps:
       - uses: actions/checkout@v4
 
@@ -34,6 +34,7 @@ jobs:
           COINGECKO_API_PLAN: ${{ secrets.COINGECKO_API_PLAN }}
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+          POT_LABELS: ${{ secrets.POT_LABELS }} # private counterparty labels, gzip then base64; never in the repository
 
       - name: Commit data
         run: |

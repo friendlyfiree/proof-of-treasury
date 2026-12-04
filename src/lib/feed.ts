@@ -21,7 +21,9 @@ export type FeedEvent = {
   cp?: string | null;
   /** Solana: the other side is another attributed fund */
   cpFund?: string | null;
-  /** Solana OUT: the labeled exchange address the unlabeled counterparty passed the SOL on to within 48 hours */
+  /** Solana: the name of a labeled exchange, custodian or OTC desk on the other side (the address is not published) */
+  cpLabel?: { label: string; kind: string } | null;
+  /** Solana OUT: the exchange the unlabeled counterparty passed the SOL on to within 48 hours */
   fwd?: string | null;
   /** USD at the price of the transfer's hour (CoinGecko), set on the server */
   usd?: number | null;
@@ -42,8 +44,6 @@ export type FeedCtx = {
   holders: Record<string, FeedHolder>;
   /** Solana vote account -> display name */
   validators: Record<string, string>;
-  /** address -> label, from data/registry/labels/ */
-  labels: Record<string, { label: string; kind: string; org: string }>;
 };
 
 export const familyOf = (chain: Chain) => (chain === "solana" || chain === "bitcoin" ? chain : "evm");
@@ -76,11 +76,11 @@ export function describe(e: FeedEvent, ctx: FeedCtx, livePrice?: number | null):
   const size = holder?.size[e.coin];
   const share = size ? e.amount / size : null;
   const large = (usd ?? 0) >= LARGE_USD || (share ?? 0) >= LARGE_SHARE;
-  const named = e.cp ? ctx.labels[e.cp] : undefined;
+  const named = e.cpLabel ?? undefined;
   const fund = e.cpFund ? ctx.holders[`solana:${e.cpFund}`] : undefined;
   const wallet = (a: string | null | undefined) => (a ? `unlabeled wallet ${a.slice(0, 4)}…${a.slice(-4)}` : "unlabeled wallet");
   const to = e.type === "OUT" ? "→" : "←";
-  const fwd = e.type === "OUT" && e.fwd && !named ? ctx.labels[e.fwd] : undefined;
+  const fwd = e.type === "OUT" && e.fwd && !named ? e.fwd : undefined;
   let via: string | null = null;
   let label: string;
   let counterparty: string;
@@ -93,7 +93,7 @@ export function describe(e: FeedEvent, ctx: FeedCtx, livePrice?: number | null):
     counterparty = `${to} ${fund.ticker ?? fund.name}`;
   } else if (fwd) {
     label = "To exchange";
-    counterparty = `→ ${fwd.org} deposit`;
+    counterparty = `→ ${fwd} deposit`;
     via = "via forward";
   } else if (named) {
     label = named.kind === "exchange" ? (e.type === "OUT" ? "To exchange" : "From exchange") : e.type === "OUT" ? "Outflow" : "New inflow";

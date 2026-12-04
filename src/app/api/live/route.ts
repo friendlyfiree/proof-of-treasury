@@ -4,6 +4,7 @@ import { cgRequest } from "@/lib/server/coingecko";
 import { rpcUrl } from "@/lib/server/rpc";
 import { type FeedEvent, eventKey } from "@/lib/feed";
 import { type SolTx, solEvents } from "@/lib/sol-events";
+import { type Label, labelIndex } from "@/lib/labels";
 import { BLOCKSCOUT, type BsTokenTransfer, type BsTx, type BtcTx, MIN_USD, type Transfer, btcTransfers, evmTransfers } from "@/lib/transfers";
 
 // The newest transfers of the most recently active attributed addresses, read live on each chain and
@@ -22,6 +23,8 @@ const btcOwner = owner(file.keys.bitcoin);
 const evmOwner = owner(file.keys.ethereum, true);
 const solKeys = new Map(Object.entries(file.keys.solana).map(([id, list]) => [id, new Set(list)]));
 const solOwner = owner(file.keys.solana);
+let labelCache: Record<string, Label> | undefined;
+const labels = () => (labelCache ??= labelIndex());
 const knownSol = new Set(file.events.filter((e) => e.chain === "solana").map((e) => e.tx));
 
 async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
@@ -66,7 +69,11 @@ async function solana(): Promise<FeedEvent[]> {
   );
   return txs.flatMap(([sig, tx]) =>
     tx
-      ? solEvents(sig, tx, solKeys, solOwner).map((e) => ({ chain: "solana" as const, coin: "solana", id: e.fund, type: e.type, amount: e.sol, time: e.time, tx: sig, cp: e.validator ?? e.counterparty ?? null, cpFund: e.counterparty_fund ?? null }))
+      ? solEvents(sig, tx, solKeys, solOwner).map((e) => {
+          // a labeled counterparty goes out as its name only (labels: the POT_LABELS server variable, never shipped to the page)
+          const l = !e.validator && e.counterparty ? labels()[e.counterparty] : undefined;
+          return { chain: "solana" as const, coin: "solana", id: e.fund, type: e.type, amount: e.sol, time: e.time, tx: sig, cp: l ? null : (e.validator ?? e.counterparty ?? null), cpFund: e.counterparty_fund ?? null, cpLabel: l ? { label: l.label, kind: l.kind } : null };
+        })
       : [],
   );
 }

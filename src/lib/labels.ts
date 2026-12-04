@@ -1,56 +1,54 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
 
-// Exchange and custodian addresses on Solana, one file per organization in data/registry/labels/.
-// The live feed names a counterparty only when its address is here; everything else is an unlabeled wallet.
+// Exchange, custodian and OTC addresses on Solana are the analyst's private data and are not in this repository.
+// They load from the POT_LABELS environment variable (gzip, then base64, of the file) or from .private/labels.json.
+// What gets published is only the name matched on each fund transfer, never the list. Never log an address from here.
 
-export type LabelEvidence = { type: string; note: string; url?: string };
-export type LabelAddress = {
-  address: string;
-  /** what the feed writes, e.g. "Coinbase Prime" */
-  label: string;
-  /** hot_wallet, deposit, prime, custody, ... */
-  role: string;
-  status: "manual_verified" | "algorithm_found";
-  confidence: "high" | "medium" | "low";
-  evidence: LabelEvidence[];
-  added: string;
-};
-export type LabelOrg = { org: string; kind: "exchange" | "custodian"; addresses: LabelAddress[] };
-export type Label = { label: string; kind: LabelOrg["kind"]; org: string; confidence: LabelAddress["confidence"] };
+export type LabelKind = "exchange" | "custodian" | "otc";
+/** [address, label, kind, confidence, source]; the environment copy carries the first three */
+export type LabelRow = [string, string, LabelKind, ("high" | "medium" | "low")?, string?];
+export type Label = { label: string; kind: LabelKind; org: string };
 
-export const LABELS_DIR = "data/registry/labels";
+export const PRIVATE_LABELS = ".private/labels.json";
 
-export function readLabelFiles(root = process.cwd()): { file: string; org: LabelOrg }[] {
-  const dir = join(root, LABELS_DIR);
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => ({ file: `${LABELS_DIR}/${f}`, org: JSON.parse(readFileSync(join(dir, f), "utf8")) as LabelOrg }));
+export function readLabelRows(root = process.cwd()): LabelRow[] {
+  try {
+    const env = process.env.POT_LABELS;
+    if (env) return (JSON.parse(gunzipSync(Buffer.from(env, "base64")).toString("utf8")) as { labels: LabelRow[] }).labels;
+    const path = join(root, PRIVATE_LABELS);
+    if (existsSync(path)) return (JSON.parse(readFileSync(path, "utf8")) as { labels: LabelRow[] }).labels;
+  } catch {
+    // unreadable labels count as none
+  }
+  return [];
 }
 
-/** address -> label, for every address in the registry */
+/** "Coinbase Prime" belongs to Coinbase: a deposit is named after the organization */
+export const orgOf = (label: string) => label.replace(/\s+(prime|custody|hot wallet|cold wallet|deposit)$/i, "");
+
+/** address -> label */
 export function labelIndex(root?: string): Record<string, Label> {
   const out: Record<string, Label> = {};
-  for (const { org } of readLabelFiles(root)) for (const a of org.addresses ?? []) out[a.address] = { label: a.label, kind: org.kind, org: org.org, confidence: a.confidence };
+  for (const [address, label, kind] of readLabelRows(root)) out[address] = { label, kind, org: orgOf(label) };
   return out;
 }
 
 const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
-export function validateLabels(file: string, o: LabelOrg): string[] {
+/** Problems by row number, so a public log never shows an address. */
+export function validateLabels(rows: LabelRow[]): string[] {
   const p: string[] = [];
-  if (!o.org) p.push(`${file}: org missing`);
-  if (o.kind !== "exchange" && o.kind !== "custodian") p.push(`${file}: kind must be exchange or custodian`);
-  for (const a of o.addresses ?? []) {
-    const at = `${file} ${a.address}`;
-    if (!BASE58.test(a.address ?? "")) p.push(`${at}: not a Solana address`);
-    if (!a.label) p.push(`${at}: label missing`);
-    if (!a.role) p.push(`${at}: role missing`);
-    if (a.status !== "manual_verified" && a.status !== "algorithm_found") p.push(`${at}: status must be manual_verified or algorithm_found`);
-    if (!["high", "medium", "low"].includes(a.confidence)) p.push(`${at}: confidence must be high, medium or low`);
-    if (!a.evidence?.length || a.evidence.some((e) => !e.type || !e.note)) p.push(`${at}: needs evidence, each with a type and a note`);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(a.added ?? "")) p.push(`${at}: added must be a date`);
-  }
+  const seen = new Set<string>();
+  rows.forEach(([address, label, kind, confidence], i) => {
+    const at = `label row ${i + 1}`;
+    if (!BASE58.test(address ?? "")) p.push(`${at}: not a Solana address`);
+    if (seen.has(address)) p.push(`${at}: address listed twice`);
+    seen.add(address);
+    if (!label) p.push(`${at}: label missing`);
+    if (!["exchange", "custodian", "otc"].includes(kind)) p.push(`${at}: kind must be exchange, custodian or otc`);
+    if (confidence !== undefined && !["high", "medium", "low"].includes(confidence)) p.push(`${at}: confidence must be high, medium or low`);
+  });
   return p;
 }
