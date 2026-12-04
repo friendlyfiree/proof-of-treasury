@@ -364,7 +364,8 @@
       "fund": "purpose-soll",
       "type": "IN",
       "sol": 663.14,
-      "counterparty": "HFWv1riXSRJ3nVnnLZ9xi1K4r3zppRvcfVuiAGqAA8Y6"
+      "counterparty_label": "Gemini",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "3rkLRc5h7wegTpSAgupYyiwo4qramV3P9tvUjB91jHCSQDnbniZmAJbAPWdRmxCeRRxmE1JngUy1rbGy51nhudrW",
@@ -372,7 +373,8 @@
       "fund": "hashdex-nciq",
       "type": "IN",
       "sol": 6000,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "kejL7oj1r5AvLVeBukScmTSS8a1592V2FLr9JJhgHSLi6oGV7QcZxfPupdHjz5mLLyykVShT6fAMvc6XMxATPJN",
@@ -411,7 +413,8 @@
       "fund": "purpose-soll",
       "type": "IN",
       "sol": 3198.23,
-      "counterparty": "HFWv1riXSRJ3nVnnLZ9xi1K4r3zppRvcfVuiAGqAA8Y6"
+      "counterparty_label": "Gemini",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "3vSBmDWfXXCuu2RypYfhATxjYBrKTt2gRcfr4VEeh3NbymrMHAreuNhhVNKRhK4pvSRJXWz6ogwEuAa17sUMP4xM",
@@ -435,7 +438,8 @@
       "fund": "virtune",
       "type": "OUT",
       "sol": 1.04869,
-      "counterparty": "H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS"
+      "counterparty_label": "Coinbase",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "3dbpCiPiavQhEGQmG6LLtRQHt3GJc3Mp7T6vVVjU3VVTyGQPokeXwdCSnRhAhHBNgQBqizDxoxz7MB6v2E73N7c",
@@ -451,7 +455,8 @@
       "fund": "virtune",
       "type": "OUT",
       "sol": 395.488340001,
-      "counterparty": "9obNtb5GyUegcs3a1CbBkLuc5hEWynWfJC6gjz5uWQkE"
+      "counterparty_label": "Coinbase",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "4nYW3PEu6Y26UfiwDuvQooSL4qvkG8eqdEWR6S2L6aGR7CB3gFacc9tLArUdjXpKeS4Dagvq2gi3ewuAxuh9cb4Z",
@@ -515,7 +520,8 @@
       "fund": "virtune",
       "type": "OUT",
       "sol": 236.905529001,
-      "counterparty": "AafGzY9eiC5Ud3YFZQwkaKApp48cVBAT2kksGvEjhUvH"
+      "counterparty_label": "Coinbase",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "3nyt1D42x2EfcQuYdGjinevS1ZVdJEBHF8ZFpGrvT8R4ovVSyWL9RU2B8SwFShEv95xvegCo3ZgD6gS5xRHjpDuK",
@@ -611,7 +617,8 @@
       "fund": "purpose-soll",
       "type": "IN",
       "sol": 1943.75,
-      "counterparty": "HFWv1riXSRJ3nVnnLZ9xi1K4r3zppRvcfVuiAGqAA8Y6"
+      "counterparty_label": "Gemini",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "5Uykc2GTt9xgwsXkeBLuZbDzEKH98VkkqLFVJWMq1J4QrtYT9MqHuNiYbfvYhFVKabiRWqqBAWJSK3qvJ6TiudwL",
@@ -651,7 +658,8 @@
       "fund": "franklin-soez",
       "type": "OUT",
       "sol": 15.282980001,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "4co2oPYE6vfnBseMVCDV5vSQQrEWAJkpzfuAy8LtvGGHzAcQLYG2hvVKmA5F7GdVtGwyEAHnBVUotZWroRoZEyVB",
@@ -659,7 +667,8 @@
       "fund": "franklin-soez",
       "type": "OUT",
       "sol": 90.017357488,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "qvMEKrKmoYeHXs7c9vbUoTQo44nNjd8mp234hDU7CuPuvLTG8SzC1QrvzQVs51hgpFwts7u1fvTjcyhcogQAnx7",
@@ -919,7 +928,8 @@
       "fund": "morgan-stanley-msol",
       "type": "IN",
       "sol": 10849.1575056,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "5QptkfNZqNByJjVTmLNLzaHgzGyj2FUKvm2nkZqXaVwRnFhY7yYsqVJujrJa8MpgZV8BVr5kBEzE1f4UhPuuND8z",
@@ -983,7 +993,8 @@
       "fund": "purpose-soll",
       "type": "IN",
       "sol": 1369.33,
-      "counterparty": "HFWv1riXSRJ3nVnnLZ9xi1K4r3zppRvcfVuiAGqAA8Y6"
+      "counterparty_label": "Gemini",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "3qPvQxJ3v957BJqvqpPhcVSVtZuSWNgznArW8ZNFwwmaVi8oT1dxNmJAriFPmY5Q9Non34asvST5bdq9o26ha5sQ",
@@ -1153,7 +1164,8 @@
       "fund": "purpose-soll",
       "type": "OUT",
       "sol": 692,
-      "counterparty": "HFWv1riXSRJ3nVnnLZ9xi1K4r3zppRvcfVuiAGqAA8Y6"
+      "counterparty_label": "Gemini",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "2M5MhMqrs8SerPfKjQAMvRTe11vsmdU56Tog9WBM3Kx7v4H99DEQi7Uu5Grx39c6XZRrFG5FmXG2vsnaWKPwdXza",
@@ -1232,7 +1244,8 @@
       "fund": "purpose-soll",
       "type": "OUT",
       "sol": 4889,
-      "counterparty": "HFWv1riXSRJ3nVnnLZ9xi1K4r3zppRvcfVuiAGqAA8Y6"
+      "counterparty_label": "Gemini",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "62T2BLajwpS2PJX8sDRDCqEYQNZn8DAAFEzJPqek4qNiEWXYLc8gptTRRGseT6yoqQD4m41Jf2LgSpzD9Y6FGbF2",
@@ -1312,7 +1325,8 @@
       "fund": "purpose-soll",
       "type": "IN",
       "sol": 8247.33,
-      "counterparty": "HFWv1riXSRJ3nVnnLZ9xi1K4r3zppRvcfVuiAGqAA8Y6"
+      "counterparty_label": "Gemini",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "4egYaMa96GzDXASDgScw3r1qzSQiwfJVjJ32J9bBLzFE8JB895dkbCRM7Mx7RRgKhEjHqsPkdFUTeHTiGojv7qWu",
@@ -1547,7 +1561,8 @@
       "fund": "purpose-soll",
       "type": "IN",
       "sol": 680.9,
-      "counterparty": "HFWv1riXSRJ3nVnnLZ9xi1K4r3zppRvcfVuiAGqAA8Y6"
+      "counterparty_label": "Gemini",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "5MCiMfzKK2BTYQUG6G49FXo5c75hPJanf2aKmdXWHtJShC1ZLhxU9fWFvfGzNHQ4eLTwPNXrSS8PjyUHRgF5s9dm",
@@ -1595,7 +1610,8 @@
       "fund": "franklin-soez",
       "type": "OUT",
       "sol": 8657.252904141,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "2T66ooydTxZ6vJ28jWXwWx31op5ZrzRNUxBCofC5Bb85E1x9HRiPT2rkBwX7kFguhj65NsbRA7ZwxugxC6jBoptJ",
@@ -1673,7 +1689,8 @@
       "fund": "morgan-stanley-msol",
       "type": "IN",
       "sol": 72.56665265,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "xRL4vxww3ZL8SZgTcxjmH7GmnUa5vnTyCnt2a6j7TUoq7uybWMyJtZD7qrbYFquibRp4UNYrGicdBuzymmmBPhB",
@@ -1727,7 +1744,8 @@
       "fund": "bitwise-esol",
       "type": "IN",
       "sol": 4898.3917179,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "5J3jG3Gmpdk8fUQR8h7Hsh51gpcxNZWaBGgWzh29xinDeMJzCbtwXvjMDz8zFQCAZJ9zihFrrm6X17xihLXPgmJ5",
@@ -1797,7 +1815,8 @@
       "fund": "bitwise-bsol-eu",
       "type": "IN",
       "sol": 1068.15089673,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "vMaAjecTWhnWpNrrESneXoFH56BUSjG2hMB4fR7ALPfTjnkTPukmUtp2N2qnDam7fir5EvKF3cdzpm3CW75FNve",
@@ -1901,7 +1920,8 @@
       "fund": "purpose-soll",
       "type": "IN",
       "sol": 1371.94,
-      "counterparty": "HFWv1riXSRJ3nVnnLZ9xi1K4r3zppRvcfVuiAGqAA8Y6"
+      "counterparty_label": "Gemini",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "KUfkrDxV3Nf3XPVw3zkHdj9YnKWEYNQEimqTVw5JLLRKHXD1RzmSucf2igEidnBRdtqZ6rXGxuPmmB7pHqFLdRj",
@@ -1917,7 +1937,8 @@
       "fund": "21shares-asol",
       "type": "IN",
       "sol": 93.885154691,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "2ELNyG4y9bugju97yD1TNGFwqeZaygRfiQqzYwpLQA2UeAipt9F4AU2ZxRGbbrkVNXjVEG3fU5hWxsj5s1yCevU4",
@@ -1925,7 +1946,8 @@
       "fund": "21shares-asol",
       "type": "IN",
       "sol": 6.771111048,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "34CQupw2EAjvtsVm3HnKM1cgXxoXVVYne4Zgs5EmNP8JCJGbGDHdcyRVRPqeBAKyjTghrJEPZ1tiYNPwAZcrjMYw",
@@ -1933,7 +1955,8 @@
       "fund": "virtune",
       "type": "IN",
       "sol": 1.785228514,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "Uz3cbeNVrxoL6gui32nfnVYyD3rt4qmJFMwBrBX9TW51QVCybJfrkPhv1U9XTvfcx8wAorTWGEyNvY5NaizBFCH",
@@ -1941,7 +1964,8 @@
       "fund": "virtune",
       "type": "IN",
       "sol": 2.225044921,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "5PBfGsLxXpG2X6hmFjibX51n15J7vXNfjmp73A34Y3rN2TfhdrGrypVS8ywQTwgrqrZgrQsNp9LnmrWMr44tsccA",
@@ -1949,7 +1973,8 @@
       "fund": "virtune",
       "type": "IN",
       "sol": 1.499487146,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "5c7aDe57svgZ596NDcrrPD1FWtVBS3ppoAKGX1eV8yZsT88oabtZptHVA8R4vjp1AsGjSg74oL81UBsmZuGkMhdJ",
@@ -1957,7 +1982,8 @@
       "fund": "virtune",
       "type": "IN",
       "sol": 1.645072692,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "2RWuzvtxBSVxJJGfqURRCNxEdNQkm5MFKery9NDvr7J69rbVuMRD5YQbByxJfLBpoSQ5hgZiiRScj6nkEJk5NCdn",
@@ -1965,7 +1991,8 @@
       "fund": "virtune",
       "type": "IN",
       "sol": 1.338682994,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "4xKi7Mp4JC3jwJKk1hu39e4pHCQS87UbcfEy7mPyGe2ArTtsWRUbVsFArqvArm3YCMv6TjyUfjciBmLoh3ptgj5K",
@@ -1981,7 +2008,8 @@
       "fund": "franklin-soez",
       "type": "OUT",
       "sol": 562.348861391,
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom"
+      "counterparty_label": "Coinbase Prime",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "3jp1E1YtTg23o7b4tvnMAxbibmU7ETp3uwtzEiuaAR1DxEbhqpFq4NrNGxVvoPjYU51Z76i9r1GLWvMXT1FVCfV",
@@ -2135,7 +2163,8 @@
       "fund": "purpose-soll",
       "type": "OUT",
       "sol": 2290,
-      "counterparty": "HFWv1riXSRJ3nVnnLZ9xi1K4r3zppRvcfVuiAGqAA8Y6"
+      "counterparty_label": "Gemini",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "3XVxtSP2GgaWvM2hqu2BdbDUGMEKr9adYJVYsccAQMhzxtqecLJpQrhYWPQyX2zzozM3nWFBj61GWhqB2atNNReE",
@@ -2286,7 +2315,8 @@
       "fund": "virtune",
       "type": "OUT",
       "sol": 318.840099001,
-      "counterparty": "2AQdpHJ2JpcEgPiATUXjQxA8QmafFegfQwSLWSprPicm"
+      "counterparty_label": "Coinbase",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "3ofXbrpc7iEsW2tiQZYXLAtbUFYKPaXDBmAQkyd8mcDy53R3Yb6Dk8B1xSPEyZRu3KN3XTP8VYxjD7vCS7knsoET",
@@ -2350,7 +2380,8 @@
       "fund": "virtune",
       "type": "OUT",
       "sol": 254.536024,
-      "counterparty": "9obNtb5GyUegcs3a1CbBkLuc5hEWynWfJC6gjz5uWQkE"
+      "counterparty_label": "Coinbase",
+      "counterparty_kind": "exchange"
     },
     {
       "sig": "2nNS5HqSChH4a43b9bZyNFVXz76yRfJw5brrx3sPChdUtbtTn8FwevKnCQHpL5Vj1xkvSi2H1vGnLS9WKDWDrvY7",
