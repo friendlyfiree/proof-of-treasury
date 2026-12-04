@@ -183,7 +183,13 @@ if (process.argv.includes("--lighthouse")) {
         .filter((r) => r.networkEndTime - r.networkRequestTime > 300)
         .map((r) => `${r.url.replace(base, "")} ${Math.round(r.networkEndTime - r.networkRequestTime)} ms`)
         .slice(0, 5);
-      console.log(`  LCP element ${node.slice(0, 90)}\n  ${phases}\n  slow requests: ${slow.join("; ") || "none"}`);
+      const a = json?.audits ?? {};
+      const metrics = ["first-contentful-paint", "speed-index", "total-blocking-time", "cumulative-layout-shift", "interactive"]
+        .map((id) => `${id} ${a[id]?.displayValue ?? "--"} (${Math.round((a[id]?.score ?? 0) * 100)})`)
+        .join(", ");
+      const shifts = (a["layout-shifts"]?.details?.items ?? []).slice(0, 3).map((i) => `${i.node?.snippet?.slice(0, 70) ?? "?"} ${i.score?.toFixed?.(3) ?? ""}`);
+      const tasks = (a["long-tasks"]?.details?.items ?? []).slice(0, 4).map((t) => `${t.url.replace(base, "")} ${Math.round(t.duration)} ms`);
+      console.log(`  ${metrics}\n  LCP element ${node.slice(0, 90)}\n  ${phases}\n  layout shifts: ${shifts.join("; ") || "none"}\n  long tasks: ${tasks.join("; ") || "none"}\n  slow requests: ${slow.join("; ") || "none"}`);
       fail(path, `Lighthouse performance ${perf} (< 90)`);
     }
     if (a11y < 95) fail(path, `Lighthouse accessibility ${a11y} (< 95)`);
