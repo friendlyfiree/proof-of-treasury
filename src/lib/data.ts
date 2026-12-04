@@ -659,6 +659,9 @@ export type MnavCompany = {
 };
 export type MnavData = { fetched_at: string; prices: Record<string, { usd: number | null; change_24h: number | null }>; companies: MnavCompany[] };
 
+/** Seven significant digits: the lab shows rounded figures, and the long floats only make the page heavier. */
+const sig = <T extends number | null>(n: T): T => (n === null ? n : (Number(n.toPrecision(7)) as T));
+
 export function mnavData(): MnavData | null {
   const d = read<Omit<MnavData, "companies"> & { companies: Omit<MnavCompany, "page" | "logo">[] }>("coingecko/mnav.json");
   if (!d) return null;
@@ -673,12 +676,12 @@ export function mnavData(): MnavData | null {
       symbol,
       country,
       m_nav,
-      treasury_value_usd,
+      treasury_value_usd: sig(treasury_value_usd),
       // where the CoinGecko profile has no SOL cost, use the average cost from the company's own purchase history
       holdings: holdings.map(({ coin, amount, avg_cost_usd, cost_usd, value_usd }) => {
         // otherwise the average price of the reported purchases (CoinGecko transaction history)
         const avg = cost_usd !== null ? null : coin === "solana" && byId.get(id)?.avg_cost_usd ? byId.get(id)!.avg_cost_usd : averageBuy(bought[id], coin);
-        return { coin, amount, avg_cost_usd: avg_cost_usd ?? avg, cost_usd: cost_usd ?? (avg !== null ? avg * amount : null), value_usd };
+        return { coin, amount, avg_cost_usd: sig(avg_cost_usd ?? avg), cost_usd: sig(cost_usd ?? (avg !== null ? avg * amount : null)), value_usd: sig(value_usd) };
       }),
       page: byId.has(id),
       logo: logoOf({ id, name, kind: "treasury_company" }),
