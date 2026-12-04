@@ -113,7 +113,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
             <tr key={i} className="border-t border-border">
               <td className="px-3 py-1 text-muted-foreground tabular-nums">{r[0]}</td>
               <td className={`px-2 py-1 text-right tabular-nums ${r[3] > 0 ? "text-positive" : "text-negative"}`}>
-                {r[3] > 0 ? "+" : "2212"}
+                {r[3] > 0 ? "+" : "−"}
                 {Math.abs(r[3]).toLocaleString("en-US", { maximumFractionDigits: 2 })}
               </td>
               <td className="px-2 py-1 text-right tabular-nums">

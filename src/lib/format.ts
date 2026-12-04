@@ -62,9 +62,9 @@ export function pct(r: number | null | undefined, opts: { signed?: boolean; deci
   const d = opts.decimals ?? 1;
   const v = r * 100;
   if (v === 0) return `${(0).toFixed(d)}%`;
-  if (Math.abs(v) < 10 ** -d) return `${v > 0 ? "<" : ">-"}${(10 ** -d).toFixed(d)}%`;
+  if (Math.abs(v) < 10 ** -d) return `${v > 0 ? "<" : `>${MINUS}`}${(10 ** -d).toFixed(d)}%`;
   const s = v.toFixed(d);
-  const out = noNegZero(s);
+  const out = minus(noNegZero(s));
   return `${opts.signed && v > 0 && !/^0\.0*$/.test(out) ? "+" : ""}${out}%`;
 }
 
@@ -99,7 +99,7 @@ export function day(iso: string | null | undefined): string {
 /** 2026-12-02 -> 2 Dec, for date columns inside one year */
 export function dayShort(iso: string | null | undefined): string {
   const d = day(iso);
-  return d === DASH ? d : d.replace(/ d{4}$/, "");
+  return d === DASH ? d : d.replace(/ \d{4}$/, "");
 }
 
 /** ISO time -> 3 Dec 2026, 14:15 UTC */
