@@ -12,7 +12,33 @@ export const LST_MINTS: Record<string, string> = {
   he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A: "hSOL",
   Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ: "dSOL",
   "7Q2afV64in6N6SeZsAAB81TJzwDoD6zpqmHkzi9Dcavn": "JSOL",
+  cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm: "fwdSOL",
 };
+
+// LSTs valued from their stake pool on Solana (SOL in the pool / tokens issued), not from a market price.
+// fwdSOL trades only in a near-empty pool, so its market price is far from what each token is backed by.
+export const STAKE_POOLS: Record<string, string> = {
+  cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm: "2iZHumJq19hyCYkD3xFoZ6dbiFbJ5nqbwALMdJBYQsJa",
+};
+
+/** SPL stake pool account: total_lamports at byte 258, pool_token_supply at 266. */
+async function stakePoolRates(): Promise<Map<string, number>> {
+  const rates = new Map<string, number>();
+  const entries = Object.entries(STAKE_POOLS);
+  if (!entries.length) return rates;
+  type Res = { value: ({ data: [string, string] } | null)[] };
+  const r = await rpc<Res>("getMultipleAccounts", [entries.map(([, pool]) => pool), { encoding: "base64", commitment: "finalized" }], 10 * 60 * 1000);
+  entries.forEach(([mint], i) => {
+    const acc = r.value[i];
+    if (!acc) return;
+    const b = Buffer.from(acc.data[0], "base64");
+    if (b.length < 274) return;
+    const total = Number(b.readBigUInt64LE(258));
+    const supply = Number(b.readBigUInt64LE(266));
+    if (total > 0 && supply > 0) rates.set(mint, total / supply);
+  });
+  return rates;
+}
 
 const TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
 
@@ -46,7 +72,10 @@ export async function lstSolRates(mints: string[]): Promise<{ rates: Map<string,
   const tokens = await cg<Multi>(path, {}, 10 * 60 * 1000);
   for (const t of tokens.body.data) {
     const usd = Number(t.attributes.price_usd);
-    if (usd > 0) rates.set(t.attributes.address, usd / solPrice.body.solana.usd);
+    if (usd > 0 && !STAKE_POOLS[t.attributes.address]) rates.set(t.attributes.address, usd / solPrice.body.solana.usd);
   }
-  return { rates, source: `${path} and /simple/price?ids=solana`, fetched_at: tokens.fetched_at };
+  const pools = await stakePoolRates();
+  for (const [mint, rate] of pools) rates.set(mint, rate);
+  const poolNote = pools.size ? `; ${[...pools.keys()].map((m) => LST_MINTS[m]).join(", ")} from its stake pool on Solana` : "";
+  return { rates, source: `${path} and /simple/price?ids=solana${poolNote}`, fetched_at: tokens.fetched_at };
 }

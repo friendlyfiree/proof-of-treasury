@@ -134,7 +134,7 @@ async function main(): Promise<void> {
       wallets: wallets.map((w) => ({ ...w, sol: round(sol(w.lamports)) })),
       stake_accounts: stakeList.sort((a, b) => b.lamports - a.lamports).map((s) => ({ ...s, sol: round(sol(s.lamports)) })),
       lst_holdings: lstList,
-      lst_valuation: lstList.length ? { attribution: ATTRIBUTION, method: "LST USD price / SOL USD price", source: lstRates.source, fetched_at: lstRates.fetched_at } : null,
+      lst_valuation: lstList.length ? { attribution: ATTRIBUTION, method: "LST USD price / SOL USD price, or SOL per token in the stake pool", source: lstRates.source, fetched_at: lstRates.fetched_at } : null,
     });
 
     const histFile = `${OUT}/history/${e.entity_id}.json`;
