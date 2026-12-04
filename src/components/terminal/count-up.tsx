@@ -51,7 +51,7 @@ export function CountUp({ to, format, ms = 1200, afterBoot = false }: { to: numb
   }, [to, ms, afterBoot]);
 
   return (
-    <span className="tabular-nums" title={String(to)} data-countup={pending ? "pending" : undefined}>
+    <span className="tabular-nums" data-countup={pending ? "pending" : undefined}>
       {FORMAT[format](n)}
     </span>
   );

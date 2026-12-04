@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { rows, solPrice } from "@/lib/data";
+import { read, rows, solPrice } from "@/lib/data";
+import { LivePrice } from "@/components/terminal/live-total";
 import * as f from "@/lib/format";
 import { rowLogo } from "@/lib/logos";
 import { type LastMoveInfo, UNIT, holderKey } from "@/lib/feed";
@@ -8,12 +9,15 @@ import { feedData } from "@/lib/feed-data";
 import { MIN_USD } from "@/lib/transfers";
 import { LastMove } from "./last-move";
 
-type Item = { key: string; href?: string; logo?: string | null; label: string; name?: string; value: string; delta?: { text: string; up: boolean } | null };
+type Item = { key: string; href?: string; logo?: string | null; label: string; name?: string; value: string; delta?: { text: string; up: boolean } | null; live?: { coin: string; usd: number } };
 
 function items(): Item[] {
   const price = solPrice();
   const out: Item[] = [];
-  if (price) out.push({ key: "sol", label: "SOL/USD", value: f.usd(price.usd, "detailed"), delta: null });
+  // coin prices from CoinGecko, re-priced live in the browser
+  const cg = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
+  const coins: [string, string, number | null | undefined][] = [["solana", "SOL/USD", price?.usd], ["bitcoin", "BTC/USD", cg.bitcoin?.usd], ["ethereum", "ETH/USD", cg.ethereum?.usd]];
+  for (const [coin, label, usd] of coins) if (usd) out.push({ key: coin, label, value: f.usd(usd, "detailed"), live: { coin, usd } });
   const all = rows();
   for (const r of all.filter((r) => r.kind === "etf" && r.ticker).sort((a, b) => (b.disclosed?.sol ?? 0) - (a.disclosed?.sol ?? 0))) {
     const held = r.disclosed?.sol ?? r.onchain_sol;
@@ -52,7 +56,7 @@ function Row({ list, hidden }: { list: Item[]; hidden?: boolean }) {
             {it.href ? <Logo src={it.logo} name={it.name ?? it.label} size={14} /> : null}
             <span className="font-semibold text-accent">{it.label}</span>
             {it.name ? <span className="-ml-1 text-muted-foreground">{it.name}</span> : null}
-            <span className="text-foreground tabular-nums">{it.value}</span>
+            {it.live ? <LivePrice coin={it.live.coin} usd={it.live.usd} /> : <span className="text-foreground tabular-nums">{it.value}</span>}
             {it.delta ? <span className={`tabular-nums ${it.delta.up ? "text-positive" : "text-negative"}`}>{it.delta.text}</span> : null}
           </>
         );

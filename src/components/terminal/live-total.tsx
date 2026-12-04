@@ -1,0 +1,149 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { CountUp } from "@/components/terminal/count-up";
+import * as f from "@/lib/format";
+
+/** Prices the live feed passes on each poll (window event "pot:prices"): CoinGecko, cached a minute on the server. */
+export const PRICE_EVENT = "pot:prices";
+
+/**
+ * The headline value, re-priced live: the coins found on-chain stay as read, their value follows CoinGecko.
+ * Counts up on load, then moves to each new value with a short flash, up green, down red.
+ */
+export function LiveTotal({ amounts, prices }: { amounts: Record<string, number>; prices: Record<string, number> }) {
+  const at = useRef(prices);
+  const total = (p: Record<string, number>) => Object.entries(amounts).reduce((s, [c, a]) => s + a * (p[c] ?? 0), 0);
+  const first = total(prices);
+  const [shown, setShown] = useState<number | null>(null);
+  const [tone, setTone] = useState<"up" | "down" | null>(null);
+  const from = useRef(first);
+
+  useEffect(() => {
+    let raf = 0;
+    let fade: ReturnType<typeof setTimeout> | undefined;
+    const on = (ev: Event) => {
+      const live = (ev as CustomEvent<Record<string, number | null>>).detail ?? {};
+      const next = { ...at.current, ...Object.fromEntries(Object.entries(live).filter((e): e is [string, number] => typeof e[1] === "number")) };
+      at.current = next;
+      const to = total(next);
+      const start = from.current;
+      if (Math.abs(to - start) < 1) return;
+      setTone(to > start ? "up" : "down");
+      clearTimeout(fade);
+      fade = setTimeout(() => setTone(null), 1600);
+      const quick = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = quick ? 1 : Math.min((t - t0) / 900, 1);
+        const v = start + (to - start) * (1 - Math.pow(1 - p, 3));
+        setShown(v);
+        from.current = v;
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener(PRICE_EVENT, on);
+    return () => {
+      window.removeEventListener(PRICE_EVENT, on);
+      cancelAnimationFrame(raf);
+      clearTimeout(fade);
+    };
+    // amounts never change on a page
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <>
+      <span className={`transition-colors duration-700 ${tone === "up" ? "text-positive" : tone === "down" ? "text-negative" : ""}`}>
+        {shown === null ? <CountUp to={first} format="usd" ms={1800} /> : <span className="tabular-nums">{f.usd(shown, "detailed")}</span>}
+      </span>
+    </>
+  );
+}
+
+/** "re-priced 14:03:22 UTC" next to the headline, following the same events. */
+export function RepricedAt() {
+  const [time, setTime] = useState<string | null>(null);
+  useEffect(() => {
+    const on = () => setTime(new Date().toISOString().slice(11, 19));
+    window.addEventListener(PRICE_EVENT, on);
+    return () => window.removeEventListener(PRICE_EVENT, on);
+  }, []);
+  return time ? (
+    <span className="tabular-nums" aria-live="polite">
+      re-priced {time} UTC
+    </span>
+  ) : (
+    <span>at the CoinGecko price</span>
+  );
+}
+
+export const CHANGE_EVENT = "pot:changes";
+
+/** Asks the site for CoinGecko prices after the page loads and each minute while the tab is visible, and passes them on. */
+export function PricePoller() {
+  useEffect(() => {
+    let stop = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const poll = async () => {
+      if (document.visibilityState === "visible") {
+        const body = (await fetch("/api/prices").then((r) => (r.ok ? r.json() : null)).catch(() => null)) as { prices: Record<string, { usd: number | null; change_24h: number | null }> } | null;
+        if (body && !stop) {
+          window.dispatchEvent(new CustomEvent(PRICE_EVENT, { detail: Object.fromEntries(Object.entries(body.prices).map(([c, p]) => [c, p.usd])) }));
+          window.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail: Object.fromEntries(Object.entries(body.prices).map(([c, p]) => [c, p.change_24h])) }));
+        }
+      }
+      if (!stop) timer = setTimeout(poll, 60_000);
+    };
+    const start = () => (timer = setTimeout(poll, 1500));
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      stop = true;
+      clearTimeout(timer);
+      window.removeEventListener("load", start);
+    };
+  }, []);
+  return null;
+}
+
+/** A coin price in the ticker that follows the live prices, with its 24 h change once known. */
+export function LivePrice({ coin, usd }: { coin: string; usd: number }) {
+  const [p, setP] = useState(usd);
+  const [ch, setCh] = useState<number | null>(null);
+  const [tone, setTone] = useState<"up" | "down" | null>(null);
+  useEffect(() => {
+    let fade: ReturnType<typeof setTimeout> | undefined;
+    const onPrice = (ev: Event) => {
+      const v = (ev as CustomEvent<Record<string, number | null>>).detail?.[coin];
+      if (typeof v !== "number") return;
+      setP((old) => {
+        if (v !== old) {
+          setTone(v > old ? "up" : "down");
+          clearTimeout(fade);
+          fade = setTimeout(() => setTone(null), 1600);
+        }
+        return v;
+      });
+    };
+    const onChange = (ev: Event) => {
+      const v = (ev as CustomEvent<Record<string, number | null>>).detail?.[coin];
+      if (typeof v === "number") setCh(v);
+    };
+    window.addEventListener(PRICE_EVENT, onPrice);
+    window.addEventListener(CHANGE_EVENT, onChange);
+    return () => {
+      window.removeEventListener(PRICE_EVENT, onPrice);
+      window.removeEventListener(CHANGE_EVENT, onChange);
+      clearTimeout(fade);
+    };
+  }, [coin]);
+  return (
+    <>
+      <span className={`tabular-nums transition-colors duration-700 ${tone === "up" ? "text-positive" : tone === "down" ? "text-negative" : "text-foreground"}`}>{f.usd(p, "detailed")}</span>
+      {ch !== null ? <span className={`tabular-nums ${ch >= 0 ? "text-positive" : "text-negative"}`}>{f.pct(ch / 100, { signed: true, decimals: 1 })}</span> : null}
+    </>
+  );
+}

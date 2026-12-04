@@ -4,6 +4,7 @@ import { logoOf, rowLogo } from "@/lib/logos";
 import { ProofMap } from "@/components/overview/proof-map";
 import { GovernmentList, MethodBand, ProofBoard } from "@/components/overview/proof-board";
 import { CountUp } from "@/components/terminal/count-up";
+import { LiveTotal, RepricedAt } from "@/components/terminal/live-total";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBar, ExtLink, RISK_NOTE, Risk, SolChange } from "@/components/ui";
 import { type Prices, simulate } from "@/lib/mnav";
@@ -38,7 +39,9 @@ export default function Overview() {
   // the live feed's first render: the newest moves on Solana and on the other chains, $1,000 or more
   const fd = feedData();
   const big = (fd?.events ?? []).filter((e) => (e.usd ?? MIN_USD) >= MIN_USD);
-  const initial = [...big.filter((e) => e.chain === "solana").slice(0, 36), ...big.filter((e) => e.chain !== "solana").slice(0, 24)];
+  const others = big.filter((e) => e.chain !== "solana");
+  const latest = others.filter((e, i) => i >= 24 && others.findIndex((x) => x.id === e.id) === i);
+  const initial = [...big.filter((e) => e.chain === "solana").slice(0, 36), ...others.slice(0, 24), ...latest];
   const recent = (feed?.events ?? []).map((t) => ({ id: t.id, time: t.time, type: t.type }));
   const move = fl?.funds
     .map((fund, i) => ({ fund, net: fl.totals["30"][i].in - fl.totals["30"][i].out }))
@@ -63,13 +66,13 @@ export default function Overview() {
             </p>
             <h1 className="mt-4">
               <span className="block text-[38px] leading-none font-medium tracking-tight tabular-nums sm:text-[56px] xl:text-[64px]">
-                <CountUp to={map.usd} format="usd" ms={1800} />
+                <LiveTotal amounts={map.amounts} prices={map.prices} />
               </span>
               <span className="mt-3 block font-sans text-[22px] leading-snug font-normal sm:text-[28px]">in crypto, proven on-chain.</span>
             </h1>
             <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground">
               Held by {map.holders} funds, companies and governments at {(feed?.addresses ?? stats.wallets).toLocaleString("en-US")} addresses we traced. Read on every chain
-              each day, checked against what they disclose, and watched live.
+              each day, checked against what they disclose, and watched live. Valued at live CoinGecko prices, <RepricedAt />.
             </p>
             {fd ? (
               <Panel id="live" code="LIVE" title="Live transfers" meta={<>Prices: <CgCredit /></>} className="mt-5" i={1}>

@@ -4,6 +4,7 @@ import { rowLogo } from "@/lib/logos";
 import Link from "next/link";
 import { ChainHoldings } from "@/components/chain/chain-holdings";
 import { Boot } from "@/components/terminal/boot";
+import { LivePrice } from "@/components/terminal/live-total";
 import { CountUp } from "@/components/terminal/count-up";
 import { Kpi, Panel } from "@/components/terminal/panel";
 import { CoverageBadge, CoverageBar, ExtLink, Sol, coverageLevel } from "@/components/ui";
@@ -22,7 +23,7 @@ function Name({ r }: { r: Row }) {
       <Link href={`/entity/${r.id}`} className="group flex items-center gap-2.5">
         <Logo src={rowLogo(r)} name={r.name} size={16} />
         <span className="w-12 shrink-0 font-semibold text-accent">{r.ticker ?? "--"}</span>
-        <span className="max-w-[120px] truncate text-foreground group-hover:underline 2xl:max-w-[260px]" title={r.name}>{r.name}</span>
+        <span className="max-w-[120px] truncate text-foreground group-hover:underline min-[1400px]:max-w-[170px] 2xl:max-w-[260px]" title={r.name}>{r.name}</span>
       </Link>
     </td>
   );
@@ -89,7 +90,7 @@ export default function Etfs() {
               }
               note="98%+ of disclosed SOL found"
             />
-            <Kpi label="SOL / USD" value={price ? <CountUp to={price.usd} format="usd" afterBoot /> : "--"} note={<>CoinGecko API, {f.day(price?.day)}</>} />
+            <Kpi label="SOL / USD" value={price ? <span className="flex items-baseline gap-2 [&>span:last-child]:text-[12px]"><LivePrice coin="solana" usd={price.usd} /></span> : "--"} note={<>CoinGecko API, live</>} />
           </div>
         </div>
       </Panel>
@@ -137,7 +138,7 @@ export default function Etfs() {
               <tr>
                 <th className={th}>Fund</th>
                 <th className={thNum}>Keys</th>
-                <th className={thNum}>Top key</th>
+                <th className={thNum} title="Share of the SOL in wallets and stake accounts held by the largest key. Liquid staking tokens are left out.">Top key</th>
                 <th className={thNum}>Validators</th>
               </tr>
             </thead>
