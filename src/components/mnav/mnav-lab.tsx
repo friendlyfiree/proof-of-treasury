@@ -122,11 +122,12 @@ export function MnavLab({ data }: { data: MnavData }) {
   const [sel, setSel] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [ready, setReady] = useState(false);
+  const [full, setFull] = useState(false);
 
   // scenario from the URL, so a shared link opens the same view
   useEffect(() => {
     const u = readUrl();
-    setShocks(u.shocks);
+    if (Object.keys(u.shocks).length) setShocks(u.shocks); // an empty scenario keeps the first render, so the table is not worked out twice
     setBeta(u.beta);
     setCoin(u.coin);
     setSel(u.sel);
@@ -146,11 +147,22 @@ export function MnavLab({ data }: { data: MnavData }) {
           setLiveAt(d.at);
         })
         .catch(() => {});
-    load();
-    const t = setInterval(load, 60_000);
+    // the first refresh waits for the page to finish loading
+    let t: ReturnType<typeof setInterval> | undefined;
+    let first: ReturnType<typeof setTimeout> | undefined;
+    const begin = () => {
+      first = setTimeout(() => {
+        load();
+        t = setInterval(load, 60_000);
+      }, 1000);
+    };
+    if (document.readyState === "complete") begin();
+    else window.addEventListener("load", begin, { once: true });
     return () => {
       alive = false;
+      clearTimeout(first);
       clearInterval(t);
+      window.removeEventListener("load", begin);
     };
   }, []);
 
@@ -388,7 +400,7 @@ export function MnavLab({ data }: { data: MnavData }) {
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ c, r, price }) => {
+              {(full || query ? rows : rows.slice(0, FIRST_ROWS)).map(({ c, r, price }) => {
                 const active = selected?.c.id === c.id;
                 const toCost = dist(r.breakEven, price);
                 const toOne = dist(r.mnavOneAt, price);
@@ -421,6 +433,11 @@ export function MnavLab({ data }: { data: MnavData }) {
               })}
             </tbody>
           </table>
+          {!full && !query && rows.length > FIRST_ROWS ? (
+            <button type="button" onClick={() => setFull(true)} className="w-full border-t border-border py-1.5 text-[12px] uppercase tracking-wider text-muted-foreground hover:bg-muted/60 hover:text-foreground">
+              Show all {rows.length}
+            </button>
+          ) : null}
         </div>
         <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
           {RISK_NOTE} To cost: how far the main coin can move before holdings are worth what was paid. To mNAV 1: how far it can move before the company is valued at its crypto, share

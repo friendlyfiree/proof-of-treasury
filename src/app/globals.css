@@ -123,8 +123,9 @@ summary:focus-visible {
 }
 
 /* panels rise in once, staggered by --i */
+/* starts at 1% opacity, not 0: a fully transparent first frame would keep the panel title from counting as painted until the scripts finish */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0.01; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
 .rise {
