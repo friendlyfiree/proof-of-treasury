@@ -49,9 +49,8 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           <div style={{ display: "flex", fontSize: 46, fontWeight: 700, marginTop: 44, lineHeight: 1.1 }}>{r.name}</div>
           <div style={{ display: "flex", fontSize: 120, fontWeight: 700, color: tone.screen, marginTop: 26, letterSpacing: -3 }}>{big}</div>
           <div style={{ display: "flex", fontSize: 26, color: MUTED, marginTop: 4 }}>
-            {r.coverage !== null ? `of what it reports, found on-chain${r.verdict === "partial" ? " so far" : ""}` : `held at ${r.addresses.toLocaleString("en-US")} addresses we traced`}
+            {r.coverage !== null ? "of what it reports, found on-chain" : `held at ${r.addresses.toLocaleString("en-US")} addresses we traced`}
           </div>
-          {r.verdict === "partial" ? <div style={{ display: "flex", fontSize: 22, color: MUTED, marginTop: 10 }}>The rest is not yet attributed.</div> : null}
           <div style={{ display: "flex", fontSize: 18, color: MUTED, marginTop: "auto" }}>
             {`Every address on the receipt links to a public explorer.${r.usd !== null ? " Prices: Data by CoinGecko API" : ""}`}
           </div>

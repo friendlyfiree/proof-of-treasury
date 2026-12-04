@@ -1,6 +1,7 @@
 import "server-only";
 import { shortAddress } from "./format";
 import { logoOf } from "./logos";
+import type { Transfer, TransferEntity } from "./transfers";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -281,11 +282,8 @@ export function rows(): Row[] {
     const buys = file?.transactions.filter((t) => t.type === "buy") ?? [];
     const estimable = buys.length > 0 && buys.every((t) => t.value_usd !== null) && !file?.transactions.some((t) => t.type !== "buy");
     const cgCost = h?.total_entry_value_usd || null;
-    const paid = estimable ? buys.reduce((a, t) => a + (t.value_usd ?? 0), 0) : null;
-    const bought = buys.reduce((a, t) => a + t.holding_net_change, 0);
-    const cost = cgCost ?? paid;
-    // CoinGecko's own figure is cost over holdings; an estimate is cost over the SOL bought
-    const avg = cgCost && c.total_holdings ? cgCost / c.total_holdings : paid && bought > 0 ? paid / bought : null;
+    const cost = cgCost ?? (estimable ? buys.reduce((a, t) => a + (t.value_usd ?? 0), 0) : null);
+    const avg = cost && c.total_holdings ? cost / c.total_holdings : null;
     out.push(
       withChain({
         id: c.entity_id,
@@ -630,7 +628,7 @@ export function constellation(maxValidators = 14): Constellation {
   const validators: Constellation["validators"] = top.map(([vote, sol]) => ({ vote, name: names.get(vote) ?? shortAddress(vote), sol }));
   const idx = new Map(top.map(([vote], i) => [vote, i]));
   const otherSol = [...totals.entries()].filter(([v]) => !idx.has(v)).reduce((a, [, s]) => a + s, 0);
-  if (otherSol > 0) validators.push({ vote: "other", name: `${totals.size - top.length} ${totals.size - top.length === 1 ? "other" : "others"}`, sol: otherSol });
+  if (otherSol > 0) validators.push({ vote: "other", name: `${totals.size - top.length} OTHERS`, sol: otherSol });
   const merged = new Map<string, number>();
   for (const l of raw) {
     const v = idx.get(l.voter) ?? validators.length - 1;
@@ -818,4 +816,41 @@ export function chainRows(): { rows: ChainRow[]; btc_block: number | null; fetch
     ...(evm?.entities ?? []).map((e) => ({ ...e, key: `${e.id}:${e.coin}` })),
   ];
   return { rows, btc_block: btc?.block_height ?? null, fetched_at: evm?.fetched_at ?? btc?.fetched_at ?? null };
+}
+
+// ---------- Live feed: latest transfers across chains ----------
+
+export type LiveEntity = TransferEntity & { href: string; logo: string | null };
+export type LiveFeed = {
+  fetched_at: string;
+  events: Transfer[];
+  entities: Record<string, LiveEntity>;
+  prices: Record<string, number | null>;
+  addresses: number;
+  hot: number;
+};
+
+/** The daily transfers file, with a page link per entity, for the live feed's first render. */
+export function liveFeed(max = 120): LiveFeed | null {
+  const file = read<{ fetched_at: string; entities: Record<string, TransferEntity>; hot: Record<string, unknown[]>; keys: Record<string, Record<string, string[]>>; events: Transfer[] }>("onchain/transfers.json");
+  if (!file) return null;
+  const pages = new Map(rows().filter((r) => r.registry_id).map((r) => [r.registry_id!, `/entity/${r.id}`]));
+  const panel = { etf: "/etfs#chains", treasury_company: "/treasuries#chains-companies", government: "/treasuries#chains-governments" } as const;
+  const chainIds = new Set(chainRows().rows.map((r) => r.id));
+  const events = file.events.slice(0, max);
+  const entities: Record<string, LiveEntity> = {};
+  for (const [key, e] of Object.entries(file.entities)) {
+    const [family, id] = key.split(":");
+    const page = family === "solana" ? pages.get(id) : chainIds.has(id) ? `/entity/${id}` : undefined;
+    entities[key] = { ...e, href: page ?? panel[e.kind], logo: logoOf({ id, name: e.name, kind: e.kind }) };
+  }
+  const prices = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
+  return {
+    fetched_at: file.fetched_at,
+    events,
+    entities,
+    prices: Object.fromEntries(Object.entries(prices).map(([c, p]) => [c, p.usd])),
+    addresses: Object.values(file.keys).reduce((a, g) => a + Object.values(g).reduce((b, l) => b + l.length, 0), 0),
+    hot: Object.values(file.hot).reduce((a, l) => a + l.length, 0),
+  };
 }

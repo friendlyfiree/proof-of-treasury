@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
-const btn = "flex h-10 items-center border border-border-strong bg-background/60 px-4 text-xs hover:border-accent hover:text-accent";
+const btn = "flex h-10 items-center border border-border-strong bg-background/60 px-4 text-[12px] tracking-wider hover:border-accent hover:text-accent";
 
 /** Share, copy, download and print again. The receipt prints without any of this: the animation is CSS. */
 export function ReceiptActions({ url, text, card, back }: { url: string; text: string; card: string; back: string }) {
@@ -21,9 +21,9 @@ export function ReceiptActions({ url, text, card, back }: { url: string; text: s
         href={`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex h-10 items-center bg-accent px-4 text-sm font-semibold text-accent-foreground hover:brightness-110"
+        className="flex h-10 items-center bg-accent px-4 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110"
       >
-        Share on X
+        SHARE ON X
       </a>
       <button
         type="button"
@@ -35,16 +35,16 @@ export function ReceiptActions({ url, text, card, back }: { url: string; text: s
           })
         }
       >
-        {copied ? "Copied" : "Copy link"}
+        {copied ? "COPIED" : "COPY LINK"}
       </button>
       <a href={card} download className={btn}>
-        Download card
+        DOWNLOAD CARD
       </a>
       <button type="button" className={btn} onClick={again}>
-        Print again
+        PRINT AGAIN
       </button>
       <Link href={back} className={btn}>
-        All addresses
+        ALL ADDRESSES &rarr;
       </Link>
     </div>
   );

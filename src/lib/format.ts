@@ -1,11 +1,7 @@
 // Number display rules: null/NaN shows "--", never -0, never scientific notation,
-// compact values abbreviate (K/M/B/T), detailed values show the full number,
-// negatives carry a true minus sign (U+2212), never a hyphen.
+// compact values abbreviate (K/M/B/T), detailed values show the full number.
 
 const DASH = "--";
-export const MINUS = "−";
-/** Swap a leading hyphen-minus for the typographic minus. */
-const minus = (s: string) => s.replace(/^([<>]?)-/, `$1${MINUS}`);
 const ok = (n: number | null | undefined): n is number => typeof n === "number" && Number.isFinite(n);
 const noNegZero = (s: string) => (/^-[0.,%x$]*$/.test(s.replace(/[A-Z]/g, "")) ? s.slice(1) : s);
 
@@ -40,9 +36,9 @@ export function sol(n: number | null | undefined, mode: "compact" | "detailed" =
   if (!ok(n)) return DASH;
   if (n === 0) return "0";
   const a = Math.abs(n);
-  if (a < 0.0001) return n > 0 ? "<0.0001" : `>${MINUS}0.0001`;
-  if (mode === "compact" && a >= 1000) return minus(noNegZero(abbreviate(n, 2)));
-  return minus(noNegZero(grouped(n, a >= 1 ? 2 : 4)));
+  if (a < 0.0001) return n > 0 ? "<0.0001" : ">-0.0001";
+  if (mode === "compact" && a >= 1000) return noNegZero(abbreviate(n, 2));
+  return noNegZero(grouped(n, a >= 1 ? 2 : 4));
 }
 
 /** USD value. Compact: $594.8M. Detailed: $594,753,136 */
@@ -50,8 +46,8 @@ export function usd(n: number | null | undefined, mode: "compact" | "detailed" =
   if (!ok(n)) return DASH;
   if (n === 0) return "$0.00";
   const a = Math.abs(n);
-  if (a < 0.01) return n > 0 ? "<$0.01" : `>${MINUS}$0.01`;
-  const sign = n < 0 ? MINUS : "";
+  if (a < 0.01) return n > 0 ? "<$0.01" : ">-$0.01";
+  const sign = n < 0 ? "-" : "";
   if (mode === "compact" && a >= 1000) return `${sign}$${abbreviate(a, 1)}`;
   return `${sign}$${grouped(a, a >= 1000 ? 0 : 2)}`;
 }
@@ -62,9 +58,9 @@ export function pct(r: number | null | undefined, opts: { signed?: boolean; deci
   const d = opts.decimals ?? 1;
   const v = r * 100;
   if (v === 0) return `${(0).toFixed(d)}%`;
-  if (Math.abs(v) < 10 ** -d) return `${v > 0 ? "<" : `>${MINUS}`}${(10 ** -d).toFixed(d)}%`;
+  if (Math.abs(v) < 10 ** -d) return `${v > 0 ? "<" : ">-"}${(10 ** -d).toFixed(d)}%`;
   const s = v.toFixed(d);
-  const out = minus(noNegZero(s));
+  const out = noNegZero(s);
   return `${opts.signed && v > 0 && !/^0\.0*$/.test(out) ? "+" : ""}${out}%`;
 }
 
@@ -75,55 +71,14 @@ export function ratio(n: number | null | undefined): string {
   return `${n.toFixed(2)}x`;
 }
 
-/** A signed amount: +1,250 or −1,250, formatted by fn. */
-export function signed(n: number | null | undefined, fn: (x: number) => string): string {
-  if (!ok(n)) return DASH;
-  const t = fn(Math.abs(n));
-  return n > 0 ? `+${t}` : n < 0 ? `${MINUS}${t}` : t;
-}
-
-/** Whole SOL with thousands separators, for columns that must line up: 4,464,745 */
-export function solInt(n: number | null | undefined): string {
-  if (!ok(n)) return DASH;
-  if (n !== 0 && Math.abs(n) < 1) return minus(n.toFixed(2));
-  return minus(noNegZero(grouped(Math.round(n), 0)));
-}
-
-export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-/** 2026-12-02 -> Dec 2, 2026 (en-US order, fixed three-letter months whatever the runtime locale data says) */
+/** 2026-12-02 -> 2 Dec 2026 */
 export function day(iso: string | null | undefined): string {
   if (!iso) return DASH;
   const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
-  return Number.isNaN(d.getTime()) ? DASH : `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+  return Number.isNaN(d.getTime()) ? DASH : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
-/** ms -> Sep 2025 */
-export const monthYear = (ms: number) => { const d = new Date(ms); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
-
-/** 2026-12-02 -> Dec 2, for date columns inside one year */
-export function dayShort(iso: string | null | undefined): string {
-  const d = day(iso);
-  return d === DASH ? d : d.replace(/, \d{4}$/, "");
-}
-
-/** ISO time -> Dec 3, 2026, 14:15 UTC */
-export function stamp(iso: string | null | undefined): string {
-  if (!iso || iso.length < 16) return day(iso);
-  return `${day(iso)}, ${iso.slice(11, 16)} UTC`;
-}
-
-/** Milliseconds ago -> "now", "12 min ago", "8 h ago", "3 d ago" */
-export function ago(ms: number): string {
-  const m = Math.max(0, Math.round(ms / 60_000));
-  if (m < 1) return "now";
-  if (m < 60) return `${m} min ago`;
-  const h = Math.round(m / 60);
-  if (h < 48) return `${h} h ago`;
-  return `${Math.round(h / 24)} d ago`;
-}
-
-export const shortAddress = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
+export const shortAddress = (a: string) => `${a.slice(0, 4)}...${a.slice(-4)}`;
 
 const LEGAL = /,?\s+(Inc\.?|Corp\.?|Corporation|Ltd\.?|Limited|PLC|S\.A\.|AG|SE|N\.V\.|Co\.,?\s*Ltd\.?|Co\.?|Holdings?|Group|L\.P\.)$/i;
 

@@ -4,16 +4,13 @@ import { notFound } from "next/navigation";
 import { CgCredit } from "@/components/cg";
 import { HoldingChart } from "@/components/holding-chart";
 import { PurchaseHistory } from "@/components/mnav/purchase-history";
-import { Kpi, Panel } from "@/components/terminal/panel";
-import { CoverageBadge, ExtLink, SolChange, TERMS, Term, solscan } from "@/components/ui";
-
-const part = (x: number | null) => (x === null ? "--" : String(Math.round(x * 100)));
+import { Panel } from "@/components/terminal/panel";
+import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, solscan } from "@/components/ui";
 import { ChainHolderPage, CoinTable } from "@/components/entity/chain-holder";
 import { Logo } from "@/components/logo";
 import { rowLogo } from "@/lib/logos";
 import { chainHolder, chainHolderIds } from "@/lib/holder";
-import { company, flows, flowsData, insights, mnavData, onchainEntity, registryEntity, row, rows, solPrice } from "@/lib/data";
-import { validatorLabel } from "@/lib/feed-data";
+import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, row, rows, solPrice, validators } from "@/lib/data";
 import * as f from "@/lib/format";
 import { type Prices, riskLevel, simulate } from "@/lib/mnav";
 
@@ -28,16 +25,10 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const id = (await params).id;
   const r = row(id) ?? chainHolder(id);
-  if (!r) return { title: "Not found" };
-  const title = `${r.name}${r.ticker ? ` (${r.ticker})` : ""}`;
-  const sol = "disclosed" in r ? r : null;
-  const description = sol
-    ? `${r.name} reports ${sol.disclosed ? `${f.sol(sol.disclosed.sol)} SOL` : "no SOL figure yet"}; ${sol.onchain_sol === null ? "no addresses are attributed yet" : `${f.sol(sol.onchain_sol)} SOL sits at attributed addresses on Solana${sol.coverage !== null ? ` (${f.pct(sol.coverage)})` : ""}`}.`
-    : `${r.name}: what it reports next to what its attributed addresses hold, chain by chain.`;
-  return { title, description, openGraph: { siteName: "Proof of Treasury", type: "website", title, description } };
+  return { title: r ? `${r.name}${r.ticker ? ` (${r.ticker})` : ""}` : "Not found" };
 }
 
-const th = "h-7 px-3 text-left text-xs font-medium text-muted-foreground whitespace-nowrap";
+const th = "h-7 px-3 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
 const td = "px-3 py-1.5 whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
@@ -50,7 +41,10 @@ const KIND_LABEL: Record<string, string> = {
   not_found: "Closed or empty",
 };
 
-const FLOW_WORD = { IN: "In", OUT: "Out", STAKE: "Stake", UNSTAKE: "Unstake" } as const;
+const ago = (t: number, now: number) => {
+  const h = Math.round((now - t) / 3_600_000);
+  return h < 48 ? `${h}h ago` : `${Math.round(h / 24)}d ago`;
+};
 
 export default async function EntityPage({ params }: Props) {
   const { id } = await params;
@@ -64,7 +58,7 @@ export default async function EntityPage({ params }: Props) {
   const price = solPrice();
   const c = r.coingecko_id ? company(r.coingecko_id) : null;
   const oc = r.registry_id ? onchainEntity(r.registry_id) : null;
-  const names: Record<string, string> = Object.fromEntries(insights().validators.map((v) => [v.vote, validatorLabel(v)]));
+  const names = Object.fromEntries(Object.entries(validators()?.validators ?? {}).map(([vote, v]) => [vote, v.name]).filter((e): e is [string, string] => !!e[1]));
   const reg = r.registry_id ? registryEntity(r.registry_id) : null;
   const evidence = new Map(reg?.wallets.map((w) => [w.address, w]) ?? []);
   const fl = flows(r);
@@ -100,109 +94,96 @@ export default async function EntityPage({ params }: Props) {
   const px: Prices = Object.fromEntries(Object.entries(md?.prices ?? {}).map(([k, v]) => [k, v.usd]));
   const sim = mc ? simulate(mc, px, px, { shocks: {}, beta: 1 }) : null;
   const vsCost = r.avg_cost_usd && price ? price.usd / r.avg_cost_usd - 1 : null;
+  const gap = r.coverage !== null && r.coverage < 0.98 ? (r.disclosed?.sol ?? 0) - (r.onchain_sol ?? 0) : null;
 
-  // the research note: what the holder reports, where we find it, and the coverage
-  const who = r.kind === "etf" ? (r.issuer ?? r.name) : r.name;
-  const unit = r.kind === "etf" ? "fund" : "company";
-  const nStake = oc?.stake_account_count ?? 0;
-  const nWallets = oc?.wallets.filter((w) => w.kind === "wallet").length ?? 0;
-  const plural = (n: number, w: string) => `${n.toLocaleString("en-US")} ${w}${n === 1 ? "" : "s"}`;
-  const where = [nStake ? plural(nStake, "stake account") : null, nWallets ? plural(nWallets, "wallet") : null].filter(Boolean).join(" and ");
-  const note = [
-    r.disclosed ? `${who} reports ${f.sol(r.disclosed.sol)} SOL${r.kind === "etf" && r.ticker ? ` for ${r.ticker}` : ""}, as of ${f.day(r.disclosed.as_of)}.` : `We have no reported SOL figure for ${r.name} yet.`,
-    oc ? `${f.sol(r.onchain_sol)} SOL sits in ${where || "addresses"} attributed to the ${unit}.` : `No addresses are attributed to the ${unit} yet.`,
-    r.coverage !== null ? `Coverage: ${f.pct(r.coverage)}${r.coverage < 0.98 ? "; the rest is not yet attributed" : ""}.` : "",
-  ].join(" ");
+  const kpis = [
+    { l: "Disclosed", v: <Sol n={r.disclosed?.sol} />, note: r.disclosed ? r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{f.day(r.disclosed.as_of)}</ExtLink> : f.day(r.disclosed.as_of) : "not sourced yet" },
+    { l: "Seen on Solana", v: <Sol n={r.onchain_sol} />, note: oc ? `slot ${oc.slot.toLocaleString("en-US")}` : "no wallets attributed yet" },
+    { l: "Coverage", v: <CoverageBar coverage={r.coverage} />, note: "on-chain / disclosed" },
+    ...(r.kind === "company"
+      ? [
+          { l: "SOL vs avg cost", v: <span className={vsCost === null ? "" : vsCost >= 0 ? "text-positive" : "text-negative"}>{f.pct(vsCost, { signed: true, decimals: 0 })}</span>, note: `avg ${f.usd(r.avg_cost_usd, "detailed")}${r.cost_basis_estimated ? ", estimated" : ""}` },
+          { l: "Risk", v: <Risk score={sim?.risk ?? null} partial={!!sim && Object.values(sim.riskParts).includes(null)} />, note: sim?.risk !== null && sim ? `${riskLevel(sim.risk)}, mNAV ${f.ratio(sim.mnav)}` : "no cost or mNAV" },
+        ]
+      : [
+          { l: "Staked", v: f.pct(r.staked_share), note: "of on-chain SOL" },
+          { l: "Net flow, 30d", v: <span className={net30 === null || net30 === 0 ? "" : net30 > 0 ? "text-positive" : "text-negative"}>{net30 === null ? "--" : `${net30 > 0 ? "+" : net30 < 0 ? "-" : ""}${f.sol(Math.abs(net30))}`}</span>, note: t30 ? `${t30.count} transactions` : "no data" },
+        ]),
+  ];
 
   return (
-    <div className="space-y-14 pb-8">
-      <header className="pt-2 lg:pt-4">
-        <Link href={r.kind === "etf" ? "/etfs" : "/treasuries#trsy"} className="text-xs text-muted-foreground hover:text-foreground">
-          &larr; {r.kind === "etf" ? "ETFs" : "Treasury companies"}
-        </Link>
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
-          <Logo src={rowLogo(r)} name={r.name} size={32} />
-          <h1 className="font-serif text-[30px] leading-[1.1] font-medium sm:text-[2.5rem]">
-            {r.ticker ? <span className="mr-3">{r.ticker}</span> : null}
-            <span className="text-muted-foreground">{r.name}</span>
-          </h1>
-          <CoverageBadge coverage={r.coverage} size="md" />
-        </div>
-        <p className="mt-2 text-xs text-muted-foreground">{[r.kind === "etf" ? "ETF or ETP" : "Treasury company", r.issuer, r.country].filter(Boolean).join(" · ")}</p>
-        <div className="mt-6 grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-          <div>
-            <p className="max-w-2xl font-serif text-xl leading-snug text-pretty">{note}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              {oc ? (
-                <Link href={`/receipt/${r.id}`} className="inline-flex h-10 items-center bg-accent px-4 text-sm font-semibold text-accent-foreground transition-[filter] duration-150 hover:brightness-110">
-                  Print proof receipt
-                </Link>
-              ) : null}
-              {r.kind === "company" ? (
-                <Link href={`/treasuries?sel=${r.id}`} className="inline-flex h-10 items-center border border-border-strong px-4 text-sm hover:border-foreground">
-                  Stress test
-                </Link>
-              ) : null}
-            </div>
-          </div>
-          <div className="rule">
-            <Kpi
-              label="Reported"
-              value={r.disclosed ? `${f.solInt(r.disclosed.sol)} SOL` : "--"}
-              note={r.disclosed ? (r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{r.kind === "etf" ? "Issuer page" : "Filing"}, {f.day(r.disclosed.as_of)}</ExtLink> : f.day(r.disclosed.as_of)) : "not sourced yet"}
-            />
-            <Kpi label="Found on Solana" value={oc ? `${f.solInt(r.onchain_sol)} SOL` : "--"} note={oc ? `read at slot ${oc.slot.toLocaleString("en-US")}` : "no addresses attributed yet"} />
-            <Kpi label="Coverage" num={`cov:${r.id}`} value={f.pct(r.coverage)} tone={r.coverage === null ? "" : r.coverage >= 0.98 ? "text-verified" : "text-partial"} />
-            {r.kind === "company" ? (
-              <>
-                <Kpi label="SOL price vs average cost" value={f.pct(vsCost, { signed: true, decimals: 0 })} tone={vsCost === null ? "" : vsCost >= 0 ? "text-positive" : "text-negative"} note={`average cost ${f.usd(r.avg_cost_usd, "detailed")}, ${r.cost_basis_estimated ? "estimated from purchases" : "CoinGecko cost basis"}`} />
-                <Kpi
-                  label={<Term note={TERMS.risk}>Risk score</Term>}
-                  value={sim?.risk ?? "--"}
-                  tone={sim?.risk == null ? "" : sim.risk >= 67 ? "text-negative" : sim.risk >= 34 ? "text-accent" : "text-positive"}
-                  note={sim && sim.risk !== null ? `${riskLevel(sim.risk)?.toLowerCase()}: ${part(sim.riskParts.cost)} from cost, ${part(sim.riskParts.valuation)} from valuation, mNAV ${f.ratio(sim.mnav)}` : "no cost or mNAV"}
-                />
-              </>
-            ) : (
-              <>
-                <Kpi label="Staked" value={f.pct(r.staked_share)} note="of the SOL found" />
-                <Kpi label="Net flow, 30 days" value={net30 === null ? "--" : `${f.signed(net30, f.solInt)} SOL`} tone={net30 === null || net30 === 0 ? "" : net30 > 0 ? "text-positive" : "text-negative"} note={t30 ? plural(t30.count, "transaction") : undefined} />
-              </>
+    <div className="space-y-3">
+      <header className="border border-border bg-card">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-4 py-3">
+          <Link href={r.kind === "etf" ? "/etfs" : "/treasuries#trsy"} className="text-[12px] tracking-wider text-muted-foreground hover:text-accent">
+            &larr; {r.kind === "etf" ? "ETFs" : "TREASURIES"}
+          </Link>
+          <Logo src={rowLogo(r)} name={r.name} size={28} />
+          {r.ticker && <span className="text-[22px] font-semibold tracking-tight text-accent">{r.ticker}</span>}
+          <h1 className="font-sans text-[20px] font-medium tracking-tight">{r.name}</h1>
+          <CoverageBadge coverage={r.coverage} />
+          <span className="border border-border-strong px-1.5 text-[12px] tracking-wider text-muted-foreground">{r.kind === "etf" ? "ETF / ETP" : "TREASURY CO."}</span>
+          <span className="text-[12px] text-muted-foreground">{[r.issuer, r.country].filter(Boolean).join(", ")}</span>
+          <span className="ml-auto flex items-center gap-3">
+            {r.kind === "company" && (
+              <Link href={`/treasuries?sel=${r.id}`} className="text-[12px] tracking-wider text-accent hover:underline">
+                STRESS TEST &rarr;
+              </Link>
             )}
-          </div>
+            {oc ? (
+              <Link href={`/receipt/${r.id}`} className="flex h-7 items-center bg-accent px-2.5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
+              PRINT PROOF RECEIPT
+            </Link>
+            ) : null}
+          </span>
         </div>
+        <dl className="grid grid-cols-2 divide-border sm:grid-cols-5 sm:divide-x">
+          {kpis.map((k) => (
+            <div key={k.l} className="min-w-0 px-4 py-2.5">
+              <dt className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
+              <dd className="mt-1 text-[20px] tabular-nums">{k.v}</dd>
+              <dd className="text-[12px] text-dim">{k.note}</dd>
+            </div>
+          ))}
+        </dl>
+        {gap !== null && gap > 0 ? (
+          <p className="border-t border-border bg-partial-bg px-4 py-2 font-sans text-[12px]">
+            About {f.sol(gap)} SOL of the disclosed figure is not yet verified on-chain. Usually some custody wallets are not attributed yet; it is not a finding about the{" "}
+            {r.kind === "etf" ? "fund" : "company"}.
+          </p>
+        ) : null}
       </header>
 
-      <div className="grid grid-cols-1 gap-14 xl:grid-cols-12 xl:gap-10">
-        <div className="space-y-14 xl:col-span-8">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
+        <div className="space-y-3 xl:col-span-8">
           {other ? (
-            <Panel title="On other chains" meta={`${f.usd(other.usd)} at ${other.addresses} more addresses`} i={0}>
+            <Panel code="XCH" title="On other chains" meta={`${f.usd(other.usd)} at ${other.addresses} more addresses`} i={0}>
               <CoinTable h={other} />
             </Panel>
           ) : null}
-          <Panel title="Reported and found on-chain" meta={c ? <CgCredit /> : "Issuer figure and attributed addresses"}>
+          <Panel code="HOLD" title="Disclosed vs on-chain" meta={c ? <CgCredit /> : "Issuer figure and attributed wallets, daily"} i={0}>
             {c ? (
-              <HoldingChart points={c.holding_chart.holdings} onchain={chainSeries} label="Reported: company filings. Found: attributed addresses, daily." />
+              <HoldingChart points={c.holding_chart.holdings} onchain={chainSeries} label="Disclosed: company filings. On-chain: attributed wallets, daily." />
             ) : rebuilt.length > 2 ? (
               <HoldingChart
                 points={disclosedSeries}
                 onchain={rebuilt}
-                label={`Reported: issuer figure. Found: rebuilt from today's balance and every transaction of 1 SOL or more over ${fd!.window_days} days; staking rewards not included.`}
+                label={`Disclosed: issuer figure. On-chain: rebuilt from today's balance and every transaction of 1 SOL or more over ${fd!.window_days} days; staking rewards not included.`}
               />
             ) : disclosedSeries.length || chainSeries.length ? (
-              <HoldingChart points={disclosedSeries} onchain={chainSeries} label="Reported: issuer figure. Found: attributed addresses, daily." />
+              <HoldingChart points={disclosedSeries} onchain={chainSeries} label="Disclosed: issuer figure. On-chain: attributed wallets, daily." />
             ) : (
               <p className="px-4 py-3 text-muted-foreground">No series recorded yet.</p>
             )}
           </Panel>
 
           {r.kind === "company" && c ? (
-            <Panel title="Every SOL purchase" meta={`${c.transactions.length} filings`} i={1}>
+            <Panel code="BUYS" title="Every SOL purchase" meta={`${c.transactions.length} filings`} i={1}>
               <PurchaseHistory id={r.id} coin="solana" livePrice={price?.usd ?? null} heading={false} />
               <details className="border-t border-border">
-                <summary className="cursor-pointer px-3 py-2 text-xs text-muted-foreground hover:text-foreground">All {c.transactions.length} filings</summary>
+                <summary className="cursor-pointer px-3 py-2 text-[12px] tracking-wider text-muted-foreground hover:text-foreground">ALL {c.transactions.length} FILINGS</summary>
                 <div className="max-h-[360px] overflow-auto">
-                  <table className="w-full text-xs">
+                  <table className="w-full text-[12px]">
                     <thead className="sticky top-0 bg-panel-head">
                       <tr>
                         <th className={th}>Date</th>
@@ -215,7 +196,7 @@ export default async function EntityPage({ params }: Props) {
                     <tbody>
                       {[...c.transactions].reverse().map((t, i) => (
                         <tr key={`${t.day}-${i}`} className="border-t border-border">
-                          <td className={`${td} text-muted-foreground`}>{f.day(t.day)}</td>
+                          <td className={`${td} text-muted-foreground`}>{t.day}</td>
                           <td className={tdNum}>
                             <SolChange n={t.holding_net_change} />
                           </td>
@@ -235,20 +216,29 @@ export default async function EntityPage({ params }: Props) {
           ) : null}
 
           {tx.length || r.kind === "etf" ? (
-            <Panel title="Transactions on Solana" meta={<Link href="/#flows" className="hover:text-foreground">All funds</Link>}>
-              {t30 ? (
-                <p className="py-3 text-sm text-muted-foreground">
-                  Last 30 days: <span className="text-foreground tabular-nums">{f.solInt(t30.in)}</span> SOL in, <span className="text-foreground tabular-nums">{f.solInt(t30.out)}</span> SOL out,{" "}
-                  <span className="text-foreground tabular-nums">{f.solInt(t30.staked)}</span> staked and <span className="text-foreground tabular-nums">{f.solInt(t30.unstaked)}</span> unstaked.
-                </p>
-              ) : null}
+            <Panel code="FLOW" title="Transactions on Solana" meta={<Link href="/flows" className="hover:text-foreground">All funds &rarr;</Link>} i={2}>
+              {t30 && (
+                <div className="grid grid-cols-4 divide-x divide-border border-b border-border text-[12px]">
+                  {[
+                    { l: "In, 30d", v: f.sol(t30.in), cls: "text-positive" },
+                    { l: "Out, 30d", v: f.sol(t30.out), cls: "text-negative" },
+                    { l: "Staked", v: f.sol(t30.staked), cls: "text-accent" },
+                    { l: "Unstaked", v: f.sol(t30.unstaked), cls: "" },
+                  ].map((k) => (
+                    <div key={k.l} className="px-3 py-2">
+                      <p className="text-[12px] uppercase tracking-[0.14em] text-muted-foreground">{k.l}</p>
+                      <p className={`mt-0.5 text-[15px] tabular-nums ${k.cls}`}>{k.v}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
               {tx.length ? (
                 <ul className="max-h-[300px] overflow-auto">
                   {tx.slice(0, 30).map((e) => (
                     <li key={`${e.sig}-${e.k}`} className="border-t border-border first:border-t-0 hover:bg-muted/60">
-                      <a href={`https://solscan.io/tx/${e.sig}`} target="_blank" rel="noopener noreferrer" className="flex items-baseline gap-3 px-3 py-1.5 text-xs">
-                        <span className="w-20 shrink-0 text-xs text-dim tabular-nums">{f.ago(now - e.t)}</span>
-                        <span className={`w-16 shrink-0 text-xs ${e.k === "IN" ? "text-positive" : e.k === "OUT" ? "text-negative" : "text-link"}`}>{FLOW_WORD[e.k]}</span>
+                      <a href={`https://solscan.io/tx/${e.sig}`} target="_blank" rel="noopener noreferrer" className="flex items-baseline gap-3 px-3 py-1.5 text-[12px]">
+                        <span className="w-14 shrink-0 text-[12px] text-dim tabular-nums">{ago(e.t, now)}</span>
+                        <span className={`w-[62px] shrink-0 text-[12px] font-semibold tracking-wider ${e.k === "IN" ? "text-positive" : e.k === "OUT" ? "text-negative" : e.k === "STAKE" ? "text-accent" : "text-muted-foreground"}`}>{e.k}</span>
                         <span className="tabular-nums">{f.sol(e.s, "detailed")} SOL</span>
                         <span className="ml-auto truncate text-muted-foreground">{e.c ?? ""}</span>
                       </a>
@@ -258,18 +248,18 @@ export default async function EntityPage({ params }: Props) {
               ) : (
                 <p className="px-3 py-3 text-muted-foreground">No transactions of 1 SOL or more in the last 32 days.</p>
               )}
-              <p className="mt-3 text-xs text-muted-foreground">Out means SOL left the addresses attributed to this fund: a redemption, or a move to an address not yet attributed.</p>
+              <p className="border-t border-border px-3 py-1.5 font-sans text-[12px] text-dim">OUT means SOL left the wallets attributed to this fund: a redemption, or a move to a wallet not yet attributed.</p>
             </Panel>
           ) : null}
 
           {fl.length >= 3 ? (
-            <Panel title="Daily snapshots" meta="Change from one recorded day to the next" i={3}>
+            <Panel code="SNAP" title="Daily snapshots" meta="Change from one recorded day to the next" i={3}>
               <div className="max-h-[320px] overflow-auto">
-                <table className="w-full text-xs">
+                <table className="w-full text-[12px]">
                   <thead className="sticky top-0 bg-panel-head">
                     <tr>
                       <th className={th}>Day</th>
-                      <th className={thNum}>Reported</th>
+                      <th className={thNum}>Disclosed</th>
                       <th className={thNum}>Change</th>
                       <th className={thNum}>On-chain</th>
                       <th className={thNum}>Change</th>
@@ -278,7 +268,7 @@ export default async function EntityPage({ params }: Props) {
                   <tbody>
                     {fl.slice(0, 60).map((x) => (
                       <tr key={x.day} className="border-t border-border">
-                        <td className={`${td} text-muted-foreground`}>{f.day(x.day)}</td>
+                        <td className={`${td} text-muted-foreground`}>{x.day}</td>
                         <td className={tdNum}>{f.sol(x.disclosed_sol)}</td>
                         <td className={tdNum}>
                           <SolChange n={x.disclosed_change} />
@@ -296,24 +286,42 @@ export default async function EntityPage({ params }: Props) {
           ) : null}
         </div>
 
-        <div className="space-y-14 xl:col-span-4">
+        <div className="space-y-3 xl:col-span-4">
+          {sim ? (
+            <Panel code="RISK" title="Risk score" meta={<Link href={`/treasuries?sel=${r.id}`} className="hover:text-foreground">Stress test &rarr;</Link>} i={1}>
+              <div className="flex items-baseline gap-3 px-4 pt-3">
+                <span className={`text-[34px] leading-none tabular-nums ${sim.risk === null ? "text-dim" : sim.risk >= 67 ? "text-negative" : sim.risk >= 34 ? "text-accent" : "text-positive"}`}>{sim.risk ?? "--"}</span>
+                <span className="text-muted-foreground">{riskLevel(sim.risk) ?? ""}</span>
+              </div>
+              <dl className="grid grid-cols-2 gap-px px-4 py-3 text-[12px]">
+                <dt className="text-muted-foreground">From cost</dt>
+                <dd className="text-right tabular-nums">{sim.riskParts.cost === null ? "--" : Math.round(sim.riskParts.cost * 100)}</dd>
+                <dt className="text-muted-foreground">From valuation</dt>
+                <dd className="text-right tabular-nums">{sim.riskParts.valuation === null ? "--" : Math.round(sim.riskParts.valuation * 100)}</dd>
+                <dt className="text-muted-foreground">mNAV</dt>
+                <dd className="text-right tabular-nums">{f.ratio(sim.mnav)}</dd>
+              </dl>
+              <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-dim">{RISK_NOTE}</p>
+            </Panel>
+          ) : null}
+
           {oc ? (
-            <Panel title="On Solana" meta={`slot ${oc.slot.toLocaleString("en-US")}`} i={2}>
+            <Panel code="CHAIN" title="On Solana" meta={`slot ${oc.slot.toLocaleString("en-US")}`} i={2}>
               {[
                 { l: "Stake accounts", v: oc.stake_sol, note: `${oc.stake_account_count} accounts` },
                 { l: "Wallets", v: oc.wallet_sol, note: `${oc.wallets.filter((w) => w.kind === "wallet").length} wallets` },
                 { l: "Liquid staking tokens", v: oc.lst_sol, note: `${[...new Set((oc.lst_holdings ?? []).map((t) => t.symbol))].join(", ")}, in SOL` },
-              ].filter((x) => x.v > 0).map((x) => (
+              ].map((x) => (
                 <div key={x.l} className="flex items-baseline gap-3 border-t border-border px-4 py-2 first:border-t-0">
                   <span className="min-w-0 flex-1">
-                    {x.l} <span className="text-xs text-dim">{x.note}</span>
+                    {x.l} <span className="text-[12px] text-dim">{x.note}</span>
                   </span>
                   <span className="tabular-nums">{f.sol(x.v)}</span>
-                  <span className="w-12 text-right text-xs text-muted-foreground tabular-nums">{oc.total_sol ? f.pct(x.v / oc.total_sol, { decimals: 0 }) : ""}</span>
+                  <span className="w-12 text-right text-[12px] text-muted-foreground tabular-nums">{oc.total_sol ? f.pct(x.v / oc.total_sol, { decimals: 0 }) : ""}</span>
                 </div>
               ))}
-              <div className="border-t border-border px-4 py-2 text-xs">
-                Staked <span className="tabular-nums">{f.pct(oc.staked_share)}</span>
+              <div className="border-t border-border px-4 py-2 text-[12px]">
+                Staked <span className="text-accent tabular-nums">{f.pct(oc.staked_share)}</span>
                 <span className="text-dim"> of on-chain SOL is in active stake</span>
                 {oc.lst_sol > 0 && oc.total_sol ? (
                   <>
@@ -324,21 +332,21 @@ export default async function EntityPage({ params }: Props) {
               </div>
             </Panel>
           ) : (
-            <Panel title="On Solana" i={2}>
-              <p className="px-4 py-3 font-sans text-xs text-muted-foreground">
+            <Panel code="CHAIN" title="On Solana" i={2}>
+              <p className="px-4 py-3 font-sans text-[12px] text-muted-foreground">
                 No wallets are attributed to this {r.kind === "etf" ? "fund" : "company"} yet, so its holdings are not yet verified on-chain.
               </p>
             </Panel>
           )}
 
           {oc?.validators.length ? (
-            <Panel title="Validators" meta={`${oc.validators.length} validators`} i={3}>
+            <Panel code="VAL" title="Validators" meta={`${oc.validators.length} validators`} i={3}>
               <ul>
                 {oc.validators.slice(0, 10).map((v) => {
                   const share = v.delegated_sol / (oc.active_stake_sol || 1);
                   return (
                     <li key={v.voter} className="border-t border-border px-4 py-1.5 first:border-t-0">
-                      <div className="flex items-baseline gap-2 text-xs">
+                      <div className="flex items-baseline gap-2 text-[12px]">
                         <ExtLink href={solscan(v.voter)} className="min-w-0 flex-1 truncate">
                           {names[v.voter] ?? f.shortAddress(v.voter)}
                         </ExtLink>
@@ -346,7 +354,7 @@ export default async function EntityPage({ params }: Props) {
                         <span className="w-12 text-right text-muted-foreground tabular-nums">{f.pct(share, { decimals: 1 })}</span>
                       </div>
                       <div className="mt-1 h-0.5 bg-border">
-                        <div className="h-full bg-muted-foreground" style={{ width: `${Math.min(100, share * 100)}%` }} />
+                        <div className="h-full bg-accent" style={{ width: `${Math.min(100, share * 100)}%` }} />
                       </div>
                     </li>
                   );
@@ -356,23 +364,23 @@ export default async function EntityPage({ params }: Props) {
           ) : null}
 
           {oc ? (
-            <Panel title="Attributed addresses" meta={`${oc.wallets.length} addresses, ${oc.stake_accounts.length} stake accounts`} i={4}>
+            <Panel code="ADDR" title="Attributed addresses" meta={`${oc.wallets.length} addresses, ${oc.stake_accounts.length} stake accounts`} i={4}>
               <details>
-                <summary className="cursor-pointer px-4 py-2 text-xs text-muted-foreground hover:text-foreground">Addresses and evidence</summary>
+                <summary className="cursor-pointer px-4 py-2 text-[12px] tracking-wider text-muted-foreground hover:text-foreground">ADDRESSES AND EVIDENCE</summary>
                 <ul className="max-h-[360px] overflow-auto">
                   {oc.wallets.map((w) => {
                     const ev = evidence.get(w.address);
                     return (
-                      <li key={w.address} className="border-t border-border px-4 py-1.5 text-xs">
+                      <li key={w.address} className="border-t border-border px-4 py-1.5 text-[12px]">
                         <div className="flex items-baseline gap-2">
                           <ExtLink href={solscan(w.address)} className="font-mono">
                             {f.shortAddress(w.address)}
                           </ExtLink>
-                          <span className="text-xs text-dim">{KIND_LABEL[w.kind] ?? w.kind}</span>
+                          <span className="text-[12px] text-dim">{KIND_LABEL[w.kind] ?? w.kind}</span>
                           <span className="ml-auto tabular-nums">{f.sol(w.sol)}</span>
                         </div>
                         {ev ? (
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-[12px] text-muted-foreground">
                             {ev.label_status === "manual_verified" ? "Analyst verified" : "Found by heuristic"}, {f.pct(ev.confidence, { decimals: 0 })}
                             {ev.evidence.slice(0, 2).map((e, i) => (
                               <span key={i}>
@@ -389,14 +397,14 @@ export default async function EntityPage({ params }: Props) {
               </details>
               {oc.stake_accounts.length ? (
                 <details className="border-t border-border">
-                  <summary className="cursor-pointer px-4 py-2 text-xs text-muted-foreground hover:text-foreground">Stake accounts</summary>
+                  <summary className="cursor-pointer px-4 py-2 text-[12px] tracking-wider text-muted-foreground hover:text-foreground">STAKE ACCOUNTS</summary>
                   <ul className="max-h-[360px] overflow-auto">
                     {oc.stake_accounts.map((s) => (
-                      <li key={s.address} className="flex items-baseline gap-2 border-t border-border px-4 py-1.5 text-xs">
+                      <li key={s.address} className="flex items-baseline gap-2 border-t border-border px-4 py-1.5 text-[12px]">
                         <ExtLink href={solscan(s.address)} className="font-mono">
                           {f.shortAddress(s.address)}
                         </ExtLink>
-                        <span className="min-w-0 truncate text-xs text-dim">{s.voter ? (names[s.voter] ?? f.shortAddress(s.voter)) : s.status}</span>
+                        <span className="min-w-0 truncate text-[12px] text-dim">{s.voter ? (names[s.voter] ?? f.shortAddress(s.voter)) : s.status}</span>
                         <span className="ml-auto tabular-nums">{f.sol(s.sol)}</span>
                       </li>
                     ))}

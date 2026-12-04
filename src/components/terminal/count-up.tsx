@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import * as f from "@/lib/format";
 
 const FORMAT = {
@@ -13,33 +13,45 @@ const FORMAT = {
 export type CountFormat = keyof typeof FORMAT;
 
 /**
- * A figure that is right on first paint and eases to its new value when it changes,
- * so a live update reads as a change, not a flicker. Honors reduced motion.
+ * Counts up to the real value. The server renders the final value; with JS on, it stays hidden
+ * (data-countup="pending", see globals.css) until the count starts, so there is no flicker.
+ * afterBoot waits for the terminal boot sequence when it is playing.
  */
-export function CountUp({ to, format, ms = 700 }: { to: number; format: CountFormat; ms?: number }) {
+export function CountUp({ to, format, ms = 1200, afterBoot = false }: { to: number; format: CountFormat; ms?: number; afterBoot?: boolean }) {
   const [n, setN] = useState(to);
-  const from = useRef(to);
+  const [pending, setPending] = useState(true);
 
   useEffect(() => {
-    const start = from.current;
-    from.current = to;
-    if (start === to || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setN(to);
+    // reduced motion, or the script arrived late and the CSS fallback already shows the final value
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || performance.now() > 1400) {
+      setPending(false);
       return;
     }
+    const boot = document.querySelector(".boot");
+    const booting = afterBoot && !!boot && !document.documentElement.dataset.booted;
     let raf = 0;
-    const t0 = performance.now();
-    const tick = (t: number) => {
-      const p = Math.min((t - t0) / ms, 1);
-      setN(start + (to - start) * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) raf = requestAnimationFrame(tick);
+    setN(0);
+    setPending(false);
+    const timer = setTimeout(
+      () => {
+        const t0 = performance.now();
+        const tick = (t: number) => {
+          const p = Math.min((t - t0) / ms, 1);
+          setN(to * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      },
+      booting ? 2600 : 120,
+    );
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(raf);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [to, ms]);
+  }, [to, ms, afterBoot]);
 
   return (
-    <span className="tabular-nums" title={String(to)}>
+    <span className="tabular-nums" title={String(to)} data-countup={pending ? "pending" : undefined}>
       {FORMAT[format](n)}
     </span>
   );

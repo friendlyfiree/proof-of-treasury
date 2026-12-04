@@ -4,24 +4,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SECTIONS } from "@/lib/nav";
 
-/** The four sections. sections: the tab each holder page belongs under, by entity id. */
+/** sections: the nav item each holder page belongs under, by entity id */
 export function FnNav({ sections }: { sections: Record<string, string> }) {
   const path = usePathname();
-  const entity = path.startsWith("/entity/") || path.startsWith("/receipt/") ? (sections[path.split("/")[2]] ?? "/etfs") : null;
+  const entity = path.startsWith("/entity/") ? (sections[path.split("/")[2]] ?? "/etfs") : null;
   return (
-    <nav aria-label="Sections" className="flex h-full items-stretch gap-4 sm:gap-6">
+    <nav aria-label="Sections" className="flex h-8 items-stretch overflow-x-auto border-b border-border bg-card text-[12px] [scrollbar-width:none]">
       {SECTIONS.map((it) => {
         const active = it.href === path || (it.href !== "/" && path.startsWith(it.href)) || it.href === entity;
         return (
           <Link
             key={it.k}
             href={it.href}
-            title={`${it.name} (${it.k})`}
             aria-current={active ? "page" : undefined}
-            className={`relative flex items-center text-sm transition-colors duration-[var(--dur-ui)] ${
-              active ? "text-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-accent" : "text-muted-foreground hover:text-foreground"
+            className={`flex shrink-0 items-center gap-2 border-r border-border px-3 tracking-wider transition-colors ${
+              active ? "bg-accent-soft text-accent" : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
+            <span className={`px-1 text-[12px] font-semibold ${active ? "bg-accent text-accent-foreground" : "bg-[#1b2027] text-link"}`}>{it.k}</span>
             {it.label}
           </Link>
         );

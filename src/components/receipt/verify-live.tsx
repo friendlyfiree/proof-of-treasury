@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Stamp } from "@/components/stamp";
 import { createPortal } from "react-dom";
 import * as f from "@/lib/format";
 
@@ -145,7 +144,7 @@ export function VerifyLive({ checks }: { checks: LiveCheck[] }) {
   const tone = { ok: "text-verified", warn: "text-partial", dim: "text-muted-foreground", bad: "text-negative" };
   return (
     <div className="border border-border bg-card/80">
-      <div className="flex items-center justify-between border-b border-border px-3 py-2 text-xs text-muted-foreground">
+      <div className="flex items-center justify-between border-b border-border px-3 py-2 text-[12px] tracking-[0.16em] text-muted-foreground uppercase">
         <span className="flex items-center gap-2">
           <span className={`size-1.5 ${state === "running" ? "live-dot bg-positive" : "bg-border-strong"}`} aria-hidden="true" />
           Verify live on {chains}
@@ -154,15 +153,15 @@ export function VerifyLive({ checks }: { checks: LiveCheck[] }) {
       </div>
       {state === "idle" ? (
         <div className="flex flex-wrap items-center gap-4 px-3 py-3">
-          <button type="button" onClick={start} className="flex h-10 items-center border border-verified/60 bg-verified/10 px-4 text-xs font-semibold text-verified hover:bg-verified/20">
-            &#9654; Verify live
+          <button type="button" onClick={start} className="flex h-10 items-center border border-verified/60 bg-verified/10 px-4 text-[12px] font-semibold tracking-wider text-verified hover:bg-verified/20">
+            &#9654; VERIFY LIVE
           </button>
-          <p className="max-w-sm font-sans text-xs leading-snug text-muted-foreground">
+          <p className="max-w-sm font-sans text-[12.5px] leading-snug text-muted-foreground">
             Your browser reads every one of these addresses from {chains} right now and adds them up. No snapshot, no trust.
           </p>
         </div>
       ) : (
-        <div className="px-3 py-3 font-mono text-xs leading-relaxed" aria-live="polite">
+        <div className="px-3 py-3 font-mono text-[12px] leading-relaxed" aria-live="polite">
           {lines.map((l, i) => (
             <div key={i} className={`whitespace-pre-wrap ${l.tone ? tone[l.tone] : ""}`}>
               {l.text}
@@ -184,15 +183,18 @@ export function VerifyLive({ checks }: { checks: LiveCheck[] }) {
             </div>
           ) : null}
           {state !== "running" ? (
-            <button type="button" onClick={start} className="mt-3 text-xs text-accent hover:underline">
-              Run again
+            <button type="button" onClick={start} className="mt-3 text-[12px] tracking-wider text-accent hover:underline">
+              RUN AGAIN
             </button>
           ) : null}
         </div>
       )}
       {target && result
         ? createPortal(
-            <Stamp kind={result.ok ? "live" : "changed"} size="md" paper tilt={6} className="stamp-in" detail={result.at} />,
+            <div className={`rc-stamp-live border-[3px] border-double px-2.5 py-1 text-center uppercase mix-blend-multiply ${result.ok ? "border-[#1f5fbf] text-[#1f5fbf]" : "border-[#b46a00] text-[#b46a00]"}`}>
+              <div className="text-[13px] leading-tight font-bold tracking-[0.12em]">{result.ok ? "Re-checked live" : "Changed since snapshot"}</div>
+              <div className="text-[12px] font-semibold tracking-[0.12em]">{result.at}</div>
+            </div>,
             target,
           )
         : null}
