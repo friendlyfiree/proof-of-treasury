@@ -1,9 +1,11 @@
 // Every reported purchase and sale of each treasury coin by the treasury companies in the mNAV Lab,
 // plus weekly coin prices, for the purchase history chart. Writes data/coingecko/purchases.json.
-// CoinGecko sometimes reports 0 USD for a transaction: those are valued at that day's coin price.
+// CoinGecko sometimes reports 0 USD for a transaction, or a value that implies a price far from
+// the market: those are valued at that day's coin price (see lib/price-check.ts).
 import { ATTRIBUTION, cg, endpoint } from "./lib/coingecko.ts";
 import { readJson, writeJson } from "./lib/io.ts";
 import { TREASURY_COINS as COINS } from "./lib/coins.ts";
+import { valueTx } from "./lib/price-check.ts";
 
 const OUT = "data/coingecko/purchases.json";
 const SINCE = Date.UTC(2019, 0, 1);
@@ -17,8 +19,8 @@ type Tx = {
   transaction_value_usd: number;
   holding_balance: number;
 };
-/** [day, coin, type, amount (+ buy, - sell), balance after, value USD, price USD, value source, source URL] */
-type Row = [string, string, string, number, number, number | null, number | null, "cg" | "price" | null, string];
+/** [day, coin, type, amount (+ buy, - sell), balance after, value USD, price USD, value source, source URL, CoinGecko value when replaced] */
+type Row = [string, string, string, number, number, number | null, number | null, "cg" | "price" | "fixed" | null, string, number?];
 
 const day = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 const problems: string[] = [];
@@ -55,6 +57,7 @@ async function main(): Promise<void> {
   const companies: Record<string, Row[]> = {};
   let txCount = 0;
   let priced = 0;
+  const fixed: string[] = [];
   for (const c of mnav.companies) {
     const coins = COINS.filter((coin) => c.holdings.some((h) => h.coin === coin));
     if (!coins.length) continue;
@@ -66,11 +69,12 @@ async function main(): Promise<void> {
         const d = day(t.date);
         const amount = Math.abs(t.holding_net_change);
         const sign = t.type === "sell" ? -1 : 1;
-        const p = prices.get(t.coin_id)?.get(d) ?? null;
-        const fromCg = t.transaction_value_usd > 0;
-        const value = fromCg ? t.transaction_value_usd : p !== null ? amount * p : null;
-        if (!fromCg && value !== null) priced++;
-        return [d, t.coin_id, t.type, sign * amount, t.holding_balance, value, value !== null && amount > 0 ? value / amount : null, fromCg ? "cg" : value !== null ? "price" : null, t.source_url];
+        const v = valueTx(amount, t.transaction_value_usd, prices.get(t.coin_id)?.get(d) ?? null);
+        if (v.source === "price") priced++;
+        if (v.source === "fixed") fixed.push(`${c.id} ${d} ${t.coin_id}: CoinGecko $${(v.cg_value! / amount).toFixed(2)}, day price $${(v.value! / amount).toFixed(2)}`);
+        const row: Row = [d, t.coin_id, t.type, sign * amount, t.holding_balance, v.value, v.value !== null && amount > 0 ? v.value / amount : null, v.source, t.source_url];
+        if (v.cg_value !== null) row.push(v.cg_value);
+        return row;
       });
     txCount += txs.length;
   }
@@ -89,12 +93,13 @@ async function main(): Promise<void> {
   writeJson(OUT, {
     attribution: ATTRIBUTION,
     sources: [endpoint("/public_treasury/{entity_id}/transaction_history", { coin_ids: "{coin}" }), endpoint("/coins/{coin}/market_chart", { vs_currency: "usd", days: "max", interval: "daily" })],
-    fields: ["day", "coin", "type", "amount", "balance_after", "value_usd", "price_usd", "value_source (cg: CoinGecko, price: amount x that day's price)", "source_url"],
+    fields: ["day", "coin", "type", "amount", "balance_after", "value_usd", "price_usd", "value_source (cg: CoinGecko, price: amount x that day's price, fixed: CoinGecko value implied a price over 2x off the day's price, replaced)", "source_url", "coingecko_value_usd (fixed rows only)"],
     fetched_at: new Date().toISOString(),
     companies,
     weekly_prices: weekly,
   });
-  console.log(`Purchases: ${Object.keys(companies).length} companies, ${txCount} transactions, ${priced} valued at the day's price.`);
+  console.log(`Purchases: ${Object.keys(companies).length} companies, ${txCount} transactions, ${priced} valued at the day's price, ${fixed.length} CoinGecko values replaced.`);
+  if (fixed.length) console.log(`Replaced:\n- ${fixed.join("\n- ")}`);
   if (problems.length) console.log(`Problems (${problems.length}):\n- ${problems.slice(0, 10).join("\n- ")}`);
 }
 

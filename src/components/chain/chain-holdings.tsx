@@ -115,7 +115,12 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
             <span className="text-right tabular-nums">{amt(r.onchain)}</span>
             <span className="text-right text-muted-foreground tabular-nums">{f.usd(usd(r))}</span>
             <span className="hidden text-right tabular-nums sm:block">
-              {r.disclosed ? (
+              {r.disclosed && (usd(r) ?? 0) < f.DUST_USD && (r.coverage ?? 0) < 0.01 ? (
+                <span className="flex items-center justify-end gap-2" title="The attributed addresses now hold less than $1,000 of it. Open the row for the addresses.">
+                  {amt(r.disclosed.amount)}
+                  <span className="w-[72px] text-dim">emptied</span>
+                </span>
+              ) : r.disclosed ? (
                 <span className="flex items-center justify-end gap-2">
                   {amt(r.disclosed.amount)}
                   {r.coverage !== null && r.coverage > 1.1 ? <span className="w-[72px] text-link">{f.pct(r.coverage, { decimals: 0 })}</span> : <CoverageBar coverage={r.coverage} />}

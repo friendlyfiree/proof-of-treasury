@@ -99,7 +99,7 @@ export function ProofBoard({ list }: { list: HolderSummary[] }) {
 
 /** Seized coins in government custody that we read on-chain. */
 export function GovernmentList({ list }: { list: HolderSummary[] }) {
-  const gov = list.filter((h) => h.kind === "government").sort((a, b) => b.usd - a.usd);
+  const gov = list.filter((h) => h.kind === "government" && h.usd >= f.DUST_USD).sort((a, b) => b.usd - a.usd);
   return (
     <ul>
       {gov.map((h) => (

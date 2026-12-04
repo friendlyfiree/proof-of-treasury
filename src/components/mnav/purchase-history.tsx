@@ -58,6 +58,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
   const vsAvg = avg && livePrice ? livePrice / avg - 1 : null;
   const recent = [...rows].reverse().slice(0, 5);
   const estimated = rows.some((r) => r[7] === "price");
+  const fixed = rows.some((r) => r[7] === "fixed");
 
   return (
     <div className={heading ? "border-t border-border" : ""}>
@@ -117,7 +118,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
               </td>
               <td className="px-2 py-1 text-right tabular-nums">
                 {f.usd(r[6], "detailed")}
-                {r[7] === "price" ? "*" : ""}
+                {r[7] === "price" ? "*" : r[7] === "fixed" ? <span title={`CoinGecko lists ${f.usd(r[9] ?? null)} for this purchase, over 2x off that day's price, so it is valued at the day's price.`}>†</span> : ""}
               </td>
               <td className="px-3 py-1 text-right">
                 {r[8] ? (
@@ -132,6 +133,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
       </table>
       <p className="border-t border-border px-3 py-1.5 text-[10px] text-dim">
         {estimated ? "* valued at that day's price where CoinGecko gives no USD value. " : ""}
+        {fixed ? "† CoinGecko's USD value implies a price over 2x off that day's market, so the day's price is used. " : ""}
         <CgCredit />
       </p>
     </div>

@@ -9,7 +9,7 @@
     "transactions": "/public_treasury/forward-industries/transaction_history?coin_ids=solana",
     "holding_chart": "/public_treasury/forward-industries/solana/holding_chart?days=max"
   },
-  "fetched_at": "2026-12-03T07:12:34.507Z",
+  "fetched_at": "2026-12-04T04:44:36.094Z",
   "profile": {
     "name": "Forward Industries",
     "id": "forward-industries",
@@ -19,10 +19,10 @@
     "figi": "BBG020WJG333",
     "website_url": "https://forwardindustries.com/investors/press-releases/",
     "twitter_screen_name": "FWDind",
-    "total_treasury_value_usd": 584161106.4244488,
+    "total_treasury_value_usd": 590740540.3936791,
     "unrealized_pnl": null,
-    "m_nav": 0.48,
-    "total_asset_value_per_share_usd": 7.657112418723933,
+    "m_nav": 0.46,
+    "total_asset_value_per_share_usd": 7.74335483541328,
     "holdings": [
       {
         "coin_id": "solana",
@@ -30,7 +30,7 @@
         "percentage_of_total_supply": 1.472,
         "amount_per_share": 0.11440154672958448,
         "entity_value_usd_percentage": 100,
-        "current_value_usd": 584161106.4244488,
+        "current_value_usd": 590740540.3936791,
         "total_entry_value_usd": null,
         "average_entry_value_usd": null,
         "unrealized_pnl": null
@@ -62,8 +62,9 @@
       "holding_balance": 6871599.06,
       "average_entry_value_usd": 69.52,
       "day": "2025-10-15",
-      "value_usd": 3448143.2,
-      "value_usd_source": "coingecko_transaction_history"
+      "value_usd": 10048025.540469777,
+      "value_usd_source": "computed_sol_daily_price_cg_off",
+      "coingecko_value_usd": 3448143.2
     },
     {
       "date": 1763251200000,

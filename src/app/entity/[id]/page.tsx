@@ -205,7 +205,7 @@ export default async function EntityPage({ params }: Props) {
                           <td className={tdNum}>{f.sol(t.holding_balance)}</td>
                           <td className={tdNum}>
                             {f.usd(t.value_usd)}
-                            {t.value_usd_source === "computed_sol_daily_price" ? "*" : ""}
+                            {t.value_usd_source === "computed_sol_daily_price" ? "*" : t.value_usd_source === "computed_sol_daily_price_cg_off" ? <span title={`CoinGecko lists ${f.usd(t.coingecko_value_usd ?? null)}, over 2x off that day's SOL price, so it is valued at the day's price.`}>†</span> : ""}
                           </td>
                           <td className={td}>{t.source_url ? <ExtLink href={t.source_url}>filing</ExtLink> : "--"}</td>
                         </tr>

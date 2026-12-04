@@ -91,3 +91,6 @@ export function shortName(name: string | null | undefined, kind?: string): strin
   if (kind === "government") return s; // ministries and agencies read badly cut short
   return s.length > 20 ? `${s.slice(0, 19).trimEnd()}.` : s;
 }
+
+/** Below this USD value an attributed holding counts as emptied: shown with a note, left out of summaries. */
+export const DUST_USD = 1000;
