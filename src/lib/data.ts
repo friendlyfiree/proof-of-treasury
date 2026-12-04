@@ -280,8 +280,11 @@ export function rows(): Row[] {
     const buys = file?.transactions.filter((t) => t.type === "buy") ?? [];
     const estimable = buys.length > 0 && buys.every((t) => t.value_usd !== null) && !file?.transactions.some((t) => t.type !== "buy");
     const cgCost = h?.total_entry_value_usd || null;
-    const cost = cgCost ?? (estimable ? buys.reduce((a, t) => a + (t.value_usd ?? 0), 0) : null);
-    const avg = cost && c.total_holdings ? cost / c.total_holdings : null;
+    const paid = estimable ? buys.reduce((a, t) => a + (t.value_usd ?? 0), 0) : null;
+    const bought = buys.reduce((a, t) => a + t.holding_net_change, 0);
+    const cost = cgCost ?? paid;
+    // CoinGecko's own figure is cost over holdings; an estimate is cost over the SOL bought
+    const avg = cgCost && c.total_holdings ? cgCost / c.total_holdings : paid && bought > 0 ? paid / bought : null;
     out.push(
       withChain({
         id: c.entity_id,
@@ -626,7 +629,7 @@ export function constellation(maxValidators = 14): Constellation {
   const validators: Constellation["validators"] = top.map(([vote, sol]) => ({ vote, name: names.get(vote) ?? shortAddress(vote), sol }));
   const idx = new Map(top.map(([vote], i) => [vote, i]));
   const otherSol = [...totals.entries()].filter(([v]) => !idx.has(v)).reduce((a, [, s]) => a + s, 0);
-  if (otherSol > 0) validators.push({ vote: "other", name: `${totals.size - top.length} OTHERS`, sol: otherSol });
+  if (otherSol > 0) validators.push({ vote: "other", name: `${totals.size - top.length} ${totals.size - top.length === 1 ? "other" : "others"}`, sol: otherSol });
   const merged = new Map<string, number>();
   for (const l of raw) {
     const v = idx.get(l.voter) ?? validators.length - 1;
