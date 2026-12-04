@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Logo } from "@/components/logo";
 import { Constellation } from "@/components/overview/constellation";
 import { Panel } from "@/components/terminal/panel";
 import { ExtLink, solscan } from "@/components/ui";
@@ -82,22 +83,27 @@ export default function Validators() {
                   return (
                     <tr key={v.vote} className={tr}>
                       <td className={td}>
-                        <div className={v.name ? "font-sans text-[13px] text-foreground" : "font-sans text-[13px] text-muted-foreground"}>
-                          {v.name ?? "No public name"}
-                          {v.name_source === "label" && v.label_source ? (
-                            <ExtLink href={v.label_source} className="ml-1.5 text-[12px] tracking-wider">
-                              LABEL
+                        <div className="flex items-start gap-2.5">
+                          {v.name ? <Logo src={v.logo} name={v.name} size={18} className="mt-0.5" /> : <span aria-hidden="true" className="w-[18px] shrink-0" />}
+                          <div className="min-w-0">
+                            <div className={v.name ? "font-sans text-[13px] text-foreground" : "font-sans text-[13px] text-muted-foreground"}>
+                              {v.name ?? "No public name"}
+                              {v.name_source === "label" && v.label_source ? (
+                                <ExtLink href={v.label_source} className="ml-1.5 text-[12px] tracking-wider">
+                                  LABEL
+                                </ExtLink>
+                              ) : null}
+                            </div>
+                            <ExtLink href={solscan(v.vote)} className="text-[12px] text-muted-foreground">
+                              {f.shortAddress(v.vote)}
                             </ExtLink>
-                          ) : null}
-                        </div>
-                        <ExtLink href={solscan(v.vote)} className="text-[12px] text-muted-foreground">
-                          {f.shortAddress(v.vote)}
-                        </ExtLink>
-                        {mostlyFunds ? (
-                          <div className="mt-0.5 text-[12px] text-partial">
-                            {f.pct(v.tracked_share, { decimals: 0 })} of its stake is from {v.entities.length > 2 ? "these funds" : v.entities.map((e) => e.name).join(" and ")}
+                            {mostlyFunds ? (
+                              <div className="mt-0.5 text-[12px] text-partial">
+                                {f.pct(v.tracked_share, { decimals: 0 })} of its stake is from {v.entities.length > 2 ? "these funds" : v.entities.map((e) => e.name).join(" and ")}
+                              </div>
+                            ) : null}
                           </div>
-                        ) : null}
+                        </div>
                       </td>
                       <td className={td}>
                         <ul className="flex max-w-[280px] flex-wrap gap-x-3 gap-y-0.5">
@@ -156,10 +162,11 @@ export default function Validators() {
               {custody.map((c) => (
                 <tr key={c.id} className={tr}>
                   <td className={`${td} whitespace-nowrap`}>
-                    <Link href={`/entity/${c.id}`} className="font-semibold text-accent hover:underline">
-                      {c.ticker ?? c.name}
+                    <Link href={`/entity/${c.id}`} className="group/n inline-flex items-center gap-2">
+                      <Logo src={c.logo} name={c.name} size={16} />
+                      <span className="font-semibold text-accent group-hover/n:underline">{c.ticker ?? c.name}</span>
+                      {c.ticker ? <span className="text-[12px] text-muted-foreground">{f.shortName(c.name, "etf")}</span> : null}
                     </Link>
-                    {c.ticker ? <span className="ml-1.5 text-[12px] text-muted-foreground">{f.shortName(c.name, "etf")}</span> : null}
                   </td>
                   <td className={tdNum}>{f.sol(c.onchain_sol)}</td>
                   <td className={tdNum}>{f.pct(c.staked_share)}</td>

@@ -62,7 +62,7 @@ export function CoinTable({ h }: { h: ChainHolder }) {
               <td className={`${td} text-[12px]`}>
                 {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
                   <ExtLink href={r.disclosed.source_url}>
-                    {h.kind === "etf" ? "Issuer" : "Company"}, {f.day(r.disclosed.as_of)}
+                    {r.disclosed.via ? `Issuer via ${r.disclosed.via}` : h.kind === "etf" ? "Issuer" : "Company"}, {f.day(r.disclosed.as_of)}
                   </ExtLink>
                 ) : r.disclosed?.source === "coingecko" ? (
                   <CgCredit />

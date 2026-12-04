@@ -142,7 +142,7 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
               <Status r={r} />
               {r.coverage !== null && <span className="tabular-nums">{f.pct(r.coverage)} of the {kind === "government" ? "CoinGecko" : "disclosed"} figure found.</span>}
               {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
-                <ExtLink href={r.disclosed.source_url}>{kind === "etf" ? "Issuer" : "Company"} figure as of {f.day(r.disclosed.as_of)}</ExtLink>
+                <ExtLink href={r.disclosed.source_url}>{r.disclosed.via ? `Issuer figure via ${r.disclosed.via}` : `${kind === "etf" ? "Issuer" : "Company"} figure`} as of {f.day(r.disclosed.as_of)}</ExtLink>
               ) : null}
               <span>{WHERE[r.coin]}</span>
               {r.coingecko_wallets != null ? <CgCheck ours={r.onchain} theirs={r.coingecko_wallets} coin={coinLabel(r.coin)} /> : null}

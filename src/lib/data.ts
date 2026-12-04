@@ -1,6 +1,6 @@
 import "server-only";
 import { shortAddress } from "./format";
-import { logoOf } from "./logos";
+import { logoOf, rowLogo, validatorLogo } from "./logos";
 import type { Transfer, TransferEntity } from "./transfers";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -334,6 +334,7 @@ export type ValidatorInsight = {
   name_source: "onchain" | "label" | null;
   label_source: string | null;
   website: string | null;
+  logo: string | null;
   commission: number | null;
   validator_stake_sol: number | null;
   tracked_sol: number;
@@ -346,6 +347,7 @@ export type CustodyInsight = {
   id: string;
   name: string;
   ticker: string | null;
+  logo: string | null;
   onchain_sol: number;
   staked_share: number;
   controlling_keys: number;
@@ -375,6 +377,7 @@ export function insights(): { validators: ValidatorInsight[]; custody: CustodyIn
           name_source: meta?.name ? "onchain" : labels[v.voter] ? "label" : null,
           label_source: meta?.name ? null : (labels[v.voter]?.source ?? null),
           website: meta?.website ?? null,
+          logo: validatorLogo(v.voter),
           commission: meta?.commission ?? null,
           validator_stake_sol: meta?.activated_stake_sol ?? null,
           tracked_sol: 0,
@@ -397,6 +400,7 @@ export function insights(): { validators: ValidatorInsight[]; custody: CustodyIn
       id: r.id,
       name: r.name,
       ticker: r.ticker,
+      logo: rowLogo(r),
       onchain_sol: oc.total_sol,
       staked_share: oc.staked_share,
       controlling_keys: [...byKey.values()].filter((x) => x >= 1).length,
@@ -771,7 +775,7 @@ export type BtcEntity = {
   kind: "etf" | "treasury_company";
   ticker: string | null;
   coingecko_entity_id: string | null;
-  disclosed: { btc: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null } | null;
+  disclosed: { btc: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null; via?: string } | null;
   onchain_btc: number;
   coverage: number | null;
   /** followed_from: found by following a registry address's change chain to where its coins sit now */
@@ -796,7 +800,8 @@ export type ChainRow = {
   onchain: number;
   /** EVM only: the same addresses summed from CoinGecko's on-chain wallet balances API, as a second source. */
   coingecko_wallets?: number | null;
-  disclosed: { amount: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null } | null;
+  /** via: who published the issuer's figure when it is not the issuer's own page, such as a holdings tracker */
+  disclosed: { amount: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null; via?: string } | null;
   coverage: number | null;
   addresses: { address: string; amount: number; from?: string }[];
 };

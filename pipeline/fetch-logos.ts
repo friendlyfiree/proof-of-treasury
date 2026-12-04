@@ -1,5 +1,5 @@
 // Logos for every holder: companies from the website CoinGecko lists for them, fund issuers from their own site,
-// governments get their flag. Each image is re-encoded to a 64 px PNG in public/logos, so nothing else from the source is served.
+// governments get their flag, validators the icon they publish on-chain (or their published website's). Each image is re-encoded to a 64 px PNG in public/logos, so nothing else from the source is served.
 // Writes data/logos.json. Skips logos already on disk unless run with --force.
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import sharp from "sharp";
@@ -11,7 +11,7 @@ const OUT = "data/logos.json";
 const FORCE = process.argv.includes("--force");
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 
-type Logo = { file: string; source: "coingecko_website" | "issuer_site" | "flag"; from: string };
+type Logo = { file: string; source: "coingecko_website" | "issuer_site" | "flag" | "validator_info"; from: string };
 type Out = { note: string; fetched_at: string; logos: Record<string, Logo> };
 
 async function get(url: string, accept = "*/*"): Promise<Response | null> {
@@ -141,8 +141,29 @@ async function main() {
     logos[key] = { file: `/logos/${key}.png`, source: "flag", from: "https://flagcdn.com" };
   }
 
+  // Validators: the icon each one publishes in its on-chain validator info, else its published website's icon
+  const vals = readJson<{ validators: Record<string, { icon?: string | null; website?: string | null }> }>("data/onchain/validators.json")?.validators ?? {};
+  const https = (u?: string | null) => (u && /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(u) ? u : null);
+  const keep = (key: string) => ((logos[key] = prev[key]), false);
+  const vq = Object.entries(vals).filter(([vote, v]) => (https(v.icon) || https(v.website)) && (want(`validator-${vote}`) || keep(`validator-${vote}`)));
+  await Promise.all(
+    Array.from({ length: 6 }, async () => {
+      for (let e = vq.shift(); e; e = vq.shift()) {
+        const [vote, v] = e;
+        const key = `validator-${vote}`;
+        const icon = https(v.icon);
+        let img = icon ? await bytes(icon) : null;
+        if (img && (await width(img)) < 16) img = null;
+        const from = img ? icon! : https(v.website)!;
+        if (!img && https(v.website)) img = await siteIcon(https(v.website)!).catch(() => null);
+        if (img) await save(key, img).then(() => (logos[key] = { file: `/logos/${key}.png`, source: "validator_info", from }), () => failed.push(key));
+        else failed.push(key);
+      }
+    }),
+  );
+
   writeJson(OUT, {
-    note: "Company logos come from the website listed on each company's CoinGecko profile (Data by CoinGecko API); fund logos from the issuer's site; flags from flagcdn.com.",
+    note: "Company logos come from the website listed on each company's CoinGecko profile (Data by CoinGecko API); fund logos from the issuer's site; flags from flagcdn.com; validator logos from the icon or website each validator publishes in its on-chain validator info.",
     fetched_at: new Date().toISOString(),
     logos: Object.fromEntries(Object.entries(logos).sort(([a], [b]) => a.localeCompare(b))),
   } satisfies Out);
