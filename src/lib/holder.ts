@@ -2,7 +2,9 @@ import { type ChainRow, chainRows, read } from "@/lib/data";
 import type { Transfer } from "@/lib/transfers";
 
 type RegistryWallet = { address: string; role: string; custodian: string | null; label_status: string; confidence: number; evidence: { type: string; description: string; url?: string }[] };
-type ChainRegistry = { entity_id: string; name: string; kind: ChainRow["kind"]; ticker: string | null; country?: string | null; disclosure?: { source: string; url: string | null }; wallets: RegistryWallet[] };
+type ChainRegistry = { entity_id: string; name: string; kind: ChainRow["kind"]; ticker: string | null; country?: string | null; disclosure?: { source: string; url: string | null }; wallets: RegistryWallet[]; recurring_out?: Recurring };
+/** a payment the holder makes on a schedule, such as a custodian fee, so the feed can name it */
+export type Recurring = { to: string; label: string; description: string };
 
 export type ChainHolder = {
   id: string;
@@ -19,6 +21,7 @@ export type ChainHolder = {
   /** when the transfers were read, for "3h ago" on a static page */
   transfers_at: number;
   addresses: number;
+  recurring: Recurring | null;
 };
 
 /** One holder on Bitcoin and EVM chains: every coin, its addresses with their evidence, and its latest transfers. */
@@ -51,6 +54,7 @@ export function chainHolder(id: string): ChainHolder | null {
     transfers_at: tf ? Date.parse(tf.fetched_at) : 0,
     transfers: events.filter((e) => e.id === id && e.chain !== "solana").sort((a, b) => b.time - a.time),
     addresses: new Set(coins.flatMap((r) => r.addresses.map((a) => a.address.toLowerCase()))).size,
+    recurring: regs.find((r) => r.recurring_out)?.recurring_out ?? null,
   };
 }
 

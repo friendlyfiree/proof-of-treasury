@@ -68,7 +68,8 @@ export function feedData(): FeedData | null {
       if (reported || oc) size.solana = reported ?? oc!.total_sol;
     } else for (const c of chain.filter((c) => c.id === id)) size[c.coin] = (size[c.coin] ?? 0) + c.onchain;
     const href = row ? `/entity/${row.id}` : chain.some((c) => c.id === id) ? `/entity/${id}` : PANEL[e.kind];
-    holders[key] = { name: e.name, ticker: row?.ticker ?? e.ticker, kind: e.kind, href, logo: logoOf({ id, name: e.name, kind: e.kind }), size };
+    const outNote = family === "solana" ? undefined : ["btc", "evm"].map((d) => read<{ recurring_out?: { label: string } }>(`registry/${d}/${id}.json`)?.recurring_out?.label).find(Boolean);
+    holders[key] = { name: e.name, ticker: row?.ticker ?? e.ticker, kind: e.kind, href, logo: logoOf({ id, name: e.name, kind: e.kind }), size, ...(outNote ? { outNote } : {}) };
   }
 
   const validators: Record<string, string> = {};
@@ -102,7 +103,8 @@ export function feedData(): FeedData | null {
   // keep only holders the feed shows, so the page carries no unused names
   const used = new Set(events.map((e) => `${familyOf(e.chain)}:${e.id}`));
   for (const e of events) if (e.cpFund) used.add(`solana:${e.cpFund}`);
-  const shown = Object.fromEntries(Object.entries(holders).filter(([k]) => used.has(k)));
+  // every holder, not only those in the first rows: a live poll can bring a move from any of them
+  const shown = holders;
   const usedVotes = new Set(events.filter((e) => e.type === "STAKE" || e.type === "UNSTAKE").map((e) => e.cp));
   return {
     events,
