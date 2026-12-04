@@ -23,6 +23,10 @@ export function HoldingChart({ points, onchain = [], label }: { points: Series; 
   const x = (t: number) => pad.l + ((t - x0) / (x1 - x0 || 1)) * (W - pad.l - pad.r);
   const y = (v: number) => H - pad.b - (v / (yMax || 1)) * (H - pad.t - pad.b);
   const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
+  // labels are HTML over the SVG, placed in percent, so they stay 12 px however wide the chart is drawn
+  const px = (v: number) => `${(v / W) * 100}%`;
+  const py = (v: number) => `${(v / H) * 100}%`;
+  const tag = "pointer-events-none absolute font-mono text-[12px] leading-none";
 
   let d = "";
   let area = "";
@@ -47,6 +51,7 @@ export function HoldingChart({ points, onchain = [], label }: { points: Series; 
 
   return (
     <figure className="p-3">
+      <div className="relative">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`${label}: ${summary}`}>
         <defs>
           <linearGradient id="hc-onchain" x1="0" y1="0" x2="0" y2="1">
@@ -57,11 +62,6 @@ export function HoldingChart({ points, onchain = [], label }: { points: Series; 
         {[0, 1, 2, 3].map((k) => (
           <g key={k}>
             <line x1={pad.l} x2={W - pad.r} y1={y(step * k)} y2={y(step * k)} className="stroke-border" strokeDasharray={k ? "2 4" : undefined} />
-            {k ? (
-              <text x={pad.l} y={y(step * k) - 4} className="fill-muted-foreground font-mono text-[12px]">
-                {f.sol(step * k)}
-              </text>
-            ) : null}
           </g>
         ))}
         {area && <path d={area} className="fill-muted/60" />}
@@ -69,22 +69,32 @@ export function HoldingChart({ points, onchain = [], label }: { points: Series; 
         {level !== null && (
           <g>
             <line x1={pad.l} x2={W - pad.r} y1={y(level)} y2={y(level)} className="stroke-foreground" strokeWidth={1} strokeDasharray="5 4" />
-            <text x={W - pad.r} y={y(level) - 5} textAnchor="end" className="fill-foreground font-mono text-[12px]">
-              {`DISCLOSED ${f.sol(level)}`}
-            </text>
           </g>
         )}
         {d && <path d={d} fill="none" className="stroke-foreground" strokeWidth={1.5} />}
         {onchain.length > 1 && <path d={line} fill="none" className="stroke-link" strokeWidth={1.5} />}
         {onchain.length <= 12 &&
           onchain.map((p) => <circle key={p[0]} cx={x(p[0])} cy={y(p[1])} r={3} className="fill-link" />)}
-        <text x={pad.l} y={H - 6} className="fill-muted-foreground font-mono text-[12px]">
-          {f.day(iso(x0))}
-        </text>
-        <text x={W - pad.r} y={H - 6} textAnchor="end" className="fill-muted-foreground font-mono text-[12px]">
-          {f.day(iso(x1))}
-        </text>
       </svg>
+      <div aria-hidden="true">
+        {[1, 2, 3].map((k) => (
+          <span key={k} className={`${tag} -translate-y-[calc(100%+3px)] text-muted-foreground`} style={{ left: px(pad.l), top: py(y(step * k)) }}>
+            {f.sol(step * k)}
+          </span>
+        ))}
+        {level !== null ? (
+          <span className={`${tag} -translate-y-[calc(100%+3px)] text-foreground`} style={{ right: px(pad.r), top: py(y(level)) }}>
+            {`DISCLOSED ${f.sol(level)}`}
+          </span>
+        ) : null}
+        <span className={`${tag} bottom-0 text-muted-foreground`} style={{ left: px(pad.l) }}>
+          {f.day(iso(x0))}
+        </span>
+        <span className={`${tag} bottom-0 text-muted-foreground`} style={{ right: px(pad.r) }}>
+          {f.day(iso(x1))}
+        </span>
+      </div>
+      </div>
       <figcaption className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
         {points.length > 0 && (
           <span className="flex items-center gap-1.5">
