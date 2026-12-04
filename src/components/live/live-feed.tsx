@@ -25,7 +25,7 @@ const amountText = (e: FeedEvent) => {
   return `${sign}${n} ${UNIT[e.coin] ?? e.coin.toUpperCase()}`;
 };
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const dayLabel = (ms: number) => `${WEEKDAYS[new Date(ms).getUTCDay()]} ${f.day(new Date(ms).toISOString())}`;
+const dayLabel = (ms: number) => `${WEEKDAYS[new Date(ms).getUTCDay()]}, ${f.day(new Date(ms).toISOString())}`;
 const timeLabel = (ms: number) => new Date(ms).toISOString().slice(11, 16);
 
 function shareText(e: FeedEvent, d: Described): string {
@@ -63,8 +63,8 @@ function Row({ e, d, fresh, origin }: { e: FeedEvent; d: Described; fresh: boole
           <p className="ml-auto text-right text-paper-dim tabular-nums">
             {[d.share !== null ? `${f.pct(d.share, { decimals: d.share < 0.001 ? 2 : 1 })} of holdings` : null, d.usd !== null ? f.usd(d.usd) : null].filter(Boolean).join(" · ")}
             {" · "}
-            <a href={TX_URL[e.chain](e.tx)} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2 hover:decoration-solid" aria-label={`Transaction on ${CHAIN[e.chain]} explorer`}>
-              tx
+            <a href={TX_URL[e.chain](e.tx)} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2 hover:decoration-solid">
+              tx<span className="sr-only"> on the {CHAIN[e.chain]} explorer</span>
             </a>
             {d.large ? (
               <>
@@ -91,7 +91,7 @@ function NetBars({ rows, now, last }: { rows: { key: string; ticker: string; net
         <ul className="mt-2 space-y-1">
           {rows.map((r) => (
             <li key={r.key} className="grid grid-cols-[5.5rem_1fr_6.5rem] items-center gap-3 text-xs">
-              <Link href={r.href} className="truncate font-mono font-semibold hover:underline">
+              <Link href={r.href} className="-my-1 truncate py-1 font-mono font-semibold hover:underline">
                 {r.ticker}
               </Link>
               <span className="relative h-2.5" aria-hidden="true">

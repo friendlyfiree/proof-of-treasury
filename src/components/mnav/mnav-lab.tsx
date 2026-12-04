@@ -52,8 +52,11 @@ function Curve({ c, base, live, s }: { c: MnavCompany; base: Prices; live: Price
   const r = simulate(c, base, live, s);
   const W = 320;
   const H = 150;
-  const pad = { l: 30, r: 8, t: 10, b: 20 };
+  const pad = { l: 30, r: 8, t: 10, b: 4 };
   const xs = (x: number) => pad.l + ((x + 80) / 280) * (W - pad.l - pad.r);
+  const pctX = (v: number) => `${(v / W) * 100}%`;
+  const pctY = (v: number) => `${(v / H) * 100}%`;
+  const tick = "pointer-events-none absolute text-xs whitespace-nowrap tabular-nums";
   if (!pts.some((p) => p.risk !== null)) {
     return <p className="px-3 py-4 font-sans text-xs text-muted-foreground">CoinGecko has neither cost nor mNAV for this company, so there is no risk score.</p>;
   }
@@ -62,39 +65,50 @@ function Curve({ c, base, live, s }: { c: MnavCompany; base: Prices; live: Price
   const price = live[r.main] ?? null;
   const marks = [
     { x: s.shocks[r.main] ?? 0, label: "Scenario", cls: "stroke-accent", text: "fill-accent" },
-    { x: (dist(r.breakEven, price) ?? NaN) * 100, label: "COST", cls: "stroke-positive", text: "fill-positive" },
+    { x: (dist(r.breakEven, price) ?? NaN) * 100, label: "Cost", cls: "stroke-positive", text: "fill-positive" },
     { x: (dist(r.mnavOneAt, price) ?? NaN) * 100, label: "mNAV 1", cls: "stroke-negative", text: "fill-negative" },
   ].filter((m) => Number.isFinite(m.x) && m.x >= -80 && m.x <= 200);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-[560px]" role="img" aria-label={`Risk score of ${c.name} as ${coinLabel(r.main)} moves`}>
-      <rect x={pad.l} y={ys(100)} width={W - pad.l - pad.r} height={ys(67) - ys(100)} className="fill-negative/10" />
-      {[0, 34, 67, 100].map((v) => (
-        <g key={v}>
-          <line x1={pad.l} x2={W - pad.r} y1={ys(v)} y2={ys(v)} className={v === 67 ? "stroke-negative/60" : "stroke-border"} strokeDasharray={v === 67 ? "3 3" : undefined} />
-          <text x={pad.l - 4} y={ys(v) + 3} textAnchor="end" className="fill-muted-foreground text-[8px]">
+    <div className="mx-auto w-full max-w-[560px]">
+      <div className="relative">
+        <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={`Risk score of ${c.name} as ${coinLabel(r.main)} moves`}>
+          <rect x={pad.l} y={ys(100)} width={W - pad.l - pad.r} height={ys(67) - ys(100)} className="fill-negative/10" />
+          {[0, 34, 67, 100].map((v) => (
+            <g key={v}>
+              <line x1={pad.l} x2={W - pad.r} y1={ys(v)} y2={ys(v)} className={v === 67 ? "stroke-negative/60" : "stroke-border"} strokeDasharray={v === 67 ? "3 3" : undefined} />
+            </g>
+          ))}
+          <path d={path} fill="none" className="stroke-foreground" strokeWidth={1.5} />
+          {r.risk !== null && Number.isFinite(marks[0]?.x) && <circle cx={xs(s.shocks[r.main] ?? 0)} cy={ys(r.risk)} r={3} className="fill-accent" />}
+          {marks.map((m, i) => (
+            <g key={m.label}>
+              <line x1={xs(m.x)} x2={xs(m.x)} y1={pad.t} y2={H - pad.b} className={m.cls} strokeDasharray={m.label === "Scenario" ? undefined : "2 3"} />
+            </g>
+          ))}
+        </svg>
+        {/* labels are HTML over the chart, so they stay 12 px however wide it is drawn */}
+        {[0, 34, 67, 100].map((v) => (
+          <span key={v} className={`${tick} -translate-x-full -translate-y-1/2 text-muted-foreground`} style={{ left: pctX(pad.l - 4), top: pctY(ys(v)) }}>
             {v}
-          </text>
-        </g>
-      ))}
-      <text x={W - pad.r - 2} y={ys(67) - 3} textAnchor="end" className="fill-negative text-[7px]">
-        High risk
-      </text>
-      {[-80, -40, 0, 50, 100, 200].map((x) => (
-        <text key={x} x={xs(x)} y={H - 6} textAnchor="middle" className="fill-muted-foreground text-[8px]">
-          {x > 0 ? `+${x}` : x}%
-        </text>
-      ))}
-      <path d={path} fill="none" className="stroke-foreground" strokeWidth={1.5} />
-      {r.risk !== null && Number.isFinite(marks[0]?.x) && <circle cx={xs(s.shocks[r.main] ?? 0)} cy={ys(r.risk)} r={3} className="fill-accent" />}
-      {marks.map((m, i) => (
-        <g key={m.label}>
-          <line x1={xs(m.x)} x2={xs(m.x)} y1={pad.t} y2={H - pad.b} className={m.cls} strokeDasharray={m.label === "Scenario" ? undefined : "2 3"} />
-          <text x={xs(m.x) + 3} y={pad.t + 7 + i * 9} className={`${m.text} text-[7px]`}>
+          </span>
+        ))}
+        <span className={`${tick} -translate-x-full -translate-y-full text-negative`} style={{ left: pctX(W - pad.r - 2), top: pctY(ys(67) - 1) }}>
+          High risk
+        </span>
+        {marks.map((m, i) => (
+          <span key={m.label} className={`${tick} ${m.label === "Scenario" ? "text-accent" : m.label === "Cost" ? "text-positive" : "text-negative"}`} style={{ left: pctX(xs(m.x) + 3), top: pctY(pad.t + i * 14) }}>
             {m.label}
-          </text>
-        </g>
-      ))}
-    </svg>
+          </span>
+        ))}
+      </div>
+      <div className="relative h-4 text-xs text-muted-foreground tabular-nums">
+        {[-80, -40, 0, 50, 100, 200].map((x) => (
+          <span key={x} className={`absolute ${x === 200 ? "-translate-x-full" : "-translate-x-1/2"}`} style={{ left: pctX(xs(x)) }}>
+            {x > 0 ? `+${x}` : x}%
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 

@@ -32,7 +32,7 @@ export const WHERE: Record<string, string> = {
 type Kind = "etf" | "treasury_company" | "government";
 const COPY: Record<Kind, { id: string; title: string; who: string; figure: string; none: string }> = {
   etf: { id: "chains", title: "Crypto ETFs on their own chains", who: "Fund", figure: "Issuer figure", none: "Issuer figure not sourced yet" },
-  treasury_company: { id: "chains-companies", title: "Treasury companies on their own chains", who: "Company", figure: "Disclosed (CoinGecko)", none: "No disclosed figure" },
+  treasury_company: { id: "chains-companies", title: "Treasury companies on their own chains", who: "Company", figure: "Reported (CoinGecko)", none: "No reported figure" },
   government: { id: "chains-governments", title: "Government wallets on Bitcoin and Ethereum", who: "Government", figure: "CoinGecko figure", none: "No CoinGecko figure" },
 };
 
@@ -41,7 +41,7 @@ const grid = "grid grid-cols-[minmax(0,1fr)_40px_72px_70px] items-baseline gap-x
 
 function Status({ r }: { r: ChainRow }) {
   const c = r.coverage;
-  if (c === null) return <span className="text-dim">{COPY[r.kind as Kind]?.none ?? "No disclosed figure"}</span>;
+  if (c === null) return <span className="text-dim">{COPY[r.kind as Kind]?.none ?? "No reported figure"}</span>;
   if (c < 0.01) return <span className="text-dim">Not yet verified on-chain</span>;
   return <Stamp kind={c > 1.1 ? "above" : c >= 0.98 ? "verified" : "partial"} />;
 }
@@ -98,7 +98,7 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
                 &#8627;
               </span>
             ) : (
-              <Link href={`/entity/${r.id}`} className="group/n flex min-w-0 items-center gap-2.5">
+              <Link href={`/entity/${r.id}`} className="group/n -my-1 flex min-w-0 items-center gap-2.5 py-1">
                 <Logo src={logoOf(r)} name={r.name} size={16} />
                 <span className="w-16 shrink-0 font-semibold">{r.ticker ?? "--"}</span>
                 <span className="hidden truncate group-hover/n:underline sm:inline">{r.name}</span>
@@ -134,7 +134,7 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
           <div className="border-t border-border bg-background/40 px-3 py-2">
             <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <Status r={r} />
-              {r.coverage !== null && <span className="tabular-nums">{f.pct(r.coverage)} of the {kind === "government" ? "CoinGecko" : "disclosed"} figure found.</span>}
+              {r.coverage !== null && <span className="tabular-nums">{f.pct(r.coverage)} of the {kind === "government" ? "CoinGecko" : "reported"} figure found.</span>}
               {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
                 <ExtLink href={r.disclosed.source_url}>Issuer figure as of {f.day(r.disclosed.as_of)}</ExtLink>
               ) : null}
@@ -163,7 +163,7 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
       })}
       <p className="border-t border-border px-3 py-2 font-sans text-xs text-dim">
         Addresses attributed by our analyst, read on each chain: Bitcoin through mempool.space or blockstream.info, EVM chains through public RPC nodes (cross-checked with
-        CoinGecko&apos;s on-chain wallet balances API), Hyperliquid through its API. {kind === "etf" ? "Issuer figures are read from each issuer's own page or API; the rest are being added. " : kind === "government" ? "Government figures come from CoinGecko. " : "Disclosed holdings come from CoinGecko. "}
+        CoinGecko&apos;s on-chain wallet balances API), Hyperliquid through its API. {kind === "etf" ? "Issuer figures are read from each issuer's own page or API; the rest are being added. " : kind === "government" ? "Government figures come from CoinGecko. " : "Reported holdings come from CoinGecko. "}
         Prices: <CgCredit />.{" "}
         {kind === "government" ? "Mostly seized coins held in custody; Tron balances are not read yet. " : null}Click a row for its addresses.
       </p>
