@@ -63,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="z-40 bg-background lg:sticky lg:top-0">
             <TickerTape />
             <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-3 py-2 sm:px-4">
-              <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Proof of Treasury, home">
+              <Link href="/" className="flex shrink-0 items-center gap-2.5">
                 <span className="bg-accent px-1.5 text-[12px] font-semibold tracking-wider text-accent-foreground">POT</span>
                 <span className="text-[12px] font-medium tracking-[0.18em]">PROOF OF TREASURY</span>
               </Link>

@@ -119,6 +119,14 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
         <span>── {coinLabel(coin)} price</span>
       </p>
       <table className="w-full text-[12px]">
+        <thead className="sr-only">
+          <tr>
+            <th>Date</th>
+            <th>Change</th>
+            <th>Value</th>
+            <th>Source</th>
+          </tr>
+        </thead>
         <tbody>
           {recent.map((r, i) => (
             <tr key={i} className="border-t border-border">
