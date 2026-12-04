@@ -20,12 +20,14 @@ function bars(seed: string): number[] {
 }
 
 /** label .......... figure */
-function Line({ label, value, strong = false }: { label: React.ReactNode; value: React.ReactNode; strong?: boolean }) {
+function Line({ label, value, strong = false, num }: { label: React.ReactNode; value: React.ReactNode; strong?: boolean; num?: string }) {
   return (
     <div className={`flex items-baseline gap-2 ${strong ? "font-semibold" : ""}`}>
       <span className="min-w-0 truncate">{label}</span>
       <span className="min-w-3 flex-1 translate-y-[-3px] border-b border-dotted border-paper-rule" aria-hidden="true" />
-      <span className="shrink-0 tabular-nums">{value}</span>
+      <span className="shrink-0 tabular-nums" data-num={num}>
+        {value}
+      </span>
     </div>
   );
 }
@@ -112,6 +114,9 @@ export function ReceiptPaper({ r }: { r: Receipt }) {
         <span className="rc-led size-1.5 rounded-full bg-positive" aria-hidden="true" />
       </div>
       <div className="rc-drop mx-3 -mt-1">
+        <div className="rc-shade" aria-hidden="true">
+          <div className="rc-paper torn-bottom h-full bg-paper" />
+        </div>
         <div className="rc-paper paper torn-bottom relative bg-paper px-5 pt-6 pb-10 font-mono text-xs leading-[1.6] text-paper-ink sm:px-6">
           <div data-live-stamp className="pointer-events-none absolute top-[74px] right-3 z-10" />
           <div className="text-center">
@@ -139,7 +144,7 @@ export function ReceiptPaper({ r }: { r: Receipt }) {
           {r.usd !== null ? <Line label="Value on-chain" value={f.usd(r.usd, "detailed")} /> : null}
           {r.coverage !== null ? (
             <div className="mt-1 text-base">
-              <Line strong label="Coverage" value={f.pct(r.coverage)} />
+              <Line strong label="Coverage" num={`${r.sections.length > 1 ? "all" : "cov"}:${r.id}`} value={f.pct(r.coverage)} />
             </div>
           ) : null}
           {r.usd !== null ? <div className="text-paper-dim">Prices: data provided by CoinGecko</div> : null}

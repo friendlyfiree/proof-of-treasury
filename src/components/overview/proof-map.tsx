@@ -9,10 +9,10 @@ import type { ProofMap as Map, ProofTile } from "@/lib/proof-map";
 
 type Tone = { box: string; text: string; fill: string; swatch: string; label: string };
 const TONE = {
-  verified: { box: "border-verified/50", text: "text-verified", fill: "verified", swatch: "bg-verified/30", label: "Verified, 98%+ of the disclosed figure" },
+  verified: { box: "border-verified/50", text: "text-verified", fill: "verified", swatch: "bg-verified/30", label: "Verified, 98%+ of the reported figure" },
   partial: { box: "border-partial/50", text: "text-partial", fill: "partial", swatch: "bg-partial/30", label: "Partly verified" },
-  above: { box: "border-link/50", text: "text-link", fill: "link", swatch: "bg-link/30", label: "More on-chain than disclosed" },
-  none: { box: "border-border-strong bg-none-bg", text: "text-foreground", fill: "", swatch: "", label: "No disclosed figure yet" },
+  above: { box: "border-link/50", text: "text-link", fill: "link", swatch: "bg-link/30", label: "More on-chain than reported" },
+  none: { box: "border-border-strong bg-none-bg", text: "text-foreground", fill: "", swatch: "", label: "No reported figure yet" },
   government: { box: "border-dashed border-muted-foreground/45 bg-muted/40", text: "text-foreground", fill: "", swatch: "", label: "Government custody" },
 } satisfies Record<string, Tone>;
 
@@ -36,7 +36,7 @@ const box = (t: { x: number; y: number; w: number; h: number }, i: number) =>
 export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time: number; type: "IN" | "OUT" }[] }) {
   return (
     <figure className="m-0">
-      <div className="relative aspect-[3/2] w-full" role="list" aria-label="Holdings proven on-chain, by holder">
+      <div className="relative aspect-[3/2] w-full">
         {map.tiles.map((t, i) => {
           const tn = tone(t);
           const coins = t.coins.map(coinLabel).join(" ");
@@ -45,10 +45,9 @@ export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time
             <Link
               key={t.id}
               href={t.href}
-              role="listitem"
               data-holder={t.id}
               style={box(t, i)}
-              title={`${t.name}: ${f.usd(t.usd)} on-chain in ${coins}${cov ? `, ${cov} of the disclosed figure` : ""}`}
+              title={`${t.name}: ${f.usd(t.usd)} on-chain in ${coins}${cov ? `, ${cov} of the reported figure` : ""}`}
               className="pm-tile group absolute p-[2px] outline-none"
             >
               <span className={`relative flex h-full w-full flex-col overflow-hidden border bg-background/70 px-2 py-1.5 transition-[filter] group-hover:brightness-150 group-focus-visible:ring-2 group-focus-visible:ring-ring ${tn.box}`}>
@@ -69,7 +68,7 @@ export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time
                 <span className={`relative mt-1 truncate font-sans text-xs text-muted-foreground ${show(t, 3)}`}>{t.name}</span>
                 <span className={`relative mt-auto items-baseline justify-between gap-2 text-xs tabular-nums ${show(t, 2, "flex")}`}>
                   <span className="truncate">{f.usd(t.usd)}</span>
-                  <span className={`truncate text-xs text-dim ${show(t, 3)}`}>{cov ?? coins}</span>
+                  <span className={`truncate text-xs text-muted-foreground ${show(t, 3)}`}>{cov ?? coins}</span>
                 </span>
                 <span className="pm-dot absolute top-1.5 right-1.5 hidden size-1.5" aria-hidden="true" />
               </span>
@@ -77,7 +76,7 @@ export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time
           );
         })}
         {map.rest ? (
-          <div role="listitem" style={box(map.rest, map.tiles.length)} className="pm-tile absolute p-[2px]" title={`${map.rest.count} smaller holders, ${f.usd(map.rest.usd)} on-chain`}>
+          <div style={box(map.rest, map.tiles.length)} className="pm-tile absolute p-[2px]" title={`${map.rest.count} smaller holders, ${f.usd(map.rest.usd)} on-chain`}>
             <span className="flex h-full w-full items-center justify-center border border-border bg-background/60 text-center text-xs leading-tight text-dim">
               <span className={show(map.rest, 1)}>+{map.rest.count}</span>
             </span>

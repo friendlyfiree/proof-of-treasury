@@ -91,23 +91,23 @@ export function solInt(n: number | null | undefined): string {
 
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-/** 2026-12-02 -> 2 Dec 2026 (fixed three-letter months, whatever the runtime locale data says) */
+/** 2026-12-02 -> Dec 2, 2026 (en-US order, fixed three-letter months whatever the runtime locale data says) */
 export function day(iso: string | null | undefined): string {
   if (!iso) return DASH;
   const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
-  return Number.isNaN(d.getTime()) ? DASH : `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  return Number.isNaN(d.getTime()) ? DASH : `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
 }
 
 /** ms -> Sep 2025 */
 export const monthYear = (ms: number) => { const d = new Date(ms); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 
-/** 2026-12-02 -> 2 Dec, for date columns inside one year */
+/** 2026-12-02 -> Dec 2, for date columns inside one year */
 export function dayShort(iso: string | null | undefined): string {
   const d = day(iso);
-  return d === DASH ? d : d.replace(/ \d{4}$/, "");
+  return d === DASH ? d : d.replace(/, \d{4}$/, "");
 }
 
-/** ISO time -> 3 Dec 2026, 14:15 UTC */
+/** ISO time -> Dec 3, 2026, 14:15 UTC */
 export function stamp(iso: string | null | undefined): string {
   if (!iso || iso.length < 16) return day(iso);
   return `${day(iso)}, ${iso.slice(11, 16)} UTC`;

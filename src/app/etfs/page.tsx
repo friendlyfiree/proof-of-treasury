@@ -45,7 +45,7 @@ export default function Etfs() {
       <header className="max-w-4xl pt-2 lg:pt-6">
         <h1 className="font-serif text-[30px] leading-[1.1] font-medium text-balance sm:text-[2.5rem]">What each SOL fund reports, and what sits at its addresses on Solana.</h1>
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground">
-          <span className="text-foreground">
+          <span className="text-foreground" data-num="verified">
             {receipt.verified} of {receipt.lines.length} funds
           </span>{" "}
           hold 98% or more of the SOL their issuer reports, at addresses we attributed. Issuers report {f.sol(receipt.reported)} SOL in all; we find {f.sol(receipt.found)} SOL,
@@ -117,7 +117,7 @@ export default function Etfs() {
                     <AsOf r={r} />
                   </td>
                   <td className={tdNum}>{r.onchain_sol === null ? <span className="text-dim">no addresses yet</span> : f.solInt(r.onchain_sol)}</td>
-                  <td className={tdNum}>
+                  <td className={tdNum} data-num={`cov:${r.id}`}>
                     <CoverageBar coverage={r.coverage} />
                   </td>
                   <td className={tdNum}>{f.pct(r.staked_share, { decimals: 0 })}</td>

@@ -37,8 +37,8 @@
   --paper-ink: #17191d;
   --paper-dim: #575a61; /* 6.4:1 on paper */
   --paper-rule: #c9c4b8;
-  --ink-verified: #0f7a4a;
-  --ink-partial: #9a5a00;
+  --ink-verified: #0d6f43; /* 4.9:1 on the shaded paper */
+  --ink-partial: #8a5000; /* 5.1:1 on the shaded paper */
   --ink-above: #1d5fa8;
   --ink-negative: #b42318;
 
@@ -213,7 +213,10 @@ summary:focus-visible,
 
 
 /* ---------- proof receipt: paper fed out of a slot line by line, then stamped ---------- */
-.rc-drop { filter: drop-shadow(0 22px 28px rgb(0 0 0 / 0.55)); }
+/* the paper's shadow sits on a layer of its own: a filter over the text would make Chrome count every line
+   as far larger than it is, and a line that prints in late would become the page's largest paint */
+.rc-drop { position: relative; }
+.rc-shade { position: absolute; inset: 0; filter: drop-shadow(0 22px 28px rgb(0 0 0 / 0.55)); }
 .rc-print .rc-paper { animation: rc-feed 1100ms steps(22, end) 200ms both; }
 @keyframes rc-feed { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 .rc-print .rc-stamp { animation: stamp-in 600ms var(--ease-out) 1350ms both; }

@@ -20,7 +20,15 @@ export default function Live() {
   const daily = dailyFlows(30);
   const funds = fundFlows();
   const map = proofMap();
-  const recent = (feed?.events ?? []).filter((e) => e.type === "IN" || e.type === "OUT").map((e) => ({ id: e.id, time: e.time, type: e.type as "IN" | "OUT" }));
+  // the map marks each holder's latest move only, so send one per holder
+  const latest = new Map<string, { id: string; time: number; type: "IN" | "OUT" }>();
+  for (const e of feed?.events ?? []) {
+    if ((e.type === "IN" || e.type === "OUT") && e.time > (latest.get(e.id)?.time ?? 0)) latest.set(e.id, { id: e.id, time: e.time, type: e.type });
+  }
+  const recent = [...latest.values()];
+  // the feed's first screen and the last day for its net bars; the rest loads from /api/feed
+  const since = feed ? Date.parse(feed.fetched_at) - 86_400_000 : 0;
+  const first = feed?.events.filter((e, i) => i < 60 || e.time >= since) ?? [];
 
   return (
     <div className="space-y-16 pb-8">
@@ -30,7 +38,9 @@ export default function Live() {
             Read on Solana at slot {receipt.slot?.toLocaleString("en-US") ?? "--"}, {f.stamp(receipt.at)}
           </p>
           <h1 className="mt-4 max-w-[17em] font-serif text-[34px] leading-[1.08] font-medium tracking-[-0.01em] text-balance sm:text-5xl xl:text-[3.5rem]">
-            <span className="text-verified">{figure}</span> {sentence}
+            <span className="text-verified" data-num="verified">
+              {figure}
+            </span> {sentence}
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
             An on-chain analyst traced each fund&apos;s custody wallets and stake accounts. We read them on Solana every day and set the total against the holdings
@@ -85,7 +95,7 @@ export default function Live() {
         </section>
       ) : null}
 
-      {feed ? <LiveFeed initial={feed.events} ctx={feed.ctx} prices={feed.prices} fetchedAt={feed.fetched_at} /> : null}
+      {feed ? <LiveFeed initial={first} complete={first.length === feed.events.length} ctx={feed.ctx} prices={feed.prices} fetchedAt={feed.fetched_at} /> : null}
 
       {daily && funds ? (
         <section id="flows" aria-labelledby="flows-h" className="scroll-mt-20">

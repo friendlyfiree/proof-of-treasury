@@ -34,13 +34,16 @@ export function Panel({
 }
 
 /** A receipt line: label, dotted leader, figure. note sits under it in small type. */
-export function Kpi({ label, value, note, tone = "" }: { label: ReactNode; value: ReactNode; note?: ReactNode; tone?: string }) {
+/** num: a key for npm run check:site, which checks that the same figure reads the same on every page. */
+export function Kpi({ label, value, note, tone = "", num }: { label: ReactNode; value: ReactNode; note?: ReactNode; tone?: string; num?: string }) {
   return (
     <div className="min-w-0 py-2">
       <p className="flex items-baseline gap-2">
         <span className="shrink-0 text-muted-foreground">{label}</span>
         <span className="min-w-4 flex-1 translate-y-[-3px] border-b border-dotted border-border-strong" aria-hidden="true" />
-        <span className={`shrink-0 text-lg tabular-nums ${tone}`}>{value}</span>
+        <span className={`shrink-0 text-lg tabular-nums ${tone}`} data-num={num}>
+          {value}
+        </span>
       </p>
       {note ? <p className="mt-0.5 text-xs text-dim">{note}</p> : null}
     </div>

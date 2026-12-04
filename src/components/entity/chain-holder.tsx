@@ -38,7 +38,7 @@ export function CoinTable({ h }: { h: ChainHolder }) {
             <th className={th}>Coin</th>
             <th className={thNum}>On-chain</th>
             <th className={thNum}>Value</th>
-            <th className={thNum}>{gov ? "CoinGecko figure" : "Disclosed"}</th>
+            <th className={thNum}>{gov ? "CoinGecko figure" : "Reported"}</th>
             <th className={th}>{gov ? "Share" : "Coverage"}</th>
             <th className={th}>Source</th>
           </tr>
@@ -90,7 +90,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
     {
       l: h.kind === "government" ? "Known holdings" : "Coverage",
       v: h.kind === "government" ? (cg ? <span className="tabular-nums">{f.pct(cg.coverage)}</span> : <span className="text-muted-foreground">not tracked</span>) : <CoverageBar coverage={h.coverage} />,
-      note: h.kind === "government" ? (cg ? `of CoinGecko's ${coinLabel(cg.coin)} figure` : "no CoinGecko figure") : "on-chain / disclosed, by value",
+      note: h.kind === "government" ? (cg ? `of CoinGecko's ${coinLabel(cg.coin)} figure` : "no CoinGecko figure") : "found / reported, by value",
     },
     { l: "Addresses", v: h.addresses.toLocaleString("en-US"), note: "attributed by our analyst" },
     { l: "Net flow, 30d", v: <span className={net > 0 ? "text-positive" : net < 0 ? "text-negative" : ""}>{month.length ? f.signed(net, (x) => f.usd(x)) : "--"}</span>, note: `${month.length} transfers of $1,000+` },
@@ -138,7 +138,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
         ) : null}
       </header>
 
-      <Panel title="Disclosed vs on-chain" meta="Issuer or CoinGecko figure and attributed addresses, daily" i={0}>
+      <Panel title="Reported and found on-chain" meta="Issuer or CoinGecko figure and attributed addresses, daily" i={0}>
         <CoinTable h={h} />
       </Panel>
 
@@ -146,6 +146,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
         <div className="xl:col-span-7">
           <Panel title="Latest transfers" meta={<Link href="/#live" className="hover:text-foreground">Live feed &rarr;</Link>} i={1}>
             {h.transfers.length ? (
+              <div className="overflow-x-auto">
               <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-border">
@@ -176,6 +177,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
                   ))}
                 </tbody>
               </table>
+              </div>
             ) : (
               <p className="px-3 py-3 font-sans text-xs text-muted-foreground">No transfers of $1,000 or more in the last 30 days.</p>
             )}

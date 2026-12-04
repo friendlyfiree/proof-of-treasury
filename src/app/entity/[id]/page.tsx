@@ -152,7 +152,7 @@ export default async function EntityPage({ params }: Props) {
               note={r.disclosed ? (r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{r.kind === "etf" ? "Issuer page" : "Filing"}, {f.day(r.disclosed.as_of)}</ExtLink> : f.day(r.disclosed.as_of)) : "not sourced yet"}
             />
             <Kpi label="Found on Solana" value={oc ? `${f.solInt(r.onchain_sol)} SOL` : "--"} note={oc ? `read at slot ${oc.slot.toLocaleString("en-US")}` : "no addresses attributed yet"} />
-            <Kpi label="Coverage" value={f.pct(r.coverage)} tone={r.coverage === null ? "" : r.coverage >= 0.98 ? "text-verified" : "text-partial"} />
+            <Kpi label="Coverage" num={`cov:${r.id}`} value={f.pct(r.coverage)} tone={r.coverage === null ? "" : r.coverage >= 0.98 ? "text-verified" : "text-partial"} />
             {r.kind === "company" ? (
               <>
                 <Kpi label="SOL price vs average cost" value={f.pct(vsCost, { signed: true, decimals: 0 })} tone={vsCost === null ? "" : vsCost >= 0 ? "text-positive" : "text-negative"} note={`average cost ${f.usd(r.avg_cost_usd, "detailed")}, ${r.cost_basis_estimated ? "estimated from purchases" : "CoinGecko cost basis"}`} />
@@ -269,7 +269,7 @@ export default async function EntityPage({ params }: Props) {
                   <thead className="sticky top-0 bg-panel-head">
                     <tr>
                       <th className={th}>Day</th>
-                      <th className={thNum}>Disclosed</th>
+                      <th className={thNum}>Reported</th>
                       <th className={thNum}>Change</th>
                       <th className={thNum}>On-chain</th>
                       <th className={thNum}>Change</th>

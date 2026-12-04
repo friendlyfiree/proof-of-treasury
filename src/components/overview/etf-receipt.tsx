@@ -33,7 +33,10 @@ export function EtfReceipt({ data }: { data: EtfReceiptData }) {
     <PrintOnce lines={n + 8}>
       <div className="relative z-10 h-4 rounded-[3px] border border-border-strong bg-card shadow-[inset_0_2px_6px_rgba(0,0,0,0.8)]" aria-hidden="true" />
       <div className="rc-drop mx-3 -mt-1">
-        <div className="paper torn-bottom bg-paper px-4 pt-5 pb-9 font-mono text-xs leading-[1.7] text-paper-ink sm:px-6">
+        <div className="rc-shade" aria-hidden="true">
+          <div className="torn-bottom h-full bg-paper" />
+        </div>
+        <div className="paper torn-bottom relative bg-paper px-4 pt-5 pb-9 font-mono text-xs leading-[1.7] text-paper-ink sm:px-6">
           <div className="pl text-center" style={at(0)}>
             <p className="font-serif text-lg leading-tight font-semibold">Proof of Treasury</p>
             <p className="text-paper-dim">SOL ETF and ETP receipt</p>
@@ -47,14 +50,16 @@ export function EtfReceipt({ data }: { data: EtfReceiptData }) {
           <ul>
             {lines.map((l, i) => (
               <li key={l.id} className="pl" style={at(i + 2)}>
-                <Link href={`/entity/${l.id}`} className="flex items-baseline gap-2 decoration-paper-dim underline-offset-2 hover:underline">
+                <Link href={`/entity/${l.id}`} className="flex items-baseline gap-2 py-[1.5px] decoration-paper-dim underline-offset-2 hover:underline">
                   <span className="w-[4.25rem] shrink-0 font-semibold">{l.ticker}</span>
                   <span className="min-w-0 truncate font-sans">{l.issuer}</span>
                   <span className="min-w-3 flex-1 translate-y-[-3px] border-b border-dotted border-paper-rule" aria-hidden="true" />
                   {l.coverage === null ? (
                     <span className="shrink-0 text-paper-dim">not yet attributed</span>
                   ) : (
-                    <span className={`shrink-0 tabular-nums ${l.coverage >= VERIFIED_AT ? "" : "text-ink-partial"}`}>{f.pct(l.coverage)}</span>
+                    <span className={`shrink-0 tabular-nums ${l.coverage >= VERIFIED_AT ? "" : "text-ink-partial"}`} data-num={`cov:${l.id}`}>
+                      {f.pct(l.coverage)}
+                    </span>
                   )}
                 </Link>
               </li>

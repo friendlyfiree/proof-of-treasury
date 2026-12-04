@@ -71,7 +71,7 @@ export function Constellation({ data }: { data: Data }) {
       const l = data.links[i];
       const a = funds[l.f];
       const b = vals[l.v];
-      // bend toward the centre so lines read as orbits, not spokes
+      // bend toward the center so lines read as orbits, not spokes
       return { a, b, cx: (a.x + b.x) / 2 + (w / 2 - (a.x + b.x) / 2) * 0.35, cy: (a.y + b.y) / 2 + (h / 2 - (a.y + b.y) / 2) * 0.35 };
     };
 
