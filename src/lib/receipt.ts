@@ -114,7 +114,7 @@ function chainSections(id: string): ReceiptSection[] {
       chain: CHAIN[c.coin] ?? c.coin,
       where: WHERE[c.coin] ?? "",
       disclosed: c.disclosed
-        ? { amount: c.disclosed.amount, as_of: c.disclosed.as_of, label: c.disclosed.source === "coingecko" ? "CoinGecko public treasury data" : h.kind === "etf" ? "Issuer figure" : "Company's own figure", url: c.disclosed.source_url }
+        ? { amount: c.disclosed.amount, as_of: c.disclosed.as_of, label: c.disclosed.source === "coingecko" ? "CoinGecko public treasury data" : c.disclosed.via ? `Issuer figure via ${c.disclosed.via}` : h.kind === "etf" ? "Issuer figure" : "Company's own figure", url: c.disclosed.source_url }
         : null,
       groups: [{ label: "Attributed addresses", count: c.addresses.length, amount: c.onchain }],
       top: addrs.slice(0, TOP).map((a) => ({ ...a, note: "address", href: link(a.address) })),

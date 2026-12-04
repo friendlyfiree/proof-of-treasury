@@ -163,15 +163,15 @@ const mnav = readJson<{ fetched_at: string; companies: { id: string; holdings: {
 const cgEntities = [...(mnav?.companies ?? []), ...(mnav?.governments ?? [])];
 // issuer figures: read automatically (fetch-etps.ts) or copied by hand; the automatic one wins when both exist
 const manual = {
-  ...(readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string }> }>("data/etf/crosschain-manual.json")?.entries ?? {}),
-  ...(readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string }> }>("data/etf/crosschain-issuer.json")?.entries ?? {}),
+  ...(readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string; via?: string }> }>("data/etf/crosschain-manual.json")?.entries ?? {}),
+  ...(readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string; via?: string }> }>("data/etf/crosschain-issuer.json")?.entries ?? {}),
 };
 
 function disclosed(e: RegistryEntity, coin: string) {
   const amount = e.coingecko_entity_id ? cgEntities.find((c) => c.id === e.coingecko_entity_id)?.holdings.find((h) => h.coin === coin)?.amount : undefined;
   if (amount) return { amount, as_of: mnav!.fetched_at.slice(0, 10), source: "coingecko" as const, source_url: null };
   const m = manual[`${e.entity_id}:${coin}`];
-  return m ? { amount: m.amount, as_of: m.as_of, source: "issuer" as const, source_url: m.source_url } : null;
+  return m ? { amount: m.amount, as_of: m.as_of, source: "issuer" as const, source_url: m.source_url, ...(m.via ? { via: m.via } : {}) } : null;
 }
 
 const rows = [];

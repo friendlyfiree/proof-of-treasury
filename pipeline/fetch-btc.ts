@@ -50,26 +50,26 @@ async function follow(start: string, known: Set<string>): Promise<{ address: str
   }
   return null;
 }
-type Disclosed = { btc: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null };
+type Disclosed = { btc: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null; via?: string };
 
 const mnav = readJson<{ fetched_at: string; companies: { id: string; holdings: { coin: string; amount: number }[] }[]; governments?: { id: string; holdings: { coin: string; amount: number }[] }[] }>("data/coingecko/mnav.json");
 const cgEntities = [...(mnav?.companies ?? []), ...(mnav?.governments ?? [])];
 // issuer figures: read automatically (fetch-etps.ts) or copied by hand; the automatic one wins when both exist
 const manual = {
-  ...(readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string }> }>("data/etf/crosschain-manual.json")?.entries ?? {}),
-  ...(readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string }> }>("data/etf/crosschain-issuer.json")?.entries ?? {}),
+  ...(readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string; via?: string }> }>("data/etf/crosschain-manual.json")?.entries ?? {}),
+  ...(readJson<{ entries: Record<string, { amount: number; as_of: string; source_url: string; via?: string }> }>("data/etf/crosschain-issuer.json")?.entries ?? {}),
 };
 
 function disclosed(e: RegistryEntity): Disclosed | null {
   // a company whose own newer figure is recorded by hand (disclosure.source "issuer") is compared with that, not CoinGecko's
   const own = e.disclosure?.source === "issuer" ? manual[`${e.entity_id}:bitcoin`] : undefined;
-  if (own) return { btc: own.amount, as_of: own.as_of, source: "issuer", source_url: own.source_url };
+  if (own) return { btc: own.amount, as_of: own.as_of, source: "issuer", source_url: own.source_url, ...(own.via ? { via: own.via } : {}) };
   if (e.coingecko_entity_id) {
     const btc = cgEntities.find((c) => c.id === e.coingecko_entity_id)?.holdings.find((h) => h.coin === "bitcoin")?.amount;
     if (btc) return { btc, as_of: mnav!.fetched_at.slice(0, 10), source: "coingecko", source_url: null };
   }
   const m = manual[`${e.entity_id}:bitcoin`];
-  return m ? { btc: m.amount, as_of: m.as_of, source: "issuer", source_url: m.source_url } : null;
+  return m ? { btc: m.amount, as_of: m.as_of, source: "issuer", source_url: m.source_url, ...(m.via ? { via: m.via } : {}) } : null;
 }
 
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
