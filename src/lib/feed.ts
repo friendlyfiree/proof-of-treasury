@@ -21,6 +21,8 @@ export type FeedEvent = {
   cp?: string | null;
   /** Solana: the other side is another attributed fund */
   cpFund?: string | null;
+  /** Solana OUT: the labeled exchange address the unlabeled counterparty passed the SOL on to within 48 hours */
+  fwd?: string | null;
   /** USD at the price of the transfer's hour (CoinGecko), set on the server */
   usd?: number | null;
 };
@@ -40,8 +42,8 @@ export type FeedCtx = {
   holders: Record<string, FeedHolder>;
   /** Solana vote account -> display name */
   validators: Record<string, string>;
-  /** address -> label with its kind, from data/registry/counterparties.json */
-  labels: Record<string, { label: string; kind: string }>;
+  /** address -> label, from data/registry/labels/ */
+  labels: Record<string, { label: string; kind: string; org: string }>;
 };
 
 export const familyOf = (chain: Chain) => (chain === "solana" || chain === "bitcoin" ? chain : "evm");
@@ -58,8 +60,10 @@ export const UNIT: Record<string, string> = { solana: "SOL", bitcoin: "BTC", eth
 
 export type Described = {
   label: string;
-  /** "to Coinbase Prime", "from unlabeled wallet 9ehU…o8VY", "at Coinbase 02" */
+  /** "→ Coinbase Prime", "← unlabeled wallet 9ehU…o8VY", "with Helius" */
   counterparty: string;
+  /** how the counterparty is known when it is not the address itself: "via forward" */
+  via: string | null;
   share: number | null;
   usd: number | null;
   large: boolean;
@@ -74,8 +78,10 @@ export function describe(e: FeedEvent, ctx: FeedCtx, livePrice?: number | null):
   const large = (usd ?? 0) >= LARGE_USD || (share ?? 0) >= LARGE_SHARE;
   const named = e.cp ? ctx.labels[e.cp] : undefined;
   const fund = e.cpFund ? ctx.holders[`solana:${e.cpFund}`] : undefined;
-  const wallet = (a: string | null | undefined) => (a ? `unlabeled wallet ${f.shortAddress(a)}` : "unlabeled wallet");
-  const to = e.type === "OUT" ? "to" : "from";
+  const wallet = (a: string | null | undefined) => (a ? `unlabeled wallet ${a.slice(0, 4)}…${a.slice(-4)}` : "unlabeled wallet");
+  const to = e.type === "OUT" ? "→" : "←";
+  const fwd = e.type === "OUT" && e.fwd && !named ? ctx.labels[e.fwd] : undefined;
+  let via: string | null = null;
   let label: string;
   let counterparty: string;
   if (e.type === "STAKE" || e.type === "UNSTAKE") {
@@ -85,6 +91,10 @@ export function describe(e: FeedEvent, ctx: FeedCtx, livePrice?: number | null):
   } else if (fund) {
     label = "Fund to fund";
     counterparty = `${to} ${fund.ticker ?? fund.name}`;
+  } else if (fwd) {
+    label = "To exchange";
+    counterparty = `→ ${fwd.org} deposit`;
+    via = "via forward";
   } else if (named) {
     label = named.kind === "exchange" ? (e.type === "OUT" ? "To exchange" : "From exchange") : e.type === "OUT" ? "Outflow" : "New inflow";
     counterparty = `${to} ${named.label}`;
@@ -92,10 +102,28 @@ export function describe(e: FeedEvent, ctx: FeedCtx, livePrice?: number | null):
     label = e.type === "OUT" ? "Outflow" : "New inflow";
     counterparty = e.chain === "solana" ? `${to} ${wallet(e.cp)}` : "";
   }
-  return { label, counterparty, share, usd, large, holder };
+  return { label, counterparty, via, share, usd, large, holder };
 }
 
 /** Value of 100 SOL in USD, the default cut for small moves in any coin. */
 export function smallCut(solPrice: number | null): number {
   return SMALL_SOL * (solPrice ?? 0);
 }
+
+/** "3m" */
+export function ago(ms: number): string {
+  const s = Math.max(0, Math.round(ms / 1000));
+  if (s < 60) return `${s}s`;
+  if (s < 3600) return `${Math.floor(s / 60)}m`;
+  if (s < 86_400) return `${Math.floor(s / 3600)}h`;
+  return `${Math.floor(s / 86_400)}d`;
+}
+const AGO_LONG: Record<string, string> = { s: "SEC", m: "MIN", h: "H", d: "D" };
+/** "3 MIN" */
+export const agoLong = (ms: number) => {
+  const a = ago(ms);
+  return `${a.slice(0, -1)} ${AGO_LONG[a.slice(-1)]}`;
+};
+
+/** What the ticker shows as the last move. */
+export type LastMoveInfo = { who: string; href: string; type: FeedType; amount: string; time: number };

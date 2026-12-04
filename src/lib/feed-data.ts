@@ -2,6 +2,7 @@ import "server-only";
 import { chainRows, insights, onchainEntity, read, rows, type ValidatorInsight } from "./data";
 import { type FeedCtx, type FeedEvent, type FeedHolder, familyOf } from "./feed";
 import * as f from "./format";
+import { labelIndex } from "./labels";
 import { logoOf } from "./logos";
 import type { Chain, Transfer, TransferEntity } from "./transfers";
 
@@ -73,7 +74,8 @@ export function feedData(): FeedData | null {
 
   const validators: Record<string, string> = {};
   for (const v of insights().validators) validators[v.vote] = validatorLabel(v);
-  const labels = read<{ labels: Record<string, { label: string; kind: string }> }>("registry/counterparties.json")?.labels ?? {};
+  const labels = Object.fromEntries(Object.entries(labelIndex()).map(([a, l]) => [a, { label: l.label, kind: l.kind, org: l.org }]));
+  const forwards = read<{ forwards: Record<string, { to: string }> }>("onchain/forwards.json")?.forwards ?? {};
 
   const since = Date.parse(transfers.fetched_at) - transfers.window_days * 86_400_000;
   const sol: FeedEvent[] = flows.events
@@ -88,6 +90,7 @@ export function feedData(): FeedData | null {
       tx: e.sig,
       cp: e.validator ?? e.counterparty ?? null,
       cpFund: e.counterparty_fund ?? null,
+      ...(forwards[e.sig] ? { fwd: forwards[e.sig].to } : {}),
       usd: valueAt("solana", e.sol, e.time),
     }));
   const other: FeedEvent[] = transfers.events
