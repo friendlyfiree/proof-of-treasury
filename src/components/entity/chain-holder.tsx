@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { CgCredit } from "@/components/cg";
 import { EXPLORER, WHERE } from "@/components/chain/chain-holdings";
+import { WhyPanel } from "@/components/entity/why-panel";
 import { Panel } from "@/components/terminal/panel";
 import { Logo } from "@/components/logo";
 import { CoverageBadge, CoverageBar, ExtLink } from "@/components/ui";
+import { holderCase } from "@/lib/cases";
 import { logoOf } from "@/lib/logos";
 import * as f from "@/lib/format";
 import type { ChainHolder } from "@/lib/holder";
@@ -87,6 +89,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
   const net = month.reduce((s, t) => s + (usdOf(t.coin, t.amount) ?? 0) * (t.type === "IN" ? 1 : -1), 0);
   const gap = h.status === "partial" || h.status === "not_found";
   const cg = h.coins.find((r) => r.disclosed);
+  const why = holderCase(h.id);
   const kpis = [
     { l: "On-chain value", v: f.usd(h.usd), note: `${h.coins.map((r) => coinLabel(r.coin)).join(", ")}. Prices: CoinGecko` },
     {
@@ -112,7 +115,12 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
           {h.kind !== "government" ? <CoverageBadge status={h.status} /> : null}
           <span className="border border-border-strong px-1.5 text-[12px] tracking-wider text-muted-foreground">{back.tag}</span>
           {h.country ? <span className="text-[12px] text-muted-foreground">{h.country}</span> : null}
-          <span className="ml-auto">
+          <span className="ml-auto flex items-center gap-3">
+            {why ? (
+              <a href="#why" className="text-[12px] tracking-wider text-accent hover:underline">
+                WHY THESE ADDRESSES &darr;
+              </a>
+            ) : null}
             <Link href={`/receipt/${h.id}?verify=1`} className="flex h-7 items-center bg-accent px-2.5 text-[12px] font-semibold tracking-wider text-accent-foreground hover:brightness-110">
               VERIFY LIVE
             </Link>
@@ -143,6 +151,20 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
       <Panel code="HOLD" title="Disclosed vs on-chain" meta="Issuer or CoinGecko figure and attributed addresses, daily" i={0}>
         <CoinTable h={h} />
       </Panel>
+
+      {why ? (
+        <WhyPanel
+          id={h.id}
+          c={why}
+          status={h.status}
+          coverage={h.coverage}
+          asOf={null}
+          test={null}
+          verify
+          note={h.kind === "government" ? "A government figure covers all its known holdings, so these seized-coin addresses are compared with it only in part." : undefined}
+          i={1}
+        />
+      ) : null}
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div className="xl:col-span-7">

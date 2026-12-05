@@ -24,6 +24,7 @@ export function WhyPanel({
   asOf,
   test,
   verify,
+  note,
   i = 0,
 }: {
   id: string;
@@ -33,6 +34,8 @@ export function WhyPanel({
   asOf: string | null;
   test: DailyTest | null;
   verify: boolean;
+  /** replaces the coverage sentence, for holders whose figure is not meant to match these addresses */
+  note?: string;
   i?: number;
 }) {
   return (
@@ -74,11 +77,14 @@ export function WhyPanel({
         <p className="text-[12px] uppercase tracking-[0.14em] text-muted-foreground">Re-tested every day</p>
         <ul className="mt-1.5 space-y-1.5 font-sans text-[13px]">
           <li className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <CoverageBadge status={status} short />
+            {note ? null : <CoverageBadge status={status} short />}
             <span className="text-muted-foreground">
-              {coverage === null
-                ? "No disclosed figure to compare with."
-                : `${f.pct(coverage)} of the figure disclosed for ${f.day(asOf)} is at these addresses today.`}
+              {note ??
+                (coverage === null
+                  ? "No disclosed figure to compare with."
+                  : asOf
+                    ? `${f.pct(coverage)} of the figure disclosed for ${f.day(asOf)} is at these addresses today.`
+                    : `${f.pct(coverage)} of the disclosed holdings, by value, is at these addresses today.`)}
             </span>
           </li>
           {test ? (

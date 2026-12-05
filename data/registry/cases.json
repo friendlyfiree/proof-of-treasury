@@ -317,6 +317,515 @@
           "tx": "https://solscan.io/account/DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio"
         }
       ]
+    },
+    "us-government": {
+      "summary": "The US Government holdings shown here are bitcoin seized in two Department of Justice cases: the Helix darknet mixer and the Chaos ransomware case of FBI Dallas. Each address is tied to its case by amounts and dates in the court filings. They are only a small part of what the US Government is reported to hold.",
+      "points": [
+        {
+          "text": "Helix: the plea agreement lists about 4,168.9815353 BTC seized from one Trezor. The two custody addresses the coins were placed in received 4,168.98127162 BTC, 0.00026368 BTC less. The four current addresses have not spent anything since they were funded in 2022.",
+          "source": {
+            "label": "DOJ statement of offense",
+            "url": "https://www.justice.gov/opa/press-release/file/1425346/download"
+          }
+        },
+        {
+          "text": "Helix: a court declared the coins forfeited on 21 Jan 2026.",
+          "source": {
+            "label": "DOJ",
+            "url": "https://www.justice.gov/opa/pr/government-forfeits-over-400m-assets-tied-helix-darknet-cryptocurrency-mixer"
+          }
+        },
+        {
+          "text": "Chaos: DOJ says 20.2891382 BTC was seized on 15 Apr 2025. That day the address sent its whole balance in one transaction, the receiving address got exactly 20.2891382 BTC, and the coins have since moved twice, each time after the same 0.00085 BTC test.",
+          "tx": "https://mempool.space/address/bc1q4zmc60rd8zevxf65xhwx2350mxcugk5hvsndv2",
+          "source": {
+            "label": "DOJ",
+            "url": "https://www.justice.gov/usao-ndtx/pr/united-states-files-civil-complaint-northern-district-texas-seeking-forfeiture-over-17"
+          }
+        }
+      ]
+    },
+    "czech-moj": {
+      "summary": "The Czech Ministry of Justice received a donation of 468.468 BTC at an address of the state property office. The unsold part of the gift, plus 30 BTC that a buyer returned, sits in that address and in three change addresses of the ministry's own auction payouts.",
+      "points": [
+        {
+          "text": "On 7 Mar 2025 the address received 0.468 BTC and then 100, 100, 40 and 228 BTC, 468.468 BTC in all: the size of the donation.",
+          "tx": "https://mempool.space/address/bc1qm8955nwl67lw96ew03g9a0f2adl5nt2uqp79my"
+        },
+        {
+          "text": "Police secured the ministry's remaining bitcoin in Aug 2025. On 2 Sep 2026 the justice minister said the coins are blocked by the criminal proceedings.",
+          "source": {
+            "label": "ČT24",
+            "url": "https://ct24.ceskatelevize.cz/clanek/domaci/odvolani-bitcoinoveho-daru-muze-byt-dle-tejce-zpusob-jak-komplikovat-rizeni-377188"
+          }
+        }
+      ]
+    },
+    "operation-olympia": {
+      "summary": "Swiss and German authorities seized the bitcoin of the Cryptomixer mixing service in Operation Olympia. The coins sit in one address that took them in on the morning of the operation.",
+      "points": [
+        {
+          "text": "German police date the operation to 26 Nov 2025. That morning, between 08:52 and 10:04 UTC, 18 transactions moved 302.42 BTC from 2,006 addresses into this address, which had no earlier activity apart from one dust deposit.",
+          "tx": "https://mempool.space/address/15vhADTkEZUGSZh2DNG49aJ777MpkBX37A",
+          "source": {
+            "label": "heise",
+            "url": "https://heise.de/-11098655"
+          }
+        },
+        {
+          "text": "The swept inputs include the vanity address 1CrypMixXWtTjYGCM5ZJmyQYP1Y39P7aLM, active since 2016, the year Zurich prosecutors say the service began.",
+          "source": {
+            "label": "Kanton Zürich",
+            "url": "https://www.zh.ch/de/news-uebersicht/medienmitteilungen/2025/12/251201f_crypto.html"
+          }
+        }
+      ]
+    },
+    "taiwan-moj": {
+      "summary": "Taiwan's Ministry of Justice put a custody platform for seized virtual assets into service on 15 Apr 2024. It runs TRON accounts, EVM accounts used on Ethereum, BNB Chain and Polygon, and one Bitcoin address, and its first deposits match the amounts announced that week.",
+      "points": [
+        {
+          "text": "New Taipei's 6,798,270 USDT on the morning of 15 Apr 2024 arrives as 6,768,368.90 USDT on TRON plus 29,902 USDT on Ethereum, 6,798,270.90 in all.",
+          "source": {
+            "label": "CNA",
+            "url": "https://www.cna.com.tw/news/asoc/202404150223.aspx"
+          }
+        },
+        {
+          "text": "Taichung's 123 BTC and 8 ETH on the afternoon of 16 Apr arrive as 123.62 BTC at 16:39 and 8.299 ETH at 16:57 Taipei time.",
+          "source": {
+            "label": "Ministry of Justice",
+            "url": "https://www.moj.gov.tw/2204/2795/2796/204533/post"
+          }
+        }
+      ]
+    },
+    "agrasc-france": {
+      "summary": "France's custody platform for seized crypto-assets, run by AGRASC with the Caisse des Dépôts, is a set of Ethereum vault contracts deployed by one address on 6 May 2025, plus a gas wallet and seizure wallets on other EVM chains.",
+      "points": [
+        {
+          "text": "Every vault contract was deployed on 6 May 2025 by 0x026e3e35cf95c2e9bf8a89eeeb4516931377c0f1.",
+          "tx": "https://etherscan.io/address/0x026e3e35cf95c2e9bf8a89eeeb4516931377c0f1"
+        },
+        {
+          "text": "Funds seized on the night of the French-led Bitzlato takedown in Jan 2023 sat untouched for 28 months, then moved into one of these vaults on 22 May 2025.",
+          "tx": "https://etherscan.io/address/0x5498439dc72758111e2a731c56f427554d5ce702",
+          "source": {
+            "label": "Paris prosecutor",
+            "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2023-01/Communiqu%C3%A9%20%20-%2018.01.2023.pdf"
+          }
+        },
+        {
+          "text": "The Caisse des Dépôts announced its secure custody service for seized digital assets in Sep 2023.",
+          "source": {
+            "label": "Banque des Territoires",
+            "url": "https://www.banquedesterritoires.fr/actifs-numeriques-service-conservation-securisee"
+          }
+        }
+      ]
+    },
+    "finnish-customs": {
+      "summary": "Finnish Customs held seized bitcoin from 2016 to 2022 and sold 1,889.1 BTC through two brokers in summer 2022. Its addresses sent exactly 1,889.111 BTC to two buyer addresses between 20 May and 14 Jul 2022, the amount it announced.",
+      "points": [
+        {
+          "text": "On 21 Jul 2022 Finnish Customs announced it had sold 1,889.1 BTC through two brokers chosen by tender.",
+          "source": {
+            "label": "Finnish Customs",
+            "url": "https://tulli.fi/en/-/finnish-customs-sold-its-legally-forfeited-cryptocurrencies"
+          }
+        },
+        {
+          "text": "The main seized wallet received 1,666.22 BTC on 3 Nov 2016, sat untouched for five and a half years and was first spent on 31 May 2022, 400 BTC of it to the first broker.",
+          "tx": "https://mempool.space/tx/334b4342a992c336019062c334e99f7bb25101da7b40ccd15f127abfc1f37499"
+        }
+      ]
+    },
+    "ishares-ib1t": {
+      "summary": "The iShares Bitcoin ETP keeps its bitcoin in Coinbase custody addresses, with Coinbase Luxembourg as custodian. Creations and redemptions come in whole securities at the product's daily entitlement, and the balance tracks the reported holdings at every reporting date.",
+      "points": [
+        {
+          "text": "Launch: the first deposits arrive on 19 Mar 2025, a day after inception: 600.1328 BTC at exactly 0.0001 BTC per security."
+        },
+        {
+          "text": "Across all 24 steps of the product's BTC entitlement since launch, the BTC per security on-chain changes one trading day after the iShares product data.",
+          "source": {
+            "label": "Product page",
+            "url": "https://www.ishares.com/uk/professionals/en/products/337088"
+          }
+        },
+        {
+          "text": "On 18 Sep 2026 four of the addresses paid out 616.5786 BTC, exactly 6,180,000 securities at 0.00009977 BTC."
+        }
+      ]
+    },
+    "coinshares-bitc": {
+      "summary": "CoinShares' physical Bitcoin ETP holds its bitcoin in three addresses created in a one-day custody migration at the end of Mar 2026: a main vault that receives creations, a cold chain and a redemption float.",
+      "points": [
+        {
+          "text": "The combined balance matches the product's published size.",
+          "source": {
+            "label": "Product page",
+            "url": "https://coinshares.com/etp/physical-bitcoin/"
+          }
+        },
+        {
+          "text": "Creations arrive and redemptions leave in whole lots of securities at the published coin entitlement.",
+          "tx": "https://mempool.space/address/36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3"
+        },
+        {
+          "text": "The 0.15% management fee leaves the cold chain every month."
+        }
+      ]
+    },
+    "invesco-btic": {
+      "summary": "Invesco's physical Bitcoin ETN holds its bitcoin in Zodia Custody wallets: three cold vaults fed by one deposit wallet that receives creations.",
+      "points": [
+        {
+          "text": "The combined balance matches the published holdings.",
+          "tx": "https://mempool.space/address/3HFCECT7i7KihvhXh4ZPck8PyExGuDg691"
+        },
+        {
+          "text": "The large redemption days of Jun and Jul 2026 match vault outflows of the same size."
+        },
+        {
+          "text": "Creations arrive as whole lots of securities at the ETN's per-security entitlement.",
+          "source": {
+            "label": "Zodia case study",
+            "url": "https://zodia-custody.com/case-studies/a-secure-springboard-into-bitcoin-etps/"
+          }
+        }
+      ]
+    },
+    "globalx-ebtc": {
+      "summary": "The Global X 21Shares Bitcoin ETF on the ASX holds its bitcoin in three Coinbase Custody vaults. Two earlier vaults moved their full balances into them.",
+      "points": [
+        {
+          "text": "68 of the fund's 84 unit changes since Oct 2024 match a transfer into or out of these vaults, each equal to the change in units times that day's entitlement."
+        },
+        {
+          "text": "The BTC moved per unit falls smoothly from 0.0000971690 in Nov 2024 to 0.0000962372 in Nov 2026, the 0.00009623 entitlement the fund publishes now."
+        },
+        {
+          "text": "On 14 Nov 2026 the vaults held 1,324.68 BTC, 97.2% of the 1,363.06 BTC implied by the fund's units and entitlement.",
+          "tx": "https://mempool.space/address/bc1qav373ch95upect688lm9rly3n0w0nu9h0ungpk"
+        }
+      ]
+    },
+    "monochrome-ibtc": {
+      "summary": "Monochrome's Bitcoin ETF on Cboe Australia keeps its bitcoin in one Gemini Custody vault. Gemini Trust Company is the fund's only bitcoin custodian.",
+      "points": [
+        {
+          "text": "From 30 Jun to 2 Jul 2026 the vault held 1,380.149 BTC. The annual report values the fund's bitcoin at A$119.257m at A$86,408, which is 1,380.16 BTC.",
+          "tx": "https://mempool.space/address/37UswEdhZuHDyknPN9FfH73qkZNR2cqnso",
+          "source": {
+            "label": "Annual report",
+            "url": "https://cdn.cboe.com/data/au/equities/issuer_announcements/IBT121026001.pdf"
+          }
+        },
+        {
+          "text": "Earlier figures line up too: 65.63 BTC against about 65.62 BTC on 30 Jun 2024, and 931.21 BTC against about 931.8 BTC on 30 Jun 2025."
+        }
+      ]
+    },
+    "amundi-bitcoin": {
+      "summary": "The Amundi Bitcoin ETP holds its bitcoin in one custody wallet, which Amundi names in its own holdings report. The on-chain history matches the product from its seed transaction onward.",
+      "points": [
+        {
+          "text": "Amundi's holdings report lists the address 32v9FiyRBn8KALzj6xykBX1H6MgRKXott5.",
+          "tx": "https://mempool.space/address/32v9FiyRBn8KALzj6xykBX1H6MgRKXott5",
+          "source": {
+            "label": "Holdings report",
+            "url": "https://www.amundietf.de/pdfDocuments/etp-bitcoin-holdings/XS3332092090/ENG/20261005"
+          }
+        }
+      ]
+    },
+    "virtune-virbtc": {
+      "summary": "The Virtune Bitcoin ETP holds its collateral in one Coinbase Custody vault, and creations enter through a deposit address that became active on the product's inception date.",
+      "points": [
+        {
+          "text": "The vault balance equals the collateral in custody Virtune publishes: 966.59 BTC.",
+          "tx": "https://mempool.space/address/bc1qwq6rnqtq9kt3yxzq2c0yaa04xxnwyh2huu0unc",
+          "source": {
+            "label": "Product page",
+            "url": "https://www.virtune.com/en/product/bitcoin"
+          }
+        },
+        {
+          "text": "The deposit address is funded by the authorised-participant wallets Virtune itself publishes, and creations and redemptions are whole lots at the published BTC per ETP."
+        },
+        {
+          "text": "The vault pays the 1.49% management fee monthly."
+        }
+      ]
+    },
+    "dda-bitcoin": {
+      "summary": "The Iconic Funds Physical Bitcoin ETP, issued by DDA ETP GmbH, uses two Coinbase Custody addresses: a creation deposit address active since launch and a collateral vault.",
+      "points": [
+        {
+          "text": "Every creation and redemption tested equals a whole lot of notes times the Bitcoin Entitlement DDA publishes for that day, to the satoshi.",
+          "tx": "https://mempool.space/address/bc1q39h2newn67l7jrqee2zx8844naswwkahv3x0pq",
+          "source": {
+            "label": "Product page",
+            "url": "https://deutschedigitalassets.com/products/etp/xbti-dda-funds-physical-bitcoin-etp"
+          }
+        }
+      ]
+    },
+    "xtrackers-xxbt": {
+      "summary": "The Xtrackers Galaxy Physical Bitcoin ETC keeps its collateral in three Zodia Custody addresses and one Coinbase Custody address, the custodians the issuer lists.",
+      "points": [
+        {
+          "text": "The issuer's financial statements report the BTC holdings at three dates, and these addresses match all three within 0.33%.",
+          "source": {
+            "label": "Financial statements",
+            "url": "https://etf.dws.com/download/asset/111b18c3-06bc-4f50-b0f0-0125ccf0f95e"
+          }
+        },
+        {
+          "text": "Most creations and redemptions are whole lots of 5,000 securities at the coin entitlement.",
+          "tx": "https://mempool.space/address/3DAHPC7B1JvD4hcR8GW63MzY3dMnNbmnCc"
+        }
+      ]
+    },
+    "digitalx-btxx": {
+      "summary": "The DigitalX Bitcoin ETF on the ASX holds its bitcoin in one Coinbase Custody vault. An earlier vault took its first deposit the week the fund began trading and rolled into it on 28 Feb 2025.",
+      "points": [
+        {
+          "text": "The fund's portfolio file for 13 Nov 2026 lists 351.6408 BTC. The vault's change output in its 10 Nov redemption is 351.64080737 BTC.",
+          "tx": "https://mempool.space/address/bc1qnpc02m5wt8u2xdt9ecn8zmc3hfujyekypzy8jm",
+          "source": {
+            "label": "Portfolio file",
+            "url": "https://www.digitalx.com/wp-content/uploads/2026/11/BTXX.ETF_.20261113.csv"
+          }
+        },
+        {
+          "text": "The 10 and 13 Nov 2026 redemptions are exactly 100,000 and 110,000 units at 0.000217077 and 0.000217068 BTC per unit, the second being the entitlement DigitalX published for 12 Nov."
+        }
+      ]
+    },
+    "bit-bbit": {
+      "summary": "BIT Asset Management's Bitcoin Fund ETF, held by AMINA Bank, launched with 350 BTC. One address received exactly 350.00000000 BTC in one output and has not moved it.",
+      "points": [
+        {
+          "text": "The seed arrived on 20 Nov 2026, the day after the fund's establishment and six days before its first trading day.",
+          "tx": "https://mempool.space/address/bc1qv2qz397zder2uze74xej0atjjvua5wjptf9pfv6rk9lw5n0k0tfqd06qxr",
+          "source": {
+            "label": "ETF Express",
+            "url": "https://etfexpress.com/2026/11/26/switzerlands-first-spot-bitcoin-etf-begins-trading/"
+          }
+        },
+        {
+          "text": "On 5 Nov 2026 the address received a 0.00009 BTC test and sent 0.00005 BTC back to the sender three hours later, the usual round trip before a custody deposit."
+        }
+      ]
+    },
+    "nxtassets": {
+      "summary": "nxtAssets holds the coins of its three physical ETPs in one wallet per product: two Bitcoin vaults and one Ethereum vault.",
+      "points": [
+        {
+          "text": "Every creation and redemption equals whole units times the product's daily coin entitlement. Adding them up gives 557,701 units for Bitcoin direct, 18,500 for Bitcoin core and 904,002 for Ethereum direct, the issuer's published counts.",
+          "source": {
+            "label": "Product page",
+            "url": "https://nxtassets.com/asset/de000nxta018/"
+          }
+        },
+        {
+          "text": "Each balance equals units times the published coin per unit within 0.06%.",
+          "tx": "https://mempool.space/address/1Bx46EnVyvXMeYYSTJ1MUrrskd4QAZQWMK"
+        }
+      ]
+    },
+    "bitwise-bitw": {
+      "summary": "The Bitwise 10 Crypto Index ETF keeps its coins in Coinbase custody: Bitcoin and Ethereum addresses that pay out redemptions together with the fund's other coins.",
+      "points": [
+        {
+          "text": "On 6, 16 and 30 Oct and 3 and 5 Nov 2026 the fund's BTC, ETH and XRP custody each paid out 7, 2, 1, 2 and 3 baskets within 30 minutes of each other, at the fund's published holdings per 10,000 shares.",
+          "source": {
+            "label": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/0001723788/000119312526340152/bitw-20260630.htm"
+          }
+        },
+        {
+          "text": "The Bitcoin addresses are linked by vault-to-vault transfers from Mar 2024 to Sep 2025 and pay out to the same four deposit addresses."
+        }
+      ]
+    },
+    "h100-group": {
+      "summary": "H100 Group's bitcoin treasury traces from its 2025 accumulation address, through a custody move in Oct 2026, into two current addresses.",
+      "points": [
+        {
+          "text": "The accumulation address follows H100's published purchases from about 200 BTC in Jun 2025 to 1,046.66 BTC in Sep 2025, including two final deposits of exactly 21 BTC.",
+          "source": {
+            "label": "Press release",
+            "url": "https://mfn.se/a/h100-group/h100-group-acquires-21-btc-total-holdings-reach-1-046"
+          }
+        },
+        {
+          "text": "In Oct 2026 the balance moved on together with 4.39 BTC more from the address that delivered the earlier purchases. The two current addresses hold 1,051.05 BTC; H100 announced 1,051 BTC after buying 4.39 BTC.",
+          "source": {
+            "label": "Press release",
+            "url": "https://mfn.se/a/h100-group/h100-group-acquires-4-39-btc-total-holdings-reach-1-051-btc"
+          }
+        }
+      ]
+    },
+    "procap-btc": {
+      "summary": "ProCap Financial, renamed Silvia, Inc. on 22 Sep 2026, holds its bitcoin in nine addresses. Each step from its 2025 purchases to these addresses matches a date and an amount in its SEC filings.",
+      "points": [
+        {
+          "text": "The 8-K says about 4,951 BTC moved between Anchorage custodial accounts at the 5 Dec 2025 closing; 4,950.458 BTC moved that day."
+        },
+        {
+          "text": "A custody split in Dec 2025 left 2,500 BTC on one side and 2,499.9995 BTC in five wallets on the other, the annual report's about 2,500 BTC at Anchorage and 2,500 BTC at BitGo."
+        },
+        {
+          "text": "Reported sales of 327 BTC by 23 Sep 2026 equal the 327.16 BTC sent from these addresses by 21 Sep 2026.",
+          "source": {
+            "label": "8-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/2076163/000149315226043753/form8-k.htm"
+          }
+        }
+      ]
+    },
+    "yueda-digital-holding": {
+      "summary": "Yueda Digital Holding, formerly AirNet Technology, received the crypto proceeds of its Aug 2025 registered direct offering at one Bitcoin and one Ethereum address.",
+      "points": [
+        {
+          "text": "The company disclosed about 819.07 BTC and 19,928.91 ETH. On 27 Aug 2025 the Bitcoin address received 12 transfers of exactly 68.2558 BTC, 819.0696 BTC in all, and the Ethereum address 11 transfers totalling exactly 19,928.91 ETH.",
+          "tx": "https://mempool.space/address/1Nf9CSSacFSDm1dhJ59o2cJUtiYQww7QjX",
+          "source": {
+            "label": "Press release",
+            "url": "https://www.stocktitan.net/news/ANTE/airnet-technology-inc-completes-us-180-0-million-registered-direct-a4gy908r4yac.html"
+          }
+        },
+        {
+          "text": "Both addresses were emptied on 25 Oct 2025 within the same two hours. Where the coins are held since is not attributed yet."
+        }
+      ]
+    },
+    "xtrackers-xeth": {
+      "summary": "Two Ethereum addresses hold the collateral of the Xtrackers Galaxy Physical Ethereum ETC. Together they hold slightly more than the notes outstanding require.",
+      "points": [
+        {
+          "text": "Tranche 1 (240 ETH), Tranche 86 (178.524684 ETH) and Tranche 87 (74.367725 ETH) each arrive at the main vault on their issue date, to the wei.",
+          "tx": "https://etherscan.io/address/0x5cb64FFeCeD08FFFC7AB8e280d0Fc389d1fA156F",
+          "source": {
+            "label": "Final terms",
+            "url": "https://etf.deutsche-am.com/download/asset/019540e7-d49c-49dc-9472-3ad449895833"
+          }
+        },
+        {
+          "text": "Four outflows between 14 and 26 Oct 2026 equal 170,000, 600,000, 270,000 and 120,000 notes, exactly the 1,160,000-note fall between Tranche 86 and Tranche 87."
+        },
+        {
+          "text": "115 of the 117 creation and redemption transfers since Mar 2024 are whole thousands of notes at the day's ETH per note."
+        }
+      ]
+    },
+    "globalx-eeth": {
+      "summary": "The Global X 21Shares Ethereum ETF on the ASX keeps its ether in two Coinbase custody vaults. Coinbase Custody Trust Company is the fund's custodian.",
+      "points": [
+        {
+          "text": "On 12 Nov 2026 the fund held about 12,478 ETH, 12,966,883 units at 0.00096227 ETH. The two vaults held 12,395.54 ETH, 99.3% of it.",
+          "tx": "https://etherscan.io/address/0x0963d95ae1360acc5d74fac983b53760a6b886b8"
+        },
+        {
+          "text": "Since Jun 2025, 22 creations and redemptions in the fund's daily unit data show up as ETH transfers into or out of these vaults at the fund's ETH per unit."
+        }
+      ]
+    },
+    "3iq-qeth": {
+      "summary": "The ETH of 3iQ's The Ether Fund sits in Coinbase Custody: one hub address and 1,183 validators whose withdrawal addresses are 12 dedicated addresses. Staked ETH sits on the beacon chain, which this site does not read yet, so only the hub and the withdrawal addresses count here.",
+      "points": [
+        {
+          "text": "On 12 Nov 2026 the fund had 2,344,194 units at 0.0162311 ETH, 38,048.9 ETH. The validators, the hub and the withdrawal addresses hold 38,065.5 ETH, within 0.05%.",
+          "tx": "https://etherscan.io/address/0xee34fcaa27e5f9b6aec5cc193ada26fd0389587a",
+          "source": {
+            "label": "Fund page",
+            "url": "https://www.3iq.io/our-funds/the-ether-fund"
+          }
+        },
+        {
+          "text": "Each June the hub paid out exactly the ETH for the units 3iQ said were redeemed, in 2024, 2025 and 2026.",
+          "source": {
+            "label": "Redemption notice",
+            "url": "https://www.3iq.io/press-media/the-ether-fund-announces-annual-redemption-payment-details-3"
+          }
+        }
+      ]
+    },
+    "3iq-ethq": {
+      "summary": "The ETH of the 3iQ Ether Staking ETF sits in a chain of three Coinbase Custody hub wallets, with Tetra Trust as custodian and Coinbase Custody as sub-custodian. The fund stakes its ETH, and staked ETH on the beacon chain is not read here yet.",
+      "points": [
+        {
+          "text": "Each move between hubs was one transfer of the whole balance: the first hub until 20 Jul 2026, the second until 11 Nov 2026, the third since.",
+          "tx": "https://etherscan.io/address/0xa9fb11b6030eb7ce6d10cfe911a996b92f1f5252"
+        },
+        {
+          "text": "Since Jun 2025, 19 of the 21 unit changes of 150,000 units or more match hub transfers at the fund's ETH per unit."
+        }
+      ]
+    },
+    "avalanche-treasury-corp": {
+      "summary": "Avalanche Treasury Corporation runs its AVAX through a main wallet, two loan-collateral accounts, a BitGo enterprise and Coinbase custody vaults on the Avalanche C-Chain. Most of the AVAX it reports has moved to the P-Chain, which this site does not read yet.",
+      "points": [
+        {
+          "text": "The 10-Q says the company pledged 2,990,005 AVAX on 10 Jul 2026 to a segregated account at Anchorage. That day its main wallet sent 5 + 2,990,000 = 2,990,005 AVAX to that account.",
+          "source": {
+            "label": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/2092446/000110465926126194/tmb-20260930x10q.htm"
+          }
+        },
+        {
+          "text": "The main wallet and the collateral account have moved about 8.32M AVAX to the P-Chain through cross-chain exports."
+        }
+      ]
+    },
+    "avax-one": {
+      "summary": "AVAX One Technology runs its AVAX through a BitGo enterprise and Coinbase custody wallets on the Avalanche C-Chain. Behind them, BitGo P-Chain wallets hold its validator stakes, which this site does not read yet.",
+      "points": [
+        {
+          "text": "The 10-Q says the company deployed about 829,989 AVAX for tAVAX. One of these wallets deposited exactly 829,989.0000 AVAX into tAVAX on 11 Feb 2026 and now holds 98.3% of all tAVAX.",
+          "source": {
+            "label": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/1826397/000149315226051431/form10-q.htm"
+          }
+        },
+        {
+          "text": "The company's dashboard shows holdings up by exactly 7,220,216.61 AVAX on 11 Nov 2025. That day a BitGo wallet took in 1.00 + 220,215.61 + 2,000,000 + 5,000,000 = 7,220,216.61 AVAX."
+        }
+      ]
+    },
+    "cea-industries": {
+      "summary": "CEA Industries keeps its BNB with Ceffu as primary custodian and pledges part of it in a segregated BitGo Prime collateral account in its own name. The attributed addresses are that collateral wallet and the address used to pledge into it, so the BNB at Ceffu is not counted here.",
+      "points": [
+        {
+          "text": "Pledged BNB was 27,588 on 30 Apr 2026, under a master loan agreement of that date, and 44,198 on 31 Jul 2026. The collateral wallet holds 44,198.119 BNB.",
+          "source": {
+            "label": "Company filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/1482541/000148254126000021/bnc-2026x06x22xpr.htm"
+          }
+        },
+        {
+          "text": "The company names BitGo Prime as the holder of its pledged BNB.",
+          "source": {
+            "label": "Asset security",
+            "url": "https://www.bnbstandard.com/investors/asset-security"
+          }
+        }
+      ]
+    },
+    "hyperliquid-strategies-inc": {
+      "summary": "Hyperliquid Strategies' initial in-kind HYPE contribution sits in 47 HyperCore staking accounts. Their first staking deposits came right after the corporate closing and reconcile with the contribution the company disclosed.",
+      "points": [
+        {
+          "text": "The 47 accounts' initial staking deposits on 3 Dec 2025 total 12,517,591.95 HYPE, 0.05 HYPE less than the disclosed initial contribution."
+        },
+        {
+          "text": "The same 47 accounts later moved 12,628,744.25 HYPE to the validator Hyperliquid Strategies x Unit in one coordinated migration, every delegation within 30.2 seconds."
+        }
+      ]
     }
   }
 }
