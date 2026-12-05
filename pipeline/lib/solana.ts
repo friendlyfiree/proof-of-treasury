@@ -13,7 +13,8 @@ export const STAKE_PROGRAM = "Stake11111111111111111111111111111111111111";
 export const SYSTEM_PROGRAM = "11111111111111111111111111111111";
 const U64_MAX = "18446744073709551615";
 
-let lastCall = 0;
+// calls start at least MIN_GAP_MS apart, so a few workers can wait on responses at the same time
+let nextSlot = 0;
 let calls = 0;
 export const rpcCalls = () => calls;
 
@@ -27,9 +28,9 @@ export async function rpc<T>(method: string, params: unknown[], ttlMs = 60 * 60 
   if (cached && Date.now() - cached.at < ttlMs) return cached.result;
 
   for (let attempt = 0; ; attempt++) {
-    const wait = lastCall + MIN_GAP_MS - Date.now();
-    if (wait > 0) await sleep(wait);
-    lastCall = Date.now();
+    const at = Math.max(Date.now(), nextSlot);
+    nextSlot = at + MIN_GAP_MS;
+    if (at > Date.now()) await sleep(at - Date.now());
     calls++;
     const res = await fetch(RPC, {
       method: "POST",
