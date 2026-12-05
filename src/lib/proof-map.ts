@@ -11,6 +11,8 @@ export type ProofTile = {
   coins: string[];
   /** USD value found at the holder's attributed addresses */
   usd: number;
+  /** SOL at the holder's Solana addresses, for the Solana map */
+  sol?: number | null;
   /** on-chain value over the disclosed value, for the coins that have a disclosed figure; null for governments and when none */
   coverage: number | null;
   href: string;
@@ -80,7 +82,7 @@ function squarify(values: number[], box: Rect): Rect[] {
 export function proofMap(aspect = 1.5, minShare = 0.004, solanaOnly = false): ProofMap {
   const prices = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
   const price = (coin: string) => (coin === "solana" ? (solPrice()?.usd ?? prices.solana?.usd ?? null) : (prices[coin]?.usd ?? null));
-  type Acc = { id: string; label: string; name: string; kind: HolderKind; coins: Set<string>; usd: number; found: number; disclosed: number; href: string; logo: string | null };
+  type Acc = { id: string; label: string; name: string; kind: HolderKind; coins: Set<string>; usd: number; found: number; disclosed: number; href: string; logo: string | null; sol?: number };
   const by = new Map<string, Acc>();
   const add = (id: string, init: () => Omit<Acc, "coins" | "usd" | "found" | "disclosed">, coin: string, usd: number, disclosedUsd: number | null) => {
     const a = by.get(id) ?? { ...init(), coins: new Set<string>(), usd: 0, found: 0, disclosed: 0 };
@@ -99,6 +101,8 @@ export function proofMap(aspect = 1.5, minShare = 0.004, solanaOnly = false): Pr
     const kind: HolderKind = r.kind === "etf" ? "etf" : "treasury_company";
     count("solana", r.onchain_sol, sol);
     add(r.registry_id, () => ({ id: r.registry_id!, label: r.ticker ?? shortName(r.name, kind), name: r.name, kind, href: `/entity/${r.id}`, logo: rowLogo(r) }), "solana", r.onchain_sol * sol, r.disclosed ? r.disclosed.sol * sol : null);
+    const acc = by.get(r.registry_id)!;
+    acc.sol = (acc.sol ?? 0) + r.onchain_sol;
   }
   for (const r of solanaOnly ? [] : chainRows().rows) {
     const p = price(r.coin);
@@ -122,6 +126,7 @@ export function proofMap(aspect = 1.5, minShare = 0.004, solanaOnly = false): Pr
     kind: a.kind,
     coins: [...a.coins],
     usd: a.usd,
+    sol: a.sol ?? null,
     coverage: a.disclosed ? a.found / a.disclosed : null,
     href: a.href,
     logo: a.logo,
