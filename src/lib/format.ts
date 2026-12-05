@@ -71,11 +71,14 @@ export function ratio(n: number | null | undefined): string {
   return `${n.toFixed(2)}x`;
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
 /** 2026-12-02 -> 2 Dec 2026 */
 export function day(iso: string | null | undefined): string {
   if (!iso) return DASH;
   const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
-  return Number.isNaN(d.getTime()) ? DASH : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  // written out, not toLocaleDateString: newer ICU data prints September as "Sept" in en-GB, and server and browser may differ
+  return Number.isNaN(d.getTime()) ? DASH : `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
 export const shortAddress = (a: string) => `${a.slice(0, 4)}...${a.slice(-4)}`;
