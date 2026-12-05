@@ -226,7 +226,7 @@ export function rows(): Row[] {
 
   for (const f of funds) {
     const disclosed: Disclosure | null =
-      f.sol_held && f.as_of ? { sol: f.sol_held, as_of: f.as_of, source_url: f.page_url, source_label: SOURCE_LABEL[f.method] } : null;
+      f.sol_held && f.as_of ? { sol: f.sol_held, as_of: f.as_of, source_url: f.page_url, source_label: /sec\.gov/.test(f.page_url) ? "SEC filing, recorded by hand" : SOURCE_LABEL[f.method] } : null;
     out.push(
       withChain({
         id: f.registry_id ?? `etf-${f.ticker.toLowerCase()}`,

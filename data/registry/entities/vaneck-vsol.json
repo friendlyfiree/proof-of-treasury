@@ -1,0 +1,27 @@
+{
+  "entity_id": "vaneck-vsol",
+  "name": "VanEck Solana ETF",
+  "kind": "etf",
+  "ticker": "VSOL",
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": "https://www.vaneck.com/us/en/investments/solana-etf-vsol/holdings/"
+  },
+  "wallets": [
+    {
+      "address": "2Jg2HvW3Sy7xc5ysEsyHyKSncviMNFM59tZHZtAB5oUv",
+      "role": "withdraw_authority",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to VanEck Solana ETF by the project analyst through their own on-chain research"
+        }
+      ],
+      "added": "2026-12-05"
+    }
+  ]
+}

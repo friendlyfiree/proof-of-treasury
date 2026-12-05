@@ -138,4 +138,32 @@ export const ETF_SOURCES: EtfSource[] = [
     page_url: "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/",
     method: "issuer_page",
   },
+  {
+    ticker: "FSOL",
+    registry_id: "fidelity-fsol",
+    name: "Fidelity Solana Fund",
+    issuer: "Fidelity",
+    listing: "US",
+    // the fund publishes no daily SOL count; its quarterly 10-Q lists the SOL held
+    page_url: "https://www.sec.gov/Archives/edgar/data/2063380/000119312526460394/fsol-20260930.htm",
+    method: "manual",
+  },
+  {
+    ticker: "VSOL",
+    registry_id: "vaneck-vsol",
+    name: "VanEck Solana ETF",
+    issuer: "VanEck",
+    listing: "US",
+    page_url: "https://www.vaneck.com/us/en/investments/solana-etf-vsol/holdings/",
+    method: "manual",
+  },
+  {
+    ticker: "SSK",
+    registry_id: "rex-osprey-ssk",
+    name: "REX-Osprey SOL + Staking ETF",
+    issuer: "REX-Osprey",
+    listing: "US",
+    page_url: "https://www.rexshares.com/ssk/",
+    method: "manual",
+  },
 ];
