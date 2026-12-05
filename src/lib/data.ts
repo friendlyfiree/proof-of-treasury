@@ -107,7 +107,8 @@ export type OnchainEntity = OnchainTotals & {
   validators: { voter: string; delegated_sol: number }[];
   wallets: { address: string; kind: string; sol: number }[];
   stake_accounts: { address: string; sol: number; voter: string | null; status: string; withdrawer: string; found_via: string }[];
-  lst_holdings?: { symbol: string; sol: number }[];
+  lst_holdings?: { token_account: string; owner: string; mint: string; symbol: string; amount: number; sol_per_token: number | null; sol: number | null }[];
+  lst_valuation?: { fetched_at: string } | null;
 };
 
 export type RegistryEntity = {
