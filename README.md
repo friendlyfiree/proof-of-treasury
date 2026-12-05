@@ -2,16 +2,16 @@
 
 Funds, companies and governments say how much crypto they hold. Proof of Treasury shows how much of it sits at addresses anyone can check on-chain, with every figure linked to its source, and lets your own browser re-read the chain to check it.
 
-On 4 Dec 2026 it traces **about $6.1B in crypto held by 50 funds, companies and governments at more than 1,900 addresses** on Solana, Bitcoin, Ethereum, Hyperliquid and five more chains. **12 of 13 SOL ETFs and ETPs hold what they report** (98% or more found on-chain). The other one is not fully attributed yet, which is not a finding about the fund.
+On 5 Dec 2026 it traces **about $6.4B in crypto held by 54 funds, companies and governments at more than 1,900 addresses** on Solana, Bitcoin, Ethereum, Hyperliquid and five more chains. **13 of 16 SOL ETFs and ETPs hold what they report** (98% or more found on-chain). The other three are not fully attributed yet, which is not a finding about the funds.
 
 It is for investors, analysts and journalists who hold or cover these ETFs and treasury stocks and today have to take a press release on trust.
 
 Live site: https://proof-of-treasury.vercel.app. Built from 1 Dec 2026 for the CoinGecko Long Tail hackathon, Analytics track.
 
-## What the data says (4 Dec 2026)
+## What the data says (5 Dec 2026)
 
-- **The SOL ETFs check out.** 12 of 13 SOL ETFs and ETPs hold 98% or more of what they report at the addresses attributed to them.
-- **Their stake is concentrated.** Funds and companies stake 19.36M SOL with 23 validators. The top 3 take 72.5% of it, and 39.1% sits with validators that publish no name.
+- **The SOL ETFs check out.** 13 of 16 SOL ETFs and ETPs hold 98% or more of what they report at the addresses attributed to them.
+- **Their stake is concentrated.** Funds and companies stake 21.54M SOL with 29 validators. The top 3 take 65.2% of it, and 44.0% sits with validators that publish no name.
 - **Nearly a third of priced treasury companies are worth less than their crypto.** 22 of the 74 companies with an mNAV on CoinGecko have an mNAV under 1.
 - **The newest figure wins.** Where a company's own release is newer than its CoinGecko entry, the site compares with the release: H100 reports 3,506.4 BTC after an acquisition, and 91.6% of it sits at its addresses. Custody chains that roll coins to a fresh address every month, such as CoinShares BITC's, are followed to where the coins are now.
 
