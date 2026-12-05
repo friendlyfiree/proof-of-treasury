@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CgCredit } from "@/components/cg";
+import { CgApi, CgCredit } from "@/components/cg";
 import { Logo } from "@/components/logo";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBadge, CoverageBar, ExtLink } from "@/components/ui";
@@ -54,7 +54,7 @@ function CgCheck({ ours, theirs, coin }: { ours: number; theirs: number; coin: s
   const same = Math.abs(theirs - ours) <= Math.max(ours, theirs) * 0.01;
   return (
     <span className={same ? "text-verified" : ""}>
-      CoinGecko wallet API: {amt(theirs)} {coin}
+      <CgApi>CoinGecko wallet API</CgApi>: {amt(theirs)} {coin}
       {same ? ", matches our reading" : `, ${f.pct(ours ? theirs / ours : null)} of our reading`}.
     </span>
   );
