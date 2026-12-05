@@ -1,6 +1,6 @@
 {
   "note": "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM (with kHYPE counted one for one), RAIN on Arbitrum, USDT and USDC on Ethereum. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
-  "fetched_at": "2026-12-04T17:01:36.458Z",
+  "fetched_at": "2026-12-05T18:24:19.680Z",
   "entities": [
     {
       "id": "3iq-ethq",
@@ -10,17 +10,17 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": {
-        "amount": 12877.21149915,
+        "amount": 13166.49980754,
         "as_of": "2026-11-30",
         "source": "issuer",
         "source_url": "https://www.3iq.io/our-funds/ether-staking-etf"
       },
-      "onchain": 6720.26888751497,
-      "coverage": 0.5218729915213834,
+      "onchain": 6619.983639375292,
+      "coverage": 0.502789939326491,
       "addresses": [
         {
           "address": "0xa9fb11b6030eb7ce6d10cFe911A996b92F1f5252",
-          "amount": 6715.365639167299
+          "amount": 6615.080391027622
         },
         {
           "address": "0x044DEBB5dDBcDd0aefF89a86a5CA1C82F1E33Bb1",
@@ -91,7 +91,7 @@
           "amount": 1.00001e-10
         }
       ],
-      "coingecko_wallets": 6720.26888751497
+      "coingecko_wallets": 6619.983639375292
     },
     {
       "id": "3iq-qeth",
@@ -101,17 +101,17 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": {
-        "amount": 38104.639050599995,
+        "amount": 38095.496694,
         "as_of": "2026-11-30",
         "source": "issuer",
         "source_url": "https://www.3iq.io/our-funds/the-ether-fund"
       },
-      "onchain": 245.50126904594535,
-      "coverage": 0.006442818385444847,
+      "onchain": 239.13246212806337,
+      "coverage": 0.006277184519967854,
       "addresses": [
         {
           "address": "0xEE34fcaA27E5F9b6AeC5cc193ada26FD0389587a",
-          "amount": 229.25500635900346
+          "amount": 222.88619944112148
         },
         {
           "address": "0x61E357744B26CCF94C97FEA1ae89BB260a72121C",
@@ -170,7 +170,7 @@
           "amount": 0
         }
       ],
-      "coingecko_wallets": 245.50126904594532
+      "coingecko_wallets": 239.13246212806337
     },
     {
       "id": "agrasc-france",
@@ -2975,20 +2975,20 @@
         "source": "issuer",
         "source_url": "https://www.sec.gov/Archives/edgar/data/2092446/000110465926126194/tmb-20260930x10q.htm"
       },
-      "onchain": 3274779.8198153684,
-      "coverage": 0.24598815690693063,
+      "onchain": 3274779.8167290306,
+      "coverage": 0.24598815667509746,
       "addresses": [
         {
+          "address": "0x88C358C345Dc7CA89dBB8301cdaEF674Cd6987C0",
+          "amount": 1397501.999861132
+        },
+        {
           "address": "0xEFe6e5574C0C8b4199264a42DeedE219A5d256c9",
-          "amount": 2206624.775208815
+          "amount": 1206624.7721224774
         },
         {
           "address": "0x720EfA4a6193f1D25234674F8B041009C2608f35",
           "amount": 626822.6011120584
-        },
-        {
-          "address": "0x88C358C345Dc7CA89dBB8301cdaEF674Cd6987C0",
-          "amount": 397501.999861132
         },
         {
           "address": "0x97387b9b292Add0317c615d97F1f15dD408Ee2F9",
@@ -3083,7 +3083,7 @@
           "amount": 0
         }
       ],
-      "coingecko_wallets": 3274779.8198153693
+      "coingecko_wallets": 3274779.8167290306
     },
     {
       "id": "avax-one",
@@ -3094,7 +3094,7 @@
       "coin": "avalanche-2",
       "disclosed": {
         "amount": 13800000,
-        "as_of": "2026-12-04",
+        "as_of": "2026-12-05",
         "source": "coingecko",
         "source_url": null
       },
@@ -3388,13 +3388,13 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": {
-        "amount": 39476.49837705994,
-        "as_of": "2026-12-03",
+        "amount": 39476.49837553032,
+        "as_of": "2026-12-04",
         "source": "issuer",
         "source_url": "https://bitwiseinvestments.com/crypto-funds/bitw"
       },
-      "onchain": 5824.745769537069,
-      "coverage": 0.14754970701560166,
+      "onchain": 5615.601426088268,
+      "coverage": 0.1422517613560458,
       "addresses": [
         {
           "address": "0x3876cdDB1575bF9D4071D921dF8f5437889FAE23",
@@ -3402,14 +3402,14 @@
         },
         {
           "address": "0x8cEB3A194731a9F9E592E093398Afc430E825F3A",
-          "amount": 2177.3361328734095
+          "amount": 1968.1917894246096
         },
         {
           "address": "0x6195aa5017b72a9d5b03E602e377aeaC12a24Cbc",
           "amount": 686.087571958575
         }
       ],
-      "coingecko_wallets": 5824.745769537068
+      "coingecko_wallets": 5615.601426088268
     },
     {
       "id": "cea-industries",
@@ -3420,7 +3420,7 @@
       "coin": "binancecoin",
       "disclosed": {
         "amount": 515054,
-        "as_of": "2026-12-04",
+        "as_of": "2026-12-05",
         "source": "coingecko",
         "source_url": null
       },
@@ -3447,7 +3447,7 @@
       "coin": "worldcoin-wld",
       "disclosed": {
         "amount": 277222975,
-        "as_of": "2026-12-04",
+        "as_of": "2026-12-05",
         "source": "coingecko",
         "source_url": null
       },
@@ -3506,7 +3506,7 @@
       "coin": "ethereum",
       "disclosed": {
         "amount": 11068,
-        "as_of": "2026-12-04",
+        "as_of": "2026-12-05",
         "source": "coingecko",
         "source_url": null
       },
@@ -3565,7 +3565,7 @@
       "coin": "rain",
       "disclosed": {
         "amount": 78819756062,
-        "as_of": "2026-12-04",
+        "as_of": "2026-12-05",
         "source": "coingecko",
         "source_url": null
       },
@@ -3631,13 +3631,13 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": {
-        "amount": 12868.903399260129,
-        "as_of": "2026-12-03",
+        "amount": 12868.427436386108,
+        "as_of": "2026-12-04",
         "source": "issuer",
         "source_url": "https://www.globalxetfs.com.au/funds/eeth/"
       },
       "onchain": 12790.02591268669,
-      "coverage": 0.9938706909107753,
+      "coverage": 0.993907451078464,
       "addresses": [
         {
           "address": "0x0963D95ae1360AcC5d74FaC983B53760a6B886B8",
@@ -3662,17 +3662,17 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": {
-        "amount": 21053.33,
-        "as_of": "2026-12-02",
+        "amount": 21410.18,
+        "as_of": "2026-12-04",
         "source": "issuer",
         "source_url": "https://www.hashdex-etfs.com/nciq"
       },
-      "onchain": 3088.8209919490187,
-      "coverage": 0.14671412987631974,
+      "onchain": 3445.590991949019,
+      "coverage": 0.16093236917900827,
       "addresses": [
         {
           "address": "0xEda11f473Ed3a422EbdbE2093e1d775Ddc1551Fc",
-          "amount": 2678.2920608859226
+          "amount": 3035.062060885923
         },
         {
           "address": "0x2910D516469951e8010367B69567b8b746fc1289",
@@ -3699,7 +3699,7 @@
           "amount": 10.204929956452931
         }
       ],
-      "coingecko_wallets": 3088.8209919490187
+      "coingecko_wallets": 3445.5909919490186
     },
     {
       "id": "hyperion-defi",
@@ -3710,7 +3710,7 @@
       "coin": "hyperliquid",
       "disclosed": {
         "amount": 1930000,
-        "as_of": "2026-12-04",
+        "as_of": "2026-12-05",
         "source": "coingecko",
         "source_url": null
       },
@@ -3733,200 +3733,200 @@
       "coin": "hyperliquid",
       "disclosed": {
         "amount": 29275085,
-        "as_of": "2026-12-04",
+        "as_of": "2026-12-05",
         "source": "coingecko",
         "source_url": null
       },
-      "onchain": 12782663.893718485,
-      "coverage": 0.4366396850331429,
+      "onchain": 12783433.470454723,
+      "coverage": 0.43666597280433933,
       "addresses": [
         {
           "address": "0x488d2a9b70cc18ef66057a48ab3d59da1c59fe08",
-          "amount": 3082982.1933437185
+          "amount": 3083167.8034423287
         },
         {
           "address": "0x7aa14144f5811aab1ba4a07f014a592f8c9d864c",
-          "amount": 1123289.9789879725
+          "amount": 1123357.6063535125
         },
         {
           "address": "0x4f8613500222a4b6e7f570c23ec59c7d936977f1",
-          "amount": 660640.2898769027
+          "amount": 660680.0635446227
         },
         {
           "address": "0x5c28f772c43b12d5e4bcddfca52d8ea663d46ca6",
-          "amount": 628691.5902876615
+          "amount": 628729.4404897215
         },
         {
           "address": "0x931dee7d984fdf3a6984937a153580a0bd5492c5",
-          "amount": 628691.5413529486
+          "amount": 628729.3915550087
         },
         {
           "address": "0xb6a498c99e2a9a3bfed7d5d7499329f79bb91d47",
-          "amount": 628691.5413177464
+          "amount": 628729.3915198065
         },
         {
           "address": "0xDC94648B243bA2B3E627d7984018B72D96Ffb55f",
-          "amount": 594459.8411549352
+          "amount": 594495.6304455852
         },
         {
           "address": "0x80d70dB097193AD5a60D434329e72251c19609b9",
-          "amount": 592279.6181151838
+          "amount": 592315.2761473738
         },
         {
           "address": "0x3E71175Af4D2a685411d4bB3c9550b525b2FB9eB",
-          "amount": 576402.4390088404
+          "amount": 576437.1411598104
         },
         {
           "address": "0x6788a77eAB0023851B1b7b4Ad6B1cc0a79aFBCF1",
-          "amount": 539521.7447326361
+          "amount": 539554.2264915061
         },
         {
           "address": "0x1DdF630620b6f46F608f4723b569C42225bD0977",
-          "amount": 415954.01113864407
+          "amount": 415979.0535281841
         },
         {
           "address": "0xaCF47525324D000A5A5C42C7622A0e1e26b3Cd50",
-          "amount": 330319.4356210638
+          "amount": 330339.3224122138
         },
         {
           "address": "0xeadC430e590E11b987A07e5E801B22dBb24e2525",
-          "amount": 220212.98471218869
+          "amount": 220226.2425746187
         },
         {
           "address": "0x7Fac3A828434D45efDA109FdB264D2cB188685C2",
-          "amount": 204234.33172332853
+          "amount": 204246.62759532852
         },
         {
           "address": "0x29764F15289E130Efdb57200a2bda61556d39CC0",
-          "amount": 204234.3316290238
+          "amount": 204246.6275010138
         },
         {
           "address": "0x058226e191faE1af7f4f400C996a60c13DBE7583",
-          "amount": 198191.34330060278
+          "amount": 198203.2753561328
         },
         {
           "address": "0x24B519d78eEa22312308F7369c102E32DF4D33E7",
-          "amount": 167078.09924551914
+          "amount": 167088.15813610915
         },
         {
           "address": "0x08d8983f65F2519B757160F42f6184BdF264A3A4",
-          "amount": 154149.9689904471
+          "amount": 154159.2495471071
         },
         {
           "address": "0x0d036f7A1b1e66f2e9F9A57c4b1005958C2168C2",
-          "amount": 154148.9477630787
+          "amount": 154158.2282582587
         },
         {
           "address": "0xf4311c704bcbf734fb86031dd44f3eea9cb28acd",
-          "amount": 139024.3934083996
+          "amount": 139032.7633339196
         },
         {
           "address": "0x1d6a840C77f81A6697B990C64fbcE8d05979e4Ef",
-          "amount": 137858.29710094945
+          "amount": 137866.59681395945
         },
         {
           "address": "0x98190b636490F01ceb19ec6280C17Ee6eeC459ea",
-          "amount": 127647.5030188222
+          "amount": 127655.1880014122
         },
         {
           "address": "0xa8B0C0E877D7d6f51E988Ff4A2c2Fc89506E1e8C",
-          "amount": 127647.49721629587
+          "amount": 127655.18219888587
         },
         {
           "address": "0xf94a788c2d8e711f3c990c82528ea8a9af10907b",
-          "amount": 116322.67184772705
+          "amount": 116329.67502231705
         },
         {
           "address": "0xa14d4cd5dd454a02d8c2fe2d76912c5493e79dc4",
-          "amount": 114283.39171780541
+          "amount": 114290.27211809541
         },
         {
           "address": "0x6ea367fc3d73ea72341bb0dd1222f5ba99f55eee",
-          "amount": 75058.88556573808
+          "amount": 75063.40446537809
         },
         {
           "address": "0xb962ab62df13e83ff21d96be2004fcaf1edcc7bf",
-          "amount": 74500.1821278187
+          "amount": 74504.66739086871
         },
         {
           "address": "0x299bbfb54b0550937568258887bc1cea2de14c4c",
-          "amount": 74499.5592234387
+          "amount": 74504.0444489887
         },
         {
           "address": "0xd769dae10e32d33fb99e7378d9bba944efe7577c",
-          "amount": 74197.30261876938
+          "amount": 74201.76964704937
         },
         {
           "address": "0x1043efcd9ab587605c6587deeb5d69fb39fe4cc6",
-          "amount": 66069.78610225218
+          "amount": 66073.76381562218
         },
         {
           "address": "0xf10a13e0baaf40f6ccb1195858320258404ccd5e",
-          "amount": 66069.78595040871
+          "amount": 66073.76366376871
         },
         {
           "address": "0xe8afe06775c266018804744ce71b20b024eee34b",
-          "amount": 66064.6800755987
+          "amount": 66068.65748155871
         },
         {
           "address": "0x20f7b4577c91ad228a7e80ef7e75d4f496a6b227",
-          "amount": 61270.2785121917
+          "amount": 61273.9672725217
         },
         {
           "address": "0xdcf2425fa1c0fab82e8137b1cf2e73f563bc87c1",
-          "amount": 55052.7174499387
+          "amount": 55056.0318623987
         },
         {
           "address": "0xb6df9aaa7e287e13acafd5e9c936dc16b72c0adb",
-          "amount": 51058.5707203987
+          "amount": 51061.6446876587
         },
         {
           "address": "0x0085578e35e1c403524196677e7e18d485c60058",
-          "amount": 45715.758860138696
+          "amount": 45718.5111648787
         },
         {
           "address": "0x403b2c6daacefedbf35a0988f4b7e40852c05b37",
-          "amount": 30830.1681736687
+          "amount": 30832.0242954887
         },
         {
           "address": "0xbf628799e503cf2d2e5806f1144f76fb36b6edad",
-          "amount": 29613.9526437487
+          "amount": 29615.7355436487
         },
         {
           "address": "0xcabf4d6b321a8c55594594c69053825f9f1afa4c",
-          "amount": 26245.1066423687
+          "amount": 26246.6867218187
         },
         {
           "address": "0x86820f1f280e1298c59da1fc048369ba6c9a1c8e",
-          "amount": 26042.91474490834
+          "amount": 26044.48265144834
         },
         {
           "address": "0xd6fb7786e7238252d3eacd4321771d13e854155e",
-          "amount": 22692.4500566087
+          "amount": 22693.8162493387
         },
         {
           "address": "0x7e0cc0b1f529f58bbee5701f7af7272c953582f3",
-          "amount": 22021.570011027507
+          "amount": 22022.895813607505
         },
         {
           "address": "0x03fe1a67d3cdf218b35a53cc849d2a95a1c3b87d",
-          "amount": 12765.1283843487
+          "amount": 12765.8969053987
         },
         {
           "address": "0x66970ee143664283becb9158c4439282cbebe45d",
-          "amount": 11011.019871470558
+          "amount": 11011.68278690056
         },
         {
           "address": "0xda7dc55bb4907aff1f4bfe502584b9e46160649c",
-          "amount": 11010.755020535487
+          "amount": 11011.417920015489
         },
         {
           "address": "0x78dd94b2d725e9a96673391d9e17b7010817ce6e",
-          "amount": 8808.597983267207
+          "amount": 8809.128302477207
         },
         {
           "address": "0x1ba80651f613aa05f91ff1f11f0ff7ef6addbaee",
-          "amount": 5106.7363673987
+          "amount": 5107.0438170587
         }
       ],
       "coingecko_wallets": null
@@ -4541,12 +4541,12 @@
         "source": "issuer",
         "source_url": "https://etf.deutsche-am.com/download/asset/019540e7-d49c-49dc-9472-3ad449895833"
       },
-      "onchain": 10125.053198250178,
-      "coverage": 1.0515020613226733,
+      "onchain": 10125.053207308112,
+      "coverage": 1.0515020622633535,
       "addresses": [
         {
           "address": "0x5cb64FFeCeD08FFFC7AB8e280d0Fc389d1fA156F",
-          "amount": 7645.902220323333
+          "amount": 7645.902229381268
         },
         {
           "address": "0x7F1b1cB4c15d36B27F0a21079d4E577066BD7d69",
@@ -4557,7 +4557,7 @@
           "amount": 0.003300105400001
         }
       ],
-      "coingecko_wallets": 10125.05319825018
+      "coingecko_wallets": 10125.053207308114
     },
     {
       "id": "yueda-digital-holding",
@@ -4568,7 +4568,7 @@
       "coin": "ethereum",
       "disclosed": {
         "amount": 19928.91,
-        "as_of": "2026-12-04",
+        "as_of": "2026-12-05",
         "source": "coingecko",
         "source_url": null
       },

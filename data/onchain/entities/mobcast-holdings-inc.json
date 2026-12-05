@@ -1,18 +1,18 @@
 {
   "entity_id": "mobcast-holdings-inc",
   "name": "WIZE (formerly Mobcast Holdings)",
-  "slot": 477647208,
-  "fetched_at": "2026-12-05T04:45:38.982Z",
+  "slot": 477875109,
+  "fetched_at": "2026-12-05T18:17:42.511Z",
   "address_kinds": {
     "wallet": 1
   },
   "totals": {
     "wallet_sol": 23.2085,
-    "stake_sol": 72171.6583,
+    "stake_sol": 72182.6049,
     "lst_sol": 0,
     "lst_unvalued": [],
-    "total_sol": 72194.8667,
-    "active_stake_sol": 72161.5947,
+    "total_sol": 72205.8134,
+    "active_stake_sol": 72171.9667,
     "staked_share": 0.9995,
     "stake_accounts": 3,
     "stake_accounts_via_authority": 3
@@ -21,7 +21,7 @@
   "validators": [
     {
       "voter": "3vwstewNgWAwN2uyuJduoZVVhmiwvAbwCxrjeJG6bASy",
-      "delegated_sol": 72161.5947
+      "delegated_sol": 72171.9667
     }
   ],
   "wallets": [
@@ -36,42 +36,42 @@
   "stake_accounts": [
     {
       "address": "77ihquUbmtE5EJoHtPC6vV3iQY2SwCqW6q7z9h9XzCYy",
-      "lamports": 67520772703370,
+      "lamports": 67531013828943,
       "staker": "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW",
       "withdrawer": "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW",
       "voter": "3vwstewNgWAwN2uyuJduoZVVhmiwvAbwCxrjeJG6bASy",
       "status": "active",
-      "delegated_lamports": 67510754644617,
+      "delegated_lamports": 67520458138175,
       "activation_epoch": "1011",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 67520.7727
+      "sol": 67531.0138
     },
     {
       "address": "5WUHMMHvqyLH145qWfZetJQVxicWWTEKu8xruSBBsbXZ",
-      "lamports": 4593609149787,
+      "lamports": 4594305977487,
       "staker": "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW",
       "withdrawer": "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW",
       "voter": "3vwstewNgWAwN2uyuJduoZVVhmiwvAbwCxrjeJG6bASy",
       "status": "active",
-      "delegated_lamports": 4593573594311,
+      "delegated_lamports": 4594233840400,
       "activation_epoch": "1102",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 4593.6091
+      "sol": 4594.306
     },
     {
       "address": "CddSd6qEkkyF6Bu9N3pbjbH16bmiXba67fyeDhuySqy9",
-      "lamports": 57276418293,
+      "lamports": 57285105404,
       "staker": "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW",
       "withdrawer": "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW",
       "voter": "3vwstewNgWAwN2uyuJduoZVVhmiwvAbwCxrjeJG6bASy",
       "status": "active",
-      "delegated_lamports": 57266504623,
+      "delegated_lamports": 57274735684,
       "activation_epoch": "1070",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 57.2764
+      "sol": 57.2851
     }
   ],
   "lst_holdings": [],

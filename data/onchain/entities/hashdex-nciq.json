@@ -1,32 +1,32 @@
 {
   "entity_id": "hashdex-nciq",
   "name": "Hashdex Nasdaq CME Crypto Index ETF",
-  "slot": 477647208,
-  "fetched_at": "2026-12-05T04:45:38.982Z",
+  "slot": 477875109,
+  "fetched_at": "2026-12-05T18:17:42.511Z",
   "address_kinds": {
     "stake_account": 9
   },
   "totals": {
     "wallet_sol": 0,
-    "stake_sol": 47831.6935,
+    "stake_sol": 47837.2495,
     "lst_sol": 0,
     "lst_unvalued": [],
-    "total_sol": 47831.6935,
-    "active_stake_sol": 40860.7019,
+    "total_sol": 47837.2495,
+    "active_stake_sol": 40866.1908,
     "staked_share": 0.8543,
     "stake_accounts": 9,
     "stake_accounts_via_authority": 0
   },
   "comparison": {
-    "disclosed_sol": 142832.23,
-    "disclosed_as_of": "2026-12-02",
+    "disclosed_sol": 142868.25,
+    "disclosed_as_of": "2026-12-04",
     "disclosed_source": "https://www.hashdex-etfs.com/nciq",
-    "coverage": 0.3349
+    "coverage": 0.3348
   },
   "validators": [
     {
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
-      "delegated_sol": 40860.7019
+      "delegated_sol": 40866.1908
     }
   ],
   "wallets": [
@@ -55,8 +55,8 @@
       "address": "C3kAwWSAcXJLaHLXPm7S8P9VSVUt5LETrsWacJSSjbfu",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 4514640900361,
-      "sol": 4514.6409
+      "lamports": 4515254648758,
+      "sol": 4515.2546
     },
     {
       "address": "E9JNstwg9wprwua7396nwNTobNPcZBee482hftvZtw4a",
@@ -69,8 +69,8 @@
       "address": "EEbEDZC1zUBffTW9D8j4tcPx1bp251iBYSkqsiUCcQyh",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 3727189632053,
-      "sol": 3727.1896
+      "lamports": 3727627641474,
+      "sol": 3727.6276
     },
     {
       "address": "EMfdDGQZciuvyN2Li6k6AdKcX94SVx5ZNHw4AkEsu24Q",
@@ -90,23 +90,23 @@
       "address": "j9Jorxst48rm8RMN5LpzVx8ocnV2c96s1ECEN1gT3vM",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 33160358464328,
-      "sol": 33160.3585
+      "lamports": 33164862664239,
+      "sol": 33164.8627
     }
   ],
   "stake_accounts": [
     {
       "address": "j9Jorxst48rm8RMN5LpzVx8ocnV2c96s1ECEN1gT3vM",
-      "lamports": 33160358464328,
+      "lamports": 33164862664239,
       "staker": "AVStYi4DaBtFZQtDe577PeimWFVKEGufymr861rFvfM9",
       "withdrawer": "AVStYi4DaBtFZQtDe577PeimWFVKEGufymr861rFvfM9",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 33125660543791,
+      "delegated_lamports": 33130110382939,
       "activation_epoch": "1035",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 33160.3585
+      "sol": 33164.8627
     },
     {
       "address": "E9JNstwg9wprwua7396nwNTobNPcZBee482hftvZtw4a",
@@ -123,29 +123,29 @@
     },
     {
       "address": "C3kAwWSAcXJLaHLXPm7S8P9VSVUt5LETrsWacJSSjbfu",
-      "lamports": 4514640900361,
+      "lamports": 4515254648758,
       "staker": "3XCuTUDxwhd1fr61wn5Teze9A1GdiJGCxnKWgj4M2F8u",
       "withdrawer": "3XCuTUDxwhd1fr61wn5Teze9A1GdiJGCxnKWgj4M2F8u",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 4513747504318,
+      "delegated_lamports": 4514353845444,
       "activation_epoch": "1009",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 4514.6409
+      "sol": 4515.2546
     },
     {
       "address": "EEbEDZC1zUBffTW9D8j4tcPx1bp251iBYSkqsiUCcQyh",
-      "lamports": 3727189632053,
+      "lamports": 3727627641474,
       "staker": "CGtuNk16uKHcG1HQxCf3qs4HWECNjDWFHmKT2ZGHro7g",
       "withdrawer": "CGtuNk16uKHcG1HQxCf3qs4HWECNjDWFHmKT2ZGHro7g",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 3221293842907,
+      "delegated_lamports": 3221726566034,
       "activation_epoch": "1021",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 3727.1896
+      "sol": 3727.6276
     },
     {
       "address": "8bfiXsQfEYsbqAeCGw5B38Nz2HmhTTYNudjdRZnXKwxJ",

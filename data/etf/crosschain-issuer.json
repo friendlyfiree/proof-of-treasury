@@ -1,70 +1,70 @@
 {
   "note": "Holdings reported by each issuer, read from its own page or API (pipeline/lib/etp-sources.ts). Key: <entity_id>:<coingecko coin id>.",
-  "fetched_at": "2026-12-04T09:39:46.423Z",
+  "fetched_at": "2026-12-05T18:17:40.643Z",
   "entries": {
     "globalx-ebtc:bitcoin": {
-      "amount": 1364.59511753133,
-      "as_of": "2026-12-03",
+      "amount": 1364.544634557725,
+      "as_of": "2026-12-04",
       "source_url": "https://www.globalxetfs.com.au/funds/ebtc/",
       "note": "coin per share times shares outstanding",
       "method": "21shares_api"
     },
     "globalx-eeth:ethereum": {
-      "amount": 12868.903399260129,
-      "as_of": "2026-12-03",
+      "amount": 12868.427436386108,
+      "as_of": "2026-12-04",
       "source_url": "https://www.globalxetfs.com.au/funds/eeth/",
       "note": "coin per share times shares outstanding",
       "method": "21shares_api"
     },
     "hashdex-nciq:bitcoin": {
-      "amount": 4123.9,
-      "as_of": "2026-12-02",
+      "amount": 4193.8,
+      "as_of": "2026-12-04",
       "source_url": "https://www.hashdex-etfs.com/nciq",
       "method": "hashdex"
     },
     "hashdex-nciq:ethereum": {
-      "amount": 21053.33,
-      "as_of": "2026-12-02",
+      "amount": 21410.18,
+      "as_of": "2026-12-04",
       "source_url": "https://www.hashdex-etfs.com/nciq",
       "method": "hashdex"
     },
     "bitwise-bitw:bitcoin": {
-      "amount": 6493.158000831387,
-      "as_of": "2026-12-03",
+      "amount": 6493.158000780308,
+      "as_of": "2026-12-04",
       "source_url": "https://bitwiseinvestments.com/crypto-funds/bitw",
       "note": "market value divided by price, both from the issuer's holdings table",
       "method": "bitwise_index"
     },
     "bitwise-bitw:ethereum": {
-      "amount": 39476.49837705994,
-      "as_of": "2026-12-03",
+      "amount": 39476.49837553032,
+      "as_of": "2026-12-04",
       "source_url": "https://bitwiseinvestments.com/crypto-funds/bitw",
       "note": "market value divided by price, both from the issuer's holdings table",
       "method": "bitwise_index"
     },
     "ishares-ib1t:bitcoin": {
-      "amount": 20740.118211567966,
-      "as_of": "2026-12-03",
+      "amount": 21206.843049113093,
+      "as_of": "2026-12-04",
       "source_url": "https://www.ishares.com/uk/individual/en/products/337088/ishares-bitcoin-etp-ib1t",
       "note": "series value divided by the index level (CME CF Bitcoin Reference Rate), both from the issuer's page",
       "method": "ishares"
     },
     "virtune-virbtc:bitcoin": {
-      "amount": 991.23,
-      "as_of": "2026-12-03",
+      "amount": 1024.21,
+      "as_of": "2026-12-04",
       "source_url": "https://www.virtune.com/en/product/bitcoin",
       "note": "collateral in custody, from the issuer's product page",
       "method": "virtune"
     },
     "3iq-qeth:ethereum": {
-      "amount": 38104.639050599995,
+      "amount": 38095.496694,
       "as_of": "2026-11-30",
       "source_url": "https://www.3iq.io/our-funds/the-ether-fund",
       "note": "units outstanding times ETH per unit, both from the issuer's fund page",
       "method": "3iq"
     },
     "3iq-ethq:ethereum": {
-      "amount": 12877.21149915,
+      "amount": 13166.49980754,
       "as_of": "2026-11-30",
       "source_url": "https://www.3iq.io/our-funds/ether-staking-etf",
       "note": "units outstanding times ETH per unit, both from the issuer's fund page",
@@ -75,52 +75,58 @@
       "as_of": "2026-12-03",
       "source_url": "https://www.digitalx.com/wp-content/uploads/2026/12/BTXX.ETF_.20261203.csv",
       "note": "bitcoin line of the fund's daily portfolio file",
-      "method": "digitalx"
+      "method": "digitalx",
+      "stale": true,
+      "error": "HTTP 403 from www.digitalx.com"
     },
     "dda-bitcoin:bitcoin": {
       "amount": 203.26816946655453,
       "as_of": "2026-12-03",
       "source_url": "https://deutschedigitalassets.com/products/etp/xbti-dda-funds-physical-bitcoin-etp/",
       "note": "notes outstanding from the issuer's product page times the bitcoin per note (0.0001 at launch, less the 0.95% yearly fee), checked against the NAV",
-      "method": "dda"
+      "method": "dda",
+      "stale": true,
+      "error": "NAV implies BTC at 51138, CoinGecko has 44303: entitlement formula is off"
     },
     "nxtassets:bitcoin": {
       "amount": 549.68613261,
       "as_of": "2026-12-03",
       "source_url": "https://nxtassets.com/asset/de000nxta018/",
       "note": "units outstanding times the coin entitlement (Bezugswert), added up over the issuer's 2 BTC products",
-      "method": "nxtassets"
+      "method": "nxtassets",
+      "stale": true,
+      "error": "fetch failed"
     },
     "3iq-solq:solana": {
-      "amount": 983956.7999999999,
+      "amount": 994317.9,
       "as_of": "2026-11-30",
       "source_url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf",
       "note": "units outstanding times SOL per unit, both from the issuer's fund page",
       "method": "3iq"
     },
     "hashdex-nciq:solana": {
-      "amount": 142832.23,
-      "as_of": "2026-12-02",
+      "amount": 142868.25,
+      "as_of": "2026-12-04",
       "source_url": "https://www.hashdex-etfs.com/nciq",
       "method": "hashdex"
     },
     "virtune:solana": {
-      "amount": 302450.98016,
-      "as_of": "2026-12-03",
+      "amount": 302577.66,
+      "as_of": "2026-12-04",
       "source_url": "https://www.virtune.com/en/product/solana",
-      "note": "ETPs outstanding times SOL per ETP, both from the issuer's product page",
+      "note": "collateral in custody, from the issuer's product page",
       "method": "virtune"
     },
     "bitwise-bsol-eu:solana": {
-      "amount": 89409.82,
-      "as_of": "2026-12-04",
+      "amount": 89416.88,
+      "as_of": "2026-12-05",
       "source_url": "https://bitwiseinvestments.eu/products/bitwise-solana-staking-etp/",
       "note": "assets in cold storage, from the issuer's product page",
       "method": "bitwise_eu"
     },
     "bitwise-esol:solana": {
-      "amount": 139762.08,
-      "as_of": "2026-12-04",
+      "amount": 139754.54,
+      "as_of": "2026-12-05",
       "source_url": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/",
       "note": "assets in cold storage, from the issuer's product page",
       "method": "bitwise_eu"
@@ -130,7 +136,9 @@
       "as_of": "2026-12-03",
       "source_url": "https://nxtassets.com/asset/de000nxta026/",
       "note": "units outstanding times the coin entitlement (Bezugswert), from the issuer's page",
-      "method": "nxtassets"
+      "method": "nxtassets",
+      "stale": true,
+      "error": "fetch failed"
     }
   }
 }

@@ -9,7 +9,7 @@
     "transactions": "/public_treasury/bitgo-holdings/transaction_history?coin_ids=solana",
     "holding_chart": "/public_treasury/bitgo-holdings/solana/holding_chart?days=max"
   },
-  "fetched_at": "2026-12-04T04:44:40.617Z",
+  "fetched_at": "2026-12-05T18:15:40.581Z",
   "profile": {
     "name": "BitGo Holdings",
     "id": "bitgo-holdings",
@@ -19,32 +19,32 @@
     "figi": "BBG01ZK5P6M2",
     "website_url": "https://www.bitgo.com/",
     "twitter_screen_name": "BitGo",
-    "total_treasury_value_usd": 221403575.17619425,
-    "unrealized_pnl": -70853424.82380575,
+    "total_treasury_value_usd": 188891852.4932221,
+    "unrealized_pnl": -103365147.50677791,
     "m_nav": null,
-    "total_asset_value_per_share_usd": 1.883484263515051,
+    "total_asset_value_per_share_usd": 1.6069064440086949,
     "holdings": [
       {
         "coin_id": "bitcoin",
         "amount": 3854,
         "percentage_of_total_supply": 0.018,
         "amount_per_share": 0.000032786048490004256,
-        "entity_value_usd_percentage": 90.267,
-        "current_value_usd": 199854123.56299177,
+        "entity_value_usd_percentage": 90.418,
+        "current_value_usd": 170792750.5406076,
         "total_entry_value_usd": 257424000,
         "average_entry_value_usd": 66793.98028022834,
-        "unrealized_pnl": -57569876.43700823
+        "unrealized_pnl": -86631249.4593924
       },
       {
         "coin_id": "solana",
         "amount": 318375,
         "percentage_of_total_supply": 0.054,
         "amount_per_share": 0.0027084219481071886,
-        "entity_value_usd_percentage": 9.733,
-        "current_value_usd": 21549451.61320248,
+        "entity_value_usd_percentage": 9.582,
+        "current_value_usd": 18099101.95261449,
         "total_entry_value_usd": 34833000,
         "average_entry_value_usd": 109.40871613663133,
-        "unrealized_pnl": -13283548.386797521
+        "unrealized_pnl": -16733898.04738551
       }
     ]
   },
