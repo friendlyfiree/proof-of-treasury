@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ReceiptActions } from "@/components/receipt/receipt-actions";
 import { ReceiptPaper } from "@/components/receipt/receipt-paper";
 import { type LiveCheck, VerifyLive } from "@/components/receipt/verify-live";
+import { holderCase } from "@/lib/cases";
+import { row } from "@/lib/data";
 import * as f from "@/lib/format";
 import { type Receipt, receipt, receiptIds } from "@/lib/receipt";
 
@@ -44,6 +47,7 @@ export default async function ReceiptPage({ params }: Props) {
   if (!r) notFound();
   const url = `${SITE}/receipt/${r.id}`;
   const chains = [...new Set(r.sections.map((s) => s.chain))];
+  const why = holderCase(row(r.id)?.registry_id ?? r.id);
   const checks: LiveCheck[] = r.sections.flatMap((s) => (s.check ? [{ coin: s.coin, unit: s.unit, ...s.check, receipt: s.total }] : []));
   return (
     <section className="relative left-1/2 -mt-4 -ml-[50vw] w-screen overflow-hidden">
@@ -70,6 +74,15 @@ export default async function ReceiptPage({ params }: Props) {
           <div className="mt-6">
             <ReceiptActions url={url} text={headline(r)} card={`/receipt/${r.id}/opengraph-image`} back={`/entity/${r.id}`} />
           </div>
+          {why ? (
+            <div className="mt-8 max-w-xl border-l-2 border-accent pl-4">
+              <p className="text-[12px] tracking-[0.16em] text-muted-foreground">WHY THESE ADDRESSES</p>
+              <p className="mt-2 font-sans text-[14px] leading-relaxed">{why.summary}</p>
+              <Link href={`/entity/${r.id}#why`} className="mt-2 inline-block text-[13px] text-link underline-offset-2 hover:underline">
+                The {why.points.length} checks behind it, with transactions and filings &rarr;
+              </Link>
+            </div>
+          ) : null}
           <ol className="mt-10 grid max-w-xl gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             {STEPS.map(([t, d], i) => (
               <li key={t} className="border-t border-border pt-3">

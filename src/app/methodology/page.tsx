@@ -29,6 +29,11 @@ export default function Methodology() {
         authority is an attributed wallet, and liquid staking tokens (valued at their CoinGecko price relative to SOL, or, for a token that trades only in a near-empty pool such as Forward Industries&apos; fwdSOL, at the SOL its stake pool holds per token).
       </p>
       <p className={P}>
+        Each holder&apos;s page says why its addresses are attributed to it: a short summary of the analyst&apos;s case and the checks behind it, such
+        as a seed deposit that equals the seed in the prospectus or a share count rebuilt from the chain that equals the one in a filing, each with
+        a link to the transaction and the filing. The same panel shows how the attribution holds up against every new disclosed figure.
+      </p>
+      <p className={P}>
         Coverage is on-chain SOL divided by disclosed SOL. Each holder gets one of these statuses. A low coverage means some custody wallets are not
         attributed yet. It is never a finding about the company or fund.
       </p>
