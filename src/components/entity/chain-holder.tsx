@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CgCredit } from "@/components/cg";
+import { CgApi, CgCredit } from "@/components/cg";
 import { EXPLORER, WHERE } from "@/components/chain/chain-holdings";
 import { WhyPanel } from "@/components/entity/why-panel";
 import { Panel } from "@/components/terminal/panel";
@@ -55,7 +55,9 @@ export function CoinTable({ h }: { h: ChainHolder }) {
               <td className={tdNum}>
                 {amt(r.onchain)}
                 {r.coingecko_wallets != null ? (
-                  <span className="block text-[12px] text-dim">CoinGecko wallet API {amt(r.coingecko_wallets)}</span>
+                  <span className="block text-[12px] text-dim">
+                    <CgApi>CoinGecko wallet API</CgApi> {amt(r.coingecko_wallets)}
+                  </span>
                 ) : null}
               </td>
               <td className={`${tdNum} text-muted-foreground`}>{f.usd(r.usd)}</td>

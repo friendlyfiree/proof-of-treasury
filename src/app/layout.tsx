@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import Link from "next/link";
 import { CommandLine, type Entry } from "@/components/terminal/command-line";
 import { FnNav } from "@/components/terminal/fn-nav";
+import { TargetRing } from "@/components/terminal/target-ring";
 import { TickerTape } from "@/components/terminal/ticker-tape";
 import { holderCase } from "@/lib/cases";
 import { chainRows, rows, terminalStats } from "@/lib/data";
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen overflow-x-clip font-mono text-[13px] antialiased">
           <PricePoller />
+          <TargetRing />
           <div className="z-40 bg-background lg:sticky lg:top-0">
             <TickerTape />
             <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-3 py-2 sm:px-4">

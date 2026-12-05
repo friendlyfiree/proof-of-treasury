@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CgCredit } from "@/components/cg";
+import { CgApi, CgCredit } from "@/components/cg";
 import { HoldingChart } from "@/components/holding-chart";
 import { PurchaseHistory } from "@/components/mnav/purchase-history";
 import { Panel } from "@/components/terminal/panel";
@@ -14,6 +14,7 @@ import { dailyTest, holderCase } from "@/lib/cases";
 import { chainHolder, chainHolderIds } from "@/lib/holder";
 import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, row, rows, solPrice, validators } from "@/lib/data";
 import * as f from "@/lib/format";
+import { STAKE_POOLS } from "@/lib/stake-pools";
 import { type Prices, riskLevel, simulate } from "@/lib/mnav";
 
 export const dynamicParams = false;
@@ -338,6 +339,18 @@ export default async function EntityPage({ params }: Props) {
                     , <span className="tabular-nums">{f.pct(oc.lst_sol / oc.total_sol)}</span>
                     <span className="text-dim"> in liquid staking tokens, staked through their pool</span>
                   </>
+                ) : null}
+                {oc.lst_holdings?.some((t) => (t.sol ?? 0) > 0) ? (
+                  <p className="mt-1 text-dim">
+                    {oc.lst_holdings.some((t) => (t.sol ?? 0) > 0 && !STAKE_POOLS[t.mint]) ? (
+                      <>
+                        Token prices in SOL: <CgApi />
+                        {oc.lst_holdings.some((t) => (t.sol ?? 0) > 0 && STAKE_POOLS[t.mint]) ? ", or SOL per token in the stake pool where the market is too thin." : "."}
+                      </>
+                    ) : (
+                      "Valued at the SOL per token in each stake pool, read on Solana."
+                    )}
+                  </p>
                 ) : null}
               </div>
             </Panel>

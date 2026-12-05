@@ -82,4 +82,21 @@ await record("stress-test", async () => {
   await sleep(1200);
 });
 
+// 4. Type WHY MSOL: the fund page opens at its case and rings it once: the first deposit is the prospectus seed, with the transaction and the filing
+if (!only.length || only.includes("why-these-addresses")) {
+  await page.goto(BASE, { waitUntil: "load" });
+  await sleep(1500);
+}
+await record("why-these-addresses", async () => {
+  await sleep(400);
+  await page.getByRole("combobox", { name: /ticker or command/i }).click();
+  await page.keyboard.type("why msol", { delay: 110 });
+  await sleep(500);
+  await page.keyboard.press("Enter");
+  await page.waitForSelector("#why.ring-once, #why:target");
+  await sleep(3400);
+  await page.locator("#why a", { hasText: "tx" }).first().hover();
+  await sleep(1800);
+});
+
 await browser.close();

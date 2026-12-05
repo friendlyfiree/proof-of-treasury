@@ -123,7 +123,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
           <tr>
             <th>Date</th>
             <th>Change</th>
-            <th>Value</th>
+            <th>Price per coin</th>
             <th>Source</th>
           </tr>
         </thead>
@@ -136,6 +136,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
                 {Math.abs(r[3]).toLocaleString("en-US", { maximumFractionDigits: 2 })}
               </td>
               <td className="px-2 py-1 text-right tabular-nums">
+                {r[6] === null ? null : <span className="text-dim">at </span>}
                 {f.usd(r[6], "detailed")}
                 {r[7] === "price" ? "*" : r[7] === "fixed" ? <span title={`CoinGecko lists ${f.usd(r[9] ?? null)} for this purchase, over 2x off that day's price, so it is valued at the day's price.`}>†</span> : ""}
               </td>
