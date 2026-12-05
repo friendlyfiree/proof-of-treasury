@@ -46,6 +46,10 @@ export function solEvents(sig: string, tx: SolTx, keysOf: Map<string, Set<string
       const withdrawer = info.authorized?.withdrawer ?? info.withdrawer;
       if ((type === "initialize" || type === "initializeChecked") && withdrawer && all.has(withdrawer)) mine.add(info.stakeAccount);
       if (type === "split" && mine.has(info.stakeAccount)) mine.add(info.newSplitAccount);
+      // a stake account the fund's own authority withdraws from, or merges into one of its accounts, is the fund's
+      // even when it is closed before the daily key list is read
+      if (type === "withdraw" && all.has(info.withdrawAuthority)) mine.add(info.stakeAccount);
+      if (type === "merge" && (mine.has(info.destination) || mine.has(info.source) || all.has(info.stakeAuthority))) mine.add(info.source).add(info.destination);
     }
     const time = tx.blockTime * 1000;
     const net = keys.reduce((a, k, i) => a + (mine.has(k) ? delta[i] : 0), 0);
