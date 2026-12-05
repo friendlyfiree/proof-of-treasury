@@ -29,7 +29,25 @@ labels.forEach(([address], i) => {
   if (owners.has(address)) problems.push(`label row ${i + 1} is a wallet of ${owners.get(address)!.join(", ")}`);
 });
 
-console.log(`Registry: ${files.length} entities, ${wallets} wallets, ${labels.length} private counterparty labels.`);
+// the "why these addresses" cases: one per registry entity, every link to an explorer or a public source
+type Case = { summary?: string; points?: { text?: string; tx?: string; source?: { label?: string; url?: string } }[] };
+const cases = readJson<{ cases: Record<string, Case> }>("data/registry/cases.json")?.cases ?? {};
+const ids = new Set(files.map((p) => p.split("/").pop()!.replace(/\.json$/, "")));
+const EXPLORER = /^https:\/\/(solscan\.io|mempool\.space|etherscan\.io)\/(tx|account|address)\/\w+$/;
+const PRIVATE = /docs\.google|drive\.google/i; // shared documents are not public sources
+for (const [id, c] of Object.entries(cases)) {
+  if (!ids.has(id)) problems.push(`case ${id}: no registry entity with this id`);
+  if (!c.summary?.trim()) problems.push(`case ${id}: no summary`);
+  if (!c.points?.length) problems.push(`case ${id}: no points`);
+  for (const [i, p] of (c.points ?? []).entries()) {
+    if (!p.text?.trim()) problems.push(`case ${id} point ${i + 1}: no text`);
+    if (p.tx && !EXPLORER.test(p.tx)) problems.push(`case ${id} point ${i + 1}: tx is not an explorer link`);
+    if (p.source && (!p.source.label || !p.source.url?.startsWith("https://"))) problems.push(`case ${id} point ${i + 1}: source needs a label and an https url`);
+  }
+  if (PRIVATE.test(JSON.stringify(c))) problems.push(`case ${id}: links to a private source`);
+}
+
+console.log(`Registry: ${files.length} entities, ${wallets} wallets, ${Object.keys(cases).length} cases, ${labels.length} private counterparty labels.`);
 if (problems.length) {
   console.log(`Problems (${problems.length}):\n- ${problems.join("\n- ")}`);
   process.exitCode = 1;
