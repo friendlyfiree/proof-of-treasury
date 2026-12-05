@@ -156,9 +156,23 @@ export function Constellation({ data }: { data: Data }) {
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();
+      });
+      // tickers after every node, pointing away from the centre, so a big node never covers a neighbour's name
+      ctx.textAlign = "center";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#0a0c0f";
+      funds.forEach((n, i) => {
+        const t = data.funds[i].ticker;
+        const dx = n.x - w / 2;
+        const dy = n.y - h / 2;
+        const len = Math.hypot(dx, dy) || 1;
+        const half = ctx.measureText(t).width / 2;
+        const x = n.x + (dx / len) * (n.r + 8 + half);
+        const y = n.y + (dy / len) * (n.r + 12) + 4;
+        ctx.globalAlpha = hover === -1 || hover === i ? 1 : 0.3;
+        ctx.strokeText(t, x, y);
         ctx.fillStyle = "#f2f2f2";
-        ctx.textAlign = "center";
-        ctx.fillText(data.funds[i].ticker, n.x, n.y - n.r - 8);
+        ctx.fillText(t, x, y);
       });
 
       if (hover !== -1) {
