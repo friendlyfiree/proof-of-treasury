@@ -93,7 +93,7 @@ await record("why-these-addresses", async () => {
   await page.keyboard.type("why msol", { delay: 110 });
   await sleep(500);
   await page.keyboard.press("Enter");
-  await page.waitForSelector("#why:target");
+  await page.waitForSelector("#why.ring-once, #why:target");
   await sleep(3400);
   await page.locator("#why a", { hasText: "tx" }).first().hover();
   await sleep(1800);
