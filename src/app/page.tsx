@@ -36,9 +36,10 @@ export default function Overview() {
   const belowOne = withMnav.filter((c) => c.m_nav! < 1).length;
   const fl = flowsData();
   const feed = liveFeed();
-  const map = proofMap();
+  // laid out for the hero's map box, about as tall as the column beside it
+  const map = proofMap(1.15);
   // the hero leads with Solana: SOL funds and companies only, the full map one tab away
-  const solMap = proofMap(1.5, 0.004, true);
+  const solMap = proofMap(1.15, 0.004, true);
   const solFunds = solMap.list.filter((h) => h.kind === "etf").length;
   const solCompanies = solMap.list.filter((h) => h.kind === "treasury_company").length;
   // the live feed's first render: the newest moves on Solana and on the other chains, $1,000 or more
@@ -95,7 +96,7 @@ export default function Overview() {
                     <span className="text-foreground tabular-nums">{f.sol(solMap.amounts.solana ?? 0)} SOL</span> ({f.usd(solMap.usd)}) proven on Solana, held by {solFunds} ETFs and {solCompanies} companies
                   </>
                 ),
-                body: <ProofMap map={solMap} recent={recent} solana />,
+                body: <ProofMap map={solMap} recent={recent} solana fill />,
               },
               {
                 key: "all",
@@ -105,7 +106,7 @@ export default function Overview() {
                     <span className="text-foreground tabular-nums">{f.usd(map.usd)}</span> held by {map.holders} funds, companies and governments on every chain we read
                   </>
                 ),
-                body: <ProofMap map={map} recent={recent} pulse={false} />,
+                body: <ProofMap map={map} recent={recent} pulse={false} fill />,
               },
             ]}
           />

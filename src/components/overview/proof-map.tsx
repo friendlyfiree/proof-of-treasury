@@ -30,15 +30,24 @@ const box = (t: { x: number; y: number; w: number; h: number }, i: number) =>
   ({ left: `${t.x}%`, top: `${t.y}%`, width: `${t.w}%`, height: `${t.h}%`, "--i": i }) as CSSProperties;
 
 /** Every holder we read on-chain, sized by the value at its attributed addresses and colored by how much of its disclosed figure that covers. */
-export function ProofMap({ map, recent, solana = false, pulse = true }: { map: Map; recent: { id: string; time: number; type: "IN" | "OUT" }[]; solana?: boolean; pulse?: boolean }) {
+/** With `fill`, the map grows on desktop to the height of the column beside it, so both columns end together. */
+export function ProofMap({ map, recent, solana = false, pulse = true, fill = false }: { map: Map; recent: { id: string; time: number; type: "IN" | "OUT" }[]; solana?: boolean; pulse?: boolean; fill?: boolean }) {
   const shown = new Set(map.tiles.map(toneKey));
   return (
-    <figure className="m-0">
-      <div className="relative aspect-[3/2] w-full" role="list" aria-label="Holdings proven on-chain, by holder">
+    <figure className={`m-0 ${fill ? "lg:flex lg:flex-1 lg:flex-col" : ""}`}>
+      <div className={`relative w-full ${fill ? "aspect-[23/20] lg:aspect-auto lg:min-h-[420px] lg:flex-1" : "aspect-[3/2]"}`} role="list" aria-label="Holdings proven on-chain, by holder">
         {map.tiles.map((t, i) => {
           const tn = tone(t);
           const coins = t.coins.map(coinLabel).join(" ");
           const cov = t.coverage === null ? null : f.pct(t.coverage, { decimals: 0 });
+          // the Solana map speaks SOL; its largest tiles show the amount as a headline
+          const sol = solana && t.sol ? t.sol : null;
+          const headline = sol !== null && t.w >= 20 && t.h >= 22;
+          // where the gauge's level line would cross the ticker or name (map about 300 px tall on phones, 700 px on desktop), the text sits on a chip
+          const chip =
+            t.coverage !== null && tn.fill && [300, 700].some((H) => ((y) => y > 2 && y < 42)((1 - Math.min(t.coverage!, 1)) * (t.h / 100) * H))
+              ? "w-fit max-w-full -mx-1 px-1 bg-background/85"
+              : "";
           return (
             <Link
               key={t.id}
@@ -58,16 +67,33 @@ export function ProofMap({ map, recent, solana = false, pulse = true }: { map: M
                     aria-hidden="true"
                   />
                 ) : null}
-                <span className={`relative min-w-0 items-center gap-1.5 leading-none font-semibold ${tn.text} ${fit(t) === 3 ? "text-[13px] sm:text-[15px]" : fit(t) === 2 ? "text-[12px] sm:text-[12px]" : "text-[12px]"} ${show(t, 1, "flex")}`}>
+                <span className={`relative min-w-0 items-center gap-1.5 leading-none font-semibold ${chip} ${tn.text} ${fit(t) === 3 ? "text-[13px] sm:text-[15px]" : fit(t) === 2 ? "text-[12px] sm:text-[12px]" : "text-[12px]"} ${show(t, 1, "flex")}`}>
                   <span className={show(t, 2)}>
                     <Logo src={t.logo} name={t.name} size={fit(t) === 3 ? 18 : 14} />
                   </span>
                   <span className="truncate">{t.label}</span>
                 </span>
-                <span className={`relative mt-1 truncate font-sans text-[12px] text-muted-foreground ${show(t, 3)}`}>{t.name}</span>
-                <span className={`relative mt-auto items-baseline justify-between gap-2 text-[12px] tabular-nums ${show(t, 2, "flex")}`}>
-                  <span className="truncate">{f.usd(t.usd)}</span>
+                <span className={`relative mt-1 truncate font-sans text-[12px] text-muted-foreground ${chip} ${show(t, 3)}`}>{t.name}</span>
+                <span className="relative mt-auto flex flex-col">
+                {headline ? (
+                  <span className={`relative text-[clamp(22px,2.2vw,34px)] leading-none font-medium tracking-tight text-foreground tabular-nums ${show(t, 3)}`}>
+                    {f.sol(sol)}
+                    <span className="ml-1.5 text-[13px] font-normal tracking-normal text-muted-foreground">SOL</span>
+                  </span>
+                ) : null}
+                <span className={`relative ${headline ? "sm:mt-2" : ""} items-baseline justify-between gap-2 text-[12px] tabular-nums ${show(t, 2, "flex")}`}>
+                  {headline && fit(t, 2.6) >= 3 ? (
+                    <span className="truncate">{f.usd(t.usd)}</span>
+                  ) : headline ? (
+                    <span className="truncate">
+                      <span className="sm:hidden">{f.sol(sol)} SOL</span>
+                      <span className="hidden sm:inline">{f.usd(t.usd)}</span>
+                    </span>
+                  ) : (
+                    <span className="truncate">{sol !== null ? `${f.sol(sol)}${t.w >= 11 ? " SOL" : ""}` : f.usd(t.usd)}</span>
+                  )}
                   <span className={`truncate text-[12px] text-dim ${show(t, 3)}`}>{cov ?? coins}</span>
+                </span>
                 </span>
                 <span className="pm-dot live-dot absolute top-1.5 right-1.5 hidden size-1.5" aria-hidden="true" />
               </span>
