@@ -1,0 +1,322 @@
+{
+  "note": "Why each holder's addresses are attributed to it: a short summary of the project analyst's research and the checks behind it, with links to the transactions and filings. The site re-tests every attribution against the disclosed figure each day.",
+  "cases": {
+    "grayscale-gsol": {
+      "summary": "Grayscale's fund keeps its SOL in Coinbase Custody stake accounts delegated to three validators. Apart from dust, all stake on two of them is in these accounts. The third, hosted by Galaxy, also carries the Invesco Galaxy fund's accounts, which are counted under that fund.",
+      "points": [
+        {
+          "text": "All three validators took their first stake between 2 and 6 Oct 2025. Grayscale switched on staking for the fund on 6 Oct 2025, and one of these accounts was delegated that evening.",
+          "tx": "https://solscan.io/tx/8WPwQE4ZpwH7nazFXoEfm4Cd6K1pCFX1W6GVGkcrdexAt4kHpnv5Dywm6T6wMARAr9xBAJekPubiFotEqywTcvb",
+          "source": {
+            "label": "The Block",
+            "url": "https://www.theblock.co/post/373511/grayscale-spot-ethereum-etfs-solana-product-staking"
+          }
+        },
+        {
+          "text": "On all 11 creation days between 21 Aug and 2 Oct 2026, SOL arrived in these accounts equal to the shares created times the fund's SOL per share. Nothing arrived on any other day."
+        },
+        {
+          "text": "Over twelve months the balance tracks the fund's reported SOL: 0.1% under on 30 Jun 2026 and 0.3% under on 22 Oct 2026.",
+          "source": {
+            "label": "Fund page",
+            "url": "https://etfs.grayscale.com/gsol"
+          }
+        }
+      ]
+    },
+    "morgan-stanley-msol": {
+      "summary": "Morgan Stanley's trust holds its SOL in Coinbase Custody stake accounts delegated to one validator of its own. The validator took its first stake on the fund's inception day, and every deposit since then matches the fund's share records.",
+      "points": [
+        {
+          "text": "First deposit: 13,537.5 SOL on 28 Jul 2026, the first trading day. That is the prospectus' $1M seed of 50,000 shares at $20, or 0.27075 SOL per share.",
+          "tx": "https://solscan.io/tx/5AQ9zZ8E2kZPrqv9RuDQ4HQxu4oMUT3PmmZfXB3zZm6xLwt2fUUZtCpRjANhk17GAeyjykGcZBPnV6NsECBBkys2",
+          "source": {
+            "label": "424B3 prospectus",
+            "url": "https://www.sec.gov/Archives/edgar/data/2103547/000110465926086351/tm2534148-9_424b3.htm"
+          }
+        },
+        {
+          "text": "All 16 later deposits are whole multiples of the 10,000-share creation basket. Adding them up with the one redemption gives 1.86M shares in mid-October, the count StockAnalysis reports.",
+          "source": {
+            "label": "StockAnalysis",
+            "url": "https://stockanalysis.com/etf/msol/"
+          }
+        },
+        {
+          "text": "The validator GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP took its first stake on 27 Jul 2026, the inception date. Apart from two 1 SOL dust accounts, all of its stake is in these accounts.",
+          "tx": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        }
+      ]
+    },
+    "invesco-qsol": {
+      "summary": "Invesco's fund holds its SOL in Coinbase Custody stake accounts: intake accounts, unstaked holding accounts and accounts staked with a validator hosted by Galaxy Digital, which the fund names as its validator operator. Its share count, rebuilt from the chain, matches every filing.",
+      "points": [
+        {
+          "text": "Seed: the 175,000-share creation of 10 Dec 2025 arrives the next day as exactly 17,500 SOL, 0.1 SOL per share, and is split 25% staked and 75% unstaked. The 10-Q reports 25.1% staked at year end.",
+          "tx": "https://solscan.io/tx/59wgZmUoQF7bnP35LhjbkakLKpac7nRugfsSoJh2m18m8bbPSWf7gZM7oh2vinPPWTKJTDV6BCiBFP4ADjiKGjVx",
+          "source": {
+            "label": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/0002074409/000119312526338680/qsol-20260630.htm"
+          }
+        },
+        {
+          "text": "Counting the on-chain creations and redemptions gives 180,000 shares on 31 Dec 2025, 665,000 on 31 Mar 2026 and 675,000 on 30 Jun 2026: the exact figures in the filings."
+        },
+        {
+          "text": "The staked accounts sit on 6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy, a validator hosted by Galaxy Digital. The fund names Galaxy Blockchain Infrastructure as the operator of its validator.",
+          "tx": "https://solscan.io/account/6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy"
+        }
+      ]
+    },
+    "franklin-soez": {
+      "summary": "Franklin Templeton's fund holds its SOL in Coinbase Custody stake accounts delegated to one dedicated validator. The SOL for every creation first lands at the fund's own deposit address, which also receives its monthly staking income.",
+      "points": [
+        {
+          "text": "Seed: exactly 17,000 SOL on 26 Nov 2025, the 100,000 shares for 17,000 SOL the 10-Q reports, bought the day before.",
+          "tx": "https://solscan.io/tx/3yoccWeaYFENkFjEDKjDLuTHRk9mJdafJb6o2Mm6t9P5XRBvaCidWq698coVJETz5wqJyc6i6CRm2uWGEfS1toP2",
+          "source": {
+            "label": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/0002057388/000114036126033217/ef20077165_10q.htm"
+          }
+        },
+        {
+          "text": "The seed was staked on the evening of 2 Dec 2025, the night before the fund began trading, on HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT. That validator took its first stake in the same epoch.",
+          "tx": "https://solscan.io/tx/5m2wh4KsEE7b9D9SqCJ2o7Zpoi7M76Sbwz3w6gsCeJNvou7KsaLikaCSX8bBc5hcNePswcG9RH7c4PnBngV57VAa"
+        },
+        {
+          "text": "All 13 later deposits are whole 50,000-share creation units. Counting them gives 650,000 shares on 31 Mar and 30 Jun 2026, the 10-Q figures, with no deposits in the quarter the 10-Q reports no creations."
+        }
+      ]
+    },
+    "3iq-solq": {
+      "summary": "3iQ's Toronto-listed fund holds its SOL in a custody wallet and its stake accounts on a Toronto validator, where the fund is 99.3% of the stake. Until Oct 2026 the SOL sat in a Coinbase Custody intake account and the stake accounts it funded; the same validator carried the stake before and after the move.",
+      "points": [
+        {
+          "text": "Launch: 35,143.44 SOL arrived on 15 Apr 2025, the eve of the first trading day. At that day's SOL price it is within 0.1% of the US$4.5M IPO, 450,000 units at US$10.00.",
+          "tx": "https://solscan.io/tx/33SmY2zF7cAs9wuV6SnAMEz21YfxVuArdALcyQiPAJGjUu6k8Z9MdhSL4H5ECBoaWrPbpi2yKLKJpGyzdYrrGiLg",
+          "source": {
+            "label": "TSX listing notice",
+            "url": "https://www.stockwatch.com/News/Item/Z-C!SOLQ-3675584/C/SOLQ"
+          }
+        },
+        {
+          "text": "Rebuilt from the chain, the fund's accounts held 1,240,017.6 SOL on 31 Dec 2025. The audited statements report 1,240,021 SOL, a 3.4 SOL difference.",
+          "source": {
+            "label": "Annual statements 2025",
+            "url": "https://cdn.prod.website-files.com/67166f7faf886e483962354e/69c629f211bb10939e846185_3iQ%20Solana%20Staking%20ETF%20-%20Annual%20FS%202025%20-%20Final%20-%20EN.pdf"
+          }
+        },
+        {
+          "text": "The validator AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF went from about 31,000 SOL of stake before launch to 412,000 SOL two days after it.",
+          "tx": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        }
+      ]
+    },
+    "21shares-asol": {
+      "summary": "21Shares' Swiss-listed staking ETP holds its SOL in Coinbase Custody stake accounts, about 90% of it on two validators. The SOL per unit in these accounts matches the product's published NAV, and its creations and redemptions come in whole baskets.",
+      "points": [
+        {
+          "text": "On seven published dates from 31 Oct 2025 to 30 Oct 2026, the NAV divided by these accounts' SOL per unit gives a SOL price inside that day's range six times, and 0.1% above it once."
+        },
+        {
+          "text": "436 of the 450 creations and redemptions of 500 SOL or more since 1 Jan 2025 are whole multiples of 2,500 units, within 0.1%. One is a 1,000,000-unit redemption of 658,550.12 SOL on 19 Nov 2025.",
+          "tx": "https://solscan.io/tx/5Uojasz1z8ho9Jq5WYWipt1Jf5jwym29fecbQ3SR1WHVutQnePUYJuhUtrKd9kPUH8yc1S6tfHAcyUt3nkzp4yJ7"
+        },
+        {
+          "text": "On 30 Oct 2026 the product had 8,811,000 units at 0.66792 SOL each, 5,885,043 SOL. These accounts held 99.3% of it.",
+          "source": {
+            "label": "Product page",
+            "url": "https://www.21shares.com/en-eu/product/asol"
+          }
+        }
+      ]
+    },
+    "21shares-tsol": {
+      "summary": "21Shares' US staking ETF holds its SOL mainly in Coinbase Custody stake accounts on three validators, plus the fund's intake, routing and reward accounts. The holdings reconcile with its filings at every reporting date checked.",
+      "points": [
+        {
+          "text": "Seed: the 1 Oct 2025 seed of 20,000 shares for $439,859 arrived that day as 2,000.00 SOL, 0.1 SOL per share.",
+          "tx": "https://solscan.io/tx/3Li95TrVLoEJKfuAapYrmzNTNePxkzMCKG7au2FK5gFyR8HRYdP2tXP2F6ZFcc67GhdNrdbmNGDKsz4HB6F2Agzc"
+        },
+        {
+          "text": "The 10-Q reports one in-kind contribution of 2,912.6786 SOL in Q2 2026. On 9 Jun 2026, 2,912.678650938 SOL arrived in these accounts.",
+          "tx": "https://solscan.io/tx/49w36WNWmdbVS8q4nbUtbRcfjukipRm9e3srAG5LYiGrPr3SaAc8VfR4ZTv9mGzN6QycHuRf1dvzAeA3JnGNHMwE",
+          "source": {
+            "label": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/2028834/000121390026088437/ea0299820-10q_21shares.htm"
+          }
+        },
+        {
+          "text": "On-chain against reported: 46,542.85 against 46,545.34 SOL on 31 Dec 2025, and 38,684.35 against 38,682.94 SOL on 30 Jun 2026."
+        }
+      ]
+    },
+    "purpose-soll": {
+      "summary": "Purpose's Toronto-listed fund holds its SOL in a Gemini custody wallet, a Coinbase custody vault and stake accounts delegated to Purpose's own validator. The prospectus names Gemini and Coinbase as its sub-custodians, and the fund's financial statements match the chain to the SOL.",
+      "points": [
+        {
+          "text": "On 30 Jun 2026 the schedule of investments reports 263,569 SOL unstaked and 750 SOL staked. On-chain that day the two custody wallets held 263,569.66 SOL and three stake accounts held 750.05 SOL.",
+          "source": {
+            "label": "Financial statements",
+            "url": "https://documents.purposeinvest.com/Docs/SOLL/financial_statements/en/Purpose%20Solana%20ETF%20Financial%20Statements%202026-06-30.pdf"
+          }
+        },
+        {
+          "text": "Purpose runs its own Solana validators. The fund's first stake account, opened in Jul 2025, and all current ones are delegated to purPoSEsip98bLpbh4K7GKZYSdRmEJJKdxSvL6sg3uX.",
+          "tx": "https://solscan.io/account/purPoSEsip98bLpbh4K7GKZYSdRmEJJKdxSvL6sg3uX"
+        },
+        {
+          "text": "The Gemini wallet's first transaction came two days after the fund's 15 Apr 2025 launch. In Feb and Mar 2026 it moved 314,235 SOL into the new Coinbase custody vault."
+        }
+      ]
+    },
+    "bitwise-bsol-eu": {
+      "summary": "Bitwise Europe's Solana staking ETP holds its SOL in one BitGo custody wallet and the stake accounts it controls, all delegated to Bitwise's own validator, Bitwise Onchain Solutions 02. The administrator's weekly balance report matches the chain within a few SOL.",
+      "points": [
+        {
+          "text": "Weekly balance report: 178,032.76 SOL of collateral on 12 Nov 2026 against 178,035.26 SOL on-chain that day, and 219,504.09 against 219,504.83 SOL on 5 Nov.",
+          "source": {
+            "label": "Weekly balance report",
+            "url": "https://bitwiseinvestments.eu/resources/weekly_balance_report/bitwise-europe-gmbh_weekly_balance_report.pdf"
+          }
+        },
+        {
+          "text": "Units fell from 4,071,100 to 3,291,100 between 5 and 12 Nov 2026. On 12 Nov the wallet unstaked 42,735.70 SOL and sent 42,729.37 SOL out for the redemption.",
+          "tx": "https://solscan.io/tx/xRL4vxww3ZL8SZgTcxjmH7GmnUa5vnTyCnt2a6j7TUoq7uybWMyJtZD7qrbYFquibRp4UNYrGicdBuzymmmBPhB"
+        },
+        {
+          "text": "The predecessor wallet received its first SOL on 2 Dec 2024, the day before the product's issue date, and moved 414,022.76 SOL into the current wallet in Apr and May 2026."
+        }
+      ]
+    },
+    "bitwise-esol": {
+      "summary": "Bitwise Europe's physical Solana ETP holds its SOL in one undelegated Coinbase Custody stake account. Until 11 Dec 2025 it sat in a predecessor vault that took its first deposit the day after the product's NAV started in Dec 2021.",
+      "points": [
+        {
+          "text": "Weekly balance report: 142,866.8888 SOL of collateral on 12 Nov 2026 against 142,866.6888 SOL in the vault, and 137,968.4971 against 137,968.2971 SOL on 5 Nov. Both gaps are exactly 0.2 SOL.",
+          "source": {
+            "label": "Weekly balance report",
+            "url": "https://bitwiseinvestments.eu/resources/weekly_balance_report/bitwise-europe-gmbh_weekly_balance_report.pdf"
+          }
+        },
+        {
+          "text": "39 of the 41 creations and redemptions since Dec 2025 are whole multiples of 1,000 units times the SOL per unit. The SOL per unit implied by these flows falls 1.948% a year, which is the product's 1.95% fee."
+        },
+        {
+          "text": "On 11 Dec 2025 the holdings moved from the predecessor vault, in use since Dec 2021, to the current account.",
+          "tx": "https://solscan.io/tx/2L8rqotVi7wPmzpiYTw81oYnZSJtbFmFaDrMuQjjSGMespte3KAWkjnFhqSk523g2kxcLKnHPM4VZvkoEbA2awoo"
+        }
+      ]
+    },
+    "hashdex-nciq": {
+      "summary": "Hashdex's crypto index ETF keeps its coins in one Coinbase Prime custody account: two Bitcoin vaults, an Ethereum vault with its staking addresses, and SOL stake accounts. They move together whenever the fund creates or redeems shares. The fund also uses BitGo and Fidelity Digital Asset Services as custodians, and its unstaked SOL is pooled at Coinbase, so part of its holdings cannot be seen at addresses of its own.",
+      "points": [
+        {
+          "text": "The BTC vault and the ETH vault were both first funded on 14 Feb 2025, the day the fund began trading."
+        },
+        {
+          "text": "On 6 Aug, 21 Aug and 3 Sep 2026 the BTC, ETH, XRP and SOL legs received creations within four minutes of each other. Every leg is a whole number of 10,000-share baskets."
+        },
+        {
+          "text": "Hashdex amended the trust to allow staking on 23 Jul 2026. The next day the ETH vault began funding staking addresses and three SOL stake accounts were opened.",
+          "source": {
+            "label": "8-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/2031069/000121390026081061/ea0298633-8k_hashdex.htm"
+          }
+        }
+      ]
+    },
+    "virtune": {
+      "summary": "Virtune, the Swedish ETP issuer, holds the reserves of its products in Coinbase Custody addresses on Bitcoin, Ethereum, Solana, Arbitrum and Avalanche. Each address is tied to one product by that product's own published data: a Chainlink Proof of Reserve feed or the coin per ETP on its product page.",
+      "points": [
+        {
+          "text": "Products with a Chainlink Proof of Reserve feed, Solana included: the vault balance equals the feed, in most cases to the last unit, and each step in the feed is a transfer of the same size into or out of the vault."
+        },
+        {
+          "text": "Products that publish coin per ETP: the vaults sit 0.03% to 0.09% above the published figure, because the page accrues the fee daily while the vault pays it monthly. Within one fund the offset is the same on unrelated coins."
+        }
+      ]
+    },
+    "bitwise-bsol": {
+      "summary": "Bitwise's US staking ETF holds its SOL in Coinbase Custody stake accounts delegated to Bitwise's own validator, Bitwise Onchain Solutions. Each account is opened from a base wallet of its own, the pattern Coinbase Custody uses, which sets these accounts apart from other stake on the same validator.",
+      "points": [
+        {
+          "text": "On 4 Dec 2026 the 139 active accounts held 10,024,044 SOL against the 10,024,384 SOL Bitwise reported for that day, a 0.003% gap.",
+          "source": {
+            "label": "Fund page",
+            "url": "https://www.bitwiseetfs.com/single-asset/bsol"
+          }
+        },
+        {
+          "text": "The validator 8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD carries the name Bitwise Onchain Solutions in its on-chain validator info.",
+          "tx": "https://solscan.io/account/8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD"
+        },
+        {
+          "text": "Bitwise's two other validators carry 3.43M SOL of Coinbase Custody stake. It is left out, as the accounts above already match the reported figure."
+        }
+      ]
+    },
+    "vaneck-vsol": {
+      "summary": "VanEck's Solana ETF holds its SOL in one wallet and the stake accounts it controls, all delegated to the validator run by SOL Strategies. The staked share at these addresses matches the share VanEck publishes.",
+      "points": [
+        {
+          "text": "81.9% of the SOL at these addresses is staked. VanEck's page shows 81.72% staked as of 30 Nov 2026."
+        },
+        {
+          "text": "Every stake account has the same staker authority, 4SiHDfKCEeRykLXVJDUytAALxixpf68YQjPzduNDeEJT, which manages no other accounts.",
+          "tx": "https://solscan.io/account/4SiHDfKCEeRykLXVJDUytAALxixpf68YQjPzduNDeEJT"
+        },
+        {
+          "text": "All stake is on oRAnGeU5h8h2UkvbfnE5cjXnnAa4rBoaxmS4kbFymSe, the validator of SOL Strategies.",
+          "tx": "https://solscan.io/account/oRAnGeU5h8h2UkvbfnE5cjXnnAa4rBoaxmS4kbFymSe"
+        }
+      ]
+    },
+    "fidelity-fsol": {
+      "summary": "Fidelity's Solana fund holds its SOL in stake accounts managed by nine authority wallets, each staking with one of three validators. About 99% of the stake on those validators sits under these wallets, and two hub wallets move SOL between them.",
+      "points": [
+        {
+          "text": "The authority wallets were opened with 0.02 SOL each by the same four wallets. Two of those move SOL between the authorities, for example 172,401 SOL to one and 140,580 SOL to another."
+        },
+        {
+          "text": "Each authority wallet is both staker and withdrawer of its accounts and stakes with one validator: 2hK2uke7ssm7QuBzbrgxBs2aStmFmdKyC12yV2iwvvPm, FKBPfTuoqdF9yTmMJowTukend68EnyWXQXdc5Cxd5rSa or DgPHEon4S2ArZ5m1NaNNyCbhr8Gh2fsMN7vAjx71GGq9."
+        }
+      ]
+    },
+    "forward-industries": {
+      "summary": "Forward Industries holds part of its SOL as fwdSOL, its own liquid staking token. Most of the fwdSOL in existence sits in a few wallets linked through one wallet, Gft3xmznZdiMeSDz9m6MpBZCs4Gghk6Vj5pm4HgcsuKb, which also holds stake on Forward's validator. The rest of the disclosed figure is held with custodians or as collateral and is not attributed yet.",
+      "points": [
+        {
+          "text": "On 5 Dec 2026 these wallets held 751,342 of the 925,393 fwdSOL in existence. The fwdSOL stake pool holds 1.061 SOL per token.",
+          "tx": "https://solscan.io/account/2iZHumJq19hyCYkD3xFoZ6dbiFbJ5nqbwALMdJBYQsJa"
+        },
+        {
+          "text": "2.9M SOL sits in two stake accounts on Forward's validator 3JD3jMmnR6g88qff2WZ3cMHJRjJMUk9yVZtmYTYeFrXf whose withdraw authorities are Forward wallets. Both were deactivated in epoch 1105 and are still counted.",
+          "tx": "https://solscan.io/account/FuukN5jwbU9nuZwoQMFpKppkP5DYP8XPy5VRQLpjV4Q7"
+        },
+        {
+          "text": "The disclosed 8,727,694 SOL includes SOL held as collateral and SOL equivalents, which do not sit at addresses of Forward's own.",
+          "source": {
+            "label": "Press release",
+            "url": "https://www.globenewswire.com/news-release/2026/11/10/3400206/0/en/forward-industries-grows-sol-holdings-to-approximately-8-7-million-sol-increasing-sol-per-share-to-0-0824.html"
+          }
+        }
+      ]
+    },
+    "solana-company": {
+      "summary": "Solana Company (formerly Helius Medical Technologies) runs a validator called Sol Prime. Its location, network, commission and Jito activation dates, stake and governance votes line up with what the company has disclosed. The wallets that stake to it are tied together by shared deposit addresses, funding patterns and timing.",
+      "points": [
+        {
+          "text": "The transfers behind the company's discounted SOL purchase from the Solana Foundation line up with the dates it announced: 22 and 29 Sep and 6, 10, 23 and 29 Oct 2025."
+        },
+        {
+          "text": "Sol Prime's commission and Jito activation dates and its governance votes match the timeline and voting preferences the company has made public."
+        },
+        {
+          "text": "On 4 Dec 2026 one more wallet staking to Sol Prime, DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio, was added: it was funded from a wallet already in the cluster.",
+          "tx": "https://solscan.io/account/DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio"
+        }
+      ]
+    }
+  }
+}

@@ -7,8 +7,10 @@ import { PurchaseHistory } from "@/components/mnav/purchase-history";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, solscan } from "@/components/ui";
 import { ChainHolderPage, CoinTable } from "@/components/entity/chain-holder";
+import { WhyPanel } from "@/components/entity/why-panel";
 import { Logo } from "@/components/logo";
 import { rowLogo } from "@/lib/logos";
+import { dailyTest, holderCase } from "@/lib/cases";
 import { chainHolder, chainHolderIds } from "@/lib/holder";
 import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, row, rows, solPrice, validators } from "@/lib/data";
 import * as f from "@/lib/format";
@@ -62,6 +64,7 @@ export default async function EntityPage({ params }: Props) {
   const reg = r.registry_id ? registryEntity(r.registry_id) : null;
   const evidence = new Map(reg?.wallets.map((w) => [w.address, w]) ?? []);
   const fl = flows(r);
+  const why = holderCase(r.registry_id ?? r.id);
   const ts = (d: string) => Date.parse(`${d}T00:00:00Z`);
   const chainSeries: [number, number][] = fl.filter((x) => x.onchain_sol !== null).map((x) => [ts(x.day), x.onchain_sol!] as [number, number]).reverse();
   const disclosedSeries: [number, number][] = fl.filter((x) => x.disclosed_sol !== null).map((x) => [ts(x.day), x.disclosed_sol!] as [number, number]).reverse();
@@ -125,6 +128,11 @@ export default async function EntityPage({ params }: Props) {
           <span className="border border-border-strong px-1.5 text-[12px] tracking-wider text-muted-foreground">{r.kind === "etf" ? "ETF / ETP" : "TREASURY CO."}</span>
           <span className="text-[12px] text-muted-foreground">{[r.issuer, r.country].filter(Boolean).join(", ")}</span>
           <span className="ml-auto flex items-center gap-3">
+            {why ? (
+              <a href="#why" className="text-[12px] tracking-wider text-accent hover:underline">
+                WHY THESE ADDRESSES &darr;
+              </a>
+            ) : null}
             {r.kind === "company" && (
               <Link href={`/treasuries?sel=${r.id}`} className="text-[12px] tracking-wider text-accent hover:underline">
                 STRESS TEST &rarr;
@@ -176,6 +184,8 @@ export default async function EntityPage({ params }: Props) {
               <p className="px-4 py-3 text-muted-foreground">No series recorded yet.</p>
             )}
           </Panel>
+
+          {why ? <WhyPanel id={r.id} c={why} status={r.status} coverage={r.coverage} asOf={r.disclosed?.as_of ?? null} test={dailyTest(fl)} verify={!!oc} i={1} /> : null}
 
           {r.kind === "company" && c ? (
             <Panel code="BUYS" title="Every SOL purchase" meta={`${c.transactions.length} filings`} i={1}>
