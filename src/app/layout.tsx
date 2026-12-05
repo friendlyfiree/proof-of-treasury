@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CommandLine, type Entry } from "@/components/terminal/command-line";
 import { FnNav } from "@/components/terminal/fn-nav";
 import { TickerTape } from "@/components/terminal/ticker-tape";
+import { holderCase } from "@/lib/cases";
 import { chainRows, rows, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COMMANDS } from "@/lib/nav";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   const entries: Entry[] = [
     { key: "VERIFY", label: "VERIFY", name: "VERIFY <TICKER>: show the proof and re-check it live", href: "", fill: "VERIFY ", tag: "CMD" as const },
+    { key: "WHY", label: "WHY", name: "WHY <TICKER>: why these addresses are its own", href: "", fill: "WHY ", tag: "CMD" as const },
     ...COMMANDS.map((s) => ({ key: s.cmd, label: s.cmd, name: s.name, href: s.href, tag: "CMD" as const })),
     ...all.map((r) => ({
       key: r.id,
@@ -41,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       name: r.name,
       href: `/entity/${r.id}`,
       receipt: rcpt.has(r.id),
+      why: !!holderCase(r.registry_id ?? r.id),
       tag: r.kind === "etf" ? ("ETF" as const) : ("TRSY" as const),
     })),
     // holders on Bitcoin and EVM chains that have no Solana row
@@ -50,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       name: c.name,
       href: `/entity/${c.id}`,
       receipt: rcpt.has(c.id),
+      why: !!holderCase(c.id),
       tag: c.kind === "etf" ? ("ETF" as const) : c.kind === "government" ? ("GOV" as const) : ("TRSY" as const),
     })),
   ];
