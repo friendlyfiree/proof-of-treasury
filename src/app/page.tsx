@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { logoOf, rowLogo } from "@/lib/logos";
+import { MapTabs } from "@/components/overview/map-tabs";
 import { ProofMap } from "@/components/overview/proof-map";
 import { GovernmentList, MethodBand, ProofBoard } from "@/components/overview/proof-board";
 import { CountUp } from "@/components/terminal/count-up";
@@ -36,6 +37,10 @@ export default function Overview() {
   const fl = flowsData();
   const feed = liveFeed();
   const map = proofMap();
+  // the hero leads with Solana: SOL funds and companies only, the full map one tab away
+  const solMap = proofMap(1.5, 0.004, true);
+  const solFunds = solMap.list.filter((h) => h.kind === "etf").length;
+  const solCompanies = solMap.list.filter((h) => h.kind === "treasury_company").length;
   // the live feed's first render: the newest moves on Solana and on the other chains, $1,000 or more
   const fd = feedData();
   const big = (fd?.events ?? []).filter((e) => (e.usd ?? MIN_USD) >= MIN_USD);
@@ -47,7 +52,7 @@ export default function Overview() {
     .map((fund, i) => ({ fund, net: fl.totals["30"][i].in - fl.totals["30"][i].out }))
     .sort((a, b) => Math.abs(b.net) - Math.abs(a.net))[0];
   const findings = [
-    { big: `${map.funds.verified} of ${map.funds.checked}`, cls: "text-positive", text: "ETFs and ETPs we trace hold 98% or more of what their issuer reports, at addresses we can show you.", href: "/etfs" },
+    { big: `${solMap.funds.verified} of ${solMap.funds.checked}`, cls: "text-positive", text: "SOL ETFs and ETPs we trace hold 98% or more of what their issuer reports, at Solana addresses we can show you.", href: "/etfs" },
     { big: `${belowOne} of ${withMnav.length}`, cls: "text-negative", text: "crypto treasury companies with an mNAV trade below the crypto they hold.", href: "/treasuries" },
     ...(move && Math.abs(move.net) >= 1
       ? [{ big: `${move.net < 0 ? "" : "+"}${f.sol(Math.abs(move.net))} SOL`, cls: move.net < 0 ? "text-negative" : "text-positive", text: `${move.net < 0 ? "left" : "went into"} ${move.fund.name} wallets in 30 days.`, href: "/flows" }]
@@ -62,7 +67,7 @@ export default function Overview() {
           <div className="@container">
             <p className="flex items-center gap-2 text-[12px] tracking-[0.2em] text-muted-foreground">
               <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
-              LIVE ON BITCOIN, ETHEREUM, SOLANA AND MORE
+              LIVE ON SOLANA, BITCOIN, ETHEREUM AND MORE
             </p>
             <h1 className="mt-4">
               <span className="block text-[clamp(32px,11.5cqw,64px)] leading-none font-medium tracking-tight tabular-nums">
@@ -80,7 +85,30 @@ export default function Overview() {
               </Panel>
             ) : null}
           </div>
-          <ProofMap map={map} recent={recent} />
+          <MapTabs
+            tabs={[
+              {
+                key: "solana",
+                label: "Solana",
+                summary: (
+                  <>
+                    <span className="text-foreground tabular-nums">{f.sol(solMap.amounts.solana ?? 0)} SOL</span> ({f.usd(solMap.usd)}) proven on Solana, held by {solFunds} ETFs and {solCompanies} companies
+                  </>
+                ),
+                body: <ProofMap map={solMap} recent={recent} solana />,
+              },
+              {
+                key: "all",
+                label: "All chains",
+                summary: (
+                  <>
+                    <span className="text-foreground tabular-nums">{f.usd(map.usd)}</span> held by {map.holders} funds, companies and governments on every chain we read
+                  </>
+                ),
+                body: <ProofMap map={map} recent={recent} pulse={false} />,
+              },
+            ]}
+          />
         </div>
         <ul className="relative mx-auto mb-8 grid max-w-[1480px] divide-y divide-border border-y border-border bg-background/60 px-4 backdrop-blur-[2px] sm:px-6 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {findings.map((x) => (
