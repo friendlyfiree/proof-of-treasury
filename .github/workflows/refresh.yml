@@ -17,7 +17,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 60 # a day that adds many addresses reads their 32 days of history once
+    timeout-minutes: 90 # the flows step stops reading after 15 minutes and carries on the next day
     steps:
       - uses: actions/checkout@v4
 
@@ -45,5 +45,6 @@ jobs:
             echo "No data changes"
           else
             git commit -m "Update data $(date -u +%Y-%m-%d)"
-            git push
+            # pull requests merged while the pipeline ran would reject a plain push
+            for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done
           fi

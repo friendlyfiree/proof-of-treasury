@@ -2,6 +2,8 @@
 // WINDOW_DAYS, reduced to events. Writes data/onchain/flows.json.
 // Each transaction is reduced to events by src/lib/sol-events.ts.
 // Runs incrementally: it remembers the newest signature per address and only reads newer ones.
+// A new address backfills WINDOW_DAYS of history; when that does not fit in READ_BUDGET_MS, the
+// addresses not reached keep their cursor and the next run carries on from there.
 import { readdirSync } from "node:fs";
 import { readJson, writeJson } from "./lib/io.ts";
 import { rpc, rpcCalls } from "./lib/solana.ts";
@@ -12,6 +14,8 @@ const WINDOW_DAYS = 32;
 const MIN_SOL = 1;
 const MAX_EVENTS = 4000;
 const FOREVER = 365 * 86_400_000;
+const READ_BUDGET_MS = Number(process.env.FLOWS_BUDGET_MIN ?? 15) * 60_000;
+const WORKERS = 6;
 
 type Registry = { entity_id: string; name: string; ticker: string | null; wallets: { address: string }[] };
 type OnchainEntity = { stake_accounts: { address: string; withdrawer: string }[]; wallets: { address: string }[] };
@@ -54,21 +58,42 @@ async function signatures(address: string): Promise<Sig[]> {
 }
 
 async function main(): Promise<void> {
-  const addresses = [...owner.keys()];
+  // addresses read before need only today's transactions, so they go first
+  const queue = [...owner.keys()].sort((a, b) => Number(!(a in cursors)) - Number(!(b in cursors)));
+  const total = queue.length;
   const seen = new Set((prev?.events ?? []).map((e) => e.sig));
-  const sigs = new Map<string, number>();
-  for (const a of addresses) {
-    const list = await signatures(a);
-    if (list[0]) cursors[a] = list[0].signature;
-    for (const s of list) if (!seen.has(s.signature)) sigs.set(s.signature, s.blockTime ?? 0);
-  }
-  console.log(`Addresses: ${addresses.length}, new transactions: ${sigs.size}`);
-
+  const stopAt = Date.now() + READ_BUDGET_MS;
   const fresh: FlowEvent[] = [];
-  for (const sig of sigs.keys()) {
-    const tx = await rpc<SolTx | null>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "finalized" }], FOREVER);
-    if (tx) fresh.push(...solEvents(sig, tx, keysOf, owner, MIN_SOL));
-  }
+  let read = 0;
+  let done = 0;
+
+  await Promise.all(
+    Array.from({ length: WORKERS }, async () => {
+      while (queue.length && Date.now() < stopAt) {
+        const a = queue.shift()!;
+        try {
+          const list = await signatures(a);
+          let complete = true;
+          for (const s of list) {
+            if (Date.now() >= stopAt) {
+              complete = false;
+              break;
+            }
+            if (seen.has(s.signature)) continue;
+            seen.add(s.signature);
+            const tx = await rpc<SolTx | null>("getTransaction", [s.signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "finalized" }], FOREVER);
+            read++;
+            if (tx) fresh.push(...solEvents(s.signature, tx, keysOf, owner, MIN_SOL));
+          }
+          if (complete && list[0]) cursors[a] = list[0].signature;
+          if (complete) done++;
+        } catch (err) {
+          console.log(`  skipped an address of ${owner.get(a)}: ${(err as Error).message}`); // its cursor stays, so the next run retries it
+        }
+      }
+    }),
+  );
+  console.log(`Addresses: ${done} of ${total} up to date, transactions read: ${read}.${done < total ? " The rest continue on the next run." : ""}`);
 
   const keep = (prev?.events ?? []).filter((e) => e.time >= cutoff * 1000);
   const all = [...fresh, ...keep].sort((a, b) => b.time - a.time).slice(0, MAX_EVENTS);
