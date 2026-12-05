@@ -3,14 +3,15 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-export type Entry = { key: string; label: string; name: string; href: string; tag: "ETF" | "TRSY" | "GOV" | "CMD"; receipt?: boolean; fill?: string };
+export type Entry = { key: string; label: string; name: string; href: string; tag: "ETF" | "TRSY" | "GOV" | "CMD"; receipt?: boolean; why?: boolean; fill?: string };
 
-// Function words, before or after the ticker: VERIFY ASOL, ASOL VERIFY, RCPT IB1T
-const VERBS: Record<string, { label: string; what: string; query: string }> = {
+// Function words, before or after the ticker: VERIFY ASOL, ASOL VERIFY, RCPT IB1T, WHY MSOL
+const VERBS: Record<string, { label: string; what: string; query: string; why?: true }> = {
   VERIFY: { label: "VERIFY", what: "show the proof and re-check it live", query: "?verify=1" },
   RCPT: { label: "PROOF", what: "show the proof", query: "" },
   RECEIPT: { label: "PROOF", what: "show the proof", query: "" },
   PROOF: { label: "PROOF", what: "show the proof", query: "" },
+  WHY: { label: "WHY", what: "why these addresses are its own", query: "#why", why: true },
 };
 
 /** A verb and a holder in the query: the receipt commands for the holders that match the rest. */
@@ -20,9 +21,9 @@ function verbResults(entries: Entry[], query: string): Entry[] | null {
   if (at < 0) return null;
   const v = VERBS[words[at]];
   const rest = words.filter((_, i) => i !== at).join(" ");
-  const holders = entries.filter((e) => e.receipt);
+  const holders = entries.filter((e) => (v.why ? e.why : e.receipt));
   const hits = rest ? holders.map((e) => ({ e, s: score(e, rest) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).map((x) => x.e) : holders;
-  return hits.slice(0, 8).map((e) => ({ key: `${v.label}-${e.key}`, label: `${v.label} ${e.label}`, name: `${e.name}: ${v.what}`, href: `/receipt/${e.key}${v.query}`, tag: e.tag }));
+  return hits.slice(0, 8).map((e) => ({ key: `${v.label}-${e.key}`, label: `${v.label} ${e.label}`, name: `${e.name}: ${v.what}`, href: v.why ? `/entity/${e.key}${v.query}` : `/receipt/${e.key}${v.query}`, tag: e.tag }));
 }
 
 function score(e: Entry, q: string): number {
