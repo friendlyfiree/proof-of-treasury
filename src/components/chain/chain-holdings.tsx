@@ -10,7 +10,7 @@ import { logoOf } from "@/lib/logos";
 import { coinLabel } from "@/lib/mnav";
 
 /** Addresses listed in an opened row; the holder page lists them all. */
-const SHOWN = 6;
+const SHOWN = 4;
 
 export const EXPLORER: Record<string, (a: string) => string> = {
   bitcoin: (a) => `https://mempool.space/address/${a}`,
