@@ -6,7 +6,7 @@ export function MapTabs({ tabs }: { tabs: { key: string; label: string; summary:
   const [on, setOn] = useState(tabs[0]?.key);
   const cur = tabs.find((t) => t.key === on) ?? tabs[0];
   return (
-    <div>
+    <div className="lg:flex lg:h-full lg:flex-col">
       <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div role="tablist" aria-label="Holders shown on the map" className="flex gap-1">
           {tabs.map((t) => (
@@ -27,7 +27,7 @@ export function MapTabs({ tabs }: { tabs: { key: string; label: string; summary:
         <p className="font-sans text-[14px] text-muted-foreground">{cur?.summary}</p>
       </div>
       {tabs.map((t) => (
-        <div key={t.key} role="tabpanel" id={`map-panel-${t.key}`} aria-labelledby={`map-tab-${t.key}`} hidden={t.key !== cur?.key}>
+        <div key={t.key} role="tabpanel" id={`map-panel-${t.key}`} aria-labelledby={`map-tab-${t.key}`} hidden={t.key !== cur?.key} className={t.key === cur?.key ? "lg:flex lg:flex-1 lg:flex-col" : undefined}>
           {t.body}
         </div>
       ))}
