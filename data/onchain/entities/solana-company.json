@@ -1,48 +1,48 @@
 {
   "entity_id": "solana-company",
   "name": "Solana Company",
-  "slot": 477326644,
-  "fetched_at": "2026-12-04T09:39:50.587Z",
+  "slot": 477647208,
+  "fetched_at": "2026-12-05T04:45:38.982Z",
   "address_kinds": {
     "wallet": 11,
     "not_found": 1
   },
   "totals": {
-    "wallet_sol": 424.5137,
-    "stake_sol": 1379323.3647,
+    "wallet_sol": 358.5373,
+    "stake_sol": 1379417.5456,
     "lst_sol": 0,
     "lst_unvalued": [],
-    "total_sol": 1379747.8784,
-    "active_stake_sol": 1379259.3362,
-    "staked_share": 0.9996,
-    "stake_accounts": 26,
-    "stake_accounts_via_authority": 26
+    "total_sol": 1379776.0829,
+    "active_stake_sol": 1244407.1092,
+    "staked_share": 0.9019,
+    "stake_accounts": 29,
+    "stake_accounts_via_authority": 29
   },
   "comparison": null,
   "validators": [
     {
       "voter": "J5C5REtd4q6zCpMQYsZ3t9tijQkZbkqhCiZNjRJBbu75",
-      "delegated_sol": 413344.531
+      "delegated_sol": 413402.2029
     },
     {
       "voter": "hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT",
-      "delegated_sol": 301387.1119
+      "delegated_sol": 301421.3538
     },
     {
       "voter": "HMV14UAuULSwqmZhsKHzaVkYAd94iWpEeURgbUegfQLc",
-      "delegated_sol": 264797.6593
+      "delegated_sol": 264833.3074
     },
     {
       "voter": "ANCVpxEySGWWLqqkVKw2xWYDE9UP4fmZWMCBr5t96jch",
-      "delegated_sol": 259725.3061
-    },
-    {
-      "voter": "he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk",
-      "delegated_sol": 83821.8974
+      "delegated_sol": 259725.3159
     },
     {
       "voter": "4AUED4uj6nSTuANzaAUnGBPJQRmhpDYDwoWJNkoUUBBW",
-      "delegated_sol": 56182.8306
+      "delegated_sol": 5022.7451
+    },
+    {
+      "voter": "he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk",
+      "delegated_sol": 2.1841
     }
   ],
   "wallets": [
@@ -50,36 +50,36 @@
       "address": "Nw5Trj8i5jKzuJufc9iNp5azTYtk8pnAc2yhsm6BqRv",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
-      "lamports": 2100037214,
-      "sol": 2.1
+      "lamports": 183938960,
+      "sol": 0.1839
     },
     {
       "address": "DmvUaMVvyruwN4oi6D7hUuXFQhbSqnqJX6vJpfRYBqxB",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
-      "lamports": 2340303314,
-      "sol": 2.3403
+      "lamports": 138378575,
+      "sol": 0.1384
     },
     {
       "address": "9mZ5H4VEX858rmB6hNVGWvsxRSWsXgKNfLLzMDFnzZto",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
-      "lamports": 3073106557,
-      "sol": 3.0731
+      "lamports": 14545768670,
+      "sol": 14.5458
     },
     {
       "address": "AMTdpu1npRe16Mkr9Wnz8uNyHN7oQ5xSzCcv4tt49zkK",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
-      "lamports": 101787391884,
-      "sol": 101.7874
+      "lamports": 30163816237,
+      "sol": 30.1638
     },
     {
       "address": "9ggSjgTeNnvSGQYmMQJ1TwjiRmUFGCFfdUG54Gg2QCe3",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
-      "lamports": 1843338482,
-      "sol": 1.8433
+      "lamports": 139477503,
+      "sol": 0.1395
     },
     {
       "address": "DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio",
@@ -113,8 +113,8 @@
       "address": "EUJqnixJ8YPSE3Sq25KgPGCE396Nn2uKMdSvwN947Mw8",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
-      "lamports": 1167154778,
-      "sol": 1.1672
+      "lamports": 1163562398,
+      "sol": 1.1636
     },
     {
       "address": "696u2wo1Lo7ydcg44JS9PcYUDcWRXZAfKMZ3V92Dm4xM",
@@ -134,16 +134,16 @@
   "stake_accounts": [
     {
       "address": "EPQeWzfjpBEFPXt4iQXnwqR2VZPs5PyoYb4EAfWozSt",
-      "lamports": 413355989306870,
+      "lamports": 413401151131931,
       "staker": "Nw5Trj8i5jKzuJufc9iNp5azTYtk8pnAc2yhsm6BqRv",
       "withdrawer": "Nw5Trj8i5jKzuJufc9iNp5azTYtk8pnAc2yhsm6BqRv",
       "voter": "J5C5REtd4q6zCpMQYsZ3t9tijQkZbkqhCiZNjRJBbu75",
       "status": "active",
-      "delegated_lamports": 413343477695417,
+      "delegated_lamports": 413401149465691,
       "activation_epoch": "1069",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 413355.9893
+      "sol": 413401.1511
     },
     {
       "address": "CZXzGm4w6g4GM7GBGNNDy6FLRju6ezQiWBpkH2hp4m7i",
@@ -160,185 +160,224 @@
     },
     {
       "address": "E3RqCFPEvZv5Ys7c9bh2FTnefGnbMJDGpnZig2gyivNZ",
-      "lamports": 256992482259451,
+      "lamports": 257017350362230,
       "staker": "9mZ5H4VEX858rmB6hNVGWvsxRSWsXgKNfLLzMDFnzZto",
       "withdrawer": "9mZ5H4VEX858rmB6hNVGWvsxRSWsXgKNfLLzMDFnzZto",
       "voter": "hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT",
       "status": "active",
-      "delegated_lamports": 256988151180764,
+      "delegated_lamports": 257017348695990,
       "activation_epoch": "1012",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 256992.4823
+      "sol": 257017.3504
     },
     {
       "address": "EZiPbTnd6MGLBg5Y8E6KHQNCSEkhwVnHNuZG5LMNLdaW",
-      "lamports": 248776430051937,
+      "lamports": 248779143146325,
       "staker": "AMTdpu1npRe16Mkr9Wnz8uNyHN7oQ5xSzCcv4tt49zkK",
       "withdrawer": "AMTdpu1npRe16Mkr9Wnz8uNyHN7oQ5xSzCcv4tt49zkK",
       "voter": "HMV14UAuULSwqmZhsKHzaVkYAd94iWpEeURgbUegfQLc",
       "status": "active",
-      "delegated_lamports": 248745654376963,
+      "delegated_lamports": 248779141480085,
       "activation_epoch": "853",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 248776.4301
+      "sol": 248779.1431
     },
     {
-      "address": "6FUZFQSjtakAHTP4cm9keLpa5ML1H5RUvtzBbPBuDfoM",
-      "lamports": 83822093343807,
+      "address": "6mcmYekxp3bBBx3SsWw3qL24D2vATk8Si8Aqdo76oEtn",
+      "lamports": 70000001666241,
       "staker": "9ggSjgTeNnvSGQYmMQJ1TwjiRmUFGCFfdUG54Gg2QCe3",
       "withdrawer": "9ggSjgTeNnvSGQYmMQJ1TwjiRmUFGCFfdUG54Gg2QCe3",
       "voter": "he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk",
-      "status": "active",
-      "delegated_lamports": 83821897365516,
+      "status": "deactivated",
+      "delegated_lamports": 0,
       "activation_epoch": "951",
+      "deactivation_epoch": "1105",
+      "found_via": "withdraw_authority",
+      "sol": 70000.0017
+    },
+    {
+      "address": "3SWTjgiFLGie784fmMReYZupX1W4zLwgBmdaQMRuesXV",
+      "lamports": 51168001666241,
+      "staker": "DmvUaMVvyruwN4oi6D7hUuXFQhbSqnqJX6vJpfRYBqxB",
+      "withdrawer": "DmvUaMVvyruwN4oi6D7hUuXFQhbSqnqJX6vJpfRYBqxB",
+      "voter": "4AUED4uj6nSTuANzaAUnGBPJQRmhpDYDwoWJNkoUUBBW",
+      "status": "deactivated",
+      "delegated_lamports": 0,
+      "activation_epoch": "954",
+      "deactivation_epoch": "1105",
+      "found_via": "withdraw_authority",
+      "sol": 51168.0017
+    },
+    {
+      "address": "5T8akH8ngB2SKjVMKb4prisVratNpFgnUbYZLXHZhFDV",
+      "lamports": 22486149720125,
+      "staker": "DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio",
+      "withdrawer": "DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio",
+      "voter": "hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT",
+      "status": "active",
+      "delegated_lamports": 22479929471193,
+      "activation_epoch": "1052",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 83822.0933
+      "sol": 22486.1497
+    },
+    {
+      "address": "5FpKPD33CwdycDPgrnmURM1NwraV83zPjT14RZP1zabE",
+      "lamports": 16054167537628,
+      "staker": "AMTdpu1npRe16Mkr9Wnz8uNyHN7oQ5xSzCcv4tt49zkK",
+      "withdrawer": "AMTdpu1npRe16Mkr9Wnz8uNyHN7oQ5xSzCcv4tt49zkK",
+      "voter": "HMV14UAuULSwqmZhsKHzaVkYAd94iWpEeURgbUegfQLc",
+      "status": "active",
+      "delegated_lamports": 16054165871388,
+      "activation_epoch": "857",
+      "deactivation_epoch": "18446744073709551615",
+      "found_via": "withdraw_authority",
+      "sol": 16054.1675
+    },
+    {
+      "address": "6JGoNHAqhvceT6A1uSSX5GfzD2AcjcMSB9iUgNv1EeyK",
+      "lamports": 13832001666241,
+      "staker": "9ggSjgTeNnvSGQYmMQJ1TwjiRmUFGCFfdUG54Gg2QCe3",
+      "withdrawer": "9ggSjgTeNnvSGQYmMQJ1TwjiRmUFGCFfdUG54Gg2QCe3",
+      "voter": "he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk",
+      "status": "deactivated",
+      "delegated_lamports": 0,
+      "activation_epoch": "951",
+      "deactivation_epoch": "1105",
+      "found_via": "withdraw_authority",
+      "sol": 13832.0017
+    },
+    {
+      "address": "CzH4MG9crFyCjhdjHoNEQiQS2PCxPqxPygrXoZMHzhF2",
+      "lamports": 10486276580143,
+      "staker": "DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio",
+      "withdrawer": "DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio",
+      "voter": "hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT",
+      "status": "active",
+      "delegated_lamports": 10484102180696,
+      "activation_epoch": "1066",
+      "deactivation_epoch": "18446744073709551615",
+      "found_via": "withdraw_authority",
+      "sol": 10486.2766
+    },
+    {
+      "address": "AqQFkGBBsWpy3yWasRJQCeqjJcMWEEixKWP8DsJ5Kf7P",
+      "lamports": 10192041197629,
+      "staker": "9mZ5H4VEX858rmB6hNVGWvsxRSWsXgKNfLLzMDFnzZto",
+      "withdrawer": "9mZ5H4VEX858rmB6hNVGWvsxRSWsXgKNfLLzMDFnzZto",
+      "voter": "hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT",
+      "status": "active",
+      "delegated_lamports": 10192039531389,
+      "activation_epoch": "999",
+      "deactivation_epoch": "18446744073709551615",
+      "found_via": "withdraw_authority",
+      "sol": 10192.0412
     },
     {
       "address": "Bn2g1Ag7zpnAmQovEcnWwvWTvnXz7uWXGrPw53C8vWxG",
-      "lamports": 56183647288080,
+      "lamports": 5023739900778,
       "staker": "DmvUaMVvyruwN4oi6D7hUuXFQhbSqnqJX6vJpfRYBqxB",
       "withdrawer": "DmvUaMVvyruwN4oi6D7hUuXFQhbSqnqJX6vJpfRYBqxB",
       "voter": "4AUED4uj6nSTuANzaAUnGBPJQRmhpDYDwoWJNkoUUBBW",
       "status": "active",
-      "delegated_lamports": 56182830553459,
+      "delegated_lamports": 5022745144034,
       "activation_epoch": "954",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 56183.6473
-    },
-    {
-      "address": "5T8akH8ngB2SKjVMKb4prisVratNpFgnUbYZLXHZhFDV",
-      "lamports": 22483382130569,
-      "staker": "DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio",
-      "withdrawer": "DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio",
-      "voter": "hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT",
-      "status": "active",
-      "delegated_lamports": 22477375721082,
-      "activation_epoch": "1052",
-      "deactivation_epoch": "18446744073709551615",
-      "found_via": "withdraw_authority",
-      "sol": 22483.3821
-    },
-    {
-      "address": "5FpKPD33CwdycDPgrnmURM1NwraV83zPjT14RZP1zabE",
-      "lamports": 16053992456756,
-      "staker": "AMTdpu1npRe16Mkr9Wnz8uNyHN7oQ5xSzCcv4tt49zkK",
-      "withdrawer": "AMTdpu1npRe16Mkr9Wnz8uNyHN7oQ5xSzCcv4tt49zkK",
-      "voter": "HMV14UAuULSwqmZhsKHzaVkYAd94iWpEeURgbUegfQLc",
-      "status": "active",
-      "delegated_lamports": 16052004888338,
-      "activation_epoch": "857",
-      "deactivation_epoch": "18446744073709551615",
-      "found_via": "withdraw_authority",
-      "sol": 16053.9925
-    },
-    {
-      "address": "CzH4MG9crFyCjhdjHoNEQiQS2PCxPqxPygrXoZMHzhF2",
-      "lamports": 10484985842477,
-      "staker": "DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio",
-      "withdrawer": "DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio",
-      "voter": "hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT",
-      "status": "active",
-      "delegated_lamports": 10482911172640,
-      "activation_epoch": "1066",
-      "deactivation_epoch": "18446744073709551615",
-      "found_via": "withdraw_authority",
-      "sol": 10484.9858
-    },
-    {
-      "address": "AqQFkGBBsWpy3yWasRJQCeqjJcMWEEixKWP8DsJ5Kf7P",
-      "lamports": 10195484959140,
-      "staker": "9mZ5H4VEX858rmB6hNVGWvsxRSWsXgKNfLLzMDFnzZto",
-      "withdrawer": "9mZ5H4VEX858rmB6hNVGWvsxRSWsXgKNfLLzMDFnzZto",
-      "voter": "hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT",
-      "status": "active",
-      "delegated_lamports": 10190881702041,
-      "activation_epoch": "999",
-      "deactivation_epoch": "18446744073709551615",
-      "found_via": "withdraw_authority",
-      "sol": 10195.485
+      "sol": 5023.7399
     },
     {
       "address": "G4gHQYkMN1Y19hrLHWaPdXYz4pHM88c8ba8jtdb4sp1N",
-      "lamports": 1246137500609,
+      "lamports": 1246290887275,
       "staker": "9mZ5H4VEX858rmB6hNVGWvsxRSWsXgKNfLLzMDFnzZto",
       "withdrawer": "9mZ5H4VEX858rmB6hNVGWvsxRSWsXgKNfLLzMDFnzZto",
       "voter": "hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT",
       "status": "active",
-      "delegated_lamports": 1245751829791,
+      "delegated_lamports": 1245893364946,
       "activation_epoch": "1047",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 1246.1375
+      "sol": 1246.2909
     },
     {
       "address": "Eye5zMg7iJYCVhPftPD5zHvpgekPNBMpzZPPGm5LaaVJ",
-      "lamports": 94040434742,
+      "lamports": 94050489318,
       "staker": "98k8sDazxJbdvb6ENaapRmamyZoCDJY5FZjvakMfrL8X",
       "withdrawer": "98k8sDazxJbdvb6ENaapRmamyZoCDJY5FZjvakMfrL8X",
       "voter": "ANCVpxEySGWWLqqkVKw2xWYDE9UP4fmZWMCBr5t96jch",
       "status": "active",
-      "delegated_lamports": 93991577730,
+      "delegated_lamports": 94001257894,
       "activation_epoch": "1015",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 94.0404
+      "sol": 94.0505
+    },
+    {
+      "address": "6FUZFQSjtakAHTP4cm9keLpa5ML1H5RUvtzBbPBuDfoM",
+      "lamports": 2480040731,
+      "staker": "9ggSjgTeNnvSGQYmMQJ1TwjiRmUFGCFfdUG54Gg2QCe3",
+      "withdrawer": "9ggSjgTeNnvSGQYmMQJ1TwjiRmUFGCFfdUG54Gg2QCe3",
+      "voter": "he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk",
+      "status": "active",
+      "delegated_lamports": 2184079938,
+      "activation_epoch": "951",
+      "deactivation_epoch": "18446744073709551615",
+      "found_via": "withdraw_authority",
+      "sol": 2.48
     },
     {
       "address": "CV1d7H9NfbySrY3A1RFt4BNUmvsQ32Q2CjLtaskkPK3A",
-      "lamports": 1319089012,
+      "lamports": 1319229804,
       "staker": "BPA6SSHNWAVgr4RNxEUQUmMyejS71Jvkv1nF3Lpi8Lqj",
       "withdrawer": "BPA6SSHNWAVgr4RNxEUQUmMyejS71Jvkv1nF3Lpi8Lqj",
       "voter": "ANCVpxEySGWWLqqkVKw2xWYDE9UP4fmZWMCBr5t96jch",
       "status": "active",
-      "delegated_lamports": 1316162818,
+      "delegated_lamports": 1316298368,
       "activation_epoch": "1015",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 1.3191
+      "sol": 1.3192
     },
     {
       "address": "BEN7c5bX7XiMuwiXWtLPuGfQaFyu7cSRWw6bG1RwipBA",
-      "lamports": 1054962617,
+      "lamports": 1055109578,
       "staker": "Nw5Trj8i5jKzuJufc9iNp5azTYtk8pnAc2yhsm6BqRv",
       "withdrawer": "Nw5Trj8i5jKzuJufc9iNp5azTYtk8pnAc2yhsm6BqRv",
       "voter": "J5C5REtd4q6zCpMQYsZ3t9tijQkZbkqhCiZNjRJBbu75",
       "status": "active",
-      "delegated_lamports": 1053296377,
+      "delegated_lamports": 1053443338,
       "activation_epoch": "1068",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 1.055
+      "sol": 1.0551
     },
     {
       "address": "4icrQvfpmkwpMxcoToiFV7A7CczWEFLyPCWjwcH9tP5E",
-      "lamports": 1025809132,
+      "lamports": 1025935119,
       "staker": "9mZ5H4VEX858rmB6hNVGWvsxRSWsXgKNfLLzMDFnzZto",
       "withdrawer": "9mZ5H4VEX858rmB6hNVGWvsxRSWsXgKNfLLzMDFnzZto",
       "voter": "hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT",
       "status": "active",
-      "delegated_lamports": 1023233218,
+      "delegated_lamports": 1023349471,
       "activation_epoch": "1012",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 1.0258
+      "sol": 1.0259
     },
     {
       "address": "77uzAAFWrE1GPwqHsRg9MQsKNdD5QLxHSbdTrbAeiZmD",
-      "lamports": 1019012985,
+      "lamports": 1019138218,
       "staker": "DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio",
       "withdrawer": "DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio",
       "voter": "hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT",
       "status": "active",
-      "delegated_lamports": 1017105023,
+      "delegated_lamports": 1017220580,
       "activation_epoch": "1042",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 1.019
+      "sol": 1.0191
     },
     {
       "address": "4yf8yvrd2DWbvcrbqvUHua7GfGQNoP2dbtqfCBkrzzzd",

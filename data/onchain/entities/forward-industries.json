@@ -1,22 +1,22 @@
 {
   "entity_id": "forward-industries",
   "name": "Forward Industries",
-  "slot": 477326644,
-  "fetched_at": "2026-12-04T09:39:50.587Z",
+  "slot": 477647208,
+  "fetched_at": "2026-12-05T04:45:38.982Z",
   "address_kinds": {
-    "wallet": 5,
+    "wallet": 6,
     "stake_account": 1
   },
   "totals": {
-    "wallet_sol": 17760.1639,
-    "stake_sol": 52986.0698,
-    "lst_sol": 3739460.9251,
+    "wallet_sol": 17766.6979,
+    "stake_sol": 2911535.0813,
+    "lst_sol": 825504.8816,
     "lst_unvalued": [],
-    "total_sol": 3810207.1587,
+    "total_sol": 3754806.6608,
     "active_stake_sol": 0,
     "staked_share": 0,
-    "stake_accounts": 2,
-    "stake_accounts_via_authority": 1
+    "stake_accounts": 3,
+    "stake_accounts_via_authority": 2
   },
   "comparison": null,
   "validators": [],
@@ -25,7 +25,7 @@
       "address": "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
-      "lamports": 17759644110090,
+      "lamports": 17759644088367,
       "sol": 17759.6441
     },
     {
@@ -39,8 +39,8 @@
       "address": "Gft3xmznZdiMeSDz9m6MpBZCs4Gghk6Vj5pm4HgcsuKb",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
-      "lamports": 38304059,
-      "sol": 0.0383
+      "lamports": 86769463,
+      "sol": 0.0868
     },
     {
       "address": "FsBPVNNP9is66hr5SqxUQ7avuQp3qnJhUF7Q1Q74vpcW",
@@ -62,21 +62,41 @@
       "owner_program": "Stake11111111111111111111111111111111111111",
       "lamports": 50000000,
       "sol": 0.05
+    },
+    {
+      "address": "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb",
+      "kind": "wallet",
+      "owner_program": "11111111111111111111111111111111",
+      "lamports": 6485649461,
+      "sol": 6.4856
     }
   ],
   "stake_accounts": [
     {
-      "address": "8vxjr5ru9JrxWwvZ6BcVx3grMfFerCuKHeHRJwC6pHqR",
-      "lamports": 52986019794273,
+      "address": "FuukN5jwbU9nuZwoQMFpKppkP5DYP8XPy5VRQLpjV4Q7",
+      "lamports": 2250392097894626,
+      "staker": "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb",
+      "withdrawer": "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb",
+      "voter": "3JD3jMmnR6g88qff2WZ3cMHJRjJMUk9yVZtmYTYeFrXf",
+      "status": "deactivated",
+      "delegated_lamports": 0,
+      "activation_epoch": "878",
+      "deactivation_epoch": "1105",
+      "found_via": "withdraw_authority",
+      "sol": 2250392.0979
+    },
+    {
+      "address": "BhYjEUNyuisjEZsuku687z2E8uTgnA5P1VyYQQbvpuXH",
+      "lamports": 661142933390409,
       "staker": "Gft3xmznZdiMeSDz9m6MpBZCs4Gghk6Vj5pm4HgcsuKb",
       "withdrawer": "Gft3xmznZdiMeSDz9m6MpBZCs4Gghk6Vj5pm4HgcsuKb",
       "voter": "3JD3jMmnR6g88qff2WZ3cMHJRjJMUk9yVZtmYTYeFrXf",
       "status": "deactivated",
       "delegated_lamports": 0,
       "activation_epoch": "878",
-      "deactivation_epoch": "1104",
+      "deactivation_epoch": "1105",
       "found_via": "withdraw_authority",
-      "sol": 52986.0198
+      "sol": 661142.9334
     },
     {
       "address": "CepFkdRh8oH7DJ3bcLSGMvprq9KhqScPESJxQkQYdFYn",
@@ -98,9 +118,9 @@
       "owner": "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1",
       "mint": "cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm",
       "symbol": "fwdSOL",
-      "amount": 2644013.234965626,
-      "sol_per_token": 1.060781,
-      "sol": 2804719.3834
+      "amount": 520759.234965626,
+      "sol_per_token": 1.06094,
+      "sol": 552494.215
     },
     {
       "token_account": "Aqx5ewaJdZFj1CrhbxCkMSN1jKmnLHGwWFG5jdJDJjK5",
@@ -108,8 +128,8 @@
       "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "symbol": "JitoSOL",
       "amount": 21629.125516743,
-      "sol_per_token": 1.31493,
-      "sol": 28440.7914
+      "sol_per_token": 1.311591,
+      "sol": 28368.5613
     },
     {
       "token_account": "EWmaMf748v2n9PK623ZqGhNzvoY7CeAdhX3BCaJ3uLyq",
@@ -117,7 +137,7 @@
       "mint": "cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm",
       "symbol": "fwdSOL",
       "amount": 0.08004063,
-      "sol_per_token": 1.060781,
+      "sol_per_token": 1.06094,
       "sol": 0.0849
     },
     {
@@ -125,9 +145,9 @@
       "owner": "Gft3xmznZdiMeSDz9m6MpBZCs4Gghk6Vj5pm4HgcsuKb",
       "mint": "cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm",
       "symbol": "fwdSOL",
-      "amount": 623791.017816665,
-      "sol_per_token": 1.060781,
-      "sol": 661705.7493
+      "amount": 0.000816665,
+      "sol_per_token": 1.06094,
+      "sol": 0.0009
     },
     {
       "token_account": "3ZyQCA9GJhCubhcy53qKN4mELz2LfqPZjAK833ExH9M5",
@@ -135,14 +155,32 @@
       "mint": "cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm",
       "symbol": "fwdSOL",
       "amount": 230580,
-      "sol_per_token": 1.060781,
-      "sol": 244594.9161
+      "sol_per_token": 1.06094,
+      "sol": 244631.5063
+    },
+    {
+      "token_account": "8apibqW7xs9WHtkkXhvBAMMTdnfJfwcHzXTGGAX4c2Gq",
+      "owner": "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb",
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "symbol": "JitoSOL",
+      "amount": 5.73568558,
+      "sol_per_token": 1.311591,
+      "sol": 7.5229
+    },
+    {
+      "token_account": "9mrMcrHozUKSFseRnSM8Wei2HcKAxkDc9SMQ68Nn1fn9",
+      "owner": "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb",
+      "mint": "cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm",
+      "symbol": "fwdSOL",
+      "amount": 2.818554764,
+      "sol_per_token": 1.06094,
+      "sol": 2.9903
     }
   ],
   "lst_valuation": {
     "attribution": "Data by CoinGecko API",
     "method": "LST USD price / SOL USD price, or SOL per token in the stake pool",
     "source": "/onchain/networks/solana/tokens/multi/J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn,mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So,bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1,5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm,jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v,7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj,he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A,Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ,7Q2afV64in6N6SeZsAAB81TJzwDoD6zpqmHkzi9Dcavn,cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm and /simple/price?ids=solana; fwdSOL from its stake pool on Solana",
-    "fetched_at": "2026-12-04T09:39:51.280Z"
+    "fetched_at": "2026-12-05T04:45:40.017Z"
   }
 }

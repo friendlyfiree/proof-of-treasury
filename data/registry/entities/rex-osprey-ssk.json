@@ -1,0 +1,27 @@
+{
+  "entity_id": "rex-osprey-ssk",
+  "name": "REX-Osprey SOL + Staking ETF",
+  "kind": "etf",
+  "ticker": "SSK",
+  "coingecko_entity_id": null,
+  "disclosure": {
+    "source": "issuer",
+    "url": "https://www.rexshares.com/ssk/"
+  },
+  "wallets": [
+    {
+      "address": "Bn2VYv4oKxkdc586de3tBuQK7Yd1uSaAmTH7sntHXS3y",
+      "role": "stake_authority",
+      "custodian": "Anchorage Digital",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to REX-Osprey SOL + Staking ETF by the project analyst through their own on-chain research"
+        }
+      ],
+      "added": "2026-12-05"
+    }
+  ]
+}

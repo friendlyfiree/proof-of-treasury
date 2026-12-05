@@ -42,6 +42,33 @@
       "source_url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html",
       "recorded_on": "2026-12-03",
       "note": "Total units of crypto held by the fund, as shown on the issuer page"
+    },
+    "FSOL": {
+      "as_of": "2026-09-30",
+      "sol_held": 2058204,
+      "sol_per_share": null,
+      "shares_outstanding": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2063380/000119312526460394/fsol-20260930.htm",
+      "recorded_on": "2026-12-05",
+      "note": "Quantity of solana in the Schedule of Investments of the fund's 10-Q for the quarter ended 30 Sep 2026; the fund publishes no daily SOL count"
+    },
+    "VSOL": {
+      "as_of": "2026-12-03",
+      "sol_held": 185989,
+      "sol_per_share": null,
+      "shares_outstanding": null,
+      "source_url": "https://www.vaneck.com/us/en/investments/solana-etf-vsol/holdings/",
+      "recorded_on": "2026-12-05",
+      "note": "Quantity of Solana in the fund's holdings table on the issuer page"
+    },
+    "SSK": {
+      "as_of": "2026-12-03",
+      "sol_held": 490891,
+      "sol_per_share": null,
+      "shares_outstanding": null,
+      "source_url": "https://www.rexshares.com/ssk/",
+      "recorded_on": "2026-12-05",
+      "note": "SOL held directly, from the fund's holdings table on the issuer page. The fund also holds 2,941,500 units of CoinShares Physical Staked Solana (SLNC), another ETP whose SOL is not in the fund's own wallets, so they are left out"
     }
   }
 }

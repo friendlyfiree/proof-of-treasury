@@ -11,6 +11,7 @@ export const ISSUERS: { key: string; match: RegExp; site: string }[] = [
   { key: "coinshares", match: /coinshares/i, site: "https://coinshares.com" },
   { key: "dda", match: /\bDDA\b|iconic/i, site: "https://www.deutschedigitalassets.com" },
   { key: "digitalx", match: /digitalx/i, site: "https://www.digitalx.com" },
+  { key: "fidelity", match: /fidelity/i, site: "https://www.fidelity.com" },
   { key: "franklin", match: /franklin/i, site: "https://www.franklintempleton.com" },
   { key: "hashdex", match: /hashdex/i, site: "https://www.hashdex.com" },
   { key: "invesco", match: /invesco/i, site: "https://www.invesco.com" },
@@ -19,6 +20,8 @@ export const ISSUERS: { key: string; match: RegExp; site: string }[] = [
   { key: "morgan-stanley", match: /morgan stanley/i, site: "https://www.morganstanley.com" },
   { key: "nxtassets", match: /nxtassets/i, site: "https://nxtassets.com" },
   { key: "purpose", match: /purpose/i, site: "https://www.purposeinvest.com" },
+  { key: "rex-osprey", match: /rex-osprey/i, site: "https://www.rexshares.com" },
+  { key: "vaneck", match: /vaneck/i, site: "https://www.vaneck.com" },
   { key: "virtune", match: /virtune/i, site: "https://www.virtune.com" },
   { key: "xtrackers", match: /xtrackers/i, site: "https://www.dws.com" },
 ];
