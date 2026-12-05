@@ -28,7 +28,7 @@ export function Panel({
           <span className="flex h-8 items-center bg-accent px-2 text-[12px] font-semibold tracking-wider text-accent-foreground">{code}</span>
           <h2 className="truncate text-[12px] font-medium uppercase tracking-[0.14em] text-foreground">{title}</h2>
         </div>
-        {meta ? <div className="ml-auto hidden max-w-full truncate pl-3 text-[12px] uppercase tracking-wider text-muted-foreground sm:block">{meta}</div> : null}
+        {meta ? <div className="ml-auto max-w-full truncate py-1 pl-3 text-[12px] uppercase tracking-wider text-muted-foreground sm:py-0">{meta}</div> : null}
       </header>
       <div className={`min-w-0 flex-1 ${bodyClassName}`}>{children}</div>
     </section>
