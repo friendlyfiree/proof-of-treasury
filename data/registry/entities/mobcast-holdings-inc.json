@@ -1,0 +1,27 @@
+{
+  "entity_id": "mobcast-holdings-inc",
+  "name": "WIZE (formerly Mobcast Holdings)",
+  "kind": "treasury_company",
+  "ticker": "3664.T",
+  "coingecko_entity_id": "mobcast-holdings-inc",
+  "disclosure": {
+    "source": "coingecko",
+    "url": null
+  },
+  "wallets": [
+    {
+      "address": "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW",
+      "role": "stake_authority",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to WIZE (formerly Mobcast Holdings) by the project analyst through their own on-chain research"
+        }
+      ],
+      "added": "2026-12-05"
+    }
+  ]
+}
