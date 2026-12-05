@@ -15,7 +15,7 @@ Live site: https://proof-of-treasury.vercel.app. Built from 1 Dec 2026 for the C
 - **Nearly a third of priced treasury companies are worth less than their crypto.** 22 of the 74 companies with an mNAV on CoinGecko have an mNAV under 1.
 - **The newest figure wins.** Where a company's own release is newer than its CoinGecko entry, the site compares with the release: H100 reports 3,506.4 BTC after an acquisition, and 91.6% of it sits at its addresses. Custody chains that roll coins to a fresh address every month, such as CoinShares BITC's, are followed to where the coins are now.
 
-![Home: the total proven on-chain, the proof map and live transfers](docs/screenshots/home.png)
+![The headline total counts up and re-prices at CoinGecko prices, then Replay plays the latest real moves and flashes each holder on the map](docs/gifs/live-home.gif)
 
 ## See it move
 
@@ -23,25 +23,21 @@ Live site: https://proof-of-treasury.vercel.app. Built from 1 Dec 2026 for the C
 
 ![Typing verify bsol: the browser re-reads 139 stake accounts and prints a stamped slip](docs/gifs/verify-live.gif)
 
-| The total re-priced at CoinGecko prices, then Replay | The mNAV Lab: crash crypto by half |
+**WHY.** Type `why msol`. The fund page opens at the case behind its addresses: the first deposit, 13,537.5 SOL, is the $1M seed in the prospectus, and every later deposit is a whole creation basket, each with the transaction and the filing. Every holder with attributed addresses has a case like this, and the site re-tests it against each new disclosed figure.
+
+| WHY: the case behind the addresses | The mNAV Lab: crash crypto by half |
 | --- | --- |
-| ![The headline total counts up and re-prices, then Replay plays the latest real moves and flashes each holder on the map](docs/gifs/live-home.gif) | ![Crash, bull and now presets moving 219 treasury companies](docs/gifs/stress-test.gif) |
+| ![Typing why msol: the fund page opens at its case, the first deposit equals the prospectus seed](docs/gifs/why-these-addresses.gif) | ![Crash, bull and now presets moving 219 treasury companies](docs/gifs/stress-test.gif) |
 
 ## What it shows
 
 - **Live (F1).** The value proven on-chain, re-priced every minute at CoinGecko prices. The proof map: every holder as a tile sized by the value found at its addresses and filled up to the share of its disclosed holdings found there. Transfers on every chain as they happen, filtered by SOL, ETFs, treasuries or governments, with label, counterparty, share of holdings and value at that hour's CoinGecko price. A payment that repeats is named, such as Operation Olympia's monthly custodian fee. Replay plays the latest real moves again, oldest first, each with its own time, for when the chain is quiet. Then the proof leaderboard, treasury company risk, the latest filings and government wallets.
-- **Command line.** Type a ticker (`asol`) to open a holder, or `verify asol` to open its proof and re-read the chain.
+- **Command line.** Type a ticker (`asol`) to open a holder, `verify asol` to open its proof and re-read the chain, or `why asol` to see why its addresses are its own.
 - **ETFs (F2).** Every SOL ETF and ETP: reported, found, coverage and staked share; who controls the keys (withdraw authorities) and which validators the funds stake with. Funds that hold BTC, ETH and other coins are checked on their own chains.
 - **Treasuries (F3).** The mNAV Lab: 219 treasury companies holding 21 coins, from CoinGecko. Move any coin and see holdings value, profit or loss, mNAV, how far each coin can fall before a company is below cost or valued under its crypto, and a risk score from 0 to 100. Scenarios are shareable links and export to CSV. Then the 24 SOL treasury companies with average cost and latest filings, and government wallets.
 - **Staking (F4).** How concentrated the funds' stake is, validator by validator, with on-chain commission and custody keys.
-- **Holder pages.** Reported and found over time, every address and stake account with its evidence, validators and transactions. For companies, every purchase from its filings on the price chart, with the average purchase price.
+- **Holder pages.** Why these addresses: the analyst's case in one paragraph and the checks behind it, linked to the transactions and filings, then how the attribution held up against every disclosed figure since. Reported and found over time, every address and stake account with its evidence, validators and transactions. For companies, every purchase from its filings on the price chart, with the average purchase price.
 - **Proofs and VERIFY LIVE.** Every holder has a proof page. VERIFY LIVE has your browser re-read every attributed address on Solana, Bitcoin, Ethereum, BNB Chain, Avalanche, Arbitrum, Optimism, World Chain or Hyperliquid, then prints a slip with what it found next to what the proof said.
-
-| A fund, verified on Solana | VERIFY LIVE: re-read from the chain in your browser |
-| --- | --- |
-| ![21Shares ASOL holder page](docs/screenshots/fund.png) | ![BSOL proof re-checked live, with the printed slip](docs/screenshots/receipt.png) |
-
-![Treasuries: the mNAV Lab across 219 companies](docs/screenshots/treasuries.png)
 
 ## How it works
 
