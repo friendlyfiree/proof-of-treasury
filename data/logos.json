@@ -1,6 +1,6 @@
 {
   "note": "Company logos come from the website listed on each company's CoinGecko profile (Data by CoinGecko API); fund logos from the issuer's site; flags from flagcdn.com; validator logos from the icon or website each validator publishes in its on-chain validator info.",
-  "fetched_at": "2026-12-04T16:54:30.321Z",
+  "fetched_at": "2026-12-05T04:47:16.236Z",
   "logos": {
     "333d": {
       "file": "/logos/333d.png",
@@ -612,6 +612,11 @@
       "source": "issuer_site",
       "from": "https://www.digitalx.com"
     },
+    "issuer-fidelity": {
+      "file": "/logos/issuer-fidelity.png",
+      "source": "issuer_site",
+      "from": "https://www.fidelity.com"
+    },
     "issuer-franklin": {
       "file": "/logos/issuer-franklin.png",
       "source": "issuer_site",
@@ -661,6 +666,16 @@
       "file": "/logos/issuer-purpose.png",
       "source": "issuer_site",
       "from": "https://www.purposeinvest.com"
+    },
+    "issuer-rex-osprey": {
+      "file": "/logos/issuer-rex-osprey.png",
+      "source": "issuer_site",
+      "from": "https://www.rexshares.com"
+    },
+    "issuer-vaneck": {
+      "file": "/logos/issuer-vaneck.png",
+      "source": "issuer_site",
+      "from": "https://www.vaneck.com"
     },
     "issuer-virtune": {
       "file": "/logos/issuer-virtune.png",
@@ -1092,6 +1107,11 @@
       "source": "coingecko_website",
       "from": "https://www.usbc.xyz/"
     },
+    "validator-3vwstewNgWAwN2uyuJduoZVVhmiwvAbwCxrjeJG6bASy": {
+      "file": "/logos/validator-3vwstewNgWAwN2uyuJduoZVVhmiwvAbwCxrjeJG6bASy.png",
+      "source": "validator_info",
+      "from": "https://arweave.net/eVM4UhCyLj-8sIU3Rfx301GG0nC_uZCi6pOwCRQxdFw"
+    },
     "validator-4AUED4uj6nSTuANzaAUnGBPJQRmhpDYDwoWJNkoUUBBW": {
       "file": "/logos/validator-4AUED4uj6nSTuANzaAUnGBPJQRmhpDYDwoWJNkoUUBBW.png",
       "source": "validator_info",
@@ -1132,6 +1152,11 @@
       "source": "validator_info",
       "from": "https://bitwiseinvestments.com/bitwise-full-square.png"
     },
+    "validator-FdGcvmbpebUwYA3vSywnagsaC3Tq3pAVmcR6VoxVcdV9": {
+      "file": "/logos/validator-FdGcvmbpebUwYA3vSywnagsaC3Tq3pAVmcR6VoxVcdV9.png",
+      "source": "validator_info",
+      "from": "https://globalstake.io/wp-content/uploads/2023/12/GlobalStake_360x360.png"
+    },
     "validator-GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK": {
       "file": "/logos/validator-GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK.png",
       "source": "validator_info",
@@ -1151,6 +1176,11 @@
       "file": "/logos/validator-hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT.png",
       "source": "validator_info",
       "from": "https://www.solanacompany.co/"
+    },
+    "validator-oRAnGeU5h8h2UkvbfnE5cjXnnAa4rBoaxmS4kbFymSe": {
+      "file": "/logos/validator-oRAnGeU5h8h2UkvbfnE5cjXnnAa4rBoaxmS4kbFymSe.png",
+      "source": "validator_info",
+      "from": "https://img.orangefin.ventures/orangefin_full_black.png"
     },
     "value-creation": {
       "file": "/logos/value-creation.png",

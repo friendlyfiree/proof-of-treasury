@@ -1,7 +1,7 @@
 {
   "note": "On-chain SOL held by registry wallets and the stake accounts they control, compared with disclosed holdings. A gap means not yet verified on-chain, not a finding about the entity.",
-  "slot": 477326644,
-  "fetched_at": "2026-12-04T09:39:50.587Z",
+  "slot": 477647208,
+  "fetched_at": "2026-12-05T04:45:38.982Z",
   "shared_stake_accounts": [],
   "entities": [
     {
@@ -10,22 +10,22 @@
       "kind": "etf",
       "ticker": "ASOL",
       "wallet_sol": 0,
-      "stake_sol": 4472287.014,
+      "stake_sol": 4447635.3848,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 4472287.014,
-      "active_stake_sol": 4397777.2858,
-      "staked_share": 0.9833,
+      "total_sol": 4447635.3848,
+      "active_stake_sol": 4398402.8338,
+      "staked_share": 0.9889,
       "stake_accounts": 71,
       "stake_accounts_via_authority": 0,
       "address_kinds": {
         "stake_account": 71
       },
       "comparison": {
-        "disclosed_sol": 4468262.079828828,
-        "disclosed_as_of": "2026-12-03",
+        "disclosed_sol": 4444492.79607212,
+        "disclosed_as_of": "2026-12-04",
         "disclosed_source": "https://www.21shares.com/en-eu/product/asol",
-        "coverage": 1.0009
+        "coverage": 1.0007
       }
     },
     {
@@ -34,11 +34,11 @@
       "kind": "etf",
       "ticker": "TSOL",
       "wallet_sol": 27.9562,
-      "stake_sol": 49988.0397,
+      "stake_sol": 49994.5594,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 50015.996,
-      "active_stake_sol": 49912.2432,
+      "total_sol": 50022.5156,
+      "active_stake_sol": 49918.713,
       "staked_share": 0.9979,
       "stake_accounts": 19,
       "stake_accounts_via_authority": 1,
@@ -47,8 +47,8 @@
         "wallet": 16
       },
       "comparison": {
-        "disclosed_sol": 49951.248,
-        "disclosed_as_of": "2026-12-03",
+        "disclosed_sol": 49957.3524,
+        "disclosed_as_of": "2026-12-04",
         "disclosed_source": "https://www.21shares.com/en-us/products-us/tsol",
         "coverage": 1.0013
       }
@@ -58,15 +58,15 @@
       "name": "3iQ Solana Staking ETF",
       "kind": "etf",
       "ticker": "SOLQ",
-      "wallet_sol": 4322.7948,
-      "stake_sol": 981820.8104,
+      "wallet_sol": 499.1208,
+      "stake_sol": 993904.9512,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 986143.6052,
-      "active_stake_sol": 981717.4728,
-      "staked_share": 0.9955,
-      "stake_accounts": 46,
-      "stake_accounts_via_authority": 4,
+      "total_sol": 994404.072,
+      "active_stake_sol": 993799.9596,
+      "staked_share": 0.9994,
+      "stake_accounts": 47,
+      "stake_accounts_via_authority": 5,
       "address_kinds": {
         "stake_account": 42,
         "wallet": 2
@@ -75,7 +75,7 @@
         "disclosed_sol": 983956.7999999999,
         "disclosed_as_of": "2026-11-30",
         "disclosed_source": "https://www.3iq.io/our-funds/3iq-solana-staking-etf",
-        "coverage": 1.0022
+        "coverage": 1.0106
       }
     },
     {
@@ -83,12 +83,12 @@
       "name": "Bitwise Solana Staking ETP (Europe, DE000A4A59D2)",
       "kind": "etf",
       "ticker": "BSOL",
-      "wallet_sol": 2901.4888,
-      "stake_sol": 91722.0873,
+      "wallet_sol": 2902.1995,
+      "stake_sol": 91733.6922,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 94623.5761,
-      "active_stake_sol": 91586.7148,
+      "total_sol": 94635.8916,
+      "active_stake_sol": 91598.0408,
       "staked_share": 0.9679,
       "stake_accounts": 20,
       "stake_accounts_via_authority": 0,
@@ -101,7 +101,7 @@
         "disclosed_sol": 89409.82,
         "disclosed_as_of": "2026-12-04",
         "disclosed_source": "https://bitwiseinvestments.eu/products/bitwise-solana-staking-etp/",
-        "coverage": 1.0583
+        "coverage": 1.0585
       }
     },
     {
@@ -110,11 +110,11 @@
       "kind": "etf",
       "ticker": "BSOL",
       "wallet_sol": 0,
-      "stake_sol": 10024044.4111,
+      "stake_sol": 10025472.3906,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 10024044.4111,
-      "active_stake_sol": 10024013.4539,
+      "total_sol": 10025472.3906,
+      "active_stake_sol": 10025471.3834,
       "staked_share": 1,
       "stake_accounts": 139,
       "stake_accounts_via_authority": 0,
@@ -122,10 +122,10 @@
         "stake_account": 139
       },
       "comparison": {
-        "disclosed_sol": 10021801.1,
-        "disclosed_as_of": "2026-12-03",
+        "disclosed_sol": 10024384.35,
+        "disclosed_as_of": "2026-12-04",
         "disclosed_source": "https://www.bitwiseetfs.com/single-asset/bsol",
-        "coverage": 1.0002
+        "coverage": 1.0001
       }
     },
     {
@@ -154,21 +154,45 @@
       }
     },
     {
+      "entity_id": "fidelity-fsol",
+      "name": "Fidelity Solana Fund",
+      "kind": "etf",
+      "ticker": "FSOL",
+      "wallet_sol": 39.2757,
+      "stake_sol": 1903386.6309,
+      "lst_sol": 0,
+      "lst_unvalued": [],
+      "total_sol": 1903425.9065,
+      "active_stake_sol": 1902134.3953,
+      "staked_share": 0.9993,
+      "stake_accounts": 108,
+      "stake_accounts_via_authority": 108,
+      "address_kinds": {
+        "wallet": 11
+      },
+      "comparison": {
+        "disclosed_sol": 2058204,
+        "disclosed_as_of": "2026-09-30",
+        "disclosed_source": "https://www.sec.gov/Archives/edgar/data/2063380/000119312526460394/fsol-20260930.htm",
+        "coverage": 0.9248
+      }
+    },
+    {
       "entity_id": "forward-industries",
       "name": "Forward Industries",
       "kind": "treasury_company",
       "ticker": "FWDI",
-      "wallet_sol": 17760.1639,
-      "stake_sol": 52986.0698,
-      "lst_sol": 3739460.9251,
+      "wallet_sol": 17766.6979,
+      "stake_sol": 2911535.0813,
+      "lst_sol": 825504.8816,
       "lst_unvalued": [],
-      "total_sol": 3810207.1587,
+      "total_sol": 3754806.6608,
       "active_stake_sol": 0,
       "staked_share": 0,
-      "stake_accounts": 2,
-      "stake_accounts_via_authority": 1,
+      "stake_accounts": 3,
+      "stake_accounts_via_authority": 2,
       "address_kinds": {
-        "wallet": 5,
+        "wallet": 6,
         "stake_account": 1
       },
       "comparison": null
@@ -179,11 +203,11 @@
       "kind": "etf",
       "ticker": "SOEZ",
       "wallet_sol": 1.3691,
-      "stake_sol": 138259.4087,
+      "stake_sol": 138280.0073,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 138260.7778,
-      "active_stake_sol": 138236.1186,
+      "total_sol": 138281.3764,
+      "active_stake_sol": 138256.6242,
       "staked_share": 0.9998,
       "stake_accounts": 14,
       "stake_accounts_via_authority": 0,
@@ -196,7 +220,7 @@
         "disclosed_sol": 138282.99,
         "disclosed_as_of": "2026-12-02",
         "disclosed_source": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/",
-        "coverage": 0.9998
+        "coverage": 1
       }
     },
     {
@@ -205,11 +229,11 @@
       "kind": "etf",
       "ticker": "GSOL",
       "wallet_sol": 0.4998,
-      "stake_sol": 1306111.7044,
+      "stake_sol": 1306287.4024,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 1306112.2042,
-      "active_stake_sol": 1305622.3935,
+      "total_sol": 1306287.9022,
+      "active_stake_sol": 1305796.6395,
       "staked_share": 0.9996,
       "stake_accounts": 145,
       "stake_accounts_via_authority": 0,
@@ -221,7 +245,7 @@
         "disclosed_sol": 1314450.0764,
         "disclosed_as_of": "2026-12-02",
         "disclosed_source": "https://etfs.grayscale.com/gsol",
-        "coverage": 0.9937
+        "coverage": 0.9938
       }
     },
     {
@@ -230,12 +254,12 @@
       "kind": "etf",
       "ticker": "NCIQ",
       "wallet_sol": 0,
-      "stake_sol": 47826.3305,
+      "stake_sol": 47831.6935,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 47826.3305,
-      "active_stake_sol": 40855.3916,
-      "staked_share": 0.8542,
+      "total_sol": 47831.6935,
+      "active_stake_sol": 40860.7019,
+      "staked_share": 0.8543,
       "stake_accounts": 9,
       "stake_accounts_via_authority": 0,
       "address_kinds": {
@@ -245,7 +269,7 @@
         "disclosed_sol": 142832.23,
         "disclosed_as_of": "2026-12-02",
         "disclosed_source": "https://www.hashdex-etfs.com/nciq",
-        "coverage": 0.3348
+        "coverage": 0.3349
       }
     },
     {
@@ -254,11 +278,11 @@
       "kind": "etf",
       "ticker": "QSOL",
       "wallet_sol": 1.1452,
-      "stake_sol": 42759.3454,
+      "stake_sol": 42762.1146,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 42760.4906,
-      "active_stake_sol": 21537.9434,
+      "total_sol": 42763.2598,
+      "active_stake_sol": 21540.677,
       "staked_share": 0.5037,
       "stake_accounts": 21,
       "stake_accounts_via_authority": 0,
@@ -270,8 +294,27 @@
         "disclosed_sol": 42750.21,
         "disclosed_as_of": "2026-12-02",
         "disclosed_source": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html",
-        "coverage": 1.0002
+        "coverage": 1.0003
       }
+    },
+    {
+      "entity_id": "mobcast-holdings-inc",
+      "name": "WIZE (formerly Mobcast Holdings)",
+      "kind": "treasury_company",
+      "ticker": "3664.T",
+      "wallet_sol": 23.2085,
+      "stake_sol": 72171.6583,
+      "lst_sol": 0,
+      "lst_unvalued": [],
+      "total_sol": 72194.8667,
+      "active_stake_sol": 72161.5947,
+      "staked_share": 0.9995,
+      "stake_accounts": 3,
+      "stake_accounts_via_authority": 3,
+      "address_kinds": {
+        "wallet": 1
+      },
+      "comparison": null
     },
     {
       "entity_id": "morgan-stanley-msol",
@@ -279,12 +322,12 @@
       "kind": "etf",
       "ticker": "MSOL",
       "wallet_sol": 1.5947,
-      "stake_sol": 447673.1969,
+      "stake_sol": 446666.9763,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 447674.7916,
-      "active_stake_sol": 446424.1115,
-      "staked_share": 0.9972,
+      "total_sol": 446668.571,
+      "active_stake_sol": 446485.8709,
+      "staked_share": 0.9996,
       "stake_accounts": 9,
       "stake_accounts_via_authority": 0,
       "address_kinds": {
@@ -295,7 +338,7 @@
         "disclosed_sol": 447021.07177436,
         "disclosed_as_of": "2026-12-02",
         "disclosed_source": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html",
-        "coverage": 1.0015
+        "coverage": 0.9992
       }
     },
     {
@@ -303,13 +346,13 @@
       "name": "Purpose Solana ETF",
       "kind": "etf",
       "ticker": "SOLL",
-      "wallet_sol": 7260.0103,
-      "stake_sol": 265021.7869,
+      "wallet_sol": 8239.4603,
+      "stake_sol": 265051.8723,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 272281.7971,
-      "active_stake_sol": 225751.7528,
-      "staked_share": 0.8291,
+      "total_sol": 273291.3326,
+      "active_stake_sol": 225780.8996,
+      "staked_share": 0.8262,
       "stake_accounts": 9,
       "stake_accounts_via_authority": 0,
       "address_kinds": {
@@ -320,7 +363,31 @@
         "disclosed_sol": 272049.410694,
         "disclosed_as_of": "2026-12-02",
         "disclosed_source": "https://www.purposeinvest.com/funds/purpose-solana-etf",
-        "coverage": 1.0009
+        "coverage": 1.0046
+      }
+    },
+    {
+      "entity_id": "rex-osprey-ssk",
+      "name": "REX-Osprey SOL + Staking ETF",
+      "kind": "etf",
+      "ticker": "SSK",
+      "wallet_sol": 0.1024,
+      "stake_sol": 168237.9984,
+      "lst_sol": 0,
+      "lst_unvalued": [],
+      "total_sol": 168238.1009,
+      "active_stake_sol": 168229.4551,
+      "staked_share": 0.9999,
+      "stake_accounts": 3,
+      "stake_accounts_via_authority": 3,
+      "address_kinds": {
+        "wallet": 1
+      },
+      "comparison": {
+        "disclosed_sol": 490891,
+        "disclosed_as_of": "2026-12-03",
+        "disclosed_source": "https://www.rexshares.com/ssk/",
+        "coverage": 0.3427
       }
     },
     {
@@ -349,15 +416,15 @@
       "name": "Solana Company",
       "kind": "treasury_company",
       "ticker": "HSDT",
-      "wallet_sol": 424.5137,
-      "stake_sol": 1379323.3647,
+      "wallet_sol": 358.5373,
+      "stake_sol": 1379417.5456,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 1379747.8784,
-      "active_stake_sol": 1379259.3362,
-      "staked_share": 0.9996,
-      "stake_accounts": 26,
-      "stake_accounts_via_authority": 26,
+      "total_sol": 1379776.0829,
+      "active_stake_sol": 1244407.1092,
+      "staked_share": 0.9019,
+      "stake_accounts": 29,
+      "stake_accounts_via_authority": 29,
       "address_kinds": {
         "wallet": 11,
         "not_found": 1
@@ -365,19 +432,43 @@
       "comparison": null
     },
     {
+      "entity_id": "vaneck-vsol",
+      "name": "VanEck Solana ETF",
+      "kind": "etf",
+      "ticker": "VSOL",
+      "wallet_sol": 33736.6732,
+      "stake_sol": 152306.0065,
+      "lst_sol": 0,
+      "lst_unvalued": [],
+      "total_sol": 186042.6797,
+      "active_stake_sol": 152083.3169,
+      "staked_share": 0.8175,
+      "stake_accounts": 816,
+      "stake_accounts_via_authority": 816,
+      "address_kinds": {
+        "wallet": 1
+      },
+      "comparison": {
+        "disclosed_sol": 185989,
+        "disclosed_as_of": "2026-12-03",
+        "disclosed_source": "https://www.vaneck.com/us/en/investments/solana-etf-vsol/holdings/",
+        "coverage": 1.0003
+      }
+    },
+    {
       "entity_id": "virtune",
       "name": "Virtune (all ETPs)",
       "kind": "etf",
       "ticker": null,
       "wallet_sol": 5.3255,
-      "stake_sol": 302543.0584,
+      "stake_sol": 302577.6584,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 302548.3839,
-      "active_stake_sol": 259756.196,
+      "total_sol": 302582.9839,
+      "active_stake_sol": 259790.5298,
       "staked_share": 0.8586,
-      "stake_accounts": 98,
-      "stake_accounts_via_authority": 1,
+      "stake_accounts": 97,
+      "stake_accounts_via_authority": 0,
       "address_kinds": {
         "stake_account": 97,
         "wallet": 98
@@ -386,7 +477,7 @@
         "disclosed_sol": 302450.98016,
         "disclosed_as_of": "2026-12-03",
         "disclosed_source": "https://www.virtune.com/en/product/solana",
-        "coverage": 1.0003
+        "coverage": 1.0004
       }
     }
   ]
