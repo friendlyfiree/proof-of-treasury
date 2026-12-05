@@ -16,12 +16,9 @@ const TONE = {
   government: { box: "border-dashed border-muted-foreground/45 bg-muted/40", text: "text-foreground", fill: "", swatch: "", label: "Government custody" },
 } satisfies Record<string, Tone>;
 
-function tone(t: ProofTile): Tone {
-  if (t.kind === "government") return TONE.government;
-  if (t.coverage === null) return TONE.none;
-  if (t.coverage > 1.1) return TONE.above;
-  return t.coverage >= 0.98 ? TONE.verified : TONE.partial;
-}
+const toneKey = (t: ProofTile): keyof typeof TONE =>
+  t.kind === "government" ? "government" : t.coverage === null ? "none" : t.coverage > 1.1 ? "above" : t.coverage >= 0.98 ? "verified" : "partial";
+const tone = (t: ProofTile): Tone => TONE[toneKey(t)];
 
 /** How much text fits: 3 name and value, 2 value, 1 ticker, 0 color only. k scales the thresholds for the narrow phone map. */
 const fit = (t: { w: number; h: number }, k = 1) => (t.w >= 15 * k && t.h >= 19 * k ? 3 : t.w >= 8 * k && t.h >= 11 * k ? 2 : t.w >= 4.5 * k && t.h >= 6 * k ? 1 : 0);
@@ -33,7 +30,8 @@ const box = (t: { x: number; y: number; w: number; h: number }, i: number) =>
   ({ left: `${t.x}%`, top: `${t.y}%`, width: `${t.w}%`, height: `${t.h}%`, "--i": i }) as CSSProperties;
 
 /** Every holder we read on-chain, sized by the value at its attributed addresses and colored by how much of its disclosed figure that covers. */
-export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time: number; type: "IN" | "OUT" }[] }) {
+export function ProofMap({ map, recent, solana = false, pulse = true }: { map: Map; recent: { id: string; time: number; type: "IN" | "OUT" }[]; solana?: boolean; pulse?: boolean }) {
+  const shown = new Set(map.tiles.map(toneKey));
   return (
     <figure className="m-0">
       <div className="relative aspect-[3/2] w-full" role="list" aria-label="Holdings proven on-chain, by holder">
@@ -85,7 +83,7 @@ export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time
         ) : null}
       </div>
       <figcaption className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] tracking-wider text-muted-foreground uppercase">
-        {(["verified", "partial", "above", "none", "government"] as const).map((k) => (
+        {(["verified", "partial", "above", "none", "government"] as const).filter((k) => shown.has(k)).map((k) => (
           <span key={k} className="flex items-center gap-1.5">
             <span className={`size-2.5 border ${TONE[k].box} ${TONE[k].swatch}`} aria-hidden="true" />
             {TONE[k].label}
@@ -96,10 +94,10 @@ export function ProofMap({ map, recent }: { map: Map; recent: { id: string; time
           Moved coins in the last 24 h
         </span>
         <span className="w-full font-sans text-[12px] tracking-normal text-dim normal-case">
-          Each tile is a holder, sized by the value found at the addresses we attributed to it, on every chain we read, and filled up to the share of its disclosed holdings found there. Prices: <CgCredit />.
+          Each tile is a holder, sized by the value found at the addresses we attributed to it, {solana ? "in SOL on Solana" : "on every chain we read"}, and filled up to the share of its disclosed holdings found there. Prices: <CgCredit />.
         </span>
       </figcaption>
-      <ProofPulse recent={recent} />
+      {pulse ? <ProofPulse recent={recent} /> : null}
     </figure>
   );
 }

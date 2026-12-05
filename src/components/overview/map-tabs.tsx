@@ -1,0 +1,36 @@
+"use client";
+import { type ReactNode, useState } from "react";
+
+/** Switches the hero map between scopes; every panel is rendered on the server, only one is shown. */
+export function MapTabs({ tabs }: { tabs: { key: string; label: string; summary: ReactNode; body: ReactNode }[] }) {
+  const [on, setOn] = useState(tabs[0]?.key);
+  const cur = tabs.find((t) => t.key === on) ?? tabs[0];
+  return (
+    <div>
+      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div role="tablist" aria-label="Holders shown on the map" className="flex gap-1">
+          {tabs.map((t) => (
+            <button
+              key={t.key}
+              type="button"
+              role="tab"
+              id={`map-tab-${t.key}`}
+              aria-selected={t.key === cur?.key}
+              aria-controls={`map-panel-${t.key}`}
+              onClick={() => setOn(t.key)}
+              className={`border px-2.5 py-1 text-[12px] tracking-wider uppercase transition-colors ${t.key === cur?.key ? "border-accent bg-accent-soft text-accent" : "border-border text-muted-foreground hover:text-foreground"}`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <p className="font-sans text-[14px] text-muted-foreground">{cur?.summary}</p>
+      </div>
+      {tabs.map((t) => (
+        <div key={t.key} role="tabpanel" id={`map-panel-${t.key}`} aria-labelledby={`map-tab-${t.key}`} hidden={t.key !== cur?.key}>
+          {t.body}
+        </div>
+      ))}
+    </div>
+  );
+}

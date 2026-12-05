@@ -75,8 +75,9 @@ function squarify(values: number[], box: Rect): Rect[] {
 /**
  * Every holder whose addresses we read, on every chain, sized by the USD value found there.
  * Holders under `minShare` of the total are folded into one "smaller holders" tile.
+ * With `solanaOnly`, only the SOL funds and companies, valued by the SOL at their Solana addresses.
  */
-export function proofMap(aspect = 1.5, minShare = 0.004): ProofMap {
+export function proofMap(aspect = 1.5, minShare = 0.004, solanaOnly = false): ProofMap {
   const prices = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
   const price = (coin: string) => (coin === "solana" ? (solPrice()?.usd ?? prices.solana?.usd ?? null) : (prices[coin]?.usd ?? null));
   type Acc = { id: string; label: string; name: string; kind: HolderKind; coins: Set<string>; usd: number; found: number; disclosed: number; href: string; logo: string | null };
@@ -99,7 +100,7 @@ export function proofMap(aspect = 1.5, minShare = 0.004): ProofMap {
     count("solana", r.onchain_sol, sol);
     add(r.registry_id, () => ({ id: r.registry_id!, label: r.ticker ?? shortName(r.name, kind), name: r.name, kind, href: `/entity/${r.id}`, logo: rowLogo(r) }), "solana", r.onchain_sol * sol, r.disclosed ? r.disclosed.sol * sol : null);
   }
-  for (const r of chainRows().rows) {
+  for (const r of solanaOnly ? [] : chainRows().rows) {
     const p = price(r.coin);
     if (!p) continue;
     count(r.coin, r.onchain, p);
