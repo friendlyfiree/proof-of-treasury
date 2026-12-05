@@ -6,8 +6,8 @@
 //   NaN / undefined / null / Infinity or an em dash in the text, horizontal overflow,
 //   visible text under 12 px, images without alt, links and buttons without a name,
 //   focus that cannot be seen, and a figure that reads differently on two pages (data-num).
-// With --lighthouse it also runs Lighthouse on the main pages: performance 90+ (a page under it runs twice more and is judged
-// on the median of three, as one run is noisy) and accessibility 95+.
+// With --lighthouse it also runs Lighthouse on the main pages: performance 90+ (a page under it runs four more times and is judged
+// on the median of five, as runs on a shared CI runner are noisy) and accessibility 95+.
 
 import { spawn, spawnSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
@@ -184,11 +184,12 @@ if (process.argv.includes("--lighthouse")) {
     };
   };
   for (const path of LIGHTHOUSE) {
-    // one run is noisy: a page under the bar runs twice more and is judged on the median of three
+    // one run is noisy (total blocking time on a shared runner swings from 150 to 760 ms for the same page):
+    // a page under the bar runs four more times and is judged on the median of five, as Lighthouse itself advises
     const runs = [audit(path)];
     console.log(`lighthouse ${path}: performance ${runs[0].perf}, accessibility ${runs[0].a11y} (${runs[0].line})`);
     if (runs[0].perf < 90) {
-      for (let i = 0; i < 2; i++) {
+      for (let i = 0; i < 4; i++) {
         runs.push(audit(path));
         console.log(`  again: performance ${runs.at(-1).perf} (${runs.at(-1).line})`);
       }
