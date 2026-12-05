@@ -74,7 +74,7 @@ export default function Overview() {
               <span className="block text-[clamp(32px,11.5cqw,64px)] leading-none font-medium tracking-tight tabular-nums">
                 <LiveTotal amounts={map.amounts} prices={map.prices} />
               </span>
-              <span className="mt-3 block font-sans text-[22px] leading-snug font-normal sm:text-[28px]">in crypto, proven on-chain.</span>
+              <span className="mt-3 block font-sans text-[22px] leading-snug font-normal sm:text-[28px]">in crypto, traced on-chain.</span>
             </h1>
             <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground">
               Held by {map.holders} funds, companies and governments at {(feed?.addresses ?? stats.wallets).toLocaleString("en-US")} addresses we traced. Read on every chain
@@ -93,7 +93,7 @@ export default function Overview() {
                 label: "Solana",
                 summary: (
                   <>
-                    <span className="text-foreground tabular-nums">{f.sol(solMap.amounts.solana ?? 0)} SOL</span> ({f.usd(solMap.usd)}) proven on Solana, held by {solFunds} ETFs and {solCompanies} companies
+                    <span className="text-foreground tabular-nums">{f.sol(solMap.amounts.solana ?? 0)} SOL</span> ({f.usd(solMap.usd)}) found on Solana, held by {solFunds} ETFs and {solCompanies} companies
                   </>
                 ),
                 body: <ProofMap map={solMap} recent={recent} solana fill />,

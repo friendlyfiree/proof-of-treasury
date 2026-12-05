@@ -6,18 +6,20 @@ import { ProofPulse } from "@/components/overview/proof-pulse";
 import * as f from "@/lib/format";
 import { coinLabel } from "@/lib/mnav";
 import type { ProofMap as Map, ProofTile } from "@/lib/proof-map";
+import type { Status } from "@/lib/status";
 
 type Tone = { box: string; text: string; fill: string; swatch: string; label: string };
 const TONE = {
-  verified: { box: "border-verified/50", text: "text-verified", fill: "verified", swatch: "bg-verified/30", label: "Verified, 98%+ of the disclosed figure" },
-  partial: { box: "border-partial/50", text: "text-partial", fill: "partial", swatch: "bg-partial/30", label: "Partly verified" },
-  above: { box: "border-link/50", text: "text-link", fill: "link", swatch: "bg-link/30", label: "More on-chain than disclosed" },
+  verified: { box: "border-verified/50", text: "text-verified", fill: "verified", swatch: "bg-verified/30", label: "Matches disclosure, 98% to 102%" },
+  partial: { box: "border-partial/50", text: "text-partial", fill: "partial", swatch: "bg-partial/30", label: "Partly found" },
+  above: { box: "border-link/50", text: "text-link", fill: "link", swatch: "bg-link/30", label: "Above disclosure" },
+  old: { box: "border-muted-foreground/50", text: "text-foreground", fill: "old", swatch: "bg-muted-foreground/30", label: "Old disclosure, over 92 days" },
   none: { box: "border-border-strong bg-none-bg", text: "text-foreground", fill: "", swatch: "", label: "No disclosed figure yet" },
   government: { box: "border-dashed border-muted-foreground/45 bg-muted/40", text: "text-foreground", fill: "", swatch: "", label: "Government custody" },
 } satisfies Record<string, Tone>;
 
-const toneKey = (t: ProofTile): keyof typeof TONE =>
-  t.kind === "government" ? "government" : t.coverage === null ? "none" : t.coverage > 1.1 ? "above" : t.coverage >= 0.98 ? "verified" : "partial";
+const KEY: Record<Status, keyof typeof TONE> = { matches: "verified", above: "above", partial: "partial", not_found: "partial", stale: "old", no_figure: "none" };
+const toneKey = (t: ProofTile): keyof typeof TONE => (t.kind === "government" ? "government" : KEY[t.status]);
 const tone = (t: ProofTile): Tone => TONE[toneKey(t)];
 
 /** How much text fits: 3 name and value, 2 value, 1 ticker, 0 color only. k scales the thresholds for the narrow phone map. */
@@ -35,7 +37,7 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
   const shown = new Set(map.tiles.map(toneKey));
   return (
     <figure className={`m-0 ${fill ? "lg:flex lg:flex-1 lg:flex-col" : ""}`}>
-      <div className={`relative w-full ${fill ? "aspect-[23/20] lg:aspect-auto lg:min-h-[420px] lg:flex-1" : "aspect-[3/2]"}`} role="list" aria-label="Holdings proven on-chain, by holder">
+      <div className={`relative w-full ${fill ? "aspect-[23/20] lg:aspect-auto lg:min-h-[420px] lg:flex-1" : "aspect-[3/2]"}`} role="list" aria-label="Holdings found on-chain, by holder">
         {map.tiles.map((t, i) => {
           const tn = tone(t);
           const coins = t.coins.map(coinLabel).join(" ");
@@ -109,7 +111,7 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
         ) : null}
       </div>
       <figcaption className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] tracking-wider text-muted-foreground uppercase">
-        {(["verified", "partial", "above", "none", "government"] as const).filter((k) => shown.has(k)).map((k) => (
+        {(["verified", "partial", "above", "old", "none", "government"] as const).filter((k) => shown.has(k)).map((k) => (
           <span key={k} className="flex items-center gap-1.5">
             <span className={`size-2.5 border ${TONE[k].box} ${TONE[k].swatch}`} aria-hidden="true" />
             {TONE[k].label}

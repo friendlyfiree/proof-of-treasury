@@ -1,12 +1,15 @@
 import { Logo } from "@/components/logo";
 import * as f from "@/lib/format";
 import type { Receipt, ReceiptSection, Verdict } from "@/lib/receipt";
+import { STATUS } from "@/lib/status";
 
 const STAMP: Record<Verdict, { text: string; cls: string }> = {
-  verified: { text: "Verified on-chain", cls: "text-positive border-positive/40 bg-verified-bg" },
-  partial: { text: "Partly verified", cls: "text-partial border-partial/40" },
-  above: { text: "More than reported", cls: "text-link border-link/40" },
-  none: { text: "Found on-chain", cls: "text-muted-foreground border-border-strong" },
+  matches: { text: "Matches disclosure", cls: "text-positive border-positive/40 bg-verified-bg" },
+  partial: { text: "Partly found", cls: "text-partial border-partial/40" },
+  above: { text: "Above disclosure", cls: "text-link border-link/40" },
+  not_found: { text: "Not yet found", cls: "text-muted-foreground border-border-strong" },
+  stale: { text: "Old disclosure", cls: "text-muted-foreground border-border-strong" },
+  no_figure: { text: "Found on-chain", cls: "text-muted-foreground border-border-strong" },
   custody: { text: "Held on-chain", cls: "text-muted-foreground border-border-strong" },
 };
 
@@ -140,11 +143,7 @@ export function ReceiptPaper({ r }: { r: Receipt }) {
               <div className="text-[12px] font-semibold tracking-[0.14em]">{[r.coverage !== null ? f.pct(r.coverage) : null, r.sections[0].read_at].filter(Boolean).join(" · ")}</div>
             </div>
           </div>
-          {r.verdict === "partial" ? (
-            <p className="text-[12px] leading-snug text-muted-foreground">
-              The rest is not yet verified on-chain: usually custody addresses we have not attributed yet, or coins staked where we do not read them. It is not a finding about the holder.
-            </p>
-          ) : null}
+          {r.verdict !== "custody" && r.verdict !== "no_figure" && r.verdict !== "matches" ? <p className="text-[12px] leading-snug text-muted-foreground">{STATUS[r.verdict].note}</p> : null}
           <p className="mt-2 text-center text-[12px] leading-snug text-muted-foreground">
             Every line is a public address. Open any of them and add it up yourself.
           </p>

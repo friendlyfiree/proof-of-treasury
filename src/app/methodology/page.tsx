@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { STATUS } from "@/lib/status";
 
 export const metadata: Metadata = { title: "Methodology" };
 
@@ -28,8 +29,19 @@ export default function Methodology() {
         authority is an attributed wallet, and liquid staking tokens (valued at their CoinGecko price relative to SOL, or, for a token that trades only in a near-empty pool such as Forward Industries&apos; fwdSOL, at the SOL its stake pool holds per token).
       </p>
       <p className={P}>
-        Coverage is on-chain SOL divided by disclosed SOL. 98% or more is shown as verified on-chain. A lower figure means some custody wallets are not
+        Coverage is on-chain SOL divided by disclosed SOL. Each holder gets one of these statuses. A low coverage means some custody wallets are not
         attributed yet. It is never a finding about the company or fund.
+      </p>
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-pretty">
+        {(["matches", "above", "partial", "stale", "no_figure"] as const).map((k) => (
+          <li key={k}>
+            <span className="font-medium">{STATUS[k].label}.</span> {STATUS[k].note}
+          </li>
+        ))}
+      </ul>
+      <p className={P}>
+        VERIFY LIVE on a proof page has your own browser read the same addresses again, including each liquid staking token account and the stake
+        pool&apos;s SOL per token, and compare the sum with the daily read. A difference within 0.5% counts as the same holdings.
       </p>
 
       <h2 className={H2}>Other chains and governments</h2>

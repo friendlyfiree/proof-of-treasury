@@ -7,7 +7,8 @@ import { Boot } from "@/components/terminal/boot";
 import { LivePrice } from "@/components/terminal/live-total";
 import { CountUp } from "@/components/terminal/count-up";
 import { Kpi, Panel } from "@/components/terminal/panel";
-import { CoverageBadge, CoverageBar, ExtLink, Sol, coverageLevel } from "@/components/ui";
+import { CoverageBadge, CoverageBar, ExtLink, Sol } from "@/components/ui";
+import { atLeast } from "@/lib/status";
 import { type Row, insights, rows, solPrice, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 
@@ -52,14 +53,14 @@ export default function Etfs() {
   const disclosedTotal = all.reduce((a, r) => a + (r.disclosed?.sol ?? 0), 0);
   const onchainTotal = all.reduce((a, r) => a + (r.onchain_sol ?? 0), 0);
   const withBoth = all.filter((r) => r.disclosed && r.onchain_sol !== null);
-  const verified = withBoth.filter((r) => coverageLevel(r.coverage) === "verified").length;
+  const found = withBoth.filter((r) => atLeast(r.coverage)).length;
 
   const boot = [
     { text: "CONNECTING SOLANA MAINNET", value: stats.slot ? `SLOT ${stats.slot.toLocaleString("en-US")}` : "OK" },
     { text: "COINGECKO PUBLIC TREASURY API", value: `${stats.companies} COMPANIES` },
     { text: "ISSUER DISCLOSURES", value: `${stats.funds} FUNDS` },
     { text: "RESOLVING CUSTODY ACCOUNTS", value: `${stats.wallets} WALLETS, ${stats.stake_accounts} STAKE` },
-    { text: "VERIFYING DISCLOSED VS ON-CHAIN", value: `${verified} OF ${withBoth.length} AT 98%+` },
+    { text: "COMPARING DISCLOSED WITH ON-CHAIN", value: `${found} OF ${withBoth.length} AT 98%+` },
   ];
 
   return (
@@ -80,15 +81,15 @@ export default function Etfs() {
             <Kpi label="SOL disclosed" value={<CountUp to={disclosedTotal} format="sol" afterBoot />} note={`${all.filter((r) => r.disclosed).length} funds with an issuer figure`} />
             <Kpi label="On-chain" value={<CountUp to={onchainTotal} format="sol" afterBoot />} note={`${stats.wallets} attributed wallets`} />
             <Kpi
-              label="Funds verified"
+              label="Funds at 98%+"
               tone="text-positive"
               value={
                 <>
-                  {verified}
+                  {found}
                   <span className="text-dim"> / {withBoth.length}</span>
                 </>
               }
-              note="98%+ of disclosed SOL found"
+              note="of their disclosed SOL found on-chain"
             />
             <Kpi label="SOL / USD" value={price ? <span className="flex items-baseline gap-2 [&>span:last-child]:text-[12px]"><LivePrice coin="solana" usd={price.usd} /></span> : "--"} note={<>CoinGecko API, live</>} />
           </div>
@@ -121,7 +122,7 @@ export default function Etfs() {
                   </td>
                   <td className={tdNum}>{f.pct(r.staked_share, { decimals: 0 })}</td>
                   <td className={td}>
-                    <CoverageBadge coverage={r.coverage} short />
+                    <CoverageBadge status={r.status} short />
                   </td>
                 </tr>
               ))}

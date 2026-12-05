@@ -3,6 +3,7 @@ import { row, rows } from "@/lib/data";
 import { type ChainHolder, chainHolder, chainHolderIds } from "@/lib/holder";
 import { coinLabel } from "@/lib/mnav";
 import * as f from "@/lib/format";
+import { STATUS } from "@/lib/status";
 
 // Share card for each entity. Images cannot read the site's CSS variables,
 // so the neutral theme colors are written out here.
@@ -10,7 +11,7 @@ const BG = "#07080a";
 const FG = "#d9dde3";
 const MUTED = "#7f8794";
 const BORDER = "#1e232a";
-const TONE = { verified: "#3ddc97", partial: "#ffb224", none: "#8b93a0" };
+const TONE = { verified: "#3ddc97", link: "#6cb6ff", partial: "#ffb224", none: "#8b93a0" };
 
 export const alt = "Disclosed SOL compared with SOL seen on Solana";
 export const size = { width: 1200, height: 630 };
@@ -26,9 +27,9 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const r = row(id);
   const h = r ? null : chainHolder(id);
   if (h) return holderImage(h);
-  const level = r?.coverage === null || r?.coverage === undefined ? "none" : r.coverage >= 0.98 ? "verified" : "partial";
-  const status =
-    level === "verified" ? "Verified on-chain" : level === "partial" ? "Partly verified on-chain" : r?.onchain_sol ? "No disclosed figure yet" : "Not yet verified on-chain";
+  const st = STATUS[r?.status ?? "no_figure"];
+  const level = st.tone;
+  const status = r?.status === "no_figure" ? (r.onchain_sol ? "No disclosed figure yet" : "Not yet found on-chain") : st.label;
 
   const stat = (label: string, value: string) => (
     <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "28px 32px", border: `2px solid ${BORDER}`, borderRadius: 16 }}>
@@ -62,8 +63,8 @@ export default async function Image({ params }: { params: Promise<{ id: string }
 
 /** Share card of a holder on Bitcoin and EVM chains. */
 function holderImage(h: ChainHolder) {
-  const level = h.coverage === null ? "none" : h.coverage >= 0.98 ? "verified" : "partial";
-  const status = h.kind === "government" ? "Seized coins in custody" : level === "verified" ? "Verified on-chain" : level === "partial" ? "Partly verified on-chain" : "No disclosed figure yet";
+  const level = h.kind === "government" ? "none" : STATUS[h.status].tone;
+  const status = h.kind === "government" ? "Seized coins in custody" : h.status === "no_figure" ? "No disclosed figure yet" : STATUS[h.status].label;
   const top = h.coins[0];
   const stat = (label: string, value: string) => (
     <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "28px 32px", border: `2px solid ${BORDER}`, borderRadius: 16 }}>

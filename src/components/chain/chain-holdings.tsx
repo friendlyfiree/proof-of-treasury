@@ -2,7 +2,8 @@ import Link from "next/link";
 import { CgCredit } from "@/components/cg";
 import { Logo } from "@/components/logo";
 import { Panel } from "@/components/terminal/panel";
-import { CoverageBar, ExtLink } from "@/components/ui";
+import { CoverageBadge, CoverageBar, ExtLink } from "@/components/ui";
+import { STATUS, TONE_CLS } from "@/lib/status";
 import { type ChainRow, chainRows, read } from "@/lib/data";
 import * as f from "@/lib/format";
 import { logoOf } from "@/lib/logos";
@@ -42,18 +43,10 @@ const amt = (n: number | null | undefined) => (n === null || n === undefined ? "
 const grid = "grid grid-cols-[minmax(0,1fr)_40px_72px_70px] items-baseline gap-x-3 sm:grid-cols-[minmax(0,1fr)_44px_88px_80px_160px_44px]";
 
 function Status({ r }: { r: ChainRow }) {
-  const c = r.coverage;
-  const [label, cls] =
-    c === null
-      ? [COPY[r.kind as Kind]?.none ?? "No disclosed figure", "border-border-strong bg-none-bg text-none"]
-      : c < 0.01
-        ? ["Not yet verified on-chain", "border-border-strong bg-none-bg text-none"]
-        : c > 1.1
-          ? ["Above disclosed", "border-link/40 text-link"]
-          : c >= 0.98
-            ? ["Verified on-chain", "border-verified/40 bg-verified-bg text-verified"]
-            : ["Partly verified", "border-partial/40 bg-partial-bg text-partial"];
-  return <span className={`inline-flex border px-1.5 py-px text-[12px] font-medium uppercase tracking-wider whitespace-nowrap ${cls}`}>{label}</span>;
+  if (r.coverage === null) {
+    return <span className={`inline-flex border px-1.5 py-px text-[12px] font-medium uppercase tracking-wider whitespace-nowrap ${TONE_CLS.none}`}>{COPY[r.kind as Kind]?.none ?? STATUS.no_figure.label}</span>;
+  }
+  return <CoverageBadge status={r.status} />;
 }
 
 /** Our RPC reading next to CoinGecko's on-chain wallet balances API for the same addresses. */
@@ -126,7 +119,7 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
               ) : r.disclosed ? (
                 <span className="flex items-center justify-end gap-2">
                   {amt(r.disclosed.amount)}
-                  {r.coverage !== null && r.coverage > 1.1 ? <span className="w-[72px] text-link">{f.pct(r.coverage, { decimals: 0 })}</span> : <CoverageBar coverage={r.coverage} />}
+                  {r.status === "above" ? <span className="w-[72px] text-link">{f.pct(r.coverage, { decimals: 0 })}</span> : <CoverageBar coverage={r.coverage} />}
                 </span>
               ) : (
                 <span className="text-dim">{kind === "government" ? "not tracked" : "not sourced yet"}</span>
@@ -146,7 +139,8 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
               ) : null}
               <span>{WHERE[r.coin]}</span>
               {r.coingecko_wallets != null ? <CgCheck ours={r.onchain} theirs={r.coingecko_wallets} coin={coinLabel(r.coin)} /> : null}
-              {r.coverage !== null && r.coverage > 1.1 ? <span>More on-chain than disclosed: the disclosed figure may be older than the latest purchases, or part of the coins may be held for others.</span> : null}
+              {r.status === "above" ? <span>More on-chain than disclosed: the disclosed figure may be older than the latest purchases, or part of the coins may be held for others.</span> : null}
+              {r.status === "stale" ? <span>{STATUS.stale.note}</span> : null}
               {kind === "government" && r.disclosed ? <span>CoinGecko&apos;s figure covers all known holdings of this government; these wallets are one part of it.</span> : null}
               {r.onchain === 0 || (r.coverage !== null && r.coverage < 0.01) ? <span>The attributed addresses hold {r.onchain === 0 ? "none" : "almost none"} of it now.</span> : null}
             </div>

@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import * as f from "@/lib/format";
 import { proofMap } from "@/lib/proof-map";
+import type { Status } from "@/lib/status";
 
 // Share card for the homepage: the headline figure next to the proof map. Theme colors are written out, images cannot read CSS variables.
 const BG = "#07080a";
@@ -14,7 +15,7 @@ const TONE = {
   none: { line: "#4c535e", rgb: "139,147,160" },
 };
 
-export const alt = "Crypto held by funds, companies and governments, proven on-chain";
+export const alt = "Crypto held by funds, companies and governments, traced on-chain";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -22,7 +23,7 @@ export default function Image() {
   const map = proofMap(1.15);
   const W = 560;
   const H = 522;
-  const tone = (c: number | null) => (c === null ? TONE.none : c > 1.1 ? TONE.above : c >= 0.98 ? TONE.verified : TONE.partial);
+  const tone = (s: Status) => (s === "matches" ? TONE.verified : s === "above" ? TONE.above : s === "partial" || s === "not_found" ? TONE.partial : TONE.none);
 
   return new ImageResponse(
     (
@@ -33,7 +34,7 @@ export default function Image() {
             PROOF OF TREASURY
           </div>
           <div style={{ display: "flex", fontSize: 92, fontWeight: 700, marginTop: 52, letterSpacing: -2 }}>{f.usd(map.usd)}</div>
-          <div style={{ display: "flex", fontSize: 32, marginTop: 4 }}>in crypto, proven on-chain.</div>
+          <div style={{ display: "flex", fontSize: 32, marginTop: 4 }}>in crypto, traced on-chain.</div>
           <div style={{ display: "flex", fontSize: 22, color: MUTED, marginTop: 18, lineHeight: 1.35 }}>
             {`${map.holders} funds, companies and governments, read on every chain each day.`}
           </div>
@@ -46,7 +47,7 @@ export default function Image() {
         <div style={{ display: "flex", position: "relative", width: W, height: H }}>
           {map.tiles.map((t) => {
             const cov = t.kind === "government" ? null : t.coverage;
-            const c = tone(cov);
+            const c = t.kind === "government" ? TONE.none : tone(t.status);
             const w = (t.w / 100) * W;
             const h = (t.h / 100) * H;
             return (

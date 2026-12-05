@@ -22,7 +22,7 @@ function headline(r: Receipt): string {
   const s = r.sections[0];
   if (r.verdict === "custody") return `${who}: ${f.usd(r.usd)} in crypto held at ${r.addresses.toLocaleString("en-US")} addresses we traced.`;
   if (r.sections.length === 1 && s.disclosed && r.coverage !== null)
-    return `${who}: ${f.sol(s.total)} ${s.unit} found on ${s.chain}, ${f.pct(r.coverage)} of the ${f.sol(s.disclosed.amount)} ${s.unit} it reports.`;
+    return `${who}: ${f.sol(s.total)} ${s.unit} found on ${s.chain}, ${f.pct(r.coverage)} of the ${f.sol(s.disclosed.amount)} ${s.unit} it ${s.disclosed.as_of ? `reported on ${f.day(s.disclosed.as_of)}` : "reports"}.`;
   if (r.coverage !== null) return `${who}: ${f.usd(r.usd)} found on-chain, ${f.pct(r.coverage)} of what it reports.`;
   return `${who}: ${f.usd(r.usd)} found on-chain at ${r.addresses.toLocaleString("en-US")} addresses we traced.`;
 }
@@ -57,9 +57,9 @@ export default async function ReceiptPage({ params }: Props) {
           <h1 className="mt-5 font-sans text-[30px] leading-tight font-medium tracking-tight sm:text-[40px]">{r.name}</h1>
           <p className="mt-4 max-w-xl font-sans text-[16px] leading-relaxed text-muted-foreground">{headline(r)}</p>
           {r.coverage !== null ? (
-            <p className={`mt-6 text-[56px] leading-none font-medium tabular-nums sm:text-[72px] ${r.verdict === "verified" ? "text-verified" : r.verdict === "above" ? "text-link" : "text-partial"}`}>
+            <p className={`mt-6 text-[56px] leading-none font-medium tabular-nums sm:text-[72px] ${r.verdict === "matches" ? "text-verified" : r.verdict === "above" ? "text-link" : r.verdict === "stale" ? "text-muted-foreground" : "text-partial"}`}>
               {f.pct(r.coverage)}
-              <span className="ml-3 align-middle font-sans text-[15px] tracking-normal text-muted-foreground">of what it reports, found on-chain</span>
+              <span className="ml-3 align-middle font-sans text-[15px] tracking-normal text-muted-foreground">{r.verdict === "stale" ? "of what it last reported, found on-chain" : "of what it reports, found on-chain"}</span>
             </p>
           ) : null}
           {checks.length ? (

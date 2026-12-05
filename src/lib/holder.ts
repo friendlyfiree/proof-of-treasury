@@ -1,4 +1,5 @@
 import { type ChainRow, chainRows, read } from "@/lib/data";
+import { type Status, statusOf } from "@/lib/status";
 import type { Transfer } from "@/lib/transfers";
 
 type RegistryWallet = { address: string; role: string; custodian: string | null; label_status: string; confidence: number; evidence: { type: string; description: string; url?: string }[] };
@@ -16,6 +17,8 @@ export type ChainHolder = {
   usd: number;
   /** value-weighted share of the disclosed figures found on-chain; null for governments and when no coin has a figure */
   coverage: number | null;
+  /** old when every disclosed figure it has is old, else from the value-weighted coverage */
+  status: Status;
   wallets: Map<string, RegistryWallet>;
   transfers: Transfer[];
   /** when the transfers were read, for "3h ago" on a static page */
@@ -39,6 +42,7 @@ export function chainHolder(id: string): ChainHolder | null {
   const wallets = new Map(regs.flatMap((r) => r.wallets.map((w) => [w.address.toLowerCase(), w] as const)));
   const disclosed = priced.filter((r) => r.disclosed && r.price && r.kind !== "government");
   const want = disclosed.reduce((s, r) => s + r.disclosed!.amount * r.price!, 0);
+  const coverage = want ? disclosed.reduce((s, r) => s + r.usd!, 0) / want : null;
   const tf = read<{ fetched_at: string; events: Transfer[] }>("onchain/transfers.json");
   const events = tf?.events ?? [];
   return {
@@ -49,7 +53,8 @@ export function chainHolder(id: string): ChainHolder | null {
     country: regs.find((r) => r.country)?.country ?? null,
     coins: priced,
     usd: priced.reduce((s, r) => s + (r.usd ?? 0), 0),
-    coverage: want ? disclosed.reduce((s, r) => s + r.usd!, 0) / want : null,
+    coverage,
+    status: disclosed.length && disclosed.every((r) => r.status === "stale") ? "stale" : statusOf(coverage),
     wallets,
     transfers_at: tf ? Date.parse(tf.fetched_at) : 0,
     transfers: events.filter((e) => e.id === id && e.chain !== "solana").sort((a, b) => b.time - a.time),

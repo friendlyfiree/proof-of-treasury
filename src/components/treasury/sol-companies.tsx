@@ -126,7 +126,7 @@ export function SolCompanies() {
                     <Num value={r.m_nav}>{f.ratio(r.m_nav)}</Num>
                   </td>
                   <td className={td}>
-                    <CoverageBadge coverage={r.coverage} short />
+                    <CoverageBadge status={r.status} short />
                   </td>
                 </tr>
               ))}

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import * as f from "@/lib/format";
+import { STATUS, type Status, TONE_CLS, atLeast } from "@/lib/status";
 
 /** Numbers always render in tabular monospace; the title carries the raw value. */
 export function Num({ value, children, className = "" }: { value: number | null | undefined; children: ReactNode; className?: string }) {
@@ -38,33 +39,23 @@ export function SolChange({ n }: { n: number | null | undefined }) {
   );
 }
 
-export type CoverageLevel = "verified" | "partial" | "none";
-
-export function coverageLevel(c: number | null): CoverageLevel {
-  if (c === null) return "none";
-  return c >= 0.98 ? "verified" : "partial";
-}
-
-const LEVEL = {
-  verified: { label: "Verified on-chain", short: "Verified", cls: "border-verified/40 bg-verified-bg text-verified" },
-  partial: { label: "Partly verified", short: "Partly verified", cls: "border-partial/40 bg-partial-bg text-partial" },
-  none: { label: "Not yet verified on-chain", short: "Not yet verified", cls: "border-border-strong bg-none-bg text-none" },
-} as const;
-
-/** short: for a Status column, where the header already says what is verified */
-export function CoverageBadge({ coverage, short = false }: { coverage: number | null; short?: boolean }) {
-  const l = LEVEL[coverageLevel(coverage)];
-  return <span className={`inline-flex items-center border px-1.5 py-px text-[12px] font-medium uppercase tracking-wider whitespace-nowrap ${l.cls}`} title={l.label}>{short ? l.short : l.label}</span>;
+/** short: for a Status column, where the header already says what is compared */
+export function CoverageBadge({ status, short = false }: { status: Status; short?: boolean }) {
+  const s = STATUS[status];
+  return (
+    <span className={`inline-flex items-center border px-1.5 py-px text-[12px] font-medium uppercase tracking-wider whitespace-nowrap ${TONE_CLS[s.tone]}`} title={`${s.label}. ${s.note}`}>
+      {short ? s.short : s.label}
+    </span>
+  );
 }
 
 export function CoverageBar({ coverage }: { coverage: number | null }) {
   if (coverage === null) return <span className="text-muted-foreground">--</span>;
-  const level = coverageLevel(coverage);
   const width = Math.min(coverage, 1) * 100;
   return (
     <span className="inline-flex items-center gap-2">
       <span className="h-1 w-14 overflow-hidden bg-muted" aria-hidden="true">
-        <span className={`block h-full ${level === "verified" ? "bg-verified" : "bg-partial"}`} style={{ width: `${width}%` }} />
+        <span className={`block h-full ${atLeast(coverage) ? "bg-verified" : "bg-partial"}`} style={{ width: `${width}%` }} />
       </span>
       <Num value={coverage}>{f.pct(coverage)}</Num>
     </span>

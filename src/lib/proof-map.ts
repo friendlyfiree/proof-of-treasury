@@ -1,6 +1,7 @@
 import { chainRows, read, rows, solPrice } from "@/lib/data";
 import { shortName } from "@/lib/format";
 import { logoOf, rowLogo } from "@/lib/logos";
+import { type Status, atLeast, statusOf } from "@/lib/status";
 
 export type HolderKind = "etf" | "treasury_company" | "government";
 export type ProofTile = {
@@ -15,6 +16,8 @@ export type ProofTile = {
   sol?: number | null;
   /** on-chain value over the disclosed value, for the coins that have a disclosed figure; null for governments and when none */
   coverage: number | null;
+  /** coverage in words; old when every figure the holder discloses is old */
+  status: Status;
   href: string;
   logo: string | null;
   /** position and size in percent of the map box */
@@ -82,13 +85,13 @@ function squarify(values: number[], box: Rect): Rect[] {
 export function proofMap(aspect = 1.5, minShare = 0.004, solanaOnly = false): ProofMap {
   const prices = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
   const price = (coin: string) => (coin === "solana" ? (solPrice()?.usd ?? prices.solana?.usd ?? null) : (prices[coin]?.usd ?? null));
-  type Acc = { id: string; label: string; name: string; kind: HolderKind; coins: Set<string>; usd: number; found: number; disclosed: number; href: string; logo: string | null; sol?: number };
+  type Acc = { id: string; label: string; name: string; kind: HolderKind; coins: Set<string>; usd: number; found: number; disclosed: number; compared: number; old: number; href: string; logo: string | null; sol?: number };
   const by = new Map<string, Acc>();
-  const add = (id: string, init: () => Omit<Acc, "coins" | "usd" | "found" | "disclosed">, coin: string, usd: number, disclosedUsd: number | null) => {
-    const a = by.get(id) ?? { ...init(), coins: new Set<string>(), usd: 0, found: 0, disclosed: 0 };
+  const add = (id: string, init: () => Omit<Acc, "coins" | "usd" | "found" | "disclosed" | "compared" | "old">, coin: string, usd: number, disclosedUsd: number | null, status: Status) => {
+    const a = by.get(id) ?? { ...init(), coins: new Set<string>(), usd: 0, found: 0, disclosed: 0, compared: 0, old: 0 };
     a.coins.add(coin);
     a.usd += usd;
-    if (disclosedUsd) (a.found += usd), (a.disclosed += disclosedUsd);
+    if (disclosedUsd) (a.found += usd), (a.disclosed += disclosedUsd), a.compared++, status === "stale" && a.old++;
     by.set(id, a);
   };
 
@@ -100,7 +103,7 @@ export function proofMap(aspect = 1.5, minShare = 0.004, solanaOnly = false): Pr
     if (!r.registry_id || r.onchain_sol === null || !sol) continue;
     const kind: HolderKind = r.kind === "etf" ? "etf" : "treasury_company";
     count("solana", r.onchain_sol, sol);
-    add(r.registry_id, () => ({ id: r.registry_id!, label: r.ticker ?? shortName(r.name, kind), name: r.name, kind, href: `/entity/${r.id}`, logo: rowLogo(r) }), "solana", r.onchain_sol * sol, r.disclosed ? r.disclosed.sol * sol : null);
+    add(r.registry_id, () => ({ id: r.registry_id!, label: r.ticker ?? shortName(r.name, kind), name: r.name, kind, href: `/entity/${r.id}`, logo: rowLogo(r) }), "solana", r.onchain_sol * sol, r.disclosed ? r.disclosed.sol * sol : null, r.status);
     const acc = by.get(r.registry_id)!;
     acc.sol = (acc.sol ?? 0) + r.onchain_sol;
   }
@@ -108,7 +111,7 @@ export function proofMap(aspect = 1.5, minShare = 0.004, solanaOnly = false): Pr
     const p = price(r.coin);
     if (!p) continue;
     count(r.coin, r.onchain, p);
-    add(r.id, () => ({ id: r.id, label: r.ticker ?? shortName(r.name, r.kind), name: r.name, kind: r.kind, href: `/entity/${r.id}`, logo: logoOf(r) }), r.coin, r.onchain * p, r.kind !== "government" && r.disclosed ? r.disclosed.amount * p : null);
+    add(r.id, () => ({ id: r.id, label: r.ticker ?? shortName(r.name, r.kind), name: r.name, kind: r.kind, href: `/entity/${r.id}`, logo: logoOf(r) }), r.coin, r.onchain * p, r.kind !== "government" && r.disclosed ? r.disclosed.amount * p : null, r.status);
   }
 
   const all = [...by.values()].filter((a) => a.usd >= 1).sort((a, b) => b.usd - a.usd);
@@ -128,6 +131,7 @@ export function proofMap(aspect = 1.5, minShare = 0.004, solanaOnly = false): Pr
     usd: a.usd,
     sol: a.sol ?? null,
     coverage: a.disclosed ? a.found / a.disclosed : null,
+    status: a.compared && a.old === a.compared ? "stale" : statusOf(a.disclosed ? a.found / a.disclosed : null),
     href: a.href,
     logo: a.logo,
     disclosed_usd: a.disclosed,
@@ -144,7 +148,7 @@ export function proofMap(aspect = 1.5, minShare = 0.004, solanaOnly = false): Pr
     amounts,
     prices: used,
     coins: new Set(all.flatMap((a) => [...a.coins])).size,
-    funds: { checked: funds.length, verified: funds.filter((a) => a.found / a.disclosed >= 0.98).length },
+    funds: { checked: funds.length, verified: funds.filter((a) => atLeast(a.found / a.disclosed)).length },
     rest: small.length ? { count: small.length, usd: values.at(-1)!, ...pct(rects.at(-1)!) } : null,
   };
 }
