@@ -7,14 +7,14 @@ import type { HolderSummary, ProofMap } from "@/lib/proof-map";
 
 const KIND = { etf: "ETF", treasury_company: "CO.", government: "GOV" } as const;
 
-/** Disclosed, attributed, verified: the method in three numbers, right under the proof map. */
+/** Disclosed, attributed, found: the method in three numbers, right under the proof map. */
 export function MethodBand({ map, addresses }: { map: ProofMap; addresses: number }) {
   const steps = [
     { n: "01", t: "Disclosed", big: f.usd(map.disclosed.usd), text: `reported by ${map.disclosed.holders} funds and companies: issuer pages and APIs for funds, CoinGecko for companies.` },
     { n: "02", t: "Attributed", big: addresses.toLocaleString("en-US"), text: "custody addresses traced by our analyst, each with its evidence and a confidence level." },
     {
       n: "03",
-      t: "Verified",
+      t: "Found",
       big: f.pct(map.disclosed.usd ? map.disclosed.found / map.disclosed.usd : null, { decimals: 0 }),
       // the headline counts everything found; this counts each holder only up to its own figure, so the two differ on purpose
       text: `${f.usd(map.disclosed.found)} of the ${f.usd(map.disclosed.usd)} found on-chain today, each holder counted up to its own figure. ${map.funds.verified} of ${map.funds.checked} funds hold 98% or more.`,
@@ -63,12 +63,12 @@ function Row({ h, right, tone }: { h: HolderSummary; right: ReactNode; tone: "ve
   );
 }
 
-/** Funds and companies ranked two ways: the largest fully verified, and the largest amounts not yet verified on-chain. */
+/** Funds and companies ranked two ways: the largest at 98% or more of what they disclose, and the largest amounts not yet found on-chain. Old disclosures are left out of both. */
 export function ProofBoard({ list }: { list: HolderSummary[] }) {
   const scored = list.filter((h) => h.kind !== "government" && h.coverage !== null);
-  const verified = scored.filter((h) => h.coverage! >= 0.98).sort((a, b) => b.usd - a.usd);
+  const found = scored.filter((h) => h.status === "matches" || h.status === "above").sort((a, b) => b.usd - a.usd);
   const gaps = scored
-    .filter((h) => h.coverage! < 0.98)
+    .filter((h) => h.status === "partial" || h.status === "not_found")
     .map((h) => ({ h, gap: h.disclosed_usd - h.found_usd }))
     .sort((a, b) => b.gap - a.gap);
   const head = "flex flex-wrap items-baseline justify-between gap-x-3 px-3 py-2 text-[12px] tracking-[0.14em] uppercase";
@@ -76,17 +76,17 @@ export function ProofBoard({ list }: { list: HolderSummary[] }) {
     <div className="grid md:grid-cols-2 md:divide-x md:divide-border">
       <div className="min-w-0">
         <p className={`${head} text-verified`}>
-          Verified on-chain <span className="text-muted-foreground">{verified.length} holders, by value</span>
+          98%+ of disclosure found <span className="text-muted-foreground">{found.length} holders, by value</span>
         </p>
         <ul>
-          {verified.slice(0, 8).map((h) => (
+          {found.slice(0, 8).map((h) => (
             <Row key={h.id} h={h} tone="verified" right={<>{f.usd(h.usd)} <span className="text-[12px] text-dim">{KIND[h.kind]}</span></>} />
           ))}
         </ul>
       </div>
       <div className="min-w-0 border-t border-border md:border-t-0">
         <p className={`${head} text-partial`}>
-          Not yet verified <span className="text-muted-foreground">largest amounts first</span>
+          Not yet found on-chain <span className="text-muted-foreground">largest amounts first</span>
         </p>
         <ul>
           {gaps.slice(0, 8).map(({ h, gap }) => (

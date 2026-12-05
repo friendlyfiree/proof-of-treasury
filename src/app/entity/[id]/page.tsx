@@ -94,7 +94,7 @@ export default async function EntityPage({ params }: Props) {
   const px: Prices = Object.fromEntries(Object.entries(md?.prices ?? {}).map(([k, v]) => [k, v.usd]));
   const sim = mc ? simulate(mc, px, px, { shocks: {}, beta: 1 }) : null;
   const vsCost = r.avg_cost_usd && price ? price.usd / r.avg_cost_usd - 1 : null;
-  const gap = r.coverage !== null && r.coverage < 0.98 ? (r.disclosed?.sol ?? 0) - (r.onchain_sol ?? 0) : null;
+  const gap = r.status === "partial" || r.status === "not_found" ? (r.disclosed?.sol ?? 0) - (r.onchain_sol ?? 0) : null;
 
   const kpis = [
     { l: "Disclosed", v: <Sol n={r.disclosed?.sol} />, note: r.disclosed ? r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{f.day(r.disclosed.as_of)}</ExtLink> : f.day(r.disclosed.as_of) : "not sourced yet" },
@@ -121,7 +121,7 @@ export default async function EntityPage({ params }: Props) {
           <Logo src={rowLogo(r)} name={r.name} size={28} />
           {r.ticker && <span className="text-[22px] font-semibold tracking-tight text-accent">{r.ticker}</span>}
           <h1 className="font-sans text-[20px] font-medium tracking-tight">{r.name}</h1>
-          <CoverageBadge coverage={r.coverage} />
+          <CoverageBadge status={r.status} />
           <span className="border border-border-strong px-1.5 text-[12px] tracking-wider text-muted-foreground">{r.kind === "etf" ? "ETF / ETP" : "TREASURY CO."}</span>
           <span className="text-[12px] text-muted-foreground">{[r.issuer, r.country].filter(Boolean).join(", ")}</span>
           <span className="ml-auto flex items-center gap-3">
@@ -148,7 +148,7 @@ export default async function EntityPage({ params }: Props) {
         </dl>
         {gap !== null && gap > 0 ? (
           <p className="border-t border-border bg-partial-bg px-4 py-2 font-sans text-[12px]">
-            About {f.sol(gap)} SOL of the disclosed figure is not yet verified on-chain. Usually some custody wallets are not attributed yet; it is not a finding about the{" "}
+            About {f.sol(gap)} SOL of the disclosed figure is not yet found on-chain. Usually some custody wallets are not attributed yet; it is not a finding about the{" "}
             {r.kind === "etf" ? "fund" : "company"}.
           </p>
         ) : null}
@@ -334,7 +334,7 @@ export default async function EntityPage({ params }: Props) {
           ) : (
             <Panel code="CHAIN" title="On Solana" i={2}>
               <p className="px-4 py-3 font-sans text-[12px] text-muted-foreground">
-                No wallets are attributed to this {r.kind === "etf" ? "fund" : "company"} yet, so its holdings are not yet verified on-chain.
+                No wallets are attributed to this {r.kind === "etf" ? "fund" : "company"} yet, so its holdings are not yet checked on-chain.
               </p>
             </Panel>
           )}

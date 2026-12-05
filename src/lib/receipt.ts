@@ -6,6 +6,7 @@ import { logoOf, rowLogo } from "@/lib/logos";
 import { LIVE_EVM } from "@/lib/live-read";
 import { coinLabel } from "@/lib/mnav";
 import { STAKE_POOLS } from "@/lib/stake-pools";
+import { type Status, statusOf } from "@/lib/status";
 
 /**
  * A proof receipt: what a holder reports next to what we found, added up from addresses anyone can open.
@@ -24,6 +25,7 @@ export type ReceiptSection = {
   more: number;
   total: number;
   coverage: number | null;
+  status: Status;
   price: number | null;
   read_at: string;
   at: string | null;
@@ -32,7 +34,7 @@ export type ReceiptSection = {
 };
 /** One LST token account. Pool tokens get their rate re-read live; any other LST keeps the daily CoinGecko rate, shown as such. */
 export type LiveLst = { account: string; owner: string; mint: string; symbol: string; amount: number; rate: number; pool: string | null; rate_at: string };
-export type Verdict = "verified" | "partial" | "above" | "none" | "custody";
+export type Verdict = Status | "custody";
 export type Receipt = {
   id: string;
   name: string;
@@ -62,11 +64,12 @@ const CHAIN: Record<string, string> = {
 const TOP = 5;
 const desc = (a: { amount: number }, b: { amount: number }) => b.amount - a.amount;
 
-export function verdictOf(kind: Receipt["kind"], coverage: number | null): Verdict {
+/** Governments hold coins in custody and disclose nothing to compare. A holder is old when every figure it discloses is old. */
+export function verdictOf(kind: Receipt["kind"], coverage: number | null, sections: ReceiptSection[]): Verdict {
   if (kind === "government") return "custody";
-  if (coverage === null) return "none";
-  if (coverage > 1.1) return "above";
-  return coverage >= 0.98 ? "verified" : "partial";
+  const compared = sections.filter((s) => s.disclosed);
+  if (compared.length && compared.every((s) => s.status === "stale")) return "stale";
+  return statusOf(coverage);
 }
 
 function solSection(id: string): ReceiptSection | null {
@@ -97,6 +100,7 @@ function solSection(id: string): ReceiptSection | null {
     more: Math.max(0, all.length - TOP),
     total: oc.total_sol,
     coverage: r.coverage,
+    status: r.status,
     price: solPrice()?.usd ?? null,
     read_at: `Solana slot ${oc.slot.toLocaleString("en-US")}`,
     at: oc.fetched_at,
@@ -130,6 +134,7 @@ function chainSections(id: string): ReceiptSection[] {
       more: Math.max(0, addrs.length - TOP),
       total: c.onchain,
       coverage: h.kind === "government" ? null : c.coverage,
+      status: c.status,
       price: c.price,
       read_at: c.coin === "bitcoin" && meta.btc_block ? `Bitcoin block ${meta.btc_block.toLocaleString("en-US")}` : `${CHAIN[c.coin] ?? c.coin}, daily read`,
       at: meta.fetched_at,
@@ -162,7 +167,7 @@ export function receipt(id: string): Receipt | null {
     sections,
     usd,
     coverage,
-    verdict: verdictOf(kind, coverage),
+    verdict: verdictOf(kind, coverage, sections),
     number: `POT-${(issued ?? "").slice(0, 10).replace(/-/g, "")}-${(ticker ?? id).toUpperCase().replace(/[^A-Z0-9]/g, "")}`,
     issued,
     // EVM addresses repeat across coins: the holder counts each once

@@ -6,6 +6,7 @@ import * as f from "@/lib/format";
 import { rowLogo } from "@/lib/logos";
 import { type LastMoveInfo, UNIT, holderKey } from "@/lib/feed";
 import { feedData } from "@/lib/feed-data";
+import { atLeast } from "@/lib/status";
 import { MIN_USD } from "@/lib/transfers";
 import { LastMove } from "./last-move";
 
@@ -29,7 +30,7 @@ function items(): Item[] {
       label: r.ticker!,
       name: f.shortName(r.name, "etf"),
       value: `${f.sol(held)} SOL`,
-      delta: r.coverage !== null ? { text: `COV ${f.pct(r.coverage)}`, up: r.coverage >= 0.98 } : null,
+      delta: r.coverage !== null ? { text: `COV ${f.pct(r.coverage)}`, up: atLeast(r.coverage) } : null,
     });
   }
   for (const r of all.filter((r) => r.kind === "company" && r.disclosed).sort((a, b) => b.disclosed!.sol - a.disclosed!.sol).slice(0, 10)) {

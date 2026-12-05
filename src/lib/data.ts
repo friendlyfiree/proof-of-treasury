@@ -1,5 +1,6 @@
 import "server-only";
 import { shortAddress } from "./format";
+import { type Status, atLeast, statusOf } from "./status";
 import { logoOf, rowLogo, validatorLogo } from "./logos";
 import type { Transfer, TransferEntity } from "./transfers";
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -145,6 +146,8 @@ export type Row = {
   disclosed: Disclosure | null;
   onchain_sol: number | null;
   coverage: number | null;
+  /** coverage in words, with the age of the disclosed figure: see lib/status */
+  status: Status;
   staked_share: number | null;
   avg_cost_usd: number | null;
   cost_basis_usd: number | null;
@@ -211,16 +214,19 @@ const SOURCE_LABEL: Record<EtfFund["method"], string> = {
 
 export function rows(): Row[] {
   const price = solPrice()?.usd ?? null;
-  const onchain = new Map((read<OnchainSummary>("onchain/summary.json")?.entities ?? []).map((e) => [e.entity_id, e]));
+  const summary = read<OnchainSummary>("onchain/summary.json");
+  const onchain = new Map((summary?.entities ?? []).map((e) => [e.entity_id, e]));
   const funds = read<{ funds: EtfFund[] }>("etf/holdings.json")?.funds ?? [];
   const out: Row[] = [];
 
-  const withChain = (base: Omit<Row, "onchain_sol" | "coverage" | "staked_share">): Row => {
+  const withChain = (base: Omit<Row, "onchain_sol" | "coverage" | "status" | "staked_share">): Row => {
     const oc = base.registry_id ? onchain.get(base.registry_id) : undefined;
+    const coverage = oc && base.disclosed?.sol ? oc.total_sol / base.disclosed.sol : null; // a disclosed 0 has no ratio
     return {
       ...base,
       onchain_sol: oc ? oc.total_sol : null,
-      coverage: oc && base.disclosed?.sol ? oc.total_sol / base.disclosed.sol : null, // a disclosed 0 has no ratio
+      coverage,
+      status: statusOf(coverage, base.disclosed?.as_of, summary?.fetched_at),
       staked_share: oc && oc.total_sol > 0 ? oc.staked_share : null,
     };
   };
@@ -541,9 +547,9 @@ export function weeklyReport(): WeeklyReport {
     price_end: priceOn(end),
     disclosed_total: all.reduce((a, r) => a + (r.disclosed?.sol ?? 0), 0),
     onchain_total: all.reduce((a, r) => a + (r.onchain_sol ?? 0), 0),
-    verified: both.filter((r) => r.coverage! >= 0.98).map((r) => ({ id: r.id, name: r.ticker ?? r.name, coverage: r.coverage! })),
+    verified: both.filter((r) => atLeast(r.coverage)).map((r) => ({ id: r.id, name: r.ticker ?? r.name, coverage: r.coverage! })),
     partial: both
-      .filter((r) => r.coverage! < 0.98)
+      .filter((r) => !atLeast(r.coverage))
       .map((r) => ({ id: r.id, name: r.ticker ?? r.name, coverage: r.coverage!, missing_sol: r.disclosed!.sol - r.onchain_sol! })),
     no_wallets: all
       .filter((r) => r.disclosed && r.onchain_sol === null)
@@ -804,9 +810,10 @@ export type ChainRow = {
   /** via: who published the issuer's figure when it is not the issuer's own page, such as a holdings tracker */
   disclosed: { amount: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null; via?: string } | null;
   coverage: number | null;
+  status: Status;
   addresses: { address: string; amount: number; from?: string }[];
 };
-type EvmFile = { fetched_at: string; entities: Omit<ChainRow, "key">[] };
+type EvmFile = { fetched_at: string; entities: Omit<ChainRow, "key" | "status">[] };
 
 /** Every entity and coin checked on Bitcoin or an EVM chain, in one shape. */
 export function chainRows(): { rows: ChainRow[]; btc_block: number | null; fetched_at: string | null } {
@@ -823,9 +830,10 @@ export function chainRows(): { rows: ChainRow[]; btc_block: number | null; fetch
       onchain: e.onchain_btc,
       disclosed: e.disclosed ? { ...e.disclosed, amount: e.disclosed.btc } : null,
       coverage: e.coverage,
+      status: statusOf(e.coverage, e.disclosed?.as_of, btc?.fetched_at),
       addresses: e.addresses.map((a) => ({ address: a.address, amount: a.btc, ...(a.followed_from ? { from: a.followed_from } : {}) })),
     })),
-    ...(evm?.entities ?? []).map((e) => ({ ...e, key: `${e.id}:${e.coin}` })),
+    ...(evm?.entities ?? []).map((e) => ({ ...e, key: `${e.id}:${e.coin}`, status: statusOf(e.coverage, e.disclosed?.as_of, evm?.fetched_at) })),
   ];
   return { rows, btc_block: btc?.block_height ?? null, fetched_at: evm?.fetched_at ?? btc?.fetched_at ?? null };
 }

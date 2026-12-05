@@ -85,7 +85,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
   const usdOf = (coin: string, n: number) => (price.get(coin) ? n * price.get(coin)! : null);
   const month = h.transfers.filter((t) => t.time > h.transfers_at - 30 * 86_400_000);
   const net = month.reduce((s, t) => s + (usdOf(t.coin, t.amount) ?? 0) * (t.type === "IN" ? 1 : -1), 0);
-  const gap = h.coverage !== null && h.coverage < 0.98;
+  const gap = h.status === "partial" || h.status === "not_found";
   const cg = h.coins.find((r) => r.disclosed);
   const kpis = [
     { l: "On-chain value", v: f.usd(h.usd), note: `${h.coins.map((r) => coinLabel(r.coin)).join(", ")}. Prices: CoinGecko` },
@@ -109,7 +109,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
           <Logo src={logoOf(h)} name={h.name} size={28} />
           {h.ticker && <span className="text-[22px] font-semibold tracking-tight text-accent">{h.ticker}</span>}
           <h1 className="font-sans text-[20px] font-medium tracking-tight">{h.name}</h1>
-          {h.kind !== "government" ? <CoverageBadge coverage={h.coverage} /> : null}
+          {h.kind !== "government" ? <CoverageBadge status={h.status} /> : null}
           <span className="border border-border-strong px-1.5 text-[12px] tracking-wider text-muted-foreground">{back.tag}</span>
           {h.country ? <span className="text-[12px] text-muted-foreground">{h.country}</span> : null}
           <span className="ml-auto">
@@ -129,7 +129,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
         </dl>
         {gap ? (
           <p className="border-t border-border bg-partial-bg px-4 py-2 font-sans text-[12px]">
-            Part of the disclosed holdings is not yet verified on-chain. Usually some custody addresses are not attributed yet, or coins are staked where we do not read them
+            Part of the disclosed holdings is not yet found on-chain. Usually some custody addresses are not attributed yet, or coins are staked where we do not read them
             yet; it is not a finding about the {h.kind === "etf" ? "fund" : "company"}.
           </p>
         ) : null}

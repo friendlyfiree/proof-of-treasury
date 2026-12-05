@@ -10,10 +10,12 @@ const ACCENT = "#ffb224";
 const PAPER = "#0c0e11";
 const INK = FG;
 const TONE: Record<Verdict, { screen: string; ink: string; text: string }> = {
-  verified: { screen: "#3ddc97", ink: "#0f8a55", text: "VERIFIED ON-CHAIN" },
-  partial: { screen: "#ffb224", ink: "#b46a00", text: "PARTLY VERIFIED" },
-  above: { screen: "#6cb6ff", ink: "#1f6fbf", text: "MORE THAN REPORTED" },
-  none: { screen: FG, ink: "#3b4350", text: "FOUND ON-CHAIN" },
+  matches: { screen: "#3ddc97", ink: "#0f8a55", text: "MATCHES DISCLOSURE" },
+  partial: { screen: "#ffb224", ink: "#b46a00", text: "PARTLY FOUND" },
+  above: { screen: "#6cb6ff", ink: "#1f6fbf", text: "ABOVE DISCLOSURE" },
+  not_found: { screen: FG, ink: "#3b4350", text: "NOT YET FOUND" },
+  stale: { screen: FG, ink: "#3b4350", text: "OLD DISCLOSURE" },
+  no_figure: { screen: FG, ink: "#3b4350", text: "FOUND ON-CHAIN" },
   custody: { screen: FG, ink: "#3b4350", text: "HELD ON-CHAIN" },
 };
 
