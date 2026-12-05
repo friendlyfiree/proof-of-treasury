@@ -44,7 +44,8 @@ export function CommandLine({ entries }: { entries: Entry[] }) {
   const [open, setOpen] = useState(false);
   const [sel, setSel] = useState(0);
 
-  const query = q.toUpperCase().replace(/<?\s*GO\s*>?\s*$/, "").trim();
+  // "ASOL <GO>" and "ASOL GO" both end the command, but the GO at the end of a name such as BITGO stays
+  const query = q.toUpperCase().replace(/(?:\s*<\s*GO\s*>?|\s+GO)\s*$/, "").trim();
   const results = useMemo(() => {
     if (!query) return entries.filter((e) => e.tag === "CMD").slice(0, 8);
     const verb = verbResults(entries, query);

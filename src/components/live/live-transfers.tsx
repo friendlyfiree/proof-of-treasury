@@ -173,7 +173,7 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
             </button>
           ) : null}
         </div>
-        <div className="flex gap-1" role="group" aria-label="Filter transfers">
+        <div className="flex flex-wrap gap-1" role="group" aria-label="Filter transfers">
           {FILTERS.map((x) => (
             <button
               key={x.k}
@@ -184,7 +184,7 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
                 setReplay(null);
               }}
               aria-pressed={filter === x.k}
-              className={`border px-2 py-0.5 text-[12px] uppercase tracking-wider transition-colors ${filter === x.k ? "border-accent bg-accent-soft text-accent" : "border-border text-muted-foreground hover:text-foreground"}`}
+              className={`border px-2 py-0.5 text-[12px] whitespace-nowrap uppercase tracking-wider transition-colors ${filter === x.k ? "border-accent bg-accent-soft text-accent" : "border-border text-muted-foreground hover:text-foreground"}`}
             >
               {x.label}
             </button>
