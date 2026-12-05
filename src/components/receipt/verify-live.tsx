@@ -4,12 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import * as f from "@/lib/format";
 import { LIVE_EVM, readEvm } from "@/lib/live-read";
+import type { LiveLst } from "@/lib/receipt";
+import { POOL_SUPPLY_OFFSET, POOL_TOTAL_OFFSET } from "@/lib/stake-pools";
 
-export type LiveCheck = { coin: string; unit: string; chain: "solana" | "bitcoin" | "evm"; addresses: string[]; fixed: number; receipt: number };
+export type LiveCheck = { coin: string; unit: string; chain: "solana" | "bitcoin" | "evm"; addresses: string[]; lst: LiveLst[]; receipt: number };
 type Line = { text: string; tone?: "ok" | "warn" | "dim" | "bad" };
 type Progress = { label: string; read: number; of: number; sum: number | null; unit: string };
-type Row = { unit: string; chain: string; read: number; found: number; receipt: number; same: boolean };
+/** What one chain's read found: the sum, where it was read, LST token accounts read and any rate taken from the daily read. */
+type Found = { sum: number; at: string; lstRead: number; daily: string[] };
+type Row = { unit: string; chain: string; read: number; lstRead: number; found: number; receipt: number; same: boolean; daily: string[] };
 type Result = { ok: boolean; at: string; time: string; rows: Row[] };
+type Ctx<T> = { context: { slot: number }; value: T[] };
+type TokenAccount = { data: { parsed?: { info?: { mint: string; owner: string; tokenAmount: { amount: string; decimals: number } } } } } | null;
 
 const chainName = (c: LiveCheck) => (c.chain === "solana" ? "Solana" : c.chain === "bitcoin" ? "Bitcoin" : (LIVE_EVM[c.coin] ?? c.coin));
 // staking rewards and small moves land between daily snapshots: within half a percent counts as the same holdings
@@ -39,6 +45,16 @@ async function rpc<T>(method: string, params: unknown[]): Promise<T> {
 }
 
 const amount = (n: number) => f.sol(n, "detailed");
+const pct = (d: number, of: number) => `${d >= 0 ? "+" : "−"}${Math.abs(of ? (d / of) * 100 : 0).toFixed(2)}%`;
+const diffText = (found: number, receipt: number) => (Math.abs(found - receipt) < 0.005 ? "exact" : `${found > receipt ? "+" : "−"}${amount(Math.abs(found - receipt))} (${pct(found - receipt, receipt)})`);
+const utc = (iso: string) => `${f.day(iso)}, ${iso.slice(11, 16)} UTC`;
+
+/** u64 little-endian values from a base64 account slice. */
+function u64s(b64: string, count: number): bigint[] {
+  const bytes = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0));
+  const view = new DataView(bytes.buffer);
+  return Array.from({ length: count }, (_, i) => (bytes.length >= (i + 1) * 8 ? view.getBigUint64(i * 8, true) : BigInt(0)));
+}
 
 /**
  * VERIFY LIVE: the visitor's browser re-reads every attributed address straight from the chain and adds them up,
@@ -54,6 +70,7 @@ export function VerifyLive({ checks, name }: { checks: LiveCheck[]; name: string
   const run = useRef(0);
   const total = checks.reduce((n, c) => n + c.addresses.length, 0);
   const chains = [...new Set(checks.map(chainName))].join(" and ");
+  const hasLst = checks.some((c) => c.lst.length > 0);
   const auto = useRef<() => void>(() => {});
 
   // VERIFY <TICKER> from the command line opens the receipt with ?verify=1: start once the page has settled
@@ -68,26 +85,69 @@ export function VerifyLive({ checks, name }: { checks: LiveCheck[]; name: string
 
   const log = (l: Line) => setLines((ls) => [...ls, l]);
 
-  async function solana(c: LiveCheck, id: number): Promise<{ sum: number; at: string }> {
+  async function solana(c: LiveCheck, id: number): Promise<Found> {
     log({ text: `> connecting to Solana mainnet` });
-    const slot = await rpc<number>("getSlot", [{ commitment: "confirmed" }]);
-    log({ text: `> slot ${slot.toLocaleString("en-US")}`, tone: "dim" });
     let lamports = 0;
     let read = 0;
+    let slot = 0;
     for (let i = 0; i < c.addresses.length; i += 25) {
       if (run.current !== id) throw new Error("stopped");
       const batch = c.addresses.slice(i, i + 25);
-      const r = await rpc<{ value: ({ lamports: number } | null)[] }>("getMultipleAccounts", [batch, { encoding: "base64", dataSlice: { offset: 0, length: 0 }, commitment: "confirmed" }]);
+      const r = await rpc<Ctx<{ lamports: number } | null>>("getMultipleAccounts", [batch, { encoding: "base64", dataSlice: { offset: 0, length: 0 }, commitment: "confirmed" }]);
+      slot = Math.max(slot, r.context.slot);
       lamports += r.value.reduce((s, a) => s + (a?.lamports ?? 0), 0);
       read += batch.length;
-      setProg({ label: `${c.unit} accounts`, read, of: c.addresses.length, sum: lamports / 1e9 + c.fixed, unit: c.unit });
+      setProg({ label: "wallets and stake accounts", read, of: c.addresses.length, sum: lamports / 1e9, unit: c.unit });
       await sleep(160);
     }
-    log({ text: `> read ${read} accounts`, tone: "dim" });
-    return { sum: lamports / 1e9 + c.fixed, at: `SOLANA SLOT ${slot.toLocaleString("en-US")}` };
+    log({ text: `> read ${read} wallets and stake accounts: ${amount(lamports / 1e9)} SOL`, tone: "dim" });
+    if (!c.lst.length) return { sum: lamports / 1e9, at: `SOLANA SLOT ${slot.toLocaleString("en-US")}`, lstRead: 0, daily: [] };
+
+    // Liquid staking tokens: re-read each token account, and the stake pool's SOL per token where the token has one.
+    const pools = [...new Set(c.lst.map((l) => l.pool).filter((p): p is string => !!p))];
+    const rates = new Map<string, number>();
+    if (pools.length) {
+      const r = await rpc<Ctx<{ data: [string, string] } | null>>("getMultipleAccounts", [pools, { encoding: "base64", dataSlice: { offset: POOL_TOTAL_OFFSET, length: POOL_SUPPLY_OFFSET + 8 - POOL_TOTAL_OFFSET }, commitment: "confirmed" }]);
+      slot = Math.max(slot, r.context.slot);
+      r.value.forEach((a, i) => {
+        if (!a) return;
+        const [total, supply] = u64s(a.data[0], 2);
+        if (total > BigInt(0) && supply > BigInt(0)) rates.set(pools[i], Number(total) / Number(supply));
+      });
+    }
+    const bySymbol = new Map<string, { tokens: number; sol: number; rate: number; live: boolean }>();
+    const daily = new Set<string>();
+    let lst = 0;
+    let lstRead = 0;
+    for (let i = 0; i < c.lst.length; i += 25) {
+      if (run.current !== id) throw new Error("stopped");
+      const batch = c.lst.slice(i, i + 25);
+      const r = await rpc<Ctx<TokenAccount>>("getMultipleAccounts", [batch.map((l) => l.account), { encoding: "jsonParsed", commitment: "confirmed" }]);
+      slot = Math.max(slot, r.context.slot);
+      batch.forEach((l, j) => {
+        const info = r.value[j]?.data.parsed?.info;
+        // a closed account, or one that no longer holds this token for this owner, counts as zero
+        const tokens = info && info.mint === l.mint && info.owner === l.owner ? Number(BigInt(info.tokenAmount.amount)) / 10 ** info.tokenAmount.decimals : 0;
+        const live = l.pool ? rates.get(l.pool) : undefined;
+        const rate = live ?? l.rate;
+        if (live === undefined) daily.add(`${l.symbol} at ${rate.toFixed(4)} SOL, the ${l.pool ? "stake pool" : "CoinGecko"} rate of ${utc(l.rate_at)}`);
+        const s = bySymbol.get(l.symbol) ?? { tokens: 0, sol: 0, rate, live: live !== undefined };
+        s.tokens += tokens;
+        s.sol += tokens * rate;
+        bySymbol.set(l.symbol, s);
+        lst += tokens * rate;
+      });
+      lstRead += batch.length;
+      setProg({ label: "liquid staking token accounts", read: lstRead, of: c.lst.length, sum: lamports / 1e9 + lst, unit: c.unit });
+      await sleep(160);
+    }
+    for (const [symbol, s] of bySymbol) {
+      log({ text: `> ${symbol} ${amount(s.tokens)} x ${s.rate.toFixed(4)} = ${amount(s.sol)} SOL (${s.live ? "pool rate read now" : "rate from the daily read"})`, tone: "dim" });
+    }
+    return { sum: lamports / 1e9 + lst, at: `SOLANA SLOT ${slot.toLocaleString("en-US")}`, lstRead, daily: [...daily] };
   }
 
-  async function bitcoin(c: LiveCheck, id: number): Promise<{ sum: number; at: string }> {
+  async function bitcoin(c: LiveCheck, id: number): Promise<Found> {
     log({ text: `> connecting to Bitcoin (Blockstream, mempool.space)` });
     const tip = await esplora<number>("blocks/tip/height");
     log({ text: `> block ${tip.toLocaleString("en-US")}`, tone: "dim" });
@@ -106,17 +166,17 @@ export function VerifyLive({ checks, name }: { checks: LiveCheck[]; name: string
       }),
     );
     log({ text: `> read ${read} addresses`, tone: "dim" });
-    return { sum: sats / 1e8, at: `BITCOIN BLOCK ${tip.toLocaleString("en-US")}` };
+    return { sum: sats / 1e8, at: `BITCOIN BLOCK ${tip.toLocaleString("en-US")}`, lstRead: 0, daily: [] };
   }
 
-  async function evm(c: LiveCheck, id: number): Promise<{ sum: number; at: string }> {
+  async function evm(c: LiveCheck, id: number): Promise<Found> {
     log({ text: `> connecting to ${chainName(c)} (public nodes)` });
     const sum = await readEvm(c.coin, c.addresses, (done) => {
       if (run.current === id) setProg({ label: `${c.unit} addresses`, read: done, of: c.addresses.length, sum: null, unit: c.unit });
     });
     if (run.current !== id) throw new Error("stopped");
     log({ text: `> read ${c.addresses.length} addresses`, tone: "dim" });
-    return { sum, at: `${chainName(c).toUpperCase()}, LATEST BLOCK` };
+    return { sum, at: `${chainName(c).toUpperCase()}, LATEST BLOCK`, lstRead: 0, daily: [] };
   }
 
   async function start() {
@@ -136,10 +196,15 @@ export function VerifyLive({ checks, name }: { checks: LiveCheck[]; name: string
         const diff = r.sum - c.receipt;
         const same = Math.abs(diff) <= Math.max(TOLERANCE * c.receipt, 1e-8);
         all &&= same;
-        rows.push({ unit: c.unit, chain: chainName(c), read: c.addresses.length, found: r.sum, receipt: c.receipt, same });
+        rows.push({ unit: c.unit, chain: chainName(c), read: c.addresses.length, lstRead: r.lstRead, found: r.sum, receipt: c.receipt, same, daily: r.daily });
         log({ text: `  found    ${amount(r.sum)} ${c.unit}` });
-        log({ text: `  receipt  ${amount(c.receipt)} ${c.unit}  (${Math.abs(diff) < 0.005 ? "exact" : `${diff > 0 ? "+" : ""}${amount(diff)}`})`, tone: "dim" });
-        log(same ? { text: `  ✓ matches the receipt`, tone: "ok" } : { text: `  ≠ changed since the daily snapshot: coins moved after it was read`, tone: "warn" });
+        log({ text: `  receipt  ${amount(c.receipt)} ${c.unit}`, tone: "dim" });
+        log({ text: `  diff     ${diffText(r.sum, c.receipt)}, tolerance ±${TOLERANCE * 100}%`, tone: "dim" });
+        log(
+          same
+            ? { text: `  ✓ within ${TOLERANCE * 100}% of the receipt`, tone: "ok" }
+            : { text: `  ≠ the balance at these addresses changed by more than ${TOLERANCE * 100}% since the daily read`, tone: "warn" },
+        );
       }
       const time = new Date().toISOString().slice(11, 19);
       setResult({ ok: all, at, time, rows });
@@ -170,7 +235,7 @@ export function VerifyLive({ checks, name }: { checks: LiveCheck[]; name: string
             &#9654; VERIFY LIVE
           </button>
           <p className="max-w-sm font-sans text-[12.5px] leading-snug text-muted-foreground">
-            Your browser reads every one of these addresses from {chains} right now and adds them up. No snapshot, no trust.
+            Your browser re-reads these addresses{hasLst ? " and their liquid staking tokens" : ""} on {chains} right now, adds them up and compares the sum with this receipt.
           </p>
         </div>
       ) : (
@@ -242,16 +307,23 @@ function Slip({ name, result }: { name: string; result: Result }) {
                 {r.unit} on {r.chain}
               </div>
               <Pair l="Addresses read" r={r.read.toLocaleString("en-US")} />
+              {r.lstRead ? <Pair l="LST accounts read" r={r.lstRead.toLocaleString("en-US")} /> : null}
               <Pair l="Found now" r={`${amount(r.found)}`} />
               <Pair l="Receipt said" r={`${amount(r.receipt)}`} />
-              <Pair l="Difference" r={Math.abs(r.found - r.receipt) < 0.005 ? "exact" : `${r.found > r.receipt ? "+" : ""}${amount(r.found - r.receipt)}`} />
+              <Pair l="Difference" r={diffText(r.found, r.receipt)} />
+              <Pair l="Tolerance" r={`±${TOLERANCE * 100}%`} />
+              {r.daily.map((d) => (
+                <div key={d} className="text-[#5b6069]">
+                  * {d}
+                </div>
+              ))}
             </div>
           ))}
           <div className="overflow-hidden text-[#9a9ea6] whitespace-nowrap">{rule}</div>
           <div className="pb-1 text-center text-[#5b6069]">Read by your browser, just now.</div>
           <div className={`vl-stamp mx-auto mt-2 mb-1 w-fit border-[3px] border-double px-3 py-1 text-center uppercase mix-blend-multiply ${result.ok ? "border-[#1f5fbf] text-[#1f5fbf]" : "border-[#b46a00] text-[#b46a00]"}`}>
             <div className="text-[15px] leading-tight font-bold tracking-[0.14em]">{result.ok ? "Re-checked live" : "Changed since snapshot"}</div>
-            <div className="text-[12px] font-semibold tracking-[0.12em]">{result.ok ? "matches the receipt" : "coins moved after the daily read"}</div>
+            <div className="text-[12px] font-semibold tracking-[0.12em]">{result.ok ? `within ${TOLERANCE * 100}% of the receipt` : "moved after the daily read"}</div>
           </div>
         </div>
       </div>

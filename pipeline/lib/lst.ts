@@ -1,5 +1,6 @@
 import { cg } from "./coingecko.ts";
 import { rpc } from "./solana.ts";
+import { POOL_SUPPLY_OFFSET, POOL_TOTAL_OFFSET, STAKE_POOLS } from "../../src/lib/stake-pools.ts";
 
 // Liquid staking tokens we count as SOL. Mints checked against CoinGecko symbols on 3 Dec 2026.
 export const LST_MINTS: Record<string, string> = {
@@ -15,13 +16,7 @@ export const LST_MINTS: Record<string, string> = {
   cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm: "fwdSOL",
 };
 
-// LSTs valued from their stake pool on Solana (SOL in the pool / tokens issued), not from a market price.
-// fwdSOL trades only in a near-empty pool, so its market price is far from what each token is backed by.
-export const STAKE_POOLS: Record<string, string> = {
-  cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm: "2iZHumJq19hyCYkD3xFoZ6dbiFbJ5nqbwALMdJBYQsJa",
-};
-
-/** SPL stake pool account: total_lamports at byte 258, pool_token_supply at 266. */
+/** SPL stake pool account: total_lamports and pool_token_supply, as VERIFY LIVE reads them. */
 async function stakePoolRates(): Promise<Map<string, number>> {
   const rates = new Map<string, number>();
   const entries = Object.entries(STAKE_POOLS);
@@ -32,9 +27,9 @@ async function stakePoolRates(): Promise<Map<string, number>> {
     const acc = r.value[i];
     if (!acc) return;
     const b = Buffer.from(acc.data[0], "base64");
-    if (b.length < 274) return;
-    const total = Number(b.readBigUInt64LE(258));
-    const supply = Number(b.readBigUInt64LE(266));
+    if (b.length < POOL_SUPPLY_OFFSET + 8) return;
+    const total = Number(b.readBigUInt64LE(POOL_TOTAL_OFFSET));
+    const supply = Number(b.readBigUInt64LE(POOL_SUPPLY_OFFSET));
     if (total > 0 && supply > 0) rates.set(mint, total / supply);
   });
   return rates;

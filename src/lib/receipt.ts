@@ -5,6 +5,7 @@ import { chainHolder, chainHolderIds } from "@/lib/holder";
 import { logoOf, rowLogo } from "@/lib/logos";
 import { LIVE_EVM } from "@/lib/live-read";
 import { coinLabel } from "@/lib/mnav";
+import { STAKE_POOLS } from "@/lib/stake-pools";
 
 /**
  * A proof receipt: what a holder reports next to what we found, added up from addresses anyone can open.
@@ -26,9 +27,11 @@ export type ReceiptSection = {
   price: number | null;
   read_at: string;
   at: string | null;
-  /** what the browser re-reads for VERIFY LIVE: every address of the section, and what it cannot re-read (LSTs) */
-  check: { chain: "solana" | "bitcoin" | "evm"; addresses: string[]; fixed: number } | null;
+  /** what the browser re-reads for VERIFY LIVE: every address of the section, plus each liquid staking token account */
+  check: { chain: "solana" | "bitcoin" | "evm"; addresses: string[]; lst: LiveLst[] } | null;
 };
+/** One LST token account. Pool tokens get their rate re-read live; any other LST keeps the daily CoinGecko rate, shown as such. */
+export type LiveLst = { account: string; owner: string; mint: string; symbol: string; amount: number; rate: number; pool: string | null; rate_at: string };
 export type Verdict = "verified" | "partial" | "above" | "none" | "custody";
 export type Receipt = {
   id: string;
@@ -97,7 +100,13 @@ function solSection(id: string): ReceiptSection | null {
     price: solPrice()?.usd ?? null,
     read_at: `Solana slot ${oc.slot.toLocaleString("en-US")}`,
     at: oc.fetched_at,
-    check: { chain: "solana", addresses: [...new Set([...oc.stake_accounts.map((a) => a.address), ...plain.map((w) => w.address)])], fixed: oc.lst_sol },
+    check: {
+      chain: "solana",
+      addresses: [...new Set([...oc.stake_accounts.map((a) => a.address), ...plain.map((w) => w.address)])],
+      lst: (oc.lst_holdings ?? [])
+        .filter((h) => h.sol_per_token !== null)
+        .map((h) => ({ account: h.token_account, owner: h.owner, mint: h.mint, symbol: h.symbol, amount: h.amount, rate: h.sol_per_token!, pool: STAKE_POOLS[h.mint] ?? null, rate_at: oc.lst_valuation?.fetched_at ?? oc.fetched_at })),
+    },
   };
 }
 
@@ -124,7 +133,7 @@ function chainSections(id: string): ReceiptSection[] {
       price: c.price,
       read_at: c.coin === "bitcoin" && meta.btc_block ? `Bitcoin block ${meta.btc_block.toLocaleString("en-US")}` : `${CHAIN[c.coin] ?? c.coin}, daily read`,
       at: meta.fetched_at,
-      check: c.coin === "bitcoin" ? { chain: "bitcoin" as const, addresses: c.addresses.map((a) => a.address), fixed: 0 } : LIVE_EVM[c.coin] ? { chain: "evm" as const, addresses: c.addresses.map((a) => a.address), fixed: 0 } : null,
+      check: c.coin === "bitcoin" ? { chain: "bitcoin" as const, addresses: c.addresses.map((a) => a.address), lst: [] } : LIVE_EVM[c.coin] ? { chain: "evm" as const, addresses: c.addresses.map((a) => a.address), lst: [] } : null,
     };
   });
 }
