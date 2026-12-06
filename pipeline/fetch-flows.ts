@@ -6,7 +6,7 @@
 // addresses not reached keep their cursor and the next run carries on from there.
 import { readdirSync } from "node:fs";
 import { readJson, writeJson } from "./lib/io.ts";
-import { rpc, rpcCalls } from "./lib/solana.ts";
+import { getParsedTransaction, rpc, rpcCalls } from "./lib/solana.ts";
 import { type FlowEvent, type SolTx, solEvents } from "../src/lib/sol-events.ts";
 
 const OUT = "data/onchain/flows.json";
@@ -81,7 +81,7 @@ async function main(): Promise<void> {
             }
             if (seen.has(s.signature)) continue;
             seen.add(s.signature);
-            const tx = await rpc<SolTx | null>("getTransaction", [s.signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "finalized" }], FOREVER);
+            const tx = await getParsedTransaction<SolTx | null>(s.signature, FOREVER, { commitment: "finalized" });
             read++;
             if (tx) fresh.push(...solEvents(s.signature, tx, keysOf, owner, MIN_SOL));
           }
