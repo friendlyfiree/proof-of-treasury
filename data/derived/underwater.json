@@ -1,0 +1,5054 @@
+{
+  "attribution": "Data by CoinGecko API",
+  "method": "SOL that entered each ETF's wallets and stake accounts from outside, matched against what left first in, first out, and priced at CoinGecko's daily SOL price on the day it arrived (UTC). Moves between a fund's own accounts are not arrivals.",
+  "slot": 477875109,
+  "price_through": "2026-12-05",
+  "etf": {
+    "all_sol": 20574263.9959,
+    "dated_sol": 17383558.7118,
+    "avg_entry": 119.1702,
+    "median_entry": 111.1541,
+    "excluded": [
+      {
+        "reason": "Grayscale GSOL",
+        "sol": 1306473.2696,
+        "why": "a 2021 trust converted to an ETF: its SOL was bought before the fund listed"
+      },
+      {
+        "reason": "staking rewards",
+        "sol": 1884232.0145,
+        "why": "SOL held now beyond the arrivals still held: rewards, which cost nothing, and any arrival not seen"
+      }
+    ],
+    "funds": [
+      {
+        "id": "bitwise-bsol",
+        "ticker": "BSOL",
+        "held": 10026962.8322,
+        "dated": 9576957.9463,
+        "avg_entry": 107.1447
+      },
+      {
+        "id": "21shares-asol",
+        "ticker": "ASOL",
+        "held": 4448269.2996,
+        "dated": 3218744.613,
+        "avg_entry": 168.9571
+      },
+      {
+        "id": "fidelity-fsol",
+        "ticker": "FSOL",
+        "held": 1903704.0612,
+        "dated": 1829936.8205,
+        "avg_entry": 103.6418
+      },
+      {
+        "id": "3iq-solq",
+        "ticker": "SOLQ",
+        "held": 994491.1159,
+        "dated": 925112.0569,
+        "avg_entry": 127.3128
+      },
+      {
+        "id": "morgan-stanley-msol",
+        "ticker": "MSOL",
+        "held": 446738.6408,
+        "dated": 439600.2795,
+        "avg_entry": 97.1984
+      },
+      {
+        "id": "virtune",
+        "ticker": "Virtune (all ETPs)",
+        "held": 302618.1318,
+        "dated": 280372.0717,
+        "avg_entry": 123.1709
+      },
+      {
+        "id": "purpose-soll",
+        "ticker": "SOLL",
+        "held": 273328.0961,
+        "dated": 266249.73,
+        "avg_entry": 112.0455
+      },
+      {
+        "id": "vaneck-vsol",
+        "ticker": "VSOL",
+        "held": 186064.3943,
+        "dated": 176906.4713,
+        "avg_entry": 100.9218
+      },
+      {
+        "id": "rex-osprey-ssk",
+        "ticker": "SSK",
+        "held": 168259.9614,
+        "dated": 167708.1459,
+        "avg_entry": 89.8058
+      },
+      {
+        "id": "bitwise-esol",
+        "ticker": "ESOL",
+        "held": 143773.529,
+        "dated": 143771.894,
+        "avg_entry": 132.4587
+      },
+      {
+        "id": "franklin-soez",
+        "ticker": "SOEZ",
+        "held": 138298.5549,
+        "dated": 133134.9861,
+        "avg_entry": 96.7327
+      },
+      {
+        "id": "bitwise-bsol-eu",
+        "ticker": "BSOL",
+        "held": 94648.6909,
+        "dated": 89222.4354,
+        "avg_entry": 100.1982
+      },
+      {
+        "id": "21shares-tsol",
+        "ticker": "TSOL",
+        "held": 50029.8537,
+        "dated": 47431.1311,
+        "avg_entry": 97.7861
+      },
+      {
+        "id": "hashdex-nciq",
+        "ticker": "NCIQ",
+        "held": 47837.2495,
+        "dated": 47010.0964,
+        "avg_entry": 104.3219
+      },
+      {
+        "id": "invesco-qsol",
+        "ticker": "QSOL",
+        "held": 42766.315,
+        "dated": 41400.0337,
+        "avg_entry": 91.8249
+      }
+    ],
+    "lots": [
+      {
+        "date": "2025-02-26",
+        "price": 143.9121,
+        "sol": 1054.6944,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-03-03",
+        "price": 177.4615,
+        "sol": 2036.294,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-03-05",
+        "price": 144.3442,
+        "sol": 2036.7448,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-03-06",
+        "price": 146.3837,
+        "sol": 2546.0652,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-03-11",
+        "price": 118.2556,
+        "sol": 2546.7651,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-03-12",
+        "price": 125.6092,
+        "sol": 2037.5249,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-03-17",
+        "price": 126.1208,
+        "sol": 7706.6427,
+        "funds": [
+          "ESOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-03-20",
+        "price": 136.0877,
+        "sol": 2811.0151,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-03-21",
+        "price": 127.5266,
+        "sol": 1834.6787,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-03-25",
+        "price": 140.982,
+        "sol": 796.3683,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-03-31",
+        "price": 124.6814,
+        "sol": 936.6007,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-04-02",
+        "price": 126.6451,
+        "sol": 1404.5979,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-04-08",
+        "price": 106.9396,
+        "sol": 1872.3931,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-04-09",
+        "price": 105.4982,
+        "sol": 1123.254,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-04-10",
+        "price": 119.0476,
+        "sol": 2550.9831,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-04-11",
+        "price": 112.7681,
+        "sol": 3275.6273,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-04-14",
+        "price": 128.2207,
+        "sol": 1871.787,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-04-15",
+        "price": 129.4275,
+        "sol": 2449.6181,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-04-16",
+        "price": 126.1552,
+        "sol": 2041.4612,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-04-17",
+        "price": 131.3727,
+        "sol": 3742.3624,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-04-23",
+        "price": 148.8291,
+        "sol": 935.5401,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-04-24",
+        "price": 151.138,
+        "sol": 2042.3604,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-04-28",
+        "price": 148.1816,
+        "sol": 935.1364,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-05-13",
+        "price": 174.3256,
+        "sol": 1226.7015,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-05-16",
+        "price": 169.0017,
+        "sol": 1329.146,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-05-19",
+        "price": 172.3696,
+        "sol": 1431.4669,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-05-26",
+        "price": 175.4172,
+        "sol": 2864.0337,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-05-27",
+        "price": 174.7624,
+        "sol": 1329.9499,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-05-28",
+        "price": 176.6113,
+        "sol": 1534.6422,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-06-23",
+        "price": 131.6819,
+        "sol": 3073.1654,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-06-27",
+        "price": 139.0189,
+        "sol": 3728.0543,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-07-02",
+        "price": 146.8569,
+        "sol": 2050.1223,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-07-03",
+        "price": 152.2922,
+        "sol": 2357.7703,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-07-04",
+        "price": 152.4326,
+        "sol": 1332.7261,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-07-09",
+        "price": 151.8179,
+        "sol": 1955.9617,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-07-11",
+        "price": 163.7646,
+        "sol": 1743.4641,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-07-14",
+        "price": 161.1571,
+        "sol": 2078.3183,
+        "funds": [
+          "Virtune (all ETPs)",
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-07-15",
+        "price": 162.2829,
+        "sol": 1436.11,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-07-16",
+        "price": 163.9891,
+        "sol": 1396.588,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-07-17",
+        "price": 173.8659,
+        "sol": 15726.3035,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-07-18",
+        "price": 176.239,
+        "sol": 51118.3463,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-07-19",
+        "price": 177.3472,
+        "sol": 1.0917,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-07-21",
+        "price": 181.247,
+        "sol": 6362.73,
+        "funds": [
+          "Virtune (all ETPs)",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-07-22",
+        "price": 196.273,
+        "sol": 67883.4957,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-07-23",
+        "price": 205.1943,
+        "sol": 77795.2963,
+        "funds": [
+          "ASOL",
+          "ESOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-07-24",
+        "price": 189.5659,
+        "sol": 28526.8368,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-07-25",
+        "price": 182.5273,
+        "sol": 42046.4257,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-07-27",
+        "price": 184.8279,
+        "sol": 4.1927,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-07-28",
+        "price": 188.5327,
+        "sol": 14727.1821,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-07-29",
+        "price": 183.0756,
+        "sol": 27822.9513,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-07-30",
+        "price": 181.2089,
+        "sol": 42553.3514,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-07-31",
+        "price": 177.8097,
+        "sol": 36012.5854,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-01",
+        "price": 172.0772,
+        "sol": 98.165,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-08-04",
+        "price": 161.847,
+        "sol": 42557.3573,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-05",
+        "price": 169.2369,
+        "sol": 20.8011,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-06",
+        "price": 163.9666,
+        "sol": 2536.3196,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-07",
+        "price": 168.0134,
+        "sol": 165008.4121,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-08",
+        "price": 175.2454,
+        "sol": 14739.079,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-09",
+        "price": 176.8599,
+        "sol": 9.2666,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-11",
+        "price": 182.6893,
+        "sol": 6.6023,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-12",
+        "price": 174.9573,
+        "sol": 24564.4263,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-13",
+        "price": 191.7864,
+        "sol": 23665.2937,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-08-14",
+        "price": 201.6347,
+        "sol": 6553.2923,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-15",
+        "price": 192.7789,
+        "sol": 1587.9691,
+        "funds": [
+          "ESOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-17",
+        "price": 189.7355,
+        "sol": 5.746,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-18",
+        "price": 191.5224,
+        "sol": 70443.0289,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-19",
+        "price": 183.042,
+        "sol": 8613.6808,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-08-20",
+        "price": 176.2772,
+        "sol": 24794.993,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-08-21",
+        "price": 187.6039,
+        "sol": 8.0611,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-23",
+        "price": 200.3382,
+        "sol": 6.6298,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-25",
+        "price": 205.8865,
+        "sol": 11476.3955,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-26",
+        "price": 187.1982,
+        "sol": 10725.2459,
+        "funds": [
+          "ASOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2025-08-27",
+        "price": 195.9106,
+        "sol": 19695.3335,
+        "funds": [
+          "SOLQ",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-08-28",
+        "price": 202.93,
+        "sol": 26365.9877,
+        "funds": [
+          "ASOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2025-08-29",
+        "price": 214.3988,
+        "sol": 50086.4228,
+        "funds": [
+          "ASOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2025-08-31",
+        "price": 202.7795,
+        "sol": 4.3654,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-09-01",
+        "price": 200.2317,
+        "sol": 928.8009,
+        "funds": [
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-09-02",
+        "price": 197.1323,
+        "sol": 11364.284,
+        "funds": [
+          "SOLQ",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-09-03",
+        "price": 209.1058,
+        "sol": 5027.3758,
+        "funds": [
+          "SOLQ",
+          "Virtune (all ETPs)",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-09-04",
+        "price": 210.7382,
+        "sol": 22011.6681,
+        "funds": [
+          "ASOL",
+          "SOLQ",
+          "Virtune (all ETPs)",
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-09-05",
+        "price": 202.4935,
+        "sol": 26023.4244,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)",
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-09-06",
+        "price": 203.427,
+        "sol": 4.1809,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-09-08",
+        "price": 206.4378,
+        "sol": 1134.3125,
+        "funds": [
+          "Virtune (all ETPs)",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-09-09",
+        "price": 214.3259,
+        "sol": 36510.2654,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2025-09-10",
+        "price": 217.3329,
+        "sol": 44287.9476,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-09-11",
+        "price": 224.0523,
+        "sol": 3946.8561,
+        "funds": [
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2025-09-12",
+        "price": 228.6883,
+        "sol": 38766.8281,
+        "funds": [
+          "ASOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2025-09-14",
+        "price": 242.5707,
+        "sol": 4.1981,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-09-16",
+        "price": 234.221,
+        "sol": 24623.9266,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-09-17",
+        "price": 236.9185,
+        "sol": 22449.8965,
+        "funds": [
+          "ASOL",
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-09-18",
+        "price": 244.7149,
+        "sol": 19702.4678,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-09-19",
+        "price": 247.5994,
+        "sol": 27903.5601,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-09-20",
+        "price": 238.5627,
+        "sol": 5.7654,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-09-22",
+        "price": 236.4513,
+        "sol": 69028.2851,
+        "funds": [
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2025-09-23",
+        "price": 220.4557,
+        "sol": 29543.324,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-09-24",
+        "price": 213.6986,
+        "sol": 132593.829,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-09-25",
+        "price": 211.6243,
+        "sol": 51212.3003,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)",
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-09-26",
+        "price": 193.411,
+        "sol": 37158.5231,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-09-28",
+        "price": 203.563,
+        "sol": 2.2917,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-09-29",
+        "price": 210.7475,
+        "sol": 32490.5109,
+        "funds": [
+          "ASOL",
+          "SOLQ",
+          "Virtune (all ETPs)",
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-09-30",
+        "price": 212.9237,
+        "sol": 1393.2945,
+        "funds": [
+          "ESOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-10-01",
+        "price": 208.858,
+        "sol": 103855.9751,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-10-02",
+        "price": 221.8779,
+        "sol": 27520.8666,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-10-03",
+        "price": 234.784,
+        "sol": 94564.4064,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-10-04",
+        "price": 233.044,
+        "sol": 3.6353,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-10-06",
+        "price": 228.5162,
+        "sol": 17155.4851,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-10-07",
+        "price": 232.6334,
+        "sol": 58513.6526,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-10-08",
+        "price": 220.3896,
+        "sol": 68868.142,
+        "funds": [
+          "ASOL",
+          "ESOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-10-09",
+        "price": 229.0916,
+        "sol": 54416.4953,
+        "funds": [
+          "ASOL",
+          "ESOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-10-10",
+        "price": 220.9534,
+        "sol": 18288.3082,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-10-12",
+        "price": 177.9843,
+        "sol": 4.347,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-10-13",
+        "price": 197.2147,
+        "sol": 1185.356,
+        "funds": [
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-10-14",
+        "price": 208.6063,
+        "sol": 14941.9337,
+        "funds": [
+          "ASOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2025-10-15",
+        "price": 202.585,
+        "sol": 45535.8137,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-10-16",
+        "price": 193.9819,
+        "sol": 22248.8648,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-10-18",
+        "price": 182.1459,
+        "sol": 1.5907,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-10-20",
+        "price": 187.792,
+        "sol": 13151.9159,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-10-21",
+        "price": 189.7177,
+        "sol": 29585.0085,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-10-22",
+        "price": 185.7244,
+        "sol": 1958.5583,
+        "funds": [
+          "SOLQ",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-10-23",
+        "price": 180.0885,
+        "sol": 18085.2993,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-10-24",
+        "price": 191.4105,
+        "sol": 2.626,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-10-27",
+        "price": 200.0216,
+        "sol": 1.7176,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-10-28",
+        "price": 198.7716,
+        "sol": 23020.1645,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-10-29",
+        "price": 194.2987,
+        "sol": 23024.1691,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-10-30",
+        "price": 194.0727,
+        "sol": 19027.9162,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-10-31",
+        "price": 184.4985,
+        "sol": 61481.4389,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-11-01",
+        "price": 187.1659,
+        "sol": 2.1336,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-03",
+        "price": 187.6722,
+        "sol": 14315.112,
+        "funds": [
+          "ASOL",
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-11-04",
+        "price": 165.8882,
+        "sol": 42761.2762,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-05",
+        "price": 155.1981,
+        "sol": 15896.6473,
+        "funds": [
+          "ASOL",
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-11-06",
+        "price": 162.4654,
+        "sol": 23034.4988,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-11-07",
+        "price": 155.0579,
+        "sol": 16670.0172,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-11-09",
+        "price": 157.7963,
+        "sol": 3.1263,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-10",
+        "price": 164.4108,
+        "sol": 10546.0137,
+        "funds": [
+          "ASOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2025-11-11",
+        "price": 167.3829,
+        "sol": 27974.1777,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-12",
+        "price": 154.6564,
+        "sol": 28920.6561,
+        "funds": [
+          "ASOL",
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-11-13",
+        "price": 153.2582,
+        "sol": 2.3325,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-14",
+        "price": 144.6022,
+        "sol": 16458.1134,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-15",
+        "price": 138.9855,
+        "sol": 7.2373,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-17",
+        "price": 137.139,
+        "sol": 55589.5136,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-18",
+        "price": 130.8066,
+        "sol": 64574.0919,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-19",
+        "price": 140.6209,
+        "sol": 164146.0296,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-20",
+        "price": 136.717,
+        "sol": 305885.223,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-21",
+        "price": 133.6111,
+        "sol": 175460.6203,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-23",
+        "price": 127.5526,
+        "sol": 1.1353,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-24",
+        "price": 130.5809,
+        "sol": 19467.3517,
+        "funds": [
+          "ASOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2025-11-25",
+        "price": 138.3532,
+        "sol": 365935.0967,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "ASOL",
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-11-26",
+        "price": 138.9326,
+        "sol": 305830.6285,
+        "funds": [
+          "BSOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2025-11-27",
+        "price": 143.0183,
+        "sol": 4312.8524,
+        "funds": [
+          "SOLL",
+          "ESOL",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-28",
+        "price": 140.8465,
+        "sol": 150871.7947,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-11-29",
+        "price": 137.4006,
+        "sol": 16661.2993,
+        "funds": [
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-11-30",
+        "price": 136.0233,
+        "sol": 40.0089,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-01",
+        "price": 133.8264,
+        "sol": 39.9753,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-02",
+        "price": 126.6739,
+        "sol": 143896.202,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-12-03",
+        "price": 138.6722,
+        "sol": 227021.5327,
+        "funds": [
+          "BSOL",
+          "NCIQ",
+          "Virtune (all ETPs)",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-12-04",
+        "price": 144.829,
+        "sol": 50281.7026,
+        "funds": [
+          "BSOL",
+          "SOLL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-12-05",
+        "price": 139.0163,
+        "sol": 11882.7775,
+        "funds": [
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-06",
+        "price": 133.232,
+        "sol": 17815.7298,
+        "funds": [
+          "SOLL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-12-07",
+        "price": 132.2606,
+        "sol": 42.8357,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-08",
+        "price": 131.9598,
+        "sol": 96251.6881,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-12-09",
+        "price": 133.2287,
+        "sol": 2205.2558,
+        "funds": [
+          "FSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-10",
+        "price": 137.8941,
+        "sol": 130180.699,
+        "funds": [
+          "ASOL",
+          "BSOL",
+          "FSOL"
+        ]
+      },
+      {
+        "date": "2025-12-11",
+        "price": 136.3652,
+        "sol": 47906.4431,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "ASOL",
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2025-12-12",
+        "price": 136.4737,
+        "sol": 47051.3302,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "FSOL"
+        ]
+      },
+      {
+        "date": "2025-12-13",
+        "price": 132.3024,
+        "sol": 3662.8934,
+        "funds": [
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-14",
+        "price": 133.1703,
+        "sol": 2.6999,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-12-15",
+        "price": 129.4954,
+        "sol": 297089.6232,
+        "funds": [
+          "FSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-16",
+        "price": 127.7179,
+        "sol": 41021.1619,
+        "funds": [
+          "ASOL",
+          "SOLL",
+          "Virtune (all ETPs)",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-17",
+        "price": 129.0976,
+        "sol": 24120.5734,
+        "funds": [
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-18",
+        "price": 123.1722,
+        "sol": 109102.213,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "ASOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2025-12-19",
+        "price": 119.5348,
+        "sol": 62095.1944,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2025-12-20",
+        "price": 126.194,
+        "sol": 14917.5664,
+        "funds": [
+          "SOLL",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-12-21",
+        "price": 125.782,
+        "sol": 32.2821,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-22",
+        "price": 126.0241,
+        "sol": 137346.3257,
+        "funds": [
+          "SOLQ",
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-23",
+        "price": 125.8283,
+        "sol": 3336.9394,
+        "funds": [
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-24",
+        "price": 124.0331,
+        "sol": 66446.7552,
+        "funds": [
+          "SOLL",
+          "BSOL",
+          "FSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-12-25",
+        "price": 122.4602,
+        "sol": 30.8872,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-26",
+        "price": 120.0178,
+        "sol": 45.9723,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-12-27",
+        "price": 122.1919,
+        "sol": 37.6157,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-28",
+        "price": 124.6725,
+        "sol": 37.9709,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-12-29",
+        "price": 125.1503,
+        "sol": 15044.2527,
+        "funds": [
+          "FSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2025-12-30",
+        "price": 123.1203,
+        "sol": 47.4187,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2025-12-31",
+        "price": 124.8266,
+        "sol": 31723.3558,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-01-01",
+        "price": 124.5211,
+        "sol": 42.431,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-01-02",
+        "price": 126.9562,
+        "sol": 48672.0814,
+        "funds": [
+          "FSOL",
+          "BSOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-01-03",
+        "price": 132.3168,
+        "sol": 54.8603,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-01-04",
+        "price": 133.3003,
+        "sol": 51.7693,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-01-05",
+        "price": 134.4317,
+        "sol": 47577.2917,
+        "funds": [
+          "SOLQ",
+          "FSOL",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-01-06",
+        "price": 138.0003,
+        "sol": 144966.8,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "SOLL",
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-01-07",
+        "price": 140.8297,
+        "sol": 3329.2899,
+        "funds": [
+          "SOLQ",
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-01-08",
+        "price": 136.1985,
+        "sol": 16587.0694,
+        "funds": [
+          "BSOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2026-01-09",
+        "price": 138.3793,
+        "sol": 61870.5189,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-01-10",
+        "price": 135.8671,
+        "sol": 55.0433,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-01-11",
+        "price": 135.8431,
+        "sol": 64.2027,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-01-12",
+        "price": 139.3202,
+        "sol": 22325.1459,
+        "funds": [
+          "SOLQ",
+          "FSOL",
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-01-13",
+        "price": 139.0723,
+        "sol": 92926.4222,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "SOLQ",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-01-14",
+        "price": 145.7386,
+        "sol": 26092.9975,
+        "funds": [
+          "ASOL",
+          "FSOL",
+          "ESOL",
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-01-15",
+        "price": 146.5108,
+        "sol": 160925.245,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "FSOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2026-01-16",
+        "price": 142.3753,
+        "sol": 22047.579,
+        "funds": [
+          "BSOL",
+          "ESOL",
+          "SOLL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-01-17",
+        "price": 144.9119,
+        "sol": 65.9599,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-01-18",
+        "price": 143.6843,
+        "sol": 66.6295,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-01-19",
+        "price": 135.5033,
+        "sol": 67.1114,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-01-20",
+        "price": 133.4132,
+        "sol": 16386.5752,
+        "funds": [
+          "FSOL",
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-01-21",
+        "price": 126.1076,
+        "sol": 16968.7628,
+        "funds": [
+          "ASOL",
+          "FSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-01-22",
+        "price": 129.7262,
+        "sol": 86.464,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-01-23",
+        "price": 128.5016,
+        "sol": 24327.9237,
+        "funds": [
+          "BSOL",
+          "FSOL"
+        ]
+      },
+      {
+        "date": "2026-01-24",
+        "price": 127.4541,
+        "sol": 97.733,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-01-25",
+        "price": 127.391,
+        "sol": 105.276,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-01-26",
+        "price": 118.662,
+        "sol": 13055.1989,
+        "funds": [
+          "SOLQ",
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-01-27",
+        "price": 124.1865,
+        "sol": 57042.6038,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "FSOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-01-28",
+        "price": 127.2051,
+        "sol": 7128.7532,
+        "funds": [
+          "FSOL",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-01-29",
+        "price": 125.365,
+        "sol": 39908.6429,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-01-30",
+        "price": 117.883,
+        "sol": 13524.1166,
+        "funds": [
+          "ASOL",
+          "FSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-01-31",
+        "price": 117.4775,
+        "sol": 5380.1647,
+        "funds": [
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-02-01",
+        "price": 105.4928,
+        "sol": 91.3414,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-02-02",
+        "price": 100.8811,
+        "sol": 15042.0272,
+        "funds": [
+          "FSOL",
+          "Virtune (all ETPs)",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-02-03",
+        "price": 104.3922,
+        "sol": 49979.2044,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "SOLQ",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-02-04",
+        "price": 97.6309,
+        "sol": 8471.9058,
+        "funds": [
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-02-05",
+        "price": 92.0569,
+        "sol": 30645.9287,
+        "funds": [
+          "FSOL",
+          "ASOL",
+          "Virtune (all ETPs)",
+          "ESOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-02-06",
+        "price": 78.4043,
+        "sol": 31894.4137,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-02-07",
+        "price": 86.9776,
+        "sol": 83.8814,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-02-08",
+        "price": 87.5435,
+        "sol": 73.206,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-02-09",
+        "price": 87.2358,
+        "sol": 5078.5354,
+        "funds": [
+          "Virtune (all ETPs)",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-02-10",
+        "price": 86.8027,
+        "sol": 26111.49,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "Virtune (all ETPs)",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2026-02-11",
+        "price": 82.9768,
+        "sol": 97860.1196,
+        "funds": [
+          "BSOL",
+          "SOLL",
+          "FSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-02-12",
+        "price": 79.5593,
+        "sol": 11305.6569,
+        "funds": [
+          "ASOL",
+          "ESOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-02-13",
+        "price": 78.6297,
+        "sol": 29392.3339,
+        "funds": [
+          "BSOL",
+          "Virtune (all ETPs)",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-02-14",
+        "price": 84.4579,
+        "sol": 91.3671,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-02-15",
+        "price": 88.1631,
+        "sol": 84.5996,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-02-16",
+        "price": 86.2854,
+        "sol": 80.0664,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-02-17",
+        "price": 86.5771,
+        "sol": 34793.3754,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "FSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-02-18",
+        "price": 85.3436,
+        "sol": 22750.2752,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-02-19",
+        "price": 81.7582,
+        "sol": 22189.0064,
+        "funds": [
+          "BSOL",
+          "Virtune (all ETPs)",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-02-20",
+        "price": 82.6526,
+        "sol": 80615.3763,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-02-21",
+        "price": 84.7978,
+        "sol": 89.5966,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-02-22",
+        "price": 85.4564,
+        "sol": 97.2169,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-02-23",
+        "price": 78.7499,
+        "sol": 44340.0121,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-02-24",
+        "price": 78.2699,
+        "sol": 96072.87,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "ASOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2026-02-25",
+        "price": 79.1552,
+        "sol": 53341.486,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "Virtune (all ETPs)",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2026-02-26",
+        "price": 88.0792,
+        "sol": 347551.4837,
+        "funds": [
+          "BSOL",
+          "FSOL"
+        ]
+      },
+      {
+        "date": "2026-02-27",
+        "price": 86.0794,
+        "sol": 893.1065,
+        "funds": [
+          "NCIQ",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-02-28",
+        "price": 82.0442,
+        "sol": 1237.6182,
+        "funds": [
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-03-01",
+        "price": 84.6749,
+        "sol": 87.2603,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-03-02",
+        "price": 83.7399,
+        "sol": 22218.7068,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-03-03",
+        "price": 86.751,
+        "sol": 204778.7577,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "NCIQ",
+          "Virtune (all ETPs)",
+          "ESOL",
+          "SOLQ",
+          "QSOL"
+        ]
+      },
+      {
+        "date": "2026-03-04",
+        "price": 87.0516,
+        "sol": 20910.2435,
+        "funds": [
+          "SOEZ",
+          "SOLQ",
+          "QSOL",
+          "ASOL",
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-03-05",
+        "price": 91.073,
+        "sol": 207034.3526,
+        "funds": [
+          "BSOL",
+          "Virtune (all ETPs)",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-03-06",
+        "price": 88.951,
+        "sol": 19066.4719,
+        "funds": [
+          "ASOL",
+          "QSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-03-07",
+        "price": 84.732,
+        "sol": 1531.3328,
+        "funds": [
+          "SOLL",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-03-08",
+        "price": 83.623,
+        "sol": 104.2471,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-03-09",
+        "price": 81.8843,
+        "sol": 5244.8171,
+        "funds": [
+          "QSOL",
+          "ASOL",
+          "BSOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-03-10",
+        "price": 85.0209,
+        "sol": 10022.8174,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)",
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-03-11",
+        "price": 85.8956,
+        "sol": 6076.6803,
+        "funds": [
+          "SOLQ",
+          "ASOL",
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-03-12",
+        "price": 86.5582,
+        "sol": 41492.946,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2026-03-13",
+        "price": 86.9132,
+        "sol": 49166.5005,
+        "funds": [
+          "BSOL",
+          "SOLL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-03-15",
+        "price": 88.224,
+        "sol": 94.0073,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-03-16",
+        "price": 92.8425,
+        "sol": 88389.1709,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2026-03-17",
+        "price": 95.8931,
+        "sol": 51631.6618,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "QSOL",
+          "NCIQ"
+        ]
+      },
+      {
+        "date": "2026-03-18",
+        "price": 94.8883,
+        "sol": 193382.339,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-03-19",
+        "price": 90.1155,
+        "sol": 156.9037,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-03-20",
+        "price": 89.1381,
+        "sol": 17772.8587,
+        "funds": [
+          "SOEZ",
+          "FSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-03-21",
+        "price": 89.881,
+        "sol": 74.4962,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-03-22",
+        "price": 86.9407,
+        "sol": 82.5471,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-03-23",
+        "price": 86.51,
+        "sol": 22105.1273,
+        "funds": [
+          "SOLQ",
+          "ASOL",
+          "SOEZ"
+        ]
+      },
+      {
+        "date": "2026-03-24",
+        "price": 91.62,
+        "sol": 12733.7044,
+        "funds": [
+          "ASOL",
+          "SOLQ",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-03-25",
+        "price": 90.9564,
+        "sol": 70098.8313,
+        "funds": [
+          "SOEZ",
+          "BSOL",
+          "QSOL",
+          "NCIQ",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-03-26",
+        "price": 91.7964,
+        "sol": 26825.9446,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-03-27",
+        "price": 86.56,
+        "sol": 113.5458,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "ASOL",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-03-28",
+        "price": 83.0057,
+        "sol": 75.211,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-03-29",
+        "price": 82.1077,
+        "sol": 84.4673,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-03-30",
+        "price": 81.3867,
+        "sol": 73.1238,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-03-31",
+        "price": 82.4461,
+        "sol": 217.4534,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-04-01",
+        "price": 83.0393,
+        "sol": 2927.9863,
+        "funds": [
+          "Virtune (all ETPs)",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-04-02",
+        "price": 81.212,
+        "sol": 10038.705,
+        "funds": [
+          "ASOL",
+          "BSOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-04-03",
+        "price": 79.0495,
+        "sol": 77.0175,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-04-05",
+        "price": 80.9065,
+        "sol": 154.8388,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-04-06",
+        "price": 82.5414,
+        "sol": 82.1755,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-04-07",
+        "price": 80.1439,
+        "sol": 5025.4529,
+        "funds": [
+          "QSOL",
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-04-08",
+        "price": 85.7378,
+        "sol": 2686.5086,
+        "funds": [
+          "Virtune (all ETPs)",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-04-09",
+        "price": 82.5286,
+        "sol": 81.6031,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-04-10",
+        "price": 83.3019,
+        "sol": 386.5837,
+        "funds": [
+          "FSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-04-11",
+        "price": 84.8077,
+        "sol": 68.7561,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-04-12",
+        "price": 84.9321,
+        "sol": 63.8063,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-04-13",
+        "price": 81.4868,
+        "sol": 139311.0168,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-04-14",
+        "price": 86.6357,
+        "sol": 8992.5946,
+        "funds": [
+          "SOLL",
+          "FSOL",
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-04-15",
+        "price": 83.8194,
+        "sol": 16235.5194,
+        "funds": [
+          "FSOL",
+          "ESOL",
+          "SOLL",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-04-16",
+        "price": 84.9603,
+        "sol": 43121.6804,
+        "funds": [
+          "BSOL",
+          "SOLL",
+          "Virtune (all ETPs)",
+          "SOEZ"
+        ]
+      },
+      {
+        "date": "2026-04-17",
+        "price": 89.0959,
+        "sol": 191457.8222,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-04-18",
+        "price": 88.83,
+        "sol": 68.7727,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-04-19",
+        "price": 86.1659,
+        "sol": 54.3127,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-04-20",
+        "price": 83.5092,
+        "sol": 148354.5582,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2026-04-21",
+        "price": 85.2941,
+        "sol": 28633.145,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)",
+          "QSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-04-22",
+        "price": 86.0424,
+        "sol": 1466.0795,
+        "funds": [
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-04-23",
+        "price": 86.9316,
+        "sol": 2025.033,
+        "funds": [
+          "SOLQ",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-04-24",
+        "price": 86.1401,
+        "sol": 84326.3236,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "FSOL"
+        ]
+      },
+      {
+        "date": "2026-04-25",
+        "price": 86.2186,
+        "sol": 1.9284,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-04-27",
+        "price": 86.9373,
+        "sol": 569.4633,
+        "funds": [
+          "SOLL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-04-28",
+        "price": 84.8096,
+        "sol": 7136.1169,
+        "funds": [
+          "ASOL",
+          "SOLQ",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-04-29",
+        "price": 84.046,
+        "sol": 1500.3178,
+        "funds": [
+          "SOLL",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-04-30",
+        "price": 83.0356,
+        "sol": 84.6536,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-05-01",
+        "price": 83.04,
+        "sol": 84.6438,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-05-03",
+        "price": 84.2628,
+        "sol": 2.9968,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-05-04",
+        "price": 83.8417,
+        "sol": 10219.6377,
+        "funds": [
+          "FSOL",
+          "Virtune (all ETPs)",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-05-05",
+        "price": 84.0845,
+        "sol": 35565.4656,
+        "funds": [
+          "BSOL",
+          "ESOL",
+          "SOLL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-05-06",
+        "price": 86.3049,
+        "sol": 27395.4752,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2026-05-07",
+        "price": 89.1654,
+        "sol": 255760.7874,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "SOLQ",
+          "SOLL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-05-08",
+        "price": 88.4323,
+        "sol": 69136.3201,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-05-09",
+        "price": 92.0052,
+        "sol": 4.1142,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-05-11",
+        "price": 96.4109,
+        "sol": 93490.9257,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-05-12",
+        "price": 97.2524,
+        "sol": 244947.6999,
+        "funds": [
+          "BSOL",
+          "FSOL"
+        ]
+      },
+      {
+        "date": "2026-05-13",
+        "price": 94.2851,
+        "sol": 182838.9945,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "FSOL"
+        ]
+      },
+      {
+        "date": "2026-05-14",
+        "price": 91.1181,
+        "sol": 23706.4599,
+        "funds": [
+          "FSOL",
+          "SOLQ",
+          "ASOL",
+          "BSOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-05-15",
+        "price": 92.1199,
+        "sol": 87025.5507,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "ASOL",
+          "ESOL"
+        ]
+      },
+      {
+        "date": "2026-05-17",
+        "price": 86.5169,
+        "sol": 1.7884,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-05-18",
+        "price": 85.1828,
+        "sol": 28650.1902,
+        "funds": [
+          "FSOL",
+          "Virtune (all ETPs)",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-05-19",
+        "price": 85.3192,
+        "sol": 20698.7937,
+        "funds": [
+          "FSOL",
+          "BSOL",
+          "NCIQ",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-05-20",
+        "price": 84.1908,
+        "sol": 4892.9679,
+        "funds": [
+          "VSOL",
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-05-21",
+        "price": 86.0587,
+        "sol": 32166.7996,
+        "funds": [
+          "FSOL",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-05-22",
+        "price": 87.1739,
+        "sol": 29902.8639,
+        "funds": [
+          "FSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-05-23",
+        "price": 84.3119,
+        "sol": 1.2564,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-05-25",
+        "price": 85.223,
+        "sol": 4.0507,
+        "funds": [
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-05-26",
+        "price": 84.9841,
+        "sol": 27090.6777,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-05-27",
+        "price": 83.6729,
+        "sol": 75.1669,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-05-28",
+        "price": 82.339,
+        "sol": 35702.6158,
+        "funds": [
+          "BSOL",
+          "VSOL",
+          "FSOL",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-05-29",
+        "price": 82.0439,
+        "sol": 309807.3479,
+        "funds": [
+          "FSOL",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-05-30",
+        "price": 81.977,
+        "sol": 3.8526,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-05-31",
+        "price": 82.6865,
+        "sol": 3.3852,
+        "funds": [
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-06-01",
+        "price": 82.3376,
+        "sol": 24331.5423,
+        "funds": [
+          "FSOL",
+          "SOLQ",
+          "BSOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-06-02",
+        "price": 81.161,
+        "sol": 168.8966,
+        "funds": [
+          "BSOL",
+          "NCIQ",
+          "VSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-06-03",
+        "price": 74.139,
+        "sol": 1474.6589,
+        "funds": [
+          "ASOL",
+          "BSOL",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-06-04",
+        "price": 71.5437,
+        "sol": 124.1328,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-06-05",
+        "price": 68.8109,
+        "sol": 8382.9637,
+        "funds": [
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-06-06",
+        "price": 63.6331,
+        "sol": 7.7311,
+        "funds": [
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-06-08",
+        "price": 66.4248,
+        "sol": 41549.0393,
+        "funds": [
+          "FSOL",
+          "SOLQ",
+          "Virtune (all ETPs)",
+          "SOLL",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-06-09",
+        "price": 66.8026,
+        "sol": 31798.8299,
+        "funds": [
+          "ASOL",
+          "FSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-06-10",
+        "price": 64.9238,
+        "sol": 34945.9909,
+        "funds": [
+          "ASOL",
+          "FSOL",
+          "VSOL",
+          "BSOL",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-06-11",
+        "price": 63.1821,
+        "sol": 1481.2446,
+        "funds": [
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-06-12",
+        "price": 66.8166,
+        "sol": 8032.6835,
+        "funds": [
+          "Virtune (all ETPs)",
+          "SOLQ",
+          "NCIQ",
+          "FSOL",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-06-14",
+        "price": 68.8799,
+        "sol": 4.1356,
+        "funds": [
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-06-15",
+        "price": 71.2182,
+        "sol": 333.5831,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-06-16",
+        "price": 73.9491,
+        "sol": 51483.0894,
+        "funds": [
+          "FSOL",
+          "ASOL",
+          "ESOL",
+          "BSOL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2026-06-17",
+        "price": 73.4631,
+        "sol": 12800.0587,
+        "funds": [
+          "ASOL",
+          "VSOL",
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-06-18",
+        "price": 71.9844,
+        "sol": 19960.7051,
+        "funds": [
+          "FSOL",
+          "Virtune (all ETPs)",
+          "SOLQ",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-06-19",
+        "price": 69.6488,
+        "sol": 76.4166,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-06-20",
+        "price": 69.6751,
+        "sol": 68.4241,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-06-21",
+        "price": 73.18,
+        "sol": 56.4432,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-06-22",
+        "price": 72.4226,
+        "sol": 59661.9002,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-06-23",
+        "price": 71.8483,
+        "sol": 54725.7588,
+        "funds": [
+          "SOLQ",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-06-24",
+        "price": 69.6086,
+        "sol": 6766.0426,
+        "funds": [
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-06-25",
+        "price": 67.9488,
+        "sol": 798.5107,
+        "funds": [
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-06-26",
+        "price": 67.632,
+        "sol": 42892.687,
+        "funds": [
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-06-27",
+        "price": 71.8142,
+        "sol": 74.273,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-06-28",
+        "price": 70.4048,
+        "sol": 100.3439,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-06-29",
+        "price": 71.2725,
+        "sol": 33340.6491,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-06-30",
+        "price": 75.015,
+        "sol": 73046.3959,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-07-01",
+        "price": 73.5648,
+        "sol": 286.308,
+        "funds": [
+          "Virtune (all ETPs)",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-07-02",
+        "price": 77.3615,
+        "sol": 58167.0561,
+        "funds": [
+          "BSOL",
+          "Virtune (all ETPs)",
+          "SOLQ",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-07-03",
+        "price": 80.6197,
+        "sol": 27279.4231,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-07-04",
+        "price": 82.2912,
+        "sol": 109.6855,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-07-05",
+        "price": 81.7035,
+        "sol": 76.3222,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-07-06",
+        "price": 81.5156,
+        "sol": 47271.2652,
+        "funds": [
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-07-07",
+        "price": 81.8884,
+        "sol": 158188.2911,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-07-08",
+        "price": 80.586,
+        "sol": 37192.0078,
+        "funds": [
+          "FSOL",
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-07-09",
+        "price": 77.7889,
+        "sol": 8917.9903,
+        "funds": [
+          "SOLQ",
+          "SOLL",
+          "ASOL",
+          "BSOL",
+          "SOEZ"
+        ]
+      },
+      {
+        "date": "2026-07-10",
+        "price": 77.9922,
+        "sol": 3534.9131,
+        "funds": [
+          "VSOL",
+          "ASOL",
+          "BSOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-07-11",
+        "price": 78.0688,
+        "sol": 62.595,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-07-12",
+        "price": 76.7156,
+        "sol": 66.0205,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-07-13",
+        "price": 76.8699,
+        "sol": 75.5067,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-07-14",
+        "price": 74.9313,
+        "sol": 7149.7455,
+        "funds": [
+          "SOLQ",
+          "SOEZ",
+          "BSOL",
+          "SOLL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-07-15",
+        "price": 77.8086,
+        "sol": 77.6134,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-07-16",
+        "price": 77.2386,
+        "sol": 8762.647,
+        "funds": [
+          "FSOL",
+          "SOLL",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-07-17",
+        "price": 75.2692,
+        "sol": 2795.2149,
+        "funds": [
+          "Virtune (all ETPs)",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-07-18",
+        "price": 75.002,
+        "sol": 116.2216,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-07-20",
+        "price": 76.3118,
+        "sol": 293.0487,
+        "funds": [
+          "FSOL",
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-07-21",
+        "price": 77.7489,
+        "sol": 38389.5123,
+        "funds": [
+          "BSOL",
+          "SOLL",
+          "SOLQ"
+        ]
+      },
+      {
+        "date": "2026-07-22",
+        "price": 78.0882,
+        "sol": 75065.3871,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-07-23",
+        "price": 77.9393,
+        "sol": 3034.4802,
+        "funds": [
+          "FSOL",
+          "BSOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-07-24",
+        "price": 75.8513,
+        "sol": 2751.7726,
+        "funds": [
+          "Virtune (all ETPs)",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-07-25",
+        "price": 73.9078,
+        "sol": 86.8657,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-07-26",
+        "price": 74.4771,
+        "sol": 74.3029,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-07-27",
+        "price": 76.6902,
+        "sol": 1491.7414,
+        "funds": [
+          "SOLL",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-07-28",
+        "price": 74.1431,
+        "sol": 13748.1026,
+        "funds": [
+          "BSOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-07-29",
+        "price": 73.7723,
+        "sol": 31015.0561,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-07-30",
+        "price": 73.6112,
+        "sol": 112004.8888,
+        "funds": [
+          "MSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-07-31",
+        "price": 74.463,
+        "sol": 5648.1401,
+        "funds": [
+          "MSOL",
+          "SOLL",
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-08-01",
+        "price": 72.795,
+        "sol": 78.5874,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-08-02",
+        "price": 71.8941,
+        "sol": 82.724,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-08-03",
+        "price": 73.5466,
+        "sol": 10557.9937,
+        "funds": [
+          "MSOL",
+          "ASOL",
+          "BSOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-08-04",
+        "price": 73.4886,
+        "sol": 2222.5127,
+        "funds": [
+          "SOLQ",
+          "BSOL",
+          "Virtune (all ETPs)",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-08-05",
+        "price": 73.7132,
+        "sol": 16253.9607,
+        "funds": [
+          "MSOL",
+          "ASOL",
+          "NCIQ",
+          "BSOL",
+          "SOEZ"
+        ]
+      },
+      {
+        "date": "2026-08-06",
+        "price": 73.9856,
+        "sol": 215.1863,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-08-07",
+        "price": 72.6305,
+        "sol": 219.4432,
+        "funds": [
+          "ASOL",
+          "BSOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-08-08",
+        "price": 73.6175,
+        "sol": 102.4067,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-08-09",
+        "price": 75.9598,
+        "sol": 102.5444,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-08-10",
+        "price": 76.2137,
+        "sol": 137.8091,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-08-11",
+        "price": 75.9248,
+        "sol": 133759.0726,
+        "funds": [
+          "BSOL",
+          "Virtune (all ETPs)",
+          "ASOL",
+          "SOLL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-08-12",
+        "price": 76.2162,
+        "sol": 19477.2085,
+        "funds": [
+          "MSOL",
+          "FSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-08-13",
+        "price": 75.5588,
+        "sol": 3518.5736,
+        "funds": [
+          "SOLQ",
+          "SOLL",
+          "BSOL",
+          "SOEZ",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-08-14",
+        "price": 76.2021,
+        "sol": 3940.5324,
+        "funds": [
+          "SOLQ",
+          "SOLL",
+          "FSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-08-15",
+        "price": 75.3355,
+        "sol": 112.174,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-08-16",
+        "price": 75.2798,
+        "sol": 87.697,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-08-17",
+        "price": 74.5477,
+        "sol": 125.8796,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-08-18",
+        "price": 75.973,
+        "sol": 2106.6527,
+        "funds": [
+          "SOLQ",
+          "BSOL",
+          "SOEZ"
+        ]
+      },
+      {
+        "date": "2026-08-19",
+        "price": 77.0019,
+        "sol": 20692.5985,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-08-20",
+        "price": 85.3331,
+        "sol": 79301.4336,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-08-21",
+        "price": 87.652,
+        "sol": 93586.4111,
+        "funds": [
+          "BSOL",
+          "VSOL",
+          "ASOL",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-08-22",
+        "price": 93.6938,
+        "sol": 120.9901,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-08-23",
+        "price": 93.8847,
+        "sol": 130.0924,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-08-24",
+        "price": 95.4076,
+        "sol": 112925.3654,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "NCIQ",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-08-25",
+        "price": 98.8672,
+        "sol": 312717.6321,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "SOLQ",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-08-26",
+        "price": 96.5763,
+        "sol": 311562.7647,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "SOEZ",
+          "VSOL",
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-08-27",
+        "price": 102.0489,
+        "sol": 84623.9845,
+        "funds": [
+          "MSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-08-28",
+        "price": 109.1773,
+        "sol": 479245.954,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "MSOL",
+          "VSOL",
+          "ASOL",
+          "TSOL",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-08-29",
+        "price": 104.1141,
+        "sol": 153.9544,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-08-30",
+        "price": 105.5939,
+        "sol": 131.6309,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-08-31",
+        "price": 101.6829,
+        "sol": 158386.9255,
+        "funds": [
+          "BSOL",
+          "SOEZ",
+          "VSOL",
+          "QSOL",
+          "SOLQ",
+          "ASOL",
+          "ESOL",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-09-01",
+        "price": 103.0107,
+        "sol": 13926.0887,
+        "funds": [
+          "FSOL",
+          "Virtune (all ETPs)",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-09-02",
+        "price": 99.9653,
+        "sol": 96115.6933,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "ASOL",
+          "MSOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-03",
+        "price": 100.3906,
+        "sol": 63491.4404,
+        "funds": [
+          "VSOL",
+          "NCIQ",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-09-04",
+        "price": 103.9605,
+        "sol": 29398.614,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-09-05",
+        "price": 101.9291,
+        "sol": 53.5824,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-09-06",
+        "price": 103.1664,
+        "sol": 82.7716,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-09-07",
+        "price": 106.4901,
+        "sol": 115.5639,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-08",
+        "price": 103.7724,
+        "sol": 13677.7295,
+        "funds": [
+          "ESOL",
+          "Virtune (all ETPs)",
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-09",
+        "price": 103.3601,
+        "sol": 24474.3713,
+        "funds": [
+          "MSOL",
+          "TSOL",
+          "ASOL",
+          "SOLQ",
+          "BSOL",
+          "SOEZ"
+        ]
+      },
+      {
+        "date": "2026-09-10",
+        "price": 101.5683,
+        "sol": 119265.8678,
+        "funds": [
+          "BSOL",
+          "MSOL",
+          "ASOL",
+          "SOLL",
+          "Virtune (all ETPs)",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-11",
+        "price": 98.6313,
+        "sol": 9073.8682,
+        "funds": [
+          "FSOL",
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-12",
+        "price": 102.3944,
+        "sol": 138.3646,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-09-13",
+        "price": 101.7524,
+        "sol": 126.9801,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-14",
+        "price": 99.326,
+        "sol": 45892.9258,
+        "funds": [
+          "BSOL",
+          "FSOL"
+        ]
+      },
+      {
+        "date": "2026-09-15",
+        "price": 102.5137,
+        "sol": 69785.4736,
+        "funds": [
+          "BSOL",
+          "NCIQ",
+          "FSOL",
+          "MSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-16",
+        "price": 96.8735,
+        "sol": 17939.8734,
+        "funds": [
+          "BSOL",
+          "Virtune (all ETPs)",
+          "SOLQ",
+          "MSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-17",
+        "price": 98.5424,
+        "sol": 27662.789,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-09-18",
+        "price": 101.5691,
+        "sol": 925.6531,
+        "funds": [
+          "MSOL",
+          "BSOL",
+          "SOEZ",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-19",
+        "price": 112.7021,
+        "sol": 143.8334,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-20",
+        "price": 111.0153,
+        "sol": 163.9083,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-21",
+        "price": 111.1541,
+        "sol": 419767.4589,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-09-22",
+        "price": 118.8722,
+        "sol": 241217.7823,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "FSOL",
+          "SOEZ",
+          "SOLL",
+          "Virtune (all ETPs)",
+          "ESOL",
+          "MSOL",
+          "SOLQ",
+          "TSOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-23",
+        "price": 118.5071,
+        "sol": 249375.8929,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-24",
+        "price": 114.9854,
+        "sol": 126614.2023,
+        "funds": [
+          "FSOL",
+          "BSOL",
+          "MSOL",
+          "VSOL",
+          "SOLQ",
+          "Virtune (all ETPs)",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-09-25",
+        "price": 117.0095,
+        "sol": 292798.6631,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "SOLQ",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-09-26",
+        "price": 122.081,
+        "sol": 167.8682,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-27",
+        "price": 121.3788,
+        "sol": 149.6267,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-09-28",
+        "price": 121.9555,
+        "sol": 546605.6513,
+        "funds": [
+          "BSOL",
+          "MSOL",
+          "FSOL",
+          "VSOL",
+          "Virtune (all ETPs)",
+          "ASOL",
+          "SOLL"
+        ]
+      },
+      {
+        "date": "2026-09-29",
+        "price": 118.8202,
+        "sol": 97111.0796,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2026-09-30",
+        "price": 119.0932,
+        "sol": 66084.1012,
+        "funds": [
+          "BSOL",
+          "MSOL",
+          "TSOL",
+          "ESOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-10-01",
+        "price": 118.04,
+        "sol": 71743.6314,
+        "funds": [
+          "MSOL",
+          "FSOL",
+          "Virtune (all ETPs)",
+          "SOLQ",
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-10-02",
+        "price": 118.3818,
+        "sol": 15174.6205,
+        "funds": [
+          "ASOL",
+          "TSOL",
+          "BSOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-10-03",
+        "price": 118.5893,
+        "sol": 135.9679,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-10-04",
+        "price": 119.6016,
+        "sol": 162.9794,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-10-05",
+        "price": 121.516,
+        "sol": 20118.4739,
+        "funds": [
+          "BSOL",
+          "SOLQ",
+          "Virtune (all ETPs)",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-10-06",
+        "price": 120.7634,
+        "sol": 39525.0117,
+        "funds": [
+          "VSOL",
+          "SOLQ",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-10-07",
+        "price": 120.6806,
+        "sol": 10877.9055,
+        "funds": [
+          "TSOL",
+          "SOLQ",
+          "SOLL",
+          "BSOL",
+          "QSOL"
+        ]
+      },
+      {
+        "date": "2026-10-08",
+        "price": 116.2261,
+        "sol": 265.3738,
+        "funds": [
+          "BSOL",
+          "ASOL",
+          "Virtune (all ETPs)",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-10-09",
+        "price": 109.5077,
+        "sol": 24113.1331,
+        "funds": [
+          "MSOL",
+          "SOLQ",
+          "QSOL",
+          "BSOL",
+          "SOLL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-10-10",
+        "price": 109.0743,
+        "sol": 126.7919,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-10-11",
+        "price": 109.9998,
+        "sol": 115.9913,
+        "funds": [
+          "BSOL",
+          "VSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-10-12",
+        "price": 111.2523,
+        "sol": 23523.8637,
+        "funds": [
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-10-13",
+        "price": 105.6365,
+        "sol": 1776.8963,
+        "funds": [
+          "BSOL",
+          "SOLL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-10-14",
+        "price": 106.7489,
+        "sol": 5754.2647,
+        "funds": [
+          "SOLL",
+          "SOLQ",
+          "BSOL",
+          "MSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-10-15",
+        "price": 104.1938,
+        "sol": 11745.1591,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)",
+          "SOLQ",
+          "SOLL",
+          "BSOL",
+          "SOEZ"
+        ]
+      },
+      {
+        "date": "2026-10-16",
+        "price": 105.3442,
+        "sol": 4003.6123,
+        "funds": [
+          "SOLQ",
+          "ASOL",
+          "BSOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-10-17",
+        "price": 104.3166,
+        "sol": 111.9936,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-10-18",
+        "price": 103.3616,
+        "sol": 103.4903,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-10-19",
+        "price": 103.9996,
+        "sol": 131.0992,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-10-20",
+        "price": 104.9774,
+        "sol": 8886.0554,
+        "funds": [
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-10-21",
+        "price": 106.3859,
+        "sol": 6597.6914,
+        "funds": [
+          "ASOL",
+          "SOLQ",
+          "BSOL",
+          "FSOL"
+        ]
+      },
+      {
+        "date": "2026-10-22",
+        "price": 106.9383,
+        "sol": 8001.0832,
+        "funds": [
+          "MSOL",
+          "SOLL",
+          "BSOL",
+          "FSOL",
+          "SOEZ"
+        ]
+      },
+      {
+        "date": "2026-10-23",
+        "price": 103.5398,
+        "sol": 3523.6703,
+        "funds": [
+          "SOLL",
+          "FSOL",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-10-24",
+        "price": 102.7372,
+        "sol": 102.7394,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-10-25",
+        "price": 102.2658,
+        "sol": 85.4176,
+        "funds": [
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-10-26",
+        "price": 101.2414,
+        "sol": 4124.1327,
+        "funds": [
+          "ASOL",
+          "SOLL",
+          "BSOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-10-27",
+        "price": 100.7546,
+        "sol": 8281.2241,
+        "funds": [
+          "MSOL",
+          "BSOL",
+          "FSOL"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "price": 101.1992,
+        "sol": 7757.3752,
+        "funds": [
+          "ASOL",
+          "ESOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-10-29",
+        "price": 102.3169,
+        "sol": 776.4442,
+        "funds": [
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-10-30",
+        "price": 95.4749,
+        "sol": 25000.9493,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-10-31",
+        "price": 96.2533,
+        "sol": 89.6982,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-01",
+        "price": 95.4156,
+        "sol": 70.5327,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-02",
+        "price": 94.4785,
+        "sol": 133011.2728,
+        "funds": [
+          "SSK",
+          "ASOL",
+          "SOLQ",
+          "Virtune (all ETPs)",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-03",
+        "price": 91.8441,
+        "sol": 6605.4608,
+        "funds": [
+          "ASOL",
+          "Virtune (all ETPs)",
+          "BSOL",
+          "VSOL",
+          "TSOL"
+        ]
+      },
+      {
+        "date": "2026-11-04",
+        "price": 92.7818,
+        "sol": 10889.5386,
+        "funds": [
+          "SSK",
+          "SOLQ",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-05",
+        "price": 95.5135,
+        "sol": 2164.6558,
+        "funds": [
+          "SOLQ",
+          "BSOL",
+          "ASOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-11-06",
+        "price": 89.2317,
+        "sol": 3443.7708,
+        "funds": [
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-07",
+        "price": 90.0601,
+        "sol": 75.4152,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-08",
+        "price": 89.7018,
+        "sol": 97.5001,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-09",
+        "price": 86.4133,
+        "sol": 3017.4598,
+        "funds": [
+          "Virtune (all ETPs)",
+          "BSOL",
+          "ASOL"
+        ]
+      },
+      {
+        "date": "2026-11-10",
+        "price": 86.6039,
+        "sol": 1479.3026,
+        "funds": [
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-11",
+        "price": 83.2723,
+        "sol": 1165.5429,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-12",
+        "price": 83.2429,
+        "sol": 51391.2419,
+        "funds": [
+          "TSOL",
+          "SOLQ",
+          "ESOL",
+          "FSOL",
+          "BSOL",
+          "MSOL"
+        ]
+      },
+      {
+        "date": "2026-11-13",
+        "price": 81.6391,
+        "sol": 34496.621,
+        "funds": [
+          "BSOL",
+          "FSOL",
+          "SOLQ",
+          "SOLL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-11-14",
+        "price": 78.2566,
+        "sol": 110.65,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-15",
+        "price": 70.2406,
+        "sol": 83.4368,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-16",
+        "price": 72.7094,
+        "sol": 2944.072,
+        "funds": [
+          "Virtune (all ETPs)",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-17",
+        "price": 71.5188,
+        "sol": 179452.0059,
+        "funds": [
+          "BSOL",
+          "VSOL",
+          "Virtune (all ETPs)",
+          "ASOL",
+          "FSOL"
+        ]
+      },
+      {
+        "date": "2026-11-18",
+        "price": 75.1246,
+        "sol": 277.7004,
+        "funds": [
+          "ASOL",
+          "BSOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-11-19",
+        "price": 73.5572,
+        "sol": 13813.4846,
+        "funds": [
+          "SOLL",
+          "ASOL",
+          "BSOL",
+          "SOEZ",
+          "TSOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-11-20",
+        "price": 73.0684,
+        "sol": 6914.24,
+        "funds": [
+          "Virtune (all ETPs)",
+          "ESOL",
+          "FSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-21",
+        "price": 68.7571,
+        "sol": 88.2835,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-22",
+        "price": 70.2034,
+        "sol": 69.6489,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-23",
+        "price": 70.6067,
+        "sol": 2164.111,
+        "funds": [
+          "SOLQ",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-24",
+        "price": 71.9943,
+        "sol": 114.3856,
+        "funds": [
+          "BSOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-11-25",
+        "price": 69.6167,
+        "sol": 23186.4938,
+        "funds": [
+          "Virtune (all ETPs)",
+          "MSOL",
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-26",
+        "price": 70.3804,
+        "sol": 107.3261,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-27",
+        "price": 70.9708,
+        "sol": 25005.5819,
+        "funds": [
+          "SOLQ",
+          "ASOL",
+          "Virtune (all ETPs)",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-28",
+        "price": 71.5854,
+        "sol": 83.0578,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-29",
+        "price": 70.4584,
+        "sol": 72.2079,
+        "funds": [
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-11-30",
+        "price": 71.324,
+        "sol": 6106.8181,
+        "funds": [
+          "SOLQ",
+          "SOLL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "price": 72.4762,
+        "sol": 18843.7412,
+        "funds": [
+          "ASOL",
+          "SOLQ",
+          "Virtune (all ETPs)",
+          "TSOL"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "price": 72.4123,
+        "sol": 68454.7618,
+        "funds": [
+          "SSK",
+          "FSOL",
+          "NCIQ",
+          "Virtune (all ETPs)",
+          "SOLL",
+          "BSOL",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-12-03",
+        "price": 70.4565,
+        "sol": 6954.8425,
+        "funds": [
+          "ASOL",
+          "SOLQ",
+          "SOLL",
+          "BSOL",
+          "Virtune (all ETPs)",
+          "VSOL"
+        ]
+      },
+      {
+        "date": "2026-12-04",
+        "price": 68.7929,
+        "sol": 11625.0898,
+        "funds": [
+          "SOLQ",
+          "ASOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-12-05",
+        "price": 56.8425,
+        "sol": 1118.6899,
+        "funds": [
+          "SOLL",
+          "BSOL"
+        ]
+      }
+    ]
+  },
+  "companies": [
+    {
+      "id": "upexi",
+      "name": "Upexi",
+      "symbol": "UPXI.US",
+      "sol": 2173204,
+      "avg_cost": 149.7058
+    },
+    {
+      "id": "solana-company",
+      "name": "Solana Company",
+      "symbol": "HSDT.US",
+      "sol": 2064717,
+      "avg_cost": 220.4413
+    },
+    {
+      "id": "galaxy-digital-holdings-ltd",
+      "name": "Galaxy Digital Holdings Ltd",
+      "symbol": "GLXY.US",
+      "sol": 760835,
+      "avg_cost": 127.3206
+    },
+    {
+      "id": "bitgo-holdings",
+      "name": "BitGo Holdings",
+      "symbol": "BTGO.US",
+      "sol": 318375,
+      "avg_cost": 109.4087
+    },
+    {
+      "id": "classover-holdings",
+      "name": "KIDZ AI Inc (formerly Classover Holdings)",
+      "symbol": "KIDZ.US",
+      "sol": 57793,
+      "avg_cost": 147.9418
+    },
+    {
+      "id": "mobcast-holdings-inc",
+      "name": "WIZE Inc (formerly Mobcast Holdings Inc.)",
+      "symbol": "3664.T",
+      "sol": 50811.67,
+      "avg_cost": 114.072
+    },
+    {
+      "id": "torrent-capital",
+      "name": "Torrent Capital",
+      "symbol": "TORR.V",
+      "sol": 40039,
+      "avg_cost": 161.9403
+    }
+  ],
+  "combined": {
+    "sol": 22849333.3818,
+    "avg_entry": 131.4973
+  }
+}
