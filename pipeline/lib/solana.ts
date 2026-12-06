@@ -1,12 +1,16 @@
 import { createHash } from "node:crypto";
-import { heliusKey } from "./env.ts";
+import { writeFileSync } from "node:fs";
+import { solanaProviders } from "./env.ts";
 import { readJson, writeJson } from "./io.ts";
 
-// Helius free plan: every call costs credits, so responses are cached on disk
+// Free plans: every call costs credits, so responses are cached on disk
 // (default 1 hour) and getProgramAccounts is only used with tight filters.
-const RPC = `https://mainnet.helius-rpc.com/?api-key=${heliusKey()}`;
+// Helius first, then the backup provider; the next one is tried only on 429, 5xx, 401, 403 or no answer.
+const PROVIDERS = solanaProviders();
 const CACHE_DIR = ".cache/solana";
 const MIN_GAP_MS = 120;
+const TIMEOUT_MS = 45_000;
+const ATTEMPTS = 5;
 
 export const LAMPORTS_PER_SOL = 1_000_000_000;
 export const STAKE_PROGRAM = "Stake11111111111111111111111111111111111111";
@@ -18,35 +22,62 @@ let nextSlot = 0;
 let calls = 0;
 export const rpcCalls = () => calls;
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/** Calls each provider answered, and owners whose known stake accounts were read instead, for data/status.json. */
+const served: Record<string, number> = {};
+// A provider that answers 401 or 403 is skipped for the rest of the run. A method that no provider
+// served after every attempt fails fast from then on, so its callers can fall back at once.
+const down = new Set<string>();
+const unavailable = new Set<string>();
+// The refresh runner (pipeline/run-all.ts) collects which provider served each step.
+const usageFile = process.env.POT_RPC_USAGE_FILE;
+if (usageFile) process.on("exit", () => writeFileSync(usageFile, JSON.stringify(served)));
 
-/** JSON-RPC call to Helius. The API key never appears in errors or logs. */
+/** No provider served the call: rate limits, outages, or a plan that does not allow the method. */
+export class RpcUnavailableError extends Error {}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const switchable = (status: number) => status === 429 || status === 401 || status === 403 || status >= 500;
+
+/** JSON-RPC call, cached on disk for ttlMs. Keys never appear in errors or logs. */
 export async function rpc<T>(method: string, params: unknown[], ttlMs = 60 * 60 * 1000): Promise<T> {
   const id = createHash("sha1").update(JSON.stringify([method, params])).digest("hex");
   const cacheFile = `${CACHE_DIR}/${id}.json`;
   const cached = readJson<{ at: number; result: T }>(cacheFile);
   if (cached && Date.now() - cached.at < ttlMs) return cached.result;
+  if (unavailable.has(method)) throw new RpcUnavailableError(`${method}: no Solana RPC served it earlier in this run`);
 
-  for (let attempt = 0; ; attempt++) {
-    const at = Math.max(Date.now(), nextSlot);
-    nextSlot = at + MIN_GAP_MS;
-    if (at > Date.now()) await sleep(at - Date.now());
-    calls++;
-    const res = await fetch(RPC, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-    });
-    if ((res.status === 429 || res.status >= 500) && attempt < 4) {
-      await sleep(1500 * 2 ** attempt);
-      continue;
+  const tried: string[] = [];
+  for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
+    for (const p of PROVIDERS) {
+      if (down.has(p.name)) continue;
+      const at = Math.max(Date.now(), nextSlot);
+      nextSlot = at + MIN_GAP_MS;
+      if (at > Date.now()) await sleep(at - Date.now());
+      calls++;
+      const res = await fetch(p.url, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      }).catch((err: Error) => err);
+      if (res instanceof Error || switchable(res.status)) {
+        const status = res instanceof Error ? "no answer" : `HTTP ${res.status}`;
+        tried.push(`${p.name} ${status}`);
+        if (!(res instanceof Error) && (res.status === 401 || res.status === 403)) down.add(p.name);
+        continue;
+      }
+      if (!res.ok) throw new Error(`${p.name} ${method}: HTTP ${res.status}`);
+      const body = (await res.json()) as { result?: T; error?: { code: number; message: string } };
+      if (body.error) throw new Error(`${p.name} ${method}: ${body.error.code} ${body.error.message}`);
+      served[p.name] = (served[p.name] ?? 0) + 1;
+      writeJson(cacheFile, { at: Date.now(), result: body.result });
+      return body.result as T;
     }
-    if (!res.ok) throw new Error(`Helius ${method}: HTTP ${res.status}`);
-    const body = (await res.json()) as { result?: T; error?: { code: number; message: string } };
-    if (body.error) throw new Error(`Helius ${method}: ${body.error.code} ${body.error.message}`);
-    writeJson(cacheFile, { at: Date.now(), result: body.result });
-    return body.result as T;
+    if (PROVIDERS.every((p) => down.has(p.name))) break;
+    if (attempt < ATTEMPTS - 1) await sleep(1500 * 2 ** attempt);
   }
+  unavailable.add(method);
+  throw new RpcUnavailableError(`${method}: no Solana RPC answered (${[...new Set(tried)].join(", ")})`);
 }
 
 export type ParsedAccount = {
@@ -102,11 +133,24 @@ export function parseStake(address: string, acc: NonNullable<ParsedAccount>): St
   };
 }
 
-/** Stake accounts whose withdraw authority is `owner` (offset 44 in the stake account layout). */
-export async function stakeAccountsByWithdrawer(owner: string): Promise<StakeInfo[]> {
-  const res = await rpc<{ pubkey: string; account: NonNullable<ParsedAccount> }[]>("getProgramAccounts", [
-    STAKE_PROGRAM,
-    { encoding: "jsonParsed", commitment: "finalized", filters: [{ dataSize: 200 }, { memcmp: { offset: 44, bytes: owner } }] },
-  ]);
-  return res.map((r) => parseStake(r.pubkey, r.account)).filter((s): s is StakeInfo => s !== null);
+/**
+ * Stake accounts whose withdraw authority is `owner` (offset 44 in the stake account layout).
+ * When no provider serves getProgramAccounts (the backup's free plan does not), the `known` accounts
+ * from the last snapshot are read again instead: balances stay current, new accounts wait for the next full read.
+ */
+export async function stakeAccountsByWithdrawer(owner: string, known: string[] = []): Promise<StakeInfo[]> {
+  try {
+    const res = await rpc<{ pubkey: string; account: NonNullable<ParsedAccount> }[]>("getProgramAccounts", [
+      STAKE_PROGRAM,
+      { encoding: "jsonParsed", commitment: "finalized", filters: [{ dataSize: 200 }, { memcmp: { offset: 44, bytes: owner } }] },
+    ]);
+    return res.map((r) => parseStake(r.pubkey, r.account)).filter((s): s is StakeInfo => s !== null);
+  } catch (err) {
+    if (!(err instanceof RpcUnavailableError)) throw err;
+    served.known_accounts = (served.known_accounts ?? 0) + 1;
+    const { accounts } = await getAccounts(known);
+    return accounts
+      .map((a, i) => (a ? parseStake(known[i], a) : null))
+      .filter((s): s is StakeInfo => s !== null && s.withdrawer === owner);
+  }
 }

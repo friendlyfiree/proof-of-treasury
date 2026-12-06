@@ -84,9 +84,12 @@ async function main(): Promise<void> {
       }
     }
 
-    // 2. Stake accounts and LSTs controlled by a registry wallet.
+    // 2. Stake accounts and LSTs controlled by a registry wallet. The last snapshot's accounts are the
+    // fallback when no RPC serves getProgramAccounts.
+    const known = readJson<{ stake_accounts?: { address: string; withdrawer: string }[] }>(`${OUT}/entities/${e.entity_id}.json`)?.stake_accounts ?? [];
     for (const w of wallets.filter((x) => x.kind === "wallet")) {
-      for (const s of await stakeAccountsByWithdrawer(w.address)) {
+      const mine = known.filter((s) => s.withdrawer === w.address).map((s) => s.address);
+      for (const s of await stakeAccountsByWithdrawer(w.address, mine)) {
         if (!stakes.has(s.address)) stakes.set(s.address, { ...s, found_via: "withdraw_authority" });
       }
       for (const h of await lstByOwner(w.address)) lsts.set(h.token_account, h);

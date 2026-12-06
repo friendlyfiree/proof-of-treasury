@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { rpcUrl } from "@/lib/server/rpc";
+import { rpcPost } from "@/lib/server/rpc";
 
 export const dynamic = "force-dynamic";
 
@@ -54,7 +54,7 @@ export async function POST(req: Request) {
   if (!body || Array.isArray(body) || !body.method || !ALLOWED.has(body.method) || tooMany) return fail(400, -32601, "Method not allowed");
 
   try {
-    const upstream = await fetch(rpcUrl(), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const upstream = await rpcPost(JSON.stringify(body), { cache: "no-store" }, TIMEOUT_MS);
     return new NextResponse(await upstream.text(), { status: upstream.status, headers: { "content-type": "application/json" } });
   } catch {
     return fail(504, -32603, "Solana RPC did not answer in time");

@@ -22,8 +22,14 @@ export function coingeckoConfig(): { plan: CoinGeckoPlan; key: string } {
   return { plan, key };
 }
 
-export function heliusKey(): string {
+/** Solana RPC providers in the order they are tried: Helius, then the backup provider when one is set. */
+export function solanaProviders(): { name: "helius" | "backup"; url: string }[] {
   const key = process.env.HELIUS_API_KEY?.trim() || fromConfigFile("helius_key");
-  if (!key) throw new Error("Missing HELIUS_API_KEY (see .env.example)");
-  return key;
+  const backup = process.env.SOLANA_RPC_BACKUP_URL?.trim() || fromConfigFile("backup_rpc_url");
+  const list = [
+    ...(key ? [{ name: "helius" as const, url: `https://mainnet.helius-rpc.com/?api-key=${key}` }] : []),
+    ...(backup ? [{ name: "backup" as const, url: backup }] : []),
+  ];
+  if (!list.length) throw new Error("Missing HELIUS_API_KEY (see .env.example)");
+  return list;
 }
