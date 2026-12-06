@@ -70,6 +70,17 @@ export default function Methodology() {
         address not attributed yet.
       </p>
 
+      <h2 className={H2} id="entry-prices">
+        Entry prices
+      </h2>
+      <p className={P}>
+        The ETF page prices the SOL each fund holds at what SOL cost on the day it arrived. A fund&apos;s custody and authority wallets are read over
+        their whole history and netted as above: SOL that came in from outside is an arrival, moves between its own wallets and stake accounts are
+        not. Arrivals are matched against later outflows, oldest out first, and what is left is priced at CoinGecko&apos;s daily SOL price for its
+        arrival day (UTC); staking rewards, which cost nothing, and Grayscale GSOL, a 2021 trust whose SOL predates the ETF, are left out. Companies
+        come in at the average cost CoinGecko lists for them, and every result is unrealized: it moves with the live price.
+      </p>
+
       <h2 className={H2}>Timing</h2>
       <p className={P}>
         Disclosures are as of the end of their date; on-chain balances are read at a specific slot, shown on each page. Small differences are expected
