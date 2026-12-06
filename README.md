@@ -83,6 +83,7 @@ Through Helius RPC on mainnet:
 - `getTokenAccountsByOwner` finds liquid staking token balances. A token whose market is too thin to price, such as Forward Industries' fwdSOL, is valued from its SPL stake pool account instead: SOL in the pool over tokens issued.
 - `getSignaturesForAddress` and `getTransaction` (jsonParsed) on every attributed address and stake account, read incrementally, give each fund's flows: its own accounts' SOL balance changes per transaction, netted so moves between its own accounts cancel out, plus Stake program `delegate`, `deactivate`, `initialize` and `split`.
 - `getSignaturesForAddress` every few seconds on the most recently active fund addresses (`/api/live`) feeds the transfers on the home page as they land.
+- `slotSubscribe` over WebSocket keeps the slot in the header live. It reads PublicNode's free endpoint, which accepts browsers, falls back to `getSlot` over HTTP every 2 seconds when the socket is blocked, and stops while the tab is hidden.
 - `getVoteAccounts` and the validator info published through the Config program give each validator's name, stake and commission. A validator that publishes no name is described from what is known: a fund's dedicated validator when most of its stake comes from one fund, else its vote address.
 - VERIFY LIVE reads every attributed address and stake account from the browser through `/api/rpc`, a proxy that allows only read methods.
 
