@@ -9,6 +9,7 @@ import { readJson, writeJson } from "./io.ts";
 const PROVIDERS = solanaProviders();
 const CACHE_DIR = ".cache/solana";
 const MIN_GAP_MS = 120;
+const MAX_GAP_MS = 2_000;
 const TIMEOUT_MS = 45_000;
 const ATTEMPTS = 5;
 
@@ -17,7 +18,9 @@ export const STAKE_PROGRAM = "Stake11111111111111111111111111111111111111";
 export const SYSTEM_PROGRAM = "11111111111111111111111111111111";
 const U64_MAX = "18446744073709551615";
 
-// calls start at least MIN_GAP_MS apart, so a few workers can wait on responses at the same time
+// calls start at least `gap` apart, so a few workers can wait on responses at the same time. A rate limit (429)
+// doubles the gap, up to MAX_GAP_MS; each answer narrows it back towards MIN_GAP_MS.
+let gap = MIN_GAP_MS;
 let nextSlot = 0;
 let calls = 0;
 export const rpcCalls = () => calls;
@@ -25,7 +28,8 @@ export const rpcCalls = () => calls;
 /** Calls each provider answered, and owners whose known stake accounts were read instead, for data/status.json. */
 const served: Record<string, number> = {};
 // A provider that answers 401 or 403 is skipped for the rest of the run. A method that no provider
-// served after every attempt fails fast from then on, so its callers can fall back at once.
+// served after every attempt fails fast from then on, so its callers can fall back at once; one that was
+// only rate limited is tried again on the next call, at the wider gap.
 const down = new Set<string>();
 const unavailable = new Set<string>();
 // The refresh runner (pipeline/run-all.ts) collects which provider served each step.
@@ -51,7 +55,7 @@ export async function rpc<T>(method: string, params: unknown[], ttlMs = 60 * 60 
     for (const p of PROVIDERS) {
       if (down.has(p.name)) continue;
       const at = Math.max(Date.now(), nextSlot);
-      nextSlot = at + MIN_GAP_MS;
+      nextSlot = at + gap;
       if (at > Date.now()) await sleep(at - Date.now());
       calls++;
       const res = await fetch(p.url, {
@@ -64,20 +68,35 @@ export async function rpc<T>(method: string, params: unknown[], ttlMs = 60 * 60 
         const status = res instanceof Error ? "no answer" : `HTTP ${res.status}`;
         tried.push(`${p.name} ${status}`);
         if (!(res instanceof Error) && (res.status === 401 || res.status === 403)) down.add(p.name);
+        if (!(res instanceof Error) && res.status === 429) gap = Math.min(gap * 2, MAX_GAP_MS);
         continue;
       }
       if (!res.ok) throw new Error(`${p.name} ${method}: HTTP ${res.status}`);
       const body = (await res.json()) as { result?: T; error?: { code: number; message: string } };
       if (body.error) throw new Error(`${p.name} ${method}: ${body.error.code} ${body.error.message}`);
       served[p.name] = (served[p.name] ?? 0) + 1;
+      gap = Math.max(MIN_GAP_MS, gap * 0.9);
       writeJson(cacheFile, { at: Date.now(), result: body.result });
       return body.result as T;
     }
     if (PROVIDERS.every((p) => down.has(p.name))) break;
     if (attempt < ATTEMPTS - 1) await sleep(1500 * 2 ** attempt);
   }
-  unavailable.add(method);
+  if (!tried.length || !tried.every((t) => t.endsWith("HTTP 429"))) unavailable.add(method);
   throw new RpcUnavailableError(`${method}: no Solana RPC answered (${[...new Set(tried)].join(", ")})`);
+}
+
+/**
+ * getTransaction, parsed. Solana answers -32015 for a transaction newer than the version a call allows, so one of version 1
+ * is read again allowing it. Version 0 is asked first and keeps its place in the cache key, so earlier reads stay cached.
+ */
+export async function getParsedTransaction<T>(signature: string, ttlMs: number, extra: Record<string, unknown> = {}): Promise<T> {
+  try {
+    return await rpc<T>("getTransaction", [signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, ...extra }], ttlMs);
+  } catch (err) {
+    if (!/-32015/.test((err as Error).message)) throw err;
+    return rpc<T>("getTransaction", [signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, ...extra }], ttlMs);
+  }
 }
 
 export type ParsedAccount = {

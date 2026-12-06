@@ -9,12 +9,13 @@ import { holderCase } from "@/lib/cases";
 import { Age } from "@/components/terminal/ago";
 import { LiveSlot } from "@/components/terminal/live-slot";
 import { StaleNotice } from "@/components/terminal/stale-notice";
-import { chainRows, rows, sources, terminalStats } from "@/lib/data";
+import { chainRows, rows, secondReading, sources, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COMMANDS } from "@/lib/nav";
 import { receiptIds } from "@/lib/receipt";
 import "./globals.css";
 import { PricePoller } from "@/components/terminal/live-total";
+import { LogoLoader } from "@/components/logo-loader";
 import { CgLogo } from "@/components/cg";
 
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
@@ -35,6 +36,7 @@ const utc = (iso: string | null) => (iso ? `${f.day(iso).toUpperCase()} ${iso.sl
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const all = rows();
   const stats = terminalStats();
+  const twice = secondReading()?.summary;
   const rcpt = new Set(receiptIds());
 
   const entries: Entry[] = [
@@ -69,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen overflow-x-clip font-mono text-[13px] antialiased">
           <PricePoller />
+          <LogoLoader />
           <TargetRing />
           <div className="z-40 bg-background lg:sticky lg:top-0">
             <TickerTape />
@@ -104,6 +107,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 CHAIN SNAPSHOT {utc(stats.onchain_at)}
                 {stats.onchain_at && <Age t={Date.parse(stats.onchain_at)} />}
               </span>
+              {twice?.read ? (
+                <Link href="/methodology#read-twice" className="tabular-nums hover:text-foreground">
+                  {twice.read} SOLANA WALLETS READ TWICE, {twice.agree === twice.read ? "ALL AGREE" : `${twice.agree} AGREE`}
+                </Link>
+              ) : null}
               <Link href="/methodology" className="ml-auto hover:text-foreground">
                 METHODOLOGY
               </Link>

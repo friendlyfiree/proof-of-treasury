@@ -64,6 +64,7 @@ const STEPS: Step[] = [
   { name: "fetch:onchain", file: "fetch-onchain.ts", minutes: 15, out: "data/onchain/summary.json", gate: totalGate },
   { name: "fetch:arrivals", file: "fetch-arrivals.ts", minutes: 20, out: "data/onchain/arrivals.json" },
   { name: "derive:underwater", file: "derive-underwater.ts", minutes: 2, out: "data/derived/underwater.json" },
+  { name: "fetch:second-reading", file: "fetch-second-reading.ts", minutes: 5, out: "data/coingecko/solana-wallets.json" },
   { name: "fetch:btc", file: "fetch-btc.ts", minutes: 10, out: "data/onchain/btc.json" },
   { name: "fetch:evm", file: "fetch-evm.ts", minutes: 12, out: "data/onchain/evm.json" },
   { name: "fetch:flows", file: "fetch-flows.ts", minutes: 25, out: "data/onchain/flows.json" },
@@ -80,6 +81,7 @@ const STEPS: Step[] = [
       return n < 20 ? `only ${n} validators` : null;
     },
   },
+  { name: "fetch:rewards", file: "fetch-rewards.ts", minutes: 5, out: "data/onchain/rewards.json" },
   { name: "check:periods", file: "check-periods.ts", minutes: 2 },
 ];
 

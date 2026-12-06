@@ -1,0 +1,1590 @@
+{
+  "fetched_at": "2026-12-06T11:39:05.309Z",
+  "attribution": "Data by CoinGecko API",
+  "source": "/onchain/wallets/{address}/balances?networks=solana",
+  "note": "Native SOL plus liquid staking tokens, each at the same SOL per token on both sides. Stake accounts are read through RPC only.",
+  "agree_within_sol": 0.001,
+  "summary": {
+    "wallets": 225,
+    "read": 225,
+    "agree": 225,
+    "differ": 0
+  },
+  "wallets": {
+    "2Mx4aon1XMHXHBuGEUPa8FDE5hvkwKB64Q8CBQ5dN5rC": {
+      "id": "21shares-tsol",
+      "rpc": 0.0829,
+      "cg": 0.0829,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:36.652Z"
+    },
+    "2aL915i1jxfvrUmnPoZY1bPqph7xsdDLAxjcYk27gGU6": {
+      "id": "21shares-tsol",
+      "rpc": 0.0976,
+      "cg": 0.0976,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:37.876Z"
+    },
+    "4pNs5D7sUibg7QCd1xRFDp2Zbmgx2cfGSs6ybLoG9ckG": {
+      "id": "21shares-tsol",
+      "rpc": 0.0024,
+      "cg": 0.0024,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:38.765Z"
+    },
+    "7Aviesd23Bh2HydK3nkqXhWoRNo1C2v17Bf9qtYvrBCw": {
+      "id": "21shares-tsol",
+      "rpc": 0.0497,
+      "cg": 0.0497,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:39.626Z"
+    },
+    "87sSw6ncmBY46eecz1G8WkiNsNXjuMG6ys3PYxX2epPQ": {
+      "id": "21shares-tsol",
+      "rpc": 27.2945,
+      "cg": 27.2945,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:40.552Z"
+    },
+    "8oqBwJPWqSEBjzmRp2Yx7CXgFCrr4xxYAsw44bgXjMUg": {
+      "id": "21shares-tsol",
+      "rpc": 0.0977,
+      "cg": 0.0977,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:41.354Z"
+    },
+    "8uvJW8iwmhsRzN5atQjNh7jZkhDLPHHgSuYHxQjB2E5B": {
+      "id": "21shares-tsol",
+      "rpc": 0.0089,
+      "cg": 0.0089,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:42.246Z"
+    },
+    "9bk3GqNTcq2AH5e4gZAwPA4ZfU7JZnpfPstYLQ5TY8mD": {
+      "id": "21shares-tsol",
+      "rpc": 0.005,
+      "cg": 0.005,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:43.012Z"
+    },
+    "9bwjnbPsZE3eCmpomQdyB24C6AyjccYLPwmfvg39Z6j9": {
+      "id": "21shares-tsol",
+      "rpc": 0.0977,
+      "cg": 0.0977,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:43.889Z"
+    },
+    "BrNxeaRTkRD55WWhubXZA6ntst5fuWm8NL2MiB2ea9MU": {
+      "id": "21shares-tsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:45.068Z"
+    },
+    "CesKF7yZ85dCF7nCnQxXoczy93MecnBG9rhB1jsE8tXG": {
+      "id": "21shares-tsol",
+      "rpc": 0.0498,
+      "cg": 0.0498,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:46.418Z"
+    },
+    "EQKKqXhtikeeGQM2JsX37p8aoQS5LMDjY9P9h1wznhnb": {
+      "id": "21shares-tsol",
+      "rpc": 0.0089,
+      "cg": 0.0089,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:47.134Z"
+    },
+    "EkRrRLTL5vfBjdyZry8ey4U8ZF6o4kqP7DLm4q64xPQv": {
+      "id": "21shares-tsol",
+      "rpc": 0.0025,
+      "cg": 0.0025,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:47.917Z"
+    },
+    "EtBpdYma6zM6CYrHsjTnxRaMQf45p6z79rkjuYAC3Tx": {
+      "id": "21shares-tsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:48.864Z"
+    },
+    "H1g4zaW4M86rsgggaZgLY1XneRGFudBb3jZcmhVB7cb2": {
+      "id": "21shares-tsol",
+      "rpc": 0.0089,
+      "cg": 0.0089,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:49.801Z"
+    },
+    "HEsh2DtmWA1fVfPnwHqEBPaPRzEWeFkEzkNfziLKxV7z": {
+      "id": "21shares-tsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:50.687Z"
+    },
+    "GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL": {
+      "id": "3iq-solq",
+      "rpc": 499.0719,
+      "cg": 499.0719,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:51.663Z"
+    },
+    "H6pc4TdUNtoHJvfmQSwzVX3LmHQiA4c8kv4UTzeaVcWR": {
+      "id": "3iq-solq",
+      "rpc": 0.0489,
+      "cg": 0.0489,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:52.629Z"
+    },
+    "56ZKiRrwPozaaJf54FLL1i6zzTiBW8xWkuXD5zmynUcH": {
+      "id": "bitwise-bsol-eu",
+      "rpc": 0.0071,
+      "cg": 0.0071,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:53.522Z"
+    },
+    "GPfeyaNMkmFXiBeewcx9qFHY9L4w27PS2ug7PFQsGSRn": {
+      "id": "bitwise-bsol-eu",
+      "rpc": 2903.0864,
+      "cg": 2903.0864,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:54.023Z"
+    },
+    "6TN5nwnvgFKKrxdHzFSp9VP3xsbFUpX6np63mThP11bk": {
+      "id": "bitwise-esol",
+      "rpc": 0.0499,
+      "cg": 0.0499,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:55.682Z"
+    },
+    "FrpzcDvzXY1rkZPMtaK9ExBQ8LsHG4PDzRi44q1oQesB": {
+      "id": "bitwise-esol",
+      "rpc": 0.0498,
+      "cg": 0.0498,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:56.599Z"
+    },
+    "393PmyAqywUBQpyTeyEKLwhQ7xgXBKaZZRbh3wUqP2wQ": {
+      "id": "fidelity-fsol",
+      "rpc": 0.1003,
+      "cg": 0.1003,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:57.428Z"
+    },
+    "4AAi1DZg79TpTMebPqP7TUU8ThNejv68vNMVYvnWiqqz": {
+      "id": "fidelity-fsol",
+      "rpc": 0.1018,
+      "cg": 0.1018,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:58.379Z"
+    },
+    "3G3cUTtzwvmbMTeiEWXm7Hdw8u3XydEKjvrNDGPZLa4A": {
+      "id": "fidelity-fsol",
+      "rpc": 3.7936,
+      "cg": 3.7936,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:32:59.373Z"
+    },
+    "BfGRCNuVDoFFMACwvfgpNMNFiSXZ9PQariAWmkaTZsgk": {
+      "id": "fidelity-fsol",
+      "rpc": 0.869,
+      "cg": 0.869,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:00.850Z"
+    },
+    "7kHPSaTqbrhURaYPZ7Ku9Hq8kpJp8nuA9YS4416JDv2E": {
+      "id": "fidelity-fsol",
+      "rpc": 10.6117,
+      "cg": 10.6117,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:02.090Z"
+    },
+    "Gj2GJ2TKLtxsc4t4xY6wJCEtHGbq6zesENqL3kEV6osw": {
+      "id": "fidelity-fsol",
+      "rpc": 0.1011,
+      "cg": 0.1011,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:02.955Z"
+    },
+    "6BeX3UXWxLkuWotgBYwn29CFHJ4EvpQfSrAqDh1uiQ2t": {
+      "id": "fidelity-fsol",
+      "rpc": 1.1006,
+      "cg": 1.1006,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:04.049Z"
+    },
+    "B7iMgLSGx33oGiHxFqjXhpAcJat85aDJj2XZsToVYBq3": {
+      "id": "fidelity-fsol",
+      "rpc": 0.236,
+      "cg": 0.236,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:04.898Z"
+    },
+    "SE7QZfT7eWnQm8H26TocJVFdcJDfusEmKBVF2sqKnHv": {
+      "id": "fidelity-fsol",
+      "rpc": 5.9288,
+      "cg": 5.9288,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:05.946Z"
+    },
+    "AsCMyzvzPgtTFXxJjy8H7Pk4y6WsK6UuhxNbBtHG8haY": {
+      "id": "fidelity-fsol",
+      "rpc": 1.8761,
+      "cg": 1.8761,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:06.941Z"
+    },
+    "GpWSZEfFXdgUY7GQDwqMhkYdwvAqeF7LzDHJPjQu5gRD": {
+      "id": "fidelity-fsol",
+      "rpc": 14.5565,
+      "cg": 14.5565,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:07.929Z"
+    },
+    "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1": {
+      "id": "forward-industries",
+      "rpc": 2849523.4012,
+      "cg": 2849523.4012,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:08.417Z"
+    },
+    "HjfJWRiV2UFooLuvBTLmfZ9JgHBYYcYsAEcdzyDeSXNt": {
+      "id": "forward-industries",
+      "rpc": 0.1833,
+      "cg": 0.1833,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:09.522Z"
+    },
+    "Gft3xmznZdiMeSDz9m6MpBZCs4Gghk6Vj5pm4HgcsuKb": {
+      "id": "forward-industries",
+      "rpc": 661255.2268,
+      "cg": 661255.2268,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:10.215Z"
+    },
+    "FsBPVNNP9is66hr5SqxUQ7avuQp3qnJhUF7Q1Q74vpcW": {
+      "id": "forward-industries",
+      "rpc": 244672.3638,
+      "cg": 244672.3638,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:11.001Z"
+    },
+    "26de9hfRYYCmGrGkYb8z48yDd49UZeXfXei6ms39azzY": {
+      "id": "forward-industries",
+      "rpc": 0.004,
+      "cg": 0.004,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:11.990Z"
+    },
+    "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb": {
+      "id": "forward-industries",
+      "rpc": 17.0315,
+      "cg": 17.0317,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:12.826Z"
+    },
+    "4QfnSWMzcszyBFMdmrkof7saqsoGnL56LCu6nFR3VpLE": {
+      "id": "franklin-soez",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:13.576Z"
+    },
+    "62BD3g6o29pkhmkuUyzUyRqMQhGAGpkDCKYK1mL6HL3A": {
+      "id": "franklin-soez",
+      "rpc": 0.1455,
+      "cg": 0.1455,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:14.438Z"
+    },
+    "6ZvLU2Sqk5tyMZefncpkpVxFKNShyB53s6tr98e6Eqct": {
+      "id": "franklin-soez",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:15.119Z"
+    },
+    "7PmPfU5L8MKeAswdeD4jgJjjgsDj2C21UKUoJiMoCzZd": {
+      "id": "franklin-soez",
+      "rpc": 0.0501,
+      "cg": 0.0501,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:16.070Z"
+    },
+    "8FR2r2uUNADQA8iDiQFvAjoNiChxjHiMWmX5PmDxG8yn": {
+      "id": "franklin-soez",
+      "rpc": 0.0501,
+      "cg": 0.0501,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:16.854Z"
+    },
+    "9UGBhky6PrZKg1CWZqut46WDK9pSQ4nF62L3VjQ94KKs": {
+      "id": "franklin-soez",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:17.589Z"
+    },
+    "9risfyKFECJ2Jauf3ebd2r3ZbcVGYFJ6uEPNzNpHkXtq": {
+      "id": "franklin-soez",
+      "rpc": 0.0011,
+      "cg": 0.0011,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:18.472Z"
+    },
+    "BVeJckyHBu9XPpthwrUg78WUYvC8UtBLPnNoz1PR92kf": {
+      "id": "franklin-soez",
+      "rpc": 0.0501,
+      "cg": 0.0501,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:19.398Z"
+    },
+    "FQqxfUqU7qJMLDb51vkBobX2z8RBrvykx67FANJj1QoU": {
+      "id": "franklin-soez",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:20.680Z"
+    },
+    "HGprS4SJW3jKbxgzp2ebvyD9qcFAxLSBkhHyA6EFXWVZ": {
+      "id": "franklin-soez",
+      "rpc": 0.2407,
+      "cg": 0.2407,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:21.252Z"
+    },
+    "HK1daheULFguSg1GU6xiwnbemWNozkCqLD12opo4BTWh": {
+      "id": "franklin-soez",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:22.473Z"
+    },
+    "Hdi5wkx2kyPsVsAVkof4QghxLjahpfX8CNsmpANnJ85z": {
+      "id": "franklin-soez",
+      "rpc": 0.1931,
+      "cg": 0.1931,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:23.253Z"
+    },
+    "J1fGW4zrzYbgdczm68oTqYyYzGkGL5qaEYuJMSZY9je6": {
+      "id": "franklin-soez",
+      "rpc": 0.1931,
+      "cg": 0.1931,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:24.250Z"
+    },
+    "M6g9KWwA9eQXksRPZxr8uaAyVkY3psbfYrqccSLnpDZ": {
+      "id": "franklin-soez",
+      "rpc": 0.1454,
+      "cg": 0.1454,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:25.360Z"
+    },
+    "MCTVtQFzXC2mGQv1FMyZ9Wx2WRVu47fr3J1qPBgDoX1": {
+      "id": "franklin-soez",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:25.885Z"
+    },
+    "3f892jCZzS5o53621v6dhEtyArXbuXTiq8xbjgcN3C1N": {
+      "id": "grayscale-gsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:27.261Z"
+    },
+    "6X1TmK7BU6z3aMQx9J9tmPMSFFhcjVTRfTtjyjtWaePZ": {
+      "id": "grayscale-gsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:28.484Z"
+    },
+    "7hX1YXi1a2jd5CALNNcSYUqfz8DUr2XxVXVdHBc8pP9w": {
+      "id": "grayscale-gsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:29.295Z"
+    },
+    "7sh7WYsx6mv1NkbQDfxs14qM8NSVPQFaoxVdDSTaFnZZ": {
+      "id": "grayscale-gsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:30.229Z"
+    },
+    "8jGh5CT5u8GxdygQwab7ajnmZejuxqhT2ob5AAcSLqMx": {
+      "id": "grayscale-gsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:31.006Z"
+    },
+    "AtztWvnVaDTbMffSQsgsRDJsvwvsEUwkm9eKFVoPUdxZ": {
+      "id": "grayscale-gsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:32.002Z"
+    },
+    "CfGB2Ufb5FbNL1rLDAFknjg5wedUE6bpbgMx2CYP8TBg": {
+      "id": "grayscale-gsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:32.782Z"
+    },
+    "G6WoukiMyVariL18WhZ4WgBsz7gBaKiJdj1L7JNSyo35": {
+      "id": "grayscale-gsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:34.153Z"
+    },
+    "KTP6Qqjk3gAMqMFJWUDNMMwXsaNTtPHc8cYaDkNDpBP": {
+      "id": "grayscale-gsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:35.166Z"
+    },
+    "s7DJn87PnGgf1aQX3qoNyVpQockjhtwpQnowMN7y5JS": {
+      "id": "grayscale-gsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:35.860Z"
+    },
+    "2HacnYoZnayhqfxZ62iBqRktfns29FaCtCV9n92mZnec": {
+      "id": "invesco-qsol",
+      "rpc": 0.0501,
+      "cg": 0.0501,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:36.696Z"
+    },
+    "3kN5Aq3ebosdqd7SnQ9nFL1GnUTXEcLoX3b1AWNrnix9": {
+      "id": "invesco-qsol",
+      "rpc": 0.0977,
+      "cg": 0.0977,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:37.380Z"
+    },
+    "3nPESHSpfptXf5p2Xzd5r8YpSVBB1QWs5a9CVCHFevwx": {
+      "id": "invesco-qsol",
+      "rpc": 0.0501,
+      "cg": 0.0501,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:38.328Z"
+    },
+    "3rXGHt9ganBDGHTN6jwnMJs51m2G6NsQiwJQuQbLvMtL": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:39.308Z"
+    },
+    "3vgZJBmEB3HEXKw9Wo7NcCUNmohJyUkBrAmcx4JqfWNb": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:40.179Z"
+    },
+    "4QkvN3mrWksWKoVzMKiJjNs4JBgV6r3HJjsLfcKnfuit": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:41.430Z"
+    },
+    "5hESP4JDzzcQTGqPxEHPzdtzkpiBG4iS6d12qm7UkKCG": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:42.151Z"
+    },
+    "5t37z7m2LcQHWXU8vcTgM4syiPm1WnGRXgCnKxDV491B": {
+      "id": "invesco-qsol",
+      "rpc": 0.0499,
+      "cg": 0.0499,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:43.111Z"
+    },
+    "6Zh8XG2tQaMQYWSsBHN5hboeYU6L9rPD2aVADvHH5UUf": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:43.976Z"
+    },
+    "7MMgguEc1M1zXWfqDwVGtnhzwmPmT8qer8ahG62B3S9t": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:45.278Z"
+    },
+    "7gGK1Y3aNakCSenJAPND34hx8ZLWhKViTMFWccVaja6b": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:46.012Z"
+    },
+    "9ebVvXh7y5BrKH6y8t5kr7cE9usjkxPhXeK2MJFWnrco": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:46.842Z"
+    },
+    "B84yoQuvsnrD1h6zRHEcx9vMBszC21EsvVXUX12cnckP": {
+      "id": "invesco-qsol",
+      "rpc": 0.0977,
+      "cg": 0.0977,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:47.547Z"
+    },
+    "Bf2uSScnN8ccGRhEvp84brg4A3qRnSfc8mEqbMq9LkDR": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:48.334Z"
+    },
+    "CnTozFoMYqXqV5KhQTDExQ6a6PbT7y7trQ43cQdEzH4x": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:49.041Z"
+    },
+    "D2uAgJ8bmFv1aNHxfgruG7odrPCqdxoe5p29r3wMQCQo": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:49.842Z"
+    },
+    "E6fm1e7ybgZXqrUYcX8ExRtyt77oB8Vm7MqdGVeQ8oU9": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:50.736Z"
+    },
+    "EZtspnJRfM6XPg75jZMWaTFugYtTq7jUyGcpC6Mbzkf2": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:51.605Z"
+    },
+    "GvDdhq7hXdYZN3LzMVzKbchbqCu7wnBFi2F7Ghpi3CCc": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:52.442Z"
+    },
+    "JDXnkZL22aAN3MhXkGtumoxDNp3ruJYjVVLj91dubaXr": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:53.333Z"
+    },
+    "wKpBUCTWYhx8rzgzPhBi78QwapPpr8F9yPd7EmCWwPb": {
+      "id": "invesco-qsol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:54.199Z"
+    },
+    "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW": {
+      "id": "mobcast-holdings-inc",
+      "rpc": 23.2085,
+      "cg": 23.2085,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:54.917Z"
+    },
+    "4didfG8LPYjztrNapLLVxLG6yzsaxM7wBVczRfRJnHJs": {
+      "id": "morgan-stanley-msol",
+      "rpc": 0.0977,
+      "cg": 0.0977,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:55.593Z"
+    },
+    "5pMYZV1TFksU18EAn7uT4psyzEnmgYoo9xWexz2Ng9tf": {
+      "id": "morgan-stanley-msol",
+      "rpc": 0.1454,
+      "cg": 0.1454,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:56.437Z"
+    },
+    "62ZagDpA5oB5hJyeCWBwkVBfp1Fio887j9JTukWcsynz": {
+      "id": "morgan-stanley-msol",
+      "rpc": 0.0977,
+      "cg": 0.0977,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:57.336Z"
+    },
+    "7mFgSiRU4hFAgmCQvwaRBMvGaRe8ZKLGTu75uXsXwpp2": {
+      "id": "morgan-stanley-msol",
+      "rpc": 0.5269,
+      "cg": 0.5269,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:58.250Z"
+    },
+    "7sTJWGn71jAyKEzRgCv6M7o88rbiutVZLtAGycTR7BBm": {
+      "id": "morgan-stanley-msol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:33:59.017Z"
+    },
+    "8df4ECuof36bqoiKdnZPVdVL1TAs1Sz85Hw9tpstc4MW": {
+      "id": "morgan-stanley-msol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:00.119Z"
+    },
+    "ExsA6jeb78QZzFWS2Kdagsxocibm1DmLuUCwDonyzbmQ": {
+      "id": "morgan-stanley-msol",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:00.920Z"
+    },
+    "FyhDMrqaJNU8fr41CiZuYvfV46fpe8AZzDQnYEoXTZBD": {
+      "id": "morgan-stanley-msol",
+      "rpc": 0.3362,
+      "cg": 0.3362,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:01.992Z"
+    },
+    "H6KUuUXpbTEn5hARYgi6z22iwbQRxt2TTnoxLnQNjuSK": {
+      "id": "morgan-stanley-msol",
+      "rpc": 0.2408,
+      "cg": 0.2408,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:02.840Z"
+    },
+    "4Mb3FVLfmqcAsAZ3iNKwiwYqctwgQHjBedRHSHWttUTB": {
+      "id": "purpose-soll",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:03.866Z"
+    },
+    "8uzpfAeHEqtTVvQneKkerMSZPV1b7qGA3Vkw7R5wVTio": {
+      "id": "purpose-soll",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:04.732Z"
+    },
+    "9Kyb3QskgamM8mywmoFetrv2QffzEsZWcJE8ac3LJgMx": {
+      "id": "purpose-soll",
+      "rpc": 0.0101,
+      "cg": 0.0101,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:05.776Z"
+    },
+    "9ZFmkBCioDjWGZf7MXGhUhpjHzQcK2WRinUASNrE5Hxd": {
+      "id": "purpose-soll",
+      "rpc": 0.0977,
+      "cg": 0.0977,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:06.627Z"
+    },
+    "CBYPs6VU54Qv3gcMY5swyq26vuzmXows7MCWs2Pt9fou": {
+      "id": "purpose-soll",
+      "rpc": 0.0977,
+      "cg": 0.0977,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:07.490Z"
+    },
+    "Dwd5e6wW3Bf7G7xfhhy8TLFHWuTuFGZEkAxnbPYUCAHr": {
+      "id": "purpose-soll",
+      "rpc": 8238.8572,
+      "cg": 8238.8572,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:08.251Z"
+    },
+    "ESZcrtFabSnfouhnp5UsRx1VRBhbR9W6dHqv34icUJob": {
+      "id": "purpose-soll",
+      "rpc": 0.0499,
+      "cg": 0.0499,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:08.931Z"
+    },
+    "EZNQKTfRxXCfmBwSGBXeZRH4H3vs7C3odaDd5F4MAx6N": {
+      "id": "purpose-soll",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:09.982Z"
+    },
+    "EkwSpmK4bRfR1w1Y2GVnqiAPBSwmMBEyDEW41SK7pzK8": {
+      "id": "purpose-soll",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:10.737Z"
+    },
+    "FQjN1uWxGxCNn9tMh79LjCHFXhAvqzkNPUnmMZZAW7r6": {
+      "id": "purpose-soll",
+      "rpc": 0.0977,
+      "cg": 0.0977,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:12.738Z"
+    },
+    "HM8uBB6p5qKvcV3xjPyo9aLmspJAFShXfpSE5rpSooPi": {
+      "id": "purpose-soll",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:15.045Z"
+    },
+    "Bn2VYv4oKxkdc586de3tBuQK7Yd1uSaAmTH7sntHXS3y": {
+      "id": "rex-osprey-ssk",
+      "rpc": 0.1024,
+      "cg": 0.1024,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:16.067Z"
+    },
+    "8t3K8brANN7QuQXW5WnuFb9CdbbaqeUCx9SQRvJ9uviM": {
+      "id": "sharps-technology",
+      "rpc": 0.0024,
+      "cg": 0.0024,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:16.816Z"
+    },
+    "9i8p3anUUcDcaKijgQD715mGxWUSTbDg5sLNqqyf2zgV": {
+      "id": "sharps-technology",
+      "rpc": 0.0025,
+      "cg": 0.0025,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:17.445Z"
+    },
+    "AqyRvpjjSN6jWYPxijoJwhmKwJFk6fRYDh9fQZHcJ2o7": {
+      "id": "sharps-technology",
+      "rpc": 0.1,
+      "cg": 0.1,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:18.117Z"
+    },
+    "4rVJZPPcJ3xtvGAe9cEzBkaMvqrxNssvcbpXAsBjmqqk": {
+      "id": "sharps-technology",
+      "rpc": 0.0013,
+      "cg": 0.0013,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:19.001Z"
+    },
+    "4vvMe3mYNHrNb3rwZiqCWh3QCbTi6DaLN2NHbDxgSHM5": {
+      "id": "sharps-technology",
+      "rpc": 0.1884,
+      "cg": 0.1884,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:19.849Z"
+    },
+    "DGVxn3q4TNFvDUXDHzM8gSTcYDNaqNmZ1vBkTiU4zCoX": {
+      "id": "sharps-technology",
+      "rpc": 0.0011,
+      "cg": 0.0011,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:20.725Z"
+    },
+    "5tfHZEKdQFTEfYCNoGYbV8Sq6vfmCS83sVADFUSrTBE": {
+      "id": "sharps-technology",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:21.435Z"
+    },
+    "72aSNbcPea1QN7NbxmEuQqDmBVowZpvFi1AvNdUekX5C": {
+      "id": "sharps-technology",
+      "rpc": 0.0015,
+      "cg": 0.0015,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:22.161Z"
+    },
+    "Nw5Trj8i5jKzuJufc9iNp5azTYtk8pnAc2yhsm6BqRv": {
+      "id": "solana-company",
+      "rpc": 0.1839,
+      "cg": 0.1839,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:23.212Z"
+    },
+    "DmvUaMVvyruwN4oi6D7hUuXFQhbSqnqJX6vJpfRYBqxB": {
+      "id": "solana-company",
+      "rpc": 0.5227,
+      "cg": 0.5227,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:23.889Z"
+    },
+    "9mZ5H4VEX858rmB6hNVGWvsxRSWsXgKNfLLzMDFnzZto": {
+      "id": "solana-company",
+      "rpc": 14.5458,
+      "cg": 14.5458,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:24.557Z"
+    },
+    "AMTdpu1npRe16Mkr9Wnz8uNyHN7oQ5xSzCcv4tt49zkK": {
+      "id": "solana-company",
+      "rpc": 30.1638,
+      "cg": 30.1638,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:25.454Z"
+    },
+    "9ggSjgTeNnvSGQYmMQJ1TwjiRmUFGCFfdUG54Gg2QCe3": {
+      "id": "solana-company",
+      "rpc": 0.1803,
+      "cg": 0.1803,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:26.176Z"
+    },
+    "DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio": {
+      "id": "solana-company",
+      "rpc": 0.1016,
+      "cg": 0.1016,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:27.039Z"
+    },
+    "BsnXPFsKpXSoHq5LLg2MhEhiyLwbx8h6fbemsm6gKeuo": {
+      "id": "solana-company",
+      "rpc": 311.2549,
+      "cg": 311.2549,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:28.061Z"
+    },
+    "98k8sDazxJbdvb6ENaapRmamyZoCDJY5FZjvakMfrL8X": {
+      "id": "solana-company",
+      "rpc": 0.1033,
+      "cg": 0.1033,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:28.734Z"
+    },
+    "BPA6SSHNWAVgr4RNxEUQUmMyejS71Jvkv1nF3Lpi8Lqj": {
+      "id": "solana-company",
+      "rpc": 0.1032,
+      "cg": 0.1032,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:29.442Z"
+    },
+    "EUJqnixJ8YPSE3Sq25KgPGCE396Nn2uKMdSvwN947Mw8": {
+      "id": "solana-company",
+      "rpc": 1.1633,
+      "cg": 1.1633,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:30.094Z"
+    },
+    "696u2wo1Lo7ydcg44JS9PcYUDcWRXZAfKMZ3V92Dm4xM": {
+      "id": "solana-company",
+      "rpc": 0.6393,
+      "cg": 0.6393,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:30.832Z"
+    },
+    "2Jg2HvW3Sy7xc5ysEsyHyKSncviMNFM59tZHZtAB5oUv": {
+      "id": "vaneck-vsol",
+      "rpc": 33736.6732,
+      "cg": 33736.6732,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:31.647Z"
+    },
+    "282LevFoSJDZNaR72EdxZvf5teTEjQKgh6VUFA3x74bv": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:32.500Z"
+    },
+    "2HQ23srVTBhDPHTfzc171TWwAQPi2kVxG7jpzKgepzcx": {
+      "id": "virtune",
+      "rpc": 0.0499,
+      "cg": 0.0499,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:33.167Z"
+    },
+    "2T1qkGGx8eYB62r85PRGb6tiB6ZCR26tbAxY1CmoNiFg": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:33.928Z"
+    },
+    "2YnF8ea3DmWySsPNcVv9WQ1c69EibbPKk2uqcYCqEDUe": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:34.561Z"
+    },
+    "2cYrZBaBTrASxxNM6Tkgzw1JcUTdzA3Xbm3DKQxwXnjE": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:35.327Z"
+    },
+    "2cyy7tcoYiQeaMu34zFQCroTyjPEw1t5nfsM3dU6qZ94": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:36.101Z"
+    },
+    "2yTye7G68XD49meNw6tydDH7boJk1jULxNX1TZfHtLmo": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:36.779Z"
+    },
+    "37aNf5AFz4UtoaFjH8iY7BK1pxjcAzrA5eGZ29gxGJh5": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:37.788Z"
+    },
+    "3ACQD1bJenaC1bF9LtayUyUuTML8NroDWqogwtV6v6hW": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:38.464Z"
+    },
+    "3EFgb8oZmsggmEPgiJQPB9Z2sECmMY4MstMm7AMoop8H": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:39.409Z"
+    },
+    "3NGarGXmcoAYveNEQGuYoEgTju4iU1jwSyj4jgdUfTnH": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:40.066Z"
+    },
+    "3bXtYQfG42uvqxEt3hvnjR5fuSp7HaFM7sMDu3ExS9ok": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:40.860Z"
+    },
+    "3pnhjVWdcsRutptgmhsDwkdyZpsRKnoikHq7W8Nsex6f": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:41.702Z"
+    },
+    "416tAg5gfN5kQzfJfj4Xd4xQNsy7XfevWnwx41kpX8vY": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:42.591Z"
+    },
+    "44phdkJTPLXSgFfqVp3atFD6Y7ZvM9YQYEgcW7GdtYjy": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:43.436Z"
+    },
+    "4AzkizmddDjz3zVFETWuM1FaFDnPfp73HSyrtNFfc1U6": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:45.090Z"
+    },
+    "4E8QYSKK7ydWxhWDPesMcjZq5tCxtvU98cKLrbqDk9oH": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:45.825Z"
+    },
+    "4kPcoGBDcaBbyFpWqmtw7tL4Bvi48UEXs7xTzAArob65": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:46.572Z"
+    },
+    "51RydbQAWr1eNjLZVe3fG5JD5mGQ4ifVaQ54qwQ2DBK2": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:47.389Z"
+    },
+    "5GGZ4b7MJ2mRV18KuTodsvLJRzpN1CK6wTiPNiiSy74z": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:48.043Z"
+    },
+    "5PrJdSobZ624sX3ZBaeN3eLR5aQ1gLc9bhqbbnYKi3E6": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:48.800Z"
+    },
+    "5qEJrkVEgJkMwoQTbWfB4R2mgxetNtooUytLhRP1qHJQ": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:49.670Z"
+    },
+    "5zPP2vtYmnQDsZ65YQZVZ9ecnFrewhsuaeepM88WdgvN": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:50.406Z"
+    },
+    "5zUW8muUtNVsxair3GuwEDY2w3BTSMoUi5vViMpLYxZb": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:51.168Z"
+    },
+    "65exooVu2daTz7m6RpHTfuzt5dtpqbk1gKCtMt5y4XLR": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:51.896Z"
+    },
+    "6AQbj43Nt2VuewpQbSALTjSnwYLqs6FkkyU9jRvZc2n": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:52.633Z"
+    },
+    "6LvmeM9dNKVyEE46sHLUxqAE9X7k63RTHn49DQ8woxTW": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:53.313Z"
+    },
+    "6aGUkwTHvp76K6WMVsRgczmtAAvM2JGGqckwvKSuUD7q": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:54.060Z"
+    },
+    "73mhLnakCCo6yKTgXD42KuWXRcmcex7xKq1Mnzi67fKx": {
+      "id": "virtune",
+      "rpc": 0.0977,
+      "cg": 0.0977,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:55.204Z"
+    },
+    "76J5SmY1G4qJ3KzGoQ2y2aPE7WyU41j2bfPweAoy63vc": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:55.901Z"
+    },
+    "7768HYxFFpwHd4wkyQYiAf7hZPJ6Ry8AbaALQtBifFWM": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:56.925Z"
+    },
+    "7Xh5EnuWmgDKT23vBES6DsSfoKhKiC2xYjohrnVANcdn": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:57.755Z"
+    },
+    "7wGVJQJv7DD6isnV6TTtU7WtDmrVhPSbhJWzMA3JJWGd": {
+      "id": "virtune",
+      "rpc": 0.1931,
+      "cg": 0.1931,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:59.166Z"
+    },
+    "7xfmRYUQV242LBYHDzAstRfL2okhT2ywM9AMb4AU27eB": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:34:59.856Z"
+    },
+    "7zmReKTJwaNTJ2JHLfxBh6sY24DmnatTfVcGT834RkZe": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:00.663Z"
+    },
+    "8CkA1PSA49K71GHn2kL5AgyCBE2fMP9U9yVV1xneHhpD": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:01.475Z"
+    },
+    "8CqF6k52HTdftCgRRVUAEE1a1RBW1d2MtAW7Zh9nL1Vr": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:03.187Z"
+    },
+    "8fJupVBcXKJLjQmS6RekDy96TJZrMt8G1RX2VgwybN2d": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:04.487Z"
+    },
+    "8ihnmkZ15vBU4tVDuStvdwxrjnDDYe3oKw4Pgz5WgbqC": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:06.083Z"
+    },
+    "8jXmFZKju9nXU1bHqWtTrvN4WHHpaCsv2p1zHCZALZjk": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:07.403Z"
+    },
+    "8njxVa47bNArLgegWsW9XvFB3nPqz6YLsxwQhvyx5yqi": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:08.066Z"
+    },
+    "8vM6qZWgXNoFRa4MyeMtdvm5rcR1oHB5St3JLh84mJaz": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:08.805Z"
+    },
+    "92AhPvakBek1AizH7oG6vRSMhjgN6aZXfFJhaLLVnNdp": {
+      "id": "virtune",
+      "rpc": 0.0499,
+      "cg": 0.0499,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:09.586Z"
+    },
+    "97uBb2coFZDFvgdqRJofvkFkJDY8idMPWjbBJ7yA92DE": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:10.407Z"
+    },
+    "9FbZFcJb1etwdXnwTN464VYBKrzE7KG8Mr5ofySaAuBX": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:11.262Z"
+    },
+    "9GEwvvFcsrzAG1Z6mvnpjmjaJ3U2XMfVmaLzso6SGukT": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:13.079Z"
+    },
+    "Aiedj46ChjR8aZcbpttP1JsRoTrySisUAZbKtqCm8Xyh": {
+      "id": "virtune",
+      "rpc": 0.0498,
+      "cg": 0.0498,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:13.901Z"
+    },
+    "AmX4CQQvDW6CLDCE3NSV63vvHkvV2KktHpTF3r6A1bge": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:14.680Z"
+    },
+    "AnCWPGxq8PvLVdpiR6jzSkpGA1ja6dfNA8FPqrqGqhvm": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:15.498Z"
+    },
+    "AsaZJVmKtNXhadxSXpyvXzrSXdd2Z7wEFvKGkmARD8YG": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:16.343Z"
+    },
+    "BfgtmJXR34aD7P3SPtNS2tCEpHM4g2hLGot1GhekQGPL": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:17.487Z"
+    },
+    "Brru6RR1fRHMprvcYW9N1QCq6utzdVTKU1X4T22PfUdC": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:18.139Z"
+    },
+    "Bx43NmtdwC6oEb2mFPNb52eZVo2rzizkbBbLsh1nUmJ8": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:18.814Z"
+    },
+    "ByiAJ9NpSb8SoyBinqjFNazWgDhFWhBmpuxQw5t4utcC": {
+      "id": "virtune",
+      "rpc": 0.0499,
+      "cg": 0.0499,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:19.646Z"
+    },
+    "CRUWeVMvBqfybjEonmexvapL4MGJdtEAcsrt4h5PSHoD": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:20.286Z"
+    },
+    "CV5NnDjkn5GaB96XzKBMtS9JQHbUB3sUgQCenGDxkE7Y": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:21.051Z"
+    },
+    "CX2dWrHeBSEpomV9TtqMTgZAR81rwgvg2ygJTtL2JkFc": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:21.656Z"
+    },
+    "Ccj4dZRgyr7M8yCZnzhr4p4xBKXw1VC2FBnHNPD8kreB": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:22.471Z"
+    },
+    "CxcMo7SXmXGoTfPLruEWHsxfnVzdhSVnYQD4ZZ4BVaue": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:23.153Z"
+    },
+    "DCHbSneVTHz8Y83ry6UWvitQRfWiKR95ZjkqmyNCUKeH": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:24.043Z"
+    },
+    "DG4MP9yykjVKZjQPoTA3eZsVx3BKTiKEQ5oG4Pt1WVFW": {
+      "id": "virtune",
+      "rpc": 0.0492,
+      "cg": 0.0492,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:24.847Z"
+    },
+    "DWjfUh3vwj5wHhEjWmAWyTg1xYNa3sn7rmZY3Y2LzSUS": {
+      "id": "virtune",
+      "rpc": 0.0011,
+      "cg": 0.0011,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:26.161Z"
+    },
+    "DYqVh1Tecv2DdyzS7UhFhkZipe7mvAiAgFDKvoMDR59h": {
+      "id": "virtune",
+      "rpc": 0.3362,
+      "cg": 0.3362,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:27.026Z"
+    },
+    "DaiiwW63b4rTs4tQrMTFMbpvUMK5oDTZoSJQX6qDJqK": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:27.884Z"
+    },
+    "DctN9BkAbsWeX113ypXLeGEnRfcxyYqBUSFniWtTE7rq": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:29.060Z"
+    },
+    "DgSw4xddGFstqKritSBv6WgWuAhXB4ypEqe5ui6pGZUC": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:29.736Z"
+    },
+    "Dpsu3tKjYbDkw1Z8ttkHfRUxaz49zYFVfbssmd4xsNgD": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:30.705Z"
+    },
+    "E6aNgrbM9jwn3jAY5oDQhKvEvGPMPLhZnqaGtSEHNZXL": {
+      "id": "virtune",
+      "rpc": 0.0499,
+      "cg": 0.0499,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:31.510Z"
+    },
+    "EQBdcNcuX4kXVv79nGS3HN9JiUTac9rUiMu2sLRLkQQg": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:32.395Z"
+    },
+    "EeugZjwTyhidaTJY3nZvXignrH2Bj7TYtD6euQQiXC8M": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:33.165Z"
+    },
+    "Enxzoc4CWiaSoUdJcSXQrGBSZg73QgQXfsKhwcgK87Hq": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:33.993Z"
+    },
+    "EoUF5z5xgkCgx8kdLXXL8n2iLjmywGzDw4WLo1wFbA3m": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:34.843Z"
+    },
+    "EqXA1jjunz3pzj93cEHPjqT2gqZQepJLqzFNJWgsQP6y": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:35.767Z"
+    },
+    "F3Wn6asxXxeRVAV8g3wakS3tiaL5j8HP26jY2i4huGaF": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:36.490Z"
+    },
+    "FRk81tjhKGahbz6V6nUoMjwdtTFnuqYZv471ujpCv3sW": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:37.253Z"
+    },
+    "FUvi7kJ2bHSLjJMQjX8pDNRTE5oJ8n25nf9r3hL61EHB": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:38.384Z"
+    },
+    "FVBtLGHaWBfk8Lbn3VLMysTTfnqUxq8g3aSyZyWFYqDd": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:39.064Z"
+    },
+    "FeGfsu1WXyVvKJiovVvHgQjoS36Y1WhCtVj63UFrynxz": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:40.556Z"
+    },
+    "FhC7z65NMbw4VFHT6F31kdEsy4n3Zm7Vb6Sz4XxvKCEE": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:41.324Z"
+    },
+    "G8QouVVpZ1jk977vGLkYiJrmDBmzBfYqAp75RoY4zEZM": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:42.096Z"
+    },
+    "GKNrt8JeHuZJt8zoDmeWZkUTGboXYQnk1jKc9knACWm4": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:42.925Z"
+    },
+    "GMZWaXNkZQ3ykyBVAAepX4eJzG3e7mB7wtz87rxSG7x6": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:44.485Z"
+    },
+    "GsPN84vEq1AwYmHgTFSgyGQkmMUJkabVLLhwKGXN4E3o": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:45.854Z"
+    },
+    "HBAvbVG6oJMA7A3gm93EhJok7wjEC7sDCdU19Bp9BVtF": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:47.382Z"
+    },
+    "HNV8VfJ6K8wRk3qUgsF4AKFBRJDBzgUF8uPWENcGnas9": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:48.176Z"
+    },
+    "HX22YmJgCstbQpC3xHqwQ1PTC57C6ujo9fcvcMZhNm9o": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:48.843Z"
+    },
+    "HhrecHsJzprsHbgBSAKmVMo9BJcSpZVQ9ozuUQGVb7zj": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:49.726Z"
+    },
+    "HjSnbBrCSTuQxS3Ar6r4LLqrGD45eU1gvFnjQkYXzZ4w": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:50.441Z"
+    },
+    "Hzf7wiWSXYFBWQxtEQ1aTPbHQ3kJRYtMH26rYbcVpJqY": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:51.121Z"
+    },
+    "JBdiFqNUEt56dhTsZ7tv1ftPTCqijeYiqdn6zxhSxc7W": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:52.000Z"
+    },
+    "JPRfEVQmSdyy6AsnQDTQmmEkT579ZBCdY5Ki3945L3N": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:53.141Z"
+    },
+    "RWgxDj4iiTuJePMZjFJY8fukCov4Ysp9huz624VGA3R": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:53.869Z"
+    },
+    "V47eGodpwGmJDR2p5sWXuQAptE4E6xFKkxmpEKtZ9cW": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:54.775Z"
+    },
+    "YS7ctxcmZqUrUKYMXkLqyZv52SsFm2aSeeMQUHXt63d": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:55.578Z"
+    },
+    "c4peEHk5appgGGZqHaxt6yzbMvvtAn9HwgXqJWeAiBA": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:56.410Z"
+    },
+    "eaznYp3wZ7jpWY9VM6JiwU2WWWr9gvaEJWo2yU1F7WA": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:57.063Z"
+    },
+    "hBpphdMvtnZWtgnorayBzyFkq85QnQbtdYuKpJfhbwj": {
+      "id": "virtune",
+      "rpc": 0.0499,
+      "cg": 0.0499,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:57.801Z"
+    },
+    "tDZVvSGUwWBAS7CS1A5Viozc6pXcMzDxkZeF5K8kzNz": {
+      "id": "virtune",
+      "rpc": 0.05,
+      "cg": 0.05,
+      "rpc_at": "2026-12-05T18:17:42.511Z",
+      "cg_at": "2026-12-06T11:35:58.547Z"
+    }
+  }
+}

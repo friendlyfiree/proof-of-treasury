@@ -106,4 +106,5 @@ jobs:
 
       - run: npx vercel@68.6.0 pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
       - run: npx vercel@68.6.0 build --prod --token=${{ secrets.VERCEL_TOKEN }}
-      - run: npx vercel@68.6.0 deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+      # one archive instead of one upload per file: the free plan takes 5,000 file uploads a day
+      - run: npx vercel@68.6.0 deploy --prebuilt --prod --archive=tgz --token=${{ secrets.VERCEL_TOKEN }}

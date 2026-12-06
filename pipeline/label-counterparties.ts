@@ -5,7 +5,7 @@
 //    within 48 hours went to that exchange (data/onchain/forwards.json, keyed by the fund's transfer signature).
 // Without labels (no POT_LABELS, no .private/labels.json) it changes nothing. It never logs an address.
 import { readJson, writeJson } from "./lib/io.ts";
-import { rpc, rpcCalls } from "./lib/solana.ts";
+import { getParsedTransaction, rpc, rpcCalls } from "./lib/solana.ts";
 import { labelIndex } from "../src/lib/labels.ts";
 import type { FlowEvent, SolTx } from "../src/lib/sol-events.ts";
 
@@ -28,7 +28,7 @@ async function forwardOf(e: Event): Promise<Forward | null> {
   const sigs = await rpc<Sig[]>("getSignaturesForAddress", [via, { limit: 100, until: e.sig }], 30 * 60_000);
   const after = sigs.filter((s) => !s.err && s.blockTime && s.blockTime * 1000 >= e.time && s.blockTime * 1000 <= end).reverse().slice(0, MAX_TXS);
   for (const s of after) {
-    const tx = await rpc<SolTx | null>("getTransaction", [s.signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }], 7 * 86_400_000);
+    const tx = await getParsedTransaction<SolTx | null>(s.signature, 7 * 86_400_000);
     if (!tx?.meta || tx.meta.err) continue;
     const keys = tx.transaction.message.accountKeys.map((k) => k.pubkey);
     const delta = (k: string) => (keys.includes(k) ? tx.meta!.postBalances[keys.indexOf(k)] - tx.meta!.preBalances[keys.indexOf(k)] : 0);

@@ -12,6 +12,7 @@ import * as f from "@/lib/format";
 import type { ChainHolder } from "@/lib/holder";
 import { coinLabel } from "@/lib/mnav";
 import { TX_URL } from "@/lib/transfers";
+import { feedFor } from "@/lib/verify";
 
 const th = "h-7 px-3 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
@@ -82,6 +83,7 @@ export function CoinTable({ h }: { h: ChainHolder }) {
 /** Page of a fund, company or government whose addresses are on Bitcoin or EVM chains. */
 export function ChainHolderPage({ h }: { h: ChainHolder }) {
   const back = BACK[h.kind];
+  const feed = feedFor(h.id);
   const price = new Map(h.coins.map((r) => [r.coin, r.price]));
   const usdOf = (coin: string, n: number) => (price.get(coin) ? n * price.get(coin)! : null);
   const month = h.transfers.filter((t) => t.time > h.transfers_at - 30 * 86_400_000);
@@ -111,6 +113,11 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
           <Logo src={logoOf(h)} name={h.name} size={28} />
           {h.ticker && <span className="text-[22px] font-semibold tracking-tight text-accent">{h.ticker}</span>}
           <h1 className="font-sans text-[20px] font-medium tracking-tight">{h.name}</h1>
+          {feed ? (
+            <a href={feed} className="text-[12px] tracking-wider text-muted-foreground hover:text-accent" title="What it reports next to what the chain shows, as JSON">
+              JSON
+            </a>
+          ) : null}
           {h.kind !== "government" ? <CoverageBadge status={h.status} /> : null}
           <span className="border border-border-strong px-1.5 text-[12px] tracking-wider text-muted-foreground">{back.tag}</span>
           {h.country ? <span className="text-[12px] text-muted-foreground">{h.country}</span> : null}

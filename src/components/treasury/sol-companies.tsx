@@ -14,6 +14,7 @@ import {
 } from "@/components/ui";
 import { type Row, latestPurchases, rows, solPrice } from "@/lib/data";
 import * as f from "@/lib/format";
+import { CgChecks } from "@/components/treasury/cg-checks";
 
 const th =
   "h-7 px-3 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
@@ -179,6 +180,7 @@ export function SolCompanies() {
           ))}
         </ul>
         </div>
+        <CgChecks />
       </Panel>
     </div>
   );

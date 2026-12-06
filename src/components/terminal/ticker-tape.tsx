@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { read, rows, solPrice, underwater } from "@/lib/data";
+import { etfStaking, read, rows, solPrice, underwater } from "@/lib/data";
 import { LivePrice, LiveVsEntry } from "@/components/terminal/live-total";
 import * as f from "@/lib/format";
 import { rowLogo } from "@/lib/logos";
@@ -22,6 +22,8 @@ function items(): Item[] {
   // what the ETFs paid for the SOL they hold, against the live price (the COST panel on /etfs)
   const avg = underwater()?.etf.avg_entry;
   if (avg && price) out.splice(1, 0, { key: "etf-entry", href: "/etfs#cost", label: "ETF AVG ENTRY", value: f.usd(avg, "detailed"), entry: { avg, usd: price.usd } });
+  const staking = etfStaking();
+  if (staking?.sol) out.push({ key: "etf-staking", href: "/staking#rwd", label: "ETF STAKING LAST EPOCH", value: `+${f.sol(staking.sol, "detailed")} SOL${staking.usd ? ` (${f.usd(staking.usd)})` : ""}` });
   const all = rows();
   for (const r of all.filter((r) => r.kind === "etf" && r.ticker).sort((a, b) => (b.disclosed?.sol ?? 0) - (a.disclosed?.sol ?? 0))) {
     const held = r.disclosed?.sol ?? r.onchain_sol;
@@ -74,7 +76,8 @@ function Row({ list, hidden }: { list: Item[]; hidden?: boolean }) {
         return (
           <li key={it.key} className="flex items-center border-r border-border px-4">
             {it.href && !hidden ? (
-              <Link href={it.href} className="flex items-center gap-2 hover:underline">
+              // no prefetch: a dozen holder pages fetched with every page would compete with it for the network and the main thread
+              <Link href={it.href} prefetch={false} className="flex items-center gap-2 hover:underline">
                 {body}
               </Link>
             ) : (
