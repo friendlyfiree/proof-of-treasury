@@ -14,6 +14,7 @@
     "fetch:purchases": "node pipeline/fetch-purchases.ts",
     "fetch:etfs": "node pipeline/fetch-etfs.ts",
     "fetch:onchain": "node pipeline/fetch-onchain.ts",
+    "fetch:second-reading": "node pipeline/fetch-second-reading.ts",
     "fetch:btc": "node pipeline/fetch-btc.ts",
     "fetch:evm": "node pipeline/fetch-evm.ts",
     "fetch:flows": "node pipeline/fetch-flows.ts",
