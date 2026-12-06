@@ -1,0 +1,39 @@
+name: Watch the live site
+
+# Every 3 hours, against the deployed site: the data is no more than 30 hours old, then the same page checks
+# a pull request gets, without Lighthouse. A failed run turns red, so GitHub sends an email.
+on:
+  schedule:
+    - cron: "43 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Site to check"
+        required: false
+        default: "https://proof-of-treasury.vercel.app"
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASE: ${{ inputs.base || 'https://proof-of-treasury.vercel.app' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: The deployed data is fresh
+        run: npm run check:fresh
+
+      # Live prices move between page loads, so a figure can read differently on two pages once: one retry.
+      - name: Page checks
+        run: npm run check:site || (sleep 60 && npm run check:site)

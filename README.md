@@ -57,7 +57,7 @@ flowchart LR
   B -->|live prices, each minute| PR["/api/prices"] --> CG
 ```
 
-A GitHub Action (`.github/workflows/refresh.yml`) runs `npm run refresh` twice a day, at 05:17 and 17:17 UTC, then builds the site with the new data and deploys it to Vercel. Nothing is committed: `data/` goes from one run to the next in the Actions cache, and the history files gain a point a day. Each step runs on its own: one that fails or times out keeps its last good data, and `data/status.json` records every step's result. The site reads only that data, plus three small server routes for what has to be live.
+A GitHub Action (`.github/workflows/refresh.yml`) runs `npm run refresh` twice a day, at 05:17 and 17:17 UTC, then builds the site with the new data and deploys it to Vercel. Nothing is committed: `data/` goes from one run to the next in the Actions cache, and the history files gain a point a day. Each step runs on its own: one that fails or times out keeps its last good data, and `data/status.json` records every step's result. The site reads only that data, plus three small server routes for what has to be live. Every 3 hours `.github/workflows/watch.yml` checks the live site: its data is no more than 30 hours old (`/status.json`), and every page passes the same checks as a pull request.
 
 ## How CoinGecko API is used
 
