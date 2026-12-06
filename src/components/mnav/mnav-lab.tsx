@@ -347,6 +347,7 @@ export function MnavLab({ data }: { data: MnavData }) {
       </Panel>
 
       <Panel
+        id="lab-trsy"
         code="TRSY"
         title={`${rows.length} treasury companies`}
         meta={
