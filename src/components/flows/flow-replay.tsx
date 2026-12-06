@@ -239,7 +239,7 @@ export function FlowReplay({ funds, events, from, to, loopMs, playing }: { funds
       ctx.fillText(`REPLAY ${f.day(d.toISOString()).toUpperCase()} ${d.toISOString().slice(11, 16)} UTC`, 12, 18);
       ctx.fillStyle = C.dim;
       ctx.textAlign = "right";
-      ctx.fillText(`${Math.round((to - from) / loopMs).toLocaleString("en-US")}x SPEED${playRef.current || still ? "" : ", PAUSED"}`, w - 12, 18);
+      ctx.fillText(`${f.num(Math.round((to - from) / loopMs))}x SPEED${playRef.current || still ? "" : ", PAUSED"}`, w - 12, 18);
       ctx.fillStyle = C.border;
       ctx.fillRect(12, h - 8, w - 24, 2);
       ctx.fillStyle = C.STAKE;

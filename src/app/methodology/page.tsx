@@ -34,11 +34,14 @@ export default function Methodology() {
         a link to the transaction and the filing. The same panel shows how the attribution holds up against every new disclosed figure.
       </p>
       <p className={P}>
-        Coverage is on-chain SOL divided by disclosed SOL. Each holder gets one of these statuses. A low coverage means some custody wallets are not
+        Coverage is on-chain SOL divided by disclosed SOL. A disclosed figure is compared with the chain on its own date: the first daily snapshot in
+        the two days after its as-of date, taken once the holder&apos;s addresses were attributed. Without such a snapshot it is compared with
+        today&apos;s total, which is what the on-chain columns show. A fund figure is marked OLD once more than 3 US business days have passed since
+        its as-of date. Each holder gets one of these statuses. A low coverage means some custody wallets are not
         attributed yet. It is never a finding about the company or fund.
       </p>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-pretty">
-        {(["matches", "above", "partial", "stale", "no_figure"] as const).map((k) => (
+        {(["matches", "above", "partial", "not_found", "stale", "no_figure"] as const).map((k) => (
           <li key={k}>
             <span className="font-medium">{STATUS[k].label}.</span> {STATUS[k].note}
           </li>

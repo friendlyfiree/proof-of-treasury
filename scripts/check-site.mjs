@@ -3,7 +3,7 @@
 // Run after `npm run build`. Starts the built site on a spare port (or checks BASE=http://... if given),
 // visits every internal page at 1440 and 390 px wide and fails on:
 //   HTTP errors and broken internal links (including #anchors), console and page errors,
-//   NaN / undefined / null / Infinity or an em dash in the text, horizontal overflow,
+//   NaN / undefined / null / Infinity or an unexpected character in the text, horizontal overflow,
 //   visible text under 12 px, images without alt, links and buttons without a name,
 //   focus that cannot be seen, and a figure that reads differently on two pages (data-num).
 // With --lighthouse it also runs Lighthouse on the main pages: performance 90+ (a page under it runs four more times and is judged
@@ -22,6 +22,8 @@ const WIDTHS = [
   { tag: "390", width: 390, height: 844 },
 ];
 const MIN_FONT = 12;
+// characters the site never prints, as escapes: U+2212 (signs are plain + and -) and U+FFFD, the mark of an encoding error
+const STRAY = ["\u2014", "\u2212", "\uFFFD"];
 const LIGHTHOUSE = ["/", "/etfs", "/treasuries", "/staking", "/entity/21shares-asol", "/receipt/21shares-asol"];
 
 const problems = [];
@@ -49,7 +51,7 @@ const ids = new Map(); // path -> Set of element ids
 const nums = new Map(); // key -> Map(value -> [pages])
 
 // a figure from a data-num element: "10 of 13" or the first number with its unit
-const figure = (s) => (s.match(/\d[\d,]*\s+of\s+\d+/) ?? s.match(/[−-]?\$?[\d,]*\.?\d+[%KMBx]?/))?.[0] ?? s;
+const figure = (s) => (s.match(/\d[\d,]*\s+of\s+\d+/) ?? s.match(/-?\$?[\d,]*\.?\d+[%KMBx]?/))?.[0] ?? s;
 
 for (const vp of WIDTHS) {
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, reducedMotion: "reduce" });
@@ -74,11 +76,11 @@ for (const vp of WIDTHS) {
     }
     for (const e of errors) fail(where, `console: ${e}`);
 
-    const r = await page.evaluate((min) => {
-      const out = { bad: [], dash: false, overflow: 0, small: [], noAlt: 0, unnamed: [], links: [], ids: [], nums: [] };
+    const r = await page.evaluate(({ min, stray }) => {
+      const out = { bad: [], stray: [], overflow: 0, small: [], noAlt: 0, unnamed: [], links: [], ids: [], nums: [] };
       const text = document.body.innerText;
       out.bad = [...new Set(text.match(/\b(NaN|undefined|Infinity|null)\b/g) ?? [])];
-      out.dash = text.includes("—");
+      out.stray = stray.filter((c) => text.includes(c)).map((c) => `U+${c.codePointAt(0).toString(16).toUpperCase()}`);
       out.overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
       const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       while (walk.nextNode()) {
@@ -105,10 +107,10 @@ for (const vp of WIDTHS) {
       out.ids = [...document.querySelectorAll("[id]")].map((e) => e.id);
       out.nums = [...document.querySelectorAll("[data-num]")].map((e) => [e.getAttribute("data-num"), (e.textContent ?? "").replace(/\s+/g, " ").trim()]);
       return out;
-    }, MIN_FONT);
+    }, { min: MIN_FONT, stray: STRAY });
 
     if (r.bad.length) fail(where, `text shows ${r.bad.join(", ")}`);
-    if (r.dash) fail(where, "em dash in text");
+    if (r.stray.length) fail(where, `unexpected character ${r.stray.join(", ")}`);
     if (r.overflow > 0) fail(where, `overflows by ${r.overflow}px`);
     if (r.small.length) fail(where, `text under ${MIN_FONT}px: ${r.small.slice(0, 3).join("; ")}${r.small.length > 3 ? ` (+${r.small.length - 3})` : ""}`);
     if (r.noAlt) fail(where, `${r.noAlt} images without alt`);
@@ -180,7 +182,7 @@ if (process.argv.includes("--lighthouse")) {
       perf: Math.round((json?.categories.performance.score ?? 0) * 100),
       a11y: Math.round((json?.categories.accessibility.score ?? 0) * 100),
       lcp: show("largest-contentful-paint"),
-      line: `FCP ${show("first-contentful-paint")}, LCP ${show("largest-contentful-paint")}, SI ${show("speed-index")}, TBT ${show("total-blocking-time")}, CLS ${show("cumulative-layout-shift")}; LCP element ${node?.nodeLabel?.slice(0, 50) ?? "--"}, painted at ${seen?.observedLargestContentfulPaint ?? "--"} ms (FCP at ${seen?.observedFirstContentfulPaint ?? "--"} ms) without throttling`,
+      line: `FCP ${show("first-contentful-paint")}, LCP ${show("largest-contentful-paint")}, SI ${show("speed-index")}, TBT ${show("total-blocking-time")}, CLS ${show("cumulative-layout-shift")}; LCP element ${node?.nodeLabel?.slice(0, 50) ?? "--"}, painted at ${seen?.observedLargestContentfulPaint ?? "--"} ms (FCP at ${seen?.observedFirstContentfulPaint ?? "--"} ms) without throttling; runner CPU benchmark ${Math.round(json?.environment?.benchmarkIndex ?? 0) || "--"}`,
     };
   };
   for (const path of LIGHTHOUSE) {

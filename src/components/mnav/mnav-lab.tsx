@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Logo } from "@/components/logo";
 import { Panel } from "@/components/terminal/panel";
 import type { MnavCompany, MnavData } from "@/lib/data";
@@ -143,9 +143,12 @@ export function MnavLab({ data }: { data: MnavData }) {
         .then((r) => (r.ok ? r.json() : null))
         .then((d: { at: string; prices: Record<string, { usd: number | null; change_24h: number | null }> } | null) => {
           if (!alive || !d) return;
-          setLive((p) => ({ ...p, ...Object.fromEntries(Object.entries(d.prices).filter(([, v]) => v.usd).map(([k, v]) => [k, v.usd])) }));
-          setChange((p) => ({ ...p, ...Object.fromEntries(Object.entries(d.prices).map(([k, v]) => [k, v.change_24h])) }));
-          setLiveAt(d.at);
+          // a transition: re-pricing every company yields to the browser instead of holding it in one long task
+          startTransition(() => {
+            setLive((p) => ({ ...p, ...Object.fromEntries(Object.entries(d.prices).filter(([, v]) => v.usd).map(([k, v]) => [k, v.usd])) }));
+            setChange((p) => ({ ...p, ...Object.fromEntries(Object.entries(d.prices).map(([k, v]) => [k, v.change_24h])) }));
+            setLiveAt(d.at);
+          });
         })
         .catch(() => {});
     // the first refresh waits for the page to finish loading
@@ -366,6 +369,7 @@ export function MnavLab({ data }: { data: MnavData }) {
           </span>
         }
         className="xl:col-span-8"
+        bodyClassName="flex flex-col"
         i={1}
       >
         <div className="flex flex-wrap items-center gap-1.5 border-b border-border px-3 py-2">
@@ -388,7 +392,9 @@ export function MnavLab({ data }: { data: MnavData }) {
             className="ml-auto h-6 w-40 border border-border-strong bg-[#050607] px-2 text-[12px] uppercase placeholder:text-dim focus:border-accent focus:outline-none"
           />
         </div>
-        <div className="max-h-[620px] overflow-auto">
+        {/* on wide screens the table fills the height the stress test panel gives the row, and scrolls */}
+        <div className="xl:relative xl:min-h-[420px] xl:flex-1">
+        <div className="max-h-[620px] overflow-auto xl:absolute xl:inset-0 xl:max-h-none">
           <table className="w-full text-[12px]">
             <thead className="sticky top-0 z-10 bg-panel-head">
               <tr>
@@ -445,6 +451,7 @@ export function MnavLab({ data }: { data: MnavData }) {
               Show all {rows.length}
             </button>
           ) : null}
+        </div>
         </div>
         <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
           {RISK_NOTE} To cost: how far the main coin can move before holdings are worth what was paid. To mNAV 1: how far it can move before the company is valued at its crypto, share

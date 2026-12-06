@@ -44,9 +44,9 @@ async function rpc<T>(method: string, params: unknown[]): Promise<T> {
   return j.result;
 }
 
-const amount = (n: number) => f.sol(n, "detailed");
-const pct = (d: number, of: number) => `${d >= 0 ? "+" : "−"}${Math.abs(of ? (d / of) * 100 : 0).toFixed(2)}%`;
-const diffText = (found: number, receipt: number) => (Math.abs(found - receipt) < 0.005 ? "exact" : `${found > receipt ? "+" : "−"}${amount(Math.abs(found - receipt))} (${pct(found - receipt, receipt)})`);
+const amount = (n: number) => f.sol(n, "exact");
+const pct = (d: number, of: number) => `${d >= 0 ? "+" : "-"}${Math.abs(of ? (d / of) * 100 : 0).toFixed(2)}%`;
+const diffText = (found: number, receipt: number) => (Math.abs(found - receipt) < 0.005 ? "exact" : `${found > receipt ? "+" : "-"}${amount(Math.abs(found - receipt))} (${pct(found - receipt, receipt)})`);
 const utc = (iso: string) => `${f.day(iso)}, ${iso.slice(11, 16)} UTC`;
 
 /** u64 little-endian values from a base64 account slice. */
@@ -101,7 +101,7 @@ export function VerifyLive({ checks, name }: { checks: LiveCheck[]; name: string
       await sleep(160);
     }
     log({ text: `> read ${read} wallets and stake accounts: ${amount(lamports / 1e9)} SOL`, tone: "dim" });
-    if (!c.lst.length) return { sum: lamports / 1e9, at: `SOLANA SLOT ${slot.toLocaleString("en-US")}`, lstRead: 0, daily: [] };
+    if (!c.lst.length) return { sum: lamports / 1e9, at: `SOLANA SLOT ${f.num(slot)}`, lstRead: 0, daily: [] };
 
     // Liquid staking tokens: re-read each token account, and the stake pool's SOL per token where the token has one.
     const pools = [...new Set(c.lst.map((l) => l.pool).filter((p): p is string => !!p))];
@@ -144,13 +144,13 @@ export function VerifyLive({ checks, name }: { checks: LiveCheck[]; name: string
     for (const [symbol, s] of bySymbol) {
       log({ text: `> ${symbol} ${amount(s.tokens)} x ${s.rate.toFixed(4)} = ${amount(s.sol)} SOL (${s.live ? "pool rate read now" : "rate from the daily read"})`, tone: "dim" });
     }
-    return { sum: lamports / 1e9 + lst, at: `SOLANA SLOT ${slot.toLocaleString("en-US")}`, lstRead, daily: [...daily] };
+    return { sum: lamports / 1e9 + lst, at: `SOLANA SLOT ${f.num(slot)}`, lstRead, daily: [...daily] };
   }
 
   async function bitcoin(c: LiveCheck, id: number): Promise<Found> {
     log({ text: `> connecting to Bitcoin (Blockstream, mempool.space)` });
     const tip = await esplora<number>("blocks/tip/height");
-    log({ text: `> block ${tip.toLocaleString("en-US")}`, tone: "dim" });
+    log({ text: `> block ${f.num(tip)}`, tone: "dim" });
     let sats = 0;
     let read = 0;
     const queue = [...c.addresses];
@@ -166,7 +166,7 @@ export function VerifyLive({ checks, name }: { checks: LiveCheck[]; name: string
       }),
     );
     log({ text: `> read ${read} addresses`, tone: "dim" });
-    return { sum: sats / 1e8, at: `BITCOIN BLOCK ${tip.toLocaleString("en-US")}`, lstRead: 0, daily: [] };
+    return { sum: sats / 1e8, at: `BITCOIN BLOCK ${f.num(tip)}`, lstRead: 0, daily: [] };
   }
 
   async function evm(c: LiveCheck, id: number): Promise<Found> {
@@ -227,7 +227,7 @@ export function VerifyLive({ checks, name }: { checks: LiveCheck[]; name: string
           <span className={`size-1.5 ${state === "running" ? "live-dot bg-positive" : "bg-border-strong"}`} aria-hidden="true" />
           Verify live on {chains}
         </span>
-        <span>{total.toLocaleString("en-US")} addresses</span>
+        <span>{f.num(total)} addresses</span>
       </div>
       {state === "idle" ? (
         <div className="flex flex-wrap items-center gap-4 px-3 py-3">
@@ -306,8 +306,8 @@ function Slip({ name, result }: { name: string; result: Result }) {
               <div className="font-semibold">
                 {r.unit} on {r.chain}
               </div>
-              <Pair l="Addresses read" r={r.read.toLocaleString("en-US")} />
-              {r.lstRead ? <Pair l="LST accounts read" r={r.lstRead.toLocaleString("en-US")} /> : null}
+              <Pair l="Addresses read" r={f.num(r.read)} />
+              {r.lstRead ? <Pair l="LST accounts read" r={f.num(r.lstRead)} /> : null}
               <Pair l="Found now" r={`${amount(r.found)}`} />
               <Pair l="Receipt said" r={`${amount(r.receipt)}`} />
               <Pair l="Difference" r={diffText(r.found, r.receipt)} />

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { Ago } from "@/components/terminal/ago";
 import { Panel } from "@/components/terminal/panel";
 import type { FlowKind, FlowsData } from "@/lib/data";
 import * as f from "@/lib/format";
@@ -25,13 +26,6 @@ const thNum = `${th} text-right`;
 const td = "px-3 py-1.5 whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
 const chip = "h-6 border px-2.5 text-[12px] font-semibold tracking-wider";
-
-const ago = (t: number, now: number) => {
-  const m = Math.round((now - t) / 60_000);
-  if (m < 60) return `${m}m ago`;
-  if (m < 48 * 60) return `${Math.round(m / 60)}h ago`;
-  return `${Math.round(m / 1440)}d ago`;
-};
 
 export function FlowsView({ data }: { data: FlowsData }) {
   const [range, setRange] = useState<(typeof RANGES)[number]>(RANGES[1]);
@@ -135,7 +129,7 @@ export function FlowsView({ data }: { data: FlowsData }) {
                     <td className={`${tdNum} ${n > 0 ? "text-positive" : n < 0 ? "text-negative" : "text-dim"}`}>{n ? `${n > 0 ? "+" : "-"}${f.sol(Math.abs(n))}` : "--"}</td>
                     <td className={tdNum}>{t.staked ? f.sol(t.staked) : <span className="text-dim">--</span>}</td>
                     <td className={tdNum}>{t.unstaked ? f.sol(t.unstaked) : <span className="text-dim">--</span>}</td>
-                    <td className={`${tdNum} text-muted-foreground`}>{t.last ? ago(t.last, to) : "--"}</td>
+                    <td className={`${tdNum} text-muted-foreground`}>{t.last ? <Ago t={t.last} /> : "--"}</td>
                   </tr>
                 );
               })}
@@ -149,7 +143,7 @@ export function FlowsView({ data }: { data: FlowsData }) {
           {feed.map((e) => (
             <li key={`${e.sig}-${e.f}-${e.k}`} className="border-t border-border first:border-t-0 hover:bg-muted/60">
               <a href={`https://solscan.io/tx/${e.sig}`} target="_blank" rel="noopener noreferrer" className="flex items-baseline gap-2.5 px-3 py-1.5 text-[12px]">
-                <span className="w-14 shrink-0 text-[12px] text-dim tabular-nums">{ago(e.t, to)}</span>
+                <Ago t={e.t} className="w-14 shrink-0 text-[12px] text-dim tabular-nums" />
                 <span className={`w-[62px] shrink-0 border px-1 text-center text-[12px] font-semibold tracking-wider ${KIND[e.k]}`}>{e.k}</span>
                 <span className="w-12 shrink-0 font-semibold text-accent" title={data.funds[e.f].name}>{data.funds[e.f].ticker}</span>
                 <span className="ml-auto shrink-0 tabular-nums">{f.sol(e.s, "detailed")}</span>

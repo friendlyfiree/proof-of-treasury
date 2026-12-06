@@ -5,6 +5,8 @@ import { CgApi, CgCredit } from "@/components/cg";
 import { HoldingChart } from "@/components/holding-chart";
 import { PurchaseHistory } from "@/components/mnav/purchase-history";
 import { Panel } from "@/components/terminal/panel";
+import { Ago } from "@/components/terminal/ago";
+import { DisclosureAge } from "@/components/terminal/disclosure-age";
 import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, solscan } from "@/components/ui";
 import { ChainHolderPage, CoinTable } from "@/components/entity/chain-holder";
 import { WhyPanel } from "@/components/entity/why-panel";
@@ -42,11 +44,6 @@ const KIND_LABEL: Record<string, string> = {
   token_account: "Token account",
   program_owned: "Program account",
   not_found: "Closed or empty",
-};
-
-const ago = (t: number, now: number) => {
-  const h = Math.round((now - t) / 3_600_000);
-  return h < 48 ? `${h}h ago` : `${Math.round(h / 24)}d ago`;
 };
 
 export default async function EntityPage({ params }: Props) {
@@ -98,12 +95,28 @@ export default async function EntityPage({ params }: Props) {
   const px: Prices = Object.fromEntries(Object.entries(md?.prices ?? {}).map(([k, v]) => [k, v.usd]));
   const sim = mc ? simulate(mc, px, px, { shocks: {}, beta: 1 }) : null;
   const vsCost = r.avg_cost_usd && price ? price.usd / r.avg_cost_usd - 1 : null;
-  const gap = r.status === "partial" || r.status === "not_found" ? (r.disclosed?.sol ?? 0) - (r.onchain_sol ?? 0) : null;
+  const gap = r.status === "partial" || r.status === "not_found" ? (r.disclosed?.sol ?? 0) - (r.compared_sol ?? 0) : null;
+  const asOf = r.disclosed ? (r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{f.day(r.disclosed.as_of)}</ExtLink> : f.day(r.disclosed.as_of)) : null;
 
   const kpis = [
-    { l: "Disclosed", v: <Sol n={r.disclosed?.sol} />, note: r.disclosed ? r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{f.day(r.disclosed.as_of)}</ExtLink> : f.day(r.disclosed.as_of) : "not sourced yet" },
-    { l: "Seen on Solana", v: <Sol n={r.onchain_sol} />, note: oc ? `slot ${oc.slot.toLocaleString("en-US")}` : "no wallets attributed yet" },
-    { l: "Coverage", v: <CoverageBar coverage={r.coverage} />, note: "on-chain / disclosed" },
+    {
+      l: "Disclosed",
+      v: <Sol n={r.disclosed?.sol} />,
+      note: r.disclosed ? (
+        <>
+          {asOf}
+          {r.kind === "etf" ? <DisclosureAge asOf={r.disclosed.as_of} builtAt={Date.now()} long /> : null}
+        </>
+      ) : (
+        "not sourced yet"
+      ),
+    },
+    { l: "Seen on Solana", v: <Sol n={r.onchain_sol} />, note: oc ? `today, slot ${oc.slot.toLocaleString("en-US")}` : "no wallets attributed yet" },
+    {
+      l: "Coverage",
+      v: <CoverageBar coverage={r.coverage} />,
+      note: r.compared_on && r.compared_sol !== null ? `against ${f.sol(r.compared_sol)} SOL on-chain on ${f.day(r.compared_on)}` : "on-chain / disclosed",
+    },
     ...(r.kind === "company"
       ? [
           { l: "SOL vs avg cost", v: <span className={vsCost === null ? "" : vsCost >= 0 ? "text-positive" : "text-negative"}>{f.pct(vsCost, { signed: true, decimals: 0 })}</span>, note: `avg ${f.usd(r.avg_cost_usd, "detailed")}${r.cost_basis_estimated ? ", estimated" : ""}` },
@@ -248,7 +261,7 @@ export default async function EntityPage({ params }: Props) {
                   {tx.slice(0, 30).map((e) => (
                     <li key={`${e.sig}-${e.k}`} className="border-t border-border first:border-t-0 hover:bg-muted/60">
                       <a href={`https://solscan.io/tx/${e.sig}`} target="_blank" rel="noopener noreferrer" className="flex items-baseline gap-3 px-3 py-1.5 text-[12px]">
-                        <span className="w-14 shrink-0 text-[12px] text-dim tabular-nums">{ago(e.t, now)}</span>
+                        <Ago t={e.t} className="w-14 shrink-0 text-[12px] text-dim tabular-nums" />
                         <span className={`w-[62px] shrink-0 text-[12px] font-semibold tracking-wider ${e.k === "IN" ? "text-positive" : e.k === "OUT" ? "text-negative" : e.k === "STAKE" ? "text-accent" : "text-muted-foreground"}`}>{e.k}</span>
                         <span className="tabular-nums">{f.sol(e.s, "detailed")} SOL</span>
                         <span className="ml-auto truncate text-muted-foreground">{e.c ?? ""}</span>

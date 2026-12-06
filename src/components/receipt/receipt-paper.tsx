@@ -14,7 +14,7 @@ const STAMP: Record<Verdict, { text: string; cls: string }> = {
 };
 
 const rule = "my-3 border-t border-dashed border-border";
-const amt = (n: number) => f.sol(n, "detailed");
+const amt = (n: number) => f.sol(n, "exact");
 
 function Section({ s, top, multi }: { s: ReceiptSection; top: number; multi: boolean }) {
   return (
