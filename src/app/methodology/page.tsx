@@ -85,6 +85,20 @@ export default function Methodology() {
         address not attributed yet.
       </p>
 
+      <h2 className={H2} id="entry-prices">
+        Entry prices
+      </h2>
+      <p className={P}>
+        The ETF page prices the SOL each fund holds at what SOL cost on the day it arrived. Every transaction of a fund&apos;s custody wallets, stake
+        authorities and stake accounts is read over its whole history and netted as above: SOL that came in from addresses the fund does not control
+        is an arrival, SOL that left is an outflow, and moves between its own accounts cancel out. A stake account counts as the fund&apos;s from the
+        moment it is created for, or handed to, one of the fund&apos;s keys, so what it held for someone else before does not count. A stake account
+        outside the fund&apos;s current set that the fund sends SOL to and that sends SOL back, such as an intake account for creations, counts as the
+        fund&apos;s too. Arrivals are matched against later outflows, oldest out first, and what is left is priced at CoinGecko&apos;s daily SOL price
+        for its arrival day (UTC). Staking rewards and MEV tips, which cost nothing, are left out, and so is Grayscale GSOL, a 2021 trust whose SOL
+        predates the ETF. Companies come in at the average cost CoinGecko lists for them, and every result is unrealized: it moves with the live price.
+      </p>
+
       <h2 id="staking-income" className={H2}>
         Staking income
       </h2>

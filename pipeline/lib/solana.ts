@@ -32,6 +32,8 @@ const served: Record<string, number> = {};
 // only rate limited is tried again on the next call, at the wider gap.
 const down = new Set<string>();
 const unavailable = new Set<string>();
+// methods only Helius serves: the backup provider is not asked, so a rate limit waits for Helius
+const HELIUS_ONLY = new Set(["getTransactionsForAddress"]);
 // The refresh runner (pipeline/run-all.ts) collects which provider served each step.
 const usageFile = process.env.POT_RPC_USAGE_FILE;
 if (usageFile) process.on("exit", () => writeFileSync(usageFile, JSON.stringify(served)));
@@ -51,8 +53,9 @@ export async function rpc<T>(method: string, params: unknown[], ttlMs = 60 * 60 
   if (unavailable.has(method)) throw new RpcUnavailableError(`${method}: no Solana RPC served it earlier in this run`);
 
   const tried: string[] = [];
+  const providers = PROVIDERS.filter((p) => !HELIUS_ONLY.has(method) || p.name === "helius");
   for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
-    for (const p of PROVIDERS) {
+    for (const p of providers) {
       if (down.has(p.name)) continue;
       const at = Math.max(Date.now(), nextSlot);
       nextSlot = at + gap;
@@ -79,7 +82,7 @@ export async function rpc<T>(method: string, params: unknown[], ttlMs = 60 * 60 
       writeJson(cacheFile, { at: Date.now(), result: body.result });
       return body.result as T;
     }
-    if (PROVIDERS.every((p) => down.has(p.name))) break;
+    if (providers.every((p) => down.has(p.name))) break;
     if (attempt < ATTEMPTS - 1) await sleep(1500 * 2 ** attempt);
   }
   if (!tried.length || !tried.every((t) => t.endsWith("HTTP 429"))) unavailable.add(method);
