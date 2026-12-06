@@ -100,28 +100,6 @@ summary:focus-visible {
 }
 .tape:hover .tape-track { animation-play-state: paused; }
 
-/* ---------- boot sequence ---------- */
-@keyframes boot-line {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes boot-out {
-  to { opacity: 0; visibility: hidden; }
-}
-@keyframes caret {
-  50% { opacity: 0; }
-}
-.caret::after {
-  content: "";
-  display: inline-block;
-  width: 0.6em;
-  height: 1.05em;
-  margin-left: 2px;
-  vertical-align: text-bottom;
-  background: var(--accent);
-  animation: caret 1s steps(1) infinite;
-}
-
 /* panels rise in once, staggered by --i */
 /* starts at 1% opacity, not 0: a fully transparent first frame would keep the panel title from counting as painted until the scripts finish */
 @keyframes rise {

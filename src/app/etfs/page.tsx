@@ -3,7 +3,6 @@ import { Logo } from "@/components/logo";
 import { rowLogo } from "@/lib/logos";
 import Link from "next/link";
 import { ChainHoldings } from "@/components/chain/chain-holdings";
-import { Boot } from "@/components/terminal/boot";
 import { LivePrice } from "@/components/terminal/live-total";
 import { CountUp } from "@/components/terminal/count-up";
 import { Kpi, Panel } from "@/components/terminal/panel";
@@ -66,17 +65,8 @@ export default function Etfs() {
   const withBoth = all.filter((r) => r.disclosed && r.onchain_sol !== null);
   const found = withBoth.filter((r) => atLeast(r.coverage)).length;
 
-  const boot = [
-    { text: "CONNECTING SOLANA MAINNET", value: stats.slot ? `SLOT ${stats.slot.toLocaleString("en-US")}` : "OK" },
-    { text: "COINGECKO PUBLIC TREASURY API", value: `${stats.companies} COMPANIES` },
-    { text: "ISSUER DISCLOSURES", value: `${stats.funds} FUNDS` },
-    { text: "RESOLVING CUSTODY ACCOUNTS", value: `${stats.wallets} WALLETS, ${stats.stake_accounts} STAKE` },
-    { text: "COMPARING DISCLOSED WITH ON-CHAIN", value: `${found} OF ${withBoth.length} AT 98%+` },
-  ];
-
   return (
     <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
-      <Boot lines={boot} />
       <Panel code="MON" title="SOL ETF monitor" meta="Issuer figures vs SOL visible on Solana" className="xl:col-span-12" i={0}>
         <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
           <div className="border-b border-border px-4 py-4 lg:border-r lg:border-b-0">
@@ -89,8 +79,8 @@ export default function Etfs() {
             </p>
           </div>
           <div className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
-            <Kpi label="SOL disclosed" value={<CountUp to={disclosedTotal} format="sol" afterBoot />} note={`${all.filter((r) => r.disclosed).length} funds with an issuer figure`} />
-            <Kpi label="On-chain" value={<CountUp to={onchainTotal} format="sol" afterBoot />} note={`${stats.wallets} attributed wallets`} />
+            <Kpi label="SOL disclosed" value={<CountUp to={disclosedTotal} format="sol" />} note={`${all.filter((r) => r.disclosed).length} funds with an issuer figure`} />
+            <Kpi label="On-chain" value={<CountUp to={onchainTotal} format="sol" />} note={`${stats.wallets} attributed wallets`} />
             <Kpi
               label="Funds at 98%+"
               tone="text-positive"

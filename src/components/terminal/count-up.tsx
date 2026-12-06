@@ -15,9 +15,8 @@ export type CountFormat = keyof typeof FORMAT;
 /**
  * Counts up to the real value. The server renders the final value; with JS on, it stays hidden
  * (data-countup="pending", see globals.css) until the count starts, so there is no flicker.
- * afterBoot waits for the terminal boot sequence when it is playing.
  */
-export function CountUp({ to, format, ms = 1200, afterBoot = false }: { to: number; format: CountFormat; ms?: number; afterBoot?: boolean }) {
+export function CountUp({ to, format, ms = 1200 }: { to: number; format: CountFormat; ms?: number }) {
   const [n, setN] = useState(to);
   const [pending, setPending] = useState(true);
 
@@ -27,28 +26,23 @@ export function CountUp({ to, format, ms = 1200, afterBoot = false }: { to: numb
       setPending(false);
       return;
     }
-    const boot = document.querySelector(".boot");
-    const booting = afterBoot && !!boot && !document.documentElement.dataset.booted;
     let raf = 0;
     setN(0);
     setPending(false);
-    const timer = setTimeout(
-      () => {
-        const t0 = performance.now();
-        const tick = (t: number) => {
-          const p = Math.min(Math.max((t - t0) / ms, 0), 1); // a frame can be stamped before t0
-          setN(to * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      booting ? 2600 : 120,
-    );
+    const timer = setTimeout(() => {
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(Math.max((t - t0) / ms, 0), 1); // a frame can be stamped before t0
+        setN(to * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, 120);
     return () => {
       clearTimeout(timer);
       cancelAnimationFrame(raf);
     };
-  }, [to, ms, afterBoot]);
+  }, [to, ms]);
 
   return (
     <span className="tabular-nums" data-countup={pending ? "pending" : undefined}>
