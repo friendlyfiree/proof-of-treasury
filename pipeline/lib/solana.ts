@@ -86,6 +86,19 @@ export type ParsedAccount = {
   data: { parsed?: { type: string; info: Record<string, any> }; program?: string } | [string, string];
 } | null;
 
+/**
+ * getTransaction, parsed. Solana answers -32015 for a transaction newer than the version a call allows, so one of version 1
+ * is read again allowing it. Version 0 is asked first and keeps its place in the cache key, so earlier reads stay cached.
+ */
+export async function getParsedTransaction<T>(signature: string, ttlMs: number, extra: Record<string, unknown> = {}): Promise<T> {
+  try {
+    return await rpc<T>("getTransaction", [signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, ...extra }], ttlMs);
+  } catch (err) {
+    if (!/-32015/.test((err as Error).message)) throw err;
+    return rpc<T>("getTransaction", [signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, ...extra }], ttlMs);
+  }
+}
+
 /** getMultipleAccounts in chunks of 100, jsonParsed. Returns accounts in input order. */
 export async function getAccounts(addresses: string[]): Promise<{ slot: number; accounts: ParsedAccount[] }> {
   const accounts: ParsedAccount[] = [];

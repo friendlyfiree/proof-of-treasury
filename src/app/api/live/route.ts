@@ -36,8 +36,17 @@ async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
 async function solRpc<T>(method: string, params: unknown[], keep = false): Promise<T> {
   const res = await rpcPost(JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), keep ? { next: { revalidate: 86_400 } } : {});
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return ((await res.json()) as { result: T }).result;
+  const body = (await res.json()) as { result: T; error?: { code: number } };
+  if (body.error) throw new Error(`RPC ${body.error.code}`);
+  return body.result;
 }
+
+// a transaction newer than the version a call allows answers -32015: read it again allowing version 1
+const solTx = (sig: string) =>
+  solRpc<SolTx | null>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed" }], true).catch((err: Error) => {
+    if (!/-32015/.test(err.message)) throw err;
+    return solRpc<SolTx | null>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "confirmed" }], true);
+  });
 
 async function bitcoin(): Promise<Transfer[]> {
   const lists = await Promise.all(file.hot.bitcoin.map((h) => getJson<BtcTx[]>(`https://mempool.space/api/address/${h.address}/txs`).catch(() => [])));
@@ -68,7 +77,7 @@ async function solana(): Promise<FeedEvent[]> {
   const newest = [...sigs].sort((a, b) => b[1] - a[1]).slice(0, 8);
   const txs = await Promise.all(
     // a finished transaction never changes, so each one is read once and then served from the cache
-    newest.map(([sig]) => solRpc<SolTx | null>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed" }], true).then((tx) => [sig, tx] as const).catch(() => [sig, null] as const)),
+    newest.map(([sig]) => solTx(sig).then((tx) => [sig, tx] as const).catch(() => [sig, null] as const)),
   );
   return txs.flatMap(([sig, tx]) =>
     tx
