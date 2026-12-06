@@ -41,7 +41,7 @@ export default function Methodology() {
         attributed yet. It is never a finding about the company or fund.
       </p>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-pretty">
-        {(["matches", "above", "partial", "stale", "no_figure"] as const).map((k) => (
+        {(["matches", "above", "partial", "not_found", "stale", "no_figure"] as const).map((k) => (
           <li key={k}>
             <span className="font-medium">{STATUS[k].label}.</span> {STATUS[k].note}
           </li>
