@@ -8,8 +8,9 @@ import { CountUp } from "@/components/terminal/count-up";
 import { Kpi, Panel } from "@/components/terminal/panel";
 import { CoverageBadge, CoverageBar, ExtLink, Sol } from "@/components/ui";
 import { DisclosureAge } from "@/components/terminal/disclosure-age";
+import { EntryCost } from "@/components/etf/entry-cost";
 import { atLeast } from "@/lib/status";
-import { type Row, insights, rows, solPrice, terminalStats } from "@/lib/data";
+import { type Row, insights, rows, solPrice, terminalStats, underwater } from "@/lib/data";
 import * as f from "@/lib/format";
 
 const th = "h-7 px-2.5 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
@@ -55,6 +56,7 @@ export default function Etfs() {
   const all = rows().filter((r) => r.kind === "etf");
   const etfs = all.filter((r) => r.kind === "etf").sort((a, b) => (b.disclosed?.sol ?? b.onchain_sol ?? 0) - (a.disclosed?.sol ?? a.onchain_sol ?? 0));
   const price = solPrice();
+  const uw = underwater();
   const stats = terminalStats();
   const ins = insights();
   const custody = [...ins.custody].sort((a, b) => b.onchain_sol - a.onchain_sol).slice(0, 7);
@@ -97,7 +99,24 @@ export default function Etfs() {
         </div>
       </Panel>
 
-      <Panel id="etf" code="ETF" title="ETFs and ETPs" meta="Issuer figure vs fund wallets and stake accounts" className="xl:col-span-8" i={1}>
+      {uw && price ? (
+        <Panel id="cost" code="COST" title="What the ETFs paid" meta="Arrival price of the SOL they hold, CoinGecko daily price" className="xl:col-span-12" i={1}>
+          <EntryCost
+            lots={uw.etf.lots.map((l) => [l.date, l.price, l.sol, l.funds.join(" ")])}
+            avg={uw.etf.avg_entry}
+            median={uw.etf.median_entry}
+            dated={uw.etf.dated_sol}
+            all={uw.etf.all_sol}
+            excluded={uw.etf.excluded}
+            funds={uw.etf.funds.map(({ ticker, dated, avg_entry }) => ({ ticker, dated, avg_entry }))}
+            companies={uw.companies.map(({ id, name, sol, avg_cost }) => ({ id, name, sol, avg_cost }))}
+            combined={uw.combined}
+            price={price.usd}
+          />
+        </Panel>
+      ) : null}
+
+      <Panel id="etf" code="ETF" title="ETFs and ETPs" meta="Issuer figure vs fund wallets and stake accounts" className="xl:col-span-8" i={2}>
         <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
             <thead>
@@ -133,7 +152,7 @@ export default function Etfs() {
       </Panel>
 
       <div className="grid gap-3 xl:col-span-4">
-        <Panel code="CUST" title="Custody concentration" meta="Keys per fund" i={2}>
+        <Panel code="CUST" title="Custody concentration" meta="Keys per fund" i={3}>
           <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
             <thead>
@@ -162,7 +181,7 @@ export default function Etfs() {
           </table>
           </div>
         </Panel>
-        <Panel code="VAL" title="Where funds stake" meta={<Link href="/staking" className="hover:text-foreground">All validators &rarr;</Link>} i={3}>
+        <Panel code="VAL" title="Where funds stake" meta={<Link href="/staking" className="hover:text-foreground">All validators &rarr;</Link>} i={4}>
           <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
             <thead>
@@ -190,7 +209,7 @@ export default function Etfs() {
         </Panel>
       </div>
       <div className="xl:col-span-12">
-        <ChainHoldings kind="etf" i={4} />
+        <ChainHoldings kind="etf" i={5} />
       </div>
     </div>
   );
