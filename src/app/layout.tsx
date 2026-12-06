@@ -6,12 +6,16 @@ import { FnNav } from "@/components/terminal/fn-nav";
 import { TargetRing } from "@/components/terminal/target-ring";
 import { TickerTape } from "@/components/terminal/ticker-tape";
 import { holderCase } from "@/lib/cases";
-import { chainRows, rows, terminalStats } from "@/lib/data";
+import { Age } from "@/components/terminal/ago";
+import { LiveSlot } from "@/components/terminal/live-slot";
+import { StaleNotice } from "@/components/terminal/stale-notice";
+import { chainRows, rows, sources, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COMMANDS } from "@/lib/nav";
 import { receiptIds } from "@/lib/receipt";
 import "./globals.css";
 import { PricePoller } from "@/components/terminal/live-total";
+import { LogoLoader } from "@/components/logo-loader";
 import { CgLogo } from "@/components/cg";
 
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
@@ -24,8 +28,8 @@ export const metadata: Metadata = {
     "Public companies and ETFs say how much SOL they hold. Proof of Treasury shows how much of it can be seen on Solana right now, with every number linked to its source.",
 };
 
-// Runs before paint: marks JS (counters start hidden, then count up) and skips the boot sequence once seen in this tab.
-const HEAD_SCRIPT = `var d=document.documentElement;d.dataset.js='1';try{if(sessionStorage.getItem('pot-boot'))d.dataset.booted='1'}catch(e){d.dataset.booted='1'}`;
+// Runs before paint: marks JS, so counters start hidden and then count up.
+const HEAD_SCRIPT = `document.documentElement.dataset.js='1'`;
 
 const utc = (iso: string | null) => (iso ? `${f.day(iso).toUpperCase()} ${iso.slice(11, 16)} UTC` : "--");
 
@@ -63,10 +67,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${mono.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
-        <style>{`html[data-booted] .boot{display:none}@media (prefers-reduced-motion: reduce){.boot{display:none}}`}</style>
       </head>
       <body className="min-h-screen overflow-x-clip font-mono text-[13px] antialiased">
           <PricePoller />
+          <LogoLoader />
           <TargetRing />
           <div className="z-40 bg-background lg:sticky lg:top-0">
             <TickerTape />
@@ -83,18 +87,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
                   <span className="text-foreground">SOLANA MAINNET</span>
                 </span>
-                <span className="hidden tabular-nums xl:inline">SLOT {stats.slot?.toLocaleString("en-US") ?? "--"}</span>
+                <LiveSlot snapshot={stats.slot} />
               </div>
             </header>
             <FnNav sections={Object.fromEntries(entries.filter((e) => e.tag !== "CMD").map((e) => [e.key, e.tag === "ETF" ? "/etfs" : "/treasuries"]))} />
           </div>
+          <StaleNotice sources={sources()} />
           <main className="mx-auto max-w-[1480px] px-3 py-4 sm:px-4">{children}</main>
           <footer className="border-t border-border bg-card text-[12px] tracking-wider text-muted-foreground">
             <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-5 gap-y-1 px-3 py-2 sm:px-4">
               <CgLogo className="text-[12px] tracking-normal" />
               <span>ISSUER WEBSITES AND SOLANA MAINNET</span>
-              <span className="tabular-nums">TREASURY SNAPSHOT {utc(stats.treasury_at)}</span>
-              <span className="tabular-nums">CHAIN SNAPSHOT {utc(stats.onchain_at)}</span>
+              <span className="tabular-nums">
+                TREASURY SNAPSHOT {utc(stats.treasury_at)}
+                {stats.treasury_at && <Age t={Date.parse(stats.treasury_at)} />}
+              </span>
+              <span className="tabular-nums">
+                CHAIN SNAPSHOT {utc(stats.onchain_at)}
+                {stats.onchain_at && <Age t={Date.parse(stats.onchain_at)} />}
+              </span>
               <Link href="/methodology" className="ml-auto hover:text-foreground">
                 METHODOLOGY
               </Link>
