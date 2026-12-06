@@ -209,6 +209,8 @@ export function EntryCost(p: EntryCostProps) {
   const paper = p.dated * (live - p.avg);
   const combinedPaper = p.combined.sol * (live - p.combined.avg_entry);
   const under = p.lots.filter((l) => l[1] > live).reduce((s, l) => s + l[2], 0) / p.dated;
+  // a share just short of all of it reads 99.99%, never a rounded 100%
+  const underText = under >= 0.995 && under < 1 ? `${(Math.floor(under * 10_000) / 100).toFixed(2)}%` : f.pct(under, { decimals: 0 });
   // the table by month is built when opened, so it adds nothing to the page as loaded
   const [table, setTable] = useState(false);
   const months = useMemo(() => {
@@ -230,7 +232,7 @@ export function EntryCost(p: EntryCostProps) {
         <Kpi label="SOL now" value={f.usd(live, "detailed")} note="CoinGecko API, live" />
         <Kpi label="Change" tone={tone(live - p.avg)} value={f.pct(live / p.avg - 1, { signed: true, decimals: 0 })} note="from the average entry" />
         <Kpi label="Paper result" tone={tone(paper)} value={signedUsd(paper)} note={`on ${f.sol(p.dated)} SOL with an arrival date, unrealized`} />
-        <Kpi label="Under water" value={f.pct(under, { decimals: 0 })} note="of that SOL arrived above today's price" />
+        <Kpi label="Under water" value={underText} note="of that SOL arrived above today's price" />
         <Kpi label="With companies" tone={tone(combinedPaper)} value={signedUsd(combinedPaper)} note={`${p.companies.length} companies at CoinGecko average cost added; entry ${f.usd(p.combined.avg_entry, "detailed")}`} />
       </div>
       <div className="grid lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
