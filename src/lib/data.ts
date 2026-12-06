@@ -656,6 +656,7 @@ export function sources(): Source[] {
     { key: "purchases", label: "CoinGecko filings", at: at("coingecko/purchases.json") },
     { key: "btc", label: "Bitcoin holdings", at: at("onchain/btc.json") },
     { key: "evm", label: "EVM and Hyperliquid holdings", at: at("onchain/evm.json") },
+    { key: "second", label: "CoinGecko second reading", at: at("coingecko/solana-wallets.json") },
     { key: "flows", label: "Solana flows", at: at("onchain/flows.json") },
     { key: "transfers", label: "Transfers", at: at("onchain/transfers.json") },
     { key: "validators", label: "Validators", at: at("onchain/validators.json") },
@@ -923,3 +924,13 @@ export function liveFeed(max = 120): LiveFeed | null {
     hot: Object.values(file.hot).reduce((a, l) => a + l.length, 0),
   };
 }
+
+/** Every attributed Solana wallet read a second time through CoinGecko's on-chain wallet balances API. */
+export type SecondReading = {
+  fetched_at: string;
+  attribution: string;
+  agree_within_sol: number;
+  summary: { wallets: number; read: number; agree: number; differ: number };
+  wallets: Record<string, { id: string; rpc: number; cg: number | null; rpc_at: string; cg_at: string | null }>;
+};
+export const secondReading = () => read<SecondReading>("coingecko/solana-wallets.json");
