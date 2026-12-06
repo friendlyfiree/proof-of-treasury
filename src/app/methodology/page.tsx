@@ -85,6 +85,15 @@ export default function Methodology() {
         address not attributed yet.
       </p>
 
+      <h2 id="staking-income" className={H2}>
+        Staking income
+      </h2>
+      <p className={P}>
+        The staking income on the staking page is what Solana paid each holder&apos;s stake accounts in inflation rewards for the last completed epoch,
+        read with getInflationReward. MEV tips are not included. The rate a year is simple, not compounded: the epoch&apos;s reward on the stake it was
+        paid on, scaled to a year by the epoch&apos;s own length.
+      </p>
+
       <h2 className={H2}>Timing</h2>
       <p className={P}>
         Disclosures are as of the end of their date; on-chain balances are read at a specific slot, shown on each page. Small differences are expected

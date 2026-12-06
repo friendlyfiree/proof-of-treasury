@@ -656,6 +656,7 @@ export function sources(): Source[] {
     { key: "purchases", label: "CoinGecko filings", at: at("coingecko/purchases.json") },
     { key: "btc", label: "Bitcoin holdings", at: at("onchain/btc.json") },
     { key: "evm", label: "EVM and Hyperliquid holdings", at: at("onchain/evm.json") },
+    { key: "rewards", label: "Staking income", at: at("onchain/rewards.json") },
     { key: "second", label: "CoinGecko second reading", at: at("coingecko/solana-wallets.json") },
     { key: "flows", label: "Solana flows", at: at("onchain/flows.json") },
     { key: "transfers", label: "Transfers", at: at("onchain/transfers.json") },
@@ -940,4 +941,20 @@ export function purchaseChecks(): { trades: number; filled: number; replaced: nu
   const all = Object.values(read<PurchasesFile>("coingecko/purchases.json")?.companies ?? {}).flat();
   if (!all.length) return null;
   return { trades: all.length, filled: all.filter((t) => t[7] === "price").length, replaced: all.filter((t) => t[7] === "fixed").length };
+}
+
+/** Inflation rewards paid to each holder's stake accounts, per completed epoch (pipeline/fetch-rewards.ts). */
+export type RewardHolder = { sol: number; stake: number; accounts: number; paid: number; rate: number | null };
+export type RewardEpoch = { epoch: number; start: string; seconds: number; holders: Record<string, RewardHolder> };
+export const rewards = () => read<{ fetched_at: string; epochs: RewardEpoch[] }>("onchain/rewards.json");
+
+/** What the ETFs' stake earned in the last completed epoch, at the CoinGecko price. */
+export function etfStaking(): { epoch: number; sol: number; usd: number | null } | null {
+  const e = rewards()?.epochs[0];
+  if (!e) return null;
+  const sol = rows()
+    .filter((r) => r.kind === "etf" && r.registry_id)
+    .reduce((a, r) => a + (e.holders[r.registry_id!]?.sol ?? 0), 0);
+  const price = solPrice()?.usd;
+  return { epoch: e.epoch, sol, usd: price ? sol * price : null };
 }

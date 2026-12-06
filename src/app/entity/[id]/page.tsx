@@ -16,7 +16,7 @@ import { Logo } from "@/components/logo";
 import { rowLogo } from "@/lib/logos";
 import { dailyTest, holderCase } from "@/lib/cases";
 import { chainHolder, chainHolderIds } from "@/lib/holder";
-import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, row, rows, secondReading, solPrice, validators } from "@/lib/data";
+import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, rewards, row, rows, secondReading, solPrice, validators } from "@/lib/data";
 import * as f from "@/lib/format";
 import { STAKE_POOLS } from "@/lib/stake-pools";
 import { type Prices, riskLevel, simulate } from "@/lib/mnav";
@@ -62,6 +62,8 @@ export default async function EntityPage({ params }: Props) {
   const oc = r.registry_id ? onchainEntity(r.registry_id) : null;
   const twice = oc ? secondReading() : null;
   const feed = feedFor(r.id);
+  const epoch = oc ? (rewards()?.epochs[0] ?? null) : null;
+  const income = epoch && r.registry_id ? (epoch.holders[r.registry_id] ?? null) : null;
   const names = Object.fromEntries(Object.entries(validators()?.validators ?? {}).map(([vote, v]) => [vote, v.name]).filter((e): e is [string, string] => !!e[1]));
   const reg = r.registry_id ? registryEntity(r.registry_id) : null;
   const evidence = new Map(reg?.wallets.map((w) => [w.address, w]) ?? []);
@@ -371,6 +373,24 @@ export default async function EntityPage({ params }: Props) {
                       </>
                     ) : (
                       "Valued at the SOL per token in each stake pool, read on Solana."
+                    )}
+                  </p>
+                ) : null}
+                {epoch ? (
+                  <p className="mt-1">
+                    <Link href="/staking#rwd" className="text-muted-foreground hover:text-foreground">
+                      Staking income, epoch {epoch.epoch}:
+                    </Link>{" "}
+                    {income?.paid ? (
+                      <>
+                        <span className="tabular-nums">+{f.sol(income.sol, "detailed")} SOL</span>
+                        {price ? <span className="text-dim"> ({f.usd(income.sol * price.usd)})</span> : null}, <span className="tabular-nums">{f.pct(income.rate, { decimals: 2 })}</span>
+                        <span className="text-dim"> a year on the stake it was paid on</span>
+                      </>
+                    ) : oc.lst_sol > 0 ? (
+                      <span className="text-dim">through its liquid staking tokens, whose rewards show in their price</span>
+                    ) : (
+                      <span className="text-dim">not staked</span>
                     )}
                   </p>
                 ) : null}

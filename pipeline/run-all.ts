@@ -79,6 +79,7 @@ const STEPS: Step[] = [
       return n < 20 ? `only ${n} validators` : null;
     },
   },
+  { name: "fetch:rewards", file: "fetch-rewards.ts", minutes: 5, out: "data/onchain/rewards.json" },
   { name: "check:periods", file: "check-periods.ts", minutes: 2 },
 ];
 
