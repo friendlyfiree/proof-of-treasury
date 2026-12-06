@@ -1,40 +1,58 @@
 // When SOL entered each ETF from outside, and when it left. Every transaction of a fund's keys (the withdraw authorities
-// of its stake accounts, and its custody wallets) and of its hubs is reduced to the SOL that crossed the fund's edge: the
-// balance change of all its addresses together. Moves between its own accounts add up to nothing; what comes in from
-// outside is an arrival, what leaves is an outflow. A stake account handed over in kind counts with its balance.
-// Writes data/onchain/arrivals.json; derive-underwater.ts prices it.
+// of its stake accounts, and its custody wallets), of its stake accounts and of its hubs is reduced to the SOL that
+// crossed the fund's edge: what the fund's addresses held after it, less what they held before. A stake account is the
+// fund's from its creation for, or handover to, one of the fund's keys until it is handed to someone else, so SOL a
+// stake account held before or after that does not count. Moves between the fund's own accounts add up to nothing; what
+// comes in from outside is an arrival, what leaves is an outflow. Writes data/onchain/arrivals.json; derive-underwater.ts
+// prices it.
 //
 // Hubs: a fund can route its SOL through a stake account of its own that none of its current accounts name, such as an
 // intake account that creations are paid into. A stake account that a fund account withdraws SOL to, and that withdraws
 // SOL back into the fund, is such a hub: its history is read too, and its withdraw authority joins the keys.
 //
-// Staking rewards and MEV tips credit stake accounts without a transaction of the fund: they are not arrivals, and show
-// up as the gap between arrivals and the SOL held now. So does SOL paid into a stake account straight from outside.
+// Staking rewards and MEV tips credit stake accounts without a system or stake instruction: they are not arrivals, and
+// show up as the gap between arrivals and the SOL held now.
 //
-// Runs incrementally: it keeps the newest signature per address it reads and only reads newer ones.
+// Runs incrementally. Keys are read from the newest signature seen. A stake account's history is read in full once,
+// 1,000 transactions a call (getTransactionsForAddress), then again only from the last slot read: every run for a hub,
+// and for another account when its balance moved by more than rewards do.
 // --fetch-only reads the chain into the disk cache without writing anything.
 import { readdirSync } from "node:fs";
 import { readJson, writeJson } from "./lib/io.ts";
-import { STAKE_PROGRAM, rpc } from "./lib/solana.ts";
+import { RpcUnavailableError, STAKE_PROGRAM, getParsedTransaction, rpc } from "./lib/solana.ts";
 
 const OUT = "data/onchain/arrivals.json";
 const MIN_SOL = 1; // smaller net changes are fees and rent
 const NOT_PRICED = new Set(["grayscale-gsol"]); // a converted 2021 trust: its SOL predates the ETF
 const MAX_HUB_SIGNATURES = 3_000; // an address with a longer history is not a fund's own hub
+const MOVED = 0.002; // a stake account whose balance moved by more than this share since it was read is read again
 const YEAR = 365 * 86_400_000;
 const FETCH_ONLY = process.argv.includes("--fetch-only");
 
-type Sig = { signature: string; blockTime: number | null; err: unknown };
+type Sig = { signature: string; slot: number; blockTime: number | null; err: unknown };
 type Ix = { program?: string; programId: string; parsed?: { type: string; info: Record<string, unknown> } };
 type Tx = {
+  slot: number;
+  transactionIndex?: number;
   blockTime: number;
   transaction: { signatures: string[]; message: { accountKeys: { pubkey: string }[]; instructions: Ix[] } };
   meta: { err: unknown; preBalances: number[]; postBalances: number[]; innerInstructions?: { index: number; instructions: Ix[] }[] };
 };
-type Stake = { address: string; withdrawer: string };
+type Stake = { address: string; withdrawer: string; sol: number };
 /** [unix seconds, SOL in (+) or out (-), signature] */
 export type Flow = [number, number, string];
-type Fund = { cursors: Record<string, string>; keys: string[]; hubs: string[]; accounts: string[]; flows: Flow[] };
+type Fund = {
+  /** key: the newest signature read */
+  cursors: Record<string, string>;
+  /** stake account: [the last slot read, the SOL it held then] */
+  read: Record<string, [number, number]>;
+  keys: string[];
+  hubs: string[];
+  accounts: string[];
+  /** stake accounts handed to someone else */
+  gone: string[];
+  flows: Flow[];
+};
 
 const previous = readJson<{ funds: Record<string, Partial<Fund>> }>(OUT)?.funds ?? {};
 
@@ -58,12 +76,7 @@ async function signatures(address: string, until?: string, cap = Infinity): Prom
   }
 }
 
-const getTx = (sig: string) =>
-  rpc<Tx>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }], YEAR).catch((err: Error) => {
-    // a version 1 transaction: read it again allowing that version (version 0 stays the cache key for the rest)
-    if (!/-32015/.test(err.message)) throw err;
-    return rpc<Tx>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1 }], YEAR);
-  });
+const getTx = (sig: string) => getParsedTransaction<Tx>(sig, YEAR);
 
 /** The transaction's parsed instructions, inner ones after the instruction that made them. */
 function instructions(tx: Tx): Ix[] {
@@ -73,12 +86,68 @@ function instructions(tx: Tx): Ix[] {
 
 const str = (v: unknown) => (typeof v === "string" ? v : undefined);
 const stakeIxs = (tx: Tx) => instructions(tx).filter((ix) => ix.program === "stake" && ix.parsed);
+/** A system or stake instruction moves SOL; an MEV tip claim or a vote does not. */
+const movesSol = (tx: Tx) => instructions(tx).some((ix) => ix.program === "system" || ix.program === "stake");
+
+/**
+ * The successful transactions of an address after slot `after` that have a system or stake instruction, oldest first,
+ * and the newest slot read. Helius answers 1,000 a call; without it, signatures and transactions are read one by one.
+ */
+async function history(address: string, after = 0): Promise<{ txs: Tx[]; last: number }> {
+  const txs: Tx[] = [];
+  let last = after;
+  try {
+    for (let token: string | undefined; ; ) {
+      const page = await rpc<{ data: Tx[]; paginationToken?: string | null }>(
+        "getTransactionsForAddress",
+        [address, {
+          transactionDetails: "full",
+          encoding: "jsonParsed",
+          maxSupportedTransactionVersion: 1,
+          sortOrder: "asc",
+          limit: 1000,
+          filters: { status: "succeeded", ...(after ? { slot: { gt: after } } : {}) },
+          ...(token ? { paginationToken: token } : {}),
+        }],
+        6 * 3_600_000,
+      );
+      for (const tx of page.data) {
+        last = Math.max(last, tx.slot);
+        if (movesSol(tx)) txs.push(tx);
+      }
+      if (page.data.length < 1000 || !page.paginationToken) return { txs, last };
+      token = page.paginationToken;
+    }
+  } catch (err) {
+    if (!(err instanceof RpcUnavailableError)) throw err;
+    txs.length = 0;
+    last = after;
+    for (const s of (await signatures(address)).filter((s) => !s.err && s.slot > after).reverse()) {
+      const tx = await getTx(s.signature);
+      last = Math.max(last, tx.slot);
+      if (movesSol(tx)) txs.push(tx);
+    }
+    return { txs, last };
+  }
+}
 
 /** A handover of a stake account's withdraw authority: [account, from, to]. */
 function handover(ix: Ix): [string, string | undefined, string | undefined] | null {
   const i = ix.parsed?.info ?? {};
   if (ix.program !== "stake" || !str(ix.parsed?.type)?.startsWith("authorize") || i.authorityType !== "Withdrawer" || !str(i.stakeAccount)) return null;
   return [str(i.stakeAccount)!, str(i.authority) ?? str(i.authorityBase), str(i.newAuthority) ?? str(i.newAuthorized)];
+}
+
+/** The withdraw authority a stake account is initialized with. */
+const initialWithdrawer = (i: Record<string, unknown>) => str((i.authorized as Record<string, unknown> | undefined)?.withdrawer) ?? str(i.withdrawer);
+
+/** A stake account this instruction makes the fund's: initialized for one of its keys, or handed over to one from outside. */
+function joins(ix: Ix, keys: Set<string>): string | null {
+  if (ix.program !== "stake") return null;
+  const hand = handover(ix);
+  if (hand) return keys.has(hand[2] ?? "") && !keys.has(hand[1] ?? "") ? hand[0] : null;
+  const i = ix.parsed?.info ?? {};
+  return ix.parsed?.type.startsWith("initialize") && keys.has(initialWithdrawer(i) ?? "") ? (str(i.stakeAccount) ?? null) : null;
 }
 
 /**
@@ -92,7 +161,7 @@ function learn(tx: Tx, keys: Set<string>, owned: Set<string>): boolean {
     const i = ix.parsed?.info ?? {};
     if (ix.program === "stake") {
       const hand = handover(ix);
-      const w = str((i.authorized as Record<string, unknown> | undefined)?.withdrawer) ?? str(i.withdrawer);
+      const w = initialWithdrawer(i);
       const signer = str(i.withdrawAuthority) ?? str(i.stakeAuthority);
       if (hand) {
         if (keys.has(hand[1] ?? "") || keys.has(hand[2] ?? "")) owned.add(hand[0]);
@@ -108,33 +177,7 @@ function learn(tx: Tx, keys: Set<string>, owned: Set<string>): boolean {
   return owned.size > before;
 }
 
-/**
- * SOL that crossed the fund's edge in this transaction: the summed balance change of every account it controls, plus a
- * stake account handed over in kind with its balance. Zero for a transaction with no system or stake instruction on the
- * fund's accounts, such as an MEV tip paid into a stake account.
- */
-function net(tx: Tx, keys: Set<string>, owned: Set<string>): number {
-  const all = instructions(tx);
-  const touches = all.some((ix) => (ix.program === "system" || ix.program === "stake") && Object.values(ix.parsed?.info ?? {}).some((v) => typeof v === "string" && owned.has(v)));
-  if (!touches) return 0;
-  const keysOf = tx.transaction.message.accountKeys.map((k) => k.pubkey);
-  let lamports = 0;
-  keysOf.forEach((k, i) => {
-    if (owned.has(k)) lamports += tx.meta.postBalances[i] - tx.meta.preBalances[i];
-  });
-  for (const ix of all) {
-    const hand = handover(ix);
-    if (!hand) continue;
-    const [acct, from, to] = hand;
-    const ours = (a?: string) => !!a && keys.has(a);
-    if (ours(from) === ours(to)) continue;
-    const balance = tx.meta.postBalances[keysOf.indexOf(acct)] ?? 0;
-    lamports += ours(to) ? balance : -balance;
-  }
-  return lamports / 1e9;
-}
-
-/** A withdrawal from one of the fund's stake accounts to an address outside it: [destination, withdraw authority]. */
+/** A withdrawal by one of the fund's keys to an address outside the fund. */
 function withdrawalsOut(tx: Tx, keys: Set<string>, owned: Set<string>): string[] {
   return stakeIxs(tx)
     .filter((ix) => ix.parsed!.type === "withdraw" && keys.has(str(ix.parsed!.info.withdrawAuthority) ?? ""))
@@ -158,25 +201,44 @@ for (const f of readdirSync("data/registry/entities").sort()) {
   const old = previous[reg.entity_id] ?? {};
   const stakes = readJson<{ stake_accounts: Stake[] }>(`data/onchain/entities/${reg.entity_id}.json`)?.stake_accounts ?? [];
   const current = new Set(stakes.map((s) => s.address));
+  const balance = new Map(stakes.map((s) => [s.address, s.sol]));
   // keys: the withdraw authorities of its stake accounts and its custody wallets, and authorities of hubs found before
   const keys = new Set([...stakes.map((s) => s.withdrawer), ...reg.wallets.map((w) => w.address).filter((a) => !current.has(a)), ...(old.keys ?? [])]);
   const hubs = new Set(old.hubs ?? []);
   const owned = new Set([...keys, ...current, ...hubs, ...(old.accounts ?? [])]);
   const extraKeys = new Set(old.keys ?? []);
+  const gone = new Set(old.gone ?? []);
+  const read: Record<string, [number, number]> = { ...(old.read ?? {}) };
 
-  const sigs = new Map<string, number>();
   const txs = new Map<string, Tx>();
   const cursors: Record<string, string> = {};
-  /** Reads the new history of these addresses and the transactions in it. */
-  const read = async (addresses: string[]) => {
-    await pool(addresses, 4, async (a) => {
-      const list = await signatures(a, old.cursors?.[a]);
-      cursors[a] = list[0]?.signature ?? old.cursors?.[a] ?? "";
-      for (const s of list) if (!s.err && s.blockTime) sigs.set(s.signature, s.blockTime);
+  const done = new Set<string>(); // addresses read in this run
+  let histories = 0;
+  /** Reads the new history of keys: signatures newer than the cursor, then each transaction. */
+  const readKeys = async (list: string[]) => {
+    const fresh = new Set<string>();
+    await pool(list.filter((a) => !done.has(a)), 4, async (a) => {
+      done.add(a);
+      const sigs = await signatures(a, old.cursors?.[a]);
+      cursors[a] = sigs[0]?.signature ?? old.cursors?.[a] ?? "";
+      for (const s of sigs) if (!s.err && s.blockTime && !txs.has(s.signature)) fresh.add(s.signature);
     });
-    const missing = [...sigs.keys()].filter((s) => !txs.has(s));
-    await pool(missing, 4, async (s) => {
+    await pool([...fresh], 4, async (s) => {
       txs.set(s, await getTx(s));
+    });
+  };
+  /** Reads stake accounts' histories: in full the first time, then from the last slot read when due. */
+  const readAccounts = async (list: string[]) => {
+    await pool(list.filter((a) => !done.has(a)), 4, async (a) => {
+      done.add(a);
+      const prev = read[a];
+      const now = balance.get(a);
+      const due = !prev || hubs.has(a) || (now !== undefined && Math.abs(now - prev[1]) > Math.max(MIN_SOL, prev[1] * MOVED));
+      if (!due) return;
+      const h = await history(a, prev?.[0] ?? 0);
+      for (const tx of h.txs) txs.set(tx.transaction.signatures[0], tx);
+      read[a] = [h.last, now ?? 0];
+      histories++;
     });
   };
   const learnAll = () => {
@@ -186,65 +248,93 @@ for (const f of readdirSync("data/registry/entities").sort()) {
     }
   };
 
-  await read([...keys, ...hubs]);
-  learnAll();
-  // hubs: stake accounts the fund withdraws SOL to that withdraw SOL back into it
+  await readKeys([...keys]);
   const checked = new Set<string>();
   for (;;) {
+    learnAll();
+    const accounts = [...owned].filter((a) => !keys.has(a) && !done.has(a));
+    if (accounts.length) {
+      await readAccounts(accounts);
+      continue;
+    }
+    // hubs: stake accounts the fund withdraws SOL to that withdraw SOL back into it
     const candidates = [...new Set([...txs.values()].flatMap((tx) => withdrawalsOut(tx, keys, owned)))].filter((d) => !checked.has(d));
     if (!candidates.length) break;
-    const found: [string, string[]][] = [];
+    const found: string[] = [];
     for (const d of candidates) {
       checked.add(d);
       const all = await signatures(d, undefined, MAX_HUB_SIGNATURES);
-      const list = all.filter((s) => !s.err);
-      if (!list.length || all.length > MAX_HUB_SIGNATURES) continue;
+      if (!all.some((s) => !s.err) || all.length > MAX_HUB_SIGNATURES) continue;
+      const h = await history(d);
       // only a stake account can be a hub, and its first transaction made it one
-      const first = await getTx(list[list.length - 1].signature);
-      const madeStake = instructions(first).some((ix) => {
+      const first = h.txs[0];
+      const madeStake = !!first && instructions(first).some((ix) => {
         const i = ix.parsed?.info ?? {};
         return ix.program === "system" && str(i.owner) === STAKE_PROGRAM && (i.newAccount === d || i.account === d);
       });
-      if (!madeStake) continue;
-      const back = new Set<string>();
-      await pool(list.map((s) => s.signature), 4, async (s) => {
-        for (const a of sendsBack(await getTx(s), d, owned)) back.add(a);
-      });
-      if (back.size) found.push([d, [...back]]);
-    }
-    if (!found.length) break;
-    for (const [d, authorities] of found) {
+      const back = new Set(madeStake ? h.txs.flatMap((tx) => sendsBack(tx, d, owned)) : []);
+      if (!back.size) continue;
+      found.push(d);
       hubs.add(d);
       owned.add(d);
-      for (const a of authorities) if (!keys.has(a)) (keys.add(a), extraKeys.add(a), owned.add(a));
+      done.add(d);
+      read[d] = [h.last, 0];
+      histories++;
+      for (const tx of h.txs) txs.set(tx.transaction.signatures[0], tx);
+      for (const a of back) if (!keys.has(a)) (keys.add(a), extraKeys.add(a), owned.add(a));
     }
-    await read([...found.map(([d]) => d), ...[...extraKeys].filter((k) => !(k in cursors))]);
-    learnAll();
+    if (!found.length) continue;
+    await readKeys([...extraKeys]);
   }
   if (FETCH_ONLY) {
-    console.log(`${reg.entity_id}: ${txs.size} transactions read, ${hubs.size} hubs`);
+    console.log(`${reg.entity_id}: ${txs.size} transactions read, ${histories} account histories, ${hubs.size} hubs`);
     continue;
   }
 
+  // Replay the transactions in order, tracking which stake accounts are the fund's before and after each.
+  const sorted = [...txs.entries()].sort(([, a], [, b]) => a.slot - b.slot || (a.transactionIndex ?? 0) - (b.transactionIndex ?? 0));
+  const joined = new Set(sorted.flatMap(([, tx]) => instructions(tx).flatMap((ix) => joins(ix, keys) ?? [])));
+  const state = new Map<string, boolean>();
+  const ours = (a: string) => keys.has(a) || hubs.has(a) || (owned.has(a) && (state.get(a) ?? (!joined.has(a) && !gone.has(a))));
   const flows: Flow[] = [...(old.flows ?? [])];
   const seen = new Set(flows.map((x) => x[2]));
-  for (const [s, tx] of txs) {
+  for (const [s, tx] of sorted) {
+    const addrs = tx.transaction.message.accountKeys.map((k) => k.pubkey);
+    const before = addrs.map(ours);
+    for (const ix of instructions(tx)) {
+      const hand = handover(ix);
+      if (hand && owned.has(hand[0])) state.set(hand[0], keys.has(hand[2] ?? ""));
+      const j = joins(ix, keys);
+      if (j) state.set(j, true);
+    }
     if (seen.has(s)) continue;
-    const sol = net(tx, keys, owned);
-    if (Math.abs(sol) >= MIN_SOL) flows.push([sigs.get(s)!, Math.round(sol * 1e4) / 1e4, s]);
+    const touches = instructions(tx).some((ix) => (ix.program === "system" || ix.program === "stake") && Object.values(ix.parsed?.info ?? {}).some((v) => typeof v === "string" && owned.has(v)));
+    if (!touches) continue;
+    let lamports = 0;
+    addrs.forEach((a, i) => {
+      lamports += (ours(a) ? tx.meta.postBalances[i] : 0) - (before[i] ? tx.meta.preBalances[i] : 0);
+    });
+    if (Math.abs(lamports / 1e9) >= MIN_SOL) flows.push([tx.blockTime, Math.round(lamports / 1e5) / 1e4, s]);
   }
   flows.sort((a, b) => a[0] - b[0] || (a[2] < b[2] ? -1 : 1));
+  for (const [a, v] of state) {
+    if (v) gone.delete(a);
+    else if (!current.has(a)) gone.add(a);
+  }
   const learned = [...owned].filter((a) => !keys.has(a) && !current.has(a) && !hubs.has(a));
   funds[reg.entity_id] = {
     cursors: Object.fromEntries(Object.entries(cursors).filter(([, v]) => v).sort()),
+    read: Object.fromEntries(Object.entries(read).sort()),
     keys: [...extraKeys].sort(),
     hubs: [...hubs].sort(),
     accounts: learned.sort(),
+    gone: [...gone].sort(),
     flows,
   };
   const inSol = flows.filter((x) => x[1] > 0).reduce((a, x) => a + x[1], 0);
   const outSol = flows.filter((x) => x[1] < 0).reduce((a, x) => a - x[1], 0);
-  report.push(`${reg.entity_id}: ${keys.size} keys, ${hubs.size} hubs, ${txs.size} new transactions, ${owned.size} accounts; in ${Math.round(inSol)} SOL, out ${Math.round(outSol)} SOL`);
+  report.push(`${reg.entity_id}: ${keys.size} keys, ${hubs.size} hubs, ${histories} account histories, ${txs.size} transactions, ${owned.size} addresses; in ${Math.round(inSol)} SOL, out ${Math.round(outSol)} SOL`);
+  console.error(report.at(-1));
 }
 if (!FETCH_ONLY) {
   writeJson(OUT, { note: "Net SOL into (+) and out of (-) each ETF's addresses per transaction, from Solana mainnet. Moves inside a fund net to zero.", funds });
