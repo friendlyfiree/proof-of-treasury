@@ -70,6 +70,7 @@ A GitHub Action (`.github/workflows/refresh.yml`) runs `npm run refresh` twice a
 - `/simple/price`: live prices, from the server through `/api/prices` and `/api/live`, cached for 60 seconds so the key never reaches the browser. They re-price the headline total, the ticker, live transfers and the mNAV Lab every minute while the tab is open. Without a key the site keeps the prices of the last snapshot.
 - `/onchain/networks/solana/tokens/multi`: liquid staking token prices, to convert them to SOL.
 - `/onchain/wallets/{address}/balances`: a second, independent reading of every attributed Solana wallet and EVM address next to our own RPC reading. Holder pages say where the two agree, and the footer counts the Solana wallets read twice.
+- The verify feed gives this back under CoinGecko's own entity ids: `/api/verify/{entity_id}` for a company or government returns the figure CoinGecko reports, with its date and filing, next to the amount visible on-chain, the coverage, the status and the second reading, so a CoinGecko page could show the on-chain check next to its own figure. ETFs are at `/api/verify/etf/{id}`, and `/api/verify` lists every holder. The pipeline also counts what it checks in CoinGecko's trades: how many it read, valued at the day's price and replaced, shown under the latest filings.
 - `/public_treasury/{entity_id}` for governments: the figure each government wallet set is compared with.
 
 The client switches between a Pro and a Demo key (`COINGECKO_API_PLAN`) and caches every response, so the pipeline also runs on a free Demo key.
