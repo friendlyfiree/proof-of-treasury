@@ -5,6 +5,7 @@ import { CgApi, CgCredit } from "@/components/cg";
 import { HoldingChart } from "@/components/holding-chart";
 import { PurchaseHistory } from "@/components/mnav/purchase-history";
 import { Panel } from "@/components/terminal/panel";
+import { Ago } from "@/components/terminal/ago";
 import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, solscan } from "@/components/ui";
 import { ChainHolderPage, CoinTable } from "@/components/entity/chain-holder";
 import { WhyPanel } from "@/components/entity/why-panel";
@@ -42,11 +43,6 @@ const KIND_LABEL: Record<string, string> = {
   token_account: "Token account",
   program_owned: "Program account",
   not_found: "Closed or empty",
-};
-
-const ago = (t: number, now: number) => {
-  const h = Math.round((now - t) / 3_600_000);
-  return h < 48 ? `${h}h ago` : `${Math.round(h / 24)}d ago`;
 };
 
 export default async function EntityPage({ params }: Props) {
@@ -248,7 +244,7 @@ export default async function EntityPage({ params }: Props) {
                   {tx.slice(0, 30).map((e) => (
                     <li key={`${e.sig}-${e.k}`} className="border-t border-border first:border-t-0 hover:bg-muted/60">
                       <a href={`https://solscan.io/tx/${e.sig}`} target="_blank" rel="noopener noreferrer" className="flex items-baseline gap-3 px-3 py-1.5 text-[12px]">
-                        <span className="w-14 shrink-0 text-[12px] text-dim tabular-nums">{ago(e.t, now)}</span>
+                        <Ago t={e.t} className="w-14 shrink-0 text-[12px] text-dim tabular-nums" />
                         <span className={`w-[62px] shrink-0 text-[12px] font-semibold tracking-wider ${e.k === "IN" ? "text-positive" : e.k === "OUT" ? "text-negative" : e.k === "STAKE" ? "text-accent" : "text-muted-foreground"}`}>{e.k}</span>
                         <span className="tabular-nums">{f.sol(e.s, "detailed")} SOL</span>
                         <span className="ml-auto truncate text-muted-foreground">{e.c ?? ""}</span>

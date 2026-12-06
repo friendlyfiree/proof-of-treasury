@@ -3,6 +3,7 @@ import { CgApi, CgCredit } from "@/components/cg";
 import { EXPLORER, WHERE } from "@/components/chain/chain-holdings";
 import { WhyPanel } from "@/components/entity/why-panel";
 import { Panel } from "@/components/terminal/panel";
+import { Ago } from "@/components/terminal/ago";
 import { Logo } from "@/components/logo";
 import { CoverageBadge, CoverageBar, ExtLink } from "@/components/ui";
 import { holderCase } from "@/lib/cases";
@@ -24,10 +25,6 @@ const BACK = {
 } as const;
 
 const amt = (n: number | null | undefined) => (n === null || n === undefined ? "--" : f.sol(n));
-const ago = (t: number, now: number) => {
-  const h = Math.round((now - t) / 3_600_000);
-  return h < 1 ? "just now" : h < 48 ? `${h}h ago` : `${Math.round(h / 24)}d ago`;
-};
 
 /** Each coin of a holder on Bitcoin and EVM chains: what it discloses next to what its attributed addresses hold. */
 export function CoinTable({ h }: { h: ChainHolder }) {
@@ -196,7 +193,9 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
                 <tbody>
                   {h.transfers.slice(0, 20).map((t) => (
                     <tr key={`${t.tx}:${t.coin}`} className="border-b border-border last:border-0">
-                      <td className={`${td} text-muted-foreground`}>{ago(t.time, h.transfers_at)}</td>
+                      <td className={`${td} text-muted-foreground`}>
+                        <Ago t={t.time} />
+                      </td>
                       <td className={`${td} capitalize`}>{t.chain}</td>
                       <td className={td}>
                         <span className={`border px-1 text-[12px] ${t.type === "IN" ? "border-positive/40 text-positive" : "border-negative/40 text-negative"}`}>{t.type}</span>
