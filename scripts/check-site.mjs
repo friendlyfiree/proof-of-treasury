@@ -5,7 +5,8 @@
 //   HTTP errors and broken internal links (including #anchors), console and page errors,
 //   NaN / undefined / null / Infinity or an unexpected character in the text, horizontal overflow,
 //   visible text under 12 px, images without alt, links and buttons without a name,
-//   focus that cannot be seen, and a figure that reads differently on two pages (data-num).
+//   focus that cannot be seen, and a figure that reads differently on two pages (data-num). JSON routes the pages link to
+//   must answer with JSON.
 // With --lighthouse it also runs Lighthouse on the main pages: performance 90+ (a page under it runs four more times and is judged
 // on the median of five, as runs on a shared CI runner are noisy) and accessibility 95+.
 
@@ -46,6 +47,7 @@ if (!base) {
 const browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch());
 const seen = new Set();
 const queue = [...START];
+const apis = new Set(); // JSON routes linked from pages: checked for an answer, not as pages
 const anchors = []; // [from, path, id]
 const ids = new Map(); // path -> Set of element ids
 const nums = new Map(); // key -> Map(value -> [pages])
@@ -122,6 +124,10 @@ for (const vp of WIDTHS) {
         const [p, hash] = href.split("#");
         const clean = (p || path).split("?")[0];
         if (/\/opengraph-image$|\.[a-z0-9]+$/i.test(clean)) continue; // share cards and files, not pages
+        if (clean.startsWith("/api/")) {
+          apis.add(clean);
+          continue;
+        }
         if (!seen.has(clean) && !queue.includes(clean)) queue.push(clean);
         if (hash) anchors.push([path, clean, hash]);
       }
@@ -161,6 +167,11 @@ for (const [key, values] of nums) {
 
 const notFound = await fetch(`${base}/this-page-does-not-exist`).then((r) => r.status);
 if (notFound !== 404) fail("/this-page-does-not-exist", `HTTP ${notFound}, expected 404`);
+for (const p of apis) {
+  const res = await fetch(`${base}${p}`).catch(() => null);
+  const json = res?.ok ? await res.json().then(() => true, () => false) : false;
+  if (!json) fail(p, res?.ok ? "answers, but not with JSON" : `HTTP ${res?.status ?? "no response"}`);
+}
 
 await browser.close();
 
