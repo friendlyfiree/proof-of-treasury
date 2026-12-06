@@ -64,7 +64,8 @@ function Row({ list, hidden }: { list: Item[]; hidden?: boolean }) {
         return (
           <li key={it.key} className="flex items-center border-r border-border px-4">
             {it.href && !hidden ? (
-              <Link href={it.href} className="flex items-center gap-2 hover:underline">
+              // no prefetch: a dozen holder pages fetched with every page would compete with it for the network and the main thread
+              <Link href={it.href} prefetch={false} className="flex items-center gap-2 hover:underline">
                 {body}
               </Link>
             ) : (

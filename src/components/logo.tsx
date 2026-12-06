@@ -11,6 +11,8 @@ export function Logo({ src, name, size = 16, className = "" }: { src: string | n
         {name.replace(/^the\s+/i, "").charAt(0).toUpperCase()}
       </span>
     );
+  // The address goes in data-src and LogoLoader sets it once the page has loaded, so no logo request competes with
+  // the page's own files for the first paint.
   // eslint-disable-next-line @next/next/no-img-element -- 64 px PNGs, already sized
-  return <img src={src} alt="" width={size} height={size} loading="lazy" decoding="async" className={`${box} object-contain ring-1 ring-white/15`} />;
+  return <img data-src={src} alt="" width={size} height={size} loading="lazy" decoding="async" className={`${box} object-contain ring-1 ring-white/15`} />;
 }
