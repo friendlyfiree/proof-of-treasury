@@ -8,6 +8,7 @@ import { LivePrice } from "@/components/terminal/live-total";
 import { CountUp } from "@/components/terminal/count-up";
 import { Kpi, Panel } from "@/components/terminal/panel";
 import { CoverageBadge, CoverageBar, ExtLink, Sol } from "@/components/ui";
+import { DisclosureAge } from "@/components/terminal/disclosure-age";
 import { atLeast } from "@/lib/status";
 import { type Row, insights, rows, solPrice, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
@@ -30,11 +31,20 @@ function Name({ r }: { r: Row }) {
   );
 }
 
-function AsOf({ r }: { r: Row }) {
+function AsOf({ r, builtAt }: { r: Row; builtAt: number }) {
   if (!r.disclosed) return <td className={`${td} text-dim`}>--</td>;
   const d = f.day(r.disclosed.as_of).replace(/ \d{4}$/, "").toUpperCase();
-  return <td className={`${td} text-muted-foreground`}>{r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{d}</ExtLink> : d}</td>;
+  return (
+    <td className={`${td} text-muted-foreground`}>
+      {r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{d}</ExtLink> : d}
+      <DisclosureAge asOf={r.disclosed.as_of} builtAt={builtAt} />
+    </td>
+  );
 }
+
+/** What the coverage compares: the chain on the disclosure's own date when a snapshot of it exists. */
+const comparedWith = (r: Row) =>
+  r.compared_on && r.compared_sol !== null ? `Against ${f.sol(r.compared_sol)} SOL on-chain on ${f.day(r.compared_on)}, the first snapshot after the disclosure` : undefined;
 
 export const metadata: Metadata = {
   title: "ETFs",
@@ -42,6 +52,7 @@ export const metadata: Metadata = {
 };
 
 export default function Etfs() {
+  const builtAt = Date.now();
   const all = rows().filter((r) => r.kind === "etf");
   const etfs = all.filter((r) => r.kind === "etf").sort((a, b) => (b.disclosed?.sol ?? b.onchain_sol ?? 0) - (a.disclosed?.sol ?? a.onchain_sol ?? 0));
   const price = solPrice();
@@ -115,9 +126,9 @@ export default function Etfs() {
                 <tr key={r.id} className={tr}>
                   <Name r={r} />
                   <td className={tdNum}>{r.disclosed ? <Sol n={r.disclosed.sol} /> : <span className="text-dim">not sourced</span>}</td>
-                  <AsOf r={r} />
+                  <AsOf r={r} builtAt={builtAt} />
                   <td className={tdNum}>{r.onchain_sol === null ? <span className="text-dim">no wallets yet</span> : <Sol n={r.onchain_sol} />}</td>
-                  <td className={tdNum}>
+                  <td className={tdNum} title={comparedWith(r)}>
                     <CoverageBar coverage={r.coverage} />
                   </td>
                   <td className={tdNum}>{f.pct(r.staked_share, { decimals: 0 })}</td>

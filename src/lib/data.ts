@@ -144,7 +144,14 @@ export type Row = {
   issuer: string | null;
   country: string | null;
   disclosed: Disclosure | null;
+  /** today's on-chain total */
   onchain_sol: number | null;
+  /**
+   * The on-chain total the disclosure is compared with: the first daily snapshot after its as-of day, within 2 days,
+   * as pipeline/check-periods.ts matches them (compared_on is that day), else today's total (compared_on null).
+   */
+  compared_sol: number | null;
+  compared_on: string | null;
   coverage: number | null;
   /** coverage in words, with the age of the disclosed figure: see lib/status */
   status: Status;
@@ -196,6 +203,19 @@ export function registryEntity(id: string): RegistryEntity | null {
   return read<RegistryEntity>(`registry/entities/${id}.json`);
 }
 
+const addDays = (day: string, n: number) => new Date(Date.parse(day) + n * 86_400_000).toISOString().slice(0, 10);
+
+/**
+ * The first daily on-chain snapshot after an as-of day, within 2 days: the rule of pipeline/check-periods.ts. Only a
+ * snapshot taken after the holder's last wallet was attributed counts: an older one read fewer addresses.
+ */
+export function onchainAfter(registryId: string, asOf: string): { date: string; total_sol: number } | null {
+  const day = asOf.slice(0, 10);
+  const attributed = (registryEntity(registryId)?.wallets ?? []).reduce((a, w) => (w.added > a ? w.added : a), "").slice(0, 10);
+  const points = read<{ points: { date: string; total_sol: number }[] }>(`onchain/history/${registryId}.json`)?.points ?? [];
+  return points.find((p) => p.date > day && p.date <= addDays(day, 2) && p.date > attributed) ?? null;
+}
+
 export function onchainMeta(): { slot: number; fetched_at: string } | null {
   const s = read<OnchainSummary>("onchain/summary.json");
   return s ? { slot: s.slot, fetched_at: s.fetched_at } : null;
@@ -219,12 +239,17 @@ export function rows(): Row[] {
   const funds = read<{ funds: EtfFund[] }>("etf/holdings.json")?.funds ?? [];
   const out: Row[] = [];
 
-  const withChain = (base: Omit<Row, "onchain_sol" | "coverage" | "status" | "staked_share">): Row => {
+  const withChain = (base: Omit<Row, "onchain_sol" | "compared_sol" | "compared_on" | "coverage" | "status" | "staked_share">): Row => {
     const oc = base.registry_id ? onchain.get(base.registry_id) : undefined;
-    const coverage = oc && base.disclosed?.sol ? oc.total_sol / base.disclosed.sol : null; // a disclosed 0 has no ratio
+    // a disclosure is compared with the chain on its own date, so a figure nobody updates keeps its coverage
+    const after = oc && base.disclosed ? onchainAfter(base.registry_id!, base.disclosed.as_of) : null;
+    const compared = after ? after.total_sol : oc ? oc.total_sol : null;
+    const coverage = compared !== null && base.disclosed?.sol ? compared / base.disclosed.sol : null; // a disclosed 0 has no ratio
     return {
       ...base,
       onchain_sol: oc ? oc.total_sol : null,
+      compared_sol: compared,
+      compared_on: after?.date ?? null,
       coverage,
       status: statusOf(coverage, base.disclosed?.as_of, summary?.fetched_at),
       staked_share: oc && oc.total_sol > 0 ? oc.staked_share : null,
@@ -550,7 +575,7 @@ export function weeklyReport(): WeeklyReport {
     verified: both.filter((r) => atLeast(r.coverage)).map((r) => ({ id: r.id, name: r.ticker ?? r.name, coverage: r.coverage! })),
     partial: both
       .filter((r) => !atLeast(r.coverage))
-      .map((r) => ({ id: r.id, name: r.ticker ?? r.name, coverage: r.coverage!, missing_sol: r.disclosed!.sol - r.onchain_sol! })),
+      .map((r) => ({ id: r.id, name: r.ticker ?? r.name, coverage: r.coverage!, missing_sol: r.disclosed!.sol - r.compared_sol! })),
     no_wallets: all
       .filter((r) => r.disclosed && r.onchain_sol === null)
       .sort((a, b) => b.disclosed!.sol - a.disclosed!.sol)

@@ -6,6 +6,7 @@ import { HoldingChart } from "@/components/holding-chart";
 import { PurchaseHistory } from "@/components/mnav/purchase-history";
 import { Panel } from "@/components/terminal/panel";
 import { Ago } from "@/components/terminal/ago";
+import { DisclosureAge } from "@/components/terminal/disclosure-age";
 import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, solscan } from "@/components/ui";
 import { ChainHolderPage, CoinTable } from "@/components/entity/chain-holder";
 import { WhyPanel } from "@/components/entity/why-panel";
@@ -94,12 +95,28 @@ export default async function EntityPage({ params }: Props) {
   const px: Prices = Object.fromEntries(Object.entries(md?.prices ?? {}).map(([k, v]) => [k, v.usd]));
   const sim = mc ? simulate(mc, px, px, { shocks: {}, beta: 1 }) : null;
   const vsCost = r.avg_cost_usd && price ? price.usd / r.avg_cost_usd - 1 : null;
-  const gap = r.status === "partial" || r.status === "not_found" ? (r.disclosed?.sol ?? 0) - (r.onchain_sol ?? 0) : null;
+  const gap = r.status === "partial" || r.status === "not_found" ? (r.disclosed?.sol ?? 0) - (r.compared_sol ?? 0) : null;
+  const asOf = r.disclosed ? (r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{f.day(r.disclosed.as_of)}</ExtLink> : f.day(r.disclosed.as_of)) : null;
 
   const kpis = [
-    { l: "Disclosed", v: <Sol n={r.disclosed?.sol} />, note: r.disclosed ? r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{f.day(r.disclosed.as_of)}</ExtLink> : f.day(r.disclosed.as_of) : "not sourced yet" },
-    { l: "Seen on Solana", v: <Sol n={r.onchain_sol} />, note: oc ? `slot ${oc.slot.toLocaleString("en-US")}` : "no wallets attributed yet" },
-    { l: "Coverage", v: <CoverageBar coverage={r.coverage} />, note: "on-chain / disclosed" },
+    {
+      l: "Disclosed",
+      v: <Sol n={r.disclosed?.sol} />,
+      note: r.disclosed ? (
+        <>
+          {asOf}
+          {r.kind === "etf" ? <DisclosureAge asOf={r.disclosed.as_of} builtAt={Date.now()} long /> : null}
+        </>
+      ) : (
+        "not sourced yet"
+      ),
+    },
+    { l: "Seen on Solana", v: <Sol n={r.onchain_sol} />, note: oc ? `today, slot ${oc.slot.toLocaleString("en-US")}` : "no wallets attributed yet" },
+    {
+      l: "Coverage",
+      v: <CoverageBar coverage={r.coverage} />,
+      note: r.compared_on && r.compared_sol !== null ? `against ${f.sol(r.compared_sol)} SOL on-chain on ${f.day(r.compared_on)}` : "on-chain / disclosed",
+    },
     ...(r.kind === "company"
       ? [
           { l: "SOL vs avg cost", v: <span className={vsCost === null ? "" : vsCost >= 0 ? "text-positive" : "text-negative"}>{f.pct(vsCost, { signed: true, decimals: 0 })}</span>, note: `avg ${f.usd(r.avg_cost_usd, "detailed")}${r.cost_basis_estimated ? ", estimated" : ""}` },
