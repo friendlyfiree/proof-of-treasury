@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import * as f from "@/lib/format";
 import { useSlot } from "@/lib/slot-stream";
 
 // The header shows the slot from the xl breakpoint up; below it nothing is streamed.
@@ -18,7 +19,7 @@ export function LiveSlot({ snapshot }: { snapshot: number | null }) {
   const s = live ?? snapshot;
   return (
     <span className="hidden tabular-nums xl:inline" title={live === null ? "Slot of the on-chain snapshot" : "Newest slot on Solana mainnet"}>
-      SLOT {s?.toLocaleString("en-US") ?? "--"}
+      SLOT {s === null ? "--" : f.num(s)}
     </span>
   );
 }

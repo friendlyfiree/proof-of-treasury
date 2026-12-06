@@ -182,7 +182,7 @@ if (process.argv.includes("--lighthouse")) {
       perf: Math.round((json?.categories.performance.score ?? 0) * 100),
       a11y: Math.round((json?.categories.accessibility.score ?? 0) * 100),
       lcp: show("largest-contentful-paint"),
-      line: `FCP ${show("first-contentful-paint")}, LCP ${show("largest-contentful-paint")}, SI ${show("speed-index")}, TBT ${show("total-blocking-time")}, CLS ${show("cumulative-layout-shift")}; LCP element ${node?.nodeLabel?.slice(0, 50) ?? "--"}, painted at ${seen?.observedLargestContentfulPaint ?? "--"} ms (FCP at ${seen?.observedFirstContentfulPaint ?? "--"} ms) without throttling`,
+      line: `FCP ${show("first-contentful-paint")}, LCP ${show("largest-contentful-paint")}, SI ${show("speed-index")}, TBT ${show("total-blocking-time")}, CLS ${show("cumulative-layout-shift")}; LCP element ${node?.nodeLabel?.slice(0, 50) ?? "--"}, painted at ${seen?.observedLargestContentfulPaint ?? "--"} ms (FCP at ${seen?.observedFirstContentfulPaint ?? "--"} ms) without throttling; runner CPU benchmark ${Math.round(json?.environment?.benchmarkIndex ?? 0) || "--"}`,
     };
   };
   for (const path of LIGHTHOUSE) {

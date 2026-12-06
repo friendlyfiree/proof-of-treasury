@@ -28,8 +28,35 @@ function abbreviate(n: number, digits: number): string {
   return n.toFixed(digits);
 }
 
-const grouped = (n: number, decimals: number) =>
-  n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+// Thousands separators without Intl: a page's first Intl call loads the browser's number data, a long task while the
+// page hydrates, and each toLocaleString call builds a new formatter. Rounds as Intl does: on the number as written,
+// half away from zero (94.675 -> 94.68).
+function grouped(n: number, decimals: number): string {
+  const a = Math.abs(n);
+  const written = String(a);
+  if (written.includes("e") || a >= 1e15) return n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  let [int, frac = ""] = written.split(".");
+  if (frac.length > decimals) {
+    const up = frac.charCodeAt(decimals) >= 53; // the first dropped digit is 5 or more
+    frac = frac.slice(0, decimals);
+    if (up) {
+      const d = (int + frac).split("");
+      let i = d.length - 1;
+      for (; i >= 0 && d[i] === "9"; i--) d[i] = "0";
+      if (i < 0) d.unshift("1");
+      else d[i] = String(Number(d[i]) + 1);
+      int = d.slice(0, d.length - decimals).join("");
+      frac = d.slice(d.length - decimals).join("");
+    }
+  } else frac = frac.padEnd(decimals, "0");
+  return `${n < 0 || Object.is(n, -0) ? "-" : ""}${int.replace(/\B(?=(\d{3})+$)/g, ",")}${decimals ? `.${frac}` : ""}`;
+}
+
+/** A plain number as toLocaleString("en-US") prints it, with up to `max` decimals: 1,028 or 1,045.5 */
+export function num(n: number, max = 0): string {
+  const s = grouped(n, max);
+  return max ? s.replace(/\.?0+$/, "") : s;
+}
 
 /** SOL amount. Compact: 10.02M. Detailed: 10,020,373, decimals only under 1,000. Exact, for receipts: 10,020,373.21 */
 export function sol(n: number | null | undefined, mode: "compact" | "detailed" | "exact" = "compact"): string {

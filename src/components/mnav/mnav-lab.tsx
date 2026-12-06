@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Logo } from "@/components/logo";
 import { Panel } from "@/components/terminal/panel";
 import type { MnavCompany, MnavData } from "@/lib/data";
@@ -143,9 +143,12 @@ export function MnavLab({ data }: { data: MnavData }) {
         .then((r) => (r.ok ? r.json() : null))
         .then((d: { at: string; prices: Record<string, { usd: number | null; change_24h: number | null }> } | null) => {
           if (!alive || !d) return;
-          setLive((p) => ({ ...p, ...Object.fromEntries(Object.entries(d.prices).filter(([, v]) => v.usd).map(([k, v]) => [k, v.usd])) }));
-          setChange((p) => ({ ...p, ...Object.fromEntries(Object.entries(d.prices).map(([k, v]) => [k, v.change_24h])) }));
-          setLiveAt(d.at);
+          // a transition: re-pricing every company yields to the browser instead of holding it in one long task
+          startTransition(() => {
+            setLive((p) => ({ ...p, ...Object.fromEntries(Object.entries(d.prices).filter(([, v]) => v.usd).map(([k, v]) => [k, v.usd])) }));
+            setChange((p) => ({ ...p, ...Object.fromEntries(Object.entries(d.prices).map(([k, v]) => [k, v.change_24h])) }));
+            setLiveAt(d.at);
+          });
         })
         .catch(() => {});
     // the first refresh waits for the page to finish loading
