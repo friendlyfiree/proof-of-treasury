@@ -20,6 +20,7 @@
     "fetch:flows": "node pipeline/fetch-flows.ts",
     "label:counterparties": "node pipeline/label-counterparties.ts",
     "fetch:validators": "node pipeline/fetch-validators.ts",
+    "fetch:rewards": "node pipeline/fetch-rewards.ts",
     "check:periods": "node pipeline/check-periods.ts",
     "refresh": "node pipeline/run-all.ts",
     "check:status": "node pipeline/check-status.ts",
