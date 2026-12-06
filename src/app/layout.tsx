@@ -9,7 +9,7 @@ import { holderCase } from "@/lib/cases";
 import { Age } from "@/components/terminal/ago";
 import { LiveSlot } from "@/components/terminal/live-slot";
 import { StaleNotice } from "@/components/terminal/stale-notice";
-import { chainRows, rows, sources, terminalStats } from "@/lib/data";
+import { chainRows, rows, secondReading, sources, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COMMANDS } from "@/lib/nav";
 import { receiptIds } from "@/lib/receipt";
@@ -36,6 +36,7 @@ const utc = (iso: string | null) => (iso ? `${f.day(iso).toUpperCase()} ${iso.sl
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const all = rows();
   const stats = terminalStats();
+  const twice = secondReading()?.summary;
   const rcpt = new Set(receiptIds());
 
   const entries: Entry[] = [
@@ -106,6 +107,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 CHAIN SNAPSHOT {utc(stats.onchain_at)}
                 {stats.onchain_at && <Age t={Date.parse(stats.onchain_at)} />}
               </span>
+              {twice?.read ? (
+                <Link href="/methodology#read-twice" className="tabular-nums hover:text-foreground">
+                  {twice.read} SOLANA WALLETS READ TWICE, {twice.agree === twice.read ? "ALL AGREE" : `${twice.agree} AGREE`}
+                </Link>
+              ) : null}
               <Link href="/methodology" className="ml-auto hover:text-foreground">
                 METHODOLOGY
               </Link>
