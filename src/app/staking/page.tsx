@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { Constellation } from "@/components/overview/constellation";
+import { BlockTape, type TapeValidator } from "@/components/staking/block-tape";
+import { BlocksCell } from "@/components/staking/blocks-cell";
 import { Panel } from "@/components/terminal/panel";
 import { ExtLink, solscan } from "@/components/ui";
 import { CgCredit } from "@/components/cg";
-import { constellation, insights, onchainEntity, rewards, solPrice, validators as validatorFile } from "@/lib/data";
+import { insights, onchainEntity, rewards, solPrice, validators as validatorFile } from "@/lib/data";
 import * as f from "@/lib/format";
+import { flagLogo } from "@/lib/logos";
 
 export const metadata: Metadata = {
   title: "Validators",
@@ -54,6 +56,24 @@ export default function Validators() {
   const paidStake = earned.reduce((a, x) => a + (x.h?.stake ?? 0), 0);
   const total = { sol: paidSol, stake: paidStake, rate: rwd && paidStake ? (paidSol / paidStake) * ((365.25 * 86_400) / rwd.seconds) : null };
 
+  // the validators as block makers: node identity, country and the funds staked there, for BLK and VAL
+  const meta = validatorFile()?.validators ?? {};
+  const flag = (vote: string) => {
+    const code = meta[vote]?.country;
+    return code ? { code, file: flagLogo(code) } : null;
+  };
+  const tape: TapeValidator[] = validators.flatMap((v) => {
+    const identity = meta[v.vote]?.identity;
+    if (!identity) return [];
+    const funds = [...v.entities].sort((a, b) => b.sol - a.sol).map((e) => ({ id: e.id, name: e.name, logo: e.logo, sol: e.sol }));
+    return [{ identity, vote: v.vote, name: v.name, logo: v.logo, flag: flag(v.vote), funds }];
+  });
+  // the tracked stake by the country its validator's node runs in
+  const region = new Intl.DisplayNames(["en"], { type: "region" });
+  const byCountry = [
+    ...validators.reduce((m, v) => m.set(meta[v.vote]?.country ?? null, (m.get(meta[v.vote]?.country ?? null) ?? 0) + v.tracked_sol), new Map<string | null, number>()),
+  ].sort((a, b) => b[1] - a[1]);
+
   const kpis = [
     { l: "Staked by funds and companies", v: `${f.sol(trackedStake)} SOL`, note: `across ${validators.length} validators` },
     { l: "Top 3 validators", v: f.pct(share(top3)), note: "of the funds' stake" },
@@ -80,18 +100,42 @@ export default function Validators() {
         </dl>
       </header>
 
-      <Panel code="NET" title="Funds and the validators they stake with" meta="Each line is a fund's active stake at a validator, read on Solana" i={1}>
-        <div className="relative h-[360px] sm:h-[460px]">
-          <Constellation data={constellation()} />
-        </div>
+      <Panel id="blk" code="BLK" title="Blocks made by the funds' validators" meta="Slots from Solana mainnet, leaders from the epoch's leader schedule" i={1}>
+        <BlockTape validators={tape} />
+        <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
+          Each cell is a leader window: four slots in which one validator makes the blocks. Amber cells belong to validators the funds stake with, with the
+          funds staked there; a gray mark is any other validator. Under each amber cell, one mark per slot: its block made, or skipped in red. The counters
+          come from getBlockProduction and refresh every minute.
+        </p>
       </Panel>
 
       <Panel code="VAL" title="Where the funds stake" meta={`${validators.length} validators, Solana mainnet`} i={1}>
+        {byCountry.length ? (
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-3 py-2 font-sans text-[12px] text-muted-foreground">
+            <span>Stake by the country its node runs in</span>
+            {byCountry.map(([code, sol]) => {
+              const file = code ? flagLogo(code) : null;
+              return (
+                <span key={code ?? "none"} className="inline-flex items-center gap-1.5 text-foreground">
+                  {file ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- 64 px PNG
+                    <img data-src={file} alt="" width={14} height={10} className="h-[10px] w-[14px] rounded-[1px] object-cover" />
+                  ) : null}
+                  {code ? region.of(code.toUpperCase()) : "Not placed"}
+                  <span className="tabular-nums text-muted-foreground">{f.pct(share(sol), { decimals: 0 })}</span>
+                </span>
+              );
+            })}
+            <ExtLink href="https://db-ip.com" className="ml-auto text-[12px]">
+              IP Geolocation by DB-IP
+            </ExtLink>
+          </p>
+        ) : null}
         {validators.length === 0 ? (
           <p className="px-3 py-3 text-[12px] text-muted-foreground">No delegations found yet for the tracked funds.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-[12px]">
+            <table className="w-full min-w-[920px] text-[12px]">
               <thead>
                 <tr>
                   <th className={th}>Validator</th>
@@ -100,11 +144,13 @@ export default function Validators() {
                   <th className={thNum}>Share</th>
                   <th className={thNum}>Validator stake</th>
                   <th className={thNum}>Comm.</th>
+                  <th className={thNum}>Blocks this epoch</th>
                 </tr>
               </thead>
               <tbody>
                 {validators.map((v) => {
                   const top = [...v.entities].sort((a, b) => b.sol - a.sol)[0];
+                  const fl = flag(v.vote);
                   const mostlyFunds = !v.name && v.tracked_share !== null && v.tracked_share >= 0.5 && top;
                   return (
                     <tr key={v.vote} className={tr}>
@@ -114,6 +160,15 @@ export default function Validators() {
                           <div className="min-w-0">
                             <div className={v.name ? "font-sans text-[13px] text-foreground" : "font-sans text-[13px] text-muted-foreground"}>
                               {v.name ?? "No public name"}
+                              {fl ? (
+                                <span className="ml-1.5 inline-flex items-center gap-1 align-middle text-[12px] uppercase tracking-wider text-muted-foreground" title={`Node in ${fl.code.toUpperCase()}, from its gossip address`}>
+                                  {fl.file ? (
+                                    // eslint-disable-next-line @next/next/no-img-element -- 64 px PNG
+                                    <img data-src={fl.file} alt="" width={14} height={10} className="h-[10px] w-[14px] rounded-[1px] object-cover" />
+                                  ) : null}
+                                  {fl.code}
+                                </span>
+                              ) : null}
                               {v.name_source === "label" && v.label_source ? (
                                 <ExtLink href={v.label_source} className="ml-1.5 text-[12px] tracking-wider">
                                   LABEL
@@ -157,6 +212,9 @@ export default function Validators() {
                         {v.tracked_share !== null && <div className="text-[12px] text-dim">{f.pct(v.tracked_share, { decimals: 0 })} from these funds</div>}
                       </td>
                       <td className={tdNum}>{v.commission === null ? "--" : `${v.commission}%`}</td>
+                      <td className={tdNum}>
+                        <BlocksCell identity={meta[v.vote]?.identity ?? null} />
+                      </td>
                     </tr>
                   );
                 })}
