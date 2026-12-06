@@ -2,6 +2,7 @@
 // into data/etf/holdings.json and a per-fund history in data/etf/history/.
 // A fund whose fetch fails keeps its last stored value, marked with the error.
 import { ETF_SOURCES, type EtfSource } from "./lib/etf-sources.ts";
+import { fetchRetry } from "./lib/http.ts";
 import { readJson, writeJson } from "./lib/io.ts";
 
 const OUT = "data/etf";
@@ -33,7 +34,7 @@ const usDate = (s: string): string => {
 };
 
 async function get(url: string): Promise<Response> {
-  const res = await fetch(url, { headers: { "user-agent": UA, accept: "application/json,text/html" } });
+  const res = await fetchRetry(url, { headers: { "user-agent": UA, accept: "application/json,text/html" } });
   if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).host}`);
   return res;
 }
