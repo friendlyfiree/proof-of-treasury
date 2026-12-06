@@ -69,7 +69,7 @@ A GitHub Action (`.github/workflows/refresh.yml`) runs `npm run refresh` twice a
 - `/coins/{coin}/market_chart`, hourly over the last 30 days: values each transfer at the price of its own hour.
 - `/simple/price`: live prices, from the server through `/api/prices` and `/api/live`, cached for 60 seconds so the key never reaches the browser. They re-price the headline total, the ticker, live transfers and the mNAV Lab every minute while the tab is open. Without a key the site keeps the prices of the last snapshot.
 - `/onchain/networks/solana/tokens/multi`: liquid staking token prices, to convert them to SOL.
-- `/onchain/wallets/{address}/balances`: a second, independent reading of every attributed EVM address next to our own RPC reading.
+- `/onchain/wallets/{address}/balances`: a second, independent reading of every attributed Solana wallet and EVM address next to our own RPC reading. Holder pages say where the two agree, and the footer counts the Solana wallets read twice.
 - `/public_treasury/{entity_id}` for governments: the figure each government wallet set is compared with.
 
 The client switches between a Pro and a Demo key (`COINGECKO_API_PLAN`) and caches every response, so the pipeline also runs on a free Demo key.

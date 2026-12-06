@@ -10,11 +10,12 @@ import { DisclosureAge } from "@/components/terminal/disclosure-age";
 import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, solscan } from "@/components/ui";
 import { ChainHolderPage, CoinTable } from "@/components/entity/chain-holder";
 import { WhyPanel } from "@/components/entity/why-panel";
+import { ReadTwice } from "@/components/entity/read-twice";
 import { Logo } from "@/components/logo";
 import { rowLogo } from "@/lib/logos";
 import { dailyTest, holderCase } from "@/lib/cases";
 import { chainHolder, chainHolderIds } from "@/lib/holder";
-import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, row, rows, solPrice, validators } from "@/lib/data";
+import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, row, rows, secondReading, solPrice, validators } from "@/lib/data";
 import * as f from "@/lib/format";
 import { STAKE_POOLS } from "@/lib/stake-pools";
 import { type Prices, riskLevel, simulate } from "@/lib/mnav";
@@ -58,6 +59,7 @@ export default async function EntityPage({ params }: Props) {
   const price = solPrice();
   const c = r.coingecko_id ? company(r.coingecko_id) : null;
   const oc = r.registry_id ? onchainEntity(r.registry_id) : null;
+  const twice = oc ? secondReading() : null;
   const names = Object.fromEntries(Object.entries(validators()?.validators ?? {}).map(([vote, v]) => [vote, v.name]).filter((e): e is [string, string] => !!e[1]));
   const reg = r.registry_id ? registryEntity(r.registry_id) : null;
   const evidence = new Map(reg?.wallets.map((w) => [w.address, w]) ?? []);
@@ -401,6 +403,12 @@ export default async function EntityPage({ params }: Props) {
 
           {oc ? (
             <Panel code="ADDR" title="Attributed addresses" meta={`${oc.wallets.length} addresses, ${oc.stake_accounts.length} stake accounts`} i={4}>
+              <ReadTwice
+                readings={oc.wallets
+                  .filter((w) => w.kind === "wallet")
+                  .map((w) => ({ address: w.address, ...(twice?.wallets[w.address] ?? { rpc: w.sol, cg: null, rpc_at: oc.fetched_at, cg_at: null }) }))}
+                within={twice?.agree_within_sol ?? 0.001}
+              />
               <details>
                 <summary className="cursor-pointer px-4 py-2 text-[12px] tracking-wider text-muted-foreground hover:text-foreground">ADDRESSES AND EVIDENCE</summary>
                 <ul className="max-h-[360px] overflow-auto">

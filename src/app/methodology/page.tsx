@@ -51,6 +51,11 @@ export default function Methodology() {
         VERIFY LIVE on a proof page has your own browser read the same addresses again, including each liquid staking token account and the stake
         pool&apos;s SOL per token, and compare the sum with the daily read. A difference within 0.5% counts as the same holdings.
       </p>
+      <p id="read-twice" className={P}>
+        Every attributed Solana wallet is also read a second time, through CoinGecko&apos;s on-chain wallet balances API: native SOL plus liquid
+        staking tokens, each at the same SOL per token as our own reading. The two readings agree when they are within 0.001 SOL, and stake accounts,
+        which are not wallet balances, are read through Solana RPC only.
+      </p>
 
       <h2 className={H2}>Other chains and governments</h2>
       <p className={P}>
