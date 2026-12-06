@@ -4,7 +4,8 @@ import { Logo } from "@/components/logo";
 import { Constellation } from "@/components/overview/constellation";
 import { Panel } from "@/components/terminal/panel";
 import { ExtLink, solscan } from "@/components/ui";
-import { constellation, insights, validators as validatorFile } from "@/lib/data";
+import { CgCredit } from "@/components/cg";
+import { constellation, insights, onchainEntity, rewards, solPrice, validators as validatorFile } from "@/lib/data";
 import * as f from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -27,6 +28,31 @@ export default function Validators() {
   const unnamedStake = validators.filter((v) => !v.name).reduce((a, v) => a + v.tracked_sol, 0);
   const maxStake = validators[0]?.tracked_sol ?? 1;
   const share = (n: number) => (trackedStake ? n / trackedStake : null);
+
+  // staking income in the last completed epoch, per holder: earners first, then those whose SOL earns no inflation rewards
+  const rwd = rewards()?.epochs[0] ?? null;
+  const price = solPrice()?.usd ?? null;
+  // the commission its validators keep, weighted by its active stake: rewards are paid after it, so it sets the rate
+  const fees = validatorFile()?.validators ?? {};
+  const commission = (id: string) => {
+    let stake = 0;
+    let kept = 0;
+    for (const a of onchainEntity(id)?.stake_accounts ?? []) {
+      const c = a.status === "active" && a.voter ? fees[a.voter]?.commission : undefined;
+      if (c === undefined) continue;
+      stake += a.sol;
+      kept += a.sol * c;
+    }
+    return stake ? kept / stake : null;
+  };
+  const earned = rwd
+    ? custody
+        .map((c) => ({ c, h: rwd.holders[c.id] ?? null, lst: (onchainEntity(c.id)?.lst_sol ?? 0) > 0, fee: commission(c.id) }))
+        .sort((a, b) => (b.h?.sol ?? 0) - (a.h?.sol ?? 0))
+    : [];
+  const paidSol = earned.reduce((a, x) => a + (x.h?.sol ?? 0), 0);
+  const paidStake = earned.reduce((a, x) => a + (x.h?.stake ?? 0), 0);
+  const total = { sol: paidSol, stake: paidStake, rate: rwd && paidStake ? (paidSol / paidStake) * ((365.25 * 86_400) / rwd.seconds) : null };
 
   const kpis = [
     { l: "Staked by funds and companies", v: `${f.sol(trackedStake)} SOL`, note: `across ${validators.length} validators` },
@@ -143,6 +169,65 @@ export default function Validators() {
           fund&apos;s stake.
         </p>
       </Panel>
+
+      {rwd ? (
+        <Panel id="rwd" code="RWD" title="Staking income, last epoch" meta={`Epoch ${rwd.epoch}, from ${f.day(rwd.start)}, ${Math.round(rwd.seconds / 3600)} h long`} i={2}>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[680px] text-[12px]">
+              <thead>
+                <tr>
+                  <th className={th}>Holder</th>
+                  <th className={thNum}>SOL earned</th>
+                  <th className={thNum}>USD</th>
+                  <th className={thNum}>Rate a year</th>
+                  <th className={thNum}>Comm.</th>
+                  <th className={thNum}>Stake paid on</th>
+                </tr>
+              </thead>
+              <tbody>
+                {earned.map(({ c, h, lst, fee }) => (
+                  <tr key={c.id} className={tr}>
+                    <td className={`${td} whitespace-nowrap`}>
+                      <Link href={`/entity/${c.id}`} className="group/n inline-flex items-center gap-2">
+                        <Logo src={c.logo} name={c.name} size={16} />
+                        <span className="font-semibold text-accent group-hover/n:underline">{c.ticker ?? c.name}</span>
+                        {c.ticker ? <span className="text-[12px] text-muted-foreground">{f.shortName(c.name, "etf")}</span> : null}
+                      </Link>
+                    </td>
+                    {h?.paid ? (
+                      <>
+                        <td className={tdNum}>+{f.sol(h.sol, "detailed")}</td>
+                        <td className={tdNum}>{price ? f.usd(h.sol * price) : "--"}</td>
+                        <td className={tdNum}>{f.pct(h.rate, { decimals: 2 })}</td>
+                        <td className={tdNum}>{fee === null ? "--" : `${Math.round(fee * 10) / 10}%`}</td>
+                        <td className={tdNum}>{f.sol(h.stake)}</td>
+                      </>
+                    ) : (
+                      <td colSpan={5} className={`${td} text-right text-muted-foreground`}>
+                        {lst ? "Staked through liquid staking tokens, whose rewards show in their price" : "Not staked"}
+                      </td>
+                    )}
+                  </tr>
+                ))}
+                <tr className="border-t border-border-strong">
+                  <td className={`${td} font-medium`}>Total</td>
+                  <td className={tdNum}>+{f.sol(total.sol, "detailed")}</td>
+                  <td className={tdNum}>{price ? f.usd(total.sol * price) : "--"}</td>
+                  <td className={tdNum}>{f.pct(total.rate, { decimals: 2 })}</td>
+                  <td className={tdNum} />
+                  <td className={tdNum}>{f.sol(total.stake)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
+            Inflation rewards Solana paid to each holder&apos;s stake accounts for the epoch, read with getInflationReward; MEV tips are not included. The
+            rate a year is simple: the reward on the stake it was paid on, scaled to a year by the epoch&apos;s own length. Comm. is the share of rewards its validators keep, as read now and weighted by its active
+            stake; with how many votes those validators land, it sets the rate. USD at the CoinGecko price,{" "}
+            <CgCredit />.
+          </p>
+        </Panel>
+      ) : null}
 
       <Panel code="CTRL" title="Staking and control per fund" meta="A stake account is controlled by its withdraw authority" i={2}>
         <div className="overflow-x-auto">
