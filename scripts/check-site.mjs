@@ -5,7 +5,7 @@
 //   HTTP errors and broken internal links (including #anchors), console and page errors,
 //   NaN / undefined / null / Infinity or an unexpected character in the text, horizontal overflow,
 //   visible text under 12 px, images without alt, links and buttons without a name,
-//   focus that cannot be seen, and a figure that reads differently on two pages (data-num). JSON routes the pages link to
+//   focus that cannot be seen, a figure that reads differently on two pages (data-num), and the keyboard shortcuts. JSON routes the pages link to
 //   must answer with JSON.
 // With --lighthouse it also runs Lighthouse on the main pages: performance 90+ (a page under it runs four more times and is judged
 // on the median of five, as runs on a shared CI runner are noisy) and accessibility 95+.
@@ -171,6 +171,40 @@ for (const p of apis) {
   const res = await fetch(`${base}${p}`).catch(() => null);
   const json = res?.ok ? await res.json().then(() => true, () => false) : false;
   if (!json) fail(p, res?.ok ? "answers, but not with JSON" : `HTTP ${res?.status ?? "no response"}`);
+}
+
+// Keys: F4 and 2 open sections, "v a l Enter" on /etfs rings its VAL panel, with KEYS off 3, v and / do nothing while F3
+// still works, and no key fires while typing in the command line.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  const where = "/ @keys";
+  const at = (p) => new URL(page.url()).pathname === p;
+  const opened = (p, what) => page.waitForURL((u) => u.pathname === p, { timeout: 8_000 }).catch(() => fail(where, `${what} did not open ${p}`));
+  await page.goto(`${base}/`, { waitUntil: "load" });
+  await page.keyboard.press("F4");
+  await opened("/staking", "F4");
+  await page.keyboard.press("2");
+  await opened("/etfs", "2");
+  await page.waitForTimeout(300);
+  await page.keyboard.type("val");
+  await page.keyboard.press("Enter");
+  const rang = await page.waitForSelector('section[data-code="VAL"].ring-once', { timeout: 5_000 }).then(() => true, () => false);
+  if (!rang || !at("/etfs")) fail(where, '"val" and Enter on /etfs did not ring its VAL panel');
+  await page.getByRole("button", { name: /^KEYS/ }).click();
+  for (const key of ["3", "v", "/"]) await page.keyboard.press(key);
+  await page.waitForTimeout(500);
+  const role = await page.evaluate(() => document.activeElement?.getAttribute("role"));
+  if (!at("/etfs") || role === "combobox") fail(where, "with KEYS off, 3, v or / still did something");
+  await page.keyboard.press("F3");
+  await opened("/treasuries", "F3 with KEYS off");
+  await page.getByRole("button", { name: /^KEYS/ }).click();
+  await page.getByRole("combobox", { name: /ticker or command/i }).click();
+  await page.keyboard.press("2");
+  await page.keyboard.press("F1");
+  await page.waitForTimeout(500);
+  if (!at("/treasuries")) fail(where, "a key fired while typing in the command line");
+  await ctx.close();
 }
 
 await browser.close();
