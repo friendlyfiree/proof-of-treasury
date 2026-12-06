@@ -7,7 +7,7 @@ const FORMAT = {
   sol: (n: number) => f.sol(n),
   usd: (n: number) => f.usd(n, "detailed"),
   usdc: (n: number) => f.usd(n),
-  int: (n: number) => Math.round(n).toLocaleString("en-US"),
+  int: (n: number) => f.num(Math.round(n)),
 } as const;
 
 export type CountFormat = keyof typeof FORMAT;

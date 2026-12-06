@@ -84,7 +84,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
         {rows.map((r, i) =>
           r[6] === null ? null : (
             <circle key={i} cx={xs(Date.parse(r[0]))} cy={ys(r[6])} r={dot(r[5])} className={r[3] > 0 ? "fill-accent/70 stroke-accent" : "fill-negative/70 stroke-negative"} strokeWidth={0.5}>
-              <title>{`${r[0]}: ${r[3] > 0 ? "bought" : "sold"} ${Math.abs(r[3]).toLocaleString("en-US")} ${coinLabel(coin)} at ${f.usd(r[6], "detailed")}`}</title>
+              <title>{`${r[0]}: ${r[3] > 0 ? "bought" : "sold"} ${f.num(Math.abs(r[3]), 3)} ${coinLabel(coin)} at ${f.usd(r[6], "detailed")}`}</title>
             </circle>
           ),
         )}
@@ -133,7 +133,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
               <td className="px-3 py-1 text-muted-foreground tabular-nums">{r[0]}</td>
               <td className={`px-2 py-1 text-right tabular-nums ${r[3] > 0 ? "text-positive" : "text-negative"}`}>
                 {r[3] > 0 ? "+" : "-"}
-                {Math.abs(r[3]).toLocaleString("en-US", { maximumFractionDigits: 2 })}
+                {f.num(Math.abs(r[3]), 2)}
               </td>
               <td className="px-2 py-1 text-right tabular-nums">
                 {r[6] === null ? null : <span className="text-dim">at </span>}
