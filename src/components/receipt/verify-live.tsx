@@ -44,9 +44,9 @@ async function rpc<T>(method: string, params: unknown[]): Promise<T> {
   return j.result;
 }
 
-const amount = (n: number) => f.sol(n, "detailed");
-const pct = (d: number, of: number) => `${d >= 0 ? "+" : "−"}${Math.abs(of ? (d / of) * 100 : 0).toFixed(2)}%`;
-const diffText = (found: number, receipt: number) => (Math.abs(found - receipt) < 0.005 ? "exact" : `${found > receipt ? "+" : "−"}${amount(Math.abs(found - receipt))} (${pct(found - receipt, receipt)})`);
+const amount = (n: number) => f.sol(n, "exact");
+const pct = (d: number, of: number) => `${d >= 0 ? "+" : "-"}${Math.abs(of ? (d / of) * 100 : 0).toFixed(2)}%`;
+const diffText = (found: number, receipt: number) => (Math.abs(found - receipt) < 0.005 ? "exact" : `${found > receipt ? "+" : "-"}${amount(Math.abs(found - receipt))} (${pct(found - receipt, receipt)})`);
 const utc = (iso: string) => `${f.day(iso)}, ${iso.slice(11, 16)} UTC`;
 
 /** u64 little-endian values from a base64 account slice. */

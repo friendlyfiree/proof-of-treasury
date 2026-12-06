@@ -31,15 +31,19 @@ function abbreviate(n: number, digits: number): string {
 const grouped = (n: number, decimals: number) =>
   n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
-/** SOL amount. Compact: 10.02M. Detailed: 10,020,373.21 */
-export function sol(n: number | null | undefined, mode: "compact" | "detailed" = "compact"): string {
+/** SOL amount. Compact: 10.02M. Detailed: 10,020,373, decimals only under 1,000. Exact, for receipts: 10,020,373.21 */
+export function sol(n: number | null | undefined, mode: "compact" | "detailed" | "exact" = "compact"): string {
   if (!ok(n)) return DASH;
   if (n === 0) return "0";
   const a = Math.abs(n);
   if (a < 0.0001) return n > 0 ? "<0.0001" : ">-0.0001";
   if (mode === "compact" && a >= 1000) return noNegZero(abbreviate(n, 2));
+  if (mode === "detailed" && a >= 1000) return noNegZero(grouped(n, 0));
   return noNegZero(grouped(n, a >= 1 ? 2 : 4));
 }
+
+/** Signed SOL change, the one sign style of the site: +226,396 or -300.50. */
+export const solChange = (n: number | null | undefined) => (ok(n) && n > 0 ? `+${sol(n, "detailed")}` : sol(n, "detailed"));
 
 /** USD value. Compact: $594.8M. Detailed: $594,753,136 */
 export function usd(n: number | null | undefined, mode: "compact" | "detailed" = "compact"): string {
