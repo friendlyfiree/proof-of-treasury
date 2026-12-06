@@ -1,23 +1,35 @@
-name: Daily refresh
+name: Refresh and deploy
 
-# Runs the full pipeline once a day and commits the new data. Each data commit
-# triggers a site rebuild on Vercel, and the git history becomes the time series.
+# Twice a day the pipeline reads every source into data/, then the site is built with that data and
+# deployed to Vercel. Nothing is committed: data/ and public/logos go from one run to the next in the
+# Actions cache, with a copy kept as an artifact for 30 days, and the history files gain a point a day.
+# A push to main deploys the merged code with the newest saved data, without a refresh.
 on:
   schedule:
-    - cron: "0 6 * * *" # 06:00 UTC, after US issuers publish the previous day's holdings
+    - cron: "17 5 * * *"
+    - cron: "17 17 * * *"
+  push:
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      fail_step:
+        description: "Test only: a pipeline step to treat as failed"
+        required: false
+        default: ""
 
 permissions:
-  contents: write
-
-concurrency:
-  group: refresh
-  cancel-in-progress: false
+  contents: read
+  actions: read
 
 jobs:
   refresh:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 90 # the flows step stops reading after 15 minutes and carries on the next day
+    timeout-minutes: 90 # the pipeline gives its steps 80 minutes in all
+    # A group of its own: GitHub keeps one waiting run per group, so a deploy never replaces a waiting refresh.
+    concurrency:
+      group: refresh
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
 
@@ -28,6 +40,8 @@ jobs:
 
       - run: npm ci
 
+      - uses: ./.github/actions/restore-data
+
       - name: Run pipeline
         run: npm run refresh
         env:
@@ -36,21 +50,60 @@ jobs:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
           SOLANA_RPC_BACKUP_URL: ${{ secrets.SOLANA_RPC_BACKUP_URL }} # optional second Solana RPC
           POT_LABELS: ${{ secrets.POT_LABELS }} # private counterparty labels, gzip then base64; never in the repository
+          POT_FAIL_STEP: ${{ inputs.fail_step }}
 
-      - name: Commit data
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data public/logos
-          if git diff --cached --quiet; then
-            echo "No data changes"
-          else
-            git commit -m "Update data $(date -u +%Y-%m-%d)"
-            # pull requests merged while the pipeline ran would reject a plain push
-            for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done
-          fi
+      - name: Save the data for the next run
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data
+            public/logos
+          key: data-${{ github.run_id }}-${{ github.run_attempt }}
 
-      # A failed step kept its last good data and the rest was committed above; this turns the run red
-      # so GitHub sends an email.
+      - name: Keep a copy for 30 days
+        uses: actions/upload-artifact@v4
+        with:
+          name: data
+          path: |
+            data
+            public/logos
+          retention-days: 30
+          overwrite: true
+
+      # A failed step kept its last good data, which was saved above and is deployed below; this turns
+      # the run red so GitHub sends an email.
       - name: Check every step succeeded
         run: npm run check:status
+
+  deploy:
+    needs: refresh
+    # Also after a failed or skipped refresh: the newest saved data is deployed either way. Only main
+    # reaches production.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      # The newest main, not the commit the run started from: a refresh that began before a merge must
+      # not deploy the code from before it.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - uses: ./.github/actions/restore-data
+
+      - run: npx vercel@68.6.0 pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - run: npx vercel@68.6.0 build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - run: npx vercel@68.6.0 deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
