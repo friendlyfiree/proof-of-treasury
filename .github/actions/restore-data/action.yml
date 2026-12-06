@@ -1,0 +1,38 @@
+name: Restore data
+description: Puts the newest saved data/ and public/logos in place, then takes the hand-edited inputs from git again.
+
+runs:
+  using: composite
+  steps:
+    # The newest cache whose key starts with data- (a refresh saves one each run).
+    - id: cache
+      uses: actions/cache/restore@v4
+      with:
+        path: |
+          data
+          public/logos
+        key: data-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: data-
+
+    # No cache (unused for 7 days, or deleted): the data artifact of the newest run on main, kept 30 days.
+    - if: steps.cache.outputs.cache-matched-key == ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=data&per_page=30" \
+          --jq '[.artifacts[] | select((.expired | not) and .workflow_run.head_branch == "main")][0].workflow_run.id // empty')
+        if [ -n "$run" ]; then
+          gh run download "$run" -R "$GITHUB_REPOSITORY" -n data -D "$RUNNER_TEMP/saved"
+          cp -a "$RUNNER_TEMP/saved/." .
+          echo "Restored the data artifact of run $run"
+        else
+          echo "No saved data: the repository's snapshot is used"
+        fi
+
+    # A saved copy only overwrites files, so a pull request's edits to the inputs the pipeline only reads
+    # would be replaced by an older copy. They always come from git.
+    - shell: bash
+      run: |
+        rm -rf data/registry
+        git checkout HEAD -- data/registry data/etf/manual.json data/etf/crosschain-manual.json

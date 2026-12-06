@@ -43,12 +43,12 @@ Live site: https://proof-of-treasury.vercel.app. Built from 1 Dec 2026 for the C
 
 ```mermaid
 flowchart LR
-  CG["CoinGecko API<br/>treasuries, purchases, prices"] --> P["pipeline/<br/>daily job"]
+  CG["CoinGecko API<br/>treasuries, purchases, prices"] --> P["pipeline/<br/>twice a day"]
   IS["Issuer pages<br/>fund holdings"] --> P
   REG["data/registry/<br/>attributed wallets and evidence"] --> P
   SOL["Solana mainnet<br/>Helius RPC"] --> P
   OC["Bitcoin and EVM chains<br/>Esplora, public RPC"] --> P
-  P --> D[("data/<br/>JSON committed daily")]
+  P --> D[("data/<br/>JSON, kept between runs")]
   D --> S["Next.js site<br/>built from data/"]
   S --> B["Browser"]
   B -->|VERIFY LIVE| R["/api/rpc<br/>read-only proxy"] --> SOL
@@ -57,7 +57,7 @@ flowchart LR
   B -->|live prices, each minute| PR["/api/prices"] --> CG
 ```
 
-A GitHub Action (`.github/workflows/refresh.yml`) runs `npm run refresh` every day at 06:00 UTC and commits `data/`, so the git history is the time series. Each step runs on its own: one that fails or times out keeps its last good data, and `data/status.json` records every step's result. The site reads only that data, plus three small server routes for what has to be live.
+A GitHub Action (`.github/workflows/refresh.yml`) runs `npm run refresh` twice a day, at 05:17 and 17:17 UTC, then builds the site with the new data and deploys it to Vercel. Nothing is committed: `data/` goes from one run to the next in the Actions cache, and the history files gain a point a day. Each step runs on its own: one that fails or times out keeps its last good data, and `data/status.json` records every step's result. The site reads only that data, plus three small server routes for what has to be live.
 
 ## How CoinGecko API is used
 
@@ -97,7 +97,7 @@ npm install
 npm run dev             # http://localhost:3000
 ```
 
-That is all: the repository contains the latest data, so the site runs without any key. VERIFY LIVE then reads from Solana's public RPC, and prices stay at the last snapshot.
+That is all: the repository contains a snapshot of the data, so the site runs without any key. VERIFY LIVE then reads from Solana's public RPC, and prices stay at the last snapshot.
 
 To fetch fresh data, add keys first:
 
