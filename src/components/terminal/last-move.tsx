@@ -34,7 +34,7 @@ export function LastMove({ initial, names }: { initial: LastMoveInfo; names: Rec
   }, [names]);
 
   return (
-    <Link href={last.href} className="relative z-10 hidden shrink-0 items-center gap-2 border-r border-border-strong bg-[#050607] px-3 hover:underline sm:flex" aria-live="polite">
+    <Link href={last.href} prefetch={false} className="relative z-10 hidden shrink-0 items-center gap-2 border-r border-border-strong bg-[#050607] px-3 hover:underline sm:flex" aria-live="polite">
       <span className="live-dot inline-block size-1.5 rounded-full bg-positive" aria-hidden />
       <span className="tracking-wider text-muted-foreground">LAST MOVE</span>
       <span className="font-semibold text-accent">{last.who}</span>

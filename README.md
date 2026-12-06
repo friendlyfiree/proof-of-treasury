@@ -19,22 +19,22 @@ Live site: https://proof-of-treasury.vercel.app. Built from 1 Dec 2026 for the C
 
 ## See it move
 
-**VERIFY LIVE.** Type `verify bsol` in the command line. Your browser re-reads all 139 stake accounts of the Bitwise Solana Staking ETF on Solana, adds them up and prints a slip, stamped when the total still matches the proof.
+**VERIFY LIVE.** Type `verify bsol` in the command line. Your browser re-reads every stake account of the Bitwise Solana Staking ETF on Solana, adds them up and prints a slip, stamped when the total still matches the proof.
 
-![Typing verify bsol: the browser re-reads 139 stake accounts and prints a stamped slip](docs/gifs/verify-live.gif)
+![Typing verify bsol: the browser re-reads every stake account and prints a stamped slip](docs/gifs/verify-live.gif)
 
 **WHY.** Type `why msol`. The fund page opens at the case behind its addresses: the first deposit, 13,537.5 SOL, is the $1M seed in the prospectus, and every later deposit is a whole creation basket, each with the transaction and the filing. Every holder with attributed addresses has a case like this, and the site re-tests it against each new disclosed figure.
 
 | WHY: the case behind the addresses | The mNAV Lab: crash crypto by half |
 | --- | --- |
-| ![Typing why msol: the fund page opens at its case, the first deposit equals the prospectus seed](docs/gifs/why-these-addresses.gif) | ![Crash, bull and now presets moving 219 treasury companies](docs/gifs/stress-test.gif) |
+| ![Typing why msol: the fund page opens at its case, the first deposit equals the prospectus seed](docs/gifs/why-these-addresses.gif) | ![Crash, bull and now presets moving every treasury company](docs/gifs/stress-test.gif) |
 
 ## What it shows
 
 - **Live (F1).** The value proven on-chain, re-priced every minute at CoinGecko prices. The proof map: every holder as a tile sized by the value found at its addresses and filled up to the share of its disclosed holdings found there. Transfers on every chain as they happen, filtered by SOL, ETFs, treasuries or governments, with label, counterparty, share of holdings and value at that hour's CoinGecko price. A payment that repeats is named, such as Operation Olympia's monthly custodian fee. Replay plays the latest real moves again, oldest first, each with its own time, for when the chain is quiet. Then the proof leaderboard, treasury company risk, the latest filings and government wallets.
 - **Command line.** Type a ticker (`asol`) to open a holder, `verify asol` to open its proof and re-read the chain, or `why asol` to see why its addresses are its own.
 - **ETFs (F2).** Every SOL ETF and ETP: reported, found, coverage and staked share; who controls the keys (withdraw authorities) and which validators the funds stake with. Funds that hold BTC, ETH and other coins are checked on their own chains.
-- **Treasuries (F3).** The mNAV Lab: 219 treasury companies holding 21 coins, from CoinGecko. Move any coin and see holdings value, profit or loss, mNAV, how far each coin can fall before a company is below cost or valued under its crypto, and a risk score from 0 to 100. Scenarios are shareable links and export to CSV. Then the 24 SOL treasury companies with average cost and latest filings, and government wallets.
+- **Treasuries (F3).** The mNAV Lab: every treasury company CoinGecko lists, whatever coin it holds. Move any coin and see holdings value, profit or loss, mNAV, how far each coin can fall before a company is below cost or valued under its crypto, and a risk score from 0 to 100. Scenarios are shareable links and export to CSV. Then the SOL treasury companies with average cost and latest filings, and government wallets.
 - **Staking (F4).** How concentrated the funds' stake is, validator by validator, with on-chain commission and custody keys.
 - **Holder pages.** Why these addresses: the analyst's case in one paragraph and the checks behind it, linked to the transactions and filings, then how the attribution held up against every disclosed figure since. Reported and found over time, every address and stake account with its evidence, validators and transactions. For companies, every purchase from its filings on the price chart, with the average purchase price.
 - **Proofs and VERIFY LIVE.** Every holder has a proof page. VERIFY LIVE has your browser re-read every attributed address on Solana, Bitcoin, Ethereum, BNB Chain, Avalanche, Arbitrum, Optimism, World Chain or Hyperliquid, then prints a slip with what it found next to what the proof said.
@@ -61,9 +61,9 @@ A GitHub Action (`.github/workflows/refresh.yml`) runs `npm run refresh` twice a
 
 ## How CoinGecko API is used
 
-- `/companies/public_treasury/{coin}` for each of the 21 treasury coins, and `/public_treasury/{entity_id}`: 219 companies with holdings, cost basis, mNAV and website (where each logo is read from). This drives the mNAV Lab and the SOL treasury companies table.
+- `/companies/public_treasury/{coin}` for each treasury coin, and `/public_treasury/{entity_id}`: every company's holdings, cost basis, mNAV and website (where each logo is read from). This drives the mNAV Lab and the SOL treasury companies table.
 - `/entities/list`: entity ids for companies and governments.
-- `/public_treasury/{entity_id}/transaction_history`: 1,982 purchases and sales with the filing behind each one. They give the purchase charts, the estimated average cost where a company has no cost basis, the company trade in "This week" and the latest filings.
+- `/public_treasury/{entity_id}/transaction_history`: every purchase and sale, with the filing behind it. They give the purchase charts, the estimated average cost where a company has no cost basis, the company trade in "This week" and the latest filings.
 - `/public_treasury/{entity_id}/solana/holding_chart`: the reported holdings over time on each company page.
 - `/coins/{coin}/market_chart`, daily: values purchases that CoinGecko lists without a USD value, and replaces values more than 2x off that day's price (marked on the site).
 - `/coins/{coin}/market_chart`, hourly over the last 30 days: values each transfer at the price of its own hour.

@@ -15,6 +15,7 @@ import { COMMANDS } from "@/lib/nav";
 import { receiptIds } from "@/lib/receipt";
 import "./globals.css";
 import { PricePoller } from "@/components/terminal/live-total";
+import { LogoLoader } from "@/components/logo-loader";
 import { CgLogo } from "@/components/cg";
 
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen overflow-x-clip font-mono text-[13px] antialiased">
           <PricePoller />
+          <LogoLoader />
           <TargetRing />
           <div className="z-40 bg-background lg:sticky lg:top-0">
             <TickerTape />
