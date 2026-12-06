@@ -16,6 +16,12 @@ export function validatorLogo(vote: string): string | null {
   return logos[`validator-${vote}`]?.file ?? null;
 }
 
+/** The flag of a country (ISO 3166-1 alpha-2, lower case), when the logo step has it. */
+export function flagLogo(code: string): string | null {
+  logos ??= load();
+  return logos[flagKey([code])]?.file ?? null;
+}
+
 /** Logo of a holder: the issuer's for a fund, the company's own (from the site on its CoinGecko profile), a flag for a government. */
 export function logoOf(h: { id: string; name: string; kind?: string | null; registry_id?: string | null }): string | null {
   logos ??= load();

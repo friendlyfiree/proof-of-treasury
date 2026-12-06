@@ -120,8 +120,9 @@ async function main() {
     }),
   );
 
-  // Governments: flags from flagcdn.com, two side by side for a joint seizure
-  for (const codes of new Map(Object.values(GOV_FLAGS).map((c) => [c.join("-"), c])).values()) {
+  // Governments and the countries validators run in: flags from flagcdn.com, two side by side for a joint seizure
+  const nodes = Object.values(readJson<{ validators: Record<string, { country?: string | null }> }>("data/onchain/validators.json")?.validators ?? {}).flatMap((v) => (v.country ? [[v.country]] : []));
+  for (const codes of new Map([...Object.values(GOV_FLAGS), ...nodes].map((c) => [c.join("-"), c])).values()) {
     const key = flagKey(codes);
     if (!want(key)) {
       logos[key] = prev[key];
