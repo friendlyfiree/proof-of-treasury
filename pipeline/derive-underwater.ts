@@ -67,7 +67,10 @@ for (const f of readdirSync("data/registry/entities").sort()) {
     return [t, take] as const;
   }).filter(([, sol]) => sol > 0);
   excluded.rewards += room;
-  const ticker = reg.ticker ?? reg.name;
+  // a ticker that two funds share, like Bitwise's BSOL in the US and in Europe, gets what follows it in the fund's id
+  const base = reg.ticker ?? reg.name;
+  const rest = reg.entity_id.split(`-${base.toLowerCase()}-`)[1];
+  const ticker = rest ? `${base} ${rest.toUpperCase()}` : base;
   let dated = 0;
   let cost = 0;
   for (const [t, sol] of lots) {
