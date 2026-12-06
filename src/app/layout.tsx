@@ -15,6 +15,7 @@ import { COMMANDS } from "@/lib/nav";
 import { receiptIds } from "@/lib/receipt";
 import "./globals.css";
 import { PricePoller } from "@/components/terminal/live-total";
+import { LogoLoader } from "@/components/logo-loader";
 import { CgLogo } from "@/components/cg";
 
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
@@ -27,8 +28,8 @@ export const metadata: Metadata = {
     "Public companies and ETFs say how much SOL they hold. Proof of Treasury shows how much of it can be seen on Solana right now, with every number linked to its source.",
 };
 
-// Runs before paint: marks JS (counters start hidden, then count up) and skips the boot sequence once seen in this tab.
-const HEAD_SCRIPT = `var d=document.documentElement;d.dataset.js='1';try{if(sessionStorage.getItem('pot-boot'))d.dataset.booted='1'}catch(e){d.dataset.booted='1'}`;
+// Runs before paint: marks JS, so counters start hidden and then count up.
+const HEAD_SCRIPT = `document.documentElement.dataset.js='1'`;
 
 const utc = (iso: string | null) => (iso ? `${f.day(iso).toUpperCase()} ${iso.slice(11, 16)} UTC` : "--");
 
@@ -66,10 +67,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${mono.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
-        <style>{`html[data-booted] .boot{display:none}@media (prefers-reduced-motion: reduce){.boot{display:none}}`}</style>
       </head>
       <body className="min-h-screen overflow-x-clip font-mono text-[13px] antialiased">
           <PricePoller />
+          <LogoLoader />
           <TargetRing />
           <div className="z-40 bg-background lg:sticky lg:top-0">
             <TickerTape />

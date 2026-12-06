@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CgCredit } from "@/components/cg";
 import type { PurchaseRow } from "@/lib/data";
 import * as f from "@/lib/format";
@@ -11,8 +11,20 @@ type Data = { rows: PurchaseRow[]; prices: Record<string, [string, number][]> };
 /** Every reported purchase of a company's main coin: price line, one dot per purchase, running average cost. */
 export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: string; coin: string; livePrice: number | null; heading?: boolean }) {
   const [data, setData] = useState<Data | null | "none">(null);
+  // fetched once the chart comes within 400 px of the screen: a page load does not pay for a chart far below it
+  const [near, setNear] = useState(false);
+  const placeholder = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
+    const el = placeholder.current;
+    if (near || !el) return;
+    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setNear(true), { rootMargin: "400px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+
+  useEffect(() => {
+    if (!near) return;
     const ctl = new AbortController();
     setData(null);
     fetch(`/api/treasury/${id}`, { signal: ctl.signal })
@@ -20,9 +32,14 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
       .then(setData)
       .catch(() => {});
     return () => ctl.abort();
-  }, [id]);
+  }, [id, near]);
 
-  if (data === null) return <p className="px-3 py-3 text-[12px] text-dim">Loading purchases...</p>;
+  if (data === null)
+    return (
+      <p ref={placeholder} className="px-3 py-3 text-[12px] text-dim">
+        Loading purchases...
+      </p>
+    );
   const rows = data === "none" ? [] : data.rows.filter((r) => r[1] === coin);
   if (data === "none" || !rows.length) return <p className="px-3 py-3 font-sans text-[12px] text-muted-foreground">CoinGecko lists no {coinLabel(coin)} purchases for this company.</p>;
 
@@ -84,7 +101,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
         {rows.map((r, i) =>
           r[6] === null ? null : (
             <circle key={i} cx={xs(Date.parse(r[0]))} cy={ys(r[6])} r={dot(r[5])} className={r[3] > 0 ? "fill-accent/70 stroke-accent" : "fill-negative/70 stroke-negative"} strokeWidth={0.5}>
-              <title>{`${r[0]}: ${r[3] > 0 ? "bought" : "sold"} ${Math.abs(r[3]).toLocaleString("en-US")} ${coinLabel(coin)} at ${f.usd(r[6], "detailed")}`}</title>
+              <title>{`${r[0]}: ${r[3] > 0 ? "bought" : "sold"} ${f.num(Math.abs(r[3]), 3)} ${coinLabel(coin)} at ${f.usd(r[6], "detailed")}`}</title>
             </circle>
           ),
         )}
@@ -133,7 +150,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
               <td className="px-3 py-1 text-muted-foreground tabular-nums">{r[0]}</td>
               <td className={`px-2 py-1 text-right tabular-nums ${r[3] > 0 ? "text-positive" : "text-negative"}`}>
                 {r[3] > 0 ? "+" : "-"}
-                {Math.abs(r[3]).toLocaleString("en-US", { maximumFractionDigits: 2 })}
+                {f.num(Math.abs(r[3]), 2)}
               </td>
               <td className="px-2 py-1 text-right tabular-nums">
                 {r[6] === null ? null : <span className="text-dim">at </span>}

@@ -7,8 +7,16 @@ export const OLD_AFTER = 3;
 const HOLIDAYS = new Set(["12-25", "01-01"]);
 const DAY = 86_400_000;
 
-/** Today in New York, as YYYY-MM-DD. */
-const usDay = (t: number) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(t);
+const HOUR = 3_600_000;
+
+/** The day in New York, as YYYY-MM-DD. Worked out without Intl, which is slow on first use: Eastern time is UTC-4 from
+ * the second Sunday of March, 2:00, to the first Sunday of November, 2:00, and UTC-5 otherwise. */
+function usDay(t: number): string {
+  const y = new Date(t).getUTCFullYear();
+  const sunday = (month: number, nth: number) => Date.UTC(y, month, 1 + ((7 - new Date(Date.UTC(y, month, 1)).getUTCDay()) % 7) + (nth - 1) * 7);
+  const edt = t >= sunday(2, 2) + 7 * HOUR && t < sunday(10, 1) + 6 * HOUR;
+  return new Date(t - (edt ? 4 : 5) * HOUR).toISOString().slice(0, 10);
+}
 
 /** US business days after the as-of day, up to and including today: weekdays without 25 Dec and 1 Jan. */
 export function businessDays(asOf: string, today: string): number {

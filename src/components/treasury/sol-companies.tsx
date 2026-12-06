@@ -61,7 +61,7 @@ export function SolCompanies() {
     .filter((r) => r.kind === "company")
     .sort((a, b) => (b.disclosed?.sol ?? 0) - (a.disclosed?.sol ?? 0));
   const price = solPrice();
-  const buys = latestPurchases(9);
+  const buys = latestPurchases(30); // 9 on narrow screens; on wide ones the list fills the row and scrolls
 
   return (
     <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
@@ -144,9 +144,11 @@ export function SolCompanies() {
         title="Latest treasury filings"
         meta={<CgCredit />}
         className="xl:col-span-4"
+        bodyClassName="flex flex-col"
         i={3}
       >
-        <ul>
+        <div className="xl:relative xl:min-h-80 xl:flex-1">
+        <ul className="max-xl:[&>li:nth-child(n+10)]:hidden xl:absolute xl:inset-0 xl:overflow-y-auto">
           {buys.map((b, i) => (
             <li
               key={`${b.id}-${b.day}-${i}`}
@@ -176,6 +178,7 @@ export function SolCompanies() {
             </li>
           ))}
         </ul>
+        </div>
       </Panel>
     </div>
   );
