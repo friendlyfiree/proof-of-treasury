@@ -57,7 +57,7 @@ flowchart LR
   B -->|live prices, each minute| PR["/api/prices"] --> CG
 ```
 
-A GitHub Action (`.github/workflows/refresh.yml`) runs `npm run refresh` every day at 06:00 UTC and commits `data/`, so the git history is the time series. The site reads only that data, plus three small server routes for what has to be live.
+A GitHub Action (`.github/workflows/refresh.yml`) runs `npm run refresh` every day at 06:00 UTC and commits `data/`, so the git history is the time series. Each step runs on its own: one that fails or times out keeps its last good data, and `data/status.json` records every step's result. The site reads only that data, plus three small server routes for what has to be live.
 
 ## How CoinGecko API is used
 
@@ -106,7 +106,7 @@ cp .env.example .env    # then fill in the keys
 npm run refresh         # CoinGecko, issuer and on-chain data into data/
 ```
 
-`.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY` and `HELIUS_API_KEY`. `npm run typecheck` checks the pipeline and the site.
+`.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY`, `HELIUS_API_KEY` and an optional `SOLANA_RPC_BACKUP_URL`, which takes over when Helius rate limits or fails. `npm run typecheck` checks the pipeline and the site.
 
 The GIFs above are recorded from a running site with `npm run build && npm start`, then `node scripts/record-gifs.mjs` (needs Chrome or Edge).
 
