@@ -178,6 +178,24 @@ export function solPrice(): SolPrice | null {
   return last ? { day: last[0], usd: last[1], at: f?.fetched_at ?? last[0] } : null;
 }
 
+/** What the ETFs paid for the SOL they hold, from pipeline/derive-underwater.ts. */
+export type Underwater = {
+  price_through: string;
+  etf: {
+    all_sol: number;
+    dated_sol: number;
+    avg_entry: number;
+    median_entry: number;
+    excluded: { reason: string; sol: number; why: string }[];
+    funds: { id: string; ticker: string; held: number; dated: number; avg_entry: number }[];
+    lots: { date: string; price: number; sol: number; funds: string[] }[];
+  };
+  companies: { id: string; name: string; symbol: string; sol: number; avg_cost: number }[];
+  combined: { sol: number; avg_entry: number };
+};
+
+export const underwater = () => read<Underwater>("derived/underwater.json");
+
 /** CoinGecko's mNAV per company, from the same snapshot as solPrice(). */
 function snapshotMnav(id: string): number | null {
   const m = read<{ companies: { id: string; m_nav: number | null }[] }>("coingecko/mnav.json");

@@ -154,3 +154,30 @@ export function LivePrice({ coin, usd }: { coin: string; usd: number }) {
     </>
   );
 }
+
+/** "SOL $56.84 -59%" after the ETF average entry in the ticker: the live price and how far it is from that entry. */
+export function LiveVsEntry({ avg, usd }: { avg: number; usd: number }) {
+  const [p, setP] = useState(usd);
+  useEffect(() => {
+    const on = (ev: Event) => {
+      const v = (ev as CustomEvent<Record<string, number | null>>).detail?.solana;
+      if (typeof v === "number") setP(v);
+    };
+    window.addEventListener(PRICE_EVENT, on);
+    return () => window.removeEventListener(PRICE_EVENT, on);
+  }, []);
+  const change = p / avg - 1;
+  return (
+    <>
+      <span className="text-dim" aria-hidden="true">
+        ·
+      </span>
+      <span className="text-muted-foreground">SOL</span>
+      <span className="-ml-1 text-foreground tabular-nums">{f.usd(p, "detailed")}</span>
+      <span className="text-dim" aria-hidden="true">
+        ·
+      </span>
+      <span className={`tabular-nums ${change < 0 ? "text-negative" : "text-positive"}`}>{f.pct(change, { signed: true, decimals: 0 })}</span>
+    </>
+  );
+}

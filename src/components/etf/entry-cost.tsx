@@ -1,0 +1,328 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { CgCredit } from "@/components/cg";
+import { PRICE_EVENT } from "@/components/terminal/live-total";
+import { Kpi } from "@/components/terminal/panel";
+import * as f from "@/lib/format";
+
+/** [arrival day, CoinGecko price that day, SOL still held, funds] */
+export type Lot = [string, number, number, string];
+export type EntryCostProps = {
+  lots: Lot[];
+  avg: number;
+  median: number;
+  dated: number;
+  all: number;
+  excluded: { reason: string; sol: number; why: string }[];
+  funds: { ticker: string; dated: number; avg_entry: number }[];
+  companies: { id: string; name: string; sol: number; avg_cost: number }[];
+  combined: { sol: number; avg_entry: number };
+  price: number;
+};
+
+// the amber step that passes the chart palette checks on the card surface (dataviz validator, dark mode)
+const AMBER = "#d28e05";
+const H = 260;
+const PAD = { l: 8, r: 8, t: 14, b: 22 };
+const DAY_MS = 86_400_000;
+
+/** The live SOL price: the page's figure until the price feed passes a newer one. */
+function useLiveSol(initial: number) {
+  const [p, setP] = useState(initial);
+  useEffect(() => {
+    const on = (ev: Event) => {
+      const v = (ev as CustomEvent<Record<string, number | null>>).detail?.solana;
+      if (typeof v === "number") setP(v);
+    };
+    window.addEventListener(PRICE_EVENT, on);
+    return () => window.removeEventListener(PRICE_EVENT, on);
+  }, []);
+  return p;
+}
+
+const signedUsd = (n: number) => `${n > 0 ? "+" : ""}${f.usd(n)}`;
+const tone = (n: number) => (n < 0 ? "text-negative" : "text-positive");
+
+/** Gridline values: about four round steps up to max. */
+function yTicks(max: number): number[] {
+  const raw = max / 4;
+  const p = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * p).find((s) => s >= raw)!;
+  return Array.from({ length: Math.floor(max / step) }, (_, i) => (i + 1) * step);
+}
+
+/** Month starts to label, spaced at least 76 px apart: every 3, 6, 12 or 24 months. */
+function xTicks(t0: number, t1: number, width: number): { t: number; label: string }[] {
+  const months = (t1 - t0) / (30.44 * DAY_MS);
+  const every = [3, 6, 12, 24].find((m) => (width / months) * m >= 76) ?? 24;
+  const out: { t: number; label: string }[] = [];
+  const start = new Date(t0);
+  // k counts months from year 0, so k % every picks Jan, Apr, Jul, Oct for 3 and Januaries of even years for 24
+  for (let k = start.getUTCFullYear() * 12 + start.getUTCMonth() + 1; ; k++) {
+    const t = Date.UTC(Math.floor(k / 12), k % 12, 1);
+    if (t > t1) break;
+    if (k % every === 0) out.push({ t, label: every >= 12 ? String(Math.floor(k / 12)) : f.day(new Date(t).toISOString()).replace(/^\d+ /, "") });
+  }
+  return out;
+}
+
+function EntryChart({ lots, avg, live }: { lots: Lot[]; avg: number; live: number }) {
+  const box = useRef<HTMLDivElement>(null);
+  // drawn once the box is measured: the page loads no dots, and nothing is ever drawn at the wrong width
+  const [w, setW] = useState(0);
+  const [hover, setHover] = useState<number | null>(null);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setW(Math.round(e.contentRect.width)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const t0 = Date.parse(lots[0][0]) - 20 * DAY_MS;
+  const t1 = Date.parse(lots[lots.length - 1][0]) + 30 * DAY_MS;
+  const ymax = Math.max(...lots.map((l) => l[1]), live, avg) * 1.1;
+  const xs = (t: number) => PAD.l + ((t - t0) / (t1 - t0)) * (w - PAD.l - PAD.r);
+  const ys = (v: number) => PAD.t + (1 - v / ymax) * (H - PAD.t - PAD.b);
+  const maxSol = Math.max(...lots.map((l) => l[2]));
+  const rMax = Math.min(18, Math.max(10, w / 40));
+  // dot area follows SOL; the smallest are drawn at 8 px so they stay visible
+  const dots = useMemo(
+    () =>
+      lots
+        .map((l, i) => ({ i, cx: xs(Date.parse(l[0])), cy: ys(l[1]), r: Math.max(4, Math.sqrt(l[2] / maxSol) * rMax) }))
+        .sort((a, b) => b.r - a.r),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lots, w, ymax, rMax],
+  );
+  const order = useMemo(() => lots.map((_, i) => i), [lots]); // by date, for the arrow keys
+
+  const nearest = (x: number, y: number) => {
+    let best: number | null = null;
+    let bestD = 12; // px beyond a dot's edge that still counts as on it
+    for (const d of dots) {
+      const dist = Math.hypot(x - d.cx, y - d.cy) - d.r;
+      if (dist < bestD) [best, bestD] = [d.i, dist];
+    }
+    return best;
+  };
+  const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setHover(nearest(e.clientX - r.left, e.clientY - r.top));
+  };
+  const onKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Escape") return;
+    e.preventDefault();
+    if (e.key === "Escape") return setHover(null);
+    const at = hover === null ? (e.key === "ArrowRight" ? -1 : order.length) : order.indexOf(hover);
+    setHover(order[Math.min(order.length - 1, Math.max(0, at + (e.key === "ArrowRight" ? 1 : -1)))]);
+  };
+
+  const h = hover === null ? null : lots[hover];
+  const hd = hover === null ? null : dots.find((d) => d.i === hover)!;
+  const ticks = yTicks(ymax);
+  const avgY = ys(avg);
+  const liveY = ys(live);
+
+  return (
+    <div
+      ref={box}
+      className="relative outline-none focus-visible:ring-1 focus-visible:ring-accent"
+      style={{ height: H }}
+      tabIndex={0}
+      role="group"
+      aria-label="Entry price by arrival day, one dot per day, dot area by SOL still held. Left and right arrow keys step through the days."
+      onKeyDown={onKey}
+      onBlur={() => setHover(null)}
+    >
+      {w > 0 ? (
+      <>
+      <svg width={w} height={H} viewBox={`0 0 ${w} ${H}`} className="block" aria-hidden="true" onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
+        {ticks.map((v) => (
+          <line key={v} x1={PAD.l} x2={w - PAD.r} y1={ys(v)} y2={ys(v)} stroke="var(--border)" strokeWidth={1} />
+        ))}
+        <line x1={PAD.l} x2={w - PAD.r} y1={H - PAD.b} y2={H - PAD.b} stroke="var(--border-strong)" strokeWidth={1} />
+        <g fill={AMBER} fillOpacity={0.85} stroke="var(--card)" strokeWidth={2}>
+          {dots.map((d) => (
+            <circle key={d.i} cx={d.cx.toFixed(1)} cy={d.cy.toFixed(1)} r={d.r.toFixed(1)} />
+          ))}
+        </g>
+        <line x1={PAD.l} x2={w - PAD.r} y1={avgY} y2={avgY} stroke="var(--muted-foreground)" strokeWidth={1} />
+        <line x1={PAD.l} x2={w - PAD.r} y1={liveY} y2={liveY} stroke="var(--foreground)" strokeWidth={1.5} />
+        {hd ? <circle cx={hd.cx} cy={hd.cy} r={hd.r + 2} fill="none" stroke="var(--foreground)" strokeWidth={1.5} /> : null}
+      </svg>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 font-mono text-[12px] leading-none">
+        {ticks.map((v) => (
+          <span key={v} className="absolute -translate-y-[calc(100%+2px)] text-dim" style={{ left: PAD.l + 2, top: ys(v) }}>
+            {f.usd(v)}
+          </span>
+        ))}
+        {xTicks(t0, t1, w).map((x) => (
+          <span key={x.t} className="absolute bottom-0 -translate-x-1/2 text-dim" style={{ left: xs(x.t) }}>
+            {x.label}
+          </span>
+        ))}
+        <span className="absolute right-2 bg-card/80 px-1 text-muted-foreground" style={{ top: avgY, transform: `translateY(${avgY < liveY ? "calc(-100% - 3px)" : "3px"})` }}>
+          ETF average entry {f.usd(avg, "detailed")}
+        </span>
+        <span className="absolute right-2 bg-card/80 px-1 text-foreground" style={{ top: liveY, transform: `translateY(${avgY < liveY ? "3px" : "calc(-100% - 3px)"})` }}>
+          SOL now {f.usd(live, "detailed")}
+        </span>
+      </div>
+      </>
+      ) : null}
+      <div aria-live="polite" className="sr-only">
+        {h ? `${f.day(h[0])}: ${f.sol(h[2], "detailed")} SOL arrived at ${f.usd(h[1], "detailed")}, now ${signedUsd(h[2] * (live - h[1]))}` : ""}
+      </div>
+      {h && hd ? (
+        <div
+          className="pointer-events-none absolute z-10 w-max max-w-[230px] border border-border-strong bg-panel-head px-2.5 py-2 text-[12px] leading-snug shadow-lg"
+          style={
+            // above the dot, or below it when there is no room above
+            hd.cy - hd.r - 8 >= 76
+              ? { left: Math.min(Math.max(hd.cx, 110), w - 110), top: hd.cy - hd.r - 8, transform: "translate(-50%, -100%)" }
+              : { left: Math.min(Math.max(hd.cx, 110), w - 110), top: hd.cy + hd.r + 8, transform: "translateX(-50%)" }
+          }
+        >
+          <p className="text-muted-foreground">{f.day(h[0])}</p>
+          <p className="mt-0.5 tabular-nums">
+            {f.sol(h[2], "detailed")} SOL <span className="text-muted-foreground">{h[3]}</span>
+          </p>
+          <p className="tabular-nums">
+            <span className="text-muted-foreground">entry</span> {f.usd(h[1], "detailed")}
+          </p>
+          <p className="tabular-nums">
+            <span className="text-muted-foreground">now</span> <span className={tone(live - h[1])}>{signedUsd(h[2] * (live - h[1]))}</span>{" "}
+            <span className="text-muted-foreground">({f.pct(live / h[1] - 1, { signed: true, decimals: 0 })})</span>
+          </p>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** What the ETFs paid for the SOL they hold, against the live price: KPI row, chart, funds and companies. */
+export function EntryCost(p: EntryCostProps) {
+  const live = useLiveSol(p.price);
+  const paper = p.dated * (live - p.avg);
+  const combinedPaper = p.combined.sol * (live - p.combined.avg_entry);
+  const under = p.lots.filter((l) => l[1] > live).reduce((s, l) => s + l[2], 0) / p.dated;
+  // a share just short of all of it reads 99.99%, never a rounded 100%
+  const underText = under >= 0.995 && under < 1 ? `${(Math.floor(under * 10_000) / 100).toFixed(2)}%` : f.pct(under, { decimals: 0 });
+  // the table by month is built when opened, so it adds nothing to the page as loaded
+  const [table, setTable] = useState(false);
+  const months = useMemo(() => {
+    const m = new Map<string, { sol: number; cost: number }>();
+    for (const [d, price, sol] of p.lots) {
+      const k = d.slice(0, 7);
+      const v = m.get(k) ?? { sol: 0, cost: 0 };
+      v.sol += sol;
+      v.cost += sol * price;
+      m.set(k, v);
+    }
+    return [...m];
+  }, [p.lots]);
+
+  return (
+    <>
+      <div className="grid grid-cols-2 border-b border-border sm:grid-cols-3 xl:grid-cols-6 xl:divide-x xl:divide-border">
+        <Kpi label="ETF average entry" value={<span data-num="etf-avg-entry">{f.usd(p.avg, "detailed")}</span>} note={`median ${f.usd(p.median, "detailed")}, by SOL`} />
+        <Kpi label="SOL now" value={f.usd(live, "detailed")} note="CoinGecko API, live" />
+        <Kpi label="Change" tone={tone(live - p.avg)} value={f.pct(live / p.avg - 1, { signed: true, decimals: 0 })} note="from the average entry" />
+        <Kpi label="Paper result" tone={tone(paper)} value={signedUsd(paper)} note={`on ${f.sol(p.dated)} SOL with an arrival date, unrealized`} />
+        <Kpi label="Under water" value={underText} note="of that SOL arrived above today's price" />
+        <Kpi label="With companies" tone={tone(combinedPaper)} value={signedUsd(combinedPaper)} note={`${p.companies.length} companies at CoinGecko average cost added; entry ${f.usd(p.combined.avg_entry, "detailed")}`} />
+      </div>
+      <div className="grid lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
+        <div className="min-w-0 border-b border-border px-3 pt-3 pb-2 lg:border-r lg:border-b-0">
+          <p className="mb-2 font-sans text-[12px] text-muted-foreground">
+            One dot per arrival day, at CoinGecko&apos;s SOL price that day; dot area is the SOL still held. Hover or use the arrow keys for a day.
+          </p>
+          <EntryChart lots={p.lots} avg={p.avg} live={live} />
+          <details className="mt-2 text-[12px]" onToggle={(e) => setTable(e.currentTarget.open)}>
+            <summary className="cursor-pointer text-muted-foreground hover:text-foreground">Arrivals by month as a table</summary>
+            {table ? (
+            <table className="mt-1 w-full">
+              <thead>
+                <tr className="text-left text-muted-foreground">
+                  <th className="py-1 pr-2 font-normal">Month</th>
+                  <th className="px-2 py-1 text-right font-normal">SOL still held</th>
+                  <th className="px-2 py-1 text-right font-normal">Average entry</th>
+                  <th className="py-1 pl-2 text-right font-normal">Now</th>
+                </tr>
+              </thead>
+              <tbody>
+                {months.map(([m, v]) => (
+                  <tr key={m} className="border-t border-border tabular-nums">
+                    <td className="py-1 pr-2 text-muted-foreground">{f.day(`${m}-01`).replace(/^\d+ /, "")}</td>
+                    <td className="px-2 py-1 text-right">{f.sol(v.sol)}</td>
+                    <td className="px-2 py-1 text-right">{f.usd(v.cost / v.sol, "detailed")}</td>
+                    <td className={`py-1 pl-2 text-right ${tone(v.sol * live - v.cost)}`}>{signedUsd(v.sol * live - v.cost)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            ) : null}
+          </details>
+        </div>
+        <div className="min-w-0 text-[12px]">
+          <p className="px-3 pt-2.5 pb-1 tracking-[0.14em] text-muted-foreground">BY FUND</p>
+          <table className="w-full">
+            <thead className="sr-only">
+              <tr>
+                <th>Fund</th>
+                <th>SOL with an arrival date</th>
+                <th>Average entry</th>
+                <th>Now against entry</th>
+              </tr>
+            </thead>
+            <tbody>
+              {p.funds.map((x) => (
+                <tr key={x.ticker} className="border-t border-border tabular-nums">
+                  <td className="px-3 py-1 font-semibold text-accent">{x.ticker}</td>
+                  <td className="px-2 py-1 text-right">{f.sol(x.dated)}</td>
+                  <td className="px-2 py-1 text-right text-muted-foreground">{f.usd(x.avg_entry, "detailed")}</td>
+                  <td className={`px-3 py-1 text-right ${tone(live - x.avg_entry)}`}>{f.pct(live / x.avg_entry - 1, { signed: true, decimals: 0 })}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="border-t border-border px-3 pt-2.5 pb-1 tracking-[0.14em] text-muted-foreground">COMPANIES, COINGECKO AVERAGE COST</p>
+          <table className="w-full">
+            <thead className="sr-only">
+              <tr>
+                <th>Company</th>
+                <th>SOL</th>
+                <th>Average cost</th>
+                <th>Now against cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              {p.companies.map((c) => (
+                <tr key={c.id} className="border-t border-border tabular-nums">
+                  <td className="max-w-0 truncate px-3 py-1">{f.shortName(c.name)}</td>
+                  <td className="px-2 py-1 text-right">{f.sol(c.sol)}</td>
+                  <td className="px-2 py-1 text-right text-muted-foreground">{f.usd(c.avg_cost, "detailed")}</td>
+                  <td className={`px-3 py-1 text-right ${tone(live - c.avg_cost)}`}>{f.pct(live / c.avg_cost - 1, { signed: true, decimals: 0 })}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p className="border-t border-border px-3 py-2 font-sans text-[12px] leading-relaxed text-dim text-pretty">
+        {f.sol(p.dated)} of {f.sol(p.all)} ETF SOL on-chain has an arrival date: SOL that came into a fund&apos;s wallets and stake accounts from outside, after its
+        outflows, oldest out first. Moves between a fund&apos;s own accounts are not arrivals. Not dated:{" "}
+        {p.excluded.map((e, i) => (
+          <span key={e.reason}>
+            {i ? "; " : ""}
+            {e.reason} {f.sol(e.sol)} ({e.why})
+          </span>
+        ))}
+        . Results are unrealized. <CgCredit />
+      </p>
+    </>
+  );
+}
