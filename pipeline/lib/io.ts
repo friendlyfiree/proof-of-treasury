@@ -6,9 +6,14 @@ export function readJson<T>(path: string): T | undefined {
   return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8").replace(/^﻿/, "")) as T) : undefined;
 }
 
+/** Refuses NaN and Infinity, which JSON would silently turn into null. */
 export function writeJson(path: string, value: unknown): void {
+  const text = JSON.stringify(value, (key, v) => {
+    if (typeof v === "number" && !Number.isFinite(v)) throw new Error(`${path}: "${key}" is ${v}`);
+    return v;
+  }, 2);
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, JSON.stringify(value, null, 2) + "\n", "utf8");
+  writeFileSync(path, text + "\n", "utf8");
 }
 
 export const isoDay = (ms: number): string => new Date(ms).toISOString().slice(0, 10);

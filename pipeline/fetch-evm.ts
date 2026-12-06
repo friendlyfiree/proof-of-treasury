@@ -5,6 +5,7 @@
 // figures copied by hand into data/etf/crosschain-manual.json ("<entity_id>:<coin>") for ETFs.
 // Not read yet: ETH staked on the beacon chain and AVAX staked on the P-Chain.
 import { existsSync, readdirSync } from "node:fs";
+import { fetchRetry } from "./lib/http.ts";
 import { isoDay, readJson, writeJson } from "./lib/io.ts";
 import type { RegistryEntity } from "./lib/registry.ts";
 import { cg } from "./lib/coingecko.ts";
@@ -44,7 +45,7 @@ async function rpcBatch(chain: string, calls: Call[], size = 20): Promise<(strin
     const body = calls.slice(i, i + size).map((c, j) => ({ jsonrpc: "2.0", id: j, ...c }));
     for (let attempt = 0; ; attempt++) {
       try {
-        const res = await fetch(RPC[chain], { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body.length === 1 ? body[0] : body) });
+        const res = await fetch(RPC[chain], { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body.length === 1 ? body[0] : body), signal: AbortSignal.timeout(30_000) });
         const json = (await res.json()) as { id: number; result?: string; error?: unknown } | { id: number; result?: string; error?: unknown }[];
         const list = Array.isArray(json) ? json : [json];
         if (list.some((r) => r.error) || list.length !== body.length) throw new Error(`${chain}: ${JSON.stringify(list.find((r) => r.error)?.error ?? "short batch").slice(0, 120)}`);
@@ -66,7 +67,7 @@ const tokenBalances = async (chain: string, token: string, addrs: string[], deci
 
 async function hyperliquid(user: string): Promise<number> {
   const info = async (type: string) =>
-    (await (await fetch("https://api.hyperliquid.xyz/info", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type, user }) })).json()) as Record<string, unknown>;
+    (await (await fetchRetry("https://api.hyperliquid.xyz/info", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type, user }) })).json()) as Record<string, unknown>;
   const spot = (await info("spotClearinghouseState")) as { balances?: { coin: string; total: string }[] };
   const stake = (await info("delegatorSummary")) as { delegated?: string; undelegated?: string; totalPendingWithdrawal?: string };
   return Number(spot.balances?.find((b) => b.coin === "HYPE")?.total ?? 0) + Number(stake.delegated ?? 0) + Number(stake.undelegated ?? 0) + Number(stake.totalPendingWithdrawal ?? 0);

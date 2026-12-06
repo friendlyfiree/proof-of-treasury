@@ -93,6 +93,7 @@ const wstRate = await fetch("https://ethereum-rpc.publicnode.com", {
   method: "POST",
   headers: { "content-type": "application/json" },
   body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0", data: "0x035faf82" }, "latest"] }),
+  signal: AbortSignal.timeout(20_000),
 })
   .then((r) => r.json() as Promise<{ result: string }>)
   .then((j) => Number(BigInt(j.result)) / 1e18)

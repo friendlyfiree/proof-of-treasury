@@ -34,6 +34,7 @@ jobs:
           COINGECKO_API_PLAN: ${{ secrets.COINGECKO_API_PLAN }}
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+          SOLANA_RPC_BACKUP_URL: ${{ secrets.SOLANA_RPC_BACKUP_URL }} # optional second Solana RPC
           POT_LABELS: ${{ secrets.POT_LABELS }} # private counterparty labels, gzip then base64; never in the repository
 
       - name: Commit data
@@ -48,3 +49,8 @@ jobs:
             # pull requests merged while the pipeline ran would reject a plain push
             for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done
           fi
+
+      # A failed step kept its last good data and the rest was committed above; this turns the run red
+      # so GitHub sends an email.
+      - name: Check every step succeeded
+        run: npm run check:status

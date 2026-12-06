@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import raw from "../../../../data/onchain/transfers.json";
 import { cgRequest } from "@/lib/server/coingecko";
-import { rpcUrl } from "@/lib/server/rpc";
+import { rpcPost } from "@/lib/server/rpc";
 import { type FeedEvent, eventKey } from "@/lib/feed";
 import { type SolTx, solEvents } from "@/lib/sol-events";
 import { type Label, labelIndex } from "@/lib/labels";
@@ -33,8 +33,11 @@ async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return (await res.json()) as T;
 }
-const solRpc = <T,>(method: string, params: unknown[], keep = false) =>
-  getJson<{ result: T }>(rpcUrl(), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), ...(keep ? { next: { revalidate: 86_400 } } : {}) }).then((j) => j.result);
+async function solRpc<T>(method: string, params: unknown[], keep = false): Promise<T> {
+  const res = await rpcPost(JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), keep ? { next: { revalidate: 86_400 } } : {});
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return ((await res.json()) as { result: T }).result;
+}
 
 async function bitcoin(): Promise<Transfer[]> {
   const lists = await Promise.all(file.hot.bitcoin.map((h) => getJson<BtcTx[]>(`https://mempool.space/api/address/${h.address}/txs`).catch(() => [])));

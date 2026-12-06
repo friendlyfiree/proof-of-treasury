@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { coingeckoConfig, type CoinGeckoPlan } from "./env.ts";
+import { fetchRetry } from "./http.ts";
 import { readJson, writeJson } from "./io.ts";
 
 // One client for both plans. The Analyst (pro) key ends 31 Dec 2026, after that
@@ -42,7 +43,7 @@ export function endpoint(path: string, params: Params = {}): string {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** GET a CoinGecko endpoint. Cached on disk for ttlMs, retried on 429 and 5xx. */
+/** GET a CoinGecko endpoint. Cached on disk for ttlMs, retried on 429, 5xx and no answer. */
 export async function cg<T>(path: string, params: Params = {}, ttlMs = DEFAULT_TTL_MS): Promise<{ body: T; fetched_at: string }> {
   const ep = endpoint(path, params);
   const cacheFile = `${CACHE_DIR}/${createHash("sha1").update(`${plan}:${ep}`).digest("hex")}.json`;
@@ -51,22 +52,14 @@ export async function cg<T>(path: string, params: Params = {}, ttlMs = DEFAULT_T
     return { body: cached.body as T, fetched_at: cached.fetched_at };
   }
 
-  for (let attempt = 0; ; attempt++) {
-    const wait = lastCall + cfg.minGapMs - Date.now();
-    if (wait > 0) await sleep(wait);
-    lastCall = Date.now();
+  const wait = lastCall + cfg.minGapMs - Date.now();
+  if (wait > 0) await sleep(wait);
+  lastCall = Date.now();
 
-    const res = await fetch(cfg.base + ep, { headers: { [cfg.header]: key, accept: "application/json" } });
-    if (res.ok) {
-      const entry: CacheEntry = { fetched_at: new Date().toISOString(), body: await res.json() };
-      writeJson(cacheFile, entry);
-      return { body: entry.body as T, fetched_at: entry.fetched_at };
-    }
-    const retryable = res.status === 429 || res.status >= 500;
-    if (!retryable || attempt >= 4) {
-      throw new CoinGeckoError(res.status, ep, (await res.text()).slice(0, 200));
-    }
-    const retryAfter = Number(res.headers.get("retry-after"));
-    await sleep(retryAfter > 0 ? retryAfter * 1000 : 2000 * 2 ** attempt);
-  }
+  const res = await fetchRetry(cfg.base + ep, { headers: { [cfg.header]: key, accept: "application/json" } }, { tries: 5 });
+  lastCall = Date.now();
+  if (!res.ok) throw new CoinGeckoError(res.status, ep, (await res.text()).slice(0, 200));
+  const entry: CacheEntry = { fetched_at: new Date().toISOString(), body: await res.json() };
+  writeJson(cacheFile, entry);
+  return { body: entry.body as T, fetched_at: entry.fetched_at };
 }
