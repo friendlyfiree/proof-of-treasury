@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { purchaseChecks } from "@/lib/data";
+import * as f from "@/lib/format";
 import { STATUS } from "@/lib/status";
 
 export const metadata: Metadata = { title: "Methodology" };
@@ -7,6 +9,7 @@ const H2 = "mt-8 text-xl font-semibold tracking-tight";
 const P = "mt-2 text-pretty";
 
 export default function Methodology() {
+  const checks = purchaseChecks();
   return (
     <article className="max-w-3xl">
       <h1 className="text-3xl font-semibold tracking-tight">Methodology</h1>
@@ -16,6 +19,13 @@ export default function Methodology() {
       <p className={P}>
         Treasury companies: holdings, purchase history and the filing behind each purchase come from the CoinGecko API (public treasury endpoints). When
         CoinGecko reports a purchase without a USD value, it is valued at that day&apos;s SOL price from CoinGecko and marked as such.
+        {checks ? (
+          <>
+            {" "}
+            Of the {f.num(checks.trades)} trades read, {f.num(checks.filled)} were valued this way, and {f.num(checks.replaced)} whose CoinGecko value
+            implied a price more than 2x off that day&apos;s price were valued at that price instead.
+          </>
+        ) : null}
       </p>
       <p className={P}>
         ETFs and ETPs: the SOL each fund reports holding is read from the issuer every day. Some issuer websites block automated requests; their
@@ -87,7 +97,12 @@ export default function Methodology() {
         <a href="https://github.com/friendlyfiree/proof-of-treasury" className="text-link underline-offset-2 hover:underline">
           GitHub repository
         </a>
-        , so the git history doubles as the time series.
+        , so the git history doubles as the time series. Each holder&apos;s check is also published as JSON:{" "}
+        <a href="/api/verify" className="text-link underline-offset-2 hover:underline">
+          /api/verify
+        </a>{" "}
+        lists every holder, with companies and governments under their CoinGecko entity ids, and ETFs under the site&apos;s ids, as CoinGecko has
+        none for them.
       </p>
     </article>
   );

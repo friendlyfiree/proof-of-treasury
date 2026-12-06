@@ -934,3 +934,10 @@ export type SecondReading = {
   wallets: Record<string, { id: string; rpc: number; cg: number | null; rpc_at: string; cg_at: string | null }>;
 };
 export const secondReading = () => read<SecondReading>("coingecko/solana-wallets.json");
+
+/** The CoinGecko trades the pipeline read, those it valued at the day's price, and those it replaced for being over 2x off. */
+export function purchaseChecks(): { trades: number; filled: number; replaced: number } | null {
+  const all = Object.values(read<PurchasesFile>("coingecko/purchases.json")?.companies ?? {}).flat();
+  if (!all.length) return null;
+  return { trades: all.length, filled: all.filter((t) => t[7] === "price").length, replaced: all.filter((t) => t[7] === "fixed").length };
+}

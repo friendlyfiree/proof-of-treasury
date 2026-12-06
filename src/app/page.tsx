@@ -16,6 +16,7 @@ import { CgCredit } from "@/components/cg";
 import { proofMap } from "@/lib/proof-map";
 import { feedData } from "@/lib/feed-data";
 import { MIN_USD } from "@/lib/transfers";
+import { CgChecks } from "@/components/treasury/cg-checks";
 
 const td = "px-3 py-1.5 whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
@@ -204,6 +205,7 @@ export default function Overview() {
               </li>
             ))}
           </ul>
+          <CgChecks />
         </Panel>
         <Panel code="GOV" title="Governments" meta={<Link href="/treasuries#chains-governments" className="hover:text-foreground">Seized coins in custody &rarr;</Link>} i={4}>
           <GovernmentList list={map.list} />
