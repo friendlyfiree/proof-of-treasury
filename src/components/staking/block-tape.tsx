@@ -185,7 +185,7 @@ export function BlockTape({ validators }: { validators: TapeValidator[] }) {
           </div>
         ))}
       </dl>
-      <div className="relative h-[76px] overflow-hidden" aria-label="Leader windows around the current slot" role="group">
+      <div className="relative h-[76px] overflow-x-clip" aria-label="Leader windows around the current slot" role="group">
         {anchor === null ? <p className="px-3 py-6 text-[12px] text-muted-foreground">Waiting for the newest slot from Solana mainnet...</p> : null}
         {cells.map((w) => {
           const id = windows.get(w);

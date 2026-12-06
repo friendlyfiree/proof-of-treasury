@@ -100,7 +100,7 @@ export default function Validators() {
         </dl>
       </header>
 
-      <Panel id="blk" code="BLK" title="Blocks made by the funds' validators" meta="Slots from Solana mainnet, leaders from the epoch's leader schedule" i={1}>
+      <Panel id="blk" code="BLK" title="Blocks made by the funds' validators" meta="Slots from Solana mainnet, leaders from the epoch's leader schedule" i={1} className="relative z-10">
         <BlockTape validators={tape} />
         <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
           Each cell is a leader window: four slots in which one validator makes the blocks. Amber cells belong to validators the funds stake with, with the
