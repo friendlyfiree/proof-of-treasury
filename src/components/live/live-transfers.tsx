@@ -237,7 +237,7 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
       ) : null}
       {!list.length ? <p className="border-t border-border px-3 py-3 text-[12px] text-muted-foreground">No transfers in this group over the last 30 days.</p> : null}
       <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
-        Moves of $1,000 or more over the last 30 days, netted per holder. The {polled} most recently active of {props.addresses.toLocaleString("en-US")} addresses are checked every{" "}
+        Moves of $1,000 or more over the last 30 days, netted per holder. The {polled} most recently active of {f.num(props.addresses)} addresses are checked every{" "}
         {LIVE_POLL_SECONDS} s while this tab is open; all are re-read daily. Value at the CoinGecko price of the transfer&apos;s hour. A counterparty is named only when its address is in
         our label registry; &quot;via forward&quot; means an unlabeled address passed the SOL to that exchange within 48 hours.
       </p>

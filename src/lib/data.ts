@@ -251,7 +251,8 @@ export function rows(): Row[] {
       compared_sol: compared,
       compared_on: after?.date ?? null,
       coverage,
-      status: statusOf(coverage, base.disclosed?.as_of, summary?.fetched_at),
+      // a figure with no attributed address yet is not found on-chain, not a missing figure
+      status: !oc && base.disclosed?.sol ? "not_found" : statusOf(coverage, base.disclosed?.as_of, summary?.fetched_at),
       staked_share: oc && oc.total_sol > 0 ? oc.staked_share : null,
     };
   };
