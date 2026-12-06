@@ -11,6 +11,7 @@ import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, s
 import { ChainHolderPage, CoinTable } from "@/components/entity/chain-holder";
 import { WhyPanel } from "@/components/entity/why-panel";
 import { ReadTwice } from "@/components/entity/read-twice";
+import { feedFor } from "@/lib/verify";
 import { Logo } from "@/components/logo";
 import { rowLogo } from "@/lib/logos";
 import { dailyTest, holderCase } from "@/lib/cases";
@@ -60,6 +61,7 @@ export default async function EntityPage({ params }: Props) {
   const c = r.coingecko_id ? company(r.coingecko_id) : null;
   const oc = r.registry_id ? onchainEntity(r.registry_id) : null;
   const twice = oc ? secondReading() : null;
+  const feed = feedFor(r.id);
   const names = Object.fromEntries(Object.entries(validators()?.validators ?? {}).map(([vote, v]) => [vote, v.name]).filter((e): e is [string, string] => !!e[1]));
   const reg = r.registry_id ? registryEntity(r.registry_id) : null;
   const evidence = new Map(reg?.wallets.map((w) => [w.address, w]) ?? []);
@@ -140,6 +142,11 @@ export default async function EntityPage({ params }: Props) {
           <Logo src={rowLogo(r)} name={r.name} size={28} />
           {r.ticker && <span className="text-[22px] font-semibold tracking-tight text-accent">{r.ticker}</span>}
           <h1 className="font-sans text-[20px] font-medium tracking-tight">{r.name}</h1>
+          {feed ? (
+            <a href={feed} className="text-[12px] tracking-wider text-muted-foreground hover:text-accent" title="What it reports next to what the chain shows, as JSON">
+              JSON
+            </a>
+          ) : null}
           <CoverageBadge status={r.status} />
           <span className="border border-border-strong px-1.5 text-[12px] tracking-wider text-muted-foreground">{r.kind === "etf" ? "ETF / ETP" : "TREASURY CO."}</span>
           <span className="text-[12px] text-muted-foreground">{[r.issuer, r.country].filter(Boolean).join(", ")}</span>
