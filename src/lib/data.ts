@@ -613,6 +613,29 @@ export function terminalStats(): TerminalStats {
   };
 }
 
+export type Source = { key: string; label: string; at: string | null };
+
+/** When each source last had a good run: a refresh step that fails keeps its last good file, with that run's time. */
+export function sources(): Source[] {
+  const at = (rel: string, field = "fetched_at") => {
+    const v = read<Record<string, unknown>>(rel)?.[field];
+    return typeof v === "string" ? v : null;
+  };
+  return [
+    { key: "onchain", label: "Solana holdings", at: at("onchain/summary.json") },
+    { key: "etf", label: "Issuer holdings", at: at("etf/holdings.json", "updated_at") },
+    { key: "etp", label: "ETP issuer pages", at: at("etf/crosschain-issuer.json") },
+    { key: "treasury", label: "CoinGecko treasuries", at: at("coingecko/treasury-solana.json") },
+    { key: "mnav", label: "CoinGecko mNAV", at: at("coingecko/mnav.json") },
+    { key: "purchases", label: "CoinGecko filings", at: at("coingecko/purchases.json") },
+    { key: "btc", label: "Bitcoin holdings", at: at("onchain/btc.json") },
+    { key: "evm", label: "EVM and Hyperliquid holdings", at: at("onchain/evm.json") },
+    { key: "flows", label: "Solana flows", at: at("onchain/flows.json") },
+    { key: "transfers", label: "Transfers", at: at("onchain/transfers.json") },
+    { key: "validators", label: "Validators", at: at("onchain/validators.json") },
+  ];
+}
+
 // ---------- overview ----------
 
 export type Constellation = {
