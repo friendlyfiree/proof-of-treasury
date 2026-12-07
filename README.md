@@ -118,19 +118,21 @@ Bitcoin and EVM chains get the same check for holders whose addresses are attrib
 
 ## Setup
 
-Requires Node 24.
+Node 22.18 or later. No keys are needed: the repository holds a snapshot of the data.
 
-```bash
-npm ci && npm run build && npm start    # http://localhost:3000
+```
+npm ci
+npm run build
+npm start
 ```
 
-That is all: the repository contains a snapshot of the data, so the site runs without any key. VERIFY LIVE then reads from Solana's public RPC, and prices stay at the last snapshot.
+Then open http://localhost:3000. On a laptop the install takes about a minute and the build about two (278 pages). A line under the header gives the date of the snapshot, prices stay at that snapshot, and VERIFY LIVE re-reads the addresses from public Solana, Bitcoin and EVM endpoints in your browser.
 
-To fetch fresh data, add keys first:
+To fetch fresh data, copy `.env.example` to `.env` (`copy` on Windows, `cp` on macOS and Linux), fill in the keys, then run the pipeline:
 
-```bash
-cp .env.example .env    # then fill in the keys
-npm run refresh         # Coingecko, issuer and on-chain data into data/
+```
+copy .env.example .env
+npm run refresh
 ```
 
 `.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY`, `SOLANA_RPC_URL` (any Solana mainnet RPC; empty uses the public endpoint, which is slower) and an optional `SOLANA_RPC_BACKUP_URL`, which takes over when the first one rate limits or fails. `npm run typecheck` checks the pipeline and the site.
