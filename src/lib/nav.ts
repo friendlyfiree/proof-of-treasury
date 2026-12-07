@@ -26,6 +26,7 @@ export const PANELS = [
   { cmd: "COST", name: "What the ETFs paid for their SOL", href: "/etfs#cost" },
   { cmd: "CUST", name: "Custody concentration", href: "/etfs#cust" },
   { cmd: "LAB", name: "mNAV Lab: treasury companies if crypto moves", href: "/treasuries#lab" },
+  { cmd: "BLK", name: "Blocks made by the funds' validators", href: "/staking#blk" },
   { cmd: "VAL", name: "Where the funds stake", href: "/staking#val" },
   { cmd: "RWD", name: "Staking income, last epoch", href: "/staking#rwd" },
   { cmd: "CTRL", name: "Staking and control per fund", href: "/staking#ctrl" },
