@@ -122,4 +122,23 @@ await record("live-blocks", async () => {
   await sleep(4000);
 });
 
+// 6. Sources mode on Forward Industries: press X and every figure gets the Coingecko endpoint or Solana RPC method behind
+// it, then the page scrolls to the holdings and the transfer list with their labels
+if (!only.length || only.includes("sources-mode")) {
+  await page.goto(`${BASE}/entity/forward-industries`, { waitUntil: "load" });
+  await sleep(2500);
+}
+await record("sources-mode", async () => {
+  await sleep(1500);
+  await page.keyboard.press("x");
+  await sleep(3500);
+  for (let i = 0; i < 6; i++) {
+    await page.mouse.wheel(0, 110);
+    await sleep(160);
+  }
+  await sleep(3500);
+  await page.keyboard.press("Escape");
+  await sleep(1200);
+});
+
 await browser.close();

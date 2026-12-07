@@ -192,7 +192,7 @@ export function verifyById(id: string): VerifyEntry | null {
   return all.find((e) => e.coingecko_id === id) ?? all.find((e) => e.id === id && !e.coingecko_id) ?? null;
 }
 
-/** An ETF or ETP by the site's id (Coingecko has no ETF ids), or by its ticker when only one fund uses it. */
+/** An ETF or ETP by the site's id (Coingecko's Public Treasury data covers companies and governments, not ETFs), or by its ticker when only one fund uses it. */
 export function verifyEtf(id: string): VerifyEntry | null {
   const etfs = verifyEntries().filter((e) => e.kind === "etf");
   const byTicker = etfs.filter((e) => e.ticker?.toLowerCase() === id.toLowerCase());
