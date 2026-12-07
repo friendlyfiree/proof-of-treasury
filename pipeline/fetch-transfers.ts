@@ -125,6 +125,7 @@ async function routescan(address: string): Promise<BsTx[]> {
 // (Blockscout's Arbitrum API answers 403 behind a browser check). Loaded on first use, so the other
 // chains still run without a Coingecko key.
 type CgTransfer = { attributes: { tx_hash: string; block_timestamp: string; from_address: string; to_address: string; token_address: string; amount_raw: string; decimals: number } };
+type CgTransfers = { data: CgTransfer[]; meta?: { next_cursor?: string | null } };
 async function coingecko(network: string, address: string): Promise<BsTokenTransfer[]> {
   const { cg } = await import("./lib/coingecko.ts");
   const out: BsTokenTransfer[] = [];
@@ -132,8 +133,8 @@ async function coingecko(network: string, address: string): Promise<BsTokenTrans
   for (let to = now; to > now - HISTORY_DAYS * 86_400; to -= 30 * 86_400) {
     let cursor: string | null = null;
     for (let page = 0; page < 5; page++) {
-      const params = { from: String(to - 30 * 86_400 + 1), to: String(to), per_page: "300", ...(cursor ? { cursor } : {}) };
-      const { body } = await cg<{ data: CgTransfer[]; meta?: { next_cursor?: string | null } }>(`/onchain/networks/${network}/wallets/${address}/transfers`, params, 30 * 60_000);
+      const params: Record<string, string> = { from: String(to - 30 * 86_400 + 1), to: String(to), per_page: "300", ...(cursor ? { cursor } : {}) };
+      const { body }: { body: CgTransfers } = await cg<CgTransfers>(`/onchain/networks/${network}/wallets/${address}/transfers`, params, 30 * 60_000);
       for (const { attributes: t } of body.data)
         out.push({ transaction_hash: t.tx_hash, timestamp: t.block_timestamp, from: { hash: t.from_address }, to: { hash: t.to_address }, total: { value: t.amount_raw, decimals: String(t.decimals) }, token: { address: t.token_address } });
       cursor = body.meta?.next_cursor ?? null;
