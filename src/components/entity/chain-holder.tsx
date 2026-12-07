@@ -169,8 +169,10 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
         ) : null}
         {h.kind === "government" ? (
           <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-muted-foreground">
-            Mostly seized coins held in custody. Coingecko&apos;s figure covers all known holdings of this government; these addresses are the part we attributed.
+            Mostly seized coins held in custody. Coingecko&apos;s figure covers all known holdings of this government. {h.scope_note ?? "These addresses are the part we attributed."}
           </p>
+        ) : h.scope_note ? (
+          <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-muted-foreground">{h.scope_note}</p>
         ) : null}
       </header>
 
