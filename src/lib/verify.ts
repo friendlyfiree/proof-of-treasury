@@ -1,6 +1,6 @@
 // The verify feed: for every holder the site checks, what it reports next to what the chain shows, under Coingecko's
 // own entity ids where Coingecko lists the holder. Built from the data files only.
-import { chainRows, onchainEntity, read, rows, secondReading } from "@/lib/data";
+import { chainRows, holderTransfers, onchainEntity, read, rows, secondReading } from "@/lib/data";
 import { STATUS, type Status } from "@/lib/status";
 
 export const SITE = "https://proof-of-treasury.vercel.app";
@@ -20,6 +20,8 @@ export type VerifyHolding = {
   note?: string;
   /** where the on-chain amount comes from, address by address: Coingecko's on-chain wallet balances API, checked by RPC; null for Bitcoin */
   reading: Reading | null;
+  /** Solana only: the 30-day transfer list on the holder page, how many rows Coingecko's wallet transfers gave and how many Solana RPC */
+  transfers?: { window_days: number; min_sol: number; total: number; coingecko: number; rpc: number; source: string; read_at: string | null };
 };
 
 /** reading: the one that counts for that address; reason: why RPC counts when it does. */
@@ -108,6 +110,22 @@ export function verifyEntries(): VerifyEntry[] {
           coverage: r.coverage,
           status: r.status,
           status_label: STATUS[r.status].label,
+          ...(() => {
+            const ht = r.registry_id ? holderTransfers(r.registry_id) : null;
+            return ht
+              ? {
+                  transfers: {
+                    window_days: 30,
+                    min_sol: 1,
+                    total: ht.total,
+                    coingecko: ht.coingecko,
+                    rpc: ht.total - ht.coingecko,
+                    source: "/onchain/networks/solana/wallets/{address}/transfers, Solana RPC for the moves it does not show",
+                    read_at: ht.at,
+                  },
+                }
+              : {};
+          })(),
           reading: oc
             ? summarize(wallets, {
                 source: `${WALLET_API}, native SOL and liquid staking tokens of every attributed wallet; stake accounts are read through Solana RPC only`,

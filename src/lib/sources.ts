@@ -30,6 +30,7 @@ export const SOURCES = {
   "cg-transactions": { kind: "coingecko", path: "/public_treasury/{entity_id}/transaction_history", docs: CG("public-treasury-transaction-history"), note: "every filing with its source, twice a day" },
   "cg-market-chart": { kind: "coingecko", path: "/coins/{id}/market_chart", docs: CG("coins-id-market-chart"), note: "daily prices since 2020, hourly for 30 days" },
   "cg-coins-markets": { kind: "coingecko", path: "/coins/markets", docs: CG("coins-markets"), note: "SOL circulating supply, twice a day" },
+  "cg-wallet-transfers": { kind: "coingecko", path: "/onchain/networks/{network}/wallets/{address}/transfers", docs: CG("wallet-token-transfers"), note: "30-day transfers of every attributed Solana wallet, twice a day" },
   "cg-simple-price": { kind: "coingecko", path: "/simple/price", docs: CG("simple-price"), note: "live prices through the site's server, cached 60 s" },
   "cg-tokens-multi": { kind: "coingecko", path: "/onchain/networks/{network}/tokens/multi/{addresses}", docs: CG("tokens-data-contract-addresses"), note: "liquid staking token prices in SOL, cached 10 min" },
   "cg-wallet-balances": { kind: "coingecko", path: "/onchain/wallets/{address}/balances", docs: CG("wallet-token-balances"), note: "the wallet balance that counts, RPC as the check, twice a day" },

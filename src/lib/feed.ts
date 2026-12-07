@@ -46,6 +46,8 @@ export type FeedCtx = {
   holders: Record<string, FeedHolder>;
   /** Solana vote account -> display name */
   validators: Record<string, string>;
+  /** Solana transactions of the feed that Coingecko's wallet transfers have indexed since; the rest come from Solana RPC alone */
+  indexed?: string[];
 };
 
 export const familyOf = (chain: Chain) => (chain === "solana" || chain === "bitcoin" ? chain : "evm");

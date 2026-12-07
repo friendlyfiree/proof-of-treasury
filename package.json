@@ -12,6 +12,7 @@
     "fetch:coingecko": "node pipeline/fetch-coingecko.ts",
     "fetch:mnav": "node pipeline/fetch-mnav.ts",
     "fetch:supply": "node pipeline/fetch-supply.ts",
+    "fetch:cg-transfers": "node pipeline/fetch-cg-transfers.ts",
     "fetch:purchases": "node pipeline/fetch-purchases.ts",
     "fetch:etfs": "node pipeline/fetch-etfs.ts",
     "fetch:onchain": "node pipeline/fetch-onchain.ts",

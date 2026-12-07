@@ -45,6 +45,7 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
   const known = useRef(new Set(props.initial.map(eventKey)));
   const listRef = useRef<FeedEvent[]>([]);
   const ctx = props.ctx;
+  const indexed = useMemo(() => new Set(ctx.indexed ?? []), [ctx]);
 
   useEffect(() => {
     let stop = false;
@@ -222,6 +223,11 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
                   {d.via ? <span className="ml-1.5 text-dim">{d.via}</span> : null}
                 </span>
                 <span className="ml-auto shrink-0 tabular-nums">{d.share !== null ? `${f.pct(d.share, { decimals: d.share < 0.001 ? 3 : 2 })} of ${h?.kind === "etf" ? "fund" : "holdings"}` : ""}</span>
+                {indexed.has(e.tx) ? (
+                  <span className="shrink-0 text-dim" title="Read live through Solana RPC, since indexed by Coingecko's wallet transfers">
+                    Coingecko
+                  </span>
+                ) : null}
                 <a href={TX_URL[e.chain](e.tx)} target="_blank" rel="noreferrer" className="shrink-0 text-link hover:underline">
                   tx {e.tx.slice(0, 4)}
                 </a>
