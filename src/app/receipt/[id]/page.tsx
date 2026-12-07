@@ -23,11 +23,11 @@ const SITE = "https://proof-of-treasury.vercel.app";
 function headline(r: Receipt): string {
   const who = r.ticker ? `${r.name} (${r.ticker})` : r.name;
   const s = r.sections[0];
-  if (r.verdict === "custody") return `${who}: ${f.usd(r.usd)} in crypto held at ${r.addresses.toLocaleString("en-US")} addresses we traced.`;
+  if (r.verdict === "custody") return `${who}: ${f.usd(r.usd)} in crypto held at ${f.count(r.addresses, "address", "addresses")} we traced.`;
   if (r.sections.length === 1 && s.disclosed && r.coverage !== null)
     return `${who}: ${f.sol(s.total)} ${s.unit} found on ${s.chain}, ${f.pct(r.coverage)} of the ${f.sol(s.disclosed.amount)} ${s.unit} it ${s.disclosed.as_of ? `reported on ${f.day(s.disclosed.as_of)}` : "reports"}.`;
   if (r.coverage !== null) return `${who}: ${f.usd(r.usd)} found on-chain, ${f.pct(r.coverage)} of what it reports.`;
-  return `${who}: ${f.usd(r.usd)} found on-chain at ${r.addresses.toLocaleString("en-US")} addresses we traced.`;
+  return `${who}: ${f.usd(r.usd)} found on-chain at ${f.count(r.addresses, "address", "addresses")} we traced.`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

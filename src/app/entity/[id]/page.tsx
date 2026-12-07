@@ -247,7 +247,7 @@ export default async function EntityPage({ params }: Props) {
           {why ? <WhyPanel id={r.id} c={why} status={r.status} coverage={r.coverage} asOf={r.disclosed?.as_of ?? null} unit="SOL" oldAsOf={r.old ? (r.disclosed?.as_of ?? null) : null} test={dailyTest(fl)} verify={!!oc} i={1} /> : null}
 
           {r.kind === "company" && c ? (
-            <Panel code="BUYS" title="Every SOL purchase" meta={`${c.transactions.length} filings`} credit="cg" source={["cg-transactions", "cg-market-chart"]} i={1}>
+            <Panel code="BUYS" title="Every SOL purchase" meta={f.count(c.transactions.length, "filing")} credit="cg" source={["cg-transactions", "cg-market-chart"]} i={1}>
               <PurchaseHistory id={r.id} coin="solana" livePrice={price?.usd ?? null} heading={false} />
               <details className="border-t border-border">
                 <summary className="cursor-pointer px-3 py-2 text-[12px] tracking-wider text-muted-foreground hover:text-foreground">ALL {c.transactions.length} FILINGS</summary>
@@ -324,7 +324,7 @@ export default async function EntityPage({ params }: Props) {
               )}
               <p className="border-t border-border px-3 py-1.5 font-sans text-[12px] text-dim">
                 IN and OUT are coins reaching or leaving the wallets attributed to this {r.kind === "etf" ? "fund" : "company"}, MOVE is between two of them, REDEEM a liquid staking token handed back to its pool for SOL; 1 SOL or more.
-                {ht?.total ? ` Coingecko read ${ht.coingecko} of ${ht.total} transfers (last 30 days); the rest come from Solana RPC.` : ""}
+                {ht?.total ? ` Coingecko read ${ht.coingecko} of ${f.count(ht.total, "transfer")} (last 30 days); the rest come from Solana RPC.` : ""}
               </p>
             </Panel>
           ) : null}
@@ -387,7 +387,7 @@ export default async function EntityPage({ params }: Props) {
           {oc ? (
             <Panel code="CHAIN" title="On Solana" source={chainSrc} meta={`slot ${oc.slot.toLocaleString("en-US")}`} credit={cgRead || oc.lst_holdings?.some((t) => (t.sol ?? 0) > 0 && !STAKE_POOLS[t.mint]) ? "gt" : undefined} i={2}>
               {[
-                { l: "Stake accounts", v: oc.stake_sol, note: `${oc.stake_account_count} accounts` },
+                { l: "Stake accounts", v: oc.stake_sol, note: f.count(oc.stake_account_count, "account") },
                 { l: "Wallets", v: oc.wallet_sol, note: `${oc.wallets.filter((w) => w.kind === "wallet").length} wallets` },
                 {
                   l: "Liquid staking tokens",
@@ -487,7 +487,7 @@ export default async function EntityPage({ params }: Props) {
           )}
 
           {oc?.validators.length ? (
-            <Panel code="VAL" title="Validators" meta={`${oc.validators.length} validators`} source={["rpc-vote-accounts", "rpc-program-accounts"]} i={3}>
+            <Panel code="VAL" title="Validators" meta={f.count(oc.validators.length, "validator")} source={["rpc-vote-accounts", "rpc-program-accounts"]} i={3}>
               <ul>
                 {oc.validators.slice(0, 10).map((v) => {
                   const share = v.delegated_sol / (oc.active_stake_sol || 1);
@@ -511,7 +511,7 @@ export default async function EntityPage({ params }: Props) {
           ) : null}
 
           {oc ? (
-            <Panel code="ADDR" title="Attributed addresses" source={["registry", ...chainSrc]} meta={`${oc.wallets.length} addresses, ${oc.stake_accounts.length} stake accounts`} i={4}>
+            <Panel code="ADDR" title="Attributed addresses" source={["registry", ...chainSrc]} meta={`${f.count(oc.wallets.length, "address", "addresses")}, ${f.count(oc.stake_accounts.length, "stake account")}`} i={4}>
               <ReadTwice
                 readings={oc.wallets
                   .filter((w) => w.kind === "wallet")

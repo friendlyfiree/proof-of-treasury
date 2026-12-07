@@ -58,6 +58,9 @@ export function num(n: number, max = 0): string {
   return max ? s.replace(/\.?0+$/, "") : s;
 }
 
+/** A count with its noun: "1 address", "3 addresses". */
+export const count = (n: number, one: string, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`;
+
 /** SOL amount. Compact: 10.02M. Detailed: 10,020,373, decimals only under 1,000. Exact, for receipts: 10,020,373.21 */
 export function sol(n: number | null | undefined, mode: "compact" | "detailed" | "exact" = "compact"): string {
   if (!ok(n)) return DASH;

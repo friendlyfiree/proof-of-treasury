@@ -100,7 +100,7 @@ export function VerifyLive({ checks, name }: { checks: LiveCheck[]; name: string
       setProg({ label: "wallets and stake accounts", read, of: c.addresses.length, sum: lamports / 1e9, unit: c.unit });
       await sleep(160);
     }
-    log({ text: `> read ${read} wallets and stake accounts: ${amount(lamports / 1e9)} SOL`, tone: "dim" });
+    log({ text: `> read ${read === 1 ? "1 address" : `${read} wallets and stake accounts`}: ${amount(lamports / 1e9)} SOL`, tone: "dim" });
     if (!c.lst.length) return { sum: lamports / 1e9, at: `SOLANA SLOT ${f.num(slot)}`, lstRead: 0, daily: [] };
 
     // Liquid staking tokens: re-read each token account, and the stake pool's SOL per token where the token has one.
@@ -165,7 +165,7 @@ export function VerifyLive({ checks, name }: { checks: LiveCheck[]; name: string
         }
       }),
     );
-    log({ text: `> read ${read} addresses`, tone: "dim" });
+    log({ text: `> read ${f.count(read, "address", "addresses")}`, tone: "dim" });
     return { sum: sats / 1e8, at: `BITCOIN BLOCK ${f.num(tip)}`, lstRead: 0, daily: [] };
   }
 
@@ -175,7 +175,7 @@ export function VerifyLive({ checks, name }: { checks: LiveCheck[]; name: string
       if (run.current === id) setProg({ label: `${c.unit} addresses`, read: done, of: c.addresses.length, sum: null, unit: c.unit });
     });
     if (run.current !== id) throw new Error("stopped");
-    log({ text: `> read ${c.addresses.length} addresses`, tone: "dim" });
+    log({ text: `> read ${f.count(c.addresses.length, "address", "addresses")}`, tone: "dim" });
     return { sum, at: `${chainName(c).toUpperCase()}, LATEST BLOCK`, lstRead: 0, daily: [] };
   }
 

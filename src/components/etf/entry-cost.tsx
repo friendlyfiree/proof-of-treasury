@@ -233,7 +233,7 @@ export function EntryCost(p: EntryCostProps) {
         <Kpi label="Change" tone={tone(live - p.avg)} value={f.pct(live / p.avg - 1, { signed: true, decimals: 0 })} note="from the average entry" />
         <Kpi label="Paper result" tone={tone(paper)} value={signedUsd(paper)} note={`on ${f.sol(p.dated)} SOL with an arrival date, unrealized`} />
         <Kpi label="Under water" value={underText} note="of that SOL arrived above today's price" />
-        <Kpi label="With companies" tone={tone(combinedPaper)} value={signedUsd(combinedPaper)} note={`${p.companies.length} companies at Coingecko average cost added; entry ${f.usd(p.combined.avg_entry, "detailed")}`} />
+        <Kpi label="With companies" tone={tone(combinedPaper)} value={signedUsd(combinedPaper)} note={`${f.count(p.companies.length, "company", "companies")} at Coingecko average cost added; entry ${f.usd(p.combined.avg_entry, "detailed")}`} />
       </div>
       <div className="grid lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
         <div className="min-w-0 border-b border-border px-3 pt-3 pb-2 lg:border-r lg:border-b-0">
