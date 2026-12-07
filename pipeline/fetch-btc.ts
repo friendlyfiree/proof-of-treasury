@@ -1,7 +1,7 @@
 // Bitcoin held by the ETFs and treasury companies in data/registry/btc/, read from the chain
 // through the public Esplora API (mempool.space, blockstream.info as fallback), next to what each one discloses. Writes data/onchain/btc.json
 // and appends one point per day to data/onchain/btc-history.json.
-// Disclosed: CoinGecko /public_treasury holdings (from data/coingecko/mnav.json) for companies,
+// Disclosed: Coingecko /public_treasury holdings (from data/coingecko/mnav.json) for companies,
 // issuer figures copied by hand into data/etf/crosschain-manual.json ("<entity_id>:bitcoin") for ETFs.
 import { existsSync, readdirSync } from "node:fs";
 import { isoDay, readJson, writeJson } from "./lib/io.ts";
@@ -61,7 +61,7 @@ const manual = {
 };
 
 function disclosed(e: RegistryEntity): Disclosed | null {
-  // a company whose own newer figure is recorded by hand (disclosure.source "issuer") is compared with that, not CoinGecko's
+  // a company whose own newer figure is recorded by hand (disclosure.source "issuer") is compared with that, not Coingecko's
   const own = e.disclosure?.source === "issuer" ? manual[`${e.entity_id}:bitcoin`] : undefined;
   if (own) return { btc: own.amount, as_of: own.as_of, source: "issuer", source_url: own.source_url, ...(own.via ? { via: own.via } : {}) };
   if (e.coingecko_entity_id) {

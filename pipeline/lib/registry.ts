@@ -36,9 +36,9 @@ export type RegistryEntity = {
   ticker: string | null;
   /** Chain of the wallets, Solana when missing. */
   chain?: "solana" | "bitcoin" | "evm";
-  /** EVM only: CoinGecko ids of the coins to read for these addresses (see pipeline/fetch-evm.ts). */
+  /** EVM only: Coingecko ids of the coins to read for these addresses (see pipeline/fetch-evm.ts). */
   coins?: string[];
-  /** Id in CoinGecko /entities/list, null for ETFs (CoinGecko does not list them). */
+  /** Id in Coingecko /entities/list, null for ETFs (Coingecko does not list them). */
   coingecko_entity_id: string | null;
   /** Where the disclosed holdings come from. */
   disclosure: { source: "coingecko" | "issuer"; url: string | null };

@@ -17,7 +17,7 @@ export class CoinGeckoError extends Error {
   readonly status: number;
   readonly path: string;
   constructor(status: number, path: string, detail: string) {
-    super(`CoinGecko ${status} on ${path}: ${detail}`);
+    super(`Coingecko ${status} on ${path}: ${detail}`);
     this.status = status;
     this.path = path;
   }
@@ -31,7 +31,7 @@ const cfg = PLANS[plan];
 let lastCall = 0;
 
 export const coingeckoPlan = plan;
-export const ATTRIBUTION = "Data by CoinGecko API";
+export const ATTRIBUTION = "Powered by Coingecko API";
 
 export function endpoint(path: string, params: Params = {}): string {
   const qs = Object.entries(params)
@@ -43,7 +43,7 @@ export function endpoint(path: string, params: Params = {}): string {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** GET a CoinGecko endpoint. Cached on disk for ttlMs, retried on 429, 5xx and no answer. */
+/** GET a Coingecko endpoint. Cached on disk for ttlMs, retried on 429, 5xx and no answer. */
 export async function cg<T>(path: string, params: Params = {}, ttlMs = DEFAULT_TTL_MS): Promise<{ body: T; fetched_at: string }> {
   const ep = endpoint(path, params);
   const cacheFile = `${CACHE_DIR}/${createHash("sha1").update(`${plan}:${ep}`).digest("hex")}.json`;
