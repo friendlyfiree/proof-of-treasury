@@ -79,7 +79,7 @@ export default async function ReceiptPage({ params }: Props) {
               <p className="text-[12px] tracking-[0.16em] text-muted-foreground">WHY THESE ADDRESSES</p>
               <p className="mt-2 font-sans text-[14px] leading-relaxed">{why.summary}</p>
               <Link href={`/entity/${r.id}#why`} className="mt-2 inline-block text-[13px] text-link underline-offset-2 hover:underline">
-                The {why.points.length} checks behind it, with transactions and filings &rarr;
+                {why.points.length === 1 ? "The check" : `The ${why.points.length} checks`} behind it, with transactions and filings &rarr;
               </Link>
             </div>
           ) : null}

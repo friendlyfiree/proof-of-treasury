@@ -259,7 +259,7 @@ export default async function EntityPage({ params }: Props) {
             <Panel code="BUYS" title="Every SOL purchase" meta={f.count(c.transactions.length, "filing")} credit="cg" source={["cg-transactions", "cg-market-chart"]} i={1}>
               <PurchaseHistory id={r.id} coin="solana" livePrice={price?.usd ?? null} heading={false} />
               <details className="border-t border-border">
-                <summary className="cursor-pointer px-3 py-2 text-[12px] tracking-wider text-muted-foreground hover:text-foreground">ALL {c.transactions.length} FILINGS</summary>
+                <summary className="cursor-pointer px-3 py-2 text-[12px] tracking-wider text-muted-foreground hover:text-foreground">{c.transactions.length === 1 ? "THE FILING" : `ALL ${c.transactions.length} FILINGS`}</summary>
                 <div className="max-h-[360px] overflow-auto">
                   <table className="w-full text-[12px]">
                     <thead className="sticky top-0 bg-panel-head">
@@ -397,7 +397,7 @@ export default async function EntityPage({ params }: Props) {
             <Panel code="CHAIN" title="On Solana" source={chainSrc} meta={`slot ${oc.slot.toLocaleString("en-US")}`} credit={cgRead || oc.lst_holdings?.some((t) => (t.sol ?? 0) > 0 && !STAKE_POOLS[t.mint]) ? "gt" : undefined} i={2}>
               {[
                 { l: "Stake accounts", v: oc.stake_sol, note: f.count(oc.stake_account_count, "account") },
-                { l: "Wallets", v: oc.wallet_sol, note: `${oc.wallets.filter((w) => w.kind === "wallet").length} wallets` },
+                { l: "Wallets", v: oc.wallet_sol, note: f.count(oc.wallets.filter((w) => w.kind === "wallet").length, "wallet") },
                 {
                   l: "Liquid staking tokens",
                   v: oc.lst_sol,

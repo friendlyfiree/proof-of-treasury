@@ -227,7 +227,7 @@ export function VerifyLive({ checks, name }: { checks: LiveCheck[]; name: string
           <span className={`size-1.5 ${state === "running" ? "live-dot bg-positive" : "bg-border-strong"}`} aria-hidden="true" />
           Verify live on {chains}
         </span>
-        <span>{f.num(total)} addresses</span>
+        <span>{f.count(total, "address", "addresses")}</span>
       </div>
       {state === "idle" ? (
         <div className="flex flex-wrap items-center gap-4 px-3 py-3">
