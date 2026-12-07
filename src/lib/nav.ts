@@ -15,3 +15,21 @@ export const COMMANDS = [
   { cmd: "GOV", name: "Government wallets checked on Bitcoin and Ethereum", href: "/treasuries#chains-governments" },
   { cmd: "METHOD", name: "Methodology and sources", href: "/methodology" },
 ] as const;
+
+/**
+ * Panel codes that open a page. Typed where its panel is, a code scrolls there and rings the panel; anywhere else it opens
+ * this page at the panel. Codes only holder pages have, such as RISK or ADDR, work on those pages.
+ */
+export const PANELS = [
+  { cmd: "FILE", name: "Latest filings", href: "/#file" },
+  { cmd: "MON", name: "SOL ETF monitor", href: "/etfs#mon" },
+  { cmd: "COST", name: "What the ETFs paid for their SOL", href: "/etfs#cost" },
+  { cmd: "CUST", name: "Custody concentration", href: "/etfs#cust" },
+  { cmd: "LAB", name: "mNAV Lab: treasury companies if crypto moves", href: "/treasuries#lab" },
+  { cmd: "BLK", name: "Blocks made by the funds' validators", href: "/staking#blk" },
+  { cmd: "VAL", name: "Where the funds stake", href: "/staking#val" },
+  { cmd: "RWD", name: "Staking income, last epoch", href: "/staking#rwd" },
+  { cmd: "CTRL", name: "Staking and control per fund", href: "/staking#ctrl" },
+  { cmd: "NET", name: "Net flows by fund", href: "/flows#net" },
+  { cmd: "TAPE", name: "Latest fund transactions", href: "/flows#tape" },
+] as const;

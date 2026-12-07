@@ -3,6 +3,8 @@ import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import Link from "next/link";
 import { CommandLine, type Entry } from "@/components/terminal/command-line";
 import { FnNav } from "@/components/terminal/fn-nav";
+import { KeyShortcuts } from "@/components/terminal/key-shortcuts";
+import { KeysChip } from "@/components/terminal/keys-chip";
 import { TargetRing } from "@/components/terminal/target-ring";
 import { TickerTape } from "@/components/terminal/ticker-tape";
 import { holderCase } from "@/lib/cases";
@@ -11,7 +13,7 @@ import { LiveSlot } from "@/components/terminal/live-slot";
 import { StaleNotice } from "@/components/terminal/stale-notice";
 import { chainRows, rows, secondReading, sources, terminalStats } from "@/lib/data";
 import * as f from "@/lib/format";
-import { COMMANDS } from "@/lib/nav";
+import { COMMANDS, PANELS } from "@/lib/nav";
 import { receiptIds } from "@/lib/receipt";
 import "./globals.css";
 import { PricePoller } from "@/components/terminal/live-total";
@@ -42,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const entries: Entry[] = [
     { key: "VERIFY", label: "VERIFY", name: "VERIFY <TICKER>: show the proof and re-check it live", href: "", fill: "VERIFY ", tag: "CMD" as const },
     { key: "WHY", label: "WHY", name: "WHY <TICKER>: why these addresses are its own", href: "", fill: "WHY ", tag: "CMD" as const },
-    ...COMMANDS.map((s) => ({ key: s.cmd, label: s.cmd, name: s.name, href: s.href, tag: "CMD" as const })),
+    ...[...COMMANDS, ...PANELS].map((s) => ({ key: s.cmd, label: s.cmd, name: s.name, href: s.href, tag: "CMD" as const })),
     ...all.map((r) => ({
       key: r.id,
       label: r.ticker ?? r.name.slice(0, 6).toUpperCase(),
@@ -73,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PricePoller />
           <LogoLoader />
           <TargetRing />
+          <KeyShortcuts />
           <div className="z-40 bg-background lg:sticky lg:top-0">
             <TickerTape />
             <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-3 py-2 sm:px-4">
@@ -118,6 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="https://github.com/friendlyfiree/proof-of-treasury" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
                 SOURCE ON GITHUB
               </a>
+              <KeysChip />
             </div>
           </footer>
       </body>

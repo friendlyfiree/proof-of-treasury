@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 
-/** A terminal window: short code tag, title, optional source line on the right. */
+/**
+ * A terminal window: short code tag, title, optional source line on the right. Its code is also a command: the panel's id
+ * is the code in lower case unless given, and data-code lets the command line find it on the page.
+ */
 export function Panel({
   code,
   title,
@@ -21,7 +24,7 @@ export function Panel({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-label={title} className={`rise flex min-w-0 flex-col border border-border bg-card scroll-mt-32 ${className}`} style={{ ["--i" as string]: i }}>
+    <section id={id ?? code.toLowerCase()} data-code={code} aria-label={title} className={`rise flex min-w-0 flex-col border border-border bg-card scroll-mt-32 ${className}`} style={{ ["--i" as string]: i }}>
       {/* a meta that does not fit next to the title moves under it, right-aligned, instead of cutting both */}
       <header className="flex min-h-8 shrink-0 flex-wrap items-center justify-between gap-x-3 border-b border-border bg-panel-head pr-3">
         <div className="flex min-w-0 items-center gap-2.5">

@@ -1,7 +1,9 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { keysOn, ringPanel, typingIn } from "@/lib/keys";
 
 export type Entry = { key: string; label: string; name: string; href: string; tag: "ETF" | "TRSY" | "GOV" | "CMD"; receipt?: boolean; why?: boolean; fill?: string };
 
@@ -37,35 +39,64 @@ function score(e: Entry, q: string): number {
   return 0;
 }
 
-/** Ticker and command input: type GSOL and press Enter (or GO) to jump. "/" or Ctrl+K focuses it. */
+/**
+ * Ticker and command input: type GSOL and press Enter (or GO) to jump. "/" or Ctrl+K focuses it, and a letter typed
+ * anywhere else starts a command with that letter, so "v a l Enter" works from any page. A panel code on the current page
+ * scrolls to that panel.
+ */
 export function CommandLine({ entries }: { entries: Entry[] }) {
   const router = useRouter();
+  const path = usePathname();
   const input = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [sel, setSel] = useState(0);
+  // panel codes on this page that no command names, such as RISK or ADDR on a holder page
+  const [here, setHere] = useState<Entry[]>([]);
+  useEffect(() => {
+    if (!open) return;
+    const known = new Set(entries.map((e) => e.key));
+    const found = new Map<string, Entry>();
+    for (const el of document.querySelectorAll<HTMLElement>("section[data-code]")) {
+      const code = el.dataset.code ?? "";
+      if (code && !known.has(code) && !found.has(code)) found.set(code, { key: code, label: code, name: `${el.getAttribute("aria-label") ?? code}, on this page`, href: `${path}#${el.id}`, tag: "CMD" });
+    }
+    setHere([...found.values()]);
+  }, [open, entries, path]);
+  const all = useMemo(() => [...entries, ...here], [entries, here]);
 
   // "ASOL <GO>" and "ASOL GO" both end the command, but the GO at the end of a name such as BITGO stays
   const query = q.toUpperCase().replace(/(?:\s*<\s*GO\s*>?|\s+GO)\s*$/, "").trim();
   const results = useMemo(() => {
-    if (!query) return entries.filter((e) => e.tag === "CMD").slice(0, 8);
-    const verb = verbResults(entries, query);
+    if (!query) return all.filter((e) => e.tag === "CMD").slice(0, 8);
+    const verb = verbResults(all, query);
     if (verb) return verb;
-    return entries
+    return all
       .map((e) => ({ e, s: score(e, query) }))
       .filter((x) => x.s > 0)
       .sort((a, b) => b.s - a.s)
       .slice(0, 8)
       .map((x) => x.e);
-  }, [entries, query]);
+  }, [all, query]);
 
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
-      const typing = ev.target instanceof HTMLElement && (ev.target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(ev.target.tagName));
-      if ((ev.key === "/" && !typing) || (ev.key.toLowerCase() === "k" && (ev.ctrlKey || ev.metaKey))) {
+      if (ev.defaultPrevented) return;
+      // single keys: not in a field, not with a modifier, and only while the KEYS chip is on
+      const single = !typingIn(ev.target) && !ev.ctrlKey && !ev.metaKey && !ev.altKey && keysOn();
+      if ((single && ev.key === "/") || (ev.key.toLowerCase() === "k" && (ev.ctrlKey || ev.metaKey) && !ev.altKey && !ev.shiftKey)) {
         ev.preventDefault();
         input.current?.focus();
         setOpen(true);
+      } else if (single && !ev.repeat && /^[a-z]$/i.test(ev.key)) {
+        ev.preventDefault();
+        flushSync(() => {
+          setQ(ev.key);
+          setSel(0);
+          setOpen(true);
+        });
+        input.current?.focus();
+        input.current?.setSelectionRange(1, 1);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -83,7 +114,10 @@ export function CommandLine({ entries }: { entries: Entry[] }) {
     setQ("");
     setOpen(false);
     input.current?.blur();
-    router.push(e.href);
+    // a code whose panel is on this page scrolls there; anywhere else its page opens at the panel
+    const panel = e.tag === "CMD" ? document.querySelector<HTMLElement>(`section[data-code="${e.key}"]`) : null;
+    if (panel) ringPanel(panel);
+    else router.push(e.href);
   };
 
   return (
