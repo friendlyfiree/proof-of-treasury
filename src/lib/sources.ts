@@ -32,6 +32,7 @@ export const SOURCES = {
   "cg-coins-markets": { kind: "coingecko", path: "/coins/markets", docs: CG("coins-markets"), note: "SOL circulating supply, twice a day" },
   "cg-wallet-transfers": { kind: "coingecko", path: "/onchain/networks/{network}/wallets/{address}/transfers", docs: CG("wallet-token-transfers"), note: "30-day transfers of every attributed Solana wallet, twice a day" },
   "cg-top-holders": { kind: "coingecko", path: "/onchain/networks/{network}/tokens/{address}/top_holders", docs: CG("top-token-holders-token-address"), note: "top 20 holders of each company's own liquid staking token, twice a day" },
+  "cg-news": { kind: "coingecko", path: "/news", docs: CG("news"), note: "headlines that name a holder, twice a day" },
   "cg-rwa": { kind: "coingecko", path: "/rwas/{id}", docs: CG("rwas-id"), note: "logo, tokens on chains and the on-chain price of tokenized shares, twice a day" },
   "cg-simple-price": { kind: "coingecko", path: "/simple/price", docs: CG("simple-price"), note: "live prices through the site's server, cached 60 s" },
   "cg-tokens-multi": { kind: "coingecko", path: "/onchain/networks/{network}/tokens/multi/{addresses}", docs: CG("tokens-data-contract-addresses"), note: "liquid staking token prices in SOL, cached 10 min" },

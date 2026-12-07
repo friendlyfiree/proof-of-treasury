@@ -52,6 +52,8 @@ const STEPS: Step[] = [
   },
   { name: "fetch:mnav", file: "fetch-mnav.ts", minutes: 10, out: "data/coingecko/mnav.json" },
   { name: "fetch:supply", file: "fetch-supply.ts", minutes: 2, out: "data/coingecko/supply.json" },
+  { name: "fetch:news", file: "fetch-news.ts", minutes: 5, out: "data/coingecko/news.json" },
+  { name: "check:news", file: "check-news.ts", minutes: 1 },
   { name: "fetch:rwa", file: "fetch-rwa.ts", minutes: 2, out: "data/coingecko/rwa.json" },
   { name: "fetch:logos", file: "fetch-logos.ts", minutes: 5, out: "data/logos.json" },
   { name: "fetch:purchases", file: "fetch-purchases.ts", minutes: 10, out: "data/coingecko/purchases.json" },

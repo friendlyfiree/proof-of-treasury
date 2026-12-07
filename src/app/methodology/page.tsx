@@ -39,6 +39,12 @@ export default function Methodology() {
         the main one, and the on-chain price is shown only with $10,000 or more traded in 24 hours and an update in the last day. Tokens issued on
         Solana link to Solscan. Liquid staking token logos come from GeckoTerminal token data.
       </p>
+      <p id="news" className={P}>
+        In the news: headlines from Coingecko&apos;s news for Solana and Bitcoin, read twice a day and kept for 30 days, title, link, source and
+        time only. A headline shows on a holder&apos;s page when it names the holder by a hand-written alias: its full name, its ticker in
+        capitals, a weaker name only next to a word that pins it down, or a fund issuer next to Solana and a fund word. Headlines sit in their own
+        panel and never next to a figure, since a headline does not explain a number.
+      </p>
       <p id="sources" className={P}>
         ETFs and ETPs: the SOL each fund reports holding is read from the issuer every day. Some issuer websites block automated requests; their
         figures are copied by hand from the issuer page, with the date and link, and marked as recorded by hand.

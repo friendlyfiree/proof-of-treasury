@@ -10,7 +10,8 @@ import { CoverageBadge, CoverageBar, ExtLink, Sol } from "@/components/ui";
 import { DisclosureAge } from "@/components/terminal/disclosure-age";
 import { EntryCost } from "@/components/etf/entry-cost";
 import { atLeast } from "@/lib/status";
-import { type Row, insights, rows, solPrice, terminalStats, underwater, walletCredit } from "@/lib/data";
+import { type Row, etfNews, insights, rows, solPrice, terminalStats, underwater, walletCredit } from "@/lib/data";
+import { NewsPanel } from "@/components/entity/news-panel";
 import { SOL_ONCHAIN } from "@/lib/sources";
 import * as f from "@/lib/format";
 
@@ -212,6 +213,9 @@ export default function Etfs() {
       </div>
       <div className="xl:col-span-12">
         <ChainHoldings kind="etf" i={5} />
+      </div>
+      <div className="xl:col-span-12">
+        <NewsPanel news={etfNews()} about="the SOL funds" i={6} />
       </div>
     </div>
   );
