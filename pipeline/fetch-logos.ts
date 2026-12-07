@@ -4,14 +4,16 @@
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import sharp from "sharp";
 import { GOV_FLAGS, ISSUERS, flagKey, issuerKey } from "../src/lib/brands.ts";
+import { cg } from "./lib/coingecko.ts";
 import { readJson, writeJson } from "./lib/io.ts";
+import { LST_MINTS } from "./lib/lst.ts";
 
 const DIR = "public/logos";
 const OUT = "data/logos.json";
 const FORCE = process.argv.includes("--force");
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 
-type Logo = { file: string; source: "coingecko_website" | "issuer_site" | "flag" | "validator_info"; from: string };
+type Logo = { file: string; source: "coingecko_website" | "coingecko_rwa" | "geckoterminal" | "issuer_site" | "flag" | "validator_info"; from: string };
 type Out = { note: string; fetched_at: string; logos: Record<string, Logo> };
 
 async function get(url: string, accept = "*/*"): Promise<Response | null> {
@@ -163,8 +165,45 @@ async function main() {
     }),
   );
 
+  // Holders Coingecko lists as a real-world asset: the image of their RWA entry (fetch-rwa), in place of the site icon.
+  // Re-fetched when the image address changes.
+  const rwa = readJson<{ holders: Record<string, { image: string | null }> }>("data/coingecko/rwa.json")?.holders ?? {};
+  for (const [holder, h] of Object.entries(rwa)) {
+    const key = `rwa-${holder}`;
+    if (!h.image) continue;
+    if (!FORCE && prev[key]?.from === h.image && existsSync(`${DIR}/${key}.png`)) {
+      logos[key] = prev[key];
+      continue;
+    }
+    const img = await bytes(h.image);
+    if (img && (await width(img)) >= 16) await save(key, img).then(() => (logos[key] = { file: `/logos/${key}.png`, source: "coingecko_rwa", from: h.image! }), () => failed.push(key));
+    else if (prev[key]) logos[key] = prev[key];
+    else failed.push(key);
+  }
+
+  // Liquid staking tokens: the image_url of the GeckoTerminal token data the LST pricing already reads (tokens/multi).
+  const mints = Object.keys(LST_MINTS).filter((m) => want(`lst-${m}`) || keep(`lst-${m}`));
+  if (mints.length) {
+    try {
+      type Multi = { data: { attributes: { address: string; image_url: string | null } }[] };
+      for (let i = 0; i < mints.length; i += 30) {
+        const { body } = await cg<Multi>(`/onchain/networks/solana/tokens/multi/${mints.slice(i, i + 30).join(",")}`, {}, 10 * 60_000);
+        for (const t of body.data) {
+          const key = `lst-${t.attributes.address}`;
+          const url = https(t.attributes.image_url);
+          const img = url ? await bytes(url) : null;
+          if (img && (await width(img)) >= 16) await save(key, img).then(() => (logos[key] = { file: `/logos/${key}.png`, source: "geckoterminal", from: url! }), () => failed.push(key));
+          else failed.push(key);
+        }
+      }
+    } catch (err) {
+      console.log(`LST logos: ${(err as Error).message.slice(0, 120)}`);
+      for (const m of mints) if (prev[`lst-${m}`]) logos[`lst-${m}`] = prev[`lst-${m}`];
+    }
+  }
+
   writeJson(OUT, {
-    note: "Company logos come from the website listed on each company's Coingecko profile (Powered by Coingecko API); fund logos from the issuer's site; flags from flagcdn.com; validator logos from the icon or website each validator publishes in its on-chain validator info.",
+    note: "Company logos come from the website listed on each company's Coingecko profile, or from its Coingecko real-world asset entry where it has one (Powered by Coingecko API); liquid staking token logos from GeckoTerminal token data; fund logos from the issuer's site; flags from flagcdn.com; validator logos from the icon or website each validator publishes in its on-chain validator info.",
     fetched_at: new Date().toISOString(),
     logos: Object.fromEntries(Object.entries(logos).sort(([a], [b]) => a.localeCompare(b))),
   } satisfies Out);
