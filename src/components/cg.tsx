@@ -25,7 +25,7 @@ export function Credit({ kind, className = "" }: { kind: CreditKind | CreditKind
           <a key={k} href={CG_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-sans text-[12px] normal-case tracking-normal text-muted-foreground hover:text-foreground">
             <span>{l.text}</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={l.src} alt={l.alt} width={Math.round((LOGO_H * l.w) / l.h)} height={LOGO_H} className="my-0.5 block shrink-0" style={{ height: LOGO_H, width: "auto" }} />
+            <img src={l.src} alt={l.alt} width={Math.round((LOGO_H * l.w) / l.h)} height={LOGO_H} loading="lazy" decoding="async" className="my-0.5 block shrink-0" style={{ height: LOGO_H, width: "auto" }} />
           </a>
         );
       })}
