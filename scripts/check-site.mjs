@@ -83,7 +83,7 @@ for (const vp of WIDTHS) {
       const text = document.body.innerText;
       out.bad = [...new Set(text.match(/\b(NaN|undefined|Infinity|null)\b/g) ?? [])];
       // a count of one with a plural noun, such as "1 transfers" (innerText is upper case where CSS makes it so)
-      out.plural = [...new Set(text.match(/(?<![\d.,$+-])\b1 (wallets|addresses|transfers|holders|companies|funds|ETFs|accounts|validators|trades|filings|coins|epochs|days|hours|blocks|slots|purchases|figures|endpoints|methods)\b/gi) ?? [])];
+      out.plural = [...new Set(text.match(/(?<![\d.,$+-])\b1 (wallets|addresses|transfers|holders|companies|funds|ETFs|accounts|validators|trades|transactions|filings|coins|epochs|days|hours|blocks|slots|purchases|figures|endpoints|methods)\b/gi) ?? [])];
       out.stray = stray.filter((c) => text.includes(c)).map((c) => `U+${c.codePointAt(0).toString(16).toUpperCase()}`);
       out.overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
       const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

@@ -159,7 +159,16 @@ export default async function EntityPage({ params }: Props) {
         ]
       : [
           { l: "Staked", s: ["rpc-program-accounts"] as SourceId[], v: f.pct(r.staked_share), note: "of on-chain SOL" },
-          { l: "Net flow, 30d", s: ["rpc-signatures", "rpc-transaction"] as SourceId[], v: <span className={net30 === null || net30 === 0 ? "" : net30 > 0 ? "text-positive" : "text-negative"}>{net30 === null ? "--" : `${net30 > 0 ? "+" : net30 < 0 ? "-" : ""}${f.sol(Math.abs(net30))}`}</span>, note: t30 ? `${t30.count} transactions` : "no data" },
+          { l: "Net flow, 30d", s: ["rpc-signatures", "rpc-transaction"] as SourceId[], v: <span className={net30 === null || net30 === 0 ? "" : net30 > 0 ? "text-positive" : "text-negative"}>{net30 === null ? "--" : `${net30 > 0 ? "+" : net30 < 0 ? "-" : ""}${f.sol(Math.abs(net30))}`}</span>, note: t30 ? (
+              <>
+                {f.count(t30.count, "transaction")}
+                {t30.last ? (
+                  <>
+                    , last <Ago t={t30.last} />
+                  </>
+                ) : null}
+              </>
+            ) : "no data" },
         ]),
   ];
 

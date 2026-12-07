@@ -126,7 +126,16 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
       note: h.kind === "government" ? (cg ? `of Coingecko's ${coinLabel(cg.coin)} figure` : "no Coingecko figure") : "on-chain / disclosed, by value",
     },
     { l: "Addresses", s: ["registry"] as SourceId[], v: h.addresses.toLocaleString("en-US"), note: "attributed by our analyst" },
-    { l: "Net flow, 30d", s: flowSrc, v: <span className={net > 0 ? "text-positive" : net < 0 ? "text-negative" : ""}>{month.length ? `${net > 0 ? "+" : net < 0 ? "-" : ""}${f.usd(Math.abs(net))}` : "--"}</span>, note: `${month.length} transfers of $1,000+` },
+    { l: "Net flow, 30d", s: flowSrc, v: <span className={net > 0 ? "text-positive" : net < 0 ? "text-negative" : ""}>{month.length ? `${net > 0 ? "+" : net < 0 ? "-" : ""}${f.usd(Math.abs(net))}` : "--"}</span>, note: (
+        <>
+          {month.length ? `${f.count(month.length, "transfer")} of $1,000+` : "none of $1,000+ in 30 days"}
+          {h.transfers[0] ? (
+            <>
+              , last <Ago t={h.transfers[0].time} />
+            </>
+          ) : null}
+        </>
+      ) },
   ];
   const addresses = h.coins.flatMap((r) => r.addresses.map((a) => ({ ...a, coin: r.coin }))).sort((a, b) => (usdOf(b.coin, b.amount) ?? 0) - (usdOf(a.coin, a.amount) ?? 0));
 
@@ -256,7 +265,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
         </div>
         <div className="space-y-3 xl:col-span-5">
           <TokenizedShares t={tokenized(h.id)} i={2} />
-          <Panel code="ADDR" title="Attributed addresses" meta={`${h.addresses} addresses`} source={["registry", ...chainSrc]} i={2}>
+          <Panel code="ADDR" title="Attributed addresses" meta={f.count(h.addresses, "address", "addresses")} source={["registry", ...chainSrc]} i={2}>
             <ul className="divide-y divide-border">
               {addresses.slice(0, 40).map((a) => {
                 const w = h.wallets.get(a.address.toLowerCase());
