@@ -2,10 +2,11 @@ import type { ReactNode } from "react";
 import * as f from "@/lib/format";
 import { OLD_NOTE, STATUS, type Status, TONE_CLS, atLeast } from "@/lib/status";
 
-/** Numbers always render in tabular monospace; the title carries the raw value. */
-export function Num({ value, children, className = "" }: { value: number | null | undefined; children: ReactNode; className?: string }) {
+/** Numbers always render in tabular monospace; the title carries the exact value (a share as a percentage with two decimals). */
+export function Num({ value, exact, children, className = "" }: { value: number | null | undefined; exact?: string; children: ReactNode; className?: string }) {
+  const title = value === null || value === undefined ? undefined : (exact ?? value.toLocaleString("en-US", { maximumFractionDigits: 9 }));
   return (
-    <span className={`font-mono tabular-nums ${className}`} title={value === null || value === undefined ? undefined : String(value)}>
+    <span className={`font-mono tabular-nums ${className}`} title={title}>
       {children}
     </span>
   );
@@ -22,7 +23,7 @@ export const Usd = ({ n, mode = "compact" }: { n: number | null | undefined; mod
 export function Change({ r }: { r: number | null | undefined }) {
   const tone = r === null || r === undefined || r === 0 ? "" : r > 0 ? "text-positive" : "text-negative";
   return (
-    <Num value={r} className={tone}>
+    <Num value={r} exact={f.pct(r, { signed: true, decimals: 2 })} className={tone}>
       {f.pct(r, { signed: true })}
     </Num>
   );
@@ -76,7 +77,7 @@ export function CoverageBar({ coverage }: { coverage: number | null }) {
       <span className="h-1 w-14 overflow-hidden bg-muted" aria-hidden="true">
         <span className={`block h-full ${atLeast(coverage) ? "bg-verified" : "bg-partial"}`} style={{ width: `${width}%` }} />
       </span>
-      <Num value={coverage}>{f.pct(coverage)}</Num>
+      <Num value={coverage} exact={f.pct(coverage, { decimals: 2 })}>{f.pct(coverage)}</Num>
     </span>
   );
 }
