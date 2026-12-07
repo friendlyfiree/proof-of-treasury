@@ -243,7 +243,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
               </table>
               </div>
             ) : (
-              <p className="px-3 py-3 font-sans text-[12px] text-muted-foreground">No transfers of $1,000 or more in the last 30 days.</p>
+              <p className="px-3 py-3 font-sans text-[12px] text-muted-foreground">No transfers of $1,000 or more in the last {h.transfers_days} days.</p>
             )}
           </Panel>
         </div>

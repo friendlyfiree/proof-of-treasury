@@ -30,8 +30,13 @@ import {
 const OUT = "data/onchain/transfers.json";
 const WINDOW_DAYS = 30;
 const MAX_EVENTS = 500;
+// Holder pages also list older moves: up to OLDER_PER_HOLDER per holder from the last HISTORY_DAYS, taken
+// from the same pages of each address, so no extra requests. Solana keeps the window of flows.json.
+const HISTORY_DAYS = 180;
+const OLDER_PER_HOLDER = 20;
 const HOT = { bitcoin: 8, ethereum: 4, solana: 8 };
 const cutoff = Date.now() - WINDOW_DAYS * 86_400_000;
+const historyCutoff = Date.now() - HISTORY_DAYS * 86_400_000;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const load = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => readJson<RegistryEntity>(`${dir}/${f}`)!) : []);
@@ -135,8 +140,13 @@ for (const chain of ["ethereum", "arbitrum", "avalanche"] as const) {
   events.push(...evmTransfers(chain, txs, tokens, evmOwner, wstRate));
 }
 
-// Keep the window, drop dust, dedupe, newest first
-const all = [...new Map(events.filter((t) => t.time >= cutoff && big(t)).map((t) => [transferKey(t), t])).values()].sort((a, b) => b.time - a.time).slice(0, MAX_EVENTS);
+// Keep the window, drop dust, dedupe, newest first; then a few older moves per holder for its page
+const unique = [...new Map(events.filter((t) => t.time >= historyCutoff && big(t)).map((t) => [transferKey(t), t])).values()].sort((a, b) => b.time - a.time);
+const older = new Map<string, number>();
+const all = [
+  ...unique.filter((t) => t.time >= cutoff).slice(0, MAX_EVENTS),
+  ...unique.filter((t) => t.time < cutoff && (older.set(t.id, (older.get(t.id) ?? 0) + 1).get(t.id) ?? 0) <= OLDER_PER_HOLDER),
+];
 if (!all.length) {
   console.log("No transfers found, keeping the previous file.");
   process.exit(0);
@@ -169,6 +179,7 @@ writeJson(OUT, {
   note: `Transfers of attributed ETFs, treasury companies and governments over the last ${WINDOW_DAYS} days, worth ${MIN_USD} USD or more at the current Coingecko price, netted per entity. Solana from fetch-flows.ts, Bitcoin through Esplora, Ethereum and Arbitrum through Blockscout, Avalanche through Routescan. BNB and HYPE are not read yet.`,
   fetched_at: new Date().toISOString(),
   window_days: WINDOW_DAYS,
+  history_days: HISTORY_DAYS,
   entities,
   hot: { bitcoin: hottest(btcOwner, HOT.bitcoin), ethereum: hottest(evmOwner, HOT.ethereum), solana: solHot },
   keys: { bitcoin: group(btcOwner), ethereum: group(evmOwner), solana: solKeys },
