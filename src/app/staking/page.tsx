@@ -5,7 +5,6 @@ import { BlockTape, type TapeValidator } from "@/components/staking/block-tape";
 import { BlocksCell } from "@/components/staking/blocks-cell";
 import { Panel } from "@/components/terminal/panel";
 import { ExtLink, solscan } from "@/components/ui";
-import { CgCredit } from "@/components/cg";
 import { insights, onchainEntity, rewards, solPrice, validators as validatorFile } from "@/lib/data";
 import * as f from "@/lib/format";
 import { flagLogo } from "@/lib/logos";
@@ -229,7 +228,7 @@ export default function Validators() {
       </Panel>
 
       {rwd ? (
-        <Panel id="rwd" code="RWD" title="Staking income, last epoch" meta={`Epoch ${rwd.epoch}, from ${f.day(rwd.start)}, ${Math.round(rwd.seconds / 3600)} h long`} i={2}>
+        <Panel id="rwd" code="RWD" title="Staking income, last epoch" meta={`Epoch ${rwd.epoch}, from ${f.day(rwd.start)}, ${Math.round(rwd.seconds / 3600)} h long`} credit="cg" i={2}>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-[12px]">
               <thead>
@@ -281,8 +280,7 @@ export default function Validators() {
           <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
             Inflation rewards Solana paid to each holder&apos;s stake accounts for the epoch, read with getInflationReward; MEV tips are not included. The
             rate a year is simple: the reward on the stake it was paid on, scaled to a year by the epoch&apos;s own length. Comm. is the share of rewards its validators keep, as read now and weighted by its active
-            stake; with how many votes those validators land, it sets the rate. USD at the CoinGecko price,{" "}
-            <CgCredit />.
+            stake; with how many votes those validators land, it sets the rate. USD at the Coingecko price.
           </p>
         </Panel>
       ) : null}

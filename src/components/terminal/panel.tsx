@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
+import { Credit, type CreditKind } from "@/components/cg";
 
 /**
  * A terminal window: short code tag, title, optional source line on the right. Its code is also a command: the panel's id
- * is the code in lower case unless given, and data-code lets the command line find it on the page.
+ * is the code in lower case unless given, and data-code lets the command line find it on the page. A credit sits on the
+ * panel's bottom edge, under the data it credits.
  */
 export function Panel({
   code,
@@ -12,6 +14,7 @@ export function Panel({
   i = 0,
   className = "",
   bodyClassName = "",
+  credit,
   children,
 }: {
   code: string;
@@ -21,6 +24,7 @@ export function Panel({
   i?: number;
   className?: string;
   bodyClassName?: string;
+  credit?: CreditKind | CreditKind[];
   children: ReactNode;
 }) {
   return (
@@ -34,6 +38,11 @@ export function Panel({
         {meta ? <div className="ml-auto max-w-full truncate py-1 pl-3 text-[12px] uppercase tracking-wider text-muted-foreground sm:py-0">{meta}</div> : null}
       </header>
       <div className={`min-w-0 flex-1 ${bodyClassName}`}>{children}</div>
+      {credit ? (
+        <footer className="flex shrink-0 justify-end border-t border-border px-3 py-2">
+          <Credit kind={credit} className="justify-end" />
+        </footer>
+      ) : null}
     </section>
   );
 }

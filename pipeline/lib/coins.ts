@@ -1,4 +1,4 @@
-// Every coin CoinGecko lists public treasury companies for (checked 3 Dec 2026). Keep in step with TICKER in src/lib/mnav.ts.
+// Every coin Coingecko lists public treasury companies for (checked 3 Dec 2026). Keep in step with TICKER in src/lib/mnav.ts.
 export const TREASURY_COINS = [
   "bitcoin",
   "ethereum",

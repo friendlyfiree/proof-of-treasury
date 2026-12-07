@@ -32,7 +32,7 @@ export type ReceiptSection = {
   /** what the browser re-reads for VERIFY LIVE: every address of the section, plus each liquid staking token account */
   check: { chain: "solana" | "bitcoin" | "evm"; addresses: string[]; lst: LiveLst[] } | null;
 };
-/** One LST token account. Pool tokens get their rate re-read live; any other LST keeps the daily CoinGecko rate, shown as such. */
+/** One LST token account. Pool tokens get their rate re-read live; any other LST keeps the daily Coingecko rate, shown as such. */
 export type LiveLst = { account: string; owner: string; mint: string; symbol: string; amount: number; rate: number; pool: string | null; rate_at: string };
 export type Verdict = Status | "custody";
 export type Receipt = {
@@ -127,7 +127,7 @@ function chainSections(id: string): ReceiptSection[] {
       chain: CHAIN[c.coin] ?? c.coin,
       where: WHERE[c.coin] ?? "",
       disclosed: c.disclosed
-        ? { amount: c.disclosed.amount, as_of: c.disclosed.as_of, label: c.disclosed.source === "coingecko" ? "CoinGecko public treasury data" : c.disclosed.via ? `Issuer figure via ${c.disclosed.via}` : h.kind === "etf" ? "Issuer figure" : "Company's own figure", url: c.disclosed.source_url }
+        ? { amount: c.disclosed.amount, as_of: c.disclosed.as_of, label: c.disclosed.source === "coingecko" ? "Coingecko public treasury data" : c.disclosed.via ? `Issuer figure via ${c.disclosed.via}` : h.kind === "etf" ? "Issuer figure" : "Company's own figure", url: c.disclosed.source_url }
         : null,
       groups: [{ label: "Attributed addresses", count: c.addresses.length, amount: c.onchain }],
       top: addrs.slice(0, TOP).map((a) => ({ ...a, note: "address", href: link(a.address) })),

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { CgCredit } from "@/components/cg";
+import { Credit } from "@/components/cg";
 import { Logo } from "@/components/logo";
 import { ProofPulse } from "@/components/overview/proof-pulse";
 import * as f from "@/lib/format";
@@ -122,8 +122,9 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
           Moved coins in the last 24 h
         </span>
         <span className="w-full font-sans text-[12px] tracking-normal text-dim normal-case">
-          Each tile is a holder, sized by the value found at the addresses we attributed to it, {solana ? "in SOL on Solana" : "on every chain we read"}, and filled up to the share of its disclosed holdings found there. Prices: <CgCredit />.
+          Each tile is a holder, sized by the value found at the addresses we attributed to it, {solana ? "in SOL on Solana" : "on every chain we read"}, and filled up to the share of its disclosed holdings found there.
         </span>
+        <Credit kind="cg" />
       </figcaption>
       {pulse ? <ProofPulse recent={recent} /> : null}
     </figure>

@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CgApi, CgCredit } from "@/components/cg";
 import { HoldingChart } from "@/components/holding-chart";
 import { PurchaseHistory } from "@/components/mnav/purchase-history";
 import { Panel } from "@/components/terminal/panel";
 import { Ago } from "@/components/terminal/ago";
 import { DisclosureAge } from "@/components/terminal/disclosure-age";
 import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, solscan } from "@/components/ui";
-import { ChainHolderPage, CoinTable } from "@/components/entity/chain-holder";
+import { ChainHolderPage, CoinTable, coinCredit } from "@/components/entity/chain-holder";
 import { WhyPanel } from "@/components/entity/why-panel";
 import { ReadTwice } from "@/components/entity/read-twice";
 import { feedFor } from "@/lib/verify";
@@ -190,11 +189,11 @@ export default async function EntityPage({ params }: Props) {
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div className="space-y-3 xl:col-span-8">
           {other ? (
-            <Panel code="XCH" title="On other chains" meta={`${f.usd(other.usd)} at ${other.addresses} more addresses`} i={0}>
+            <Panel code="XCH" title="On other chains" meta={`${f.usd(other.usd)} at ${other.addresses} more addresses`} credit={coinCredit(other)} i={0}>
               <CoinTable h={other} />
             </Panel>
           ) : null}
-          <Panel code="HOLD" title="Disclosed vs on-chain" meta={c ? <CgCredit /> : "Issuer figure and attributed wallets, daily"} i={0}>
+          <Panel code="HOLD" title="Disclosed vs on-chain" meta={c ? "Reported holdings and attributed wallets, daily" : "Issuer figure and attributed wallets, daily"} credit={c ? "cg" : undefined} i={0}>
             {c ? (
               <HoldingChart points={c.holding_chart.holdings} onchain={chainSeries} label="Disclosed: company filings. On-chain: attributed wallets, daily." />
             ) : rebuilt.length > 2 ? (
@@ -213,7 +212,7 @@ export default async function EntityPage({ params }: Props) {
           {why ? <WhyPanel id={r.id} c={why} status={r.status} coverage={r.coverage} asOf={r.disclosed?.as_of ?? null} test={dailyTest(fl)} verify={!!oc} i={1} /> : null}
 
           {r.kind === "company" && c ? (
-            <Panel code="BUYS" title="Every SOL purchase" meta={`${c.transactions.length} filings`} i={1}>
+            <Panel code="BUYS" title="Every SOL purchase" meta={`${c.transactions.length} filings`} credit="cg" i={1}>
               <PurchaseHistory id={r.id} coin="solana" livePrice={price?.usd ?? null} heading={false} />
               <details className="border-t border-border">
                 <summary className="cursor-pointer px-3 py-2 text-[12px] tracking-wider text-muted-foreground hover:text-foreground">ALL {c.transactions.length} FILINGS</summary>
@@ -238,7 +237,7 @@ export default async function EntityPage({ params }: Props) {
                           <td className={tdNum}>{f.sol(t.holding_balance)}</td>
                           <td className={tdNum}>
                             {f.usd(t.value_usd)}
-                            {t.value_usd_source === "computed_sol_daily_price" ? "*" : t.value_usd_source === "computed_sol_daily_price_cg_off" ? <span title={`CoinGecko lists ${f.usd(t.coingecko_value_usd ?? null)}, over 2x off that day's SOL price, so it is valued at the day's price.`}>†</span> : ""}
+                            {t.value_usd_source === "computed_sol_daily_price" ? "*" : t.value_usd_source === "computed_sol_daily_price_cg_off" ? <span title={`Coingecko lists ${f.usd(t.coingecko_value_usd ?? null)}, over 2x off that day's SOL price, so it is valued at the day's price.`}>†</span> : ""}
                           </td>
                           <td className={td}>{t.source_url ? <ExtLink href={t.source_url}>filing</ExtLink> : "--"}</td>
                         </tr>
@@ -323,7 +322,7 @@ export default async function EntityPage({ params }: Props) {
 
         <div className="space-y-3 xl:col-span-4">
           {sim ? (
-            <Panel code="RISK" title="Risk score" meta={<Link href={`/treasuries?sel=${r.id}`} className="hover:text-foreground">Stress test &rarr;</Link>} i={1}>
+            <Panel code="RISK" title="Risk score" meta={<Link href={`/treasuries?sel=${r.id}`} className="hover:text-foreground">Stress test &rarr;</Link>} credit="cg" i={1}>
               <div className="flex items-baseline gap-3 px-4 pt-3">
                 <span className={`text-[34px] leading-none tabular-nums ${sim.risk === null ? "text-dim" : sim.risk >= 67 ? "text-negative" : sim.risk >= 34 ? "text-accent" : "text-positive"}`}>{sim.risk ?? "--"}</span>
                 <span className="text-muted-foreground">{riskLevel(sim.risk) ?? ""}</span>
@@ -341,7 +340,7 @@ export default async function EntityPage({ params }: Props) {
           ) : null}
 
           {oc ? (
-            <Panel code="CHAIN" title="On Solana" meta={`slot ${oc.slot.toLocaleString("en-US")}`} i={2}>
+            <Panel code="CHAIN" title="On Solana" meta={`slot ${oc.slot.toLocaleString("en-US")}`} credit={oc.lst_holdings?.some((t) => (t.sol ?? 0) > 0 && !STAKE_POOLS[t.mint]) ? "gt" : undefined} i={2}>
               {[
                 { l: "Stake accounts", v: oc.stake_sol, note: `${oc.stake_account_count} accounts` },
                 { l: "Wallets", v: oc.wallet_sol, note: `${oc.wallets.filter((w) => w.kind === "wallet").length} wallets` },
@@ -368,7 +367,7 @@ export default async function EntityPage({ params }: Props) {
                   <p className="mt-1 text-dim">
                     {oc.lst_holdings.some((t) => (t.sol ?? 0) > 0 && !STAKE_POOLS[t.mint]) ? (
                       <>
-                        Token prices in SOL: <CgApi />
+                        Valued at on-chain token prices in SOL
                         {oc.lst_holdings.some((t) => (t.sol ?? 0) > 0 && STAKE_POOLS[t.mint]) ? ", or SOL per token in the stake pool where the market is too thin." : "."}
                       </>
                     ) : (

@@ -1,5 +1,5 @@
 // Fetches SOL treasury companies, their purchase history and holding charts,
-// and daily SOL prices from CoinGecko into data/coingecko/.
+// and daily SOL prices from Coingecko into data/coingecko/.
 // If an endpoint fails (for example a Pro-only endpoint on a Demo key), the
 // previously stored file is kept, so the site never loses data.
 import { ATTRIBUTION, CoinGeckoError, cg, coingeckoPlan, endpoint } from "./lib/coingecko.ts";
@@ -94,7 +94,7 @@ async function entity(ref: EntityRef, prices: Map<string, number>): Promise<bool
       .sort((a, b) => a.date - b.date)
       .map((tx) => {
         const day = isoDay(tx.date);
-        // CoinGecko often reports 0 USD, or a value far from the market: use that day's SOL price then.
+        // Coingecko often reports 0 USD, or a value far from the market: use that day's SOL price then.
         const v = valueTx(Math.abs(tx.holding_net_change), tx.transaction_value_usd, prices.get(day) ?? null);
         const source = v.source === "cg" ? "coingecko_transaction_history" : v.source === "fixed" ? "computed_sol_daily_price_cg_off" : v.source ? "computed_sol_daily_price" : null;
         return { ...tx, day, value_usd: v.value, value_usd_source: source, ...(v.cg_value !== null ? { coingecko_value_usd: v.cg_value } : {}) };
@@ -125,7 +125,7 @@ async function entity(ref: EntityRef, prices: Map<string, number>): Promise<bool
 }
 
 async function main(): Promise<void> {
-  console.log(`CoinGecko plan: ${coingeckoPlan}`);
+  console.log(`Coingecko plan: ${coingeckoPlan}`);
   const prices = await solPrices();
 
   const list = await cg<TreasuryList>(`/companies/public_treasury/${COIN}`);

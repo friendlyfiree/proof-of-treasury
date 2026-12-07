@@ -55,7 +55,7 @@ await record("verify-live", async () => {
   await sleep(3000);
 });
 
-// 2. The home page: the total counts up and re-prices at live CoinGecko prices, the proof map fills,
+// 2. The home page: the total counts up and re-prices at live Coingecko prices, the proof map fills,
 // then Replay plays the latest real moves again, oldest first, flashing each holder on the map
 await page.goto("about:blank");
 await record(

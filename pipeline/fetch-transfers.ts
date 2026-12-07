@@ -166,7 +166,7 @@ const group = (owner: Map<string, string>) => {
 };
 
 writeJson(OUT, {
-  note: `Transfers of attributed ETFs, treasury companies and governments over the last ${WINDOW_DAYS} days, worth ${MIN_USD} USD or more at the current CoinGecko price, netted per entity. Solana from fetch-flows.ts, Bitcoin through Esplora, Ethereum and Arbitrum through Blockscout, Avalanche through Routescan. BNB and HYPE are not read yet.`,
+  note: `Transfers of attributed ETFs, treasury companies and governments over the last ${WINDOW_DAYS} days, worth ${MIN_USD} USD or more at the current Coingecko price, netted per entity. Solana from fetch-flows.ts, Bitcoin through Esplora, Ethereum and Arbitrum through Blockscout, Avalanche through Routescan. BNB and HYPE are not read yet.`,
   fetched_at: new Date().toISOString(),
   window_days: WINDOW_DAYS,
   entities,

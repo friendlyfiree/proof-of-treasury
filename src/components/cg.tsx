@@ -1,19 +1,40 @@
 import type { ReactNode } from "react";
 
-// CoinGecko attribution, as its attribution guide asks: next to the data, linked to the API page,
-// with the official logo from the CoinGecko Brand Kit (unmodified) where it fits.
+// Coingecko attribution as its attribution guide asks: one credit next to each data set, linked to the API page,
+// with the official logos from the Coingecko Brand Kit (unmodified, the versions made for dark backgrounds).
 export const CG_URL = "https://www.coingecko.com/en/api?utm_source=proof-of-treasury&utm_medium=referral";
 
-export function CgCredit({ className = "", upper = false }: { className?: string; upper?: boolean }) {
+/** cg: Coingecko API data (public treasury, coins, prices, RWA, news). gt: on-chain data from its /onchain endpoints. */
+export type CreditKind = "cg" | "gt";
+
+// Both logos at one height; 22 px puts the Coingecko API lockup at 121 px wide, above the guide's 120 px minimum.
+const LOGO_H = 22;
+const LOGOS: Record<CreditKind, { text: string; src: string; alt: string; w: number; h: number }> = {
+  cg: { text: "Data powered by", src: "/brand/coingecko-api-lockup-dark.svg", alt: "Coingecko API", w: 1000, h: 182 },
+  gt: { text: "On-chain data powered by", src: "/brand/geckoterminal-lockup-dark.svg", alt: "GeckoTerminal", w: 1002, h: 191 },
+};
+
+/** The credit with its logo: "Data powered by" + Coingecko API, or "On-chain data powered by" + GeckoTerminal. Both kinds sit in one line. */
+export function Credit({ kind, className = "" }: { kind: CreditKind | CreditKind[]; className?: string }) {
+  const kinds = Array.isArray(kind) ? kind : [kind];
   return (
-    <a href={CG_URL} target="_blank" rel="noopener noreferrer" className={`underline-offset-2 hover:text-foreground hover:underline ${className}`}>
-      {upper ? "DATA PROVIDED BY COINGECKO" : "Data provided by CoinGecko"}
-    </a>
+    <span data-credit={kinds.join(" ")} className={`inline-flex flex-wrap items-center gap-x-6 gap-y-2 ${className}`}>
+      {kinds.map((k) => {
+        const l = LOGOS[k];
+        return (
+          <a key={k} href={CG_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-sans text-[12px] normal-case tracking-normal text-muted-foreground hover:text-foreground">
+            <span>{l.text}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={l.src} alt={l.alt} width={Math.round((LOGO_H * l.w) / l.h)} height={LOGO_H} loading="lazy" decoding="async" className="my-0.5 block shrink-0" style={{ height: LOGO_H, width: "auto" }} />
+          </a>
+        );
+      })}
+    </span>
   );
 }
 
-/** On-chain data read through the CoinGecko API, credited the way the guide asks for on-chain data. */
-export function CgApi({ className = "", children = "Powered by CoinGecko API" }: { className?: string; children?: ReactNode }) {
+/** The guide's text form, for a figure outside a credited panel where a logo does not fit (a tooltip, the ticker, a table note). */
+export function CgText({ className = "", children = "Powered by Coingecko API" }: { className?: string; children?: ReactNode }) {
   return (
     <a href={CG_URL} target="_blank" rel="noopener noreferrer" className={`underline-offset-2 hover:text-foreground hover:underline ${className}`}>
       {children}
@@ -21,13 +42,5 @@ export function CgApi({ className = "", children = "Powered by CoinGecko API" }:
   );
 }
 
-/** "Data powered by" next to the official CoinGecko logo, linked. */
-export function CgLogo({ className = "", height = 14 }: { className?: string; height?: number }) {
-  return (
-    <a href={CG_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 font-sans hover:text-foreground ${className}`}>
-      <span>Data powered by</span>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/coingecko-lockup.svg" alt="CoinGecko" height={height} width={Math.round((height * 1000) / 219)} style={{ height, width: "auto" }} />
-    </a>
-  );
-}
+/** Plain text of the credit for places that take no markup: API answers, CSV files, image alt text. */
+export const CG_TEXT = "Powered by Coingecko API";

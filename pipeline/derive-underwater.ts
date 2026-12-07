@@ -1,6 +1,6 @@
 // What the ETFs paid for the SOL they hold. Each fund's arrivals from outside (pipeline/fetch-arrivals.ts) are matched
-// against its outflows first in, first out; what is left is still held, priced at CoinGecko's daily SOL price on the
-// day it arrived. Companies come in with the average cost CoinGecko lists for them. The live part, the paper result
+// against its outflows first in, first out; what is left is still held, priced at Coingecko's daily SOL price on the
+// day it arrived. Companies come in with the average cost Coingecko lists for them. The live part, the paper result
 // and the share under water, is worked out on the page from the live price.
 // Reproduce every figure with: node scripts/check-entry-prices.mjs
 import { readdirSync } from "node:fs";
@@ -111,13 +111,13 @@ const reasons = [
   { reason: "Grayscale GSOL", sol: excluded.trust, why: NOT_PRICED["grayscale-gsol"] },
   { reason: "staking rewards", sol: excluded.rewards, why: "SOL held now beyond the arrivals still held: rewards, which cost nothing, and any arrival not seen" },
   { reason: "liquid staking tokens", sol: excluded.lst, why: "tokens, not SOL moved on-chain" },
-  { reason: "no price for the day yet", sol: excluded.unpriced, why: "CoinGecko's daily price for the arrival day is not out yet" },
+  { reason: "no price for the day yet", sol: excluded.unpriced, why: "Coingecko's daily price for the arrival day is not out yet" },
 ].filter((r) => r.sol > 0.00005);
 
 writeJson(OUT, {
-  attribution: "Data by CoinGecko API",
+  attribution: "Powered by Coingecko API",
   method:
-    "SOL that entered each ETF's wallets and stake accounts from outside, matched against what left first in, first out, and priced at CoinGecko's daily SOL price on the day it arrived (UTC). Moves between a fund's own accounts are not arrivals.",
+    "SOL that entered each ETF's wallets and stake accounts from outside, matched against what left first in, first out, and priced at Coingecko's daily SOL price on the day it arrived (UTC). Moves between a fund's own accounts are not arrivals.",
   slot,
   price_through: prices.at(-1)![0],
   etf: {

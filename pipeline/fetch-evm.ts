@@ -1,7 +1,7 @@
 // ETH, AVAX, BNB, WLD, HYPE, RAIN, USDT and USDC held by the ETFs, treasury companies and governments in data/registry/evm/,
 // read from public RPC endpoints and the Hyperliquid API, next to what each one discloses.
 // Writes data/onchain/evm.json (one row per entity and coin) and appends to data/onchain/evm-history.json.
-// Disclosed: CoinGecko /public_treasury holdings (data/coingecko/mnav.json) for companies, issuer
+// Disclosed: Coingecko /public_treasury holdings (data/coingecko/mnav.json) for companies, issuer
 // figures copied by hand into data/etf/crosschain-manual.json ("<entity_id>:<coin>") for ETFs.
 // Not read yet: ETH staked on the beacon chain and AVAX staked on the P-Chain.
 import { existsSync, readdirSync } from "node:fs";
@@ -108,7 +108,7 @@ async function read(coin: string, addrs: string[]): Promise<number[]> {
   }
 }
 
-// Second source: CoinGecko's on-chain wallet balances API (/onchain/wallets/{address}/balances), summed the
+// Second source: Coingecko's on-chain wallet balances API (/onchain/wallets/{address}/balances), summed the
 // same way per coin and shown next to our own RPC reading. Skipped quietly if the plan does not include it.
 type CgBalance = { network: string; address: string; token_type: string; balance: string };
 const NATIVE = "native";
@@ -232,5 +232,5 @@ for (const r of rows) {
 writeJson(HISTORY, history);
 
 console.log(`EVM: ${rows.length} entity and coin rows.`);
-for (const r of rows) console.log(`- ${r.id} ${r.coin}: ${Math.round(r.onchain).toLocaleString("en-US")} on-chain${r.coingecko_wallets != null ? ` (CoinGecko wallets ${Math.round(r.coingecko_wallets).toLocaleString("en-US")})` : ""}${r.disclosed ? `, ${Math.round(r.disclosed.amount).toLocaleString("en-US")} disclosed (${((r.coverage ?? 0) * 100).toFixed(1)}%)` : ""}`);
+for (const r of rows) console.log(`- ${r.id} ${r.coin}: ${Math.round(r.onchain).toLocaleString("en-US")} on-chain${r.coingecko_wallets != null ? ` (Coingecko wallets ${Math.round(r.coingecko_wallets).toLocaleString("en-US")})` : ""}${r.disclosed ? `, ${Math.round(r.disclosed.amount).toLocaleString("en-US")} disclosed (${((r.coverage ?? 0) * 100).toFixed(1)}%)` : ""}`);
 if (problems.length) console.log(`Problems (${problems.length}):\n- ${problems.join("\n- ")}`);

@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import * as f from "@/lib/format";
+import { OgCredit } from "@/lib/og-credit";
 import { proofMap } from "@/lib/proof-map";
 import type { Status } from "@/lib/status";
 
@@ -42,7 +43,9 @@ export default function Image() {
             <div style={{ display: "flex", fontSize: 46, fontWeight: 700, color: TONE.verified.line, whiteSpace: "nowrap" }}>{`${map.funds.verified} of ${map.funds.checked}`}</div>
             <div style={{ display: "flex", fontSize: 21, color: MUTED, marginLeft: 16, width: 240 }}>funds hold 98%+ of what they report</div>
           </div>
-          <div style={{ display: "flex", fontSize: 18, color: MUTED, marginTop: 18 }}>Prices: Data by CoinGecko API</div>
+          <div style={{ display: "flex", marginTop: 18 }}>
+            <OgCredit color={MUTED} />
+          </div>
         </div>
         <div style={{ display: "flex", position: "relative", width: W, height: H }}>
           {map.tiles.map((t) => {

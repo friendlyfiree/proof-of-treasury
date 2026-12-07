@@ -12,7 +12,7 @@ import { type Prices, simulate } from "@/lib/mnav";
 import { flowsData, latestPurchases, liveFeed, mnavData, rows, solPrice, terminalStats } from "@/lib/data";
 import { LiveTransfers } from "@/components/live/live-transfers";
 import * as f from "@/lib/format";
-import { CgCredit } from "@/components/cg";
+import { CgText } from "@/components/cg";
 import { proofMap } from "@/lib/proof-map";
 import { feedData } from "@/lib/feed-data";
 import { MIN_USD } from "@/lib/transfers";
@@ -79,10 +79,10 @@ export default function Overview() {
             </h1>
             <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground">
               Held by {map.holders} funds, companies and governments at {(feed?.addresses ?? stats.wallets).toLocaleString("en-US")} addresses we traced. Read on every chain
-              each day, checked against what they disclose, and watched live. Valued at live CoinGecko prices, <RepricedAt />
+              each day, checked against what they disclose, and watched live. Valued at live prices, <CgText />, <RepricedAt />
             </p>
             {fd ? (
-              <Panel id="live" code="LIVE" title="Live transfers" meta={<>Prices: <CgCredit /></>} className="mt-5" i={1}>
+              <Panel id="live" code="LIVE" title="Live transfers" meta="Valued at the hour of each transfer" credit="cg" className="mt-5" i={1}>
                 <LiveTransfers initial={initial} ctx={fd.ctx} prices={fd.prices} addresses={feed?.addresses ?? stats.wallets} hot={feed?.hot ?? 0} />
               </Panel>
             ) : null}
@@ -112,7 +112,7 @@ export default function Overview() {
             ]}
           />
         </div>
-        <ul className="relative mx-auto mb-8 grid max-w-[1480px] divide-y divide-border border-y border-border bg-background/60 px-4 backdrop-blur-[2px] sm:px-6 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+        <ul className="relative mx-auto grid max-w-[1480px] divide-y divide-border border-y border-border bg-background/60 px-4 backdrop-blur-[2px] sm:px-6 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {findings.map((x) => (
             <li key={x.href}>
               <Link href={x.href} className="group flex items-baseline gap-4 px-1 py-2.5 hover:bg-accent-soft lg:px-4">
@@ -123,6 +123,9 @@ export default function Overview() {
             </li>
           ))}
         </ul>
+        <p className="relative mx-auto mb-6 max-w-[1480px] px-4 pt-1.5 text-right text-[12px] text-dim sm:px-6">
+          mNAV: <CgText />
+        </p>
       </section>
 
       <MethodBand map={map} addresses={feed?.addresses ?? stats.wallets} />
@@ -130,12 +133,12 @@ export default function Overview() {
 
       <div className="grid gap-3 lg:grid-cols-3">
         <div className="min-w-0 lg:col-span-2">
-          <Panel code="PROOF" title="Proof leaderboard" meta={<Link href="/etfs" className="hover:text-foreground">All ETFs &rarr;</Link>} i={1}>
+          <Panel code="PROOF" title="Proof leaderboard" meta={<Link href="/etfs" className="hover:text-foreground">All ETFs &rarr;</Link>} credit="cg" i={1}>
             <ProofBoard list={map.list} />
           </Panel>
         </div>
 
-        <Panel code="MNAV" title="Treasury companies" meta={<Link href="/treasuries" className="hover:text-foreground">Stress test &rarr;</Link>} i={2}>
+        <Panel code="MNAV" title="Treasury companies" meta={<Link href="/treasuries" className="hover:text-foreground">Stress test &rarr;</Link>} credit="cg" i={2}>
           <Link href="/treasuries" className="block border-b border-border px-3 py-2 text-[12px] hover:bg-accent-soft">
             <span className="text-negative tabular-nums">{belowOne}</span>
             <span className="text-muted-foreground"> of {withMnav.length} crypto treasury companies trade below the crypto they hold (mNAV under 1). </span>
@@ -182,7 +185,7 @@ export default function Overview() {
       </div>
 
       <div className="grid gap-3 lg:grid-cols-2">
-        <Panel code="FILE" title="Latest filings" meta={<CgCredit />} i={3}>
+        <Panel code="FILE" title="Latest filings" meta="Company filings, newest first" credit="cg" i={3}>
           <ul>
             {buys.map((b, i) => (
               <li key={`${b.id}-${b.day}-${i}`} className="flex items-baseline justify-between gap-3 border-t border-border px-3 py-1.5 text-[12px] first:border-t-0 hover:bg-muted/60">
@@ -207,7 +210,7 @@ export default function Overview() {
           </ul>
           <CgChecks />
         </Panel>
-        <Panel code="GOV" title="Governments" meta={<Link href="/treasuries#chains-governments" className="hover:text-foreground">Seized coins in custody &rarr;</Link>} i={4}>
+        <Panel code="GOV" title="Governments" meta={<Link href="/treasuries#chains-governments" className="hover:text-foreground">Seized coins in custody &rarr;</Link>} credit="cg" i={4}>
           <GovernmentList list={map.list} />
         </Panel>
       </div>

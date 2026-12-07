@@ -81,7 +81,7 @@ export function ExtLink({ href, children, className = "" }: { href: string; chil
 
 export const solscan = (address: string) => `https://solscan.io/account/${address}`;
 
-export const RISK_NOTE = "Risk 0-100: half how close the holdings are to their cost, half how far the stock trades below the crypto it holds. A * marks a score from one half only, when CoinGecko gives no cost or no mNAV.";
+export const RISK_NOTE = "Risk 0-100: half how close the holdings are to their cost, half how far the stock trades below the crypto it holds. A * marks a score from one half only, when Coingecko gives no cost or no mNAV.";
 
 /** Treasury risk score 0-100 as a short bar and number: red 67+, amber 34-66, green below. */
 export function Risk({ score, partial = false }: { score: number | null; partial?: boolean }) {

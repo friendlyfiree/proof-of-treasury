@@ -8,7 +8,6 @@ import type { MnavCompany, MnavData } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COINS, OTHERS, type Prices, type Result, type Scenario, coinLabel, riskLevel, simulate, stressCurve } from "@/lib/mnav";
 import { RISK_NOTE, Risk } from "@/components/ui";
-import { CgLogo } from "@/components/cg";
 import { PurchaseHistory } from "./purchase-history";
 
 type SortKey = "nav" | "risk" | "pnlPct" | "mnav" | "breakEven" | "mnavOne" | "name";
@@ -58,7 +57,7 @@ function Curve({ c, base, live, s }: { c: MnavCompany; base: Prices; live: Price
   const py = (v: number) => `${(v / H) * 100}%`;
   const xs = (x: number) => pad.l + ((x + 80) / 280) * (W - pad.l - pad.r);
   if (!pts.some((p) => p.risk !== null)) {
-    return <p className="px-3 py-4 font-sans text-[12px] text-muted-foreground">CoinGecko has neither cost nor mNAV for this company, so there is no risk score.</p>;
+    return <p className="px-3 py-4 font-sans text-[12px] text-muted-foreground">Coingecko has neither cost nor mNAV for this company, so there is no risk score.</p>;
   }
   const ys = (y: number) => pad.t + (1 - y / 100) * (H - pad.t - pad.b);
   const path = pts.filter((p) => p.risk !== null).map((p, i) => `${i ? "L" : "M"}${xs(p.shock).toFixed(1)},${ys(p.risk!).toFixed(1)}`).join(" ");
@@ -250,7 +249,7 @@ export function MnavLab({ data }: { data: MnavData }) {
         .map((v) => `"${String(v).replace(/"/g, '""')}"`)
         .join(","),
     );
-    const blob = new Blob([[head.join(","), ...lines, "", '"Data provided by CoinGecko, https://www.coingecko.com/en/api"'].join("\n")], { type: "text/csv" });
+    const blob = new Blob([[head.join(","), ...lines, "", '"Powered by Coingecko API, https://www.coingecko.com/en/api"'].join("\n")], { type: "text/csv" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "mnav-scenario.csv";
@@ -275,9 +274,10 @@ export function MnavLab({ data }: { data: MnavData }) {
         meta={
           <span className="flex items-center gap-1.5">
             <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
-            {liveAt ? `PRICES LIVE, ${liveAt.slice(11, 16)} UTC` : "PRICES"} &middot; <CgLogo className="normal-case tracking-normal" height={13} />
+            {liveAt ? `PRICES LIVE, ${liveAt.slice(11, 16)} UTC` : "PRICES"}
           </span>
         }
+        credit="cg"
         className="xl:col-span-12"
         i={0}
       >
@@ -371,6 +371,7 @@ export function MnavLab({ data }: { data: MnavData }) {
         }
         className="xl:col-span-8"
         bodyClassName="flex flex-col"
+        credit="cg"
         i={1}
       >
         <div className="flex flex-wrap items-center gap-1.5 border-b border-border px-3 py-2">
@@ -461,7 +462,7 @@ export function MnavLab({ data }: { data: MnavData }) {
       </Panel>
 
       {selected ? (
-        <Panel code="STRS" title={selected.c.name} meta={`${coinLabel(selected.r.main)} stress test`} className="xl:col-span-4 xl:self-start" i={2}>
+        <Panel code="STRS" title={selected.c.name} meta={`${coinLabel(selected.r.main)} stress test`} credit="cg" className="xl:col-span-4 xl:self-start" i={2}>
           <dl className="grid grid-cols-2 border-b border-border text-[12px]">
             {[
               { l: "mNAV now", v: f.ratio(selected.r.mnavNow), cls: mnavTone(selected.r.mnavNow) },

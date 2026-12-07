@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CgApi, CgCredit } from "@/components/cg";
+import type { CreditKind } from "@/components/cg";
 import { EXPLORER, WHERE } from "@/components/chain/chain-holdings";
 import { WhyPanel } from "@/components/entity/why-panel";
 import { Panel } from "@/components/terminal/panel";
@@ -28,6 +28,9 @@ const BACK = {
 const amt = (n: number | null | undefined) => (n === null || n === undefined ? "--" : f.sol(n));
 
 /** Each coin of a holder on Bitcoin and EVM chains: what it discloses next to what its attributed addresses hold. */
+/** USD at Coingecko prices; a Coingecko wallet reading in the table adds the on-chain credit. */
+export const coinCredit = (h: ChainHolder): CreditKind[] => (h.coins.some((r) => r.coingecko_wallets != null) ? ["cg", "gt"] : ["cg"]);
+
 export function CoinTable({ h }: { h: ChainHolder }) {
   const gov = h.kind === "government";
   return (
@@ -38,7 +41,7 @@ export function CoinTable({ h }: { h: ChainHolder }) {
             <th className={th}>Coin</th>
             <th className={thNum}>On-chain</th>
             <th className={thNum}>Value</th>
-            <th className={thNum}>{gov ? "CoinGecko figure" : "Disclosed"}</th>
+            <th className={thNum}>{gov ? "Coingecko figure" : "Disclosed"}</th>
             <th className={th}>{gov ? "Share" : "Coverage"}</th>
             <th className={th}>Source</th>
           </tr>
@@ -54,7 +57,7 @@ export function CoinTable({ h }: { h: ChainHolder }) {
                 {amt(r.onchain)}
                 {r.coingecko_wallets != null ? (
                   <span className="block text-[12px] text-dim">
-                    <CgApi>CoinGecko wallet API</CgApi> {amt(r.coingecko_wallets)}
+                    Coingecko reading {amt(r.coingecko_wallets)}
                   </span>
                 ) : null}
               </td>
@@ -67,7 +70,7 @@ export function CoinTable({ h }: { h: ChainHolder }) {
                     {r.disclosed.via ? `Issuer via ${r.disclosed.via}` : h.kind === "etf" ? "Issuer" : "Company"}, {f.day(r.disclosed.as_of)}
                   </ExtLink>
                 ) : r.disclosed?.source === "coingecko" ? (
-                  <CgCredit />
+                  "Coingecko"
                 ) : (
                   <span className="text-dim">--</span>
                 )}
@@ -92,11 +95,11 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
   const cg = h.coins.find((r) => r.disclosed);
   const why = holderCase(h.id);
   const kpis = [
-    { l: "On-chain value", v: f.usd(h.usd), note: `${h.coins.map((r) => coinLabel(r.coin)).join(", ")}. Prices: CoinGecko` },
+    { l: "On-chain value", v: f.usd(h.usd), note: `${h.coins.map((r) => coinLabel(r.coin)).join(", ")}. Prices: Coingecko` },
     {
       l: h.kind === "government" ? "Known holdings" : "Coverage",
       v: h.kind === "government" ? (cg ? <span className="tabular-nums">{f.pct(cg.coverage)}</span> : <span className="text-muted-foreground">not tracked</span>) : <CoverageBar coverage={h.coverage} />,
-      note: h.kind === "government" ? (cg ? `of CoinGecko's ${coinLabel(cg.coin)} figure` : "no CoinGecko figure") : "on-chain / disclosed, by value",
+      note: h.kind === "government" ? (cg ? `of Coingecko's ${coinLabel(cg.coin)} figure` : "no Coingecko figure") : "on-chain / disclosed, by value",
     },
     { l: "Addresses", v: h.addresses.toLocaleString("en-US"), note: "attributed by our analyst" },
     { l: "Net flow, 30d", v: <span className={net > 0 ? "text-positive" : net < 0 ? "text-negative" : ""}>{month.length ? `${net > 0 ? "+" : net < 0 ? "-" : ""}${f.usd(Math.abs(net))}` : "--"}</span>, note: `${month.length} transfers of $1,000+` },
@@ -149,12 +152,12 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
         ) : null}
         {h.kind === "government" ? (
           <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-muted-foreground">
-            Mostly seized coins held in custody. CoinGecko&apos;s figure covers all known holdings of this government; these addresses are the part we attributed.
+            Mostly seized coins held in custody. Coingecko&apos;s figure covers all known holdings of this government; these addresses are the part we attributed.
           </p>
         ) : null}
       </header>
 
-      <Panel code="HOLD" title="Disclosed vs on-chain" meta="Issuer or CoinGecko figure and attributed addresses, daily" i={0}>
+      <Panel code="HOLD" title="Disclosed vs on-chain" meta="Issuer or Coingecko figure and attributed addresses, daily" credit={coinCredit(h)} i={0}>
         <CoinTable h={h} />
       </Panel>
 
@@ -174,7 +177,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div className="xl:col-span-7">
-          <Panel code="FLOW" title="Latest transfers" meta={<Link href="/#live" className="hover:text-foreground">Live feed &rarr;</Link>} i={1}>
+          <Panel code="FLOW" title="Latest transfers" meta={<Link href="/#live" className="hover:text-foreground">Live feed &rarr;</Link>} credit="cg" i={1}>
             {h.recurring ? (
               <p className="border-b border-border px-3 py-2 font-sans text-[12px] leading-relaxed text-muted-foreground">
                 <span className="mr-1.5 font-mono text-[12px] tracking-wider text-accent uppercase">{h.recurring.label}</span>

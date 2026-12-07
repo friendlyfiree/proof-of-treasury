@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { CgText } from "@/components/cg";
 import { Logo } from "@/components/logo";
 import * as f from "@/lib/format";
 import { coinLabel } from "@/lib/mnav";
@@ -9,8 +10,8 @@ const KIND = { etf: "ETF", treasury_company: "CO.", government: "GOV" } as const
 
 /** Disclosed, attributed, found: the method in three numbers, right under the proof map. */
 export function MethodBand({ map, addresses }: { map: ProofMap; addresses: number }) {
-  const steps = [
-    { n: "01", t: "Disclosed", big: f.usd(map.disclosed.usd), text: `reported by ${map.disclosed.holders} funds and companies: issuer pages and APIs for funds, CoinGecko for companies.` },
+  const steps: { n: string; t: string; big: string; text: ReactNode }[] = [
+    { n: "01", t: "Disclosed", big: f.usd(map.disclosed.usd), text: <>reported by {map.disclosed.holders} funds and companies: issuer pages and APIs for funds, Coingecko for companies. <CgText /></> },
     { n: "02", t: "Attributed", big: addresses.toLocaleString("en-US"), text: "custody addresses traced by our analyst, each with its evidence and a confidence level." },
     {
       n: "03",

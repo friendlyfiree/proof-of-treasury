@@ -45,7 +45,7 @@ export type CompanyTx = {
   holding_balance: number;
   value_usd: number | null;
   value_usd_source: "coingecko_transaction_history" | "computed_sol_daily_price" | "computed_sol_daily_price_cg_off" | null;
-  /** CoinGecko's own value, kept when it was replaced by the day's price */
+  /** Coingecko's own value, kept when it was replaced by the day's price */
   coingecko_value_usd?: number;
 };
 
@@ -158,7 +158,7 @@ export type Row = {
   staked_share: number | null;
   avg_cost_usd: number | null;
   cost_basis_usd: number | null;
-  /** true when the cost basis is computed from purchases, not reported by CoinGecko */
+  /** true when the cost basis is computed from purchases, not reported by Coingecko */
   cost_basis_estimated: boolean;
   value_usd: number | null;
   m_nav: number | null;
@@ -166,7 +166,7 @@ export type Row = {
   coingecko_id: string | null;
 };
 
-/** The one SOL price every static figure uses: CoinGecko, taken with the mNAV snapshot. */
+/** The one SOL price every static figure uses: Coingecko, taken with the mNAV snapshot. */
 export type SolPrice = { usd: number; day: string; at: string };
 
 export function solPrice(): SolPrice | null {
@@ -196,7 +196,7 @@ export type Underwater = {
 
 export const underwater = () => read<Underwater>("derived/underwater.json");
 
-/** CoinGecko's mNAV per company, from the same snapshot as solPrice(). */
+/** Coingecko's mNAV per company, from the same snapshot as solPrice(). */
 function snapshotMnav(id: string): number | null {
   const m = read<{ companies: { id: string; m_nav: number | null }[] }>("coingecko/mnav.json");
   return m?.companies.find((c) => c.id === id)?.m_nav ?? null;
@@ -328,7 +328,7 @@ export function rows(): Row[] {
     const file = company(c.entity_id);
     const h = file?.profile.holdings?.find((x) => x.coin_id === "solana");
     const lastTx = file?.transactions.at(-1);
-    // CoinGecko often has no cost basis for a company. Then estimate it from the
+    // Coingecko often has no cost basis for a company. Then estimate it from the
     // purchases (each valued as reported, or at that day's SOL price), sales excluded.
     const buys = file?.transactions.filter((t) => t.type === "buy") ?? [];
     const estimable = buys.length > 0 && buys.every((t) => t.value_usd !== null) && !file?.transactions.some((t) => t.type !== "buy");
@@ -347,7 +347,7 @@ export function rows(): Row[] {
           sol: c.total_holdings,
           as_of: lastTx?.day ?? "",
           source_url: lastTx?.source_url ?? "",
-          source_label: "Company filing, via CoinGecko",
+          source_label: "Company filing, via Coingecko",
         },
         avg_cost_usd: avg,
         cost_basis_usd: cost,
@@ -669,13 +669,13 @@ export function sources(): Source[] {
     { key: "onchain", label: "Solana holdings", at: at("onchain/summary.json") },
     { key: "etf", label: "Issuer holdings", at: at("etf/holdings.json", "updated_at") },
     { key: "etp", label: "ETP issuer pages", at: at("etf/crosschain-issuer.json") },
-    { key: "treasury", label: "CoinGecko treasuries", at: at("coingecko/treasury-solana.json") },
-    { key: "mnav", label: "CoinGecko mNAV", at: at("coingecko/mnav.json") },
-    { key: "purchases", label: "CoinGecko filings", at: at("coingecko/purchases.json") },
+    { key: "treasury", label: "Coingecko treasuries", at: at("coingecko/treasury-solana.json") },
+    { key: "mnav", label: "Coingecko mNAV", at: at("coingecko/mnav.json") },
+    { key: "purchases", label: "Coingecko filings", at: at("coingecko/purchases.json") },
     { key: "btc", label: "Bitcoin holdings", at: at("onchain/btc.json") },
     { key: "evm", label: "EVM and Hyperliquid holdings", at: at("onchain/evm.json") },
     { key: "rewards", label: "Staking income", at: at("onchain/rewards.json") },
-    { key: "second", label: "CoinGecko second reading", at: at("coingecko/solana-wallets.json") },
+    { key: "second", label: "Coingecko second reading", at: at("coingecko/solana-wallets.json") },
     { key: "flows", label: "Solana flows", at: at("onchain/flows.json") },
     { key: "transfers", label: "Transfers", at: at("onchain/transfers.json") },
     { key: "validators", label: "Validators", at: at("onchain/validators.json") },
@@ -717,9 +717,9 @@ export function mnavData(): MnavData | null {
       country,
       m_nav,
       treasury_value_usd: sig(treasury_value_usd),
-      // where the CoinGecko profile has no SOL cost, use the average cost from the company's own purchase history
+      // where the Coingecko profile has no SOL cost, use the average cost from the company's own purchase history
       holdings: holdings.map(({ coin, amount, avg_cost_usd, cost_usd, value_usd }) => {
-        // otherwise the average price of the reported purchases (CoinGecko transaction history)
+        // otherwise the average price of the reported purchases (Coingecko transaction history)
         const avg = cost_usd !== null ? null : coin === "solana" && byId.get(id)?.avg_cost_usd ? byId.get(id)!.avg_cost_usd : averageBuy(bought[id], coin);
         return { coin, amount, avg_cost_usd: sig(avg_cost_usd ?? avg), cost_usd: sig(cost_usd ?? (avg !== null ? avg * amount : null)), value_usd: sig(value_usd) };
       }),
@@ -834,7 +834,7 @@ export type ChainRow = {
   ticker: string | null;
   coin: string;
   onchain: number;
-  /** EVM only: the same addresses summed from CoinGecko's on-chain wallet balances API, as a second source. */
+  /** EVM only: the same addresses summed from Coingecko's on-chain wallet balances API, as a second source. */
   coingecko_wallets?: number | null;
   /** via: who published the issuer's figure when it is not the issuer's own page, such as a holdings tracker */
   disclosed: { amount: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null; via?: string } | null;
@@ -904,7 +904,7 @@ export function liveFeed(max = 120): LiveFeed | null {
   };
 }
 
-/** Every attributed Solana wallet read a second time through CoinGecko's on-chain wallet balances API. */
+/** Every attributed Solana wallet read a second time through Coingecko's on-chain wallet balances API. */
 export type SecondReading = {
   fetched_at: string;
   attribution: string;
@@ -914,7 +914,7 @@ export type SecondReading = {
 };
 export const secondReading = () => read<SecondReading>("coingecko/solana-wallets.json");
 
-/** The CoinGecko trades the pipeline read, those it valued at the day's price, and those it replaced for being over 2x off. */
+/** The Coingecko trades the pipeline read, those it valued at the day's price, and those it replaced for being over 2x off. */
 export function purchaseChecks(): { trades: number; filled: number; replaced: number } | null {
   const all = Object.values(read<PurchasesFile>("coingecko/purchases.json")?.companies ?? {}).flat();
   if (!all.length) return null;
@@ -926,7 +926,7 @@ export type RewardHolder = { sol: number; stake: number; accounts: number; paid:
 export type RewardEpoch = { epoch: number; start: string; seconds: number; holders: Record<string, RewardHolder> };
 export const rewards = () => read<{ fetched_at: string; epochs: RewardEpoch[] }>("onchain/rewards.json");
 
-/** What the ETFs' stake earned in the last completed epoch, at the CoinGecko price. */
+/** What the ETFs' stake earned in the last completed epoch, at the Coingecko price. */
 export function etfStaking(): { epoch: number; sol: number; usd: number | null } | null {
   const e = rewards()?.epochs[0];
   if (!e) return null;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CgText } from "@/components/cg";
 import { Logo } from "@/components/logo";
 import { rowLogo } from "@/lib/logos";
 import Link from "next/link";
@@ -94,13 +95,13 @@ export default function Etfs() {
               }
               note="of their disclosed SOL found on-chain"
             />
-            <Kpi label="SOL / USD" value={price ? <span className="flex items-baseline gap-2 [&>span:last-child]:text-[12px]"><LivePrice coin="solana" usd={price.usd} /></span> : "--"} note={<>CoinGecko API, live</>} />
+            <Kpi label="SOL / USD" value={price ? <span className="flex items-baseline gap-2 [&>span:last-child]:text-[12px]"><LivePrice coin="solana" usd={price.usd} /></span> : "--"} note={<>Live, <CgText /></>} />
           </div>
         </div>
       </Panel>
 
       {uw && price ? (
-        <Panel id="cost" code="COST" title="What the ETFs paid" meta="Arrival price of the SOL they hold, CoinGecko daily price" className="xl:col-span-12" i={1}>
+        <Panel id="cost" code="COST" title="What the ETFs paid" meta="Arrival price of the SOL they hold, daily price" credit="cg" className="xl:col-span-12" i={1}>
           <EntryCost
             lots={uw.etf.lots.map((l) => [l.date, l.price, l.sol, l.funds.join(" ")])}
             avg={uw.etf.avg_entry}

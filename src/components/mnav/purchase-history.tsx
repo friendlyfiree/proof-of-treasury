@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CgCredit } from "@/components/cg";
 import type { PurchaseRow } from "@/lib/data";
 import * as f from "@/lib/format";
 import { coinLabel } from "@/lib/mnav";
@@ -41,7 +40,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
       </p>
     );
   const rows = data === "none" ? [] : data.rows.filter((r) => r[1] === coin);
-  if (data === "none" || !rows.length) return <p className="px-3 py-3 font-sans text-[12px] text-muted-foreground">CoinGecko lists no {coinLabel(coin)} purchases for this company.</p>;
+  if (data === "none" || !rows.length) return <p className="px-3 py-3 font-sans text-[12px] text-muted-foreground">Coingecko lists no {coinLabel(coin)} purchases for this company.</p>;
 
   const prices = data.prices[coin] ?? [];
   const buys = rows.filter((r) => r[3] > 0);
@@ -155,7 +154,7 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
               <td className="px-2 py-1 text-right tabular-nums">
                 {r[6] === null ? null : <span className="text-dim">at </span>}
                 {f.usd(r[6], "detailed")}
-                {r[7] === "price" ? "*" : r[7] === "fixed" ? <span title={`CoinGecko lists ${f.usd(r[9] ?? null)} for this purchase, over 2x off that day's price, so it is valued at the day's price.`}>†</span> : ""}
+                {r[7] === "price" ? "*" : r[7] === "fixed" ? <span title={`Coingecko lists ${f.usd(r[9] ?? null)} for this purchase, over 2x off that day's price, so it is valued at the day's price.`}>†</span> : ""}
               </td>
               <td className="px-3 py-1 text-right">
                 {r[8] ? (
@@ -168,11 +167,12 @@ export function PurchaseHistory({ id, coin, livePrice, heading = true }: { id: s
           ))}
         </tbody>
       </table>
-      <p className="border-t border-border px-3 py-1.5 text-[12px] text-dim">
-        {estimated ? "* valued at that day's price where CoinGecko gives no USD value. " : ""}
-        {fixed ? "† CoinGecko's USD value implies a price over 2x off that day's market, so the day's price is used. " : ""}
-        <CgCredit />
-      </p>
+      {estimated || fixed ? (
+        <p className="border-t border-border px-3 py-1.5 text-[12px] text-dim">
+          {estimated ? "* valued at that day's price where Coingecko gives no USD value. " : ""}
+          {fixed ? "† Coingecko's USD value implies a price over 2x off that day's market, so the day's price is used." : ""}
+        </p>
+      ) : null}
     </div>
   );
 }

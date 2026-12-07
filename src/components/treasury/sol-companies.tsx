@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { rowLogo } from "@/lib/logos";
-import { CgCredit } from "@/components/cg";
 import { Panel } from "@/components/terminal/panel";
 import {
   Change,
@@ -70,11 +69,8 @@ export function SolCompanies() {
         id="trsy"
         code="TRSY"
         title="SOL treasury companies on Solana"
-        meta={
-          <>
-            Holdings and purchases from filings. <CgCredit />
-          </>
-        }
+        meta="Holdings and purchases from filings"
+        credit="cg"
         className="xl:col-span-8"
         i={2}
       >
@@ -135,12 +131,12 @@ export function SolCompanies() {
           </table>
         </div>
         <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
-          e = estimated: CoinGecko reports no cost basis, so each purchase is
+          e = estimated: Coingecko reports no cost basis, so each purchase is
           valued at its reported price or that day&apos;s SOL price.
           {price ? (
             <>
               {" "}
-              mNAV is CoinGecko&apos;s, taken with the SOL price on {f.day(price.at)}{" "}
+              mNAV is Coingecko&apos;s, taken with the SOL price on {f.day(price.at)}{" "}
               at {price.at.slice(11, 16)} UTC: the market value of a company&apos;s
               shares over the value of its crypto.
             </>
@@ -151,7 +147,8 @@ export function SolCompanies() {
       <Panel
         code="FILE"
         title="Latest treasury filings"
-        meta={<CgCredit />}
+        meta="Company filings, newest first"
+        credit="cg"
         className="xl:col-span-4"
         bodyClassName="flex flex-col"
         i={3}

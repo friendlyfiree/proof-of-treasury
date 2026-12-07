@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CgText } from "@/components/cg";
 import { Logo } from "@/components/logo";
 import { etfStaking, read, rows, solPrice, underwater } from "@/lib/data";
 import { LivePrice, LiveVsEntry } from "@/components/terminal/live-total";
@@ -15,7 +16,7 @@ type Item = { key: string; href?: string; logo?: string | null; label: string; n
 function items(): Item[] {
   const price = solPrice();
   const out: Item[] = [];
-  // coin prices from CoinGecko, re-priced live in the browser
+  // coin prices from Coingecko, re-priced live in the browser
   const cg = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
   const coins: [string, string, number | null | undefined][] = [["solana", "SOL/USD", price?.usd], ["bitcoin", "BTC/USD", cg.bitcoin?.usd], ["ethereum", "ETH/USD", cg.ethereum?.usd]];
   for (const [coin, label, usd] of coins) if (usd) out.push({ key: coin, label, value: f.usd(usd, "detailed"), live: { coin, usd } });
@@ -48,7 +49,7 @@ function items(): Item[] {
       name: r.ticker ? f.shortName(r.name) : undefined,
       value: `${f.sol(r.disclosed!.sol)} SOL`,
       delta: vsCost !== null ? { text: `${f.pct(vsCost, { signed: true })} VS COST`, up: vsCost >= 0 } : null,
-      // CoinGecko's mNAV, from the same snapshot as the SOL price
+      // Coingecko's mNAV, from the same snapshot as the SOL price
       note: r.m_nav !== null && r.m_nav !== undefined ? `mNAV ${f.ratio(r.m_nav)}` : undefined,
     });
   }
@@ -119,6 +120,8 @@ export function TickerTape() {
         <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#050607] to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#050607] to-transparent" />
       </div>
+      {/* prices and mNAV in the tape are Coingecko figures: the guide's text form, outside the scrolling part */}
+      <CgText className="shrink-0 border-l border-border px-3 text-muted-foreground" />
     </div>
   );
 }

@@ -1,11 +1,11 @@
 # Registry
 
 Hand-curated list of the entities we track and the Solana wallets that hold their SOL.
-One file per entity: `entities/<entity_id>.json` for Solana wallets, `btc/<entity_id>.json` for Bitcoin addresses (same format, with `"chain": "bitcoin"`), `evm/<entity_id>.json` for EVM addresses (`"chain": "evm"` and `"coins"`, the CoinGecko ids to read). Check all of them with `npm run check:registry`.
+One file per entity: `entities/<entity_id>.json` for Solana wallets, `btc/<entity_id>.json` for Bitcoin addresses (same format, with `"chain": "bitcoin"`), `evm/<entity_id>.json` for EVM addresses (`"chain": "evm"` and `"coins"`, the Coingecko ids to read). Check all of them with `npm run check:registry`.
 
-- `entity_id`: the CoinGecko entity id for treasury companies (for example `upexi`), a short slug for ETFs (for example `bitwise-bsol`).
+- `entity_id`: the Coingecko entity id for treasury companies (for example `upexi`), a short slug for ETFs (for example `bitwise-bsol`).
 - `kind`: `treasury_company`, `etf` or `government` (seized or held coins of a state, in `btc/` and `evm/`).
-- `disclosure.source`: `coingecko` (company holdings from CoinGecko) or `issuer` (ETF holdings published by the issuer, with `url`).
+- `disclosure.source`: `coingecko` (company holdings from Coingecko) or `issuer` (ETF holdings published by the issuer, with `url`).
 - `wallets[]`:
   - `role`: `custody`, `stake_authority`, `withdraw_authority`, `deposit`, `other`, or `unclassified` (attributed to the entity, role not yet determined on-chain). Stake accounts are found through their authorities, so authority wallets count.
   - `custodian`: the custody provider, if known.

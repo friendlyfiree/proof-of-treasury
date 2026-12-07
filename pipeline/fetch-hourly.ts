@@ -1,5 +1,5 @@
 // Hourly USD prices for the coins in the transfer feed, last 32 days, so every transfer is valued at
-// the price of its own hour (CoinGecko returns hourly points for ranges between 2 and 90 days).
+// the price of its own hour (Coingecko returns hourly points for ranges between 2 and 90 days).
 // Writes data/coingecko/hourly.json. Stablecoins are valued at 1 USD and not fetched.
 import { ATTRIBUTION, cg, endpoint } from "./lib/coingecko.ts";
 import { readJson, writeJson } from "./lib/io.ts";

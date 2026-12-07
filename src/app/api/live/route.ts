@@ -102,7 +102,7 @@ export async function GET() {
   const big = (t: FeedEvent) => (prices[t.coin] ? t.amount * prices[t.coin]! >= MIN_USD : true);
   const events = [...new Map([...(btc ?? []), ...(eth ?? []), ...(sol ?? [])].filter(big).map((t) => [eventKey(t), t])).values()].sort((a, b) => b.time - a.time).slice(0, 60);
   return NextResponse.json({
-    attribution: "Prices: Data provided by CoinGecko",
+    attribution: "Prices: Powered by Coingecko API, https://www.coingecko.com/en/api",
     checked_at: new Date().toISOString(),
     baseline_at: file.fetched_at,
     polled: { bitcoin: btc ? file.hot.bitcoin.length : 0, ethereum: eth ? Math.min(ETH_HOT, file.hot.ethereum.length) : 0, solana: sol ? file.hot.solana.length : 0 },

@@ -2,7 +2,7 @@ import { cg } from "./coingecko.ts";
 import { rpc } from "./solana.ts";
 import { POOL_SUPPLY_OFFSET, POOL_TOTAL_OFFSET, STAKE_POOLS } from "../../src/lib/stake-pools.ts";
 
-// Liquid staking tokens we count as SOL. Mints checked against CoinGecko symbols on 3 Dec 2026.
+// Liquid staking tokens we count as SOL. Mints checked against Coingecko symbols on 3 Dec 2026.
 export const LST_MINTS: Record<string, string> = {
   J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn: "JitoSOL",
   mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So: "mSOL",
@@ -55,8 +55,8 @@ export async function lstByOwner(owner: string): Promise<LstHolding[]> {
 }
 
 /**
- * SOL value of one unit of each LST, as the ratio of CoinGecko USD prices (LST / SOL).
- * A mint with no CoinGecko price is left out and reported as unvalued.
+ * SOL value of one unit of each LST, as the ratio of Coingecko USD prices (LST / SOL).
+ * A mint with no Coingecko price is left out and reported as unvalued.
  */
 export async function lstSolRates(mints: string[]): Promise<{ rates: Map<string, number>; source: string; fetched_at: string }> {
   const rates = new Map<string, number>();

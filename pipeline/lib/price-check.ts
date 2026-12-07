@@ -1,4 +1,4 @@
-// CoinGecko reports a USD value for many treasury transactions. When the price it
+// Coingecko reports a USD value for many treasury transactions. When the price it
 // implies is far from that day's market price, the value is replaced by amount x day
 // price and flagged, so a chart never draws a purchase at an impossible price.
 
@@ -8,7 +8,7 @@ export const PRICE_BAND = 2;
 export type Valued = {
   value: number | null;
   source: "cg" | "price" | "fixed" | null;
-  /** CoinGecko's own value when it was replaced */
+  /** Coingecko's own value when it was replaced */
   cg_value: number | null;
 };
 

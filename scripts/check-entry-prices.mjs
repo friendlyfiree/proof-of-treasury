@@ -59,7 +59,7 @@ same("median entry", out.etf.median_entry, byPrice.find((l) => (acc += l.sol) >=
 same("dated plus excluded", r4(dated) + out.etf.excluded.reduce((s, e) => s + e.sol, 0), r4(all));
 same("funds' dated SOL", out.etf.funds.reduce((s, x) => s + x.dated, 0), dated, 1e-5);
 
-// 2. Companies with a CoinGecko average cost and at least 40K SOL.
+// 2. Companies with a Coingecko average cost and at least 40K SOL.
 const companies = read("data/coingecko/mnav.json")
   .companies.map((c) => [c, c.holdings.find((h) => h.coin === "solana")])
   .filter(([, h]) => h && h.amount >= 40_000 && h.avg_cost_usd);

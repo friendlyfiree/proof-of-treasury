@@ -1,4 +1,4 @@
-// Logos for every holder: companies from the website CoinGecko lists for them, fund issuers from their own site,
+// Logos for every holder: companies from the website Coingecko lists for them, fund issuers from their own site,
 // governments get their flag, validators the icon they publish on-chain (or their published website's). Each image is re-encoded to a 64 px PNG in public/logos, so nothing else from the source is served.
 // Writes data/logos.json. Skips logos already on disk unless run with --force.
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
@@ -98,9 +98,9 @@ async function main() {
   const failed: string[] = [];
   const want = (key: string) => FORCE || !prev[key] || !existsSync(`${DIR}/${key}.png`);
 
-  // Fund issuers from their own site, companies from the website on their CoinGecko profile
+  // Fund issuers from their own site, companies from the website on their Coingecko profile
   const mnav = readJson<{ companies: { id: string; website?: string | null }[] }>("data/coingecko/mnav.json");
-  // SOL companies outside the mNAV list keep their CoinGecko profile in data/coingecko/entities
+  // SOL companies outside the mNAV list keep their Coingecko profile in data/coingecko/entities
   const sol = readdirSync("data/coingecko/entities")
     .map((f) => readJson<{ entity_id: string; profile?: { website_url?: string | null } }>(`data/coingecko/entities/${f}`))
     .map((e) => ({ id: e?.entity_id ?? "", website: e?.profile?.website_url ?? null }));
@@ -164,7 +164,7 @@ async function main() {
   );
 
   writeJson(OUT, {
-    note: "Company logos come from the website listed on each company's CoinGecko profile (Data by CoinGecko API); fund logos from the issuer's site; flags from flagcdn.com; validator logos from the icon or website each validator publishes in its on-chain validator info.",
+    note: "Company logos come from the website listed on each company's Coingecko profile (Powered by Coingecko API); fund logos from the issuer's site; flags from flagcdn.com; validator logos from the icon or website each validator publishes in its on-chain validator info.",
     fetched_at: new Date().toISOString(),
     logos: Object.fromEntries(Object.entries(logos).sort(([a], [b]) => a.localeCompare(b))),
   } satisfies Out);

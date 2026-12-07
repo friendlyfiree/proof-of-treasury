@@ -46,7 +46,7 @@ const STEPS: Step[] = [
   {
     name: "fetch:coingecko", file: "fetch-coingecko.ts", minutes: 10, out: "data/coingecko/treasury-solana.json",
     gate: (_, a) =>
-      (a<{ companies?: unknown[] }>("data/coingecko/treasury-solana.json")?.companies?.length ? null : "CoinGecko company list is empty") ??
+      (a<{ companies?: unknown[] }>("data/coingecko/treasury-solana.json")?.companies?.length ? null : "Coingecko company list is empty") ??
       fresh("daily SOL price", Date.parse(a<{ prices?: [string, number][] }>("data/coingecko/sol-price-daily.json")?.prices?.at(-1)?.[0] ?? "")),
   },
   { name: "fetch:mnav", file: "fetch-mnav.ts", minutes: 10, out: "data/coingecko/mnav.json" },

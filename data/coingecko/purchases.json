@@ -1,5 +1,5 @@
 {
-  "attribution": "Data by CoinGecko API",
+  "attribution": "Powered by Coingecko API",
   "sources": [
     "/public_treasury/{entity_id}/transaction_history?coin_ids=%7Bcoin%7D",
     "/coins/{coin}/market_chart?vs_currency=usd&days=max&interval=daily"
@@ -12,7 +12,7 @@
     "balance_after",
     "value_usd",
     "price_usd",
-    "value_source (cg: CoinGecko, price: amount x that day's price, fixed: CoinGecko value implied a price over 2x off the day's price, replaced)",
+    "value_source (cg: Coingecko, price: amount x that day's price, fixed: Coingecko value implied a price over 2x off the day's price, replaced)",
     "source_url",
     "coingecko_value_usd (fixed rows only)"
   ],

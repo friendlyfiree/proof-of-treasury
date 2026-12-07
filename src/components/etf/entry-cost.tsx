@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CgCredit } from "@/components/cg";
 import { PRICE_EVENT } from "@/components/terminal/live-total";
 import { Kpi } from "@/components/terminal/panel";
 import * as f from "@/lib/format";
 
-/** [arrival day, CoinGecko price that day, SOL still held, funds] */
+/** [arrival day, Coingecko price that day, SOL still held, funds] */
 export type Lot = [string, number, number, string];
 export type EntryCostProps = {
   lots: Lot[];
@@ -229,16 +228,16 @@ export function EntryCost(p: EntryCostProps) {
     <>
       <div className="grid grid-cols-2 border-b border-border sm:grid-cols-3 xl:grid-cols-6 xl:divide-x xl:divide-border">
         <Kpi label="ETF average entry" value={<span data-num="etf-avg-entry">{f.usd(p.avg, "detailed")}</span>} note={`median ${f.usd(p.median, "detailed")}, by SOL`} />
-        <Kpi label="SOL now" value={f.usd(live, "detailed")} note="CoinGecko API, live" />
+        <Kpi label="SOL now" value={f.usd(live, "detailed")} note="Live" />
         <Kpi label="Change" tone={tone(live - p.avg)} value={f.pct(live / p.avg - 1, { signed: true, decimals: 0 })} note="from the average entry" />
         <Kpi label="Paper result" tone={tone(paper)} value={signedUsd(paper)} note={`on ${f.sol(p.dated)} SOL with an arrival date, unrealized`} />
         <Kpi label="Under water" value={underText} note="of that SOL arrived above today's price" />
-        <Kpi label="With companies" tone={tone(combinedPaper)} value={signedUsd(combinedPaper)} note={`${p.companies.length} companies at CoinGecko average cost added; entry ${f.usd(p.combined.avg_entry, "detailed")}`} />
+        <Kpi label="With companies" tone={tone(combinedPaper)} value={signedUsd(combinedPaper)} note={`${p.companies.length} companies at Coingecko average cost added; entry ${f.usd(p.combined.avg_entry, "detailed")}`} />
       </div>
       <div className="grid lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
         <div className="min-w-0 border-b border-border px-3 pt-3 pb-2 lg:border-r lg:border-b-0">
           <p className="mb-2 font-sans text-[12px] text-muted-foreground">
-            One dot per arrival day, at CoinGecko&apos;s SOL price that day; dot area is the SOL still held. Hover or use the arrow keys for a day.
+            One dot per arrival day, at Coingecko&apos;s SOL price that day; dot area is the SOL still held. Hover or use the arrow keys for a day.
           </p>
           <EntryChart lots={p.lots} avg={p.avg} live={live} />
           <details className="mt-2 text-[12px]" onToggle={(e) => setTable(e.currentTarget.open)}>
@@ -321,7 +320,7 @@ export function EntryCost(p: EntryCostProps) {
             {e.reason} {f.sol(e.sol)} ({e.why})
           </span>
         ))}
-        . Results are unrealized. <CgCredit />
+        . Results are unrealized.
       </p>
     </>
   );

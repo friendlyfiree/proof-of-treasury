@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { OgCredit } from "@/lib/og-credit";
 import * as f from "@/lib/format";
 import { type Verdict, receipt, receiptIds } from "@/lib/receipt";
 
@@ -53,8 +54,13 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           <div style={{ display: "flex", fontSize: 26, color: MUTED, marginTop: 4 }}>
             {r.coverage !== null ? "of what it reports, found on-chain" : `held at ${r.addresses.toLocaleString("en-US")} addresses we traced`}
           </div>
-          <div style={{ display: "flex", fontSize: 18, color: MUTED, marginTop: "auto" }}>
-            {`Every address on the receipt links to a public explorer.${r.usd !== null ? " Prices: Data by CoinGecko API" : ""}`}
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 18, color: MUTED, marginTop: "auto" }}>
+            <div style={{ display: "flex" }}>Every address on the receipt links to a public explorer.</div>
+            {r.usd !== null ? (
+              <div style={{ display: "flex", marginTop: 10 }}>
+                <OgCredit color={MUTED} />
+              </div>
+            ) : null}
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", width: 452, background: PAPER, color: INK, padding: "26px 30px", position: "relative" }}>

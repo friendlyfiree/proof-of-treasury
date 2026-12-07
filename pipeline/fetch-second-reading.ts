@@ -1,7 +1,7 @@
-// The second reading: every attributed Solana wallet read again through CoinGecko's on-chain wallet balances API,
+// The second reading: every attributed Solana wallet read again through Coingecko's on-chain wallet balances API,
 // next to our own RPC reading in data/onchain/entities. It compares native SOL and liquid staking tokens, each LST at
 // the same SOL per token on both sides. Stake accounts are not wallet balances, so only RPC reads them. A wallet
-// CoinGecko gives no answer for is "not available", never a difference.
+// Coingecko gives no answer for is "not available", never a difference.
 import { readdirSync } from "node:fs";
 import { ATTRIBUTION, cg } from "./lib/coingecko.ts";
 import { readJson, writeJson } from "./lib/io.ts";
@@ -59,5 +59,5 @@ writeJson(OUT, {
   summary: { wallets: all.length, read: read.length, agree, differ: read.length - agree },
   wallets,
 });
-console.log(`${all.length} Solana wallets: CoinGecko read ${read.length}, ${agree} agree with RPC within ${AGREE_SOL} SOL${off ? " (endpoint not in this API plan)" : ""}`);
-for (const [a, w] of Object.entries(wallets)) if (w.cg !== null && Math.abs(w.cg - w.rpc) >= AGREE_SOL) console.log(`  ${w.id} ${a}: RPC ${w.rpc}, CoinGecko ${w.cg}`);
+console.log(`${all.length} Solana wallets: Coingecko read ${read.length}, ${agree} agree with RPC within ${AGREE_SOL} SOL${off ? " (endpoint not in this API plan)" : ""}`);
+for (const [a, w] of Object.entries(wallets)) if (w.cg !== null && Math.abs(w.cg - w.rpc) >= AGREE_SOL) console.log(`  ${w.id} ${a}: RPC ${w.rpc}, Coingecko ${w.cg}`);
