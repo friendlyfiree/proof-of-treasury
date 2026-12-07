@@ -55,11 +55,11 @@ export function btcTransfers(tx: BtcTx, owner: Map<string, string>, now = Date.n
   return toTransfers(net, () => ({ chain: "bitcoin", tx: tx.txid, time: confirmed ? tx.status.block_time! * 1000 : now, ...(confirmed ? {} : { pending: true }) }));
 }
 
-// EVM chains: the Blockscout API (no key needed).
-export const BLOCKSCOUT = { ethereum: "https://eth.blockscout.com/api/v2", arbitrum: "https://arbitrum.blockscout.com/api/v2" } as const;
+// EVM chains: Ethereum through the Blockscout API (no key needed), Arbitrum through Coingecko's on-chain transfers.
+export const BLOCKSCOUT = { ethereum: "https://eth.blockscout.com/api/v2" } as const;
 /** Avalanche C-Chain through Routescan's free Etherscan-style API (native AVAX). */
 export const ROUTESCAN_AVAX = "https://api.routescan.io/v2/network/mainnet/evm/43114/etherscan/api";
-export type EvmChain = keyof typeof BLOCKSCOUT | "avalanche";
+export type EvmChain = "ethereum" | "arbitrum" | "avalanche";
 const NATIVE_COIN: Record<EvmChain, string | null> = { ethereum: "ethereum", avalanche: "avalanche-2", arbitrum: null };
 /** Tokens counted per chain (lowercase address); anything else, such as airdropped spam, is ignored. wstETH counts as ETH at its stETH rate. */
 export const EVM_TOKENS: Partial<Record<EvmChain, Record<string, { coin: string; decimals: number; wst?: boolean }>>> = {

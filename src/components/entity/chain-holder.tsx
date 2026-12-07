@@ -109,7 +109,14 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
     ...(has((c) => c === "bitcoin") ? (["esplora"] as const) : []),
   ];
   const discSrc: SourceId[] = [h.kind === "etf" ? "issuer" : h.kind === "government" ? "cg-treasury-entity" : "cg-treasury-coin"];
-  const flowSrc: SourceId[] = [...(has((c) => c !== "bitcoin") ? (["evm-transfers"] as const) : []), ...(has((c) => c === "bitcoin") ? (["esplora"] as const) : []), "cg-market-chart"];
+  // Arbitrum transfers come from Coingecko's on-chain API, the other EVM chains from Blockscout and Routescan
+  const cgFlows = has((c) => c === "rain");
+  const flowSrc: SourceId[] = [
+    ...(cgFlows ? (["cg-wallet-transfers"] as const) : []),
+    ...(has((c) => c !== "bitcoin" && c !== "rain") ? (["evm-transfers"] as const) : []),
+    ...(has((c) => c === "bitcoin") ? (["esplora"] as const) : []),
+    "cg-market-chart",
+  ];
   const kpis = [
     { l: "On-chain value", s: [...chainSrc, "cg-simple-price"] as SourceId[], v: f.usd(h.usd), note: `${h.coins.map((r) => coinLabel(r.coin)).join(", ")}. Prices: Coingecko` },
     {
@@ -197,7 +204,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div className="xl:col-span-7">
-          <Panel code="FLOW" title="Latest transfers" meta={<Link href="/#live" className="hover:text-foreground">Live feed &rarr;</Link>} credit="cg" source={flowSrc} i={1}>
+          <Panel code="FLOW" title="Latest transfers" meta={<Link href="/#live" className="hover:text-foreground">Live feed &rarr;</Link>} credit={cgFlows ? ["cg", "gt"] : "cg"} source={flowSrc} i={1}>
             {h.recurring ? (
               <p className="border-b border-border px-3 py-2 font-sans text-[12px] leading-relaxed text-muted-foreground">
                 <span className="mr-1.5 font-mono text-[12px] tracking-wider text-accent uppercase">{h.recurring.label}</span>

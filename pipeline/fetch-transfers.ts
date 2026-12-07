@@ -3,7 +3,7 @@
 // - Solana: IN and OUT events from data/onchain/flows.json (run fetch-flows.ts first).
 // - Bitcoin: the latest transactions of each address, through Esplora (mempool.space, blockstream.info).
 // - Ethereum: native ETH and known tokens (stETH, wstETH, WETH, USDT, USDC, WLD), through Blockscout.
-// - Arbitrum: RAIN, through Blockscout. Avalanche C-Chain: native AVAX, through Routescan.
+// - Arbitrum: RAIN, through Coingecko's on-chain wallet transfers. Avalanche C-Chain: native AVAX, through Routescan.
 // Also writes, per chain, the most recently active addresses ("hot"), which /api/live polls every few
 // seconds, and the keys it needs to net new transactions the same way. BNB and HYPE are not read yet.
 import { existsSync, readdirSync } from "node:fs";
@@ -104,7 +104,7 @@ const wstRate = await fetch("https://ethereum-rpc.publicnode.com", {
   .then((j) => Number(BigInt(j.result)) / 1e18)
   .catch(() => 1);
 
-async function blockscout<T>(chain: Exclude<EvmChain, "avalanche">, path: string): Promise<T[]> {
+async function blockscout<T>(chain: keyof typeof BLOCKSCOUT, path: string): Promise<T[]> {
   for (let attempt = 0; ; attempt++) {
     const res = await fetch(`${BLOCKSCOUT[chain]}${path}`, { signal: AbortSignal.timeout(20_000) }).catch((err: Error) => err);
     if (!(res instanceof Error) && res.ok) return ((await res.json()) as { items: T[] }).items ?? [];
@@ -121,11 +121,32 @@ async function routescan(address: string): Promise<BsTx[]> {
   if (!Array.isArray(body.result)) return [];
   return body.result.map((t) => ({ hash: t.hash, timestamp: new Date(Number(t.timeStamp) * 1000).toISOString(), from: { hash: t.from }, to: { hash: t.to }, value: t.value, result: t.isError === "0" ? "success" : "error" }));
 }
+// Arbitrum: Coingecko's on-chain transfers of each wallet, in windows of up to 30 days back HISTORY_DAYS
+// (Blockscout's Arbitrum API answers 403 behind a browser check). Loaded on first use, so the other
+// chains still run without a Coingecko key.
+type CgTransfer = { attributes: { tx_hash: string; block_timestamp: string; from_address: string; to_address: string; token_address: string; amount_raw: string; decimals: number } };
+async function coingecko(network: string, address: string): Promise<BsTokenTransfer[]> {
+  const { cg } = await import("./lib/coingecko.ts");
+  const out: BsTokenTransfer[] = [];
+  const now = Math.floor(Date.now() / 1000);
+  for (let to = now; to > now - HISTORY_DAYS * 86_400; to -= 30 * 86_400) {
+    let cursor: string | null = null;
+    for (let page = 0; page < 5; page++) {
+      const params = { from: String(to - 30 * 86_400 + 1), to: String(to), per_page: "300", ...(cursor ? { cursor } : {}) };
+      const { body } = await cg<{ data: CgTransfer[]; meta?: { next_cursor?: string | null } }>(`/onchain/networks/${network}/wallets/${address}/transfers`, params, 30 * 60_000);
+      for (const { attributes: t } of body.data)
+        out.push({ transaction_hash: t.tx_hash, timestamp: t.block_timestamp, from: { hash: t.from_address }, to: { hash: t.to_address }, total: { value: t.amount_raw, decimals: String(t.decimals) }, token: { address: t.token_address } });
+      cursor = body.meta?.next_cursor ?? null;
+      if (!cursor) break;
+    }
+  }
+  return out;
+}
 await pool(jobs, 2, async ({ e, chain, a }) => {
   await sleep(400);
   try {
     const txs = chain === "avalanche" ? await routescan(a) : chain === "ethereum" ? await blockscout<BsTx>(chain, `/addresses/${a}/transactions`) : [];
-    const tokens = chain === "avalanche" ? [] : await blockscout<BsTokenTransfer>(chain, `/addresses/${a}/token-transfers?type=ERC-20`);
+    const tokens = chain === "avalanche" ? [] : chain === "arbitrum" ? await coingecko("arbitrum", a) : await blockscout<BsTokenTransfer>(chain, `/addresses/${a}/token-transfers?type=ERC-20`);
     for (const t of [...txs.map((x) => x.timestamp), ...tokens.map((x) => x.timestamp)]) seen(a.toLowerCase(), Date.parse(t));
     evmBy[chain].txs.push(...txs);
     evmBy[chain].tokens.push(...tokens);
@@ -176,7 +197,7 @@ const group = (owner: Map<string, string>) => {
 };
 
 writeJson(OUT, {
-  note: `Transfers of attributed ETFs, treasury companies and governments over the last ${WINDOW_DAYS} days, worth ${MIN_USD} USD or more at the current Coingecko price, netted per entity. Solana from fetch-flows.ts, Bitcoin through Esplora, Ethereum and Arbitrum through Blockscout, Avalanche through Routescan. BNB and HYPE are not read yet.`,
+  note: `Transfers of attributed ETFs, treasury companies and governments over the last ${WINDOW_DAYS} days, worth ${MIN_USD} USD or more at the current Coingecko price, netted per entity. Solana from fetch-flows.ts, Bitcoin through Esplora, Ethereum through Blockscout, Arbitrum through Coingecko, Avalanche through Routescan. Holder pages also keep older transfers, back ${HISTORY_DAYS} days. BNB and HYPE are not read yet.`,
   fetched_at: new Date().toISOString(),
   window_days: WINDOW_DAYS,
   history_days: HISTORY_DAYS,

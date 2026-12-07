@@ -118,6 +118,11 @@ export default function Methodology() {
         such as stake account moves, and moves newer than its last run come from Solana RPC and are marked so. Native SOL under 0.01 and tokens the
         site cannot price are left out. A move between two wallets of the same holder shows once, as MOVE; a liquid staking token burned at its pool for SOL shows as REDEEM. Where both sources have a transaction, a difference in its SOL is noted in the pipeline status, not on the page.
       </p>
+      <p className={P}>
+        Holders on Bitcoin and EVM chains list their transfers of up to the last 180 days: BTC through the public Esplora API, Ethereum through
+        Blockscout, RAIN on Arbitrum through Coingecko&apos;s wallet transfers endpoint and AVAX through Routescan. The live feed on the home page
+        keeps the last 30 days.
+      </p>
 
       <h2 className={H2} id="entry-prices">
         Entry prices
