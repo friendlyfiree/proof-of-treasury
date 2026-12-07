@@ -29,7 +29,9 @@ const amt = (n: number | null | undefined) => (n === null || n === undefined ? "
 
 /** Each coin of a holder on Bitcoin and EVM chains: what it discloses next to what its attributed addresses hold. */
 /** USD at Coingecko prices; a Coingecko wallet reading in the table adds the on-chain credit. */
-export const coinCredit = (h: ChainHolder): CreditKind[] => (h.coins.some((r) => r.coingecko_wallets != null) ? ["cg", "gt"] : ["cg"]);
+/** GeckoTerminal joins the Coingecko API credit when Coingecko's on-chain API read any of the holder's addresses. */
+export const coinCredit = (h: ChainHolder): CreditKind[] =>
+  h.coins.some((r) => r.coingecko_wallets != null || r.addresses.some((a) => a.source === "coingecko")) ? ["cg", "gt"] : ["cg"];
 
 export function CoinTable({ h }: { h: ChainHolder }) {
   const gov = h.kind === "government";
@@ -239,6 +241,11 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
                         {f.shortAddress(a.address)}
                       </ExtLink>
                       <span className={`tabular-nums ${a.amount ? "" : "text-dim"}`}>
+                        {a.source ? (
+                          <span className="mr-2 text-dim" title={a.reason ? `RPC counts: ${a.reason}` : `Coingecko ${amt(a.coingecko ?? 0)}, RPC ${amt(a.rpc ?? 0)}`}>
+                            {a.source === "coingecko" ? "Coingecko" : "RPC"}
+                          </span>
+                        ) : null}
                         {amt(a.amount)} {coinLabel(a.coin)}
                       </span>
                     </div>

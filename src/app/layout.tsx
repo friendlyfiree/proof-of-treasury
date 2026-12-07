@@ -112,7 +112,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
               {twice?.read ? (
                 <Link href="/methodology#read-twice" className="tabular-nums hover:text-foreground">
-                  {twice.read} SOLANA WALLETS READ TWICE, {twice.agree === twice.read ? "ALL AGREE" : `${twice.agree} AGREE`}
+                  {twice.read} SOLANA WALLETS FROM COINGECKO, RPC CHECK {twice.agree === twice.read ? "AGREES" : `DIFFERS ON ${twice.read - twice.agree}`}
                 </Link>
               ) : null}
               <Link href="/methodology" className="ml-auto hover:text-foreground">

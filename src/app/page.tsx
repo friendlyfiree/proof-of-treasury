@@ -9,7 +9,7 @@ import { LiveTotal, RepricedAt } from "@/components/terminal/live-total";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBar, ExtLink, RISK_NOTE, Risk, SolChange } from "@/components/ui";
 import { type Prices, simulate } from "@/lib/mnav";
-import { flowsData, latestPurchases, liveFeed, mnavData, rows, solPrice, terminalStats } from "@/lib/data";
+import { flowsData, latestPurchases, liveFeed, mnavData, rows, solPrice, terminalStats, walletCredit } from "@/lib/data";
 import { LiveTransfers } from "@/components/live/live-transfers";
 import * as f from "@/lib/format";
 import { CgText } from "@/components/cg";
@@ -133,7 +133,7 @@ export default function Overview() {
 
       <div className="grid gap-3 lg:grid-cols-3">
         <div className="min-w-0 lg:col-span-2">
-          <Panel code="PROOF" title="Proof leaderboard" meta={<Link href="/etfs" className="hover:text-foreground">All ETFs &rarr;</Link>} credit="cg" i={1}>
+          <Panel code="PROOF" title="Proof leaderboard" meta={<Link href="/etfs" className="hover:text-foreground">All ETFs &rarr;</Link>} credit={walletCredit()} i={1}>
             <ProofBoard list={map.list} />
           </Panel>
         </div>
