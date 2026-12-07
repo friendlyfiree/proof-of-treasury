@@ -108,7 +108,7 @@ export default function Methodology() {
       <h2 className={H2}>Latest transfers</h2>
       <p className={P}>
         Each transaction is netted per holder: what reached its attributed addresses minus what left them, so moves between its own addresses cancel
-        out. Transfers under $1,000 are left out. All attributed addresses are re-read daily; the most recently active ones are checked again every
+        out. Transfers under $1,000 are left out. All attributed addresses are re-read twice a day; the most recently active ones are checked again every
         few seconds, so new transfers show up as they land. An OUT is coins leaving the attributed addresses to an address not attributed to the
         same holder.
       </p>
@@ -170,11 +170,11 @@ export default function Methodology() {
         a page with the labels on.
       </p>
       <p className={P}>
-        The pipeline, the wallet registry and every daily snapshot are public in the{" "}
+        The pipeline and the wallet registry are public in the{" "}
         <a href="https://github.com/friendlyfiree/proof-of-treasury" className="text-link underline-offset-2 hover:underline">
           GitHub repository
         </a>
-        , so the git history doubles as the time series. Each holder&apos;s check is also published as JSON:{" "}
+        , and each refresh keeps its data there as a download for 30 days. Each holder&apos;s check is also published as JSON:{" "}
         <a href="/api/verify" className="text-link underline-offset-2 hover:underline">
           /api/verify
         </a>{" "}
