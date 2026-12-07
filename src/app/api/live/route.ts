@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import raw from "../../../../data/onchain/transfers.json";
+import mnav from "../../../../data/coingecko/mnav.json";
 import { cgRequest, hasCgKey } from "@/lib/server/coingecko";
 import { rpcPost } from "@/lib/server/rpc";
 import { type FeedEvent, eventKey } from "@/lib/feed";
@@ -100,7 +101,12 @@ export async function GET() {
     hasCgKey() ? fetch(url, { headers, next: { revalidate: 60 } }).then((r) => (r.ok ? (r.json() as Promise<Record<string, { usd: number }>>) : null)).catch(() => null) : null,
   ]);
   const prices = Object.fromEntries(COINS.map((c) => [c, priceBody?.[c]?.usd ?? null]));
-  const big = (t: FeedEvent) => (prices[t.coin] ? t.amount * prices[t.coin]! >= MIN_USD : true);
+  // small moves stay out; without live prices they are sized at the stored ones, which the answer does not pass on as live
+  const saved = (mnav as unknown as { prices: Record<string, { usd: number | null }> }).prices;
+  const big = (t: FeedEvent) => {
+    const usd = prices[t.coin] ?? saved[t.coin]?.usd ?? null;
+    return usd ? t.amount * usd >= MIN_USD : true;
+  };
   const events = [...new Map([...(btc ?? []), ...(eth ?? []), ...(sol ?? [])].filter(big).map((t) => [eventKey(t), t])).values()].sort((a, b) => b.time - a.time).slice(0, 60);
   return NextResponse.json({
     attribution: "Prices: Powered by Coingecko API, https://www.coingecko.com/en/api",

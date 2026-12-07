@@ -25,7 +25,7 @@ function items(live: boolean): Item[] {
   for (const [coin, label, usd] of coins) if (usd) out.push({ key: coin, label, value: f.usd(usd, "detailed"), live: { coin, usd } });
   // what the ETFs paid for the SOL they hold, against the live price (the COST panel on /etfs)
   const avg = underwater()?.etf.avg_entry;
-  if (avg && price) out.splice(1, 0, { key: "etf-entry", href: "/etfs#cost", label: "ETF AVG ENTRY", value: f.usd(avg, "detailed"), entry: { avg, usd: price.usd } });
+  if (avg && price) out.splice(out.findIndex((it) => it.key === "solana") + 1, 0, { key: "etf-entry", href: "/etfs#cost", label: "ETF AVG ENTRY", value: f.usd(avg, "detailed"), entry: { avg, usd: price.usd } });
   const staking = etfStaking();
   if (staking?.sol) out.push({ key: "etf-staking", href: "/staking#rwd", label: "ETF STAKING LAST EPOCH", value: `+${f.sol(staking.sol, "detailed")} SOL${staking.usd ? ` (${f.usd(staking.usd)})` : ""}` });
   const all = rows();
