@@ -1,0 +1,232 @@
+{
+  "attribution": "Powered by Coingecko API",
+  "source": "/rwas/{id}?tokens=true&tokenized_market_data=true",
+  "note": "Holders listed as real-world assets: logo, tokens on Solana and the aggregated on-chain price of their tokenized shares (not the exchange price).",
+  "fetched_at": "2026-12-07T07:42:46.529Z",
+  "holders": {
+    "forward-industries": {
+      "rwa": "forward-industries",
+      "name": "Forward Industries",
+      "symbol": "FWDI",
+      "image": "https://coin-images.coingecko.com/coins/images/102178979/small/42386.jpg?1790820308",
+      "price": 3.2934852081421706,
+      "volume_24h": 115250.07859205687,
+      "change_24h": 6.79299,
+      "price_updated": "2026-12-07T07:39:20Z",
+      "solana": [
+        {
+          "name": "Forward Industries, Inc. (Backpack Securities)",
+          "symbol": "FWDI",
+          "address": "FWDtiB5fXHdVAewPqvHPL2dh4aBC1C6GacQbePoQXKjz",
+          "issuer": "Backpack Securities"
+        }
+      ],
+      "chains": 3,
+      "read_at": "2026-12-07T07:42:46.526Z"
+    },
+    "defi-dev": {
+      "rwa": "defi-development-corp",
+      "name": "DeFi Development Corp.",
+      "symbol": "DFDV",
+      "image": "https://coin-images.coingecko.com/coins/images/66919/small/DFDVx.png?1751053171",
+      "price": 2.135051762390407,
+      "volume_24h": 62722.86889555891,
+      "change_24h": 2.1123,
+      "price_updated": "2026-12-07T07:39:20Z",
+      "solana": [
+        {
+          "name": "DFDV xStock",
+          "symbol": "DFDVX",
+          "address": "Xs2yquAgsHByNzx68WJC55WHjHBvG9JsMB7CWjTLyPy",
+          "issuer": "xStocks"
+        }
+      ],
+      "chains": 6,
+      "read_at": "2026-12-07T07:42:46.527Z"
+    },
+    "solana-company": {
+      "rwa": "helius-medical-technologies",
+      "name": "Helius Medical Technologies",
+      "symbol": "HSDT",
+      "image": "https://coin-images.coingecko.com/coins/images/69632/small/Ticker_HSDTx__Company_Name_Helius_Medical_Technologies__size_200x200.png?1759233592",
+      "price": null,
+      "volume_24h": null,
+      "change_24h": null,
+      "price_updated": null,
+      "solana": [
+        {
+          "name": "Helius Medical Technologies xStock",
+          "symbol": "HSDTX",
+          "address": "XsicTFC7G68d74FaYDctWggkKDgkMx8LpNoFNr81TrF",
+          "issuer": "xStocks"
+        }
+      ],
+      "chains": 2,
+      "read_at": "2026-12-07T07:42:46.527Z"
+    },
+    "galaxy-digital-holdings-ltd": {
+      "rwa": "galaxy-digital",
+      "name": "Galaxy Digital",
+      "symbol": "GLXY",
+      "image": "https://coin-images.coingecko.com/coins/images/102172495/small/glxyon_160x160.png?1773507327",
+      "price": 10.507930503105877,
+      "volume_24h": 39562.18962235324,
+      "change_24h": 6.20383,
+      "price_updated": "2026-12-07T07:39:20Z",
+      "solana": [
+        {
+          "name": "Galaxy Digital (Ondo Tokenized)",
+          "symbol": "GLXYON",
+          "address": "CkWmEM2J79k6AjAwyQVHXteFucAL1zQrKLxLqJHondo",
+          "issuer": "Ondo Finance"
+        },
+        {
+          "name": "Galaxy Digital xStock",
+          "symbol": "GLXYX",
+          "address": "Xs3c2aZenyRQwXjki5MDxJEJ2km27ef2rWQMFWx7QKJ",
+          "issuer": "xStocks"
+        }
+      ],
+      "chains": 8,
+      "read_at": "2026-12-07T07:42:46.527Z"
+    },
+    "bitgo-holdings": {
+      "rwa": "bitgo-holdings",
+      "name": "BitGo Holdings",
+      "symbol": "BTGO",
+      "image": "https://coin-images.coingecko.com/coins/images/71702/small/btgoon_160x160.png?1769009385",
+      "price": 2.700883794975316,
+      "volume_24h": 1852.7844804247609,
+      "change_24h": -14.56475,
+      "price_updated": "2026-12-07T07:39:20Z",
+      "solana": [
+        {
+          "name": "BitGo Holdings (Ondo Tokenized Stock)",
+          "symbol": "BTGOON",
+          "address": "bgJWGuQxyoyFeXwzYZKBmoujVdatGFYPNFnv1a6ondo",
+          "issuer": "Ondo Finance"
+        },
+        {
+          "name": "Bitgo xStock",
+          "symbol": "BTGOX",
+          "address": "XsvHMmbDcd14DHHW16PkxPGW7ks77ehxUv1E9Zmxgj4",
+          "issuer": "xStocks"
+        }
+      ],
+      "chains": 8,
+      "read_at": "2026-12-07T07:42:46.528Z"
+    },
+    "exodus-movement": {
+      "rwa": "exodus-movement",
+      "name": "Exodus Movement",
+      "symbol": "EXOD",
+      "image": "https://coin-images.coingecko.com/coins/images/102172486/small/exodon_160x160.png?1773507028",
+      "price": 3.6619467568023354,
+      "volume_24h": 3.6048203873962192,
+      "change_24h": 44.21375,
+      "price_updated": "2026-12-07T07:39:20Z",
+      "solana": [
+        {
+          "name": "Exodus Movement (Ondo Tokenized)",
+          "symbol": "EXODON",
+          "address": "CJRoTbu98waCCuLFfLuJ2kXawLk889fqW4UAAbwondo",
+          "issuer": "Ondo Finance"
+        }
+      ],
+      "chains": 7,
+      "read_at": "2026-12-07T07:42:46.528Z"
+    },
+    "lion-group-holding": {
+      "rwa": "lion-group-holding",
+      "name": "Lion Group Holding",
+      "symbol": "LGHL",
+      "image": "https://coin-images.coingecko.com/coins/images/102177574/small/82140eb8c990441c462a6cde85c6ffcb.jpeg?1789118365",
+      "price": null,
+      "volume_24h": null,
+      "change_24h": null,
+      "price_updated": null,
+      "solana": [],
+      "chains": 2,
+      "read_at": "2026-12-07T07:42:46.528Z"
+    },
+    "fidelity-fsol": {
+      "rwa": "fidelity-solana-fund",
+      "name": "Fidelity Solana Fund",
+      "symbol": "FSOL",
+      "image": "https://coin-images.coingecko.com/coins/images/102172487/small/fsolon_160x160.png?1773507075",
+      "price": 7.830633055194633,
+      "volume_24h": 17.816979987448427,
+      "change_24h": null,
+      "price_updated": "2026-12-04T14:07:20Z",
+      "solana": [
+        {
+          "name": "Fidelity Solana Fund (Ondo Tokenized)",
+          "symbol": "FSOLON",
+          "address": "BJhPr9SM7uZTZXHeSLYmUk7CjGQq1esFkVxPF5tondo",
+          "issuer": "Ondo Finance"
+        }
+      ],
+      "chains": 5,
+      "read_at": "2026-12-07T07:42:46.528Z"
+    },
+    "cea-industries": {
+      "rwa": "cea-industries",
+      "name": "CEA Industries",
+      "symbol": "BNC",
+      "image": "https://coin-images.coingecko.com/coins/images/102178415/small/CEA_bstock.png?1789526108",
+      "price": 2.5585403289223345,
+      "volume_24h": 6808970.088879839,
+      "change_24h": 3.16174,
+      "price_updated": "2026-12-07T07:39:20Z",
+      "solana": [],
+      "chains": 2,
+      "read_at": "2026-12-07T07:42:46.528Z"
+    },
+    "hyperliquid-strategies-inc": {
+      "rwa": "hyperliquid-strategies",
+      "name": "Hyperliquid Strategies",
+      "symbol": "PURR",
+      "image": "https://coin-images.coingecko.com/coins/images/102173848/small/purron_160x160.png?1781494632",
+      "price": 7.487789044034411,
+      "volume_24h": 20103.597918043994,
+      "change_24h": -5.19135,
+      "price_updated": "2026-12-07T07:39:20Z",
+      "solana": [
+        {
+          "name": "Hyperliquid Strategies (Ondo Tokenized)",
+          "symbol": "PURRON",
+          "address": "rsiKbHCdsvmExvDfkYWypAXFsqKz6V8XuoxbkHtondo",
+          "issuer": "Ondo Finance"
+        },
+        {
+          "name": "Hyperliquid Strategies (Backpack Securities)",
+          "symbol": "PURR",
+          "address": "PURRaGKXwD9rdZw851PnRDBMuDGopxrDGCM6GMHA9vh",
+          "issuer": "Backpack Securities"
+        }
+      ],
+      "chains": 4,
+      "read_at": "2026-12-07T07:42:46.528Z"
+    },
+    "enlivex": {
+      "rwa": "enlivex-therapeutics",
+      "name": "Enlivex Therapeutics",
+      "symbol": "ENLV",
+      "image": "https://coin-images.coingecko.com/coins/images/102172484/small/enlvon_160x160.png?1773506977",
+      "price": 1.0073028156869355,
+      "volume_24h": 3.287821052223772,
+      "change_24h": null,
+      "price_updated": "2026-12-05T20:17:10Z",
+      "solana": [
+        {
+          "name": "Enlivex Therapeutics (Ondo Tokenized)",
+          "symbol": "ENLVON",
+          "address": "BncvtBGs4JqgYZwUoq3EN9q9HUFqJKTfWpvCsHCondo",
+          "issuer": "Ondo Finance"
+        }
+      ],
+      "chains": 4,
+      "read_at": "2026-12-07T07:42:46.529Z"
+    }
+  }
+}
