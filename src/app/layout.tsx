@@ -12,7 +12,7 @@ import { holderCase } from "@/lib/cases";
 import { Age } from "@/components/terminal/ago";
 import { LiveSlot } from "@/components/terminal/live-slot";
 import { StaleNotice } from "@/components/terminal/stale-notice";
-import { chainRows, rows, secondReading, sources, terminalStats } from "@/lib/data";
+import { chainRows, rows, secondReading, sources, terminalStats, transferCounts } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COMMANDS, PANELS } from "@/lib/nav";
 import { receiptIds } from "@/lib/receipt";
@@ -40,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const all = rows();
   const stats = terminalStats();
   const twice = secondReading()?.summary;
+  const moves = transferCounts();
   const rcpt = new Set(receiptIds());
 
   const entries: Entry[] = [
@@ -116,6 +117,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {twice?.read ? (
                 <Link href="/methodology#read-twice" data-source="cg-wallet-balances rpc-accounts" className="inline-flex min-h-6 items-center tabular-nums hover:text-foreground">
                   {twice.read} SOLANA WALLETS FROM COINGECKO, RPC CHECK {twice.agree === twice.read ? "AGREES" : `DIFFERS ON ${twice.read - twice.agree}`}
+                </Link>
+              ) : null}
+              {moves?.total ? (
+                <Link href="/methodology#transfers" data-source="cg-wallet-transfers rpc-signatures" className="inline-flex min-h-6 items-center tabular-nums hover:text-foreground">
+                  COINGECKO READ {moves.coingecko} OF {moves.total} TRANSFERS (LAST 30 DAYS)
                 </Link>
               ) : null}
               <Link href="/methodology" className="ml-auto inline-flex min-h-6 items-center hover:text-foreground">

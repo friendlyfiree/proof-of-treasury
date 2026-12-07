@@ -16,7 +16,7 @@ import { Logo } from "@/components/logo";
 import { rowLogo } from "@/lib/logos";
 import { dailyTest, holderCase } from "@/lib/cases";
 import { chainHolder, chainHolderIds } from "@/lib/holder";
-import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, rewards, row, rows, secondReading, solPrice, validators } from "@/lib/data";
+import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, rewards, row, rows, secondReading, holderTransfers, solPrice, validators } from "@/lib/data";
 import * as f from "@/lib/format";
 import { STAKE_POOLS } from "@/lib/stake-pools";
 import { type Prices, riskLevel, simulate } from "@/lib/mnav";
@@ -92,6 +92,8 @@ export default async function EntityPage({ params }: Props) {
   const tx = fd && fi >= 0 ? fd.events.filter((e) => e.f === fi) : [];
   const t30 = fd && fi >= 0 ? fd.totals["30"][fi] : null;
   const net30 = t30 ? t30.in - t30.out : null;
+  // the 30-day transfer list: Coingecko's wallet transfers, and Solana RPC for the moves it does not show
+  const ht = r.registry_id ? holderTransfers(r.registry_id) : null;
   // on-chain balance over the flow window, rebuilt backwards from today's balance and each IN or OUT
   const rebuilt: [number, number][] = [];
   if (oc && tx.length && fd) {
@@ -264,8 +266,8 @@ export default async function EntityPage({ params }: Props) {
             </Panel>
           ) : null}
 
-          {tx.length || r.kind === "etf" ? (
-            <Panel code="FLOW" title="Transactions on Solana" source={["rpc-signatures", "rpc-transaction", "registry"]} meta={<Link href="/flows" className="hover:text-foreground">All funds &rarr;</Link>} i={2}>
+          {tx.length || ht?.rows.length || r.kind === "etf" ? (
+            <Panel code="FLOW" title="Transfers on Solana" credit={ht?.coingecko ? "gt" : undefined} source={["cg-wallet-transfers", "rpc-signatures", "rpc-transaction"]} meta={<Link href="/flows" className="hover:text-foreground">All funds &rarr;</Link>} i={2}>
               {t30 && (
                 <div className="grid grid-cols-4 divide-x divide-border border-b border-border text-[12px]">
                   {[
@@ -281,23 +283,31 @@ export default async function EntityPage({ params }: Props) {
                   ))}
                 </div>
               )}
-              {tx.length ? (
+              {ht?.rows.length ? (
                 <ul className="max-h-[300px] overflow-auto">
-                  {tx.slice(0, 30).map((e) => (
-                    <li key={`${e.sig}-${e.k}`} className="border-t border-border first:border-t-0 hover:bg-muted/60">
+                  {ht.rows.slice(0, 60).map((e) => (
+                    <li key={e.id} className="border-t border-border first:border-t-0 hover:bg-muted/60">
                       <a href={`https://solscan.io/tx/${e.sig}`} target="_blank" rel="noopener noreferrer" className="flex items-baseline gap-3 px-3 py-1.5 text-[12px]">
                         <Ago t={e.t} className="w-14 shrink-0 text-[12px] text-dim tabular-nums" />
                         <span className={`w-[62px] shrink-0 text-[12px] font-semibold tracking-wider ${e.k === "IN" ? "text-positive" : e.k === "OUT" ? "text-negative" : e.k === "STAKE" ? "text-accent" : "text-muted-foreground"}`}>{e.k}</span>
-                        <span className="tabular-nums">{f.sol(e.s, "detailed")} SOL</span>
-                        <span className="ml-auto truncate text-muted-foreground">{e.c ?? ""}</span>
+                        <span className="tabular-nums">
+                          {f.sol(e.amount, "detailed")} {e.symbol}
+                        </span>
+                        <span className="ml-auto min-w-0 truncate text-muted-foreground">{e.c ? (e.k === "MOVE" || e.k === "REDEEM" || e.k === "MINT" ? e.c : `${e.k === "IN" || e.k === "UNSTAKE" ? "from" : "to"} ${e.c}`) : ""}</span>
+                        <span className="w-[70px] shrink-0 text-right text-[12px] text-dim" title={e.src === "coingecko" ? "Coingecko wallet transfers" : "Solana RPC: not in Coingecko's transfers, such as a stake account move or one newer than its last run"}>
+                          {e.src === "coingecko" ? "Coingecko" : "Solana RPC"}
+                        </span>
                       </a>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="px-3 py-3 text-muted-foreground">No transactions of 1 SOL or more in the last 32 days.</p>
+                <p className="px-3 py-3 text-muted-foreground">No transfers of 1 SOL or more in the last 30 days.</p>
               )}
-              <p className="border-t border-border px-3 py-1.5 font-sans text-[12px] text-dim">OUT means SOL left the wallets attributed to this fund: a redemption, or a move to a wallet not yet attributed.</p>
+              <p className="border-t border-border px-3 py-1.5 font-sans text-[12px] text-dim">
+                IN and OUT are coins reaching or leaving the wallets attributed to this {r.kind === "etf" ? "fund" : "company"}, MOVE is between two of them, REDEEM a liquid staking token handed back to its pool for SOL; 1 SOL or more.
+                {ht?.total ? ` Coingecko read ${ht.coingecko} of ${ht.total} transfers (last 30 days); the rest come from Solana RPC.` : ""}
+              </p>
             </Panel>
           ) : null}
 

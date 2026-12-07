@@ -85,7 +85,7 @@ export default function Overview() {
               each day, checked against what they disclose, and watched live. Valued at live prices, <CgText />, <RepricedAt />
             </p>
             {fd ? (
-              <Panel id="live" code="LIVE" title="Live transfers" meta="Valued at the hour of each transfer" credit="cg" source={["rpc-signatures", "rpc-transaction", "evm-transfers", "esplora", "cg-market-chart", "registry"]} className="mt-5" i={1}>
+              <Panel id="live" code="LIVE" title="Live transfers" meta="Valued at the hour of each transfer" credit={fd.ctx.indexed?.length ? ["cg", "gt"] : "cg"} source={["rpc-signatures", "rpc-transaction", "cg-wallet-transfers", "evm-transfers", "esplora", "cg-market-chart", "registry"]} className="mt-5" i={1}>
                 <LiveTransfers initial={initial} ctx={fd.ctx} prices={fd.prices} addresses={feed?.addresses ?? stats.wallets} hot={feed?.hot ?? 0} />
               </Panel>
             ) : null}

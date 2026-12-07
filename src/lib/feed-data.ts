@@ -106,9 +106,14 @@ export function feedData(): FeedData | null {
   // every holder, not only those in the first rows: a live poll can bring a move from any of them
   const shown = holders;
   const usedVotes = new Set(events.filter((e) => e.type === "STAKE" || e.type === "UNSTAKE").map((e) => e.cp));
+  const cgHashes = new Set((read<{ transfers: { hash: string }[] }>("coingecko/transfers.json")?.transfers ?? []).map((t) => t.hash));
   return {
     events,
-    ctx: { holders: shown, validators: Object.fromEntries(Object.entries(validators).filter(([v]) => usedVotes.has(v))) },
+    ctx: {
+      holders: shown,
+      validators: Object.fromEntries(Object.entries(validators).filter(([v]) => usedVotes.has(v))),
+      indexed: [...cgHashes].filter((h) => events.some((e) => e.chain === "solana" && e.tx === h)),
+    },
     fetched_at: transfers.fetched_at > flows.fetched_at ? transfers.fetched_at : flows.fetched_at,
     prices: Object.fromEntries(Object.entries(snap).map(([c, p]) => [c, p.usd])),
   };

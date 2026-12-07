@@ -951,6 +951,109 @@ export function solShare(onchainSol: number): { companies: number; withEtfs: num
   return { companies: companies / circ, withEtfs: (companies + etfs) / circ, onchain: onchainSol / circ, circulating: circ, at: s.fetched_at };
 }
 
+// ---------- transfers: Coingecko first, Solana RPC for the rest ----------
+
+type CgTransferRow = { id: string; hash: string; time: number; direction: "in" | "out"; token: string; symbol: string; amount: number; sol: number; wallet: string; counterparty: string; entity: string };
+type CgTransferFile = { fetched_at: string; window_days: number; transfers: CgTransferRow[] };
+
+/** One row of a holder's 30-day transfer list. src: Coingecko's wallet transfers, or a Solana RPC flow event Coingecko does not cover. */
+export type HolderTransfer = { id: string; t: number; k: FlowKind | "MOVE" | "REDEEM" | "MINT"; amount: number; symbol: string; sol: number; c: string | null; sig: string; src: "coingecko" | "rpc" };
+
+const TRANSFER_MIN_SOL = 1;
+
+let owners: Map<string, string> | null = null;
+/** Every attributed Solana wallet and the holder it belongs to. */
+function walletOwners(): Map<string, string> {
+  owners ??= new Map(
+    rows()
+      .filter((r) => r.registry_id)
+      .flatMap((r) => (onchainEntity(r.registry_id!)?.wallets ?? []).filter((w) => w.kind === "wallet").map((w) => [w.address, r.registry_id!] as [string, string])),
+  );
+  return owners;
+}
+const TRANSFER_DAYS = 30;
+
+/**
+ * A holder's transfers over the last 30 days, 1 SOL or more: Coingecko's rows first, then every Solana RPC flow event
+ * whose transaction Coingecko does not show (stake account moves, moves newer than its last run). No RPC move is dropped.
+ */
+export function holderTransfers(registryId: string): { rows: HolderTransfer[]; coingecko: number; total: number; at: string | null } | null {
+  const cgFile = read<CgTransferFile>("coingecko/transfers.json");
+  const flowFile = read<{ fetched_at: string; events: FlowFileEvent[] }>("onchain/flows.json");
+  if (!cgFile && !flowFile) return null;
+  const end = Math.max(Date.parse(cgFile?.fetched_at ?? "") || 0, Date.parse(flowFile?.fetched_at ?? "") || 0);
+  const start = end - TRANSFER_DAYS * 86_400_000;
+  const events = (flowFile?.events ?? []).filter((e) => e.fund === registryId && e.time >= start);
+  // a stake move is one RPC event; the wallet side Coingecko shows of it stays out
+  const stakeSigs = new Set(events.filter((e) => e.type === "STAKE" || e.type === "UNSTAKE").map((e) => e.sig));
+  const tickers = new Map(rows().filter((r) => r.registry_id).map((r) => [r.registry_id!, r.ticker ?? r.name]));
+  // the same public labels the RPC flow events carry, such as an exchange deposit address
+  const known = new Map((flowFile?.events ?? []).filter((e) => e.counterparty && e.counterparty_label).map((e) => [e.counterparty!, e.counterparty_label!]));
+  const label = (a: string) => {
+    const o = walletOwners().get(a);
+    return o ? `${tickers.get(o) ?? o} wallet` : (known.get(a) ?? shortAddress(a));
+  };
+  // a move between two of the holder's own wallets shows once, from the sending side
+  const own = (a: string) => walletOwners().get(a) === registryId;
+  const ticker = tickers.get(registryId) ?? registryId;
+  const cgRows: HolderTransfer[] = (cgFile?.transfers ?? [])
+    .filter((t) => t.entity === registryId && t.time >= start && t.sol >= TRANSFER_MIN_SOL && !stakeSigs.has(t.hash) && !(own(t.counterparty) && t.direction === "in"))
+    .map((t) => {
+      const move = own(t.counterparty);
+      // no counterparty: a liquid staking token burned at its pool for SOL, or minted there
+      const pool = !t.counterparty;
+      return {
+        id: t.id,
+        t: t.time,
+        k: move ? "MOVE" : pool ? (t.direction === "out" ? "REDEEM" : "MINT") : t.direction === "in" ? "IN" : "OUT",
+        amount: t.amount,
+        symbol: t.symbol,
+        sol: t.sol,
+        c: move ? `between ${ticker} wallets` : pool ? `${t.direction === "out" ? "back to" : "from"} the ${t.symbol} pool` : label(t.counterparty),
+        sig: t.hash,
+        src: "coingecko",
+      };
+    });
+  // an RPC move is replaced only by Coingecko rows that show the same coins reaching or leaving the holder
+  const shown = new Set(cgRows.filter((r) => r.k === "IN" || r.k === "OUT").map((r) => r.sig));
+  const vnames = new Map(insights().validators.map((v) => [v.vote, v.name]));
+  const rpcRows: HolderTransfer[] = events
+    .filter((e) => !shown.has(e.sig))
+    .map((e) => ({
+      id: `${e.sig}:${e.type}`,
+      t: e.time,
+      k: e.type,
+      amount: e.sol,
+      symbol: "SOL",
+      sol: e.sol,
+      c: e.validator
+        ? (vnames.get(e.validator) ?? shortAddress(e.validator))
+        : e.counterparty_fund
+          ? `${tickers.get(e.counterparty_fund) ?? e.counterparty_fund} wallet`
+          : (e.counterparty_label ?? (e.counterparty ? shortAddress(e.counterparty) : null)),
+      sig: e.sig,
+      src: "rpc",
+    }));
+  const all = [...cgRows, ...rpcRows].sort((a, b) => b.t - a.t);
+  return { rows: all, coingecko: cgRows.length, total: all.length, at: cgFile?.fetched_at ?? null };
+}
+
+/** Coingecko's share of every holder's 30-day transfer list, for the footer. */
+export function transferCounts(): { coingecko: number; total: number } | null {
+  const cgFile = read<CgTransferFile>("coingecko/transfers.json");
+  if (!cgFile) return null;
+  const flowFile = read<{ events: FlowFileEvent[] }>("onchain/flows.json");
+  const ids = new Set([...cgFile.transfers.map((t) => t.entity), ...(flowFile?.events ?? []).map((e) => e.fund)]);
+  let coingecko = 0;
+  let total = 0;
+  for (const id of ids) {
+    const h = holderTransfers(id);
+    coingecko += h?.coingecko ?? 0;
+    total += h?.total ?? 0;
+  }
+  return { coingecko, total };
+}
+
 /** The Coingecko trades the pipeline read, those it valued at the day's price, and those it replaced for being over 2x off. */
 export function purchaseChecks(): { trades: number; filled: number; replaced: number } | null {
   const all = Object.values(read<PurchasesFile>("coingecko/purchases.json")?.companies ?? {}).flat();

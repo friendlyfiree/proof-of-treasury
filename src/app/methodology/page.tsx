@@ -87,8 +87,14 @@ export default function Methodology() {
       <p className={P}>
         Each transaction is netted per holder: what reached its attributed addresses minus what left them, so moves between its own addresses cancel
         out. Transfers under $1,000 are left out. All attributed addresses are re-read daily; the most recently active ones are checked again every
-        few seconds, so new transfers show up as they land. An OUT is coins leaving the attributed addresses, for a sale, a redemption or a move to an
-        address not attributed yet.
+        few seconds, so new transfers show up as they land. An OUT is coins leaving the attributed addresses to an address not attributed to the
+        same holder.
+      </p>
+      <p id="transfers" className={P}>
+        Each holder page lists its transfers of the last 30 days, 1 SOL or more, from Coingecko&apos;s wallet transfers endpoint: native SOL and
+        liquid staking tokens of every attributed Solana wallet, read twice a day, each with its transaction hash. Moves Coingecko does not show,
+        such as stake account moves, and moves newer than its last run come from Solana RPC and are marked so. Native SOL under 0.01 and tokens the
+        site cannot price are left out. A move between two wallets of the same holder shows once, as MOVE; a liquid staking token burned at its pool for SOL shows as REDEEM. Where both sources have a transaction, a difference in its SOL is noted in the pipeline status, not on the page.
       </p>
 
       <h2 className={H2} id="entry-prices">
