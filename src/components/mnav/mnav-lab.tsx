@@ -370,7 +370,7 @@ export function MnavLab({ data, heads = {} }: { data: MnavData; heads?: Record<s
               { l: "Holdings value", v: f.usd(kpi.nav), n: <span className={tone(kpi.nav - kpi.navNow)}>{f.pct(kpi.navNow ? kpi.nav / kpi.navNow - 1 : null, { signed: true })} vs now</span> },
               { l: "Unrealized P&L", v: <span className={tone(kpi.pnl)}>{f.usd(kpi.pnl)}</span>, n: `${kpi.withCost} with a known cost` },
               { l: "Below cost", v: <span className={kpi.under ? "text-negative" : ""}>{kpi.under}</span>, n: `of ${kpi.withCost} companies` },
-              { l: "mNAV below 1", v: <span className={kpi.below ? "text-negative" : ""}>{kpi.below}</span>, n: `of ${kpi.withMnav}, ${kpi.belowNow} today` },
+              { l: "mNAV under 1", v: <><span className={kpi.below ? "text-negative" : ""}>{kpi.below}</span><span className="text-[14px] text-muted-foreground"> of {kpi.withMnav}</span></>, n: `${kpi.belowNow} today` },
             ].map((k) => (
               <div key={k.l} className="px-4 py-3">
                 <p className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</p>

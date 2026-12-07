@@ -265,7 +265,7 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   if (problems.length) md.push(["```", ...problems, "```"].join("\n"));
   appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${md.join("\n\n")}\n`);
 }
-console.log(`checked ${seen.size} pages at ${WIDTHS.map((w) => w.tag).join(" and ")} px, ${nums.size} shared figures, ${anchors.length} anchor links`);
+console.log(`checked ${seen.size} pages at ${WIDTHS.map((w) => w.tag).join(" and ")} px, ${nums.size} shared ${nums.size === 1 ? "figure" : "figures"}, ${anchors.length} anchor links`);
 if (problems.length) {
   console.log(`\n${problems.length} problems:\n${problems.join("\n")}`);
   process.exit(1);

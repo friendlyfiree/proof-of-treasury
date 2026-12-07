@@ -106,6 +106,8 @@ export function HoldingChart({ points, onchain = [], label }: { points: Series; 
           <span className="flex items-center gap-1.5">
             <span aria-hidden className="inline-block size-2 rounded-full bg-link" />
             On-chain{lastChain ? <>, <span className="font-mono tabular-nums">{f.sol(lastChain[1])}</span> SOL</> : null}
+            {/* the daily on-chain record is young: say where it starts rather than let a short line look like a gap */}
+            <span className="text-dim">, history from {f.day(new Date(onchain[0][0]).toISOString())}</span>
           </span>
         )}
         <span>{label}</span>

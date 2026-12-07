@@ -81,7 +81,9 @@ function EntryChart({ lots, avg, live }: { lots: Lot[]; avg: number; live: numbe
   }, []);
 
   const t0 = Date.parse(lots[0][0]) - 20 * DAY_MS;
-  const t1 = Date.parse(lots[lots.length - 1][0]) + 30 * DAY_MS;
+  const last = Date.parse(lots[lots.length - 1][0]);
+  // room for the last dot, but the axis labels stop at the last arrival: no month that has not happened
+  const t1 = last + 30 * DAY_MS;
   const ymax = Math.max(...lots.map((l) => l[1]), live, avg) * 1.1;
   const xs = (t: number) => PAD.l + ((t - t0) / (t1 - t0)) * (w - PAD.l - PAD.r);
   const ys = (v: number) => PAD.t + (1 - v / ymax) * (H - PAD.t - PAD.b);
@@ -158,7 +160,7 @@ function EntryChart({ lots, avg, live }: { lots: Lot[]; avg: number; live: numbe
             {f.usd(v)}
           </span>
         ))}
-        {xTicks(t0, t1, w).map((x) => (
+        {xTicks(t0, last, w).map((x) => (
           <span key={x.t} className="absolute bottom-0 -translate-x-1/2 text-dim" style={{ left: xs(x.t) }}>
             {x.label}
           </span>
