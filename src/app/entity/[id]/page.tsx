@@ -22,7 +22,7 @@ import { NewsPanel } from "@/components/entity/news-panel";
 import { TokenizedShares } from "@/components/entity/tokenized-shares";
 import * as f from "@/lib/format";
 import { STAKE_POOLS } from "@/lib/stake-pools";
-import { type Prices, riskLevel, simulate } from "@/lib/mnav";
+import { type Prices, coinLabel, riskLevel, simulate } from "@/lib/mnav";
 
 export const dynamicParams = false;
 
@@ -34,8 +34,17 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const id = (await params).id;
-  const r = row(id) ?? chainHolder(id);
-  return { title: r ? `${r.name}${r.ticker ? ` (${r.ticker})` : ""}` : "Not found" };
+  const r = row(id);
+  const h = r ? null : chainHolder(id);
+  const who = r ?? h;
+  if (!who) return { title: "Not found" };
+  // the description says what the page proves, in one sentence a search result or a shared link can show
+  const description = r
+    ? r.disclosed
+      ? `${r.name} reports ${f.sol(r.disclosed.sol)} SOL (${f.day(r.disclosed.as_of)}). ${r.onchain_sol !== null ? `${f.sol(r.onchain_sol)} SOL sits at the addresses attributed to it on Solana${r.coverage !== null ? `, ${f.pct(r.coverage)} of the figure` : ""}.` : "No addresses are attributed to it yet."}`
+      : `${f.sol(r.onchain_sol)} SOL at the addresses attributed to ${r.name} on Solana.`
+    : `${h!.name}: ${f.usd(h!.usd)} in ${h!.coins.map((c) => coinLabel(c.coin)).join(", ")} at ${h!.addresses.toLocaleString("en-US")} attributed addresses${h!.coverage !== null && h!.kind !== "government" ? `, ${f.pct(h!.coverage)} of what it discloses` : ""}.`;
+  return { title: `${who.name}${who.ticker ? ` (${who.ticker})` : ""}`, description };
 }
 
 const th = "h-7 px-3 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";

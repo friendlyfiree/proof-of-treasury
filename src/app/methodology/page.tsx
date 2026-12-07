@@ -3,7 +3,10 @@ import { purchaseChecks } from "@/lib/data";
 import * as f from "@/lib/format";
 import { STALE_DAYS, STATUS } from "@/lib/status";
 
-export const metadata: Metadata = { title: "Methodology" };
+export const metadata: Metadata = {
+  title: "Methodology",
+  description: "How Proof of Treasury reads holdings: the sources, the statuses and their thresholds, the refresh times and how addresses are attributed.",
+};
 
 const H2 = "mt-8 text-xl font-semibold tracking-tight";
 const P = "mt-2 text-pretty";
