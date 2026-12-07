@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CreditKind } from "@/components/cg";
 import { EXPLORER, WHERE } from "@/components/chain/chain-holdings";
+import { TokenizedShares } from "@/components/entity/tokenized-shares";
 import { WhyPanel } from "@/components/entity/why-panel";
 import { Panel } from "@/components/terminal/panel";
 import { Ago } from "@/components/terminal/ago";
@@ -10,6 +11,7 @@ import { holderCase } from "@/lib/cases";
 import { logoOf } from "@/lib/logos";
 import * as f from "@/lib/format";
 import type { ChainHolder } from "@/lib/holder";
+import { tokenized } from "@/lib/data";
 import { coinLabel } from "@/lib/mnav";
 import { TX_URL } from "@/lib/transfers";
 import { feedFor } from "@/lib/verify";
@@ -241,7 +243,8 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
             )}
           </Panel>
         </div>
-        <div className="xl:col-span-5">
+        <div className="space-y-3 xl:col-span-5">
+          <TokenizedShares t={tokenized(h.id)} i={2} />
           <Panel code="ADDR" title="Attributed addresses" meta={`${h.addresses} addresses`} source={["registry", ...chainSrc]} i={2}>
             <ul className="divide-y divide-border">
               {addresses.slice(0, 40).map((a) => {

@@ -32,6 +32,13 @@ export default function Methodology() {
         them over that supply, checked against Coingecko&apos;s own market cap dominance for them; with the ETFs adds each fund&apos;s issuer figure;
         visible on-chain is the SOL found at attributed Solana addresses, the same total the home page map shows.
       </p>
+      <p id="tokenized" className={P}>
+        Tokenized shares: eleven holders are listed in Coingecko&apos;s real-world asset data, matched by hand, never by ticker. Their logos
+        come from there, and their holder page shows the aggregated on-chain price of their tokenized shares with Coingecko&apos;s mNAV and the
+        mNAV at that price, both on Coingecko&apos;s NAV per share. That price still moves when the US market is closed; the exchange price stays
+        the main one, and the on-chain price is shown only with $10,000 or more traded in 24 hours and an update in the last day. Tokens issued on
+        Solana link to Solscan. Liquid staking token logos come from GeckoTerminal token data.
+      </p>
       <p id="sources" className={P}>
         ETFs and ETPs: the SOL each fund reports holding is read from the issuer every day. Some issuer websites block automated requests; their
         figures are copied by hand from the issuer page, with the date and link, and marked as recorded by hand.

@@ -1,6 +1,6 @@
 {
-  "note": "Company logos come from the website listed on each company's Coingecko profile (Powered by Coingecko API); fund logos from the issuer's site; flags from flagcdn.com; validator logos from the icon or website each validator publishes in its on-chain validator info.",
-  "fetched_at": "2026-12-06T16:08:55.786Z",
+  "note": "Company logos come from the website listed on each company's Coingecko profile, or from its Coingecko real-world asset entry where it has one (Powered by Coingecko API); liquid staking token logos from GeckoTerminal token data; fund logos from the issuer's site; flags from flagcdn.com; validator logos from the icon or website each validator publishes in its on-chain validator info.",
+  "fetched_at": "2026-12-07T07:43:17.006Z",
   "logos": {
     "333d": {
       "file": "/logos/333d.png",
@@ -787,6 +787,56 @@
       "source": "coingecko_website",
       "from": "https://lqwdtech.com/"
     },
+    "lst-5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm": {
+      "file": "/logos/lst-5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm.png",
+      "source": "geckoterminal",
+      "from": "https://coin-images.coingecko.com/coins/images/18468/large/infSOL.png?1710325032"
+    },
+    "lst-7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj": {
+      "file": "/logos/lst-7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj.png",
+      "source": "geckoterminal",
+      "from": "https://coin-images.coingecko.com/coins/images/18369/large/logo_-_2021-09-15T100934.765.png?1696517862"
+    },
+    "lst-7Q2afV64in6N6SeZsAAB81TJzwDoD6zpqmHkzi9Dcavn": {
+      "file": "/logos/lst-7Q2afV64in6N6SeZsAAB81TJzwDoD6zpqmHkzi9Dcavn.png",
+      "source": "geckoterminal",
+      "from": "https://coin-images.coingecko.com/coins/images/20664/large/jsol.png?1696520065"
+    },
+    "lst-bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1": {
+      "file": "/logos/lst-bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1.png",
+      "source": "geckoterminal",
+      "from": "https://coin-images.coingecko.com/coins/images/26636/large/blazesolana.png?1696525709"
+    },
+    "lst-cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm": {
+      "file": "/logos/lst-cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm.png",
+      "source": "geckoterminal",
+      "from": "https://assets.geckoterminal.com/h0am5kc7c1305c10rq4w5h0ybce4"
+    },
+    "lst-Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ": {
+      "file": "/logos/lst-Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ.png",
+      "source": "geckoterminal",
+      "from": "https://coin-images.coingecko.com/coins/images/37479/large/solana.png?1714471411"
+    },
+    "lst-he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A": {
+      "file": "/logos/lst-he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A.png",
+      "source": "geckoterminal",
+      "from": "https://coin-images.coingecko.com/coins/images/37480/large/solana.png?1714472253"
+    },
+    "lst-J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn": {
+      "file": "/logos/lst-J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn.png",
+      "source": "geckoterminal",
+      "from": "https://coin-images.coingecko.com/coins/images/28046/large/JitoSOL_Token_Logo_Green.png?1779807693"
+    },
+    "lst-jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v": {
+      "file": "/logos/lst-jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v.png",
+      "source": "geckoterminal",
+      "from": "https://coin-images.coingecko.com/coins/images/37482/large/jupsol.png?1714473916"
+    },
+    "lst-mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So": {
+      "file": "/logos/lst-mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So.png",
+      "source": "geckoterminal",
+      "from": "https://coin-images.coingecko.com/coins/images/17752/large/mSOL.png?1696517278"
+    },
     "mara-holdings": {
       "file": "/logos/mara-holdings.png",
       "source": "coingecko_website",
@@ -956,6 +1006,61 @@
       "file": "/logos/rumble.png",
       "source": "coingecko_website",
       "from": "https://corp.rumble.com/"
+    },
+    "rwa-bitgo-holdings": {
+      "file": "/logos/rwa-bitgo-holdings.png",
+      "source": "coingecko_rwa",
+      "from": "https://coin-images.coingecko.com/coins/images/71702/small/btgoon_160x160.png?1769009385"
+    },
+    "rwa-cea-industries": {
+      "file": "/logos/rwa-cea-industries.png",
+      "source": "coingecko_rwa",
+      "from": "https://coin-images.coingecko.com/coins/images/102178415/small/CEA_bstock.png?1789526108"
+    },
+    "rwa-defi-dev": {
+      "file": "/logos/rwa-defi-dev.png",
+      "source": "coingecko_rwa",
+      "from": "https://coin-images.coingecko.com/coins/images/66919/small/DFDVx.png?1751053171"
+    },
+    "rwa-enlivex": {
+      "file": "/logos/rwa-enlivex.png",
+      "source": "coingecko_rwa",
+      "from": "https://coin-images.coingecko.com/coins/images/102172484/small/enlvon_160x160.png?1773506977"
+    },
+    "rwa-exodus-movement": {
+      "file": "/logos/rwa-exodus-movement.png",
+      "source": "coingecko_rwa",
+      "from": "https://coin-images.coingecko.com/coins/images/102172486/small/exodon_160x160.png?1773507028"
+    },
+    "rwa-fidelity-fsol": {
+      "file": "/logos/rwa-fidelity-fsol.png",
+      "source": "coingecko_rwa",
+      "from": "https://coin-images.coingecko.com/coins/images/102172487/small/fsolon_160x160.png?1773507075"
+    },
+    "rwa-forward-industries": {
+      "file": "/logos/rwa-forward-industries.png",
+      "source": "coingecko_rwa",
+      "from": "https://coin-images.coingecko.com/coins/images/102178979/small/42386.jpg?1790820308"
+    },
+    "rwa-galaxy-digital-holdings-ltd": {
+      "file": "/logos/rwa-galaxy-digital-holdings-ltd.png",
+      "source": "coingecko_rwa",
+      "from": "https://coin-images.coingecko.com/coins/images/102172495/small/glxyon_160x160.png?1773507327"
+    },
+    "rwa-hyperliquid-strategies-inc": {
+      "file": "/logos/rwa-hyperliquid-strategies-inc.png",
+      "source": "coingecko_rwa",
+      "from": "https://coin-images.coingecko.com/coins/images/102173848/small/purron_160x160.png?1781494632"
+    },
+    "rwa-lion-group-holding": {
+      "file": "/logos/rwa-lion-group-holding.png",
+      "source": "coingecko_rwa",
+      "from": "https://coin-images.coingecko.com/coins/images/102177574/small/82140eb8c990441c462a6cde85c6ffcb.jpeg?1789118365"
+    },
+    "rwa-solana-company": {
+      "file": "/logos/rwa-solana-company.png",
+      "source": "coingecko_rwa",
+      "from": "https://coin-images.coingecko.com/coins/images/69632/small/Ticker_HSDTx__Company_Name_Helius_Medical_Technologies__size_200x200.png?1759233592"
     },
     "s-science-company": {
       "file": "/logos/s-science-company.png",

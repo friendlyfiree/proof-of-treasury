@@ -683,6 +683,7 @@ export function sources(): Source[] {
     { key: "treasury", label: "Coingecko treasuries", at: at("coingecko/treasury-solana.json") },
     { key: "mnav", label: "Coingecko mNAV", at: at("coingecko/mnav.json") },
     { key: "supply", label: "Coingecko supply", at: at("coingecko/supply.json") },
+    { key: "rwa", label: "Coingecko tokenized shares", at: at("coingecko/rwa.json") },
     { key: "purchases", label: "Coingecko filings", at: at("coingecko/purchases.json") },
     { key: "btc", label: "Bitcoin holdings", at: at("onchain/btc.json") },
     { key: "evm", label: "EVM and Hyperliquid holdings", at: at("onchain/evm.json") },
@@ -949,6 +950,44 @@ export function solShare(onchainSol: number): { companies: number; withEtfs: num
     .filter((r) => r.kind === "etf")
     .reduce((a, r) => a + (r.disclosed?.sol ?? 0), 0);
   return { companies: companies / circ, withEtfs: (companies + etfs) / circ, onchain: onchainSol / circ, circulating: circ, at: s.fetched_at };
+}
+
+/// ---------- tokenized shares: Coingecko real-world assets ----------
+
+type RwaFileEntry = {
+  rwa: string;
+  name: string;
+  symbol: string;
+  price: number | null;
+  volume_24h: number | null;
+  change_24h: number | null;
+  price_updated: string | null;
+  solana: { name: string; symbol: string; address: string; issuer: string | null }[];
+};
+/** Below this 24h volume, or older than a day, the on-chain price is not shown. */
+const RWA_MIN_VOLUME = 10_000;
+const RWA_MAX_AGE_MS = 24 * 3_600_000;
+
+export type Tokenized = RwaFileEntry & {
+  /** The price passes the volume and age rules. */
+  live: boolean;
+  /** Coingecko's mNAV at the exchange price, and the mNAV at the on-chain price (same NAV per share). */
+  m_nav: number | null;
+  m_nav_onchain: number | null;
+  at: string;
+};
+
+/** A holder's tokenized shares from Coingecko's real-world asset data (pipeline/fetch-rwa.ts), or null when it has none. */
+export function tokenized(...ids: (string | null | undefined)[]): Tokenized | null {
+  const file = read<{ fetched_at: string; holders: Record<string, RwaFileEntry> }>("coingecko/rwa.json");
+  const id = ids.find((i) => i && file?.holders[i]);
+  if (!file || !id) return null;
+  const h = file.holders[id];
+  const age = h.price_updated ? Date.parse(file.fetched_at) - Date.parse(h.price_updated) : Infinity;
+  const live = h.price !== null && (h.volume_24h ?? 0) >= RWA_MIN_VOLUME && age < RWA_MAX_AGE_MS;
+  const c = read<{ companies: { id: string; m_nav: number | null; nav_per_share_usd?: number | null }[] }>("coingecko/mnav.json")?.companies.find((x) => ids.includes(x.id));
+  const nav = c?.nav_per_share_usd;
+  return { ...h, live, m_nav: c?.m_nav ?? null, m_nav_onchain: live && nav ? h.price! / nav : null, at: file.fetched_at };
 }
 
 // ---------- transfers: Coingecko first, Solana RPC for the rest ----------

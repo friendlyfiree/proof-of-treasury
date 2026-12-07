@@ -13,10 +13,11 @@ import { ReadTwice, ReadingTag } from "@/components/entity/read-twice";
 import { OTHER_CHAINS, type SourceId, dataSource } from "@/lib/sources";
 import { feedFor } from "@/lib/verify";
 import { Logo } from "@/components/logo";
-import { rowLogo } from "@/lib/logos";
+import { lstLogo, rowLogo } from "@/lib/logos";
 import { dailyTest, holderCase } from "@/lib/cases";
 import { chainHolder, chainHolderIds } from "@/lib/holder";
-import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, rewards, row, rows, secondReading, holderTransfers, solPrice, validators } from "@/lib/data";
+import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, rewards, row, rows, secondReading, holderTransfers, solPrice, tokenized, validators } from "@/lib/data";
+import { TokenizedShares } from "@/components/entity/tokenized-shares";
 import * as f from "@/lib/format";
 import { STAKE_POOLS } from "@/lib/stake-pools";
 import { type Prices, riskLevel, simulate } from "@/lib/mnav";
@@ -364,12 +365,28 @@ export default async function EntityPage({ params }: Props) {
             </Panel>
           ) : null}
 
+          <TokenizedShares t={tokenized(r.coingecko_id, r.id, r.registry_id)} i={1} />
+
           {oc ? (
             <Panel code="CHAIN" title="On Solana" source={chainSrc} meta={`slot ${oc.slot.toLocaleString("en-US")}`} credit={cgRead || oc.lst_holdings?.some((t) => (t.sol ?? 0) > 0 && !STAKE_POOLS[t.mint]) ? "gt" : undefined} i={2}>
               {[
                 { l: "Stake accounts", v: oc.stake_sol, note: `${oc.stake_account_count} accounts` },
                 { l: "Wallets", v: oc.wallet_sol, note: `${oc.wallets.filter((w) => w.kind === "wallet").length} wallets` },
-                { l: "Liquid staking tokens", v: oc.lst_sol, note: [...new Set((oc.lst_holdings ?? []).map((t) => t.symbol)), "in SOL"].join(", ") },
+                {
+                  l: "Liquid staking tokens",
+                  v: oc.lst_sol,
+                  note: (
+                    <>
+                      {[...new Map((oc.lst_holdings ?? []).map((t) => [t.mint, t.symbol])).entries()].map(([mint, symbol]) => (
+                        <span key={mint} className="mr-1.5 inline-flex items-center gap-1 whitespace-nowrap">
+                          <Logo src={lstLogo(mint)} name={symbol} size={12} />
+                          {symbol},
+                        </span>
+                      ))}
+                      in SOL
+                    </>
+                  ),
+                },
               ].map((x) => (
                 <div key={x.l} className="flex items-baseline gap-3 border-t border-border px-4 py-2 first:border-t-0">
                   <span className="min-w-0 flex-1">

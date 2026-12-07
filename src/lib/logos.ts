@@ -22,9 +22,20 @@ export function flagLogo(code: string): string | null {
   return logos[flagKey([code])]?.file ?? null;
 }
 
-/** Logo of a holder: the issuer's for a fund, the company's own (from the site on its Coingecko profile), a flag for a government. */
+/** The logo of a liquid staking token, from GeckoTerminal token data. */
+export function lstLogo(mint: string): string | null {
+  logos ??= load();
+  return logos[`lst-${mint}`]?.file ?? null;
+}
+
+/**
+ * Logo of a holder: its Coingecko real-world asset image where it has one, else the issuer's for a fund, the company's own
+ * (from the site on its Coingecko profile), a flag for a government.
+ */
 export function logoOf(h: { id: string; name: string; kind?: string | null; registry_id?: string | null }): string | null {
   logos ??= load();
+  const rwa = logos[`rwa-${h.id}`] ?? (h.registry_id ? logos[`rwa-${h.registry_id}`] : undefined);
+  if (rwa) return rwa.file;
   const gov = GOV_FLAGS[h.id] ?? (h.registry_id ? GOV_FLAGS[h.registry_id] : undefined);
   if (gov) return logos[flagKey(gov)]?.file ?? null;
   if (h.kind === "etf") {
