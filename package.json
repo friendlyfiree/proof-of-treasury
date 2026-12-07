@@ -13,6 +13,7 @@
     "fetch:mnav": "node pipeline/fetch-mnav.ts",
     "fetch:supply": "node pipeline/fetch-supply.ts",
     "fetch:rwa": "node pipeline/fetch-rwa.ts",
+    "fetch:lst-holders": "node pipeline/fetch-lst-holders.ts",
     "fetch:cg-transfers": "node pipeline/fetch-cg-transfers.ts",
     "fetch:purchases": "node pipeline/fetch-purchases.ts",
     "fetch:etfs": "node pipeline/fetch-etfs.ts",
