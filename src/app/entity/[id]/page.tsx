@@ -16,8 +16,9 @@ import { Logo } from "@/components/logo";
 import { lstLogo, rowLogo } from "@/lib/logos";
 import { dailyTest, holderCase } from "@/lib/cases";
 import { chainHolder, chainHolderIds } from "@/lib/holder";
-import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, rewards, row, rows, secondReading, holderTransfers, lstTopHolders, solPrice, tokenized, validators } from "@/lib/data";
+import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, rewards, row, rows, secondReading, holderTransfers, lstTopHolders, newsFor, solPrice, tokenized, validators } from "@/lib/data";
 import { OpenOnHash } from "@/components/entity/open-on-hash";
+import { NewsPanel } from "@/components/entity/news-panel";
 import { TokenizedShares } from "@/components/entity/tokenized-shares";
 import * as f from "@/lib/format";
 import { STAKE_POOLS } from "@/lib/stake-pools";
@@ -555,6 +556,8 @@ export default async function EntityPage({ params }: Props) {
           ) : null}
         </div>
       </div>
+
+      <NewsPanel news={newsFor(r.coingecko_id, r.id, r.registry_id)} about={r.kind === "etf" ? "this fund" : "this company"} i={5} />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { type Status, atLeast, statusOf } from "./status";
 import { logoOf, rowLogo, validatorLogo } from "./logos";
 import type { Transfer, TransferEntity } from "./transfers";
 import type { CreditKind } from "@/components/cg";
+import { type Aliases, type NewsItem, aboutSolanaFunds, namesHolder, pick } from "./news";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -990,7 +991,32 @@ export function tokenized(...ids: (string | null | undefined)[]): Tokenized | nu
   return { ...h, live, m_nav: c?.m_nav ?? null, m_nav_onchain: live && nav ? h.price! / nav : null, at: file.fetched_at };
 }
 
-/// ---------- top holders of a company's own liquid staking token ----------
+/// ---------- headlines: Coingecko news matched by data/registry/news-aliases.json ----------
+
+export type News = { items: NewsItem[]; at: string };
+const newsFile = () => read<{ fetched_at: string; items: NewsItem[] }>("coingecko/news.json");
+const newsAliases = () => read<Aliases>("registry/news-aliases.json");
+
+/** Up to five headlines that name a holder, newest first; null when none does. */
+export function newsFor(...ids: (string | null | undefined)[]): News | null {
+  const file = newsFile();
+  const al = newsAliases();
+  const alias = ids.map((i) => (i ? al?.holders[i] : undefined)).find(Boolean);
+  if (!file || !alias) return null;
+  const items = pick(file.items, (t) => namesHolder(t, alias));
+  return items.length ? { items, at: file.fetched_at } : null;
+}
+
+/** Up to five headlines about the SOL funds, for the ETF page. */
+export function etfNews(): News | null {
+  const file = newsFile();
+  const al = newsAliases();
+  if (!file || !al) return null;
+  const items = pick(file.items, (t) => aboutSolanaFunds(t, al));
+  return items.length ? { items, at: file.fetched_at } : null;
+}
+
+// ---------- top holders of a company's own liquid staking token ----------
 
 type LstTopFile = {
   fetched_at: string;

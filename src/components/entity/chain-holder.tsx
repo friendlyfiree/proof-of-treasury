@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CreditKind } from "@/components/cg";
 import { EXPLORER, WHERE } from "@/components/chain/chain-holdings";
+import { NewsPanel } from "@/components/entity/news-panel";
 import { TokenizedShares } from "@/components/entity/tokenized-shares";
 import { WhyPanel } from "@/components/entity/why-panel";
 import { Panel } from "@/components/terminal/panel";
@@ -11,7 +12,7 @@ import { holderCase } from "@/lib/cases";
 import { logoOf } from "@/lib/logos";
 import * as f from "@/lib/format";
 import type { ChainHolder } from "@/lib/holder";
-import { tokenized } from "@/lib/data";
+import { newsFor, tokenized } from "@/lib/data";
 import { coinLabel } from "@/lib/mnav";
 import { TX_URL } from "@/lib/transfers";
 import { feedFor } from "@/lib/verify";
@@ -279,6 +280,8 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
           </Panel>
         </div>
       </div>
+
+      <NewsPanel news={newsFor(h.id)} about={h.kind === "etf" ? "this fund" : h.kind === "government" ? "this government" : "this company"} i={3} />
     </div>
   );
 }
