@@ -27,6 +27,11 @@ export default function Methodology() {
           </>
         ) : null}
       </p>
+      <p id="sol-share" className={P}>
+        Share of all SOL: the circulating supply comes from Coingecko&apos;s /coins/markets. The companies&apos; share is the SOL Coingecko reports for
+        them over that supply, checked against Coingecko&apos;s own market cap dominance for them; with the ETFs adds each fund&apos;s issuer figure;
+        visible on-chain is the SOL found at attributed Solana addresses, the same total the home page map shows.
+      </p>
       <p id="sources" className={P}>
         ETFs and ETPs: the SOL each fund reports holding is read from the issuer every day. Some issuer websites block automated requests; their
         figures are copied by hand from the issuer page, with the date and link, and marked as recorded by hand.
