@@ -12,7 +12,7 @@ import { holderCase } from "@/lib/cases";
 import { logoOf } from "@/lib/logos";
 import * as f from "@/lib/format";
 import type { ChainHolder } from "@/lib/holder";
-import { newsFor, tokenized } from "@/lib/data";
+import { coinPrice, newsFor, tokenized } from "@/lib/data";
 import { coinLabel } from "@/lib/mnav";
 import { TX_URL } from "@/lib/transfers";
 import { feedFor } from "@/lib/verify";
@@ -93,8 +93,12 @@ export function CoinTable({ h }: { h: ChainHolder }) {
 export function ChainHolderPage({ h }: { h: ChainHolder }) {
   const back = BACK[h.kind];
   const feed = feedFor(h.id);
+  // the holder's own coins at their price, other coins it moved (a stablecoin, say) at Coingecko's snapshot price
   const price = new Map(h.coins.map((r) => [r.coin, r.price]));
-  const usdOf = (coin: string, n: number) => (price.get(coin) ? n * price.get(coin)! : null);
+  const usdOf = (coin: string, n: number) => {
+    const p = price.get(coin) ?? coinPrice(coin);
+    return p ? n * p : null;
+  };
   const month = h.transfers.filter((t) => t.time > h.transfers_at - 30 * 86_400_000);
   const net = month.reduce((s, t) => s + (usdOf(t.coin, t.amount) ?? 0) * (t.type === "IN" ? 1 : -1), 0);
   const gap = h.status === "partial" || h.status === "not_found";
