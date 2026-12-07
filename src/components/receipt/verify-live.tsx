@@ -130,7 +130,7 @@ export function VerifyLive({ checks, name }: { checks: LiveCheck[]; name: string
         const tokens = info && info.mint === l.mint && info.owner === l.owner ? Number(BigInt(info.tokenAmount.amount)) / 10 ** info.tokenAmount.decimals : 0;
         const live = l.pool ? rates.get(l.pool) : undefined;
         const rate = live ?? l.rate;
-        if (live === undefined) daily.add(`${l.symbol} at ${rate.toFixed(4)} SOL, the ${l.pool ? "stake pool" : "CoinGecko"} rate of ${utc(l.rate_at)}`);
+        if (live === undefined) daily.add(`${l.symbol} at ${rate.toFixed(4)} SOL, the ${l.pool ? "stake pool" : "Coingecko"} rate of ${utc(l.rate_at)}`);
         const s = bySymbol.get(l.symbol) ?? { tokens: 0, sol: 0, rate, live: live !== undefined };
         s.tokens += tokens;
         s.sol += tokens * rate;

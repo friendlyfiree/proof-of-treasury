@@ -1,4 +1,4 @@
-import { CgCredit } from "@/components/cg";
+import { Credit } from "@/components/cg";
 import { ExtLink, solscan } from "@/components/ui";
 import * as f from "@/lib/format";
 
@@ -9,7 +9,7 @@ const apart = (a: string, b: string) => {
   return m < 90 ? `${m} min apart` : `${Math.round(m / 60)} h apart`;
 };
 
-/** A holder's wallets read twice: our Solana RPC reading and CoinGecko's wallet balances API. */
+/** A holder's wallets read twice: our Solana RPC reading and Coingecko's wallet balances API. */
 export function ReadTwice({ readings, within }: { readings: Reading[]; within: number }) {
   if (!readings.length) return null;
   const read = readings.filter((r) => r.cg !== null);
@@ -21,7 +21,7 @@ export function ReadTwice({ readings, within }: { readings: Reading[]; within: n
       {read.length ? (
         <p>
           <span className="text-muted-foreground">Read twice: </span>
-          Solana RPC and CoinGecko agree on {differ.length ? `${agree} of ${read.length} wallets` : read.length === 1 ? "its wallet" : `all ${read.length} wallets`}
+          Solana RPC and Coingecko agree on {differ.length ? `${agree} of ${read.length} wallets` : read.length === 1 ? "its wallet" : `all ${read.length} wallets`}
           {missing ? `, second reading not available for ${missing}` : ""}.
         </p>
       ) : (
@@ -32,13 +32,14 @@ export function ReadTwice({ readings, within }: { readings: Reading[]; within: n
           <ExtLink href={solscan(r.address)} className="font-mono">
             {f.shortAddress(r.address)}
           </ExtLink>
-          : RPC <span className="tabular-nums">{f.sol(r.rpc, "detailed")}</span> SOL, CoinGecko <span className="tabular-nums">{f.sol(r.cg, "detailed")}</span> SOL, read{" "}
+          : RPC <span className="tabular-nums">{f.sol(r.rpc, "detailed")}</span> SOL, Coingecko <span className="tabular-nums">{f.sol(r.cg, "detailed")}</span> SOL, read{" "}
           {apart(r.rpc_at, r.cg_at!)}.
         </p>
       ))}
       <p className="text-dim">
-        Stake accounts are not wallet balances, so only Solana RPC reads them. <CgCredit />
+        Stake accounts are not wallet balances, so only Solana RPC reads them.
       </p>
+      {read.length ? <Credit kind="gt" className="pt-1" /> : null}
     </div>
   );
 }

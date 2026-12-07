@@ -25,7 +25,7 @@ export type FeedEvent = {
   cpLabel?: { label: string; kind: string } | null;
   /** Solana OUT: the exchange the unlabeled counterparty passed the SOL on to within 48 hours */
   fwd?: string | null;
-  /** USD at the price of the transfer's hour (CoinGecko), set on the server */
+  /** USD at the price of the transfer's hour (Coingecko), set on the server */
   usd?: number | null;
 };
 

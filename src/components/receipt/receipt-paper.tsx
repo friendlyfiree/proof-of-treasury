@@ -1,3 +1,4 @@
+import { Credit } from "@/components/cg";
 import { Logo } from "@/components/logo";
 import * as f from "@/lib/format";
 import type { Receipt, ReceiptSection, Verdict } from "@/lib/receipt";
@@ -136,7 +137,7 @@ export function ReceiptPaper({ r }: { r: Receipt }) {
               <span className="tabular-nums">{f.pct(r.coverage)}</span>
             </div>
           ) : null}
-          {r.usd !== null ? <div className="text-[12px] text-muted-foreground">Prices: Data by CoinGecko API</div> : null}
+          {r.usd !== null ? <Credit kind="cg" /> : null}
           <div className="relative flex justify-center py-4">
             <div className={`border px-3 py-1.5 text-center uppercase ${stamp.cls}`}>
               <div className="text-[17px] leading-tight font-bold tracking-[0.12em]">{stamp.text}</div>

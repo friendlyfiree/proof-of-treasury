@@ -17,12 +17,12 @@ export default function Methodology() {
 
       <h2 className={H2}>Disclosed holdings</h2>
       <p className={P}>
-        Treasury companies: holdings, purchase history and the filing behind each purchase come from the CoinGecko API (public treasury endpoints). When
-        CoinGecko reports a purchase without a USD value, it is valued at that day&apos;s SOL price from CoinGecko and marked as such.
+        Treasury companies: holdings, purchase history and the filing behind each purchase come from the Coingecko API (public treasury endpoints). When
+        Coingecko reports a purchase without a USD value, it is valued at that day&apos;s SOL price from Coingecko and marked as such.
         {checks ? (
           <>
             {" "}
-            Of the {f.num(checks.trades)} trades read, {f.num(checks.filled)} were valued this way, and {f.num(checks.replaced)} whose CoinGecko value
+            Of the {f.num(checks.trades)} trades read, {f.num(checks.filled)} were valued this way, and {f.num(checks.replaced)} whose Coingecko value
             implied a price more than 2x off that day&apos;s price were valued at that price instead.
           </>
         ) : null}
@@ -36,7 +36,7 @@ export default function Methodology() {
       <p className={P}>
         Wallets are attributed to a company or fund by an on-chain analyst, each with its evidence and a confidence level. For every attributed
         address, the site reads Solana mainnet through RPC: native SOL in wallets, stake accounts attributed directly, stake accounts whose withdraw
-        authority is an attributed wallet, and liquid staking tokens (valued at their CoinGecko price relative to SOL, or, for a token that trades only in a near-empty pool such as Forward Industries&apos; fwdSOL, at the SOL its stake pool holds per token).
+        authority is an attributed wallet, and liquid staking tokens (valued at their Coingecko price relative to SOL, or, for a token that trades only in a near-empty pool such as Forward Industries&apos; fwdSOL, at the SOL its stake pool holds per token).
       </p>
       <p className={P}>
         Each holder&apos;s page says why its addresses are attributed to it: a short summary of the analyst&apos;s case and the checks behind it, such
@@ -62,7 +62,7 @@ export default function Methodology() {
         pool&apos;s SOL per token, and compare the sum with the daily read. A difference within 0.5% counts as the same holdings.
       </p>
       <p id="read-twice" className={P}>
-        Every attributed Solana wallet is also read a second time, through CoinGecko&apos;s on-chain wallet balances API: native SOL plus liquid
+        Every attributed Solana wallet is also read a second time, through Coingecko&apos;s on-chain wallet balances API: native SOL plus liquid
         staking tokens, each at the same SOL per token as our own reading. The two readings agree when they are within 0.001 SOL, and stake accounts,
         which are not wallet balances, are read through Solana RPC only.
       </p>
@@ -71,9 +71,9 @@ export default function Methodology() {
       <p className={P}>
         The same check runs for ETFs, treasury companies and governments whose Bitcoin and EVM addresses are attributed: confirmed BTC through the
         public Esplora API, ETH (with stETH, wstETH and WETH), USDT, USDC, AVAX, BNB, WLD and RAIN through public RPC nodes, and HYPE through the
-        Hyperliquid API. Every EVM reading is checked a second time against CoinGecko&apos;s on-chain wallet balances API for the same addresses. Funds
+        Hyperliquid API. Every EVM reading is checked a second time against Coingecko&apos;s on-chain wallet balances API for the same addresses. Funds
         are compared with the issuer&apos;s own figure, read daily from its page or API where it publishes one; companies and governments with
-        CoinGecko&apos;s figure. A government figure covers all its known holdings, so
+        Coingecko&apos;s figure. A government figure covers all its known holdings, so
         one set of seized-coin wallets usually covers only part of it.
       </p>
 
@@ -94,9 +94,9 @@ export default function Methodology() {
         is an arrival, SOL that left is an outflow, and moves between its own accounts cancel out. A stake account counts as the fund&apos;s from the
         moment it is created for, or handed to, one of the fund&apos;s keys, so what it held for someone else before does not count. A stake account
         outside the fund&apos;s current set that the fund sends SOL to and that sends SOL back, such as an intake account for creations, counts as the
-        fund&apos;s too. Arrivals are matched against later outflows, oldest out first, and what is left is priced at CoinGecko&apos;s daily SOL price
+        fund&apos;s too. Arrivals are matched against later outflows, oldest out first, and what is left is priced at Coingecko&apos;s daily SOL price
         for its arrival day (UTC). Staking rewards and MEV tips, which cost nothing, are left out, and so is Grayscale GSOL, a 2021 trust whose SOL
-        predates the ETF. Companies come in at the average cost CoinGecko lists for them, and every result is unrealized: it moves with the live price.
+        predates the ETF. Companies come in at the average cost Coingecko lists for them, and every result is unrealized: it moves with the live price.
       </p>
 
       <h2 id="staking-income" className={H2}>
@@ -139,7 +139,7 @@ export default function Methodology() {
         <a href="/api/verify" className="text-link underline-offset-2 hover:underline">
           /api/verify
         </a>{" "}
-        lists every holder, with companies and governments under their CoinGecko entity ids, and ETFs under the site&apos;s ids, as CoinGecko has
+        lists every holder, with companies and governments under their Coingecko entity ids, and ETFs under the site&apos;s ids, as Coingecko has
         none for them.
       </p>
     </article>

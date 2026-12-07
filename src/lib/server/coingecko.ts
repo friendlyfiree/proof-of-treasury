@@ -1,6 +1,6 @@
 import "server-only";
 
-// CoinGecko API from the server only, so the key never reaches the browser. Pro plan with a Pro key,
+// Coingecko API from the server only, so the key never reaches the browser. Pro plan with a Pro key,
 // otherwise the public API with a Demo key (or none).
 export function cgRequest(path: string): { url: string; headers: Record<string, string> } {
   const key = process.env.COINGECKO_API_KEY?.trim();

@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { CountUp } from "@/components/terminal/count-up";
 import * as f from "@/lib/format";
 
-/** Prices the live feed passes on each poll (window event "pot:prices"): CoinGecko, cached a minute on the server. */
+/** Prices the live feed passes on each poll (window event "pot:prices"): Coingecko, cached a minute on the server. */
 export const PRICE_EVENT = "pot:prices";
 
 /**
- * The headline value, re-priced live: the coins found on-chain stay as read, their value follows CoinGecko.
+ * The headline value, re-priced live: the coins found on-chain stay as read, their value follows Coingecko.
  * Counts up on load, then moves to each new value with a short flash, up green, down red.
  */
 export function LiveTotal({ amounts, prices }: { amounts: Record<string, number>; prices: Record<string, number> }) {
@@ -88,7 +88,7 @@ export function RepricedAt() {
 
 export const CHANGE_EVENT = "pot:changes";
 
-/** Asks the site for CoinGecko prices after the page loads and each minute while the tab is visible, and passes them on. */
+/** Asks the site for Coingecko prices after the page loads and each minute while the tab is visible, and passes them on. */
 export function PricePoller() {
   useEffect(() => {
     let stop = false;

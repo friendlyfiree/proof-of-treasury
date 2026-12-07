@@ -7,7 +7,7 @@ import type { Chain, Transfer, TransferEntity } from "./transfers";
 
 // Builds the live feed's first render from the daily files: Solana fund events with their counterparty
 // and validator (data/onchain/flows.json), other chains from data/onchain/transfers.json, each valued at
-// the CoinGecko price of its hour (data/coingecko/hourly.json).
+// the Coingecko price of its hour (data/coingecko/hourly.json).
 
 type FlowFileEvent = { sig: string; time: number; fund: string; type: FeedEvent["type"]; sol: number; counterparty?: string; counterparty_label?: string; counterparty_kind?: string; counterparty_fund?: string; validator?: string };
 

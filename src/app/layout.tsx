@@ -18,7 +18,7 @@ import { receiptIds } from "@/lib/receipt";
 import "./globals.css";
 import { PricePoller } from "@/components/terminal/live-total";
 import { LogoLoader } from "@/components/logo-loader";
-import { CgLogo } from "@/components/cg";
+import { CgText } from "@/components/cg";
 
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
 const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans", display: "swap" });
@@ -100,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="mx-auto max-w-[1480px] px-3 py-4 sm:px-4">{children}</main>
           <footer className="border-t border-border bg-card text-[12px] tracking-wider text-muted-foreground">
             <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-5 gap-y-1 px-3 py-2 sm:px-4">
-              <CgLogo className="text-[12px] tracking-normal" />
+              <CgText className="tracking-normal" />
               <span>ISSUER WEBSITES AND SOLANA MAINNET</span>
               <span className="tabular-nums">
                 TREASURY SNAPSHOT {utc(stats.treasury_at)}

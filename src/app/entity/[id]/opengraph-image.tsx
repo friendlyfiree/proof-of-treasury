@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { OgCredit } from "@/lib/og-credit";
 import { row, rows } from "@/lib/data";
 import { type ChainHolder, chainHolder, chainHolderIds } from "@/lib/holder";
 import { coinLabel } from "@/lib/mnav";
@@ -55,6 +56,11 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           {stat("On-chain SOL", f.sol(r?.onchain_sol))}
           {stat("Coverage", f.pct(r?.coverage))}
         </div>
+        {r?.kind === "company" ? (
+          <div style={{ display: "flex", marginTop: 18 }}>
+            <OgCredit color={MUTED} />
+          </div>
+        ) : null}
       </div>
     ),
     size,
@@ -88,6 +94,9 @@ function holderImage(h: ChainHolder) {
           {stat("On-chain value", f.usd(h.usd))}
           {stat(`On-chain ${coinLabel(top.coin)}`, f.sol(top.onchain))}
           {stat("Coverage", h.kind === "government" ? "--" : f.pct(h.coverage))}
+        </div>
+        <div style={{ display: "flex", marginTop: 18 }}>
+          <OgCredit color={MUTED} />
         </div>
       </div>
     ),

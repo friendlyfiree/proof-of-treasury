@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const STEPS = [
   ["Open any line", "Each address links to a public explorer. Nothing here needs our word for it."],
   ["Add them up", "The totals are the sum of every attributed address, listed with its evidence on the holder's page."],
-  ["Compare with the report", "The reported figure links to where the issuer or CoinGecko publishes it."],
+  ["Compare with the report", "The reported figure links to where the issuer or Coingecko publishes it."],
 ];
 
 export default async function ReceiptPage({ params }: Props) {

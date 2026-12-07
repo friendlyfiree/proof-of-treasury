@@ -1,10 +1,12 @@
-// The verify feed: for every holder the site checks, what it reports next to what the chain shows, under CoinGecko's
-// own entity ids where CoinGecko lists the holder. Built from the data files only.
+// The verify feed: for every holder the site checks, what it reports next to what the chain shows, under Coingecko's
+// own entity ids where Coingecko lists the holder. Built from the data files only.
 import { chainRows, read, rows, secondReading } from "@/lib/data";
 import { STATUS, type Status } from "@/lib/status";
 
 export const SITE = "https://proof-of-treasury.vercel.app";
-const CG = "Data provided by CoinGecko";
+const CG = "Powered by Coingecko API";
+/** The guide's text form with the API page, on every verify answer. */
+export const ATTRIBUTION = "Powered by Coingecko API, https://www.coingecko.com/en/api";
 
 export type VerifyHolding = {
   coin: string;
@@ -16,7 +18,7 @@ export type VerifyHolding = {
   status: Status | null;
   status_label: string | null;
   note?: string;
-  /** a second reading of the same addresses through CoinGecko's on-chain wallet balances API */
+  /** a second reading of the same addresses through Coingecko's on-chain wallet balances API */
   second_reading:
     | { source: string; provider: string; wallets: number; read: number; agree: number; agree_within: number; read_at: string | null }
     | { source: string; provider: string; amount: number }
@@ -36,7 +38,7 @@ export type VerifyEntry = {
 
 const WALLET_API = "/onchain/wallets/{address}/balances";
 
-/** The CoinGecko entity id of a holder checked on Bitcoin or an EVM chain, from its registry file. */
+/** The Coingecko entity id of a holder checked on Bitcoin or an EVM chain, from its registry file. */
 function chainCgId(id: string): string | null {
   for (const dir of ["btc", "evm"]) {
     const r = read<{ coingecko_entity_id?: string | null }>(`registry/${dir}/${id}.json`);
@@ -109,7 +111,7 @@ export function verifyEntries(): VerifyEntry[] {
         ? {
             amount: c.disclosed.amount,
             as_of: c.disclosed.as_of,
-            source: c.disclosed.source === "coingecko" ? "CoinGecko" : (c.disclosed.via ?? "Issuer"),
+            source: c.disclosed.source === "coingecko" ? "Coingecko" : (c.disclosed.via ?? "Issuer"),
             source_url: c.disclosed.source_url,
             ...(c.disclosed.source === "coingecko" ? { provider: CG } : {}),
           }
@@ -142,13 +144,13 @@ export function verifyEntries(): VerifyEntry[] {
   return [...byId.values()].map((e) => ({ ...e, feed: `${SITE}${feedPath(e)}` }));
 }
 
-/** A company or government by its CoinGecko entity id, or by the site's id when CoinGecko does not list it. */
+/** A company or government by its Coingecko entity id, or by the site's id when Coingecko does not list it. */
 export function verifyById(id: string): VerifyEntry | null {
   const all = verifyEntries().filter((e) => e.kind !== "etf");
   return all.find((e) => e.coingecko_id === id) ?? all.find((e) => e.id === id && !e.coingecko_id) ?? null;
 }
 
-/** An ETF or ETP by the site's id (CoinGecko has no ETF ids), or by its ticker when only one fund uses it. */
+/** An ETF or ETP by the site's id (Coingecko has no ETF ids), or by its ticker when only one fund uses it. */
 export function verifyEtf(id: string): VerifyEntry | null {
   const etfs = verifyEntries().filter((e) => e.kind === "etf");
   const byTicker = etfs.filter((e) => e.ticker?.toLowerCase() === id.toLowerCase());

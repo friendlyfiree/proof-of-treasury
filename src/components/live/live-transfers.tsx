@@ -212,7 +212,7 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
                 <span className={`ml-auto shrink-0 whitespace-nowrap tabular-nums ${d.large ? "font-semibold text-foreground" : ""}`}>
                   {f.sol(e.amount)} <span className="text-muted-foreground">{UNIT[e.coin] ?? e.coin}</span>
                 </span>
-                <span className={`w-14 shrink-0 text-right tabular-nums sm:w-16 ${d.large ? "text-accent" : "text-muted-foreground"}`} title="At the CoinGecko price of the transfer's hour">
+                <span className={`w-14 shrink-0 text-right tabular-nums sm:w-16 ${d.large ? "text-accent" : "text-muted-foreground"}`} title="At the Coingecko price of the transfer's hour">
                   {f.usd(d.usd)}
                 </span>
               </div>
@@ -238,7 +238,7 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
       {!list.length ? <p className="border-t border-border px-3 py-3 text-[12px] text-muted-foreground">No transfers in this group over the last 30 days.</p> : null}
       <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
         Moves of $1,000 or more over the last 30 days, netted per holder. The {polled} most recently active of {f.num(props.addresses)} addresses are checked every{" "}
-        {LIVE_POLL_SECONDS} s while this tab is open; all are re-read daily. Value at the CoinGecko price of the transfer&apos;s hour. A counterparty is named only when its address is in
+        {LIVE_POLL_SECONDS} s while this tab is open; all are re-read daily. Value at the Coingecko price of the transfer&apos;s hour. A counterparty is named only when its address is in
         our label registry; &quot;via forward&quot; means an unlabeled address passed the SOL to that exchange within 48 hours.
       </p>
     </div>

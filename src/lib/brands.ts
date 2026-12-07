@@ -28,7 +28,7 @@ export const ISSUERS: { key: string; match: RegExp; site: string }[] = [
 
 export const issuerOf = (name: string) => ISSUERS.find((b) => b.match.test(name))?.key ?? null;
 
-/** Country codes (ISO 3166-1 alpha-2) of each government we read, by registry or CoinGecko id. Two codes for a joint seizure. */
+/** Country codes (ISO 3166-1 alpha-2) of each government we read, by registry or Coingecko id. Two codes for a joint seizure. */
 export const GOV_FLAGS: Record<string, string[]> = {
   "us-government": ["us"],
   "united-states": ["us"],

@@ -1,7 +1,7 @@
 // mNAV scenario math. Pure functions, used by the mNAV Lab in the browser.
 //
-// mNAV = market cap / value of the crypto held (NAV). CoinGecko gives mNAV and the holdings, so the
-// implied market cap is mNAV x NAV at CoinGecko's prices. In a scenario, each coin moves by its own
+// mNAV = market cap / value of the crypto held (NAV). Coingecko gives mNAV and the holdings, so the
+// implied market cap is mNAV x NAV at Coingecko's prices. In a scenario, each coin moves by its own
 // shock, the share price moves by beta x the shock of the company's main coin, and holdings in other
 // coins keep their value.
 
@@ -10,7 +10,7 @@ import type { MnavCompany } from "./data";
 /** Coins with their own slider and filter. Every other treasury coin moves with the OTHERS slider. */
 export const COINS = ["bitcoin", "ethereum", "solana"] as const;
 export const OTHERS = "others";
-/** Every coin CoinGecko lists treasury companies for, as in pipeline/lib/coins.ts. */
+/** Every coin Coingecko lists treasury companies for, as in pipeline/lib/coins.ts. */
 export const TICKER: Record<string, string> = {
   bitcoin: "BTC",
   ethereum: "ETH",
@@ -69,7 +69,7 @@ const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
 const tracked = (coin: string) => Object.hasOwn(TICKER, coin);
 
-/** Value of each holding at the given prices; untracked coins keep CoinGecko's value. */
+/** Value of each holding at the given prices; untracked coins keep Coingecko's value. */
 function values(c: MnavCompany, prices: Prices, shocks: Record<string, number> = {}) {
   return c.holdings.map((h) => {
     const p = prices[h.coin];
@@ -94,7 +94,7 @@ export function simulate(c: MnavCompany, base: Prices, live: Prices, s: Scenario
   const cost = costKnown ? c.holdings.reduce((a, h) => a + (tracked(h.coin) ? (h.cost_usd ?? 0) : (h.value_usd ?? 0)), 0) : null;
   const pnl = cost !== null && cost > 0 ? nav - cost : null;
 
-  // Market cap implied by CoinGecko's mNAV at its own prices, then moved by beta x main coin shock.
+  // Market cap implied by Coingecko's mNAV at its own prices, then moved by beta x main coin shock.
   const mcap = c.m_nav !== null ? c.m_nav * navSnap : null;
   const shareMove = Math.max(0, 1 + (s.beta * shockOf(s.shocks, main.coin)) / 100);
   const others = navNow - now[mainIdx];
