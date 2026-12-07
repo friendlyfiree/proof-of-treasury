@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # to restore the newest saved data
 
 jobs:
   check:
@@ -21,6 +22,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The newest saved data, as the live site is built with: the snapshot in git is no longer refreshed,
+      # and once it is 30 h old every page would show the stale-data notice the live site does not.
+      - uses: ./.github/actions/restore-data
       - run: npm run typecheck
       - run: npm run build
       - run: npm run check:site -- --lighthouse
