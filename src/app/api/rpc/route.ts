@@ -3,8 +3,9 @@ import { rpcPost } from "@/lib/server/rpc";
 
 export const dynamic = "force-dynamic";
 
-// Only what the receipt's live check reads; everything else is refused.
-const ALLOWED = new Set(["getSlot", "getMultipleAccounts"]);
+// Only what the receipt's live check and the block tape read; everything else is refused.
+const ALLOWED = new Set(["getSlot", "getMultipleAccounts", "getBlocks"]);
+const MAX_BLOCK_RANGE = 1_000; // slots one getBlocks call may span
 const MAX_BODY = 16 * 1024;
 const MAX_ACCOUNTS = 100;
 const TIMEOUT_MS = 8000;
@@ -51,7 +52,11 @@ export async function POST(req: Request) {
   const body = parse(text);
   const accounts = body?.method === "getMultipleAccounts" ? body.params?.[0] : null;
   const tooMany = body?.method === "getMultipleAccounts" && !(Array.isArray(accounts) && accounts.length <= MAX_ACCOUNTS);
-  if (!body || Array.isArray(body) || !body.method || !ALLOWED.has(body.method) || tooMany) return fail(400, -32601, "Method not allowed");
+  const range = body?.method === "getBlocks" ? body.params : null;
+  const tooWide =
+    body?.method === "getBlocks" &&
+    !(Array.isArray(range) && Number.isInteger(range[0]) && Number.isInteger(range[1]) && (range[1] as number) >= (range[0] as number) && (range[1] as number) - (range[0] as number) <= MAX_BLOCK_RANGE);
+  if (!body || Array.isArray(body) || !body.method || !ALLOWED.has(body.method) || tooMany || tooWide) return fail(400, -32601, "Method not allowed");
 
   try {
     const upstream = await rpcPost(JSON.stringify(body), { cache: "no-store" }, TIMEOUT_MS);

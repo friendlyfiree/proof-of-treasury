@@ -108,6 +108,21 @@ export default function Methodology() {
         paid on, scaled to a year by the epoch&apos;s own length.
       </p>
 
+      <h2 id="blocks" className={H2}>
+        Blocks and node countries
+      </h2>
+      <p className={P}>
+        The block tape on the staking page follows Solana&apos;s leader schedule. getLeaderSchedule gives every slot of the epoch to a validator, in
+        windows of four; the windows of the validators the funds stake with are drawn in amber, with the funds staked there. The newest slot comes from
+        slotSubscribe on a public endpoint, or from getSlot every 2 seconds while the socket is down. Once a window has passed, getBlocks shows which of
+        its four slots got a block and which were skipped, and getBlockProduction counts the blocks each validator was due to make and made so far in the
+        epoch. A validator&apos;s country is where the gossip address of its node (getClusterNodes) is placed by{" "}
+        <a href="https://db-ip.com" className="text-link underline-offset-2 hover:underline">
+          IP Geolocation by DB-IP
+        </a>{" "}
+        (CC BY 4.0): where the server is, not where the company that runs it is based.
+      </p>
+
       <h2 className={H2}>Timing</h2>
       <p className={P}>
         Disclosures are as of the end of their date; on-chain balances are read at a specific slot, shown on each page. Small differences are expected

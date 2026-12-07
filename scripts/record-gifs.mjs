@@ -99,4 +99,27 @@ await record("why-these-addresses", async () => {
   await sleep(1800);
 });
 
+// 5. The block tape: the funds' validators' leader windows pass the current slot. A window behind it shows its four blocks
+// made, the next one ahead when it leads and the funds staked there, each in its tooltip (focus keeps it with the moving window)
+if (!only.length || only.includes("live-blocks")) {
+  await page.goto(`${BASE}/staking`, { waitUntil: "load" });
+  await page.waitForSelector("#blk a.bg-accent", { timeout: 90_000 });
+  // the panel just under the bar that stays on top
+  await page.locator("#blk").evaluate((e) => {
+    const top = [...document.querySelectorAll("body *")].filter((x) => ["sticky", "fixed"].includes(getComputedStyle(x).position) && x.getBoundingClientRect().top <= 1);
+    const bar = Math.max(0, ...top.map((x) => x.getBoundingClientRect().bottom));
+    window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - bar - 8);
+  });
+  await sleep(1500);
+}
+await record("live-blocks", async () => {
+  await sleep(4000);
+  await page.locator("#blk a.bg-accent").last().focus();
+  await sleep(5000);
+  await page.locator('#blk a[href*="/account/"]').first().focus();
+  await sleep(5000);
+  await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
+  await sleep(4000);
+});
+
 await browser.close();
