@@ -49,6 +49,8 @@ export default function Methodology() {
         Wallets are attributed to a company or fund by an on-chain analyst, each with its evidence and a confidence level. For every attributed
         address, the site reads Solana mainnet: native SOL in wallets, stake accounts attributed directly, stake accounts whose withdraw
         authority is an attributed wallet, and liquid staking tokens (valued at their Coingecko price relative to SOL, or, for a token that trades only in a near-empty pool such as Forward Industries&apos; fwdSOL, at the SOL its stake pool holds per token).
+        For a company that runs its own liquid staking token, its page names where its wallets rank among Coingecko&apos;s top 20 holders of that
+        token and the share of supply they hold; Coingecko gives no labels for Solana holders, so the match with the attributed wallets is ours.
       </p>
       <p className={P}>
         Each holder&apos;s page says why its addresses are attributed to it: a short summary of the analyst&apos;s case and the checks behind it, such

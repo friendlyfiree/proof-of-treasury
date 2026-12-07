@@ -16,7 +16,8 @@ import { Logo } from "@/components/logo";
 import { lstLogo, rowLogo } from "@/lib/logos";
 import { dailyTest, holderCase } from "@/lib/cases";
 import { chainHolder, chainHolderIds } from "@/lib/holder";
-import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, rewards, row, rows, secondReading, holderTransfers, solPrice, tokenized, validators } from "@/lib/data";
+import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, rewards, row, rows, secondReading, holderTransfers, lstTopHolders, solPrice, tokenized, validators } from "@/lib/data";
+import { OpenOnHash } from "@/components/entity/open-on-hash";
 import { TokenizedShares } from "@/components/entity/tokenized-shares";
 import * as f from "@/lib/format";
 import { STAKE_POOLS } from "@/lib/stake-pools";
@@ -40,6 +41,7 @@ const th = "h-7 px-3 text-left text-[12px] font-medium uppercase tracking-[0.12e
 const thNum = `${th} text-right`;
 const td = "px-3 py-1.5 whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
+const utcShort = (iso: string) => `${f.day(iso)} ${iso.slice(11, 16)} UTC`;
 
 const KIND_LABEL: Record<string, string> = {
   wallet: "Wallet",
@@ -153,6 +155,7 @@ export default async function EntityPage({ params }: Props) {
 
   return (
     <div className="space-y-3">
+      <OpenOnHash />
       <header className="border border-border bg-card">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-4 py-3">
           <Link href={r.kind === "etf" ? "/etfs" : "/treasuries#trsy"} className="text-[12px] tracking-wider text-muted-foreground hover:text-accent">
@@ -417,6 +420,30 @@ export default async function EntityPage({ params }: Props) {
                     )}
                   </p>
                 ) : null}
+                {r.registry_id
+                  ? lstTopHolders(r.registry_id).map((t) => (
+                      <p key={t.mint} className="mt-1" data-source="cg-top-holders">
+                        <span className="text-muted-foreground">Coingecko&apos;s top holders of {t.symbol}: </span>
+                        {t.best ? (
+                          <>
+                            <a href={`#w-${t.best.address}`} className="text-link underline-offset-2 hover:underline">
+                              #{t.best.rank} is this company&apos;s wallet {f.shortAddress(t.best.address)}
+                            </a>{" "}
+                            <span className="tabular-nums">({f.pct(t.best.share)} of supply)</span>.
+                            <span className="text-dim">
+                              {" "}
+                              {t.ranks.length > 1 ? `Its wallets at ranks ${t.ranks.join(", ")} hold ` : "It holds "}
+                              <span className="tabular-nums">{f.pct(t.own_share)}</span> of supply, <span className="tabular-nums">{f.pct(t.own_of_top, { decimals: 0 })}</span> of what the top{" "}
+                              {t.holders} hold together.
+                            </span>
+                          </>
+                        ) : (
+                          <span>none of the top {t.holders} is a wallet attributed to this company.</span>
+                        )}
+                        <span className="text-dim"> As of {utcShort(t.as_of)}.</span>
+                      </p>
+                    ))
+                  : null}
                 {epoch ? (
                   <p className="mt-1">
                     <Link href="/staking#rwd" className="text-muted-foreground hover:text-foreground">
@@ -483,7 +510,7 @@ export default async function EntityPage({ params }: Props) {
                   {oc.wallets.map((w) => {
                     const ev = evidence.get(w.address);
                     return (
-                      <li key={w.address} className="border-t border-border px-4 py-1.5 text-[12px]">
+                      <li key={w.address} id={`w-${w.address}`} className="scroll-mt-32 border-t border-border px-4 py-1.5 text-[12px] target:bg-accent-soft">
                         <div className="flex items-baseline gap-2">
                           <ExtLink href={solscan(w.address)} className="font-mono">
                             {f.shortAddress(w.address)}

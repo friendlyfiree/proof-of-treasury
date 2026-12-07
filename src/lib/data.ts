@@ -990,6 +990,48 @@ export function tokenized(...ids: (string | null | undefined)[]): Tokenized | nu
   return { ...h, live, m_nav: c?.m_nav ?? null, m_nav_onchain: live && nav ? h.price! / nav : null, at: file.fetched_at };
 }
 
+/// ---------- top holders of a company's own liquid staking token ----------
+
+type LstTopFile = {
+  fetched_at: string;
+  tokens: Record<string, { symbol: string; company: string; last_updated_at: string | null; holders: { rank: number; address: string; amount: number; percentage: number; attributed: boolean }[] }>;
+};
+export type LstTop = {
+  mint: string;
+  symbol: string;
+  as_of: string;
+  /** the company's best-ranked wallet among the top 20, and every rank it holds */
+  best: { rank: number; address: string; share: number } | null;
+  ranks: number[];
+  /** share of supply in the company's wallets, and of what the top 20 hold together */
+  own_share: number;
+  own_of_top: number;
+  holders: number;
+};
+
+/** Coingecko's top 20 holders of each liquid staking token a company runs (pipeline/fetch-lst-holders.ts), joined with its wallets. */
+export function lstTopHolders(registryId: string): LstTop[] {
+  const file = read<LstTopFile>("coingecko/lst-holders.json");
+  if (!file) return [];
+  return Object.entries(file.tokens)
+    .filter(([, t]) => t.company === registryId)
+    .map(([mint, t]) => {
+      const mine = t.holders.filter((h) => h.attributed);
+      const top = t.holders.reduce((a, h) => a + h.percentage, 0);
+      const own = mine.reduce((a, h) => a + h.percentage, 0);
+      return {
+        mint,
+        symbol: t.symbol,
+        as_of: t.last_updated_at ?? file.fetched_at,
+        best: mine[0] ? { rank: mine[0].rank, address: mine[0].address, share: mine[0].percentage / 100 } : null,
+        ranks: mine.map((h) => h.rank),
+        own_share: own / 100,
+        own_of_top: top ? own / top : 0,
+        holders: t.holders.length,
+      };
+    });
+}
+
 // ---------- transfers: Coingecko first, Solana RPC for the rest ----------
 
 type CgTransferRow = { id: string; hash: string; time: number; direction: "in" | "out"; token: string; symbol: string; amount: number; sol: number; wallet: string; counterparty: string; entity: string };
