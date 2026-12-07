@@ -137,6 +137,14 @@ export function SolCompanies() {
         <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
           e = estimated: CoinGecko reports no cost basis, so each purchase is
           valued at its reported price or that day&apos;s SOL price.
+          {price ? (
+            <>
+              {" "}
+              mNAV is CoinGecko&apos;s, taken with the SOL price on {f.day(price.at)}{" "}
+              at {price.at.slice(11, 16)} UTC: the market value of a company&apos;s
+              shares over the value of its crypto.
+            </>
+          ) : null}
         </p>
       </Panel>
 

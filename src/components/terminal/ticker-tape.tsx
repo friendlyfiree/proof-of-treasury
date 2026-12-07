@@ -10,7 +10,7 @@ import { atLeast } from "@/lib/status";
 import { MIN_USD } from "@/lib/transfers";
 import { LastMove } from "./last-move";
 
-type Item = { key: string; href?: string; logo?: string | null; label: string; name?: string; value: string; delta?: { text: string; up: boolean } | null; live?: { coin: string; usd: number }; entry?: { avg: number; usd: number } };
+type Item = { key: string; href?: string; logo?: string | null; label: string; name?: string; value: string; delta?: { text: string; up: boolean } | null; live?: { coin: string; usd: number }; entry?: { avg: number; usd: number }; note?: string };
 
 function items(): Item[] {
   const price = solPrice();
@@ -48,6 +48,8 @@ function items(): Item[] {
       name: r.ticker ? f.shortName(r.name) : undefined,
       value: `${f.sol(r.disclosed!.sol)} SOL`,
       delta: vsCost !== null ? { text: `${f.pct(vsCost, { signed: true })} VS COST`, up: vsCost >= 0 } : null,
+      // CoinGecko's mNAV, from the same snapshot as the SOL price
+      note: r.m_nav !== null && r.m_nav !== undefined ? `mNAV ${f.ratio(r.m_nav)}` : undefined,
     });
   }
   return out;
@@ -71,6 +73,7 @@ function Row({ list, hidden }: { list: Item[]; hidden?: boolean }) {
             )}
             {it.entry ? <LiveVsEntry avg={it.entry.avg} usd={it.entry.usd} /> : null}
             {it.delta ? <span className={`tabular-nums ${it.delta.up ? "text-positive" : "text-negative"}`}>{it.delta.text}</span> : null}
+            {it.note ? <span className="text-muted-foreground tabular-nums">{it.note}</span> : null}
           </>
         );
         return (
