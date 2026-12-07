@@ -682,6 +682,7 @@ export function sources(): Source[] {
     { key: "etp", label: "ETP issuer pages", at: at("etf/crosschain-issuer.json") },
     { key: "treasury", label: "Coingecko treasuries", at: at("coingecko/treasury-solana.json") },
     { key: "mnav", label: "Coingecko mNAV", at: at("coingecko/mnav.json") },
+    { key: "supply", label: "Coingecko supply", at: at("coingecko/supply.json") },
     { key: "purchases", label: "Coingecko filings", at: at("coingecko/purchases.json") },
     { key: "btc", label: "Bitcoin holdings", at: at("onchain/btc.json") },
     { key: "evm", label: "EVM and Hyperliquid holdings", at: at("onchain/evm.json") },
@@ -936,6 +937,18 @@ export function walletCredit({ cg = true, evm = false }: { cg?: boolean; evm?: b
   const gt = solanaWalletsFromCoingecko() || (evm && (read<EvmFile>("onchain/evm.json")?.entities ?? []).some((e) => (e.reading?.coingecko ?? 0) > 0));
   const k: CreditKind[] = [...(cg ? (["cg"] as const) : []), ...(gt ? (["gt"] as const) : [])];
   return k.length ? k : undefined;
+}
+
+/** The share of all circulating SOL (Coingecko /coins/markets) that companies report, that companies and ETFs report, and that is visible on-chain. */
+export function solShare(onchainSol: number): { companies: number; withEtfs: number; onchain: number; circulating: number; at: string } | null {
+  const s = read<{ fetched_at: string; coins: { solana?: { circulating_supply: number | null } } }>("coingecko/supply.json");
+  const circ = s?.coins.solana?.circulating_supply;
+  const companies = read<{ total_holdings: number }>("coingecko/treasury-solana.json")?.total_holdings;
+  if (!s || !circ || !companies) return null;
+  const etfs = rows()
+    .filter((r) => r.kind === "etf")
+    .reduce((a, r) => a + (r.disclosed?.sol ?? 0), 0);
+  return { companies: companies / circ, withEtfs: (companies + etfs) / circ, onchain: onchainSol / circ, circulating: circ, at: s.fetched_at };
 }
 
 /** The Coingecko trades the pipeline read, those it valued at the day's price, and those it replaced for being over 2x off. */

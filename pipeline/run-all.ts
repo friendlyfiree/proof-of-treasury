@@ -51,6 +51,7 @@ const STEPS: Step[] = [
       fresh("daily SOL price", Date.parse(a<{ prices?: [string, number][] }>("data/coingecko/sol-price-daily.json")?.prices?.at(-1)?.[0] ?? "")),
   },
   { name: "fetch:mnav", file: "fetch-mnav.ts", minutes: 10, out: "data/coingecko/mnav.json" },
+  { name: "fetch:supply", file: "fetch-supply.ts", minutes: 2, out: "data/coingecko/supply.json" },
   { name: "fetch:logos", file: "fetch-logos.ts", minutes: 5, out: "data/logos.json" },
   { name: "fetch:purchases", file: "fetch-purchases.ts", minutes: 10, out: "data/coingecko/purchases.json" },
   { name: "fetch:etps", file: "fetch-etps.ts", minutes: 5, out: "data/etf/crosschain-issuer.json" },

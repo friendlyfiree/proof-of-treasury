@@ -9,7 +9,7 @@ import { LiveTotal, RepricedAt } from "@/components/terminal/live-total";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBar, ExtLink, RISK_NOTE, Risk, SolChange } from "@/components/ui";
 import { type Prices, simulate } from "@/lib/mnav";
-import { flowsData, latestPurchases, liveFeed, mnavData, rows, solPrice, terminalStats, walletCredit } from "@/lib/data";
+import { flowsData, latestPurchases, liveFeed, mnavData, rows, solPrice, solShare, terminalStats, walletCredit } from "@/lib/data";
 import { LiveTransfers } from "@/components/live/live-transfers";
 import * as f from "@/lib/format";
 import { CgText } from "@/components/cg";
@@ -42,6 +42,8 @@ export default function Overview() {
   const map = proofMap(1.15);
   // the hero leads with Solana: SOL funds and companies only, the full map one tab away
   const solMap = proofMap(1.15, 0.004, true);
+  // the share of all circulating SOL, on the same SOL total the Solana map shows
+  const share = solShare(solMap.amounts.solana ?? 0);
   const solFunds = solMap.list.filter((h) => h.kind === "etf").length;
   const solCompanies = solMap.list.filter((h) => h.kind === "treasury_company").length;
   // the live feed's first render: the newest moves on Solana and on the other chains, $1,000 or more
@@ -124,9 +126,21 @@ export default function Overview() {
             </li>
           ))}
         </ul>
-        <p className="relative mx-auto mb-6 max-w-[1480px] px-4 pt-1.5 text-right text-[12px] text-dim sm:px-6">
-          mNAV: <CgText />
-        </p>
+        <div className="relative mx-auto mb-6 flex max-w-[1480px] flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 pt-1.5 text-[12px] text-dim sm:px-6">
+          {share ? (
+            <p data-source={dataSource("cg-coins-markets", "cg-treasury-coin", "issuer", SOL_ONCHAIN)} className="font-sans text-[13px] text-muted-foreground">
+              Companies hold <span className="text-foreground tabular-nums">{f.pct(share.companies, { decimals: 2 })}</span> of circulating SOL (Coingecko). With the ETFs,{" "}
+              <span className="text-foreground tabular-nums">{f.pct(share.withEtfs, { decimals: 2 })}</span>. Visible on-chain:{" "}
+              <span className="text-foreground tabular-nums">{f.pct(share.onchain, { decimals: 2 })}</span>.{" "}
+              <span className="text-dim">
+                Of {f.sol(share.circulating)} SOL circulating, {f.day(share.at)}.
+              </span>
+            </p>
+          ) : null}
+          <p className="ml-auto">
+            {share ? "Supply and mNAV" : "mNAV"}: <CgText />
+          </p>
+        </div>
       </section>
 
       <MethodBand map={map} addresses={feed?.addresses ?? stats.wallets} />
