@@ -11,6 +11,7 @@ import { DisclosureAge } from "@/components/terminal/disclosure-age";
 import { EntryCost } from "@/components/etf/entry-cost";
 import { atLeast } from "@/lib/status";
 import { type Row, insights, rows, solPrice, terminalStats, underwater, walletCredit } from "@/lib/data";
+import { SOL_ONCHAIN } from "@/lib/sources";
 import * as f from "@/lib/format";
 
 const th = "h-7 px-2.5 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
@@ -81,10 +82,11 @@ export default function Etfs() {
             </p>
           </div>
           <div className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
-            <Kpi label="SOL disclosed" value={<CountUp to={disclosedTotal} format="sol" />} note={`${all.filter((r) => r.disclosed).length} funds with an issuer figure`} />
-            <Kpi label="On-chain" value={<CountUp to={onchainTotal} format="sol" />} note={`${stats.wallets} attributed wallets`} />
+            <Kpi label="SOL disclosed" source={["issuer"]} value={<CountUp to={disclosedTotal} format="sol" />} note={`${all.filter((r) => r.disclosed).length} funds with an issuer figure`} />
+            <Kpi label="On-chain" source={SOL_ONCHAIN} value={<CountUp to={onchainTotal} format="sol" />} note={`${stats.wallets} attributed wallets`} />
             <Kpi
               label="Funds at 98%+"
+              source={[...SOL_ONCHAIN, "issuer"]}
               tone="text-positive"
               value={
                 <>
@@ -94,13 +96,13 @@ export default function Etfs() {
               }
               note="of their disclosed SOL found on-chain"
             />
-            <Kpi label="SOL / USD" value={price ? <span className="flex items-baseline gap-2 [&>span:last-child]:text-[12px]"><LivePrice coin="solana" usd={price.usd} /></span> : "--"} note="Live" />
+            <Kpi label="SOL / USD" source={["cg-simple-price"]} value={price ? <span className="flex items-baseline gap-2 [&>span:last-child]:text-[12px]"><LivePrice coin="solana" usd={price.usd} /></span> : "--"} note="Live" />
           </div>
         </div>
       </Panel>
 
       {uw && price ? (
-        <Panel id="cost" code="COST" title="What the ETFs paid" meta="Arrival price of the SOL they hold, daily price" credit="cg" className="xl:col-span-12" i={1}>
+        <Panel id="cost" code="COST" title="What the ETFs paid" meta="Arrival price of the SOL they hold, daily price" credit="cg" source={["cg-market-chart", "rpc-history", "rpc-signatures", "rpc-transaction", "cg-simple-price"]} className="xl:col-span-12" i={1}>
           <EntryCost
             lots={uw.etf.lots.map((l) => [l.date, l.price, l.sol, l.funds.join(" ")])}
             avg={uw.etf.avg_entry}
@@ -116,7 +118,7 @@ export default function Etfs() {
         </Panel>
       ) : null}
 
-      <Panel id="etf" code="ETF" title="ETFs and ETPs" meta="Issuer figure vs fund wallets and stake accounts" credit={walletCredit({ cg: false })} className="xl:col-span-8" i={2}>
+      <Panel id="etf" code="ETF" title="ETFs and ETPs" meta="Issuer figure vs fund wallets and stake accounts" credit={walletCredit({ cg: false })} source={[...SOL_ONCHAIN, "issuer"]} className="xl:col-span-8" i={2}>
         <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
             <thead>
@@ -152,7 +154,7 @@ export default function Etfs() {
       </Panel>
 
       <div className="grid gap-3 xl:col-span-4">
-        <Panel code="CUST" title="Custody concentration" meta="Keys per fund" i={3}>
+        <Panel code="CUST" title="Custody concentration" meta="Keys per fund" source={["registry", "rpc-program-accounts"]} i={3}>
           <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
             <thead>
@@ -181,7 +183,7 @@ export default function Etfs() {
           </table>
           </div>
         </Panel>
-        <Panel code="VAL" title="Where funds stake" meta={<Link href="/staking" className="hover:text-foreground">All validators &rarr;</Link>} i={4}>
+        <Panel code="VAL" title="Where funds stake" meta={<Link href="/staking" className="hover:text-foreground">All validators &rarr;</Link>} source={["rpc-vote-accounts", "rpc-program-accounts"]} i={4}>
           <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
             <thead>

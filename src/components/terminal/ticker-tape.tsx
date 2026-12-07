@@ -112,7 +112,7 @@ export function TickerTape() {
   return (
     <div className="tape flex h-7 overflow-hidden border-b border-border bg-[#050607] text-[12px] leading-7" aria-label="Holdings ticker">
       {last ? <LastMove initial={last.initial} names={last.names} /> : null}
-      <div className="relative min-w-0 flex-1 overflow-hidden">
+      <div className="relative min-w-0 flex-1 overflow-hidden" data-source="cg-simple-price cg-market-chart rpc-history rpc-rewards issuer">
         <div className="tape-track flex">
           <Row list={list} />
           <Row list={list} hidden />

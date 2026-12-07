@@ -10,6 +10,7 @@ import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, s
 import { ChainHolderPage, CoinTable, coinCredit } from "@/components/entity/chain-holder";
 import { WhyPanel } from "@/components/entity/why-panel";
 import { ReadTwice, ReadingTag } from "@/components/entity/read-twice";
+import { OTHER_CHAINS, type SourceId, dataSource } from "@/lib/sources";
 import { feedFor } from "@/lib/verify";
 import { Logo } from "@/components/logo";
 import { rowLogo } from "@/lib/logos";
@@ -62,6 +63,16 @@ export default async function EntityPage({ params }: Props) {
   const twice = oc ? secondReading() : null;
   // GeckoTerminal is credited only where Coingecko's on-chain API read one of this holder's wallets or token accounts.
   const cgRead = !!oc && (oc.wallets.some((w) => w.reading?.source === "coingecko") || !!oc.lst_holdings?.some((t) => t.source === "coingecko"));
+  // the sources behind this holder's on-chain SOL, for sources mode: only those actually read for it
+  const chainSrc: SourceId[] = oc
+    ? [
+        ...(cgRead ? (["cg-wallet-balances"] as const) : []),
+        "rpc-accounts",
+        ...(oc.stake_accounts.length ? (["rpc-program-accounts"] as const) : []),
+        ...(oc.lst_holdings?.length ? (["rpc-token-accounts", "cg-tokens-multi"] as const) : []),
+      ]
+    : [];
+  const disclosedSrc: SourceId[] = r.kind === "etf" ? ["issuer"] : ["cg-treasury-coin"];
   const feed = feedFor(r.id);
   const epoch = oc ? (rewards()?.epochs[0] ?? null) : null;
   const income = epoch && r.registry_id ? (epoch.holders[r.registry_id] ?? null) : null;
@@ -108,6 +119,7 @@ export default async function EntityPage({ params }: Props) {
   const kpis = [
     {
       l: "Disclosed",
+      s: disclosedSrc,
       v: <Sol n={r.disclosed?.sol} />,
       note: r.disclosed ? (
         <>
@@ -118,20 +130,21 @@ export default async function EntityPage({ params }: Props) {
         "not sourced yet"
       ),
     },
-    { l: "Seen on Solana", v: <Sol n={r.onchain_sol} />, note: oc ? `today, slot ${oc.slot.toLocaleString("en-US")}` : "no wallets attributed yet" },
+    { l: "Seen on Solana", s: chainSrc, v: <Sol n={r.onchain_sol} />, note: oc ? `today, slot ${oc.slot.toLocaleString("en-US")}` : "no wallets attributed yet" },
     {
       l: "Coverage",
+      s: [...disclosedSrc, ...chainSrc],
       v: <CoverageBar coverage={r.coverage} />,
       note: r.compared_on && r.compared_sol !== null ? `against ${f.sol(r.compared_sol)} SOL on-chain on ${f.day(r.compared_on)}` : "on-chain / disclosed",
     },
     ...(r.kind === "company"
       ? [
-          { l: "SOL vs avg cost", v: <span className={vsCost === null ? "" : vsCost >= 0 ? "text-positive" : "text-negative"}>{f.pct(vsCost, { signed: true, decimals: 0 })}</span>, note: `avg ${f.usd(r.avg_cost_usd, "detailed")}${r.cost_basis_estimated ? ", estimated" : ""}` },
-          { l: "Risk", v: <Risk score={sim?.risk ?? null} partial={!!sim && Object.values(sim.riskParts).includes(null)} />, note: sim?.risk !== null && sim ? `${riskLevel(sim.risk)}, mNAV ${f.ratio(sim.mnav)}` : "no cost or mNAV" },
+          { l: "SOL vs avg cost", s: ["cg-transactions", "cg-market-chart", "cg-simple-price"] as SourceId[], v: <span className={vsCost === null ? "" : vsCost >= 0 ? "text-positive" : "text-negative"}>{f.pct(vsCost, { signed: true, decimals: 0 })}</span>, note: `avg ${f.usd(r.avg_cost_usd, "detailed")}${r.cost_basis_estimated ? ", estimated" : ""}` },
+          { l: "Risk", s: ["cg-treasury-entity", "cg-simple-price"] as SourceId[], v: <Risk score={sim?.risk ?? null} partial={!!sim && Object.values(sim.riskParts).includes(null)} />, note: sim?.risk !== null && sim ? `${riskLevel(sim.risk)}, mNAV ${f.ratio(sim.mnav)}` : "no cost or mNAV" },
         ]
       : [
-          { l: "Staked", v: f.pct(r.staked_share), note: "of on-chain SOL" },
-          { l: "Net flow, 30d", v: <span className={net30 === null || net30 === 0 ? "" : net30 > 0 ? "text-positive" : "text-negative"}>{net30 === null ? "--" : `${net30 > 0 ? "+" : net30 < 0 ? "-" : ""}${f.sol(Math.abs(net30))}`}</span>, note: t30 ? `${t30.count} transactions` : "no data" },
+          { l: "Staked", s: ["rpc-program-accounts"] as SourceId[], v: f.pct(r.staked_share), note: "of on-chain SOL" },
+          { l: "Net flow, 30d", s: ["rpc-signatures", "rpc-transaction"] as SourceId[], v: <span className={net30 === null || net30 === 0 ? "" : net30 > 0 ? "text-positive" : "text-negative"}>{net30 === null ? "--" : `${net30 > 0 ? "+" : net30 < 0 ? "-" : ""}${f.sol(Math.abs(net30))}`}</span>, note: t30 ? `${t30.count} transactions` : "no data" },
         ]),
   ];
 
@@ -173,7 +186,7 @@ export default async function EntityPage({ params }: Props) {
         </div>
         <dl className="grid grid-cols-2 divide-border sm:grid-cols-5 sm:divide-x">
           {kpis.map((k) => (
-            <div key={k.l} className="min-w-0 px-4 py-2.5">
+            <div key={k.l} data-source={dataSource(k.s)} className="min-w-0 px-4 py-2.5">
               <dt className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
               <dd className="mt-1 text-[20px] tabular-nums">{k.v}</dd>
               <dd className="text-[12px] text-dim">{k.note}</dd>
@@ -191,11 +204,11 @@ export default async function EntityPage({ params }: Props) {
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div className="space-y-3 xl:col-span-8">
           {other ? (
-            <Panel code="XCH" title="On other chains" meta={`${f.usd(other.usd)} at ${other.addresses} more addresses`} credit={coinCredit(other)} i={0}>
+            <Panel code="XCH" title="On other chains" meta={`${f.usd(other.usd)} at ${other.addresses} more addresses`} credit={coinCredit(other)} source={[...OTHER_CHAINS, "cg-simple-price"]} i={0}>
               <CoinTable h={other} />
             </Panel>
           ) : null}
-          <Panel code="HOLD" title="Disclosed vs on-chain" meta={c ? "Reported holdings and attributed wallets, daily" : "Issuer figure and attributed wallets, daily"} credit={cgRead ? (c ? ["cg", "gt"] : "gt") : c ? "cg" : undefined} i={0}>
+          <Panel code="HOLD" title="Disclosed vs on-chain" meta={c ? "Reported holdings and attributed wallets, daily" : "Issuer figure and attributed wallets, daily"} credit={cgRead ? (c ? ["cg", "gt"] : "gt") : c ? "cg" : undefined} source={[c ? "cg-holding-chart" : "issuer", ...chainSrc]} i={0}>
             {c ? (
               <HoldingChart points={c.holding_chart.holdings} onchain={chainSeries} label="Disclosed: company filings. On-chain: attributed wallets, daily." />
             ) : rebuilt.length > 2 ? (
@@ -214,7 +227,7 @@ export default async function EntityPage({ params }: Props) {
           {why ? <WhyPanel id={r.id} c={why} status={r.status} coverage={r.coverage} asOf={r.disclosed?.as_of ?? null} test={dailyTest(fl)} verify={!!oc} i={1} /> : null}
 
           {r.kind === "company" && c ? (
-            <Panel code="BUYS" title="Every SOL purchase" meta={`${c.transactions.length} filings`} credit="cg" i={1}>
+            <Panel code="BUYS" title="Every SOL purchase" meta={`${c.transactions.length} filings`} credit="cg" source={["cg-transactions", "cg-market-chart"]} i={1}>
               <PurchaseHistory id={r.id} coin="solana" livePrice={price?.usd ?? null} heading={false} />
               <details className="border-t border-border">
                 <summary className="cursor-pointer px-3 py-2 text-[12px] tracking-wider text-muted-foreground hover:text-foreground">ALL {c.transactions.length} FILINGS</summary>
@@ -252,7 +265,7 @@ export default async function EntityPage({ params }: Props) {
           ) : null}
 
           {tx.length || r.kind === "etf" ? (
-            <Panel code="FLOW" title="Transactions on Solana" meta={<Link href="/flows" className="hover:text-foreground">All funds &rarr;</Link>} i={2}>
+            <Panel code="FLOW" title="Transactions on Solana" source={["rpc-signatures", "rpc-transaction", "registry"]} meta={<Link href="/flows" className="hover:text-foreground">All funds &rarr;</Link>} i={2}>
               {t30 && (
                 <div className="grid grid-cols-4 divide-x divide-border border-b border-border text-[12px]">
                   {[
@@ -289,7 +302,7 @@ export default async function EntityPage({ params }: Props) {
           ) : null}
 
           {fl.length >= 3 ? (
-            <Panel code="SNAP" title="Daily snapshots" meta="Change from one recorded day to the next" i={3}>
+            <Panel code="SNAP" title="Daily snapshots" meta="Change from one recorded day to the next" source={chainSrc} i={3}>
               <div className="max-h-[320px] overflow-auto">
                 <table className="w-full text-[12px]">
                   <thead className="sticky top-0 bg-panel-head">
@@ -324,7 +337,7 @@ export default async function EntityPage({ params }: Props) {
 
         <div className="space-y-3 xl:col-span-4">
           {sim ? (
-            <Panel code="RISK" title="Risk score" meta={<Link href={`/treasuries?sel=${r.id}`} className="hover:text-foreground">Stress test &rarr;</Link>} credit="cg" i={1}>
+            <Panel code="RISK" title="Risk score" meta={<Link href={`/treasuries?sel=${r.id}`} className="hover:text-foreground">Stress test &rarr;</Link>} credit="cg" source={["cg-treasury-entity", "cg-simple-price"]} i={1}>
               <div className="flex items-baseline gap-3 px-4 pt-3">
                 <span className={`text-[34px] leading-none tabular-nums ${sim.risk === null ? "text-dim" : sim.risk >= 67 ? "text-negative" : sim.risk >= 34 ? "text-accent" : "text-positive"}`}>{sim.risk ?? "--"}</span>
                 <span className="text-muted-foreground">{riskLevel(sim.risk) ?? ""}</span>
@@ -342,7 +355,7 @@ export default async function EntityPage({ params }: Props) {
           ) : null}
 
           {oc ? (
-            <Panel code="CHAIN" title="On Solana" meta={`slot ${oc.slot.toLocaleString("en-US")}`} credit={cgRead || oc.lst_holdings?.some((t) => (t.sol ?? 0) > 0 && !STAKE_POOLS[t.mint]) ? "gt" : undefined} i={2}>
+            <Panel code="CHAIN" title="On Solana" source={chainSrc} meta={`slot ${oc.slot.toLocaleString("en-US")}`} credit={cgRead || oc.lst_holdings?.some((t) => (t.sol ?? 0) > 0 && !STAKE_POOLS[t.mint]) ? "gt" : undefined} i={2}>
               {[
                 { l: "Stake accounts", v: oc.stake_sol, note: `${oc.stake_account_count} accounts` },
                 { l: "Wallets", v: oc.wallet_sol, note: `${oc.wallets.filter((w) => w.kind === "wallet").length} wallets` },
@@ -406,7 +419,7 @@ export default async function EntityPage({ params }: Props) {
           )}
 
           {oc?.validators.length ? (
-            <Panel code="VAL" title="Validators" meta={`${oc.validators.length} validators`} i={3}>
+            <Panel code="VAL" title="Validators" meta={`${oc.validators.length} validators`} source={["rpc-vote-accounts", "rpc-program-accounts"]} i={3}>
               <ul>
                 {oc.validators.slice(0, 10).map((v) => {
                   const share = v.delegated_sol / (oc.active_stake_sol || 1);
@@ -430,7 +443,7 @@ export default async function EntityPage({ params }: Props) {
           ) : null}
 
           {oc ? (
-            <Panel code="ADDR" title="Attributed addresses" meta={`${oc.wallets.length} addresses, ${oc.stake_accounts.length} stake accounts`} i={4}>
+            <Panel code="ADDR" title="Attributed addresses" source={["registry", ...chainSrc]} meta={`${oc.wallets.length} addresses, ${oc.stake_accounts.length} stake accounts`} i={4}>
               <ReadTwice
                 readings={oc.wallets
                   .filter((w) => w.kind === "wallet")

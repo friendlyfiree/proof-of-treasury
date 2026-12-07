@@ -7,6 +7,7 @@ import { type ChainRow, chainRows, read } from "@/lib/data";
 import * as f from "@/lib/format";
 import { logoOf } from "@/lib/logos";
 import { coinLabel } from "@/lib/mnav";
+import { OTHER_CHAINS } from "@/lib/sources";
 
 /** Addresses listed in an opened row; the holder page lists them all. */
 const SHOWN = 4;
@@ -81,6 +82,7 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
       title={copy.title}
       meta={`${f.usd(total)} in ${coins.join(", ")}${btc_block ? `, BTC block ${btc_block.toLocaleString("en-US")}` : ""}`}
       credit={list.some((r) => r.coingecko_wallets != null || r.addresses.some((a) => a.source === "coingecko")) ? ["cg", "gt"] : "cg"}
+      source={[...OTHER_CHAINS, kind === "etf" ? "issuer" : "cg-treasury-entity", "cg-simple-price"]}
       i={i}
     >
       <div className={`${grid} h-7 px-3 text-[12px] uppercase tracking-[0.12em] text-muted-foreground`}>

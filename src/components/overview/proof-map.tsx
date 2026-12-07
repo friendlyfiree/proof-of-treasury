@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Credit } from "@/components/cg";
 import { walletCredit } from "@/lib/data";
+import { OTHER_CHAINS, SOL_ONCHAIN, dataSource } from "@/lib/sources";
 import { Logo } from "@/components/logo";
 import { ProofPulse } from "@/components/overview/proof-pulse";
 import * as f from "@/lib/format";
@@ -37,7 +38,10 @@ const box = (t: { x: number; y: number; w: number; h: number }, i: number) =>
 export function ProofMap({ map, recent, solana = false, pulse = true, fill = false }: { map: Map; recent: { id: string; time: number; type: "IN" | "OUT" }[]; solana?: boolean; pulse?: boolean; fill?: boolean }) {
   const shown = new Set(map.tiles.map(toneKey));
   return (
-    <figure className={`m-0 ${fill ? "lg:flex lg:flex-1 lg:flex-col" : ""}`}>
+    <figure
+      className={`m-0 ${fill ? "lg:flex lg:flex-1 lg:flex-col" : ""}`}
+      data-source={dataSource(SOL_ONCHAIN, solana ? [] : OTHER_CHAINS, "issuer", solana ? "cg-treasury-coin" : "cg-treasury-entity", "cg-simple-price")}
+    >
       <div className={`relative w-full ${fill ? "aspect-[23/20] lg:aspect-auto lg:min-h-[420px] lg:flex-1" : "aspect-[3/2]"}`} role="list" aria-label="Holdings found on-chain, by holder">
         {map.tiles.map((t, i) => {
           const tn = tone(t);

@@ -13,6 +13,7 @@ import type { ChainHolder } from "@/lib/holder";
 import { coinLabel } from "@/lib/mnav";
 import { TX_URL } from "@/lib/transfers";
 import { feedFor } from "@/lib/verify";
+import { type SourceId, dataSource } from "@/lib/sources";
 
 const th = "h-7 px-3 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
@@ -96,15 +97,26 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
   const gap = h.status === "partial" || h.status === "not_found";
   const cg = h.coins.find((r) => r.disclosed);
   const why = holderCase(h.id);
+  // sources mode: what this holder's figures are read from
+  const has = (p: (c: string) => boolean) => h.coins.some((r) => p(r.coin));
+  const chainSrc: SourceId[] = [
+    ...(h.coins.some((r) => r.addresses.some((a) => a.source === "coingecko")) ? (["cg-wallet-balances"] as const) : []),
+    ...(has((c) => c !== "bitcoin" && c !== "hyperliquid") ? (["evm-balance"] as const) : []),
+    ...(has((c) => c === "hyperliquid") ? (["hyperliquid"] as const) : []),
+    ...(has((c) => c === "bitcoin") ? (["esplora"] as const) : []),
+  ];
+  const discSrc: SourceId[] = [h.kind === "etf" ? "issuer" : h.kind === "government" ? "cg-treasury-entity" : "cg-treasury-coin"];
+  const flowSrc: SourceId[] = [...(has((c) => c !== "bitcoin") ? (["evm-transfers"] as const) : []), ...(has((c) => c === "bitcoin") ? (["esplora"] as const) : []), "cg-market-chart"];
   const kpis = [
-    { l: "On-chain value", v: f.usd(h.usd), note: `${h.coins.map((r) => coinLabel(r.coin)).join(", ")}. Prices: Coingecko` },
+    { l: "On-chain value", s: [...chainSrc, "cg-simple-price"] as SourceId[], v: f.usd(h.usd), note: `${h.coins.map((r) => coinLabel(r.coin)).join(", ")}. Prices: Coingecko` },
     {
       l: h.kind === "government" ? "Known holdings" : "Coverage",
+      s: [...discSrc, ...chainSrc],
       v: h.kind === "government" ? (cg ? <span className="tabular-nums">{f.pct(cg.coverage)}</span> : <span className="text-muted-foreground">not tracked</span>) : <CoverageBar coverage={h.coverage} />,
       note: h.kind === "government" ? (cg ? `of Coingecko's ${coinLabel(cg.coin)} figure` : "no Coingecko figure") : "on-chain / disclosed, by value",
     },
-    { l: "Addresses", v: h.addresses.toLocaleString("en-US"), note: "attributed by our analyst" },
-    { l: "Net flow, 30d", v: <span className={net > 0 ? "text-positive" : net < 0 ? "text-negative" : ""}>{month.length ? `${net > 0 ? "+" : net < 0 ? "-" : ""}${f.usd(Math.abs(net))}` : "--"}</span>, note: `${month.length} transfers of $1,000+` },
+    { l: "Addresses", s: ["registry"] as SourceId[], v: h.addresses.toLocaleString("en-US"), note: "attributed by our analyst" },
+    { l: "Net flow, 30d", s: flowSrc, v: <span className={net > 0 ? "text-positive" : net < 0 ? "text-negative" : ""}>{month.length ? `${net > 0 ? "+" : net < 0 ? "-" : ""}${f.usd(Math.abs(net))}` : "--"}</span>, note: `${month.length} transfers of $1,000+` },
   ];
   const addresses = h.coins.flatMap((r) => r.addresses.map((a) => ({ ...a, coin: r.coin }))).sort((a, b) => (usdOf(b.coin, b.amount) ?? 0) - (usdOf(a.coin, a.amount) ?? 0));
 
@@ -139,7 +151,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
         </div>
         <dl className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
           {kpis.map((k) => (
-            <div key={k.l} className="min-w-0 px-4 py-2.5">
+            <div key={k.l} data-source={dataSource(k.s)} className="min-w-0 px-4 py-2.5">
               <dt className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
               <dd className="mt-1 text-[20px] tabular-nums">{k.v}</dd>
               <dd className="text-[12px] text-dim">{k.note}</dd>
@@ -159,7 +171,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
         ) : null}
       </header>
 
-      <Panel code="HOLD" title="Disclosed vs on-chain" meta="Issuer or Coingecko figure and attributed addresses, daily" credit={coinCredit(h)} i={0}>
+      <Panel code="HOLD" title="Disclosed vs on-chain" meta="Issuer or Coingecko figure and attributed addresses, daily" credit={coinCredit(h)} source={[...discSrc, ...chainSrc]} i={0}>
         <CoinTable h={h} />
       </Panel>
 
@@ -179,7 +191,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div className="xl:col-span-7">
-          <Panel code="FLOW" title="Latest transfers" meta={<Link href="/#live" className="hover:text-foreground">Live feed &rarr;</Link>} credit="cg" i={1}>
+          <Panel code="FLOW" title="Latest transfers" meta={<Link href="/#live" className="hover:text-foreground">Live feed &rarr;</Link>} credit="cg" source={flowSrc} i={1}>
             {h.recurring ? (
               <p className="border-b border-border px-3 py-2 font-sans text-[12px] leading-relaxed text-muted-foreground">
                 <span className="mr-1.5 font-mono text-[12px] tracking-wider text-accent uppercase">{h.recurring.label}</span>
@@ -230,7 +242,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
           </Panel>
         </div>
         <div className="xl:col-span-5">
-          <Panel code="ADDR" title="Attributed addresses" meta={`${h.addresses} addresses`} i={2}>
+          <Panel code="ADDR" title="Attributed addresses" meta={`${h.addresses} addresses`} source={["registry", ...chainSrc]} i={2}>
             <ul className="divide-y divide-border">
               {addresses.slice(0, 40).map((a) => {
                 const w = h.wallets.get(a.address.toLowerCase());

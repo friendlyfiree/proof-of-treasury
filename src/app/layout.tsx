@@ -5,6 +5,7 @@ import { CommandLine, type Entry } from "@/components/terminal/command-line";
 import { FnNav } from "@/components/terminal/fn-nav";
 import { KeyShortcuts } from "@/components/terminal/key-shortcuts";
 import { KeysChip } from "@/components/terminal/keys-chip";
+import { SourcesButton, SourcesLayer } from "@/components/terminal/sources-mode";
 import { TargetRing } from "@/components/terminal/target-ring";
 import { TickerTape } from "@/components/terminal/ticker-tape";
 import { holderCase } from "@/lib/cases";
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <LogoLoader />
           <TargetRing />
           <KeyShortcuts />
+          <SourcesLayer />
           <div className="z-40 bg-background lg:sticky lg:top-0">
             <TickerTape />
             <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-3 py-2 sm:px-4">
@@ -92,6 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <span className="text-foreground">SOLANA MAINNET</span>
                 </span>
                 <LiveSlot snapshot={stats.slot} />
+                <SourcesButton />
               </div>
             </header>
             <FnNav sections={Object.fromEntries(entries.filter((e) => e.tag !== "CMD").map((e) => [e.key, e.tag === "ETF" ? "/etfs" : "/treasuries"]))} />
@@ -102,16 +105,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-5 gap-y-1 px-3 py-2 sm:px-4">
               <CgText className="inline-flex min-h-6 items-center tracking-normal" />
               <span>ISSUER WEBSITES AND SOLANA MAINNET</span>
-              <span className="tabular-nums">
+              <span className="tabular-nums" data-source="cg-treasury-coin cg-entities">
                 TREASURY SNAPSHOT {utc(stats.treasury_at)}
                 {stats.treasury_at && <Age t={Date.parse(stats.treasury_at)} />}
               </span>
-              <span className="tabular-nums">
+              <span className="tabular-nums" data-source="rpc-accounts">
                 CHAIN SNAPSHOT {utc(stats.onchain_at)}
                 {stats.onchain_at && <Age t={Date.parse(stats.onchain_at)} />}
               </span>
               {twice?.read ? (
-                <Link href="/methodology#read-twice" className="inline-flex min-h-6 items-center tabular-nums hover:text-foreground">
+                <Link href="/methodology#read-twice" data-source="cg-wallet-balances rpc-accounts" className="inline-flex min-h-6 items-center tabular-nums hover:text-foreground">
                   {twice.read} SOLANA WALLETS FROM COINGECKO, RPC CHECK {twice.agree === twice.read ? "AGREES" : `DIFFERS ON ${twice.read - twice.agree}`}
                 </Link>
               ) : null}
