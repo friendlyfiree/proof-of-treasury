@@ -27,7 +27,7 @@ export default function Methodology() {
           </>
         ) : null}
       </p>
-      <p className={P}>
+      <p id="sources" className={P}>
         ETFs and ETPs: the SOL each fund reports holding is read from the issuer every day. Some issuer websites block automated requests; their
         figures are copied by hand from the issuer page, with the date and link, and marked as recorded by hand.
       </p>
@@ -131,6 +131,11 @@ export default function Methodology() {
       </p>
 
       <h2 className={H2}>Code and data</h2>
+      <p className={P}>
+        Press X, or SOURCES in the header, to label every figure with what it is read from: the Coingecko endpoint, the Solana RPC method, or the EVM
+        RPC, Hyperliquid API, Esplora API, issuer file or wallet registry. Each label links to its docs, and <span className="font-mono">?sources=1</span> opens
+        a page with the labels on.
+      </p>
       <p className={P}>
         The pipeline, the wallet registry and every daily snapshot are public in the{" "}
         <a href="https://github.com/friendlyfiree/proof-of-treasury" className="text-link underline-offset-2 hover:underline">

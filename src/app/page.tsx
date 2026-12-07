@@ -13,6 +13,7 @@ import { flowsData, latestPurchases, liveFeed, mnavData, rows, solPrice, termina
 import { LiveTransfers } from "@/components/live/live-transfers";
 import * as f from "@/lib/format";
 import { CgText } from "@/components/cg";
+import { OTHER_CHAINS, SOL_ONCHAIN, type SourceId, dataSource } from "@/lib/sources";
 import { proofMap } from "@/lib/proof-map";
 import { feedData } from "@/lib/feed-data";
 import { MIN_USD } from "@/lib/transfers";
@@ -54,10 +55,10 @@ export default function Overview() {
     .map((fund, i) => ({ fund, net: fl.totals["30"][i].in - fl.totals["30"][i].out }))
     .sort((a, b) => Math.abs(b.net) - Math.abs(a.net))[0];
   const findings = [
-    { big: `${solMap.funds.verified} of ${solMap.funds.checked}`, cls: "text-positive", text: "SOL ETFs and ETPs we trace hold 98% or more of what their issuer reports, at Solana addresses we can show you.", href: "/etfs" },
-    { big: `${belowOne} of ${withMnav.length}`, cls: "text-negative", text: "crypto treasury companies with an mNAV trade below the crypto they hold.", href: "/treasuries" },
+    { big: `${solMap.funds.verified} of ${solMap.funds.checked}`, source: [...SOL_ONCHAIN, "issuer"] as SourceId[], cls: "text-positive", text: "SOL ETFs and ETPs we trace hold 98% or more of what their issuer reports, at Solana addresses we can show you.", href: "/etfs" },
+    { big: `${belowOne} of ${withMnav.length}`, source: ["cg-treasury-entity", "cg-simple-price"] as SourceId[], cls: "text-negative", text: "crypto treasury companies with an mNAV trade below the crypto they hold.", href: "/treasuries" },
     ...(move && Math.abs(move.net) >= 1
-      ? [{ big: `${move.net < 0 ? "" : "+"}${f.sol(Math.abs(move.net))} SOL`, cls: move.net < 0 ? "text-negative" : "text-positive", text: `${move.net < 0 ? "left" : "went into"} ${move.fund.name} wallets in 30 days.`, href: "/flows" }]
+      ? [{ big: `${move.net < 0 ? "" : "+"}${f.sol(Math.abs(move.net))} SOL`, source: ["rpc-signatures", "rpc-transaction", "registry"] as SourceId[], cls: move.net < 0 ? "text-negative" : "text-positive", text: `${move.net < 0 ? "left" : "went into"} ${move.fund.name} wallets in 30 days.`, href: "/flows" }]
       : []),
   ];
 
@@ -71,18 +72,18 @@ export default function Overview() {
               <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
               LIVE ON SOLANA, BITCOIN, ETHEREUM AND MORE
             </p>
-            <h1 className="mt-4">
+            <h1 className="mt-4" data-source={dataSource(SOL_ONCHAIN, OTHER_CHAINS, "cg-simple-price")}>
               <span className="block text-[clamp(32px,11.5cqw,64px)] leading-none font-medium tracking-tight tabular-nums">
                 <LiveTotal amounts={map.amounts} prices={map.prices} />
               </span>
               <span className="mt-3 block font-sans text-[22px] leading-snug font-normal sm:text-[28px]">in crypto, traced on-chain.</span>
             </h1>
-            <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground">
+            <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground" data-source="registry">
               Held by {map.holders} funds, companies and governments at {(feed?.addresses ?? stats.wallets).toLocaleString("en-US")} addresses we traced. Read on every chain
               each day, checked against what they disclose, and watched live. Valued at live prices, <CgText />, <RepricedAt />
             </p>
             {fd ? (
-              <Panel id="live" code="LIVE" title="Live transfers" meta="Valued at the hour of each transfer" credit="cg" className="mt-5" i={1}>
+              <Panel id="live" code="LIVE" title="Live transfers" meta="Valued at the hour of each transfer" credit="cg" source={["rpc-signatures", "rpc-transaction", "evm-transfers", "esplora", "cg-market-chart", "registry"]} className="mt-5" i={1}>
                 <LiveTransfers initial={initial} ctx={fd.ctx} prices={fd.prices} addresses={feed?.addresses ?? stats.wallets} hot={feed?.hot ?? 0} />
               </Panel>
             ) : null}
@@ -115,7 +116,7 @@ export default function Overview() {
         <ul className="relative mx-auto grid max-w-[1480px] divide-y divide-border border-y border-border bg-background/60 px-4 backdrop-blur-[2px] sm:px-6 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {findings.map((x) => (
             <li key={x.href}>
-              <Link href={x.href} className="group flex items-baseline gap-4 px-1 py-2.5 hover:bg-accent-soft lg:px-4">
+              <Link href={x.href} data-source={dataSource(x.source)} className="group flex items-baseline gap-4 px-1 py-2.5 hover:bg-accent-soft lg:px-4">
                 <span className={`shrink-0 text-[22px] leading-none tabular-nums ${x.cls}`}>{x.big}</span>
                 <span className="font-sans text-[14px] text-muted-foreground group-hover:text-foreground">{x.text}</span>
                 <span className="ml-auto pr-2 text-dim group-hover:text-accent">&rarr;</span>
@@ -133,12 +134,12 @@ export default function Overview() {
 
       <div className="grid gap-3 lg:grid-cols-3">
         <div className="min-w-0 lg:col-span-2">
-          <Panel code="PROOF" title="Proof leaderboard" meta={<Link href="/etfs" className="hover:text-foreground">All ETFs &rarr;</Link>} credit={walletCredit()} i={1}>
+          <Panel code="PROOF" title="Proof leaderboard" meta={<Link href="/etfs" className="hover:text-foreground">All ETFs &rarr;</Link>} credit={walletCredit()} source={[...SOL_ONCHAIN, "issuer", "cg-treasury-coin"]} i={1}>
             <ProofBoard list={map.list} />
           </Panel>
         </div>
 
-        <Panel code="MNAV" title="Treasury companies" meta={<Link href="/treasuries" className="hover:text-foreground">Stress test &rarr;</Link>} credit="cg" i={2}>
+        <Panel code="MNAV" title="Treasury companies" meta={<Link href="/treasuries" className="hover:text-foreground">Stress test &rarr;</Link>} credit="cg" source={["cg-treasury-entity", "cg-treasury-coin", "cg-simple-price"]} i={2}>
           <Link href="/treasuries" className="block border-b border-border px-3 py-2 text-[12px] hover:bg-accent-soft">
             <span className="text-negative tabular-nums">{belowOne}</span>
             <span className="text-muted-foreground"> of {withMnav.length} crypto treasury companies trade below the crypto they hold (mNAV under 1). </span>
@@ -185,7 +186,7 @@ export default function Overview() {
       </div>
 
       <div className="grid gap-3 lg:grid-cols-2">
-        <Panel code="FILE" title="Latest filings" meta="Company filings, newest first" credit="cg" i={3}>
+        <Panel code="FILE" title="Latest filings" meta="Company filings, newest first" credit="cg" source={["cg-transactions", "cg-market-chart"]} i={3}>
           <ul>
             {buys.map((b, i) => (
               <li key={`${b.id}-${b.day}-${i}`} className="flex items-baseline justify-between gap-3 border-t border-border px-3 py-1.5 text-[12px] first:border-t-0 hover:bg-muted/60">
@@ -210,7 +211,7 @@ export default function Overview() {
           </ul>
           <CgChecks />
         </Panel>
-        <Panel code="GOV" title="Governments" meta={<Link href="/treasuries#chains-governments" className="hover:text-foreground">Seized coins in custody &rarr;</Link>} credit="cg" i={4}>
+        <Panel code="GOV" title="Governments" meta={<Link href="/treasuries#chains-governments" className="hover:text-foreground">Seized coins in custody &rarr;</Link>} credit="cg" source={["cg-treasury-entity", ...OTHER_CHAINS, "cg-simple-price"]} i={4}>
           <GovernmentList list={map.list} />
         </Panel>
       </div>

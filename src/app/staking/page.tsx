@@ -8,6 +8,7 @@ import { ExtLink, solscan } from "@/components/ui";
 import { insights, onchainEntity, rewards, solPrice, validators as validatorFile } from "@/lib/data";
 import * as f from "@/lib/format";
 import { flagLogo } from "@/lib/logos";
+import { type SourceId, dataSource } from "@/lib/sources";
 
 export const metadata: Metadata = {
   title: "Validators",
@@ -74,11 +75,11 @@ export default function Validators() {
   ].sort((a, b) => b[1] - a[1]);
 
   const kpis = [
-    { l: "Staked by funds and companies", v: `${f.sol(trackedStake)} SOL`, note: `across ${validators.length} validators` },
-    { l: "Top 3 validators", v: f.pct(share(top3)), note: "of the funds' stake" },
-    { l: "Share of Solana", v: f.pct(network ? trackedStake / network : null, { decimals: 2 }), note: `of ${f.sol(network)} SOL staked` },
-    { l: "Public name", v: `${named} of ${validators.length}`, note: "self-published on-chain" },
-    { l: "At unnamed validators", v: `${f.sol(unnamedStake)} SOL`, note: `${f.pct(share(unnamedStake))} of the funds' stake`, tone: unnamedStake ? "text-partial" : "" },
+    { l: "Staked by funds and companies", s: ["rpc-program-accounts", "registry"] as SourceId[], v: `${f.sol(trackedStake)} SOL`, note: `across ${validators.length} validators` },
+    { l: "Top 3 validators", s: ["rpc-program-accounts", "rpc-vote-accounts"] as SourceId[], v: f.pct(share(top3)), note: "of the funds' stake" },
+    { l: "Share of Solana", s: ["rpc-vote-accounts"] as SourceId[], v: f.pct(network ? trackedStake / network : null, { decimals: 2 }), note: `of ${f.sol(network)} SOL staked` },
+    { l: "Public name", s: ["rpc-program-accounts"] as SourceId[], v: `${named} of ${validators.length}`, note: "self-published on-chain" },
+    { l: "At unnamed validators", s: ["rpc-program-accounts"] as SourceId[], v: `${f.sol(unnamedStake)} SOL`, note: `${f.pct(share(unnamedStake))} of the funds' stake`, tone: unnamedStake ? "text-partial" : "" },
   ];
 
   return (
@@ -90,7 +91,7 @@ export default function Validators() {
         </div>
         <dl className="grid grid-cols-2 divide-border sm:grid-cols-5 sm:divide-x">
           {kpis.map((k) => (
-            <div key={k.l} className="min-w-0 px-4 py-2.5">
+            <div key={k.l} data-source={dataSource(k.s)} className="min-w-0 px-4 py-2.5">
               <dt className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
               <dd className={`mt-1 text-[20px] tabular-nums ${k.tone ?? ""}`}>{k.v}</dd>
               <dd className="text-[12px] text-dim">{k.note}</dd>
@@ -99,7 +100,7 @@ export default function Validators() {
         </dl>
       </header>
 
-      <Panel id="blk" code="BLK" title="Blocks made by the funds' validators" meta="Slots from Solana mainnet, leaders from the epoch's leader schedule" i={1} className="relative z-10">
+      <Panel id="blk" code="BLK" title="Blocks made by the funds' validators" meta="Slots from Solana mainnet, leaders from the epoch's leader schedule" source={["rpc-leaders", "rpc-blocks", "rpc-block-production", "rpc-epoch", "ws-slot"]} i={1} className="relative z-10">
         <BlockTape validators={tape} />
         <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
           Each cell is a leader window: four slots in which one validator makes the blocks. Amber cells belong to validators the funds stake with, with the
@@ -108,7 +109,7 @@ export default function Validators() {
         </p>
       </Panel>
 
-      <Panel code="VAL" title="Where the funds stake" meta={`${validators.length} validators, Solana mainnet`} i={1}>
+      <Panel code="VAL" title="Where the funds stake" meta={`${validators.length} validators, Solana mainnet`} source={["rpc-vote-accounts", "rpc-program-accounts", "rpc-cluster-nodes", "dbip"]} i={1}>
         {byCountry.length ? (
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-3 py-2 font-sans text-[12px] text-muted-foreground">
             <span>Stake by the country its node runs in</span>
@@ -228,7 +229,7 @@ export default function Validators() {
       </Panel>
 
       {rwd ? (
-        <Panel id="rwd" code="RWD" title="Staking income, last epoch" meta={`Epoch ${rwd.epoch}, from ${f.day(rwd.start)}, ${Math.round(rwd.seconds / 3600)} h long`} credit="cg" i={2}>
+        <Panel id="rwd" code="RWD" title="Staking income, last epoch" meta={`Epoch ${rwd.epoch}, from ${f.day(rwd.start)}, ${Math.round(rwd.seconds / 3600)} h long`} credit="cg" source={["rpc-rewards", "rpc-epoch", "cg-simple-price"]} i={2}>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-[12px]">
               <thead>
@@ -285,7 +286,7 @@ export default function Validators() {
         </Panel>
       ) : null}
 
-      <Panel code="CTRL" title="Staking and control per fund" meta="A stake account is controlled by its withdraw authority" i={2}>
+      <Panel code="CTRL" title="Staking and control per fund" meta="A stake account is controlled by its withdraw authority" source={["rpc-program-accounts", "registry"]} i={2}>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-[12px]">
             <thead>

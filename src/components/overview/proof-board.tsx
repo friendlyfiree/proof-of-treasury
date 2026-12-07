@@ -5,17 +5,19 @@ import { Logo } from "@/components/logo";
 import * as f from "@/lib/format";
 import { coinLabel } from "@/lib/mnav";
 import type { HolderSummary, ProofMap } from "@/lib/proof-map";
+import { OTHER_CHAINS, SOL_ONCHAIN, type SourceId, dataSource } from "@/lib/sources";
 
 const KIND = { etf: "ETF", treasury_company: "CO.", government: "GOV" } as const;
 
 /** Disclosed, attributed, found: the method in three numbers, right under the proof map. */
 export function MethodBand({ map, addresses }: { map: ProofMap; addresses: number }) {
-  const steps: { n: string; t: string; big: string; text: ReactNode }[] = [
-    { n: "01", t: "Disclosed", big: f.usd(map.disclosed.usd), text: <>reported by {map.disclosed.holders} funds and companies: issuer pages and APIs for funds, Coingecko for companies. <CgText /></> },
-    { n: "02", t: "Attributed", big: addresses.toLocaleString("en-US"), text: "custody addresses traced by our analyst, each with its evidence and a confidence level." },
+  const steps: { n: string; t: string; big: string; text: ReactNode; source: SourceId[] }[] = [
+    { n: "01", t: "Disclosed", source: ["issuer", "cg-treasury-coin", "cg-simple-price"], big: f.usd(map.disclosed.usd), text: <>reported by {map.disclosed.holders} funds and companies: issuer pages and APIs for funds, Coingecko for companies. <CgText /></> },
+    { n: "02", t: "Attributed", source: ["registry"], big: addresses.toLocaleString("en-US"), text: "custody addresses traced by our analyst, each with its evidence and a confidence level." },
     {
       n: "03",
       t: "Found",
+      source: [...SOL_ONCHAIN, ...OTHER_CHAINS, "cg-simple-price"],
       big: f.pct(map.disclosed.usd ? map.disclosed.found / map.disclosed.usd : null, { decimals: 0 }),
       // the headline counts everything found; this counts each holder only up to its own figure, so the two differ on purpose
       text: `${f.usd(map.disclosed.found)} of the ${f.usd(map.disclosed.usd)} found on-chain today, each holder counted up to its own figure. ${map.funds.verified} of ${map.funds.checked} funds hold 98% or more.`,
@@ -24,7 +26,7 @@ export function MethodBand({ map, addresses }: { map: ProofMap; addresses: numbe
   return (
     <section aria-label="How it works" className="grid border border-border bg-card md:grid-cols-3">
       {steps.map((s, i) => (
-        <div key={s.n} className={`rise relative px-5 py-4 ${i > 0 ? "border-t border-border md:border-t-0 md:border-l" : ""}`} style={{ "--i": i } as CSSProperties}>
+        <div key={s.n} data-source={dataSource(s.source)} className={`rise relative px-5 py-4 ${i > 0 ? "border-t border-border md:border-t-0 md:border-l" : ""}`} style={{ "--i": i } as CSSProperties}>
           <p className="text-[12px] tracking-[0.2em] text-accent">
             {s.n} <span className="text-foreground">{s.t.toUpperCase()}</span>
           </p>

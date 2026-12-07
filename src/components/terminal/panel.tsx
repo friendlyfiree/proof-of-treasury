@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Credit, type CreditKind } from "@/components/cg";
+import { type SourceId, dataSource } from "@/lib/sources";
 
 /**
  * A terminal window: short code tag, title, optional source line on the right. Its code is also a command: the panel's id
@@ -15,6 +16,7 @@ export function Panel({
   className = "",
   bodyClassName = "",
   credit,
+  source,
   children,
 }: {
   code: string;
@@ -25,10 +27,12 @@ export function Panel({
   className?: string;
   bodyClassName?: string;
   credit?: CreditKind | CreditKind[];
+  /** the data sources behind the panel, labeled in sources mode */
+  source?: SourceId[];
   children: ReactNode;
 }) {
   return (
-    <section id={id ?? code.toLowerCase()} data-code={code} aria-label={title} className={`rise flex min-w-0 flex-col border border-border bg-card scroll-mt-32 ${className}`} style={{ ["--i" as string]: i }}>
+    <section id={id ?? code.toLowerCase()} data-code={code} data-source={source?.length ? dataSource(source) : undefined} aria-label={title} className={`rise flex min-w-0 flex-col border border-border bg-card scroll-mt-32 ${className}`} style={{ ["--i" as string]: i }}>
       {/* a meta that does not fit next to the title moves under it, right-aligned, instead of cutting both */}
       <header className="flex min-h-8 shrink-0 flex-wrap items-center justify-between gap-x-3 border-b border-border bg-panel-head pr-3">
         <div className="flex min-w-0 items-center gap-2.5">
@@ -48,9 +52,9 @@ export function Panel({
 }
 
 /** Label over a big tabular number, used in the monitor header. */
-export function Kpi({ label, value, note, tone = "" }: { label: string; value: ReactNode; note?: ReactNode; tone?: string }) {
+export function Kpi({ label, value, note, tone = "", source }: { label: string; value: ReactNode; note?: ReactNode; tone?: string; source?: SourceId[] }) {
   return (
-    <div className="min-w-0 px-4 py-3">
+    <div className="min-w-0 px-4 py-3" data-source={source?.length ? dataSource(source) : undefined}>
       <p className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
       <p className={`mt-1.5 text-2xl font-medium tracking-tight tabular-nums sm:text-[28px] ${tone}`}>{value}</p>
       {note ? <p className="mt-1 text-[12px] leading-snug text-dim">{note}</p> : null}

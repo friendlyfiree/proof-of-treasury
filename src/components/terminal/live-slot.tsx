@@ -18,7 +18,7 @@ export function LiveSlot({ snapshot }: { snapshot: number | null }) {
   const live = useSlot(wide);
   const s = live ?? snapshot;
   return (
-    <span className="hidden tabular-nums xl:inline" title={live === null ? "Slot of the on-chain snapshot" : "Newest slot on Solana mainnet"}>
+    <span data-source="ws-slot" className="hidden tabular-nums xl:inline" title={live === null ? "Slot of the on-chain snapshot" : "Newest slot on Solana mainnet"}>
       SLOT {s === null ? "--" : f.num(s)}
     </span>
   );

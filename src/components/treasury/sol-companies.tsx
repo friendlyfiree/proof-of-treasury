@@ -12,6 +12,7 @@ import {
   Usd,
 } from "@/components/ui";
 import { type Row, latestPurchases, rows, solPrice, walletCredit } from "@/lib/data";
+import { SOL_ONCHAIN } from "@/lib/sources";
 import * as f from "@/lib/format";
 import { CgChecks } from "@/components/treasury/cg-checks";
 
@@ -71,6 +72,7 @@ export function SolCompanies() {
         title="SOL treasury companies on Solana"
         meta="Holdings and purchases from filings"
         credit={walletCredit()}
+        source={["cg-treasury-coin", "cg-transactions", ...SOL_ONCHAIN]}
         className="xl:col-span-8"
         i={2}
       >
@@ -149,6 +151,7 @@ export function SolCompanies() {
         title="Latest treasury filings"
         meta="Company filings, newest first"
         credit="cg"
+        source={["cg-transactions", "cg-market-chart"]}
         className="xl:col-span-4"
         bodyClassName="flex flex-col"
         i={3}

@@ -278,6 +278,7 @@ export function MnavLab({ data }: { data: MnavData }) {
           </span>
         }
         credit="cg"
+        source={["cg-simple-price", "cg-treasury-coin", "cg-treasury-entity"]}
         className="xl:col-span-12"
         i={0}
       >
@@ -372,6 +373,7 @@ export function MnavLab({ data }: { data: MnavData }) {
         className="xl:col-span-8"
         bodyClassName="flex flex-col"
         credit="cg"
+        source={["cg-treasury-coin", "cg-treasury-entity", "cg-entities", "cg-simple-price"]}
         i={1}
       >
         <div className="flex flex-wrap items-center gap-1.5 border-b border-border px-3 py-2">
@@ -462,7 +464,7 @@ export function MnavLab({ data }: { data: MnavData }) {
       </Panel>
 
       {selected ? (
-        <Panel code="STRS" title={selected.c.name} meta={`${coinLabel(selected.r.main)} stress test`} credit="cg" className="xl:col-span-4 xl:self-start" i={2}>
+        <Panel code="STRS" title={selected.c.name} meta={`${coinLabel(selected.r.main)} stress test`} credit="cg" source={["cg-treasury-entity", "cg-transactions", "cg-simple-price"]} className="xl:col-span-4 xl:self-start" i={2}>
           <dl className="grid grid-cols-2 border-b border-border text-[12px]">
             {[
               { l: "mNAV now", v: f.ratio(selected.r.mnavNow), cls: mnavTone(selected.r.mnavNow) },
