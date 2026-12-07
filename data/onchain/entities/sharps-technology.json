@@ -1,8 +1,8 @@
 {
   "entity_id": "sharps-technology",
   "name": "SkyAI (formerly Sharps Technology)",
-  "slot": 477875109,
-  "fetched_at": "2026-12-05T18:17:42.511Z",
+  "slot": 478482552,
+  "fetched_at": "2026-12-07T06:20:00.893Z",
   "address_kinds": {
     "wallet": 8,
     "stake_account": 1,
@@ -27,7 +27,15 @@
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
       "lamports": 2447136,
-      "sol": 0.0024
+      "sol": 0.0024,
+      "reading": {
+        "source": "coingecko",
+        "reason": null,
+        "rpc_sol": 0.0024,
+        "coingecko_sol": 0.0024,
+        "rpc_at": "2026-12-07T06:20:00.893Z",
+        "coingecko_at": "2026-12-07T06:21:55.588Z"
+      }
     },
     {
       "address": "GbEYfaoitFe22Xqd4xVz8wN9J66tmk9UXVernk6TrZv",
@@ -41,42 +49,90 @@
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
       "lamports": 2457136,
-      "sol": 0.0025
+      "sol": 0.0025,
+      "reading": {
+        "source": "coingecko",
+        "reason": null,
+        "rpc_sol": 0.0025,
+        "coingecko_sol": 0.0025,
+        "rpc_at": "2026-12-07T06:20:00.893Z",
+        "coingecko_at": "2026-12-07T06:21:58.384Z"
+      }
     },
     {
       "address": "AqyRvpjjSN6jWYPxijoJwhmKwJFk6fRYDh9fQZHcJ2o7",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
       "lamports": 100005000,
-      "sol": 0.1
+      "sol": 0.1,
+      "reading": {
+        "source": "coingecko",
+        "reason": null,
+        "rpc_sol": 0.1,
+        "coingecko_sol": 0.1,
+        "rpc_at": "2026-12-07T06:20:00.893Z",
+        "coingecko_at": "2026-12-07T06:21:59.010Z"
+      }
     },
     {
       "address": "4rVJZPPcJ3xtvGAe9cEzBkaMvqrxNssvcbpXAsBjmqqk",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
       "lamports": 1281225,
-      "sol": 0.0013
+      "sol": 0.0013,
+      "reading": {
+        "source": "coingecko",
+        "reason": null,
+        "rpc_sol": 0.0013,
+        "coingecko_sol": 0.0013,
+        "rpc_at": "2026-12-07T06:20:00.893Z",
+        "coingecko_at": "2026-12-07T06:21:59.898Z"
+      }
     },
     {
       "address": "4vvMe3mYNHrNb3rwZiqCWh3QCbTi6DaLN2NHbDxgSHM5",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
       "lamports": 188384385,
-      "sol": 0.1884
+      "sol": 0.1884,
+      "reading": {
+        "source": "coingecko",
+        "reason": null,
+        "rpc_sol": 0.1884,
+        "coingecko_sol": 0.1884,
+        "rpc_at": "2026-12-07T06:20:00.893Z",
+        "coingecko_at": "2026-12-07T06:22:00.702Z"
+      }
     },
     {
       "address": "DGVxn3q4TNFvDUXDHzM8gSTcYDNaqNmZ1vBkTiU4zCoX",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
       "lamports": 1147433,
-      "sol": 0.0011
+      "sol": 0.0011,
+      "reading": {
+        "source": "coingecko",
+        "reason": null,
+        "rpc_sol": 0.0011,
+        "coingecko_sol": 0.0011,
+        "rpc_at": "2026-12-07T06:20:00.893Z",
+        "coingecko_at": "2026-12-07T06:22:01.544Z"
+      }
     },
     {
       "address": "5tfHZEKdQFTEfYCNoGYbV8Sq6vfmCS83sVADFUSrTBE",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
       "lamports": 49985000,
-      "sol": 0.05
+      "sol": 0.05,
+      "reading": {
+        "source": "coingecko",
+        "reason": null,
+        "rpc_sol": 0.05,
+        "coingecko_sol": 0.05,
+        "rpc_at": "2026-12-07T06:20:00.893Z",
+        "coingecko_at": "2026-12-07T06:22:02.277Z"
+      }
     },
     {
       "address": "8xDxbsa5A3iqckKU315QJ9AfptXFH8pbeQJ2aYLG7EmD",
@@ -97,7 +153,15 @@
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
       "lamports": 1460338,
-      "sol": 0.0015
+      "sol": 0.0015,
+      "reading": {
+        "source": "coingecko",
+        "reason": null,
+        "rpc_sol": 0.0015,
+        "coingecko_sol": 0.0015,
+        "rpc_at": "2026-12-07T06:20:00.893Z",
+        "coingecko_at": "2026-12-07T06:22:03.073Z"
+      }
     }
   ],
   "stake_accounts": [

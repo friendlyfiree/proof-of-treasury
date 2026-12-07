@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-06T11:39:05.309Z",
+  "fetched_at": "2026-12-07T06:20:00.893Z",
   "attribution": "Powered by Coingecko API",
   "source": "/onchain/wallets/{address}/balances?networks=solana",
-  "note": "Native SOL plus liquid staking tokens, each at the same SOL per token on both sides. Stake accounts are read through RPC only.",
-  "agree_within_sol": 0.001,
+  "note": "Coingecko reading of each wallet (native SOL plus liquid staking tokens), checked by Solana RPC. The Coingecko reading counts when the two agree within rounding; otherwise the RPC reading counts. Stake accounts are read through RPC only.",
+  "agree_within_sol": 0.01,
   "summary": {
     "wallets": 225,
     "read": 225,
@@ -15,1576 +15,2026 @@
       "id": "21shares-tsol",
       "rpc": 0.0829,
       "cg": 0.0829,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:36.652Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:02.998Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "2aL915i1jxfvrUmnPoZY1bPqph7xsdDLAxjcYk27gGU6": {
       "id": "21shares-tsol",
       "rpc": 0.0976,
       "cg": 0.0976,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:37.876Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:04.060Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "4pNs5D7sUibg7QCd1xRFDp2Zbmgx2cfGSs6ybLoG9ckG": {
       "id": "21shares-tsol",
       "rpc": 0.0024,
       "cg": 0.0024,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:38.765Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:04.885Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "7Aviesd23Bh2HydK3nkqXhWoRNo1C2v17Bf9qtYvrBCw": {
       "id": "21shares-tsol",
       "rpc": 0.0497,
       "cg": 0.0497,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:39.626Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:05.850Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "87sSw6ncmBY46eecz1G8WkiNsNXjuMG6ys3PYxX2epPQ": {
       "id": "21shares-tsol",
       "rpc": 27.2945,
       "cg": 27.2945,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:40.552Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:06.670Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "8oqBwJPWqSEBjzmRp2Yx7CXgFCrr4xxYAsw44bgXjMUg": {
       "id": "21shares-tsol",
       "rpc": 0.0977,
       "cg": 0.0977,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:41.354Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:07.588Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "8uvJW8iwmhsRzN5atQjNh7jZkhDLPHHgSuYHxQjB2E5B": {
       "id": "21shares-tsol",
       "rpc": 0.0089,
       "cg": 0.0089,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:42.246Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:08.819Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "9bk3GqNTcq2AH5e4gZAwPA4ZfU7JZnpfPstYLQ5TY8mD": {
       "id": "21shares-tsol",
       "rpc": 0.005,
       "cg": 0.005,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:43.012Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:09.845Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "9bwjnbPsZE3eCmpomQdyB24C6AyjccYLPwmfvg39Z6j9": {
       "id": "21shares-tsol",
       "rpc": 0.0977,
       "cg": 0.0977,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:43.889Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:11.073Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "BrNxeaRTkRD55WWhubXZA6ntst5fuWm8NL2MiB2ea9MU": {
       "id": "21shares-tsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:45.068Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:11.994Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "CesKF7yZ85dCF7nCnQxXoczy93MecnBG9rhB1jsE8tXG": {
       "id": "21shares-tsol",
       "rpc": 0.0498,
       "cg": 0.0498,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:46.418Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:12.925Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "EQKKqXhtikeeGQM2JsX37p8aoQS5LMDjY9P9h1wznhnb": {
       "id": "21shares-tsol",
       "rpc": 0.0089,
       "cg": 0.0089,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:47.134Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:14.015Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "EkRrRLTL5vfBjdyZry8ey4U8ZF6o4kqP7DLm4q64xPQv": {
       "id": "21shares-tsol",
       "rpc": 0.0025,
       "cg": 0.0025,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:47.917Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:14.860Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "EtBpdYma6zM6CYrHsjTnxRaMQf45p6z79rkjuYAC3Tx": {
       "id": "21shares-tsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:48.864Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:16.192Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "H1g4zaW4M86rsgggaZgLY1XneRGFudBb3jZcmhVB7cb2": {
       "id": "21shares-tsol",
       "rpc": 0.0089,
       "cg": 0.0089,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:49.801Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:17.112Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "HEsh2DtmWA1fVfPnwHqEBPaPRzEWeFkEzkNfziLKxV7z": {
       "id": "21shares-tsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:50.687Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:18.447Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL": {
       "id": "3iq-solq",
       "rpc": 499.0719,
       "cg": 499.0719,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:51.663Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:19.648Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "H6pc4TdUNtoHJvfmQSwzVX3LmHQiA4c8kv4UTzeaVcWR": {
       "id": "3iq-solq",
       "rpc": 0.0489,
       "cg": 0.0489,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:52.629Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:20.678Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "56ZKiRrwPozaaJf54FLL1i6zzTiBW8xWkuXD5zmynUcH": {
       "id": "bitwise-bsol-eu",
       "rpc": 0.0071,
       "cg": 0.0071,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:53.522Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:21.620Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "GPfeyaNMkmFXiBeewcx9qFHY9L4w27PS2ug7PFQsGSRn": {
       "id": "bitwise-bsol-eu",
-      "rpc": 2903.0864,
-      "cg": 2903.0864,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:54.023Z"
+      "rpc": 2903.6501,
+      "cg": 2903.6501,
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:22.892Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "6TN5nwnvgFKKrxdHzFSp9VP3xsbFUpX6np63mThP11bk": {
       "id": "bitwise-esol",
       "rpc": 0.0499,
       "cg": 0.0499,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:55.682Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:24.590Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "FrpzcDvzXY1rkZPMtaK9ExBQ8LsHG4PDzRi44q1oQesB": {
       "id": "bitwise-esol",
       "rpc": 0.0498,
       "cg": 0.0498,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:56.599Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:25.584Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "393PmyAqywUBQpyTeyEKLwhQ7xgXBKaZZRbh3wUqP2wQ": {
       "id": "fidelity-fsol",
       "rpc": 0.1003,
       "cg": 0.1003,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:57.428Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:26.535Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "4AAi1DZg79TpTMebPqP7TUU8ThNejv68vNMVYvnWiqqz": {
       "id": "fidelity-fsol",
       "rpc": 0.1018,
       "cg": 0.1018,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:58.379Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:27.824Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "3G3cUTtzwvmbMTeiEWXm7Hdw8u3XydEKjvrNDGPZLa4A": {
       "id": "fidelity-fsol",
       "rpc": 3.7936,
       "cg": 3.7936,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:32:59.373Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:29.212Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "BfGRCNuVDoFFMACwvfgpNMNFiSXZ9PQariAWmkaTZsgk": {
       "id": "fidelity-fsol",
       "rpc": 0.869,
       "cg": 0.869,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:00.850Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:32.063Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "7kHPSaTqbrhURaYPZ7Ku9Hq8kpJp8nuA9YS4416JDv2E": {
       "id": "fidelity-fsol",
       "rpc": 10.6117,
       "cg": 10.6117,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:02.090Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:33.087Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Gj2GJ2TKLtxsc4t4xY6wJCEtHGbq6zesENqL3kEV6osw": {
       "id": "fidelity-fsol",
       "rpc": 0.1011,
       "cg": 0.1011,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:02.955Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:35.136Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "6BeX3UXWxLkuWotgBYwn29CFHJ4EvpQfSrAqDh1uiQ2t": {
       "id": "fidelity-fsol",
       "rpc": 1.1006,
       "cg": 1.1006,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:04.049Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:36.059Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "B7iMgLSGx33oGiHxFqjXhpAcJat85aDJj2XZsToVYBq3": {
       "id": "fidelity-fsol",
       "rpc": 0.236,
       "cg": 0.236,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:04.898Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:37.797Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "SE7QZfT7eWnQm8H26TocJVFdcJDfusEmKBVF2sqKnHv": {
       "id": "fidelity-fsol",
       "rpc": 5.9288,
       "cg": 5.9288,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:05.946Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:38.610Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "AsCMyzvzPgtTFXxJjy8H7Pk4y6WsK6UuhxNbBtHG8haY": {
       "id": "fidelity-fsol",
       "rpc": 1.8761,
       "cg": 1.8761,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:06.941Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:40.461Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "GpWSZEfFXdgUY7GQDwqMhkYdwvAqeF7LzDHJPjQu5gRD": {
       "id": "fidelity-fsol",
       "rpc": 14.5565,
       "cg": 14.5565,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:07.929Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:41.178Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1": {
       "id": "forward-industries",
-      "rpc": 2849523.4012,
-      "cg": 2849523.4012,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:08.417Z"
+      "rpc": 2849761.7675,
+      "cg": 2849761.7675,
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:42.201Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "HjfJWRiV2UFooLuvBTLmfZ9JgHBYYcYsAEcdzyDeSXNt": {
       "id": "forward-industries",
       "rpc": 0.1833,
       "cg": 0.1833,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:09.522Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:43.225Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Gft3xmznZdiMeSDz9m6MpBZCs4Gghk6Vj5pm4HgcsuKb": {
       "id": "forward-industries",
       "rpc": 661255.2268,
       "cg": 661255.2268,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:10.215Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:45.273Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "FsBPVNNP9is66hr5SqxUQ7avuQp3qnJhUF7Q1Q74vpcW": {
       "id": "forward-industries",
-      "rpc": 244672.3638,
-      "cg": 244672.3638,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:11.001Z"
+      "rpc": 244779.5832,
+      "cg": 244779.5832,
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:46.194Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "26de9hfRYYCmGrGkYb8z48yDd49UZeXfXei6ms39azzY": {
       "id": "forward-industries",
       "rpc": 0.004,
       "cg": 0.004,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:11.990Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:47.221Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb": {
       "id": "forward-industries",
-      "rpc": 17.0315,
-      "cg": 17.0317,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:12.826Z"
+      "rpc": 17.032,
+      "cg": 17.032,
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:48.857Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "4QfnSWMzcszyBFMdmrkof7saqsoGnL56LCu6nFR3VpLE": {
       "id": "franklin-soez",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:13.576Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:49.910Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "62BD3g6o29pkhmkuUyzUyRqMQhGAGpkDCKYK1mL6HL3A": {
       "id": "franklin-soez",
       "rpc": 0.1455,
       "cg": 0.1455,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:14.438Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:50.835Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "6ZvLU2Sqk5tyMZefncpkpVxFKNShyB53s6tr98e6Eqct": {
       "id": "franklin-soez",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:15.119Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:51.826Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "7PmPfU5L8MKeAswdeD4jgJjjgsDj2C21UKUoJiMoCzZd": {
       "id": "franklin-soez",
       "rpc": 0.0501,
       "cg": 0.0501,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:16.070Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:52.701Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "8FR2r2uUNADQA8iDiQFvAjoNiChxjHiMWmX5PmDxG8yn": {
       "id": "franklin-soez",
       "rpc": 0.0501,
       "cg": 0.0501,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:16.854Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:53.480Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "9UGBhky6PrZKg1CWZqut46WDK9pSQ4nF62L3VjQ94KKs": {
       "id": "franklin-soez",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:17.589Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:54.384Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "9risfyKFECJ2Jauf3ebd2r3ZbcVGYFJ6uEPNzNpHkXtq": {
       "id": "franklin-soez",
       "rpc": 0.0011,
       "cg": 0.0011,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:18.472Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:55.611Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "BVeJckyHBu9XPpthwrUg78WUYvC8UtBLPnNoz1PR92kf": {
       "id": "franklin-soez",
       "rpc": 0.0501,
       "cg": 0.0501,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:19.398Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:56.577Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "FQqxfUqU7qJMLDb51vkBobX2z8RBrvykx67FANJj1QoU": {
       "id": "franklin-soez",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:20.680Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:57.358Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "HGprS4SJW3jKbxgzp2ebvyD9qcFAxLSBkhHyA6EFXWVZ": {
       "id": "franklin-soez",
       "rpc": 0.2407,
       "cg": 0.2407,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:21.252Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:58.439Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "HK1daheULFguSg1GU6xiwnbemWNozkCqLD12opo4BTWh": {
       "id": "franklin-soez",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:22.473Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:20:59.308Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Hdi5wkx2kyPsVsAVkof4QghxLjahpfX8CNsmpANnJ85z": {
       "id": "franklin-soez",
       "rpc": 0.1931,
       "cg": 0.1931,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:23.253Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:00.055Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "J1fGW4zrzYbgdczm68oTqYyYzGkGL5qaEYuJMSZY9je6": {
       "id": "franklin-soez",
       "rpc": 0.1931,
       "cg": 0.1931,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:24.250Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:00.991Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "M6g9KWwA9eQXksRPZxr8uaAyVkY3psbfYrqccSLnpDZ": {
       "id": "franklin-soez",
       "rpc": 0.1454,
       "cg": 0.1454,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:25.360Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:02.209Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "MCTVtQFzXC2mGQv1FMyZ9Wx2WRVu47fr3J1qPBgDoX1": {
       "id": "franklin-soez",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:25.885Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:03.327Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "3f892jCZzS5o53621v6dhEtyArXbuXTiq8xbjgcN3C1N": {
       "id": "grayscale-gsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:27.261Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:04.335Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "6X1TmK7BU6z3aMQx9J9tmPMSFFhcjVTRfTtjyjtWaePZ": {
       "id": "grayscale-gsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:28.484Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:05.249Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "7hX1YXi1a2jd5CALNNcSYUqfz8DUr2XxVXVdHBc8pP9w": {
       "id": "grayscale-gsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:29.295Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:06.156Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "7sh7WYsx6mv1NkbQDfxs14qM8NSVPQFaoxVdDSTaFnZZ": {
       "id": "grayscale-gsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:30.229Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:07.937Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "8jGh5CT5u8GxdygQwab7ajnmZejuxqhT2ob5AAcSLqMx": {
       "id": "grayscale-gsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:31.006Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:08.987Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "AtztWvnVaDTbMffSQsgsRDJsvwvsEUwkm9eKFVoPUdxZ": {
       "id": "grayscale-gsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:32.002Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:09.773Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "CfGB2Ufb5FbNL1rLDAFknjg5wedUE6bpbgMx2CYP8TBg": {
       "id": "grayscale-gsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:32.782Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:10.515Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "G6WoukiMyVariL18WhZ4WgBsz7gBaKiJdj1L7JNSyo35": {
       "id": "grayscale-gsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:34.153Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:11.293Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "KTP6Qqjk3gAMqMFJWUDNMMwXsaNTtPHc8cYaDkNDpBP": {
       "id": "grayscale-gsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:35.166Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:12.148Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "s7DJn87PnGgf1aQX3qoNyVpQockjhtwpQnowMN7y5JS": {
       "id": "grayscale-gsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:35.860Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:13.088Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "2HacnYoZnayhqfxZ62iBqRktfns29FaCtCV9n92mZnec": {
       "id": "invesco-qsol",
       "rpc": 0.0501,
       "cg": 0.0501,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:36.696Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:13.924Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "3kN5Aq3ebosdqd7SnQ9nFL1GnUTXEcLoX3b1AWNrnix9": {
       "id": "invesco-qsol",
       "rpc": 0.0977,
       "cg": 0.0977,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:37.380Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:14.618Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "3nPESHSpfptXf5p2Xzd5r8YpSVBB1QWs5a9CVCHFevwx": {
       "id": "invesco-qsol",
       "rpc": 0.0501,
       "cg": 0.0501,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:38.328Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:15.522Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "3rXGHt9ganBDGHTN6jwnMJs51m2G6NsQiwJQuQbLvMtL": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:39.308Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:16.259Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "3vgZJBmEB3HEXKw9Wo7NcCUNmohJyUkBrAmcx4JqfWNb": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:40.179Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:16.890Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "4QkvN3mrWksWKoVzMKiJjNs4JBgV6r3HJjsLfcKnfuit": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:41.430Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:17.815Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "5hESP4JDzzcQTGqPxEHPzdtzkpiBG4iS6d12qm7UkKCG": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:42.151Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:18.549Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "5t37z7m2LcQHWXU8vcTgM4syiPm1WnGRXgCnKxDV491B": {
       "id": "invesco-qsol",
       "rpc": 0.0499,
       "cg": 0.0499,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:43.111Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:19.295Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "6Zh8XG2tQaMQYWSsBHN5hboeYU6L9rPD2aVADvHH5UUf": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:43.976Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:20.649Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "7MMgguEc1M1zXWfqDwVGtnhzwmPmT8qer8ahG62B3S9t": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:45.278Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:21.328Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "7gGK1Y3aNakCSenJAPND34hx8ZLWhKViTMFWccVaja6b": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:46.012Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:22.065Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "9ebVvXh7y5BrKH6y8t5kr7cE9usjkxPhXeK2MJFWnrco": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:46.842Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:22.993Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "B84yoQuvsnrD1h6zRHEcx9vMBszC21EsvVXUX12cnckP": {
       "id": "invesco-qsol",
       "rpc": 0.0977,
       "cg": 0.0977,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:47.547Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:24.029Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Bf2uSScnN8ccGRhEvp84brg4A3qRnSfc8mEqbMq9LkDR": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:48.334Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:24.928Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "CnTozFoMYqXqV5KhQTDExQ6a6PbT7y7trQ43cQdEzH4x": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:49.041Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:25.673Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "D2uAgJ8bmFv1aNHxfgruG7odrPCqdxoe5p29r3wMQCQo": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:49.842Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:26.450Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "E6fm1e7ybgZXqrUYcX8ExRtyt77oB8Vm7MqdGVeQ8oU9": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:50.736Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:27.321Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "EZtspnJRfM6XPg75jZMWaTFugYtTq7jUyGcpC6Mbzkf2": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:51.605Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:28.433Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "GvDdhq7hXdYZN3LzMVzKbchbqCu7wnBFi2F7Ghpi3CCc": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:52.442Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:30.279Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "JDXnkZL22aAN3MhXkGtumoxDNp3ruJYjVVLj91dubaXr": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:53.333Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:31.113Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "wKpBUCTWYhx8rzgzPhBi78QwapPpr8F9yPd7EmCWwPb": {
       "id": "invesco-qsol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:54.199Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:31.956Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW": {
       "id": "mobcast-holdings-inc",
       "rpc": 23.2085,
       "cg": 23.2085,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:54.917Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:32.946Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "4didfG8LPYjztrNapLLVxLG6yzsaxM7wBVczRfRJnHJs": {
       "id": "morgan-stanley-msol",
       "rpc": 0.0977,
       "cg": 0.0977,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:55.593Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:34.227Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "5pMYZV1TFksU18EAn7uT4psyzEnmgYoo9xWexz2Ng9tf": {
       "id": "morgan-stanley-msol",
       "rpc": 0.1454,
       "cg": 0.1454,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:56.437Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:35.197Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "62ZagDpA5oB5hJyeCWBwkVBfp1Fio887j9JTukWcsynz": {
       "id": "morgan-stanley-msol",
       "rpc": 0.0977,
       "cg": 0.0977,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:57.336Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:36.092Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "7mFgSiRU4hFAgmCQvwaRBMvGaRe8ZKLGTu75uXsXwpp2": {
       "id": "morgan-stanley-msol",
       "rpc": 0.5269,
       "cg": 0.5269,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:58.250Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:36.924Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "7sTJWGn71jAyKEzRgCv6M7o88rbiutVZLtAGycTR7BBm": {
       "id": "morgan-stanley-msol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:33:59.017Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:37.880Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "8df4ECuof36bqoiKdnZPVdVL1TAs1Sz85Hw9tpstc4MW": {
       "id": "morgan-stanley-msol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:00.119Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:38.927Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "ExsA6jeb78QZzFWS2Kdagsxocibm1DmLuUCwDonyzbmQ": {
       "id": "morgan-stanley-msol",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:00.920Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:39.914Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "FyhDMrqaJNU8fr41CiZuYvfV46fpe8AZzDQnYEoXTZBD": {
       "id": "morgan-stanley-msol",
       "rpc": 0.3362,
       "cg": 0.3362,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:01.992Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:42.241Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "H6KUuUXpbTEn5hARYgi6z22iwbQRxt2TTnoxLnQNjuSK": {
       "id": "morgan-stanley-msol",
       "rpc": 0.2408,
       "cg": 0.2408,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:02.840Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:43.042Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "4Mb3FVLfmqcAsAZ3iNKwiwYqctwgQHjBedRHSHWttUTB": {
       "id": "purpose-soll",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:03.866Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:43.824Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "8uzpfAeHEqtTVvQneKkerMSZPV1b7qGA3Vkw7R5wVTio": {
       "id": "purpose-soll",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:04.732Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:44.733Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "9Kyb3QskgamM8mywmoFetrv2QffzEsZWcJE8ac3LJgMx": {
       "id": "purpose-soll",
       "rpc": 0.0101,
       "cg": 0.0101,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:05.776Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:45.494Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "9ZFmkBCioDjWGZf7MXGhUhpjHzQcK2WRinUASNrE5Hxd": {
       "id": "purpose-soll",
       "rpc": 0.0977,
       "cg": 0.0977,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:06.627Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:46.332Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "CBYPs6VU54Qv3gcMY5swyq26vuzmXows7MCWs2Pt9fou": {
       "id": "purpose-soll",
       "rpc": 0.0977,
       "cg": 0.0977,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:07.490Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:48.426Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Dwd5e6wW3Bf7G7xfhhy8TLFHWuTuFGZEkAxnbPYUCAHr": {
       "id": "purpose-soll",
       "rpc": 8238.8572,
       "cg": 8238.8572,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:08.251Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:49.284Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "ESZcrtFabSnfouhnp5UsRx1VRBhbR9W6dHqv34icUJob": {
       "id": "purpose-soll",
       "rpc": 0.0499,
       "cg": 0.0499,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:08.931Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:49.949Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "EZNQKTfRxXCfmBwSGBXeZRH4H3vs7C3odaDd5F4MAx6N": {
       "id": "purpose-soll",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:09.982Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:50.948Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "EkwSpmK4bRfR1w1Y2GVnqiAPBSwmMBEyDEW41SK7pzK8": {
       "id": "purpose-soll",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:10.737Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:51.768Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "FQjN1uWxGxCNn9tMh79LjCHFXhAvqzkNPUnmMZZAW7r6": {
       "id": "purpose-soll",
       "rpc": 0.0977,
       "cg": 0.0977,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:12.738Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:52.562Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "HM8uBB6p5qKvcV3xjPyo9aLmspJAFShXfpSE5rpSooPi": {
       "id": "purpose-soll",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:15.045Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:53.805Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Bn2VYv4oKxkdc586de3tBuQK7Yd1uSaAmTH7sntHXS3y": {
       "id": "rex-osprey-ssk",
       "rpc": 0.1024,
       "cg": 0.1024,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:16.067Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:54.824Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "8t3K8brANN7QuQXW5WnuFb9CdbbaqeUCx9SQRvJ9uviM": {
       "id": "sharps-technology",
       "rpc": 0.0024,
       "cg": 0.0024,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:16.816Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:55.588Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "9i8p3anUUcDcaKijgQD715mGxWUSTbDg5sLNqqyf2zgV": {
       "id": "sharps-technology",
       "rpc": 0.0025,
       "cg": 0.0025,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:17.445Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:58.384Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "AqyRvpjjSN6jWYPxijoJwhmKwJFk6fRYDh9fQZHcJ2o7": {
       "id": "sharps-technology",
       "rpc": 0.1,
       "cg": 0.1,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:18.117Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:59.010Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "4rVJZPPcJ3xtvGAe9cEzBkaMvqrxNssvcbpXAsBjmqqk": {
       "id": "sharps-technology",
       "rpc": 0.0013,
       "cg": 0.0013,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:19.001Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:21:59.898Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "4vvMe3mYNHrNb3rwZiqCWh3QCbTi6DaLN2NHbDxgSHM5": {
       "id": "sharps-technology",
       "rpc": 0.1884,
       "cg": 0.1884,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:19.849Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:00.702Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "DGVxn3q4TNFvDUXDHzM8gSTcYDNaqNmZ1vBkTiU4zCoX": {
       "id": "sharps-technology",
       "rpc": 0.0011,
       "cg": 0.0011,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:20.725Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:01.544Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "5tfHZEKdQFTEfYCNoGYbV8Sq6vfmCS83sVADFUSrTBE": {
       "id": "sharps-technology",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:21.435Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:02.277Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "72aSNbcPea1QN7NbxmEuQqDmBVowZpvFi1AvNdUekX5C": {
       "id": "sharps-technology",
       "rpc": 0.0015,
       "cg": 0.0015,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:22.161Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:03.073Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Nw5Trj8i5jKzuJufc9iNp5azTYtk8pnAc2yhsm6BqRv": {
       "id": "solana-company",
       "rpc": 0.1839,
       "cg": 0.1839,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:23.212Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:04.578Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "DmvUaMVvyruwN4oi6D7hUuXFQhbSqnqJX6vJpfRYBqxB": {
       "id": "solana-company",
       "rpc": 0.5227,
       "cg": 0.5227,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:23.889Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:06.439Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "9mZ5H4VEX858rmB6hNVGWvsxRSWsXgKNfLLzMDFnzZto": {
       "id": "solana-company",
       "rpc": 14.5458,
       "cg": 14.5458,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:24.557Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:07.840Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "AMTdpu1npRe16Mkr9Wnz8uNyHN7oQ5xSzCcv4tt49zkK": {
       "id": "solana-company",
       "rpc": 30.1638,
       "cg": 30.1638,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:25.454Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:08.660Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "9ggSjgTeNnvSGQYmMQJ1TwjiRmUFGCFfdUG54Gg2QCe3": {
       "id": "solana-company",
       "rpc": 0.1803,
       "cg": 0.1803,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:26.176Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:09.375Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio": {
       "id": "solana-company",
       "rpc": 0.1016,
       "cg": 0.1016,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:27.039Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:10.375Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "BsnXPFsKpXSoHq5LLg2MhEhiyLwbx8h6fbemsm6gKeuo": {
       "id": "solana-company",
       "rpc": 311.2549,
       "cg": 311.2549,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:28.061Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:11.218Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "98k8sDazxJbdvb6ENaapRmamyZoCDJY5FZjvakMfrL8X": {
       "id": "solana-company",
       "rpc": 0.1033,
       "cg": 0.1033,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:28.734Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:11.987Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "BPA6SSHNWAVgr4RNxEUQUmMyejS71Jvkv1nF3Lpi8Lqj": {
       "id": "solana-company",
       "rpc": 0.1032,
       "cg": 0.1032,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:29.442Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:13.590Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "EUJqnixJ8YPSE3Sq25KgPGCE396Nn2uKMdSvwN947Mw8": {
       "id": "solana-company",
       "rpc": 1.1633,
       "cg": 1.1633,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:30.094Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:14.418Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "696u2wo1Lo7ydcg44JS9PcYUDcWRXZAfKMZ3V92Dm4xM": {
       "id": "solana-company",
       "rpc": 0.6393,
       "cg": 0.6393,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:30.832Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:15.869Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "2Jg2HvW3Sy7xc5ysEsyHyKSncviMNFM59tZHZtAB5oUv": {
       "id": "vaneck-vsol",
       "rpc": 33736.6732,
       "cg": 33736.6732,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:31.647Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:16.616Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "282LevFoSJDZNaR72EdxZvf5teTEjQKgh6VUFA3x74bv": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:32.500Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:17.506Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "2HQ23srVTBhDPHTfzc171TWwAQPi2kVxG7jpzKgepzcx": {
       "id": "virtune",
       "rpc": 0.0499,
       "cg": 0.0499,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:33.167Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:18.181Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "2T1qkGGx8eYB62r85PRGb6tiB6ZCR26tbAxY1CmoNiFg": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:33.928Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:18.987Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "2YnF8ea3DmWySsPNcVv9WQ1c69EibbPKk2uqcYCqEDUe": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:34.561Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:19.661Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "2cYrZBaBTrASxxNM6Tkgzw1JcUTdzA3Xbm3DKQxwXnjE": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:35.327Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:20.333Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "2cyy7tcoYiQeaMu34zFQCroTyjPEw1t5nfsM3dU6qZ94": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:36.101Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:21.132Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "2yTye7G68XD49meNw6tydDH7boJk1jULxNX1TZfHtLmo": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:36.779Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:21.863Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "37aNf5AFz4UtoaFjH8iY7BK1pxjcAzrA5eGZ29gxGJh5": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:37.788Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:22.602Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "3ACQD1bJenaC1bF9LtayUyUuTML8NroDWqogwtV6v6hW": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:38.464Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:23.339Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "3EFgb8oZmsggmEPgiJQPB9Z2sECmMY4MstMm7AMoop8H": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:39.409Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:24.523Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "3NGarGXmcoAYveNEQGuYoEgTju4iU1jwSyj4jgdUfTnH": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:40.066Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:25.777Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "3bXtYQfG42uvqxEt3hvnjR5fuSp7HaFM7sMDu3ExS9ok": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:40.860Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:26.567Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "3pnhjVWdcsRutptgmhsDwkdyZpsRKnoikHq7W8Nsex6f": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:41.702Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:27.298Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "416tAg5gfN5kQzfJfj4Xd4xQNsy7XfevWnwx41kpX8vY": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:42.591Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:28.196Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "44phdkJTPLXSgFfqVp3atFD6Y7ZvM9YQYEgcW7GdtYjy": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:43.436Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:29.014Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "4AzkizmddDjz3zVFETWuM1FaFDnPfp73HSyrtNFfc1U6": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:45.090Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:31.256Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "4E8QYSKK7ydWxhWDPesMcjZq5tCxtvU98cKLrbqDk9oH": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:45.825Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:31.967Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "4kPcoGBDcaBbyFpWqmtw7tL4Bvi48UEXs7xTzAArob65": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:46.572Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:32.674Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "51RydbQAWr1eNjLZVe3fG5JD5mGQ4ifVaQ54qwQ2DBK2": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:47.389Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:33.423Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "5GGZ4b7MJ2mRV18KuTodsvLJRzpN1CK6wTiPNiiSy74z": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:48.043Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:34.526Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "5PrJdSobZ624sX3ZBaeN3eLR5aQ1gLc9bhqbbnYKi3E6": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:48.800Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:35.395Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "5qEJrkVEgJkMwoQTbWfB4R2mgxetNtooUytLhRP1qHJQ": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:49.670Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:36.342Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "5zPP2vtYmnQDsZ65YQZVZ9ecnFrewhsuaeepM88WdgvN": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:50.406Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:37.269Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "5zUW8muUtNVsxair3GuwEDY2w3BTSMoUi5vViMpLYxZb": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:51.168Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:37.963Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "65exooVu2daTz7m6RpHTfuzt5dtpqbk1gKCtMt5y4XLR": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:51.896Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:38.682Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "6AQbj43Nt2VuewpQbSALTjSnwYLqs6FkkyU9jRvZc2n": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:52.633Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:39.557Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "6LvmeM9dNKVyEE46sHLUxqAE9X7k63RTHn49DQ8woxTW": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:53.313Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:41.652Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "6aGUkwTHvp76K6WMVsRgczmtAAvM2JGGqckwvKSuUD7q": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:54.060Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:42.366Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "73mhLnakCCo6yKTgXD42KuWXRcmcex7xKq1Mnzi67fKx": {
       "id": "virtune",
       "rpc": 0.0977,
       "cg": 0.0977,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:55.204Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:43.670Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "76J5SmY1G4qJ3KzGoQ2y2aPE7WyU41j2bfPweAoy63vc": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:55.901Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:44.364Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "7768HYxFFpwHd4wkyQYiAf7hZPJ6Ry8AbaALQtBifFWM": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:56.925Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:45.134Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "7Xh5EnuWmgDKT23vBES6DsSfoKhKiC2xYjohrnVANcdn": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:57.755Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:46.157Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "7wGVJQJv7DD6isnV6TTtU7WtDmrVhPSbhJWzMA3JJWGd": {
       "id": "virtune",
       "rpc": 0.1931,
       "cg": 0.1931,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:59.166Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:46.966Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "7xfmRYUQV242LBYHDzAstRfL2okhT2ywM9AMb4AU27eB": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:34:59.856Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:47.804Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "7zmReKTJwaNTJ2JHLfxBh6sY24DmnatTfVcGT834RkZe": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:00.663Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:48.543Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "8CkA1PSA49K71GHn2kL5AgyCBE2fMP9U9yVV1xneHhpD": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:01.475Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:49.366Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "8CqF6k52HTdftCgRRVUAEE1a1RBW1d2MtAW7Zh9nL1Vr": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:03.187Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:51.654Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "8fJupVBcXKJLjQmS6RekDy96TJZrMt8G1RX2VgwybN2d": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:04.487Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:52.334Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "8ihnmkZ15vBU4tVDuStvdwxrjnDDYe3oKw4Pgz5WgbqC": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:06.083Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:54.416Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "8jXmFZKju9nXU1bHqWtTrvN4WHHpaCsv2p1zHCZALZjk": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:07.403Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:55.258Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "8njxVa47bNArLgegWsW9XvFB3nPqz6YLsxwQhvyx5yqi": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:08.066Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:56.216Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "8vM6qZWgXNoFRa4MyeMtdvm5rcR1oHB5St3JLh84mJaz": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:08.805Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:56.929Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "92AhPvakBek1AizH7oG6vRSMhjgN6aZXfFJhaLLVnNdp": {
       "id": "virtune",
       "rpc": 0.0499,
       "cg": 0.0499,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:09.586Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:22:59.052Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "97uBb2coFZDFvgdqRJofvkFkJDY8idMPWjbBJ7yA92DE": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:10.407Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:00.349Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "9FbZFcJb1etwdXnwTN464VYBKrzE7KG8Mr5ofySaAuBX": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:11.262Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:01.091Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "9GEwvvFcsrzAG1Z6mvnpjmjaJ3U2XMfVmaLzso6SGukT": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:13.079Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:01.859Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Aiedj46ChjR8aZcbpttP1JsRoTrySisUAZbKtqCm8Xyh": {
       "id": "virtune",
       "rpc": 0.0498,
       "cg": 0.0498,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:13.901Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:02.673Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "AmX4CQQvDW6CLDCE3NSV63vvHkvV2KktHpTF3r6A1bge": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:14.680Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:05.361Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "AnCWPGxq8PvLVdpiR6jzSkpGA1ja6dfNA8FPqrqGqhvm": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:15.498Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:06.076Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "AsaZJVmKtNXhadxSXpyvXzrSXdd2Z7wEFvKGkmARD8YG": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:16.343Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:08.370Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "BfgtmJXR34aD7P3SPtNS2tCEpHM4g2hLGot1GhekQGPL": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:17.487Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:09.335Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Brru6RR1fRHMprvcYW9N1QCq6utzdVTKU1X4T22PfUdC": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:18.139Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:10.076Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Bx43NmtdwC6oEb2mFPNb52eZVo2rzizkbBbLsh1nUmJ8": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:18.814Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:11.050Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "ByiAJ9NpSb8SoyBinqjFNazWgDhFWhBmpuxQw5t4utcC": {
       "id": "virtune",
       "rpc": 0.0499,
       "cg": 0.0499,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:19.646Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:12.668Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "CRUWeVMvBqfybjEonmexvapL4MGJdtEAcsrt4h5PSHoD": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:20.286Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:13.438Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "CV5NnDjkn5GaB96XzKBMtS9JQHbUB3sUgQCenGDxkE7Y": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:21.051Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:14.126Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "CX2dWrHeBSEpomV9TtqMTgZAR81rwgvg2ygJTtL2JkFc": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:21.656Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:15.039Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Ccj4dZRgyr7M8yCZnzhr4p4xBKXw1VC2FBnHNPD8kreB": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:22.471Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:15.886Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "CxcMo7SXmXGoTfPLruEWHsxfnVzdhSVnYQD4ZZ4BVaue": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:23.153Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:16.582Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "DCHbSneVTHz8Y83ry6UWvitQRfWiKR95ZjkqmyNCUKeH": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:24.043Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:17.323Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "DG4MP9yykjVKZjQPoTA3eZsVx3BKTiKEQ5oG4Pt1WVFW": {
       "id": "virtune",
       "rpc": 0.0492,
       "cg": 0.0492,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:24.847Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:18.207Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "DWjfUh3vwj5wHhEjWmAWyTg1xYNa3sn7rmZY3Y2LzSUS": {
       "id": "virtune",
       "rpc": 0.0011,
       "cg": 0.0011,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:26.161Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:18.988Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "DYqVh1Tecv2DdyzS7UhFhkZipe7mvAiAgFDKvoMDR59h": {
       "id": "virtune",
       "rpc": 0.3362,
       "cg": 0.3362,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:27.026Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:19.961Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "DaiiwW63b4rTs4tQrMTFMbpvUMK5oDTZoSJQX6qDJqK": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:27.884Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:20.819Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "DctN9BkAbsWeX113ypXLeGEnRfcxyYqBUSFniWtTE7rq": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:29.060Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:21.668Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "DgSw4xddGFstqKritSBv6WgWuAhXB4ypEqe5ui6pGZUC": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:29.736Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:22.469Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Dpsu3tKjYbDkw1Z8ttkHfRUxaz49zYFVfbssmd4xsNgD": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:30.705Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:23.434Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "E6aNgrbM9jwn3jAY5oDQhKvEvGPMPLhZnqaGtSEHNZXL": {
       "id": "virtune",
       "rpc": 0.0499,
       "cg": 0.0499,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:31.510Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:24.328Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "EQBdcNcuX4kXVv79nGS3HN9JiUTac9rUiMu2sLRLkQQg": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:32.395Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:25.139Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "EeugZjwTyhidaTJY3nZvXignrH2Bj7TYtD6euQQiXC8M": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:33.165Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:25.993Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Enxzoc4CWiaSoUdJcSXQrGBSZg73QgQXfsKhwcgK87Hq": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:33.993Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:26.782Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "EoUF5z5xgkCgx8kdLXXL8n2iLjmywGzDw4WLo1wFbA3m": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:34.843Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:27.812Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "EqXA1jjunz3pzj93cEHPjqT2gqZQepJLqzFNJWgsQP6y": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:35.767Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:29.075Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "F3Wn6asxXxeRVAV8g3wakS3tiaL5j8HP26jY2i4huGaF": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:36.490Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:31.910Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "FRk81tjhKGahbz6V6nUoMjwdtTFnuqYZv471ujpCv3sW": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:37.253Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:33.517Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "FUvi7kJ2bHSLjJMQjX8pDNRTE5oJ8n25nf9r3hL61EHB": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:38.384Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:34.330Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "FVBtLGHaWBfk8Lbn3VLMysTTfnqUxq8g3aSyZyWFYqDd": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:39.064Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:35.059Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "FeGfsu1WXyVvKJiovVvHgQjoS36Y1WhCtVj63UFrynxz": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:40.556Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:35.843Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "FhC7z65NMbw4VFHT6F31kdEsy4n3Zm7Vb6Sz4XxvKCEE": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:41.324Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:36.577Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "G8QouVVpZ1jk977vGLkYiJrmDBmzBfYqAp75RoY4zEZM": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:42.096Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:37.351Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "GKNrt8JeHuZJt8zoDmeWZkUTGboXYQnk1jKc9knACWm4": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:42.925Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:38.746Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "GMZWaXNkZQ3ykyBVAAepX4eJzG3e7mB7wtz87rxSG7x6": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:44.485Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:39.577Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "GsPN84vEq1AwYmHgTFSgyGQkmMUJkabVLLhwKGXN4E3o": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:45.854Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:40.272Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "HBAvbVG6oJMA7A3gm93EhJok7wjEC7sDCdU19Bp9BVtF": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:47.382Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:41.297Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "HNV8VfJ6K8wRk3qUgsF4AKFBRJDBzgUF8uPWENcGnas9": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:48.176Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:42.353Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "HX22YmJgCstbQpC3xHqwQ1PTC57C6ujo9fcvcMZhNm9o": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:48.843Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:43.470Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "HhrecHsJzprsHbgBSAKmVMo9BJcSpZVQ9ozuUQGVb7zj": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:49.726Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:44.460Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "HjSnbBrCSTuQxS3Ar6r4LLqrGD45eU1gvFnjQkYXzZ4w": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:50.441Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:45.451Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "Hzf7wiWSXYFBWQxtEQ1aTPbHQ3kJRYtMH26rYbcVpJqY": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:51.121Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:46.347Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "JBdiFqNUEt56dhTsZ7tv1ftPTCqijeYiqdn6zxhSxc7W": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:52.000Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:47.251Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "JPRfEVQmSdyy6AsnQDTQmmEkT579ZBCdY5Ki3945L3N": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:53.141Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:48.257Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "RWgxDj4iiTuJePMZjFJY8fukCov4Ysp9huz624VGA3R": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:53.869Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:49.348Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "V47eGodpwGmJDR2p5sWXuQAptE4E6xFKkxmpEKtZ9cW": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:54.775Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:50.372Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "YS7ctxcmZqUrUKYMXkLqyZv52SsFm2aSeeMQUHXt63d": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:55.578Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:52.099Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "c4peEHk5appgGGZqHaxt6yzbMvvtAn9HwgXqJWeAiBA": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:56.410Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:53.109Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "eaznYp3wZ7jpWY9VM6JiwU2WWWr9gvaEJWo2yU1F7WA": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:57.063Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:53.994Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "hBpphdMvtnZWtgnorayBzyFkq85QnQbtdYuKpJfhbwj": {
       "id": "virtune",
       "rpc": 0.0499,
       "cg": 0.0499,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:57.801Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:55.083Z",
+      "used": "coingecko",
+      "agrees": true
     },
     "tDZVvSGUwWBAS7CS1A5Viozc6pXcMzDxkZeF5K8kzNz": {
       "id": "virtune",
       "rpc": 0.05,
       "cg": 0.05,
-      "rpc_at": "2026-12-05T18:17:42.511Z",
-      "cg_at": "2026-12-06T11:35:58.547Z"
+      "rpc_at": "2026-12-07T06:20:00.893Z",
+      "cg_at": "2026-12-07T06:23:55.994Z",
+      "used": "coingecko",
+      "agrees": true
     }
   }
 }
