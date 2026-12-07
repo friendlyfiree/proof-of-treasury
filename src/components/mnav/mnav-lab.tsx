@@ -421,7 +421,7 @@ export function MnavLab({ data }: { data: MnavData }) {
                   <tr
                     key={c.id}
                     onClick={() => setSel(c.id)}
-                    className={`cursor-pointer border-t border-border transition-colors ${active ? "bg-accent-soft" : "hover:bg-muted/60"}`}
+                    className={`cursor-pointer border-t border-border transition-colors ${active ? "bg-accent-soft [&_.text-muted-foreground]:text-[#8e96a3]" : "hover:bg-muted/60"}`}
                   >
                     <td className={`${td} max-w-[240px]`}>
                       <span className="flex items-center gap-2">

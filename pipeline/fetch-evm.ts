@@ -8,7 +8,8 @@ import { existsSync, readdirSync } from "node:fs";
 import { fetchRetry } from "./lib/http.ts";
 import { isoDay, readJson, writeJson } from "./lib/io.ts";
 import type { RegistryEntity } from "./lib/registry.ts";
-import { cg } from "./lib/coingecko.ts";
+import { cg, coingeckoPlan } from "./lib/coingecko.ts";
+import { stepNote } from "./lib/step-notes.ts";
 
 const DIR = "data/registry/evm";
 const OUT = "data/onchain/evm.json";
@@ -108,9 +109,11 @@ async function read(coin: string, addrs: string[]): Promise<number[]> {
   }
 }
 
-// Second source: Coingecko's on-chain wallet balances API (/onchain/wallets/{address}/balances), summed the
-// same way per coin and shown next to our own RPC reading. Skipped quietly if the plan does not include it.
-type CgBalance = { network: string; address: string; token_type: string; balance: string };
+// Coingecko first: Coingecko's on-chain wallet balances API (/onchain/wallets/{address}/balances), summed the same way
+// per coin, is the reading of record for the coins in CG_READ; the public EVM RPC reading is the check. When Coingecko
+// has no reading for an address, or the two differ by more than rounding, the RPC reading counts for it and the
+// difference goes to data/status.json. Other coins (HYPE) come from their own sources. Off on a Demo key.
+type CgBalance = { network: string; address: string; token_type: string; balance: string | null; balance_raw: string; decimals: number };
 const NATIVE = "native";
 const CG_READ: Record<string, { network: string; token: string; factor?: "wst" }[]> = {
   ethereum: [
@@ -130,7 +133,7 @@ const CG_READ: Record<string, { network: string; token: string; factor?: "wst" }
   "avalanche-2": [{ network: "avax", token: NATIVE }],
   rain: [{ network: "arbitrum", token: TOKENS.RAIN_ARB }],
 };
-let cgOff = false;
+let cgOff = coingeckoPlan === "demo";
 const cgWallets = new Map<string, CgBalance[] | null>();
 async function cgWallet(address: string, networks: string[]): Promise<CgBalance[] | null> {
   if (cgOff) return null;
@@ -139,26 +142,35 @@ async function cgWallet(address: string, networks: string[]): Promise<CgBalance[
       const { body } = await cg<{ data: { attributes: { balances: CgBalance[] } } }>(`/onchain/wallets/${address}/balances`, { networks: networks.join(",") }, 6 * 3_600_000);
       cgWallets.set(address, body.data.attributes.balances);
     } catch (err) {
-      if (/40[134]/.test((err as Error).message)) cgOff = true; // endpoint not in this plan
+      if (/\b40[13]\b/.test((err as Error).message)) cgOff = true; // endpoint not in this plan; a 404 is one address only
       cgWallets.set(address, null);
     }
   }
   return cgWallets.get(address)!;
 }
-async function cgCheck(coin: string, addrs: string[], networks: string[], wstRate: number): Promise<number | null> {
+/** Coingecko's reading of each address for one coin, null where it has none. */
+async function cgRead(coin: string, addrs: string[], networks: string[], wstRate: number): Promise<(number | null)[]> {
   const want = CG_READ[coin];
-  if (!want) return null;
-  let total = 0;
+  const out: (number | null)[] = [];
   for (const a of addrs) {
-    const list = await cgWallet(a, networks);
-    if (!list) return null;
+    const list = want ? await cgWallet(a, networks) : null;
+    if (!want || !list) {
+      out.push(null);
+      continue;
+    }
+    let total = 0;
     for (const w of want) {
       const hit = list.find((b) => b.network === w.network && (w.token === NATIVE ? b.token_type === "native" : b.address.toLowerCase() === w.token.toLowerCase()));
-      if (hit) total += Number(hit.balance) * (w.factor === "wst" ? wstRate : 1);
+      const n = hit ? (hit.balance != null ? Number(hit.balance) : Number(hit.balance_raw) / 10 ** hit.decimals) : 0;
+      if (Number.isFinite(n)) total += n * (w.factor === "wst" ? wstRate : 1);
     }
+    out.push(total);
   }
-  return total;
+  return out;
 }
+// Two readings agree within rounding: 0.01 of a native coin, 0.000001 of a token.
+const TOKEN_COINS = new Set(["tether", "usd-coin", "worldcoin-wld", "rain"]);
+const differences: { entity: string; coin: string; address: string; rpc: number; coingecko: number }[] = [];
 
 const mnav = readJson<{ fetched_at: string; companies: { id: string; holdings: { coin: string; amount: number }[] }[]; governments?: { id: string; holdings: { coin: string; amount: number }[] }[] }>("data/coingecko/mnav.json");
 const cgEntities = [...(mnav?.companies ?? []), ...(mnav?.governments ?? [])];
@@ -184,11 +196,23 @@ for (const f of existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".js
   const addrs = e.wallets.map((w) => w.address);
   for (const coin of e.coins ?? []) {
     try {
-      const amounts = await read(coin, addrs);
-      const onchain = amounts.reduce((a, b) => a + b, 0);
+      const rpcAmounts = await read(coin, addrs);
       const d = disclosed(e, coin);
       const networks = [...new Set((e.coins ?? []).flatMap((c) => (CG_READ[c] ?? []).map((w) => w.network)))];
-      const cgAmount = networks.length ? await cgCheck(coin, addrs, networks, wstRate) : null;
+      const cgAmounts = networks.length ? await cgRead(coin, addrs, networks, wstRate) : addrs.map(() => null);
+      const tol = TOKEN_COINS.has(coin) ? 0.000001 : 0.01;
+      // per address: the Coingecko reading when RPC agrees with it, else the RPC reading
+      const picked = addrs.map((address, i) => {
+        const rpc = rpcAmounts[i];
+        const g = cgAmounts[i];
+        const agrees = g !== null && Math.abs(g - rpc) <= tol;
+        if (g !== null && !agrees) differences.push({ entity: e.entity_id, coin, address, rpc, coingecko: g });
+        const reason = agrees ? null : g !== null ? "differs from Coingecko" : CG_READ[coin] ? (cgOff ? "Coingecko wallet balances not available on this plan" : "no Coingecko reading") : "not covered by Coingecko";
+        return { address, amount: agrees ? g! : rpc, source: agrees ? ("coingecko" as const) : ("rpc" as const), reason, rpc, coingecko: g };
+      });
+      const amounts = picked.map((p) => p.amount);
+      const onchain = amounts.reduce((a, b) => a + b, 0);
+      const cgAmount = cgAmounts.every((g) => g !== null) && cgAmounts.length ? cgAmounts.reduce((a, g) => a + g!, 0) : null;
       rows.push({
         id: e.entity_id,
         name: e.name,
@@ -199,8 +223,9 @@ for (const f of existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".js
         disclosed: d,
         onchain,
         coverage: d ? onchain / d.amount : null,
-        addresses: addrs.map((address, i) => ({ address, amount: amounts[i] })).sort((a, b) => b.amount - a.amount),
+        addresses: picked.sort((a, b) => b.amount - a.amount),
         coingecko_wallets: cgAmount,
+        reading: { coingecko: picked.filter((p) => p.source === "coingecko").length, rpc: picked.filter((p) => p.source === "rpc").length },
       });
     } catch (err) {
       problems.push(`${e.entity_id} ${coin}: ${(err as Error).message}`);
@@ -234,3 +259,7 @@ writeJson(HISTORY, history);
 console.log(`EVM: ${rows.length} entity and coin rows.`);
 for (const r of rows) console.log(`- ${r.id} ${r.coin}: ${Math.round(r.onchain).toLocaleString("en-US")} on-chain${r.coingecko_wallets != null ? ` (Coingecko wallets ${Math.round(r.coingecko_wallets).toLocaleString("en-US")})` : ""}${r.disclosed ? `, ${Math.round(r.disclosed.amount).toLocaleString("en-US")} disclosed (${((r.coverage ?? 0) * 100).toFixed(1)}%)` : ""}`);
 if (problems.length) console.log(`Problems (${problems.length}):\n- ${problems.join("\n- ")}`);
+const byCg = rows.reduce((a, r) => a + ((r as { reading?: { coingecko: number } }).reading?.coingecko ?? 0), 0);
+stepNote("coingecko_wallets", cgOff && !byCg ? "skipped: Coingecko wallet balances need a paid plan" : { addresses_read_by_coingecko: byCg });
+if (differences.length) stepNote("reading_differences", differences.slice(0, 50));
+for (const d of differences) console.log(`  ${d.entity} ${d.coin} ${d.address}: RPC ${d.rpc}, Coingecko ${d.coingecko}`);

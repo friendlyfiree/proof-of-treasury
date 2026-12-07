@@ -3,6 +3,7 @@ import { shortAddress } from "./format";
 import { type Status, atLeast, statusOf } from "./status";
 import { logoOf, rowLogo, validatorLogo } from "./logos";
 import type { Transfer, TransferEntity } from "./transfers";
+import type { CreditKind } from "@/components/cg";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -106,10 +107,20 @@ export type OnchainEntity = OnchainTotals & {
   slot: number;
   fetched_at: string;
   validators: { voter: string; delegated_sol: number }[];
-  wallets: { address: string; kind: string; sol: number }[];
+  /** reading: which reading counts for a wallet (Coingecko, checked by RPC), with both values; absent in older snapshots */
+  wallets: { address: string; kind: string; sol: number; reading?: WalletReading }[];
   stake_accounts: { address: string; sol: number; voter: string | null; status: string; withdrawer: string; found_via: string }[];
-  lst_holdings?: { token_account: string; owner: string; mint: string; symbol: string; amount: number; sol_per_token: number | null; sol: number | null }[];
+  lst_holdings?: { token_account: string; owner: string; mint: string; symbol: string; amount: number; sol_per_token: number | null; sol: number | null; source?: "coingecko" | "rpc" }[];
   lst_valuation?: { fetched_at: string } | null;
+};
+
+export type WalletReading = {
+  source: "coingecko" | "rpc";
+  reason: string | null;
+  rpc_sol: number;
+  coingecko_sol: number | null;
+  rpc_at: string;
+  coingecko_at: string | null;
 };
 
 export type RegistryEntity = {
@@ -675,7 +686,7 @@ export function sources(): Source[] {
     { key: "btc", label: "Bitcoin holdings", at: at("onchain/btc.json") },
     { key: "evm", label: "EVM and Hyperliquid holdings", at: at("onchain/evm.json") },
     { key: "rewards", label: "Staking income", at: at("onchain/rewards.json") },
-    { key: "second", label: "Coingecko second reading", at: at("coingecko/solana-wallets.json") },
+    { key: "second", label: "Coingecko wallet balances", at: at("coingecko/solana-wallets.json") },
     { key: "flows", label: "Solana flows", at: at("onchain/flows.json") },
     { key: "transfers", label: "Transfers", at: at("onchain/transfers.json") },
     { key: "validators", label: "Validators", at: at("onchain/validators.json") },
@@ -834,13 +845,16 @@ export type ChainRow = {
   ticker: string | null;
   coin: string;
   onchain: number;
-  /** EVM only: the same addresses summed from Coingecko's on-chain wallet balances API, as a second source. */
+  /** EVM only: the same addresses summed from Coingecko's on-chain wallet balances API, where it read them. */
   coingecko_wallets?: number | null;
+  /** EVM only: how many addresses count the Coingecko reading and how many the RPC one. */
+  reading?: { coingecko: number; rpc: number };
   /** via: who published the issuer's figure when it is not the issuer's own page, such as a holdings tracker */
   disclosed: { amount: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null; via?: string } | null;
   coverage: number | null;
   status: Status;
-  addresses: { address: string; amount: number; from?: string }[];
+  /** source: the reading that counts for an EVM address (Coingecko, checked by RPC); absent for Bitcoin and older snapshots */
+  addresses: { address: string; amount: number; from?: string; source?: "coingecko" | "rpc"; reason?: string | null; rpc?: number; coingecko?: number | null }[];
 };
 type EvmFile = { fetched_at: string; entities: Omit<ChainRow, "key" | "status">[] };
 
@@ -904,15 +918,25 @@ export function liveFeed(max = 120): LiveFeed | null {
   };
 }
 
-/** Every attributed Solana wallet read a second time through Coingecko's on-chain wallet balances API. */
+/** Every attributed Solana wallet as Coingecko's on-chain wallet balances API read it, next to the Solana RPC check. */
 export type SecondReading = {
   fetched_at: string;
   attribution: string;
   agree_within_sol: number;
-  summary: { wallets: number; read: number; agree: number; differ: number };
-  wallets: Record<string, { id: string; rpc: number; cg: number | null; rpc_at: string; cg_at: string | null }>;
+  summary: { wallets: number; read: number; agree: number; differ: number; skipped?: string };
+  wallets: Record<string, { id: string; rpc: number; cg: number | null; rpc_at: string; cg_at: string | null; used?: "coingecko" | "rpc"; agrees?: boolean }>;
 };
 export const secondReading = () => read<SecondReading>("coingecko/solana-wallets.json");
+
+/** True when the Solana wallet balances on the site come from Coingecko's on-chain API, so on-chain panels credit GeckoTerminal too. */
+export const solanaWalletsFromCoingecko = () => (secondReading()?.summary.read ?? 0) > 0;
+
+/** Credits for a panel built on attributed wallets: Coingecko API for prices and filings (cg), GeckoTerminal when its on-chain API read the wallets (Solana, and EVM with evm). */
+export function walletCredit({ cg = true, evm = false }: { cg?: boolean; evm?: boolean } = {}): CreditKind[] | undefined {
+  const gt = solanaWalletsFromCoingecko() || (evm && (read<EvmFile>("onchain/evm.json")?.entities ?? []).some((e) => (e.reading?.coingecko ?? 0) > 0));
+  const k: CreditKind[] = [...(cg ? (["cg"] as const) : []), ...(gt ? (["gt"] as const) : [])];
+  return k.length ? k : undefined;
+}
 
 /** The Coingecko trades the pipeline read, those it valued at the day's price, and those it replaced for being over 2x off. */
 export function purchaseChecks(): { trades: number; filled: number; replaced: number } | null {

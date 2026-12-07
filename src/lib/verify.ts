@@ -1,6 +1,6 @@
 // The verify feed: for every holder the site checks, what it reports next to what the chain shows, under Coingecko's
 // own entity ids where Coingecko lists the holder. Built from the data files only.
-import { chainRows, read, rows, secondReading } from "@/lib/data";
+import { chainRows, onchainEntity, read, rows, secondReading } from "@/lib/data";
 import { STATUS, type Status } from "@/lib/status";
 
 export const SITE = "https://proof-of-treasury.vercel.app";
@@ -18,11 +18,24 @@ export type VerifyHolding = {
   status: Status | null;
   status_label: string | null;
   note?: string;
-  /** a second reading of the same addresses through Coingecko's on-chain wallet balances API */
-  second_reading:
-    | { source: string; provider: string; wallets: number; read: number; agree: number; agree_within: number; read_at: string | null }
-    | { source: string; provider: string; amount: number }
-    | null;
+  /** where the on-chain amount comes from, address by address: Coingecko's on-chain wallet balances API, checked by RPC; null for Bitcoin */
+  reading: Reading | null;
+};
+
+/** reading: the one that counts for that address; reason: why RPC counts when it does. */
+export type AddressReading = { address: string; reading: "coingecko" | "rpc"; reason: string | null; coingecko: number | null; rpc: number | null };
+
+export type Reading = {
+  source: string;
+  provider: string;
+  check: string;
+  /** Coingecko and RPC agree when they differ by less than this, in the coin */
+  agree_within: number;
+  read_at: string | null;
+  /** how many addresses count the Coingecko reading and how many the RPC one */
+  coingecko: number;
+  rpc: number;
+  addresses: AddressReading[];
 };
 
 export type VerifyEntry = {
@@ -37,6 +50,13 @@ export type VerifyEntry = {
 };
 
 const WALLET_API = "/onchain/wallets/{address}/balances";
+// Stablecoins and other tokens are compared to the millionth, as the pipeline does; native coins to 0.01.
+const TOKENS = new Set(["tether", "usd-coin", "worldcoin-wld", "rain"]);
+
+function summarize(addresses: AddressReading[], r: Omit<Reading, "provider" | "coingecko" | "rpc" | "addresses">): Reading {
+  const coingecko = addresses.filter((a) => a.reading === "coingecko").length;
+  return { ...r, provider: CG, coingecko, rpc: addresses.length - coingecko, addresses };
+}
 
 /** The Coingecko entity id of a holder checked on Bitcoin or an EVM chain, from its registry file. */
 function chainCgId(id: string): string | null {
@@ -60,9 +80,10 @@ export function verifyEntries(): VerifyEntry[] {
   const solRegistry = new Map<string, string>(); // registry id -> page id
 
   for (const r of rows()) {
-    const mine = Object.values(second?.wallets ?? {}).filter((w) => r.registry_id && w.id === r.registry_id);
-    const got = mine.filter((w) => w.cg !== null);
-    const within = second?.agree_within_sol ?? 0.001;
+    const oc = r.registry_id ? onchainEntity(r.registry_id) : null;
+    const wallets: AddressReading[] = (oc?.wallets ?? [])
+      .filter((w) => w.reading)
+      .map((w) => ({ address: w.address, reading: w.reading!.source, reason: w.reading!.reason, coingecko: w.reading!.coingecko_sol, rpc: w.reading!.rpc_sol }));
     byId.set(r.id, {
       id: r.id,
       name: r.name,
@@ -87,16 +108,13 @@ export function verifyEntries(): VerifyEntry[] {
           coverage: r.coverage,
           status: r.status,
           status_label: STATUS[r.status].label,
-          second_reading: mine.length
-            ? {
-                source: `${WALLET_API}?networks=solana, every attributed wallet (stake accounts are read through Solana RPC only)`,
-                provider: CG,
-                wallets: mine.length,
-                read: got.length,
-                agree: got.filter((w) => Math.abs(w.cg! - w.rpc) < within).length,
-                agree_within: within,
-                read_at: got[0]?.cg_at ?? null,
-              }
+          reading: oc
+            ? summarize(wallets, {
+                source: `${WALLET_API}, native SOL and liquid staking tokens of every attributed wallet; stake accounts are read through Solana RPC only`,
+                check: "Solana RPC",
+                agree_within: second?.agree_within_sol ?? 0.01,
+                read_at: oc?.wallets.find((w) => w.reading?.coingecko_at)?.reading?.coingecko_at ?? null,
+              })
             : null,
         },
       ],
@@ -121,7 +139,13 @@ export function verifyEntries(): VerifyEntry[] {
       ...(c.kind === "government"
         ? { status: null, status_label: null, note: "A government figure covers all its known holdings, so these addresses are compared with it only in part." }
         : { status: c.status, status_label: STATUS[c.status].label }),
-      second_reading: typeof c.coingecko_wallets === "number" ? { source: WALLET_API, provider: CG, amount: c.coingecko_wallets } : null,
+      reading:
+        c.coin === "bitcoin" || !c.addresses.some((a) => a.source)
+          ? null
+          : summarize(
+              c.addresses.map((a) => ({ address: a.address, reading: a.source ?? "rpc", reason: a.reason ?? null, coingecko: a.coingecko ?? null, rpc: a.rpc ?? null })),
+              { source: WALLET_API, check: "EVM RPC", agree_within: TOKENS.has(c.coin) ? 0.000001 : 0.01, read_at: evmAt },
+            ),
     };
     const pageId = solRegistry.get(c.id) ?? c.id;
     const e = byId.get(pageId);

@@ -10,6 +10,7 @@ import { spawn } from "node:child_process";
 import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, sep } from "node:path";
+import { rpcSource } from "./lib/env.ts";
 import { readJson, writeJson } from "./lib/io.ts";
 
 type Read = <T = any>(path: string) => T | undefined;
@@ -64,7 +65,6 @@ const STEPS: Step[] = [
   { name: "fetch:onchain", file: "fetch-onchain.ts", minutes: 15, out: "data/onchain/summary.json", gate: totalGate },
   { name: "fetch:arrivals", file: "fetch-arrivals.ts", minutes: 20, out: "data/onchain/arrivals.json" },
   { name: "derive:underwater", file: "derive-underwater.ts", minutes: 2, out: "data/derived/underwater.json" },
-  { name: "fetch:second-reading", file: "fetch-second-reading.ts", minutes: 5, out: "data/coingecko/solana-wallets.json" },
   { name: "fetch:btc", file: "fetch-btc.ts", minutes: 10, out: "data/onchain/btc.json" },
   { name: "fetch:evm", file: "fetch-evm.ts", minutes: 12, out: "data/onchain/evm.json" },
   { name: "fetch:flows", file: "fetch-flows.ts", minutes: 25, out: "data/onchain/flows.json" },
@@ -133,7 +133,7 @@ function errorLine(stderr: string): string {
 
 function run(step: Step, limitMs: number, usageFile: string): Promise<{ code: number | null; timedOut: boolean; stderr: string }> {
   return new Promise((resolve) => {
-    const child = spawn(process.execPath, [`pipeline/${step.file}`], { stdio: ["ignore", "inherit", "pipe"], env: { ...process.env, POT_RPC_USAGE_FILE: usageFile } });
+    const child = spawn(process.execPath, [`pipeline/${step.file}`], { stdio: ["ignore", "inherit", "pipe"], env: { ...process.env, POT_RPC_USAGE_FILE: usageFile, POT_STEP_NOTES_FILE: usageFile.replace(/\.rpc\.json$/, ".notes.json") } });
     let stderr = "";
     let timedOut = false;
     child.stderr.on("data", (d: Buffer) => {
@@ -153,8 +153,8 @@ function run(step: Step, limitMs: number, usageFile: string): Promise<{ code: nu
   });
 }
 
-type StepStatus = { ok: boolean; last_run_at: string; last_ok_at: string | null; duration_s: number; error: string | null; snapshot: string | null; rpc?: Record<string, number> };
-type Status = { note: string; started_at: string; finished_at: string; failed: string[]; rpc: Record<string, number>; steps: Record<string, StepStatus> };
+type StepStatus = { ok: boolean; last_run_at: string; last_ok_at: string | null; duration_s: number; error: string | null; snapshot: string | null; rpc?: Record<string, number>; notes?: Record<string, unknown> };
+type Status = { note: string; started_at: string; finished_at: string; failed: string[]; rpc_source: "configured" | "public"; rpc: Record<string, number>; steps: Record<string, StepStatus> };
 
 const only = process.argv.slice(2);
 const unknown = only.filter((n) => !STEPS.some((s) => s.name === n));
@@ -167,6 +167,7 @@ const status: Status = {
   started_at: new Date().toISOString(),
   finished_at: "",
   failed: [],
+  rpc_source: rpcSource(),
   rpc: {},
   steps: { ...previous?.steps },
 };
@@ -199,6 +200,7 @@ for (const step of steps) {
   if (error) restore(saved, d);
 
   const rpc = readJson<Record<string, number>>(usageFile);
+  const notes = readJson<Record<string, unknown>>(usageFile.replace(/\.rpc\.json$/, ".notes.json"));
   for (const [k, n] of Object.entries(rpc ?? {})) status.rpc[k] = (status.rpc[k] ?? 0) + n;
   const out = step.out ? readJson<{ fetched_at?: string; updated_at?: string }>(step.out) : undefined;
   const last = status.steps[step.name];
@@ -210,6 +212,7 @@ for (const step of steps) {
     error,
     snapshot: out?.fetched_at ?? out?.updated_at ?? null,
     ...(rpc && Object.keys(rpc).length ? { rpc } : {}),
+    ...(notes ? { notes } : {}),
   };
   if (error) {
     status.failed.push(step.name);

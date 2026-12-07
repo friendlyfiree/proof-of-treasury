@@ -35,7 +35,7 @@ export default function Methodology() {
       <h2 className={H2}>On-chain holdings</h2>
       <p className={P}>
         Wallets are attributed to a company or fund by an on-chain analyst, each with its evidence and a confidence level. For every attributed
-        address, the site reads Solana mainnet through RPC: native SOL in wallets, stake accounts attributed directly, stake accounts whose withdraw
+        address, the site reads Solana mainnet: native SOL in wallets, stake accounts attributed directly, stake accounts whose withdraw
         authority is an attributed wallet, and liquid staking tokens (valued at their Coingecko price relative to SOL, or, for a token that trades only in a near-empty pool such as Forward Industries&apos; fwdSOL, at the SOL its stake pool holds per token).
       </p>
       <p className={P}>
@@ -62,16 +62,17 @@ export default function Methodology() {
         pool&apos;s SOL per token, and compare the sum with the daily read. A difference within 0.5% counts as the same holdings.
       </p>
       <p id="read-twice" className={P}>
-        Every attributed Solana wallet is also read a second time, through Coingecko&apos;s on-chain wallet balances API: native SOL plus liquid
-        staking tokens, each at the same SOL per token as our own reading. The two readings agree when they are within 0.001 SOL, and stake accounts,
-        which are not wallet balances, are read through Solana RPC only.
+        Wallet balances come from Coingecko&apos;s on-chain wallet balances API: native SOL plus liquid staking tokens, each at the same SOL per
+        token. Solana RPC reads every wallet too, as the check. Where Coingecko has no reading, or the two differ by 0.01 SOL or more (a millionth
+        of a token), the RPC reading counts, and each address on a holder&apos;s page names the reading it counts and why. Stake accounts are not
+        wallet balances, so only Solana RPC reads them.
       </p>
 
       <h2 className={H2}>Other chains and governments</h2>
       <p className={P}>
         The same check runs for ETFs, treasury companies and governments whose Bitcoin and EVM addresses are attributed: confirmed BTC through the
-        public Esplora API, ETH (with stETH, wstETH and WETH), USDT, USDC, AVAX, BNB, WLD and RAIN through public RPC nodes, and HYPE through the
-        Hyperliquid API. Every EVM reading is checked a second time against Coingecko&apos;s on-chain wallet balances API for the same addresses. Funds
+        public Esplora API, ETH (with stETH, wstETH and WETH), USDT, USDC, AVAX, BNB, WLD and RAIN through Coingecko&apos;s on-chain wallet balances
+        API, checked against public RPC nodes the same way, and HYPE through the Hyperliquid API. Funds
         are compared with the issuer&apos;s own figure, read daily from its page or API where it publishes one; companies and governments with
         Coingecko&apos;s figure. A government figure covers all its known holdings, so
         one set of seized-coin wallets usually covers only part of it.

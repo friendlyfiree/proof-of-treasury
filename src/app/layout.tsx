@@ -100,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="mx-auto max-w-[1480px] px-3 py-4 sm:px-4">{children}</main>
           <footer className="border-t border-border bg-card text-[12px] tracking-wider text-muted-foreground">
             <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-5 gap-y-1 px-3 py-2 sm:px-4">
-              <CgText className="tracking-normal" />
+              <CgText className="inline-flex min-h-6 items-center tracking-normal" />
               <span>ISSUER WEBSITES AND SOLANA MAINNET</span>
               <span className="tabular-nums">
                 TREASURY SNAPSHOT {utc(stats.treasury_at)}
@@ -111,14 +111,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 {stats.onchain_at && <Age t={Date.parse(stats.onchain_at)} />}
               </span>
               {twice?.read ? (
-                <Link href="/methodology#read-twice" className="tabular-nums hover:text-foreground">
-                  {twice.read} SOLANA WALLETS READ TWICE, {twice.agree === twice.read ? "ALL AGREE" : `${twice.agree} AGREE`}
+                <Link href="/methodology#read-twice" className="inline-flex min-h-6 items-center tabular-nums hover:text-foreground">
+                  {twice.read} SOLANA WALLETS FROM COINGECKO, RPC CHECK {twice.agree === twice.read ? "AGREES" : `DIFFERS ON ${twice.read - twice.agree}`}
                 </Link>
               ) : null}
-              <Link href="/methodology" className="ml-auto hover:text-foreground">
+              <Link href="/methodology" className="ml-auto inline-flex min-h-6 items-center hover:text-foreground">
                 METHODOLOGY
               </Link>
-              <a href="https://github.com/friendlyfiree/proof-of-treasury" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+              <a href="https://github.com/friendlyfiree/proof-of-treasury" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center hover:text-foreground">
                 SOURCE ON GITHUB
               </a>
               <KeysChip />

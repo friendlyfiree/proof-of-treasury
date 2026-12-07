@@ -5,7 +5,7 @@ import { readJson, writeJson } from "./io.ts";
 
 // Free plans: every call costs credits, so responses are cached on disk
 // (default 1 hour) and getProgramAccounts is only used with tight filters.
-// Helius first, then the backup provider; the next one is tried only on 429, 5xx, 401, 403 or no answer.
+// The configured RPC first, then the backup; the next one is tried only on 429, 5xx, 401, 403 or no answer.
 const PROVIDERS = solanaProviders();
 const CACHE_DIR = ".cache/solana";
 const MIN_GAP_MS = 120;
@@ -32,8 +32,9 @@ const served: Record<string, number> = {};
 // only rate limited is tried again on the next call, at the wider gap.
 const down = new Set<string>();
 const unavailable = new Set<string>();
-// methods only Helius serves: the backup provider is not asked, so a rate limit waits for Helius
-const HELIUS_ONLY = new Set(["getTransactionsForAddress"]);
+// Extension methods some RPC providers add: only the configured RPC is asked, so a rate limit waits for it. An RPC that
+// does not know the method answers -32601, and callers fall back to standard methods.
+const EXTENSION = new Set(["getTransactionsForAddress"]);
 // The refresh runner (pipeline/run-all.ts) collects which provider served each step.
 const usageFile = process.env.POT_RPC_USAGE_FILE;
 if (usageFile) process.on("exit", () => writeFileSync(usageFile, JSON.stringify(served)));
@@ -53,7 +54,7 @@ export async function rpc<T>(method: string, params: unknown[], ttlMs = 60 * 60 
   if (unavailable.has(method)) throw new RpcUnavailableError(`${method}: no Solana RPC served it earlier in this run`);
 
   const tried: string[] = [];
-  const providers = PROVIDERS.filter((p) => !HELIUS_ONLY.has(method) || p.name === "helius");
+  const providers = PROVIDERS.filter((p) => !EXTENSION.has(method) || p.name === "primary");
   for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
     for (const p of providers) {
       if (down.has(p.name)) continue;
@@ -76,7 +77,13 @@ export async function rpc<T>(method: string, params: unknown[], ttlMs = 60 * 60 
       }
       if (!res.ok) throw new Error(`${p.name} ${method}: HTTP ${res.status}`);
       const body = (await res.json()) as { result?: T; error?: { code: number; message: string } };
-      if (body.error) throw new Error(`${p.name} ${method}: ${body.error.code} ${body.error.message}`);
+      if (body.error) {
+        if (EXTENSION.has(method) && (body.error.code === -32601 || /not (found|supported|available)/i.test(body.error.message))) {
+          unavailable.add(method);
+          throw new RpcUnavailableError(`${method}: not served by the configured RPC`);
+        }
+        throw new Error(`${p.name} ${method}: ${body.error.code} ${body.error.message}`);
+      }
       served[p.name] = (served[p.name] ?? 0) + 1;
       gap = Math.max(MIN_GAP_MS, gap * 0.9);
       writeJson(cacheFile, { at: Date.now(), result: body.result });

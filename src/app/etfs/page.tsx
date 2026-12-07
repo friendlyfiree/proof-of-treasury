@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CgText } from "@/components/cg";
 import { Logo } from "@/components/logo";
 import { rowLogo } from "@/lib/logos";
 import Link from "next/link";
@@ -11,7 +10,7 @@ import { CoverageBadge, CoverageBar, ExtLink, Sol } from "@/components/ui";
 import { DisclosureAge } from "@/components/terminal/disclosure-age";
 import { EntryCost } from "@/components/etf/entry-cost";
 import { atLeast } from "@/lib/status";
-import { type Row, insights, rows, solPrice, terminalStats, underwater } from "@/lib/data";
+import { type Row, insights, rows, solPrice, terminalStats, underwater, walletCredit } from "@/lib/data";
 import * as f from "@/lib/format";
 
 const th = "h-7 px-2.5 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
@@ -70,7 +69,7 @@ export default function Etfs() {
 
   return (
     <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
-      <Panel code="MON" title="SOL ETF monitor" meta="Issuer figures vs SOL visible on Solana" className="xl:col-span-12" i={0}>
+      <Panel code="MON" title="SOL ETF monitor" meta="Issuer figures vs SOL visible on Solana" credit={walletCredit()} className="xl:col-span-12" i={0}>
         <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
           <div className="border-b border-border px-4 py-4 lg:border-r lg:border-b-0">
             <h1 className="font-sans text-[22px] leading-tight font-medium tracking-tight text-balance sm:text-[26px]">
@@ -95,7 +94,7 @@ export default function Etfs() {
               }
               note="of their disclosed SOL found on-chain"
             />
-            <Kpi label="SOL / USD" value={price ? <span className="flex items-baseline gap-2 [&>span:last-child]:text-[12px]"><LivePrice coin="solana" usd={price.usd} /></span> : "--"} note={<>Live, <CgText /></>} />
+            <Kpi label="SOL / USD" value={price ? <span className="flex items-baseline gap-2 [&>span:last-child]:text-[12px]"><LivePrice coin="solana" usd={price.usd} /></span> : "--"} note="Live" />
           </div>
         </div>
       </Panel>
@@ -117,7 +116,7 @@ export default function Etfs() {
         </Panel>
       ) : null}
 
-      <Panel id="etf" code="ETF" title="ETFs and ETPs" meta="Issuer figure vs fund wallets and stake accounts" className="xl:col-span-8" i={2}>
+      <Panel id="etf" code="ETF" title="ETFs and ETPs" meta="Issuer figure vs fund wallets and stake accounts" credit={walletCredit({ cg: false })} className="xl:col-span-8" i={2}>
         <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
             <thead>

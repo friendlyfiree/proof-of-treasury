@@ -91,7 +91,8 @@ const movesSol = (tx: Tx) => instructions(tx).some((ix) => ix.program === "syste
 
 /**
  * The successful transactions of an address after slot `after` that have a system or stake instruction, oldest first,
- * and the newest slot read. Helius answers 1,000 a call; without it, signatures and transactions are read one by one.
+ * and the newest slot read. An RPC with getTransactionsForAddress answers 1,000 a call; without it, signatures and
+ * transactions are read one by one.
  */
 async function history(address: string, after = 0): Promise<{ txs: Tx[]; last: number }> {
   const txs: Tx[] = [];

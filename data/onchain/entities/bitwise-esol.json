@@ -1,8 +1,8 @@
 {
   "entity_id": "bitwise-esol",
   "name": "Bitwise Physical Solana ETP",
-  "slot": 477875109,
-  "fetched_at": "2026-12-05T18:17:42.511Z",
+  "slot": 478482552,
+  "fetched_at": "2026-12-07T06:20:00.893Z",
   "address_kinds": {
     "wallet": 2,
     "stake_account": 2
@@ -31,7 +31,15 @@
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
       "lamports": 49850000,
-      "sol": 0.0499
+      "sol": 0.0499,
+      "reading": {
+        "source": "coingecko",
+        "reason": null,
+        "rpc_sol": 0.0499,
+        "coingecko_sol": 0.0499,
+        "rpc_at": "2026-12-07T06:20:00.893Z",
+        "coingecko_at": "2026-12-07T06:20:24.590Z"
+      }
     },
     {
       "address": "Ag44TCVU5BiR2fy1NZ8QnGjzZaMonj6PHfZPVHDEjZCo",
@@ -45,7 +53,15 @@
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
       "lamports": 49799086,
-      "sol": 0.0498
+      "sol": 0.0498,
+      "reading": {
+        "source": "coingecko",
+        "reason": null,
+        "rpc_sol": 0.0498,
+        "coingecko_sol": 0.0498,
+        "rpc_at": "2026-12-07T06:20:00.893Z",
+        "coingecko_at": "2026-12-07T06:20:25.584Z"
+      }
     },
     {
       "address": "WBBwDtv3fst5iMDBQV9T1iErrjx598FTxZR4Praocmp",

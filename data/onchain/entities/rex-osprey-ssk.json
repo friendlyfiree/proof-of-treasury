@@ -1,18 +1,18 @@
 {
   "entity_id": "rex-osprey-ssk",
   "name": "REX-Osprey SOL + Staking ETF",
-  "slot": 477875109,
-  "fetched_at": "2026-12-05T18:17:42.511Z",
+  "slot": 478482552,
+  "fetched_at": "2026-12-07T06:20:00.893Z",
   "address_kinds": {
     "wallet": 1
   },
   "totals": {
     "wallet_sol": 0.1024,
-    "stake_sol": 168259.859,
+    "stake_sol": 168284.4054,
     "lst_sol": 0,
     "lst_unvalued": [],
-    "total_sol": 168259.9614,
-    "active_stake_sol": 168250.4851,
+    "total_sol": 168284.5078,
+    "active_stake_sol": 168274.8106,
     "staked_share": 0.9999,
     "stake_accounts": 3,
     "stake_accounts_via_authority": 3
@@ -26,7 +26,7 @@
   "validators": [
     {
       "voter": "FdGcvmbpebUwYA3vSywnagsaC3Tq3pAVmcR6VoxVcdV9",
-      "delegated_sol": 168250.4851
+      "delegated_sol": 168274.8106
     }
   ],
   "wallets": [
@@ -35,48 +35,56 @@
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
       "lamports": 102427601,
-      "sol": 0.1024
+      "sol": 0.1024,
+      "reading": {
+        "source": "coingecko",
+        "reason": null,
+        "rpc_sol": 0.1024,
+        "coingecko_sol": 0.1024,
+        "rpc_at": "2026-12-07T06:20:00.893Z",
+        "coingecko_at": "2026-12-07T06:21:54.824Z"
+      }
     }
   ],
   "stake_accounts": [
     {
       "address": "ETR8VWz5umqihus2iSpwraA9Xkthxmo1AmeZSPtFuR4k",
-      "lamports": 124638304600271,
+      "lamports": 124656487065824,
       "staker": "Bn2VYv4oKxkdc586de3tBuQK7Yd1uSaAmTH7sntHXS3y",
       "withdrawer": "Bn2VYv4oKxkdc586de3tBuQK7Yd1uSaAmTH7sntHXS3y",
       "voter": "FdGcvmbpebUwYA3vSywnagsaC3Tq3pAVmcR6VoxVcdV9",
       "status": "active",
-      "delegated_lamports": 124629827407064,
+      "delegated_lamports": 124647846244548,
       "activation_epoch": "1075",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 124638.3046
+      "sol": 124656.4871
     },
     {
       "address": "ALv5AZ3EuUSZoeHiL1Cj8EuKQTjqtaTEz2edHcwKywH5",
-      "lamports": 34850209145398,
+      "lamports": 34855293457937,
       "staker": "Bn2VYv4oKxkdc586de3tBuQK7Yd1uSaAmTH7sntHXS3y",
       "withdrawer": "Bn2VYv4oKxkdc586de3tBuQK7Yd1uSaAmTH7sntHXS3y",
       "voter": "FdGcvmbpebUwYA3vSywnagsaC3Tq3pAVmcR6VoxVcdV9",
       "status": "active",
-      "delegated_lamports": 34849893848654,
+      "delegated_lamports": 34854932406329,
       "activation_epoch": "1103",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 34850.2091
+      "sol": 34855.2935
     },
     {
       "address": "n1SiPAyN6wfEmVRDCWd7c8eJHncUvaBheAF11CjJaye",
-      "lamports": 8771345267461,
+      "lamports": 8772624849689,
       "staker": "Bn2VYv4oKxkdc586de3tBuQK7Yd1uSaAmTH7sntHXS3y",
       "withdrawer": "Bn2VYv4oKxkdc586de3tBuQK7Yd1uSaAmTH7sntHXS3y",
       "voter": "FdGcvmbpebUwYA3vSywnagsaC3Tq3pAVmcR6VoxVcdV9",
       "status": "active",
-      "delegated_lamports": 8770763893527,
+      "delegated_lamports": 8772031960509,
       "activation_epoch": "1077",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 8771.3453
+      "sol": 8772.6248
     }
   ],
   "lst_holdings": [],

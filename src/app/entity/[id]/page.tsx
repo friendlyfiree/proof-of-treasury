@@ -9,7 +9,7 @@ import { DisclosureAge } from "@/components/terminal/disclosure-age";
 import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, solscan } from "@/components/ui";
 import { ChainHolderPage, CoinTable, coinCredit } from "@/components/entity/chain-holder";
 import { WhyPanel } from "@/components/entity/why-panel";
-import { ReadTwice } from "@/components/entity/read-twice";
+import { ReadTwice, ReadingTag } from "@/components/entity/read-twice";
 import { feedFor } from "@/lib/verify";
 import { Logo } from "@/components/logo";
 import { rowLogo } from "@/lib/logos";
@@ -60,6 +60,8 @@ export default async function EntityPage({ params }: Props) {
   const c = r.coingecko_id ? company(r.coingecko_id) : null;
   const oc = r.registry_id ? onchainEntity(r.registry_id) : null;
   const twice = oc ? secondReading() : null;
+  // GeckoTerminal is credited only where Coingecko's on-chain API read one of this holder's wallets or token accounts.
+  const cgRead = !!oc && (oc.wallets.some((w) => w.reading?.source === "coingecko") || !!oc.lst_holdings?.some((t) => t.source === "coingecko"));
   const feed = feedFor(r.id);
   const epoch = oc ? (rewards()?.epochs[0] ?? null) : null;
   const income = epoch && r.registry_id ? (epoch.holders[r.registry_id] ?? null) : null;
@@ -193,7 +195,7 @@ export default async function EntityPage({ params }: Props) {
               <CoinTable h={other} />
             </Panel>
           ) : null}
-          <Panel code="HOLD" title="Disclosed vs on-chain" meta={c ? "Reported holdings and attributed wallets, daily" : "Issuer figure and attributed wallets, daily"} credit={c ? "cg" : undefined} i={0}>
+          <Panel code="HOLD" title="Disclosed vs on-chain" meta={c ? "Reported holdings and attributed wallets, daily" : "Issuer figure and attributed wallets, daily"} credit={cgRead ? (c ? ["cg", "gt"] : "gt") : c ? "cg" : undefined} i={0}>
             {c ? (
               <HoldingChart points={c.holding_chart.holdings} onchain={chainSeries} label="Disclosed: company filings. On-chain: attributed wallets, daily." />
             ) : rebuilt.length > 2 ? (
@@ -340,7 +342,7 @@ export default async function EntityPage({ params }: Props) {
           ) : null}
 
           {oc ? (
-            <Panel code="CHAIN" title="On Solana" meta={`slot ${oc.slot.toLocaleString("en-US")}`} credit={oc.lst_holdings?.some((t) => (t.sol ?? 0) > 0 && !STAKE_POOLS[t.mint]) ? "gt" : undefined} i={2}>
+            <Panel code="CHAIN" title="On Solana" meta={`slot ${oc.slot.toLocaleString("en-US")}`} credit={cgRead || oc.lst_holdings?.some((t) => (t.sol ?? 0) > 0 && !STAKE_POOLS[t.mint]) ? "gt" : undefined} i={2}>
               {[
                 { l: "Stake accounts", v: oc.stake_sol, note: `${oc.stake_account_count} accounts` },
                 { l: "Wallets", v: oc.wallet_sol, note: `${oc.wallets.filter((w) => w.kind === "wallet").length} wallets` },
@@ -433,7 +435,7 @@ export default async function EntityPage({ params }: Props) {
                 readings={oc.wallets
                   .filter((w) => w.kind === "wallet")
                   .map((w) => ({ address: w.address, ...(twice?.wallets[w.address] ?? { rpc: w.sol, cg: null, rpc_at: oc.fetched_at, cg_at: null }) }))}
-                within={twice?.agree_within_sol ?? 0.001}
+                within={twice?.agree_within_sol ?? 0.01}
               />
               <details>
                 <summary className="cursor-pointer px-4 py-2 text-[12px] tracking-wider text-muted-foreground hover:text-foreground">ADDRESSES AND EVIDENCE</summary>
@@ -447,6 +449,7 @@ export default async function EntityPage({ params }: Props) {
                             {f.shortAddress(w.address)}
                           </ExtLink>
                           <span className="text-[12px] text-dim">{KIND_LABEL[w.kind] ?? w.kind}</span>
+                          {w.reading ? <ReadingTag r={w.reading} /> : null}
                           <span className="ml-auto tabular-nums">{f.sol(w.sol)}</span>
                         </div>
                         {ev ? (

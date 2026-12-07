@@ -1,15 +1,23 @@
 import "server-only";
 
-// Solana RPC from the server only, so keys never reach the browser. Tried in order: Helius, the backup
-// provider when SOLANA_RPC_BACKUP_URL is set, then the public mainnet endpoint, which is also all a judge
-// running locally without keys gets. The next one is tried only on 429, 5xx, 401, 403 or no answer.
+// Solana RPC from the server only, so keys never reach the browser. Tried in order: SOLANA_RPC_URL (or the older
+// key-only setting), the backup when SOLANA_RPC_BACKUP_URL is set, then the public mainnet endpoint, which is also all
+// a judge running locally without keys gets. The next one is tried only on 429, 5xx, 401, 403 or no answer.
 const PUBLIC_RPC = "https://api.mainnet-beta.solana.com";
 
-export function rpcUrls(): string[] {
+function configured(): string[] {
+  const url = process.env.SOLANA_RPC_URL?.trim();
   const key = process.env.HELIUS_API_KEY?.trim();
   const backup = process.env.SOLANA_RPC_BACKUP_URL?.trim();
-  return [key ? `https://mainnet.helius-rpc.com/?api-key=${key}` : "", backup ?? "", PUBLIC_RPC].filter(Boolean);
+  return [url || (key ? `https://mainnet.helius-rpc.com/?api-key=${key}` : ""), backup ?? ""].filter(Boolean);
 }
+
+export function rpcUrls(): string[] {
+  return [...configured(), PUBLIC_RPC];
+}
+
+/** "configured" when a Solana RPC URL is set, "public" otherwise. Sent as the x-rpc header; never the URL. */
+export const rpcSource = (): "configured" | "public" => (configured().length ? "configured" : "public");
 
 const switchable = (status: number) => status === 429 || status === 401 || status === 403 || status >= 500;
 

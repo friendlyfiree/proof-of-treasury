@@ -11,7 +11,7 @@ import {
   SolChange,
   Usd,
 } from "@/components/ui";
-import { type Row, latestPurchases, rows, solPrice } from "@/lib/data";
+import { type Row, latestPurchases, rows, solPrice, walletCredit } from "@/lib/data";
 import * as f from "@/lib/format";
 import { CgChecks } from "@/components/treasury/cg-checks";
 
@@ -70,7 +70,7 @@ export function SolCompanies() {
         code="TRSY"
         title="SOL treasury companies on Solana"
         meta="Holdings and purchases from filings"
-        credit="cg"
+        credit={walletCredit()}
         className="xl:col-span-8"
         i={2}
       >

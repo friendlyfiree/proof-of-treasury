@@ -43,10 +43,10 @@ Live site: https://proof-of-treasury.vercel.app. Built from 1 Dec 2026 for the C
 
 ```mermaid
 flowchart LR
-  CG["Coingecko API<br/>treasuries, purchases, prices"] --> P["pipeline/<br/>twice a day"]
+  CG["Coingecko API<br/>treasuries, purchases, prices,<br/>wallet balances"] --> P["pipeline/<br/>twice a day"]
   IS["Issuer pages<br/>fund holdings"] --> P
   REG["data/registry/<br/>attributed wallets and evidence"] --> P
-  SOL["Solana mainnet<br/>Helius RPC"] --> P
+  SOL["Solana RPC<br/>stake accounts, history, check"] --> P
   OC["Bitcoin and EVM chains<br/>Esplora, public RPC"] --> P
   P --> D[("data/<br/>JSON, kept between runs")]
   D --> S["Next.js site<br/>built from data/"]
@@ -69,8 +69,8 @@ A GitHub Action (`.github/workflows/refresh.yml`) runs `npm run refresh` twice a
 - `/coins/{coin}/market_chart`, hourly over the last 30 days: values each transfer at the price of its own hour.
 - `/simple/price`: live prices, from the server through `/api/prices` and `/api/live`, cached for 60 seconds so the key never reaches the browser. They re-price the headline total, the ticker, live transfers and the mNAV Lab every minute while the tab is open. Without a key the site keeps the prices of the last snapshot.
 - `/onchain/networks/solana/tokens/multi`: liquid staking token prices, to convert them to SOL.
-- `/onchain/wallets/{address}/balances`: a second, independent reading of every attributed Solana wallet and EVM address next to our own RPC reading. Holder pages say where the two agree, and the footer counts the Solana wallets read twice.
-- The verify feed gives this back under Coingecko's own entity ids: `/api/verify/{entity_id}` for a company or government returns the figure Coingecko reports, with its date and filing, next to the amount visible on-chain, the coverage, the status and the second reading, so a Coingecko page could show the on-chain check next to its own figure. ETFs are at `/api/verify/etf/{id}`, and `/api/verify` lists every holder. The pipeline also counts what it checks in Coingecko's trades: how many it read, valued at the day's price and replaced, shown under the latest filings.
+- `/onchain/wallets/{address}/balances`: the balance of every attributed Solana wallet (native SOL and liquid staking tokens) and EVM address. It is the reading the site counts; RPC reads the same addresses as the check, and counts instead where Coingecko has no reading or the two differ by 0.01 or more of the coin (a millionth of a token). Each address on a holder page names the reading it counts, and `status.json` notes every difference. On a Demo key RPC counts, and the site says so.
+- The verify feed gives this back under Coingecko's own entity ids: `/api/verify/{entity_id}` for a company or government returns the figure Coingecko reports, with its date and filing, next to the amount visible on-chain, the coverage, the status and the reading behind each address, so a Coingecko page could show the on-chain check next to its own figure. ETFs are at `/api/verify/etf/{id}`, and `/api/verify` lists every holder. The pipeline also counts what it checks in Coingecko's trades: how many it read, valued at the day's price and replaced, shown under the latest filings.
 - `/public_treasury/{entity_id}` for governments: the figure each government wallet set is compared with.
 
 The client switches between a Pro and a Demo key (`COINGECKO_API_PLAN`) and caches every response, so the pipeline also runs on a free Demo key.
@@ -79,13 +79,13 @@ Powered by [Coingecko API](https://www.coingecko.com/en/api)
 
 ## How Solana is used
 
-Through Helius RPC on mainnet:
+Through any Solana RPC on mainnet (`SOLANA_RPC_URL`, else the public endpoint):
 
-- `getMultipleAccounts` classifies every attributed address (wallet, stake account, token account).
+- `getMultipleAccounts` classifies every attributed address (wallet, stake account, token account) and checks the wallet balances Coingecko reports.
 - `getProgramAccounts` on the Stake program, filtered by withdraw authority, finds the stake accounts each wallet controls, with their validator and state.
-- `getTokenAccountsByOwner` finds liquid staking token balances. A token whose market is too thin to price, such as Forward Industries' fwdSOL, is valued from its SPL stake pool account instead: SOL in the pool over tokens issued.
+- `getTokenAccountsByOwner` checks liquid staking token balances. A token whose market is too thin to price, such as Forward Industries' fwdSOL, is valued from its SPL stake pool account instead: SOL in the pool over tokens issued.
 - `getSignaturesForAddress` and `getTransaction` (jsonParsed) on every attributed address and stake account, read incrementally, give each fund's flows: its own accounts' SOL balance changes per transaction, netted so moves between its own accounts cancel out, plus Stake program `delegate`, `deactivate`, `initialize` and `split`.
-- `getTransactionsForAddress` (Helius, 1,000 parsed transactions a call) over the whole history of every ETF stake account, with the two calls above over its custody wallets and stake authorities (`pipeline/fetch-arrivals.ts`), dates the SOL each fund holds. Each transaction is netted over the fund's addresses, a stake account counting only from its creation for, or handover to, one of the fund's keys, so only the SOL that came in from outside or left remains. Arrivals are matched to outflows oldest first and priced on their day.
+- `getTransactionsForAddress` (1,000 parsed transactions a call, where the RPC offers it; else the two calls above) over the whole history of every ETF stake account, with the two calls above over its custody wallets and stake authorities (`pipeline/fetch-arrivals.ts`), dates the SOL each fund holds. Each transaction is netted over the fund's addresses, a stake account counting only from its creation for, or handover to, one of the fund's keys, so only the SOL that came in from outside or left remains. Arrivals are matched to outflows oldest first and priced on their day.
 - `getSignaturesForAddress` every few seconds on the most recently active fund addresses (`/api/live`) feeds the transfers on the home page as they land.
 - `slotSubscribe` over WebSocket keeps the slot in the header live. It reads PublicNode's free endpoint, which accepts browsers, falls back to `getSlot` over HTTP every 2 seconds when the socket is blocked, and stops while the tab is hidden.
 - `getVoteAccounts` and the validator info published through the Config program give each validator's name, stake and commission. A validator that publishes no name is described from what is known: a fund's dedicated validator when most of its stake comes from one fund, else its vote address.
@@ -114,7 +114,7 @@ cp .env.example .env    # then fill in the keys
 npm run refresh         # Coingecko, issuer and on-chain data into data/
 ```
 
-`.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY`, `HELIUS_API_KEY` and an optional `SOLANA_RPC_BACKUP_URL`, which takes over when Helius rate limits or fails. `npm run typecheck` checks the pipeline and the site.
+`.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY`, `SOLANA_RPC_URL` (any Solana mainnet RPC; empty uses the public endpoint, which is slower) and an optional `SOLANA_RPC_BACKUP_URL`, which takes over when the first one rate limits or fails. `npm run typecheck` checks the pipeline and the site.
 
 The GIFs above are recorded from a running site with `npm run build && npm start`, then `node scripts/record-gifs.mjs` (needs Chrome or Edge).
 

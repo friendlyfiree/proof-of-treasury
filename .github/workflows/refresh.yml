@@ -47,6 +47,7 @@ jobs:
         env:
           COINGECKO_API_PLAN: ${{ secrets.COINGECKO_API_PLAN }}
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }} # any Solana mainnet RPC URL; when empty, the older key setting below
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
           SOLANA_RPC_BACKUP_URL: ${{ secrets.SOLANA_RPC_BACKUP_URL }} # optional second Solana RPC
           POT_LABELS: ${{ secrets.POT_LABELS }} # private counterparty labels, gzip then base64; never in the repository
