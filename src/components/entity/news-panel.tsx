@@ -22,7 +22,7 @@ export function NewsPanel({ news, about, i = 0 }: { news: News | null; about: st
         ))}
       </ul>
       <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-dim">
-        Headlines that name {about}, as each outlet wrote them, newest first. They are not a reading of the figures on this page.
+        Headlines that name {about}, newest first, each with its outlet. They are not a reading of the figures on this page.
       </p>
     </Panel>
   );
