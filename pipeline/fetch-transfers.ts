@@ -160,6 +160,10 @@ for (const chain of ["ethereum", "arbitrum", "avalanche"] as const) {
   const tokens = uniq(evmBy[chain].tokens, (t) => `${t.transaction_hash}:${t.from.hash}:${t.to?.hash}:${t.total?.value}:${t.token.address_hash ?? t.token.address}`);
   events.push(...evmTransfers(chain, txs, tokens, evmOwner, wstRate));
 }
+// A chain with a failed read keeps the moves of the last file, so an outage, or a Demo key without wallet
+// transfers on Coingecko, does not empty a holder's list. The dedupe below drops the repeats.
+const failed = new Set(problems.map((p) => p.split(" ")[0]));
+if (failed.size) events.push(...(readJson<{ events: Transfer[] }>(OUT)?.events ?? []).filter((t) => failed.has(t.chain)));
 
 // Keep the window, drop dust, dedupe, newest first; then a few older moves per holder for its page
 const unique = [...new Map(events.filter((t) => t.time >= historyCutoff && big(t)).map((t) => [transferKey(t), t])).values()].sort((a, b) => b.time - a.time);
