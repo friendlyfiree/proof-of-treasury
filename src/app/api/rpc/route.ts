@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { rpcPost } from "@/lib/server/rpc";
+import { rpcPost, rpcSource } from "@/lib/server/rpc";
 
 export const dynamic = "force-dynamic";
 
@@ -39,7 +39,7 @@ function parse(text: string): { method?: string; params?: unknown[] } | null {
 const fail = (status: number, code: number, message: string, headers?: HeadersInit) =>
   NextResponse.json({ jsonrpc: "2.0", id: null, error: { code, message } }, { status, headers });
 
-/** Read-only JSON-RPC proxy for VERIFY LIVE, so the Helius key stays on the server. */
+/** Read-only JSON-RPC proxy for VERIFY LIVE, so the RPC key stays on the server. x-rpc says "configured" or "public". */
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
   const wait = limited(ip);
@@ -60,7 +60,7 @@ export async function POST(req: Request) {
 
   try {
     const upstream = await rpcPost(JSON.stringify(body), { cache: "no-store" }, TIMEOUT_MS);
-    return new NextResponse(await upstream.text(), { status: upstream.status, headers: { "content-type": "application/json" } });
+    return new NextResponse(await upstream.text(), { status: upstream.status, headers: { "content-type": "application/json", "x-rpc": rpcSource() } });
   } catch {
     return fail(504, -32603, "Solana RPC did not answer in time");
   }
