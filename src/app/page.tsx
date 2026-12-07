@@ -76,13 +76,13 @@ export default function Overview() {
             </p>
             {/* the total below is valued at Coingecko prices: its credit sits right above it */}
             <CgText className="mt-1 inline-block text-[12px] text-dim" />
-            <h1 className="mt-3" data-source={dataSource(SOL_ONCHAIN, OTHER_CHAINS, "cg-simple-price")}>
+            <h1 className="mt-3" data-source={dataSource(SOL_ONCHAIN, OTHER_CHAINS, "cg-simple-price", "registry")} data-source-at="above">
               <span className="block text-[clamp(32px,11.5cqw,64px)] leading-none font-medium tracking-tight tabular-nums">
                 <LiveTotal amounts={map.amounts} prices={map.prices} />
               </span>
               <span className="mt-3 block font-sans text-[22px] leading-snug font-normal sm:text-[28px]">in crypto, traced on-chain.</span>
             </h1>
-            <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground" data-source="registry">
+            <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground">
               Held by {map.holders} funds, companies and governments at {(feed?.addresses ?? stats.wallets).toLocaleString("en-US")} addresses we traced. Read on every chain
               each day, checked against what they disclose, and watched live. <PriceStamp at={md?.fetched_at ?? price?.at ?? null} />
             </p>

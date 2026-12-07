@@ -170,7 +170,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
         </div>
         <dl className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
           {kpis.map((k) => (
-            <div key={k.l} data-source={dataSource(k.s)} className="min-w-0 px-4 py-2.5">
+            <div key={k.l} data-source={dataSource(k.s)} data-source-at="title" className="min-w-0 px-4 py-2.5">
               <dt className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
               <dd className="mt-1 text-[20px] tabular-nums">{k.v}</dd>
               <dd className="text-[12px] text-dim">{k.note}</dd>

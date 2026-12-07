@@ -55,7 +55,7 @@ export function Panel({
 /** Label over a big tabular number, used in the monitor header. */
 export function Kpi({ label, value, note, tone = "", source }: { label: string; value: ReactNode; note?: ReactNode; tone?: string; source?: SourceId[] }) {
   return (
-    <div className="min-w-0 px-4 py-3" data-source={source?.length ? dataSource(source) : undefined}>
+    <div className="min-w-0 px-4 py-3" data-source={source?.length ? dataSource(source) : undefined} data-source-at="title">
       <p className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
       <p className={`mt-1.5 text-2xl font-medium tracking-tight tabular-nums sm:text-[28px] ${tone}`}>{value}</p>
       {note ? <p className="mt-1 text-[12px] leading-snug text-dim">{note}</p> : null}
