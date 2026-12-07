@@ -29,7 +29,7 @@ export const SOURCES = {
   "cg-holding-chart": { kind: "coingecko", path: "/public_treasury/{entity_id}/{coin_id}/holding_chart", docs: CG("public-treasury-entity-chart"), note: "reported holdings over time, twice a day" },
   "cg-transactions": { kind: "coingecko", path: "/public_treasury/{entity_id}/transaction_history", docs: CG("public-treasury-transaction-history"), note: "every filing with its source, twice a day" },
   "cg-market-chart": { kind: "coingecko", path: "/coins/{id}/market_chart", docs: CG("coins-id-market-chart"), note: "daily prices since 2020, hourly for 30 days" },
-  "cg-coins-markets": { kind: "coingecko", path: "/coins/markets", docs: CG("coins-markets"), note: "SOL circulating supply, twice a day" },
+  "cg-coins-markets": { kind: "coingecko", path: "/coins/markets", docs: CG("coins-markets"), note: "SOL circulating supply, and each lab coin's 24h and 7d change and 7-day line, twice a day" },
   "cg-wallet-transfers": { kind: "coingecko", path: "/onchain/networks/{network}/wallets/{address}/transfers", docs: CG("wallet-token-transfers"), note: "30-day transfers of every attributed Solana wallet, twice a day" },
   "cg-top-holders": { kind: "coingecko", path: "/onchain/networks/{network}/tokens/{address}/top_holders", docs: CG("top-token-holders-token-address"), note: "top 20 holders of each company's own liquid staking token, twice a day" },
   "cg-news": { kind: "coingecko", path: "/news", docs: CG("news"), note: "headlines that name a holder, twice a day" },

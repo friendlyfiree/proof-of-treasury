@@ -22,6 +22,12 @@ export function flagLogo(code: string): string | null {
   return logos[flagKey([code])]?.file ?? null;
 }
 
+/** The logo of a coin, from Coingecko /coins/markets. */
+export function coinLogo(id: string): string | null {
+  logos ??= load();
+  return logos[`coin-${id}`]?.file ?? null;
+}
+
 /** The logo of a liquid staking token, from GeckoTerminal token data. */
 export function lstLogo(mint: string): string | null {
   logos ??= load();

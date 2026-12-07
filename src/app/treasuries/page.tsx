@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { MnavLab } from "@/components/mnav/mnav-lab";
 import { ChainHoldings } from "@/components/chain/chain-holdings";
 import { SolCompanies } from "@/components/treasury/sol-companies";
-import { mnavData } from "@/lib/data";
+import { coinHeads, mnavData } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Treasury companies",
@@ -15,7 +15,7 @@ export default function MnavPage() {
   if (!data) notFound();
   return (
     <div className="space-y-3">
-      <MnavLab data={data} />
+      <MnavLab data={data} heads={coinHeads()} />
       {/* below the first screen: laid out once scrolled near, so the first paint does not wait for these tables */}
       <div className="[content-visibility:auto] [contain-intrinsic-size:auto_1200px]">
         <SolCompanies />
