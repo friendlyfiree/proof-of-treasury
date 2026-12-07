@@ -26,6 +26,8 @@ export type ReceiptSection = {
   total: number;
   coverage: number | null;
   status: Status;
+  /** the disclosed figure is more than 92 days older than our read */
+  old: boolean;
   price: number | null;
   read_at: string;
   at: string | null;
@@ -45,6 +47,8 @@ export type Receipt = {
   usd: number | null;
   coverage: number | null;
   verdict: Verdict;
+  /** the newest disclosed date when every figure is more than 92 days old: shown next to the verdict */
+  old_as_of: string | null;
   number: string;
   issued: string | null;
   addresses: number;
@@ -64,12 +68,22 @@ const CHAIN: Record<string, string> = {
 const TOP = 5;
 const desc = (a: { amount: number }, b: { amount: number }) => b.amount - a.amount;
 
-/** Governments hold coins in custody and disclose nothing to compare. A holder is old when every figure it discloses is old. */
-export function verdictOf(kind: Receipt["kind"], coverage: number | null, sections: ReceiptSection[]): Verdict {
+/** Governments hold coins in custody and disclose nothing to compare; a holder whose every figure is 0 reports zero. */
+export function verdictOf(kind: Receipt["kind"], coverage: number | null, sections: ReceiptSection[] = []): Verdict {
   if (kind === "government") return "custody";
-  const compared = sections.filter((s) => s.disclosed);
-  if (compared.length && compared.every((s) => s.status === "stale")) return "stale";
+  const figures = sections.filter((s) => s.disclosed);
+  if (coverage === null && figures.length && figures.every((s) => s.disclosed!.amount === 0)) return "zero";
   return statusOf(coverage);
+}
+
+/** The stamp's words for a reported zero name the coin: "Reports 0 SOL". */
+export const zeroUnit = (r: Receipt) => r.sections.find((s) => s.disclosed?.amount === 0)?.unit ?? null;
+
+/** The newest disclosed date when every figure the holder discloses is more than 92 days old, else null. */
+export function oldAsOf(sections: ReceiptSection[]): string | null {
+  const compared = sections.filter((s) => s.disclosed);
+  if (!compared.length || !compared.every((s) => s.old)) return null;
+  return compared.map((s) => s.disclosed!.as_of ?? "").sort().at(-1) || null;
 }
 
 function solSection(id: string): ReceiptSection | null {
@@ -101,6 +115,7 @@ function solSection(id: string): ReceiptSection | null {
     total: oc.total_sol,
     coverage: r.coverage,
     status: r.status,
+    old: r.old,
     price: solPrice()?.usd ?? null,
     read_at: `Solana slot ${oc.slot.toLocaleString("en-US")}`,
     at: oc.fetched_at,
@@ -135,6 +150,7 @@ function chainSections(id: string): ReceiptSection[] {
       total: c.onchain,
       coverage: h.kind === "government" ? null : c.coverage,
       status: c.status,
+      old: c.old,
       price: c.price,
       read_at: c.coin === "bitcoin" && meta.btc_block ? `Bitcoin block ${meta.btc_block.toLocaleString("en-US")}` : `${CHAIN[c.coin] ?? c.coin}, daily read`,
       at: meta.fetched_at,
@@ -168,6 +184,7 @@ export function receipt(id: string): Receipt | null {
     usd,
     coverage,
     verdict: verdictOf(kind, coverage, sections),
+    old_as_of: kind === "government" ? null : oldAsOf(sections),
     number: `POT-${(issued ?? "").slice(0, 10).replace(/-/g, "")}-${(ticker ?? id).toUpperCase().replace(/[^A-Z0-9]/g, "")}`,
     issued,
     // EVM addresses repeat across coins: the holder counts each once

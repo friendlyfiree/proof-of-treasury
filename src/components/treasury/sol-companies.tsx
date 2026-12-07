@@ -14,6 +14,7 @@ import {
 import { type Row, latestPurchases, rows, solPrice, walletCredit } from "@/lib/data";
 import { SOL_ONCHAIN } from "@/lib/sources";
 import * as f from "@/lib/format";
+import { OLD_NOTE } from "@/lib/status";
 import { CgChecks } from "@/components/treasury/cg-checks";
 
 const th =
@@ -52,6 +53,11 @@ function AsOf({ r }: { r: Row }) {
       ) : (
         d
       )}
+      {r.old ? (
+        <span title={OLD_NOTE} className="ml-1.5 border border-accent/40 px-1 text-[12px] font-semibold tracking-wider text-accent">
+          OLD
+        </span>
+      ) : null}
     </td>
   );
 }
@@ -125,7 +131,7 @@ export function SolCompanies() {
                     <Num value={r.m_nav}>{f.ratio(r.m_nav)}</Num>
                   </td>
                   <td className={td}>
-                    <CoverageBadge status={r.status} short />
+                    <CoverageBadge status={r.status} short unit="SOL" />
                   </td>
                 </tr>
               ))}

@@ -15,12 +15,11 @@ const TONE = {
   verified: { box: "border-verified/50", text: "text-verified", fill: "verified", swatch: "bg-verified/30", label: "Matches disclosure, 98% to 102%" },
   partial: { box: "border-partial/50", text: "text-partial", fill: "partial", swatch: "bg-partial/30", label: "Partly found" },
   above: { box: "border-link/50", text: "text-link", fill: "link", swatch: "bg-link/30", label: "Above disclosure" },
-  old: { box: "border-muted-foreground/50", text: "text-foreground", fill: "old", swatch: "bg-muted-foreground/30", label: "Old disclosure, over 92 days" },
   none: { box: "border-border-strong bg-none-bg", text: "text-foreground", fill: "", swatch: "", label: "No disclosed figure yet" },
   government: { box: "border-dashed border-muted-foreground/45 bg-muted/40", text: "text-foreground", fill: "", swatch: "", label: "Government custody" },
 } satisfies Record<string, Tone>;
 
-const KEY: Record<Status, keyof typeof TONE> = { matches: "verified", above: "above", partial: "partial", not_found: "partial", stale: "old", no_figure: "none" };
+const KEY: Record<Status, keyof typeof TONE> = { matches: "verified", above: "above", partial: "partial", not_found: "partial", not_attributed: "none", zero: "none", no_figure: "none" };
 const toneKey = (t: ProofTile): keyof typeof TONE => (t.kind === "government" ? "government" : KEY[t.status]);
 const tone = (t: ProofTile): Tone => TONE[toneKey(t)];
 
@@ -46,7 +45,8 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
         {map.tiles.map((t, i) => {
           const tn = tone(t);
           const coins = t.coins.map(coinLabel).join(" ");
-          const cov = t.coverage === null ? null : f.pct(t.coverage, { decimals: 0 });
+          // a figure over 92 days old keeps its result and says how old it is: "60% of Dec 2025"
+          const cov = t.coverage === null ? null : `${f.pct(t.coverage, { decimals: 0 })}${t.old_as_of ? ` of ${f.day(t.old_as_of).replace(/^\d+ /, "")}` : ""}`;
           // the Solana map speaks SOL; its largest tiles show the amount as a headline
           const sol = solana && t.sol ? t.sol : null;
           const headline = sol !== null && t.w >= 20 && t.h >= 22;
@@ -62,7 +62,7 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
               role="listitem"
               data-holder={t.id}
               style={box(t, i)}
-              title={`${t.name}: ${f.usd(t.usd)} on-chain in ${coins}${cov ? `, ${cov} of the disclosed figure` : ""}`}
+              title={`${t.name}: ${f.usd(t.usd)} on-chain in ${coins}${cov ? `, ${f.pct(t.coverage, { decimals: 0 })} of the disclosed figure${t.old_as_of ? ` of ${f.day(t.old_as_of)}` : ""}` : ""}`}
               className="pm-tile group absolute p-[2px] outline-none"
             >
               <span className={`relative flex h-full w-full flex-col overflow-hidden border bg-background/70 px-2 py-1.5 transition-[filter] group-hover:brightness-150 group-focus-visible:ring-2 group-focus-visible:ring-ring ${tn.box}`}>
@@ -116,7 +116,7 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
         ) : null}
       </div>
       <figcaption className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] tracking-wider text-muted-foreground uppercase">
-        {(["verified", "partial", "above", "old", "none", "government"] as const).filter((k) => shown.has(k)).map((k) => (
+        {(["verified", "partial", "above", "none", "government"] as const).filter((k) => shown.has(k)).map((k) => (
           <span key={k} className="flex items-center gap-1.5">
             <span className={`size-2.5 border ${TONE[k].box} ${TONE[k].swatch}`} aria-hidden="true" />
             {TONE[k].label}

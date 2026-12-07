@@ -2,14 +2,15 @@ import { Credit } from "@/components/cg";
 import { Logo } from "@/components/logo";
 import * as f from "@/lib/format";
 import type { Receipt, ReceiptSection, Verdict } from "@/lib/receipt";
-import { STATUS } from "@/lib/status";
+import { OLD_NOTE, STATUS } from "@/lib/status";
 
 const STAMP: Record<Verdict, { text: string; cls: string }> = {
   matches: { text: "Matches disclosure", cls: "text-positive border-positive/40 bg-verified-bg" },
   partial: { text: "Partly found", cls: "text-partial border-partial/40" },
   above: { text: "Above disclosure", cls: "text-link border-link/40" },
   not_found: { text: "Not yet found", cls: "text-muted-foreground border-border-strong" },
-  stale: { text: "Old disclosure", cls: "text-muted-foreground border-border-strong" },
+  not_attributed: { text: "Not attributed yet", cls: "text-muted-foreground border-border-strong" },
+  zero: { text: "Reports 0", cls: "text-muted-foreground border-border-strong" },
   no_figure: { text: "Found on-chain", cls: "text-muted-foreground border-border-strong" },
   custody: { text: "Held on-chain", cls: "text-muted-foreground border-border-strong" },
 };
@@ -90,6 +91,8 @@ function Section({ s, top, multi }: { s: ReceiptSection; top: number; multi: boo
 export function ReceiptPaper({ r }: { r: Receipt }) {
   const multi = r.sections.length > 1;
   const stamp = STAMP[r.verdict];
+  // a reported zero names its coin: "Reports 0 SOL"
+  const zero = r.sections.find((x) => x.disclosed?.amount === 0)?.unit ?? null;
   const when = r.issued ? `${f.day(r.issued)}, ${r.issued.slice(11, 16)} UTC` : "";
   return (
     <div data-receipt className="relative">
@@ -140,10 +143,11 @@ export function ReceiptPaper({ r }: { r: Receipt }) {
           {r.usd !== null ? <Credit kind="cg" /> : null}
           <div className="relative flex justify-center py-4">
             <div className={`border px-3 py-1.5 text-center uppercase ${stamp.cls}`}>
-              <div className="text-[17px] leading-tight font-bold tracking-[0.12em]">{stamp.text}</div>
+              <div className="text-[17px] leading-tight font-bold tracking-[0.12em]">{r.verdict === "zero" && zero ? `${stamp.text} ${zero}` : stamp.text}</div>
               <div className="text-[12px] font-semibold tracking-[0.14em]">{[r.coverage !== null ? f.pct(r.coverage) : null, r.sections[0].read_at].filter(Boolean).join(" · ")}</div>
             </div>
           </div>
+          {r.old_as_of ? <p className="mb-1 text-center text-[12px] leading-snug text-accent">Against the figure of {f.day(r.old_as_of)}: {OLD_NOTE.charAt(0).toLowerCase() + OLD_NOTE.slice(1)}</p> : null}
           {r.verdict !== "custody" && r.verdict !== "no_figure" && r.verdict !== "matches" ? <p className="text-[12px] leading-snug text-muted-foreground">{STATUS[r.verdict].note}</p> : null}
           <p className="mt-2 text-center text-[12px] leading-snug text-muted-foreground">
             Every line is a public address. Open any of them and add it up yourself.

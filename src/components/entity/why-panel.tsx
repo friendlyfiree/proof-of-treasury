@@ -25,6 +25,8 @@ export function WhyPanel({
   test,
   verify,
   note,
+  unit,
+  oldAsOf,
   i = 0,
 }: {
   id: string;
@@ -36,6 +38,10 @@ export function WhyPanel({
   verify: boolean;
   /** replaces the coverage sentence, for holders whose figure is not meant to match these addresses */
   note?: string;
+  /** the coin, for a reported zero */
+  unit?: string;
+  /** the date of a disclosed figure more than a quarter old */
+  oldAsOf?: string | null;
   i?: number;
 }) {
   return (
@@ -77,10 +83,12 @@ export function WhyPanel({
         <p className="text-[12px] uppercase tracking-[0.14em] text-muted-foreground">Re-tested every day</p>
         <ul className="mt-1.5 space-y-1.5 font-sans text-[13px]">
           <li className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            {note ? null : <CoverageBadge status={status} short />}
+            {note ? null : <CoverageBadge status={status} short unit={unit} oldAsOf={oldAsOf} />}
             <span className="text-muted-foreground">
               {note ??
-                (coverage === null
+                (status === "zero"
+                  ? `The latest disclosed figure${asOf ? `, for ${f.day(asOf)},` : ""} is 0${unit ? ` ${unit}` : ""}.`
+                  : coverage === null
                   ? "No disclosed figure to compare with."
                   : asOf
                     ? `${f.pct(coverage)} of the figure disclosed for ${f.day(asOf)} is at these addresses today.`

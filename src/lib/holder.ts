@@ -17,8 +17,10 @@ export type ChainHolder = {
   usd: number;
   /** value-weighted share of the disclosed figures found on-chain; null for governments and when no coin has a figure */
   coverage: number | null;
-  /** old when every disclosed figure it has is old, else from the value-weighted coverage */
+  /** from the value-weighted coverage */
   status: Status;
+  /** when every disclosed figure it has is more than 92 days old, the newest of their dates; otherwise null */
+  old_as_of: string | null;
   wallets: Map<string, RegistryWallet>;
   transfers: Transfer[];
   /** when the transfers were read, for "3h ago" on a static page */
@@ -54,7 +56,8 @@ export function chainHolder(id: string): ChainHolder | null {
     coins: priced,
     usd: priced.reduce((s, r) => s + (r.usd ?? 0), 0),
     coverage,
-    status: disclosed.length && disclosed.every((r) => r.status === "stale") ? "stale" : statusOf(coverage),
+    status: statusOf(coverage),
+    old_as_of: disclosed.length > 0 && disclosed.every((r) => r.old) ? disclosed.map((r) => r.disclosed!.as_of).sort().at(-1)! : null,
     wallets,
     transfers_at: tf ? Date.parse(tf.fetched_at) : 0,
     transfers: events.filter((e) => e.id === id && e.chain !== "solana").sort((a, b) => b.time - a.time),

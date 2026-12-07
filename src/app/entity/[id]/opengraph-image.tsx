@@ -13,6 +13,11 @@ const FG = "#d9dde3";
 const MUTED = "#7f8794";
 const BORDER = "#1e232a";
 const TONE = { verified: "#3ddc97", link: "#6cb6ff", partial: "#ffb224", none: "#8b93a0" };
+const ACCENT = "#ffb224";
+
+/** The date of a disclosed figure more than a quarter old, as its own tag next to the result. */
+const OldTag = ({ asOf }: { asOf: string | null }) =>
+  asOf ? <div style={{ display: "flex", marginLeft: 20, padding: "2px 12px", border: `2px solid ${ACCENT}`, color: ACCENT, fontSize: 24, letterSpacing: 2 }}>{`FIGURE ${f.day(asOf).toUpperCase()}`}</div> : null;
 
 export const alt = "Disclosed SOL compared with SOL seen on Solana";
 export const size = { width: 1200, height: 630 };
@@ -28,9 +33,10 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const r = row(id);
   const h = r ? null : chainHolder(id);
   if (h) return holderImage(h);
-  const st = STATUS[r?.status ?? "no_figure"];
-  const level = st.tone;
-  const status = r?.status === "no_figure" ? (r.onchain_sol ? "No disclosed figure yet" : "Not yet found on-chain") : st.label;
+  const s = r?.status ?? "no_figure";
+  const level = STATUS[s].tone;
+  const status = s === "zero" ? `${STATUS.zero.label} SOL` : STATUS[s].label;
+  const oldAsOf = r?.old && r.disclosed ? r.disclosed.as_of : null;
 
   const stat = (label: string, value: string) => (
     <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "28px 32px", border: `2px solid ${BORDER}`, borderRadius: 16 }}>
@@ -50,6 +56,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
         <div style={{ display: "flex", alignItems: "center", marginTop: 20, fontSize: 32, color: TONE[level] }}>
           <div style={{ width: 18, height: 18, borderRadius: 9, background: TONE[level], marginRight: 14 }} />
           {status}
+          <OldTag asOf={oldAsOf} />
         </div>
         <div style={{ display: "flex", gap: 24, marginTop: "auto" }}>
           {stat("Disclosed SOL", f.sol(r?.disclosed?.sol))}
@@ -70,7 +77,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
 /** Share card of a holder on Bitcoin and EVM chains. */
 function holderImage(h: ChainHolder) {
   const level = h.kind === "government" ? "none" : STATUS[h.status].tone;
-  const status = h.kind === "government" ? "Seized coins in custody" : h.status === "no_figure" ? "No disclosed figure yet" : STATUS[h.status].label;
+  const status = h.kind === "government" ? "Seized coins in custody" : STATUS[h.status].label;
   const top = h.coins[0];
   const stat = (label: string, value: string) => (
     <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "28px 32px", border: `2px solid ${BORDER}`, borderRadius: 16 }}>
@@ -89,6 +96,7 @@ function holderImage(h: ChainHolder) {
         <div style={{ display: "flex", alignItems: "center", marginTop: 20, fontSize: 32, color: TONE[level] }}>
           <div style={{ width: 18, height: 18, borderRadius: 9, background: TONE[level], marginRight: 14 }} />
           {status}
+          <OldTag asOf={h.kind === "government" ? null : h.old_as_of} />
         </div>
         <div style={{ display: "flex", gap: 24, marginTop: "auto" }}>
           {stat("On-chain value", f.usd(h.usd))}
