@@ -1,6 +1,6 @@
 {
   "note": "Company logos come from the website listed on each company's Coingecko profile, or from its Coingecko real-world asset entry where it has one (Powered by Coingecko API); liquid staking token logos from GeckoTerminal token data; fund logos from the issuer's site; flags from flagcdn.com; validator logos from the icon or website each validator publishes in its on-chain validator info.",
-  "fetched_at": "2026-12-07T07:43:17.006Z",
+  "fetched_at": "2026-12-07T08:02:06.089Z",
   "logos": {
     "333d": {
       "file": "/logos/333d.png",
@@ -266,6 +266,21 @@
       "file": "/logos/cleanspark.png",
       "source": "coingecko_website",
       "from": "https://www.cleanspark.com/"
+    },
+    "coin-bitcoin": {
+      "file": "/logos/coin-bitcoin.png",
+      "source": "coingecko_coin",
+      "from": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400"
+    },
+    "coin-ethereum": {
+      "file": "/logos/coin-ethereum.png",
+      "source": "coingecko_coin",
+      "from": "https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?1696501628"
+    },
+    "coin-solana": {
+      "file": "/logos/coin-solana.png",
+      "source": "coingecko_coin",
+      "from": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756"
     },
     "coinbase-global": {
       "file": "/logos/coinbase-global.png",
