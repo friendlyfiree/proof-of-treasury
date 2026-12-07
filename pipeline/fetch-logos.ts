@@ -13,7 +13,7 @@ const OUT = "data/logos.json";
 const FORCE = process.argv.includes("--force");
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 
-type Logo = { file: string; source: "coingecko_website" | "coingecko_rwa" | "geckoterminal" | "issuer_site" | "flag" | "validator_info"; from: string };
+type Logo = { file: string; source: "coingecko_website" | "coingecko_rwa" | "coingecko_coin" | "geckoterminal" | "issuer_site" | "flag" | "validator_info"; from: string };
 type Out = { note: string; fetched_at: string; logos: Record<string, Logo> };
 
 async function get(url: string, accept = "*/*"): Promise<Response | null> {
@@ -181,6 +181,22 @@ async function main() {
     else failed.push(key);
   }
 
+  // Coins of the mNAV lab: the image /coins/markets gives (fetch-supply), re-fetched when it changes
+  const coinImages = readJson<{ coins: Record<string, { image?: string | null }> }>("data/coingecko/supply.json")?.coins ?? {};
+  for (const [id, c] of Object.entries(coinImages)) {
+    const key = `coin-${id}`;
+    const url = https(c.image);
+    if (!url) continue;
+    if (!FORCE && prev[key]?.from === url && existsSync(`${DIR}/${key}.png`)) {
+      logos[key] = prev[key];
+      continue;
+    }
+    const img = await bytes(url);
+    if (img && (await width(img)) >= 16) await save(key, img).then(() => (logos[key] = { file: `/logos/${key}.png`, source: "coingecko_coin", from: url }), () => failed.push(key));
+    else if (prev[key]) logos[key] = prev[key];
+    else failed.push(key);
+  }
+
   // Liquid staking tokens: the image_url of the GeckoTerminal token data the LST pricing already reads (tokens/multi).
   const mints = Object.keys(LST_MINTS).filter((m) => want(`lst-${m}`) || keep(`lst-${m}`));
   if (mints.length) {
@@ -203,7 +219,7 @@ async function main() {
   }
 
   writeJson(OUT, {
-    note: "Company logos come from the website listed on each company's Coingecko profile, or from its Coingecko real-world asset entry where it has one (Powered by Coingecko API); liquid staking token logos from GeckoTerminal token data; fund logos from the issuer's site; flags from flagcdn.com; validator logos from the icon or website each validator publishes in its on-chain validator info.",
+    note: "Company logos come from the website listed on each company's Coingecko profile, or from its Coingecko real-world asset entry where it has one (Powered by Coingecko API); coin logos from Coingecko /coins/markets; liquid staking token logos from GeckoTerminal token data; fund logos from the issuer's site; flags from flagcdn.com; validator logos from the icon or website each validator publishes in its on-chain validator info.",
     fetched_at: new Date().toISOString(),
     logos: Object.fromEntries(Object.entries(logos).sort(([a], [b]) => a.localeCompare(b))),
   } satisfies Out);

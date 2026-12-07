@@ -1,7 +1,7 @@
 import "server-only";
 import { shortAddress } from "./format";
 import { type Status, atLeast, statusOf } from "./status";
-import { logoOf, rowLogo, validatorLogo } from "./logos";
+import { coinLogo, logoOf, rowLogo, validatorLogo } from "./logos";
 import type { Transfer, TransferEntity } from "./transfers";
 import type { CreditKind } from "@/components/cg";
 import { type Aliases, type NewsItem, aboutSolanaFunds, namesHolder, pick } from "./news";
@@ -715,6 +715,18 @@ export type MnavData = { fetched_at: string; prices: Record<string, { usd: numbe
 
 /** Seven significant digits: the lab shows rounded figures, and the long floats only make the page heavier. */
 const sig = <T extends number | null>(n: T): T => (n === null ? n : (Number(n.toPrecision(7)) as T));
+
+/** Each lab coin's price, 24h and 7d change and 7-day sparkline, from the /coins/markets call of fetch-supply. */
+export type CoinHead = { symbol: string; logo: string | null; price: number | null; change_24h: number | null; change_7d: number | null; spark: number[]; at: string };
+export function coinHeads(): Record<string, CoinHead> {
+  const s = read<{ fetched_at: string; coins: Record<string, { symbol?: string; price?: number | null; change_24h?: number | null; change_7d?: number | null; sparkline_7d?: number[] }> }>("coingecko/supply.json");
+  if (!s) return {};
+  return Object.fromEntries(
+    Object.entries(s.coins)
+      .filter(([, c]) => c.symbol && c.sparkline_7d?.length)
+      .map(([id, c]) => [id, { symbol: c.symbol!, logo: coinLogo(id), price: c.price ?? null, change_24h: c.change_24h ?? null, change_7d: c.change_7d ?? null, spark: c.sparkline_7d!, at: s.fetched_at }]),
+  );
+}
 
 export function mnavData(): MnavData | null {
   const d = read<Omit<MnavData, "companies"> & { companies: Omit<MnavCompany, "page" | "logo">[] }>("coingecko/mnav.json");

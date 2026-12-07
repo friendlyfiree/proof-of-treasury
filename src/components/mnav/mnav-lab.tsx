@@ -4,7 +4,7 @@ import Link from "next/link";
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Logo } from "@/components/logo";
 import { Panel } from "@/components/terminal/panel";
-import type { MnavCompany, MnavData } from "@/lib/data";
+import type { CoinHead, MnavCompany, MnavData } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COINS, OTHERS, type Prices, type Result, type Scenario, coinLabel, riskLevel, simulate, stressCurve } from "@/lib/mnav";
 import { RISK_NOTE, Risk } from "@/components/ui";
@@ -110,7 +110,41 @@ function Curve({ c, base, live, s }: { c: MnavCompany; base: Prices; live: Price
 
 const FIRST_ROWS = 25; // the table scrolls; the rest render on "Show all" or with a search
 
-export function MnavLab({ data }: { data: MnavData }) {
+/** The 7-day price line of the chosen coin, from Coingecko /coins/markets. */
+function Spark({ p, up }: { p: number[]; up: boolean }) {
+  const lo = Math.min(...p);
+  const hi = Math.max(...p);
+  const pts = p.map((v, i) => `${((i / (p.length - 1)) * 120).toFixed(1)},${(22 - ((v - lo) / (hi - lo || 1)) * 20).toFixed(1)}`).join(" ");
+  return (
+    <svg viewBox="0 0 120 24" width="120" height="24" aria-hidden="true" className="shrink-0">
+      <polyline points={pts} fill="none" strokeWidth="1.25" className={up ? "stroke-positive" : "stroke-negative"} />
+    </svg>
+  );
+}
+
+/** Logo, live price, 24h and 7d change and the 7-day line of the coin the lab shows. */
+function CoinHeader({ h, price, change }: { h: CoinHead; price: number | null; change: number | null }) {
+  const c24 = change ?? h.change_24h;
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-3 py-1.5 text-[12px]" data-source="cg-coins-markets cg-simple-price">
+      <span className="flex items-center gap-1.5 font-semibold tracking-wider">
+        <Logo src={h.logo} name={h.symbol} size={14} />
+        {h.symbol}
+      </span>
+      <span className="tabular-nums">{f.usd(price ?? h.price, "detailed")}</span>
+      <span className="text-muted-foreground">
+        24h <span className={`tabular-nums ${tone(c24)}`}>{f.pct(c24 === null ? null : c24 / 100, { signed: true })}</span>
+      </span>
+      <span className="text-muted-foreground">
+        7d <span className={`tabular-nums ${tone(h.change_7d)}`}>{f.pct(h.change_7d === null ? null : h.change_7d / 100, { signed: true })}</span>
+      </span>
+      <Spark p={h.spark} up={(h.spark.at(-1) ?? 0) >= (h.spark[0] ?? 0)} />
+      <span className="text-dim">7 days</span>
+    </div>
+  );
+}
+
+export function MnavLab({ data, heads = {} }: { data: MnavData; heads?: Record<string, CoinHead> }) {
   const base: Prices = useMemo(() => Object.fromEntries(Object.entries(data.prices).map(([k, v]) => [k, v.usd])), [data.prices]);
   const [live, setLive] = useState<Prices>(base);
   const [change, setChange] = useState<Record<string, number | null>>(() => Object.fromEntries(Object.entries(data.prices).map(([k, v]) => [k, v.change_24h])));
@@ -396,6 +430,7 @@ export function MnavLab({ data }: { data: MnavData }) {
             className="ml-auto h-6 w-40 border border-border-strong bg-[#050607] px-2 text-[12px] uppercase placeholder:text-dim focus:border-accent focus:outline-none"
           />
         </div>
+        {coin !== "all" && heads[coin] ? <CoinHeader h={heads[coin]} price={live[coin] ?? null} change={change[coin] ?? null} /> : null}
         {/* on wide screens the table fills the height the stress test panel gives the row, and scrolls */}
         <div className="xl:relative xl:min-h-[420px] xl:flex-1">
         <div className="max-h-[620px] overflow-auto xl:absolute xl:inset-0 xl:max-h-none">
