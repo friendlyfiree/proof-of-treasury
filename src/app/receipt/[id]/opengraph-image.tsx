@@ -53,7 +53,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           <div style={{ display: "flex", fontSize: 46, fontWeight: 700, marginTop: 44, lineHeight: 1.1 }}>{r.name}</div>
           <div style={{ display: "flex", fontSize: 120, fontWeight: 700, color: tone.screen, marginTop: 26, letterSpacing: -3 }}>{big}</div>
           <div style={{ display: "flex", fontSize: 26, color: MUTED, marginTop: 4 }}>
-            {r.coverage !== null ? "of what it reports, found on-chain" : `held at ${r.addresses.toLocaleString("en-US")} addresses we traced`}
+            {r.coverage !== null ? "of what it reports, found on-chain" : `held at ${f.count(r.addresses, "address", "addresses")} we traced`}
           </div>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 18, color: MUTED, marginTop: "auto" }}>
             <div style={{ display: "flex" }}>Every address on the receipt links to a public explorer.</div>

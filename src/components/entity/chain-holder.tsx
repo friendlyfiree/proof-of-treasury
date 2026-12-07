@@ -109,7 +109,14 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
     ...(has((c) => c === "bitcoin") ? (["esplora"] as const) : []),
   ];
   const discSrc: SourceId[] = [h.kind === "etf" ? "issuer" : h.kind === "government" ? "cg-treasury-entity" : "cg-treasury-coin"];
-  const flowSrc: SourceId[] = [...(has((c) => c !== "bitcoin") ? (["evm-transfers"] as const) : []), ...(has((c) => c === "bitcoin") ? (["esplora"] as const) : []), "cg-market-chart"];
+  // Arbitrum transfers come from Coingecko's on-chain API, the other EVM chains from Blockscout and Routescan
+  const cgFlows = has((c) => c === "rain");
+  const flowSrc: SourceId[] = [
+    ...(cgFlows ? (["cg-wallet-transfers"] as const) : []),
+    ...(has((c) => c !== "bitcoin" && c !== "rain") ? (["evm-transfers"] as const) : []),
+    ...(has((c) => c === "bitcoin") ? (["esplora"] as const) : []),
+    "cg-market-chart",
+  ];
   const kpis = [
     { l: "On-chain value", s: [...chainSrc, "cg-simple-price"] as SourceId[], v: f.usd(h.usd), note: `${h.coins.map((r) => coinLabel(r.coin)).join(", ")}. Prices: Coingecko` },
     {
@@ -119,7 +126,16 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
       note: h.kind === "government" ? (cg ? `of Coingecko's ${coinLabel(cg.coin)} figure` : "no Coingecko figure") : "on-chain / disclosed, by value",
     },
     { l: "Addresses", s: ["registry"] as SourceId[], v: h.addresses.toLocaleString("en-US"), note: "attributed by our analyst" },
-    { l: "Net flow, 30d", s: flowSrc, v: <span className={net > 0 ? "text-positive" : net < 0 ? "text-negative" : ""}>{month.length ? `${net > 0 ? "+" : net < 0 ? "-" : ""}${f.usd(Math.abs(net))}` : "--"}</span>, note: `${month.length} transfers of $1,000+` },
+    { l: "Net flow, 30d", s: flowSrc, v: <span className={net > 0 ? "text-positive" : net < 0 ? "text-negative" : ""}>{month.length ? `${net > 0 ? "+" : net < 0 ? "-" : ""}${f.usd(Math.abs(net))}` : "--"}</span>, note: (
+        <>
+          {month.length ? `${f.count(month.length, "transfer")} of $1,000+` : "none of $1,000+ in 30 days"}
+          {h.transfers[0] ? (
+            <>
+              , last <Ago t={h.transfers[0].time} />
+            </>
+          ) : null}
+        </>
+      ) },
   ];
   const addresses = h.coins.flatMap((r) => r.addresses.map((a) => ({ ...a, coin: r.coin }))).sort((a, b) => (usdOf(b.coin, b.amount) ?? 0) - (usdOf(a.coin, a.amount) ?? 0));
 
@@ -169,8 +185,10 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
         ) : null}
         {h.kind === "government" ? (
           <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-muted-foreground">
-            Mostly seized coins held in custody. Coingecko&apos;s figure covers all known holdings of this government; these addresses are the part we attributed.
+            Mostly seized coins held in custody. Coingecko&apos;s figure covers all known holdings of this government. {h.scope_note ?? "These addresses are the part we attributed."}
           </p>
+        ) : h.scope_note ? (
+          <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-muted-foreground">{h.scope_note}</p>
         ) : null}
       </header>
 
@@ -195,7 +213,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div className="xl:col-span-7">
-          <Panel code="FLOW" title="Latest transfers" meta={<Link href="/#live" className="hover:text-foreground">Live feed &rarr;</Link>} credit="cg" source={flowSrc} i={1}>
+          <Panel code="FLOW" title="Latest transfers" meta={<Link href="/#live" className="hover:text-foreground">Live feed &rarr;</Link>} credit={cgFlows ? ["cg", "gt"] : "cg"} source={flowSrc} i={1}>
             {h.recurring ? (
               <p className="border-b border-border px-3 py-2 font-sans text-[12px] leading-relaxed text-muted-foreground">
                 <span className="mr-1.5 font-mono text-[12px] tracking-wider text-accent uppercase">{h.recurring.label}</span>
@@ -241,13 +259,13 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
               </table>
               </div>
             ) : (
-              <p className="px-3 py-3 font-sans text-[12px] text-muted-foreground">No transfers of $1,000 or more in the last 30 days.</p>
+              <p className="px-3 py-3 font-sans text-[12px] text-muted-foreground">No transfers of $1,000 or more in the last {h.transfers_days} days.</p>
             )}
           </Panel>
         </div>
         <div className="space-y-3 xl:col-span-5">
           <TokenizedShares t={tokenized(h.id)} i={2} />
-          <Panel code="ADDR" title="Attributed addresses" meta={`${h.addresses} addresses`} source={["registry", ...chainSrc]} i={2}>
+          <Panel code="ADDR" title="Attributed addresses" meta={f.count(h.addresses, "address", "addresses")} source={["registry", ...chainSrc]} i={2}>
             <ul className="divide-y divide-border">
               {addresses.slice(0, 40).map((a) => {
                 const w = h.wallets.get(a.address.toLowerCase());

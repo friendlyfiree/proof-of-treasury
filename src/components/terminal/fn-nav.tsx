@@ -28,7 +28,7 @@ export function FnNav({ sections }: { sections: Record<string, string> }) {
               e.preventDefault();
               press(it.k, () => router.push(it.href));
             }}
-            className={`flex shrink-0 items-center gap-2 border-r border-border px-3 tracking-wider transition-colors ${
+            className={`flex shrink-0 items-center gap-1.5 border-r border-border px-2 tracking-wider transition-colors sm:gap-2 sm:px-3 ${
               active || pressed ? "bg-accent-soft text-accent" : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >

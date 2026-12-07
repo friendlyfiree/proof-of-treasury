@@ -3,7 +3,10 @@ import { purchaseChecks } from "@/lib/data";
 import * as f from "@/lib/format";
 import { STALE_DAYS, STATUS } from "@/lib/status";
 
-export const metadata: Metadata = { title: "Methodology" };
+export const metadata: Metadata = {
+  title: "Methodology",
+  description: "How Proof of Treasury reads holdings: the sources, the statuses and their thresholds, the refresh times and how addresses are attributed.",
+};
 
 const H2 = "mt-8 text-xl font-semibold tracking-tight";
 const P = "mt-2 text-pretty";
@@ -105,7 +108,7 @@ export default function Methodology() {
       <h2 className={H2}>Latest transfers</h2>
       <p className={P}>
         Each transaction is netted per holder: what reached its attributed addresses minus what left them, so moves between its own addresses cancel
-        out. Transfers under $1,000 are left out. All attributed addresses are re-read daily; the most recently active ones are checked again every
+        out. Transfers under $1,000 are left out. All attributed addresses are re-read twice a day; the most recently active ones are checked again every
         few seconds, so new transfers show up as they land. An OUT is coins leaving the attributed addresses to an address not attributed to the
         same holder.
       </p>
@@ -114,6 +117,11 @@ export default function Methodology() {
         liquid staking tokens of every attributed Solana wallet, read twice a day, each with its transaction hash. Moves Coingecko does not show,
         such as stake account moves, and moves newer than its last run come from Solana RPC and are marked so. Native SOL under 0.01 and tokens the
         site cannot price are left out. A move between two wallets of the same holder shows once, as MOVE; a liquid staking token burned at its pool for SOL shows as REDEEM. Where both sources have a transaction, a difference in its SOL is noted in the pipeline status, not on the page.
+      </p>
+      <p className={P}>
+        Holders on Bitcoin and EVM chains list their transfers of up to the last 180 days: BTC through the public Esplora API, Ethereum through
+        Blockscout, RAIN on Arbitrum through Coingecko&apos;s wallet transfers endpoint and AVAX through Routescan. The live feed on the home page
+        keeps the last 30 days.
       </p>
 
       <h2 className={H2} id="entry-prices">
@@ -167,11 +175,11 @@ export default function Methodology() {
         a page with the labels on.
       </p>
       <p className={P}>
-        The pipeline, the wallet registry and every daily snapshot are public in the{" "}
+        The pipeline and the wallet registry are public in the{" "}
         <a href="https://github.com/friendlyfiree/proof-of-treasury" className="text-link underline-offset-2 hover:underline">
           GitHub repository
         </a>
-        , so the git history doubles as the time series. Each holder&apos;s check is also published as JSON:{" "}
+        , and each refresh keeps its data there as a download for 30 days. Each holder&apos;s check is also published as JSON:{" "}
         <a href="/api/verify" className="text-link underline-offset-2 hover:underline">
           /api/verify
         </a>{" "}

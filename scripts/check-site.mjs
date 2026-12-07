@@ -3,7 +3,7 @@
 // Run after `npm run build`. Starts the built site on a spare port (or checks BASE=http://... if given),
 // visits every internal page at 1440 and 390 px wide and fails on:
 //   HTTP errors and broken internal links (including #anchors), console and page errors,
-//   NaN / undefined / null / Infinity or an unexpected character in the text, horizontal overflow,
+//   NaN / undefined / null / Infinity, a plural after 1 or an unexpected character in the text, horizontal overflow,
 //   visible text under 12 px, images without alt, links and buttons without a name,
 //   focus that cannot be seen, a figure that reads differently on two pages (data-num), and the keyboard shortcuts. JSON routes the pages link to
 //   must answer with JSON.
@@ -79,9 +79,11 @@ for (const vp of WIDTHS) {
     for (const e of errors) fail(where, `console: ${e}`);
 
     const r = await page.evaluate(({ min, stray }) => {
-      const out = { bad: [], stray: [], overflow: 0, small: [], noAlt: 0, unnamed: [], links: [], ids: [], nums: [] };
+      const out = { bad: [], plural: [], stray: [], overflow: 0, small: [], noAlt: 0, unnamed: [], links: [], ids: [], nums: [] };
       const text = document.body.innerText;
       out.bad = [...new Set(text.match(/\b(NaN|undefined|Infinity|null)\b/g) ?? [])];
+      // a count of one with a plural noun, such as "1 transfers" (innerText is upper case where CSS makes it so)
+      out.plural = [...new Set(text.match(/(?<![\d.,$+-])\b1 (wallets|addresses|transfers|holders|companies|funds|ETFs|accounts|validators|trades|transactions|filings|coins|epochs|days|hours|blocks|slots|purchases|figures|endpoints|methods)\b/gi) ?? [])];
       out.stray = stray.filter((c) => text.includes(c)).map((c) => `U+${c.codePointAt(0).toString(16).toUpperCase()}`);
       out.overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
       const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -112,6 +114,7 @@ for (const vp of WIDTHS) {
     }, { min: MIN_FONT, stray: STRAY });
 
     if (r.bad.length) fail(where, `text shows ${r.bad.join(", ")}`);
+    if (r.plural.length) fail(where, `plural after 1: ${r.plural.join(", ")}`);
     if (r.stray.length) fail(where, `unexpected character ${r.stray.join(", ")}`);
     if (r.overflow > 0) fail(where, `overflows by ${r.overflow}px`);
     if (r.small.length) fail(where, `text under ${MIN_FONT}px: ${r.small.slice(0, 3).join("; ")}${r.small.length > 3 ? ` (+${r.small.length - 3})` : ""}`);
@@ -265,7 +268,7 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   if (problems.length) md.push(["```", ...problems, "```"].join("\n"));
   appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${md.join("\n\n")}\n`);
 }
-console.log(`checked ${seen.size} pages at ${WIDTHS.map((w) => w.tag).join(" and ")} px, ${nums.size} shared figures, ${anchors.length} anchor links`);
+console.log(`checked ${seen.size} pages at ${WIDTHS.map((w) => w.tag).join(" and ")} px, ${nums.size} shared ${nums.size === 1 ? "figure" : "figures"}, ${anchors.length} anchor links`);
 if (problems.length) {
   console.log(`\n${problems.length} problems:\n${problems.join("\n")}`);
   process.exit(1);

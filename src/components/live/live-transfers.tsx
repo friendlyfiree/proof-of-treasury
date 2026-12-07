@@ -37,6 +37,8 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
   const [prices, setPrices] = useState(props.prices);
   const [polled, setPolled] = useState(props.hot);
   const [failed, setFailed] = useState(false);
+  // when the addresses were last re-read: a quiet chain still shows it is being watched
+  const [checkedAt, setCheckedAt] = useState<number | null>(null);
   const [fresh, setFresh] = useState<Set<string>>(new Set());
   const [filter, setFilter] = useState<Filter>("all");
   const [shown, setShown] = useState(PAGE);
@@ -80,6 +82,7 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
         if (Object.values(body.prices).some((v) => v !== null)) window.dispatchEvent(new CustomEvent(PRICE_EVENT, { detail: body.prices }));
         setPolled(Object.values(body.polled).reduce((a, b) => a + b, 0));
         setFailed(false);
+        setCheckedAt(Date.now());
       } catch {
         if (!stop) setFailed(true);
       }
@@ -160,7 +163,10 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
           ) : failed ? (
             <span className="text-negative">live check failed, retrying</span>
           ) : (
-            <span className="tracking-wider tabular-nums">{last ? (now ? `LAST MOVE ${agoLong(now - last.time)} AGO` : "LAST MOVE") : "NO MOVES"}</span>
+            <span className="tracking-wider tabular-nums">
+              {last ? (now ? `LAST MOVE ${agoLong(now - last.time)} AGO` : "LAST MOVE") : "NO MOVES"}
+              {checkedAt && now ? <span className="text-dim" title={`${polled} addresses re-read every ${LIVE_POLL_SECONDS} s`}>, CHECKED {Math.max(0, Math.round((now - checkedAt) / 1000))} S AGO</span> : null}
+            </span>
           )}
         </p>
           {list.length > 1 ? (
@@ -217,8 +223,8 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
                   {f.usd(d.usd)}
                 </span>
               </div>
-              <div className="mt-0.5 flex items-center gap-2 text-muted-foreground sm:pl-16">
-                <span className="min-w-0 truncate" title={e.cp ?? undefined}>
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-muted-foreground sm:pl-16">
+                <span className="min-w-0 break-words" title={e.cp ?? undefined}>
                   {d.counterparty || (e.type === "OUT" && h?.outNote ? <span>&rarr; {h.outNote}</span> : e.chain === "solana" ? null : <span className="text-dim">on {e.chain.charAt(0).toUpperCase() + e.chain.slice(1)}</span>)}
                   {d.via ? <span className="ml-1.5 text-dim">{d.via}</span> : null}
                 </span>

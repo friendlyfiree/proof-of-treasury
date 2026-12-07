@@ -30,7 +30,7 @@ export const SOURCES = {
   "cg-transactions": { kind: "coingecko", path: "/public_treasury/{entity_id}/transaction_history", docs: CG("public-treasury-transaction-history"), note: "every filing with its source, twice a day" },
   "cg-market-chart": { kind: "coingecko", path: "/coins/{id}/market_chart", docs: CG("coins-id-market-chart"), note: "daily prices since 2020, hourly for 30 days" },
   "cg-coins-markets": { kind: "coingecko", path: "/coins/markets", docs: CG("coins-markets"), note: "SOL circulating supply, and each lab coin's 24h and 7d change and 7-day line, twice a day" },
-  "cg-wallet-transfers": { kind: "coingecko", path: "/onchain/networks/{network}/wallets/{address}/transfers", docs: CG("wallet-token-transfers"), note: "30-day transfers of every attributed Solana wallet, twice a day" },
+  "cg-wallet-transfers": { kind: "coingecko", path: "/onchain/networks/{network}/wallets/{address}/transfers", docs: CG("wallet-token-transfers"), note: "transfers of every attributed Solana wallet (30 days) and Arbitrum wallet (180 days), twice a day" },
   "cg-top-holders": { kind: "coingecko", path: "/onchain/networks/{network}/tokens/{address}/top_holders", docs: CG("top-token-holders-token-address"), note: "top 20 holders of each company's own liquid staking token, twice a day" },
   "cg-news": { kind: "coingecko", path: "/news", docs: CG("news"), note: "headlines that name a holder, twice a day" },
   "cg-rwa": { kind: "coingecko", path: "/rwas/{id}", docs: CG("rwas-id"), note: "logo, tokens on chains and the on-chain price of tokenized shares, twice a day" },
@@ -54,7 +54,7 @@ export const SOURCES = {
   "ws-slot": { kind: "solana-ws", path: "slotSubscribe", docs: "https://solana.com/docs/rpc/websocket/slotsubscribe", note: "live slot, getSlot over HTTP as fallback" },
 
   "evm-balance": { kind: "evm-rpc", path: "eth_getBalance, eth_call balanceOf", docs: EVM, note: "the check on Coingecko's EVM wallet balances, twice a day" },
-  "evm-transfers": { kind: "evm-rpc", path: "Blockscout and Routescan transfer lists", docs: "https://docs.blockscout.com/devs/apis/rpc", note: "EVM transfers, twice a day" },
+  "evm-transfers": { kind: "evm-rpc", path: "Blockscout and Routescan transfer lists (Ethereum, Avalanche)", docs: "https://docs.blockscout.com/devs/apis/rpc", note: "EVM transfers, twice a day" },
   hyperliquid: { kind: "hyperliquid", path: "POST /info", docs: "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint", note: "HYPE staked on HyperCore, twice a day" },
   esplora: { kind: "esplora", path: "/address/{address}", docs: "https://github.com/Blockstream/esplora/blob/master/API.md", note: "confirmed BTC balances and transfers, twice a day" },
   issuer: { kind: "issuer", path: "fund holdings and shares", docs: "/methodology#sources", note: "each issuer's own page or file, daily" },

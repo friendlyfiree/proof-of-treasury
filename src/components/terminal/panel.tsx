@@ -35,11 +35,12 @@ export function Panel({
     <section id={id ?? code.toLowerCase()} data-code={code} data-source={source?.length ? dataSource(source) : undefined} aria-label={title} className={`rise flex min-w-0 flex-col border border-border bg-card scroll-mt-32 ${className}`} style={{ ["--i" as string]: i }}>
       {/* a meta that does not fit next to the title moves under it, right-aligned, instead of cutting both */}
       <header className="flex min-h-8 shrink-0 flex-wrap items-center justify-between gap-x-3 border-b border-border bg-panel-head pr-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-8 items-center bg-accent px-2 text-[12px] font-semibold tracking-wider text-accent-foreground">{code}</span>
-          <h2 className="truncate text-[12px] font-medium uppercase tracking-[0.14em] text-foreground">{title}</h2>
+        <div className="flex min-w-0 items-stretch gap-2.5">
+          <span className="flex min-h-8 shrink-0 items-center bg-accent px-2 text-[12px] font-semibold tracking-wider text-accent-foreground">{code}</span>
+          {/* on phones a long title wraps instead of being cut */}
+          <h2 className="min-w-0 self-center py-1.5 text-[12px] leading-snug font-medium uppercase tracking-[0.14em] text-foreground sm:truncate sm:py-0">{title}</h2>
         </div>
-        {meta ? <div className="ml-auto max-w-full truncate py-1 pl-3 text-[12px] uppercase tracking-wider text-muted-foreground sm:py-0">{meta}</div> : null}
+        {meta ? <div className="ml-auto max-w-full py-1 pl-3 text-[12px] leading-snug uppercase tracking-wider text-muted-foreground sm:truncate sm:py-0">{meta}</div> : null}
       </header>
       <div className={`min-w-0 flex-1 ${bodyClassName}`}>{children}</div>
       {credit ? (

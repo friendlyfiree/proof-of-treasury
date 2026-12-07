@@ -134,6 +134,25 @@
         }
       ],
       "added": "2026-12-03"
+    },
+    {
+      "address": "CVni7ReBCi7WZMyK9BxnKoHCdLypqnVuchAu4a1nMLbq",
+      "role": "unclassified",
+      "custodian": null,
+      "label_status": "algorithm_found",
+      "confidence": 0.85,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Found as the twin of the fund's stake account C3kAwWSAcXJLaHLXPm7S8P9VSVUt5LETrsWacJSSjbfu and accepted by the project analyst: created the same day, 24 Jul 2026, with a durable nonce and createAccountWithSeed, activated in epoch 1009 on the same validator (AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H), holding the same balance to the lamport (4,515.867055368 SOL), with one key as staker, withdrawer and lockup custodian, as on the known account"
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/CVni7ReBCi7WZMyK9BxnKoHCdLypqnVuchAu4a1nMLbq"
+        }
+      ],
+      "added": "2026-12-07"
     }
   ]
 }

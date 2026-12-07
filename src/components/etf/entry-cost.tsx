@@ -81,7 +81,9 @@ function EntryChart({ lots, avg, live }: { lots: Lot[]; avg: number; live: numbe
   }, []);
 
   const t0 = Date.parse(lots[0][0]) - 20 * DAY_MS;
-  const t1 = Date.parse(lots[lots.length - 1][0]) + 30 * DAY_MS;
+  const last = Date.parse(lots[lots.length - 1][0]);
+  // room for the last dot, but the axis labels stop at the last arrival: no month that has not happened
+  const t1 = last + 30 * DAY_MS;
   const ymax = Math.max(...lots.map((l) => l[1]), live, avg) * 1.1;
   const xs = (t: number) => PAD.l + ((t - t0) / (t1 - t0)) * (w - PAD.l - PAD.r);
   const ys = (v: number) => PAD.t + (1 - v / ymax) * (H - PAD.t - PAD.b);
@@ -158,7 +160,7 @@ function EntryChart({ lots, avg, live }: { lots: Lot[]; avg: number; live: numbe
             {f.usd(v)}
           </span>
         ))}
-        {xTicks(t0, t1, w).map((x) => (
+        {xTicks(t0, last, w).map((x) => (
           <span key={x.t} className="absolute bottom-0 -translate-x-1/2 text-dim" style={{ left: xs(x.t) }}>
             {x.label}
           </span>
@@ -210,8 +212,6 @@ export function EntryCost(p: EntryCostProps) {
   const under = p.lots.filter((l) => l[1] > live).reduce((s, l) => s + l[2], 0) / p.dated;
   // a share just short of all of it reads 99.99%, never a rounded 100%
   const underText = under >= 0.995 && under < 1 ? `${(Math.floor(under * 10_000) / 100).toFixed(2)}%` : f.pct(under, { decimals: 0 });
-  // the table by month is built when opened, so it adds nothing to the page as loaded
-  const [table, setTable] = useState(false);
   const months = useMemo(() => {
     const m = new Map<string, { sol: number; cost: number }>();
     for (const [d, price, sol] of p.lots) {
@@ -223,6 +223,7 @@ export function EntryCost(p: EntryCostProps) {
     }
     return [...m];
   }, [p.lots]);
+  const topMonth = Math.max(...months.map(([, v]) => v.sol));
 
   return (
     <>
@@ -232,7 +233,7 @@ export function EntryCost(p: EntryCostProps) {
         <Kpi label="Change" tone={tone(live - p.avg)} value={f.pct(live / p.avg - 1, { signed: true, decimals: 0 })} note="from the average entry" />
         <Kpi label="Paper result" tone={tone(paper)} value={signedUsd(paper)} note={`on ${f.sol(p.dated)} SOL with an arrival date, unrealized`} />
         <Kpi label="Under water" value={underText} note="of that SOL arrived above today's price" />
-        <Kpi label="With companies" tone={tone(combinedPaper)} value={signedUsd(combinedPaper)} note={`${p.companies.length} companies at Coingecko average cost added; entry ${f.usd(p.combined.avg_entry, "detailed")}`} />
+        <Kpi label="With companies" tone={tone(combinedPaper)} value={signedUsd(combinedPaper)} note={`${f.count(p.companies.length, "company", "companies")} at Coingecko average cost added; entry ${f.usd(p.combined.avg_entry, "detailed")}`} />
       </div>
       <div className="grid lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
         <div className="min-w-0 border-b border-border px-3 pt-3 pb-2 lg:border-r lg:border-b-0">
@@ -240,31 +241,42 @@ export function EntryCost(p: EntryCostProps) {
             One dot per arrival day, at Coingecko&apos;s SOL price that day; dot area is the SOL still held. Hover or use the arrow keys for a day.
           </p>
           <EntryChart lots={p.lots} avg={p.avg} live={live} />
-          <details className="mt-2 text-[12px]" onToggle={(e) => setTable(e.currentTarget.open)}>
-            <summary className="cursor-pointer text-muted-foreground hover:text-foreground">Arrivals by month as a table</summary>
-            {table ? (
-            <table className="mt-1 w-full">
-              <thead>
-                <tr className="text-left text-muted-foreground">
-                  <th className="py-1 pr-2 font-normal">Month</th>
-                  <th className="px-2 py-1 text-right font-normal">SOL still held</th>
-                  <th className="px-2 py-1 text-right font-normal">Average entry</th>
-                  <th className="py-1 pl-2 text-right font-normal">Now</th>
+          {/* the months as a table with a bar each: when the SOL came in, and where each month stands at today's price */}
+          <div className="mt-3 text-[12px]">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 border-b border-border pb-1">
+              <p className="tracking-[0.14em] text-muted-foreground">ARRIVALS BY MONTH</p>
+              <p className="text-dim">SOL still held, its average entry, result at today&apos;s price</p>
+            </div>
+            <table className="w-full">
+              <caption className="sr-only">Arrivals by month: SOL still held, its share, the average entry and the result at today&apos;s price</caption>
+              <thead className="sr-only">
+                <tr>
+                  <th>Month</th>
+                  <th>SOL still held</th>
+                  <th>Average entry</th>
+                  <th>Now</th>
                 </tr>
               </thead>
               <tbody>
                 {months.map(([m, v]) => (
-                  <tr key={m} className="border-t border-border tabular-nums">
-                    <td className="py-1 pr-2 text-muted-foreground">{f.day(`${m}-01`).replace(/^\d+ /, "")}</td>
-                    <td className="px-2 py-1 text-right">{f.sol(v.sol)}</td>
-                    <td className="px-2 py-1 text-right">{f.usd(v.cost / v.sol, "detailed")}</td>
-                    <td className={`py-1 pl-2 text-right ${tone(v.sol * live - v.cost)}`}>{signedUsd(v.sol * live - v.cost)}</td>
+                  <tr key={m} className="border-t border-border/60 tabular-nums first:border-t-0 hover:bg-muted/60">
+                    <td className="w-[76px] py-1 pr-2 whitespace-nowrap text-muted-foreground">{f.day(`${m}-01`).replace(/^\d+ /, "")}</td>
+                    <td className="py-1 pr-2">
+                      <span className="flex items-center gap-2">
+                        <span aria-hidden className="relative h-2.5 w-14 shrink-0 sm:w-36">
+                          <span className="absolute inset-y-0 left-0" style={{ width: `${Math.max(3, (v.sol / topMonth) * 100)}%`, background: AMBER, opacity: 0.85 }} />
+                        </span>
+                        <span className="whitespace-nowrap">{f.sol(v.sol)}</span>
+                        <span className="hidden text-dim sm:inline">{f.pct(v.sol / p.dated, { decimals: 0 })}</span>
+                      </span>
+                    </td>
+                    <td className="px-2 py-1 text-right whitespace-nowrap">{f.usd(v.cost / v.sol, "detailed")}</td>
+                    <td className={`py-1 pl-2 text-right whitespace-nowrap ${tone(v.sol * live - v.cost)}`}>{signedUsd(v.sol * live - v.cost)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            ) : null}
-          </details>
+          </div>
         </div>
         <div className="min-w-0 text-[12px]">
           <p className="px-3 pt-2.5 pb-1 tracking-[0.14em] text-muted-foreground">BY FUND</p>

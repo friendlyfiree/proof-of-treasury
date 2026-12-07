@@ -34,7 +34,7 @@ export function ReadTwice({ readings, within }: { readings: Reading[]; within: n
       {read.length ? (
         <p>
           <span className="text-muted-foreground">Coingecko reading, checked by Solana RPC: </span>
-          {differ.length ? `agree on ${agree} of ${read.length} wallets` : `agree on ${all}`}
+          {differ.length ? `agree on ${agree} of ${f.count(read.length, "wallet")}` : `agree on ${all}`}
           {missing ? `; no Coingecko reading for ${missing}, so RPC counts there` : ""}.
         </p>
       ) : (

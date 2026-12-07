@@ -94,7 +94,7 @@ export function feedData(): FeedData | null {
       usd: valueAt("solana", e.sol, e.time),
     }));
   const other: FeedEvent[] = transfers.events
-    .filter((t) => t.chain !== "solana")
+    .filter((t) => t.chain !== "solana" && t.time >= since) // the file also keeps older moves for holder pages
     .map((t) => ({ chain: t.chain, coin: t.coin, id: t.id, type: t.type, amount: t.amount, time: t.time, tx: t.tx, ...(t.pending ? { pending: true } : {}), usd: valueAt(t.coin, t.amount, t.time) }));
   // amounts to 0.0001 and values to the dollar: all the page shows, and a lighter page
   const events = [...sol, ...other]
