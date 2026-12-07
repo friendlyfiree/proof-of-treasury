@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 // Every page is generated at build time from the JSON in data/.
+// Production pages warn when the data is over 30 h old; any other build names the time of its data snapshot.
+console.log(`Data notice: ${process.env.VERCEL_ENV?.trim() === "production" ? "stale-data warning (production build)" : "snapshot line (not a production build)"}`);
+
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,

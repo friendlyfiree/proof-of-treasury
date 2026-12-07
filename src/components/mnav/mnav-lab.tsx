@@ -174,8 +174,9 @@ export function MnavLab({ data, heads = {} }: { data: MnavData; heads?: Record<s
     const load = () =>
       fetch("/api/prices")
         .then((r) => (r.ok ? r.json() : null))
-        .then((d: { at: string; prices: Record<string, { usd: number | null; change_24h: number | null }> } | null) => {
-          if (!alive || !d) return;
+        .then((d: { at: string; stored?: boolean; prices: Record<string, { usd: number | null; change_24h: number | null }> } | null) => {
+          // stored prices are the ones the Lab started with (a copy without a key)
+          if (!alive || !d || d.stored) return;
           // a transition: re-pricing every company yields to the browser instead of holding it in one long task
           startTransition(() => {
             setLive((p) => ({ ...p, ...Object.fromEntries(Object.entries(d.prices).filter(([, v]) => v.usd).map(([k, v]) => [k, v.usd])) }));
@@ -307,8 +308,8 @@ export function MnavLab({ data, heads = {} }: { data: MnavData; heads?: Record<s
         title="mNAV Lab: what happens to treasury companies if crypto moves"
         meta={
           <span className="flex items-center gap-1.5">
-            <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
-            {liveAt ? `PRICES LIVE, ${liveAt.slice(11, 16)} UTC` : "PRICES"}
+            {liveAt ? <span className="live-dot size-1.5 bg-positive" aria-hidden="true" /> : null}
+            {liveAt ? `PRICES LIVE, ${liveAt.slice(11, 16)} UTC` : `PRICES OF ${f.day(data.fetched_at).toUpperCase()}, ${data.fetched_at.slice(11, 16)} UTC`}
           </span>
         }
         credit="cg"

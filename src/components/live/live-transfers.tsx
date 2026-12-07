@@ -77,7 +77,7 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
         });
         setFresh(new Set(added.map(eventKey)));
         setPrices((p) => ({ ...p, ...Object.fromEntries(Object.entries(body.prices).filter(([, v]) => v !== null)) }));
-        window.dispatchEvent(new CustomEvent(PRICE_EVENT, { detail: body.prices }));
+        if (Object.values(body.prices).some((v) => v !== null)) window.dispatchEvent(new CustomEvent(PRICE_EVENT, { detail: body.prices }));
         setPolled(Object.values(body.polled).reduce((a, b) => a + b, 0));
         setFailed(false);
       } catch {

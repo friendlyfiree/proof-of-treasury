@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import raw from "../../../../data/onchain/transfers.json";
-import { cgRequest } from "@/lib/server/coingecko";
+import { cgRequest, hasCgKey } from "@/lib/server/coingecko";
 import { rpcPost } from "@/lib/server/rpc";
 import { type FeedEvent, eventKey } from "@/lib/feed";
 import { type SolTx, solEvents } from "@/lib/sol-events";
@@ -96,7 +96,8 @@ export async function GET() {
     bitcoin().catch(() => null),
     ethereum().catch(() => null),
     solana().catch(() => null),
-    fetch(url, { headers, next: { revalidate: 60 } }).then((r) => (r.ok ? (r.json() as Promise<Record<string, { usd: number }>>) : null)).catch(() => null),
+    // without a key the prices stay null and the page keeps the hourly prices it was built with
+    hasCgKey() ? fetch(url, { headers, next: { revalidate: 60 } }).then((r) => (r.ok ? (r.json() as Promise<Record<string, { usd: number }>>) : null)).catch(() => null) : null,
   ]);
   const prices = Object.fromEntries(COINS.map((c) => [c, priceBody?.[c]?.usd ?? null]));
   const big = (t: FeedEvent) => (prices[t.coin] ? t.amount * prices[t.coin]! >= MIN_USD : true);

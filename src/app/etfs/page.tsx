@@ -14,6 +14,7 @@ import { type Row, etfNews, insights, rows, solPrice, terminalStats, underwater,
 import { NewsPanel } from "@/components/entity/news-panel";
 import { SOL_ONCHAIN } from "@/lib/sources";
 import * as f from "@/lib/format";
+import { livePrices } from "@/lib/server/env";
 
 const th = "h-7 px-2.5 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
@@ -97,7 +98,7 @@ export default function Etfs() {
               }
               note="of their disclosed SOL found on-chain"
             />
-            <Kpi label="SOL / USD" source={["cg-simple-price"]} value={price ? <span className="flex items-baseline gap-2 [&>span:last-child]:text-[12px]"><LivePrice coin="solana" usd={price.usd} /></span> : "--"} note="Live" />
+            <Kpi label="SOL / USD" source={["cg-simple-price"]} value={price ? <span className="flex items-baseline gap-2 [&>span:last-child]:text-[12px]"><LivePrice coin="solana" usd={price.usd} /></span> : "--"} note={livePrices() || !price ? "Live" : `${f.day(price.at)}, ${price.at.slice(11, 16)} UTC`} />
           </div>
         </div>
       </Panel>
