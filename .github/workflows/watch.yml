@@ -1,26 +1,84 @@
 name: Watch the live site
 
-# Every 3 hours, against the deployed site: the data is no more than 30 hours old, then the same page checks
-# a pull request gets, without Lighthouse. A failed run turns red, so GitHub sends an email.
+# Two jobs against the deployed site. A failed run turns red, so GitHub sends an email.
+# - Heartbeat, every 2 hours: GitHub drops some scheduled runs, so when the last refresh finished more than
+#   13 hours ago and none is waiting or running, it starts one. It fails when the data is over 30 hours old,
+#   or when a refresh in the last 4 hours had failed steps: a refresh it starts emails no one itself.
+# - Page checks, twice a day after the refreshes: the data is fresh, then the same page checks a pull request
+#   gets, without Lighthouse.
 on:
   schedule:
-    - cron: "43 */3 * * *"
+    - cron: "13 */2 * * *"
+    - cron: "43 8,20 * * *"
   workflow_dispatch:
     inputs:
       base:
         description: "Site to check"
         required: false
         default: "https://proof-of-treasury.vercel.app"
+      dry_run:
+        description: "Heartbeat: only log what it would do"
+        type: boolean
+        default: true
+      due_hours:
+        description: "Heartbeat: start a refresh when the last one finished more than this many hours ago"
+        required: false
+        default: "13"
+      pages:
+        description: "Also run the page checks"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
+env:
+  BASE: ${{ inputs.base || 'https://proof-of-treasury.vercel.app' }}
+
 jobs:
-  watch:
+  heartbeat:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '13 */2 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # to start the refresh workflow
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      DUE_HOURS: ${{ inputs.due_hours || '13' }}
+    steps:
+      # no checkout and no install: the live status, the runs of the refresh workflow, and node
+      - name: Start a refresh when a scheduled one was missed
+        run: |
+          curl -fsS --retry 3 --max-time 30 "$BASE/status.json" -o status.json
+          gh run list --workflow refresh.yml --limit 40 --json status,event,createdAt > runs.json
+          node -e '
+            const fs = require("fs");
+            const { refresh } = JSON.parse(fs.readFileSync("status.json", "utf8"));
+            const runs = JSON.parse(fs.readFileSync("runs.json", "utf8"));
+            const hours = (iso) => (Date.now() - Date.parse(iso)) / 3600e3;
+            const age = refresh?.finished_at ? hours(refresh.finished_at) : Infinity;
+            const busy = runs.filter((r) => r.event !== "push" && ["queued", "in_progress", "waiting", "pending", "requested"].includes(r.status));
+            console.log(`Last refresh finished ${refresh?.finished_at ?? "never"} (${age.toFixed(1)} h ago), failed steps: ${refresh?.failed?.join(", ") || "none"}, refresh runs waiting or running: ${busy.length}`);
+            const due = age > Number(process.env.DUE_HOURS) && busy.length === 0;
+            fs.writeFileSync("due", due ? "yes" : "no");
+            const problems = [];
+            if (age > 30) problems.push(`the data is ${age.toFixed(1)} h old`);
+            if (refresh?.failed?.length && age < 4) problems.push(`the last refresh had failed steps: ${refresh.failed.join(", ")}`);
+            fs.writeFileSync("problems", problems.join("; "));
+          '
+          if [ "$(cat due)" = "yes" ]; then
+            if [ "$DRY_RUN" = "true" ]; then echo "Dry run: would start refresh.yml on main"; else gh workflow run refresh.yml --ref main && echo "Started refresh.yml on main"; fi
+          else
+            echo "No refresh needed"
+          fi
+          if [ -s problems ]; then echo "::error::$(cat problems)"; exit 1; fi
+
+  pages:
+    if: (github.event_name == 'workflow_dispatch' && inputs.pages) || github.event.schedule == '43 8,20 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      BASE: ${{ inputs.base || 'https://proof-of-treasury.vercel.app' }}
     steps:
       - uses: actions/checkout@v4
 
