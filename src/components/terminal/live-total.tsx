@@ -64,24 +64,28 @@ export function LiveTotal({ amounts, prices }: { amounts: Record<string, number>
 }
 
 /**
- * "re-priced 14:03:22 UTC." at the end of the lead, following the same events. It keeps the width of its longest text
- * from the first paint, so the lead never reflows and nothing below it moves when the time comes in.
+ * The end of the lead: the time of the prices the page was built with, then "re-priced 14:03:22 UTC." once live
+ * prices arrive. Both texts are measured in one grid cell (the hidden copies are CSS content, not page text), so
+ * the box keeps the size of the longer one and the lead never reflows.
  */
-export function RepricedAt() {
+export function PriceStamp({ at }: { at: string | null }) {
   const [time, setTime] = useState<string | null>(null);
   useEffect(() => {
-    const on = () => setTime(new Date().toISOString().slice(11, 19));
+    const on = (ev: Event) => {
+      const live = (ev as CustomEvent<Record<string, number | null>>).detail ?? {};
+      if (Object.values(live).some((v) => typeof v === "number")) setTime(new Date().toISOString().slice(11, 19));
+    };
     window.addEventListener(PRICE_EVENT, on);
     return () => window.removeEventListener(PRICE_EVENT, on);
   }, []);
+  const stored = at ? `Valued at Coingecko prices of ${f.day(at)}, ${at.slice(11, 16)} UTC.` : "Valued at Coingecko prices.";
+  const live = (t: string) => `Valued at live prices, re-priced ${t} UTC.`;
+  const ghost = "invisible before:content-[attr(data-text)]";
   return (
-    <span className="relative inline-block whitespace-nowrap tabular-nums">
-      <span className="invisible" aria-hidden="true">
-        re-priced 00:00:00 UTC.
-      </span>
-      <span className="absolute inset-0" aria-live="polite">
-        {time ? `re-priced ${time} UTC.` : "re-priced each minute."}
-      </span>
+    <span className="inline-grid max-w-full align-top tabular-nums [&>*]:col-start-1 [&>*]:row-start-1">
+      <span className={ghost} data-text={stored} aria-hidden="true" />
+      <span className={ghost} data-text={live("00:00:00")} aria-hidden="true" />
+      <span aria-live="polite">{time ? live(time) : stored}</span>
     </span>
   );
 }
@@ -95,8 +99,9 @@ export function PricePoller() {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const poll = async () => {
       if (document.visibilityState === "visible") {
-        const body = (await fetch("/api/prices").then((r) => (r.ok ? r.json() : null)).catch(() => null)) as { prices: Record<string, { usd: number | null; change_24h: number | null }> } | null;
-        if (body && !stop) {
+        const body = (await fetch("/api/prices").then((r) => (r.ok ? r.json() : null)).catch(() => null)) as { stored?: boolean; prices: Record<string, { usd: number | null; change_24h: number | null }> } | null;
+        // stored prices are the ones the page was built with: nothing to re-price
+        if (body && !body.stored && !stop) {
           window.dispatchEvent(new CustomEvent(PRICE_EVENT, { detail: Object.fromEntries(Object.entries(body.prices).map(([c, p]) => [c, p.usd])) }));
           window.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail: Object.fromEntries(Object.entries(body.prices).map(([c, p]) => [c, p.change_24h])) }));
         }

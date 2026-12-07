@@ -10,19 +10,22 @@ import { feedData } from "@/lib/feed-data";
 import { atLeast } from "@/lib/status";
 import { MIN_USD } from "@/lib/transfers";
 import { LastMove } from "./last-move";
+import { livePrices } from "@/lib/server/env";
 
 type Item = { key: string; href?: string; logo?: string | null; label: string; name?: string; value: string; delta?: { text: string; up: boolean } | null; live?: { coin: string; usd: number }; entry?: { avg: number; usd: number }; note?: string };
 
-function items(): Item[] {
+function items(live: boolean): Item[] {
   const price = solPrice();
   const out: Item[] = [];
-  // coin prices from Coingecko, re-priced live in the browser
-  const cg = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
+  // coin prices from Coingecko, re-priced live in the browser; a copy without a key says when they are from
+  const saved = read<{ fetched_at: string; prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json");
+  const cg = saved?.prices ?? {};
+  if (!live && saved) out.push({ key: "prices-at", label: "COINGECKO PRICES OF", value: `${f.day(saved.fetched_at).toUpperCase()} ${saved.fetched_at.slice(11, 16)} UTC` });
   const coins: [string, string, number | null | undefined][] = [["solana", "SOL/USD", price?.usd], ["bitcoin", "BTC/USD", cg.bitcoin?.usd], ["ethereum", "ETH/USD", cg.ethereum?.usd]];
   for (const [coin, label, usd] of coins) if (usd) out.push({ key: coin, label, value: f.usd(usd, "detailed"), live: { coin, usd } });
   // what the ETFs paid for the SOL they hold, against the live price (the COST panel on /etfs)
   const avg = underwater()?.etf.avg_entry;
-  if (avg && price) out.splice(1, 0, { key: "etf-entry", href: "/etfs#cost", label: "ETF AVG ENTRY", value: f.usd(avg, "detailed"), entry: { avg, usd: price.usd } });
+  if (avg && price) out.splice(out.findIndex((it) => it.key === "solana") + 1, 0, { key: "etf-entry", href: "/etfs#cost", label: "ETF AVG ENTRY", value: f.usd(avg, "detailed"), entry: { avg, usd: price.usd } });
   const staking = etfStaking();
   if (staking?.sol) out.push({ key: "etf-staking", href: "/staking#rwd", label: "ETF STAKING LAST EPOCH", value: `+${f.sol(staking.sol, "detailed")} SOL${staking.usd ? ` (${f.usd(staking.usd)})` : ""}` });
   const all = rows();
@@ -107,7 +110,7 @@ function lastMove(): { initial: LastMoveInfo; names: Record<string, { who: strin
 
 /** Scrolling tape of real figures, after the last move. The list is rendered twice so the loop has no seam. */
 export function TickerTape() {
-  const list = items();
+  const list = items(livePrices());
   const last = lastMove();
   return (
     <div className="tape flex h-7 overflow-hidden border-b border-border bg-[#050607] text-[12px] leading-7" aria-label="Holdings ticker">

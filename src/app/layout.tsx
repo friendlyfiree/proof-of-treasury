@@ -20,6 +20,7 @@ import "./globals.css";
 import { PricePoller } from "@/components/terminal/live-total";
 import { LogoLoader } from "@/components/logo-loader";
 import { CgText } from "@/components/cg";
+import { isProduction, livePrices } from "@/lib/server/env";
 
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
 const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans", display: "swap" });
@@ -35,6 +36,23 @@ export const metadata: Metadata = {
 const HEAD_SCRIPT = `document.documentElement.dataset.js='1'`;
 
 const utc = (iso: string | null) => (iso ? `${f.day(iso).toUpperCase()} ${iso.slice(11, 16)} UTC` : "--");
+
+const LIVE_SITE = "https://proof-of-treasury.vercel.app";
+
+/** Outside production (a local copy, a preview, the PR check), one neutral line with the time of the data it was built with. */
+function SnapshotLine() {
+  const times = sources().flatMap((s) => (s.at ? [Date.parse(s.at)] : []));
+  if (!times.length) return null;
+  const at = new Date(Math.max(...times)).toISOString();
+  return (
+    <p className="border-b border-border px-3 py-1.5 text-[12px] tracking-wider text-muted-foreground uppercase sm:px-4">
+      Data snapshot from {f.day(at)}, {at.slice(11, 16)} UTC. The live site refreshes twice a day:{" "}
+      <a href={LIVE_SITE} className="text-foreground normal-case underline-offset-2 hover:underline">
+        proof-of-treasury.vercel.app
+      </a>
+    </p>
+  );
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const all = rows();
@@ -74,7 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
       </head>
       <body className="min-h-screen overflow-x-clip font-mono text-[13px] antialiased">
-          <PricePoller />
+          {livePrices() ? <PricePoller /> : null}
           <LogoLoader />
           <TargetRing />
           <KeyShortcuts />
@@ -100,7 +118,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </header>
             <FnNav sections={Object.fromEntries(entries.filter((e) => e.tag !== "CMD").map((e) => [e.key, e.tag === "ETF" ? "/etfs" : "/treasuries"]))} />
           </div>
-          <StaleNotice sources={sources()} />
+          {isProduction() ? <StaleNotice sources={sources()} /> : <SnapshotLine />}
           <main className="mx-auto max-w-[1480px] px-3 py-4 sm:px-4">{children}</main>
           <footer className="border-t border-border bg-card text-[12px] tracking-wider text-muted-foreground">
             <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-5 gap-y-1 px-3 py-2 sm:px-4">

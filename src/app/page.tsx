@@ -5,7 +5,7 @@ import { MapTabs } from "@/components/overview/map-tabs";
 import { ProofMap } from "@/components/overview/proof-map";
 import { GovernmentList, MethodBand, ProofBoard } from "@/components/overview/proof-board";
 import { CountUp } from "@/components/terminal/count-up";
-import { LiveTotal, RepricedAt } from "@/components/terminal/live-total";
+import { LiveTotal, PriceStamp } from "@/components/terminal/live-total";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBar, ExtLink, RISK_NOTE, Risk, SolChange } from "@/components/ui";
 import { type Prices, simulate } from "@/lib/mnav";
@@ -74,7 +74,9 @@ export default function Overview() {
               <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
               LIVE ON SOLANA, BITCOIN, ETHEREUM AND MORE
             </p>
-            <h1 className="mt-4" data-source={dataSource(SOL_ONCHAIN, OTHER_CHAINS, "cg-simple-price")}>
+            {/* the total below is valued at Coingecko prices: its credit sits right above it */}
+            <CgText className="mt-1 inline-block text-[12px] text-dim" />
+            <h1 className="mt-3" data-source={dataSource(SOL_ONCHAIN, OTHER_CHAINS, "cg-simple-price")}>
               <span className="block text-[clamp(32px,11.5cqw,64px)] leading-none font-medium tracking-tight tabular-nums">
                 <LiveTotal amounts={map.amounts} prices={map.prices} />
               </span>
@@ -82,7 +84,7 @@ export default function Overview() {
             </h1>
             <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground" data-source="registry">
               Held by {map.holders} funds, companies and governments at {(feed?.addresses ?? stats.wallets).toLocaleString("en-US")} addresses we traced. Read on every chain
-              each day, checked against what they disclose, and watched live. Valued at live prices, <CgText />, <RepricedAt />
+              each day, checked against what they disclose, and watched live. <PriceStamp at={md?.fetched_at ?? price?.at ?? null} />
             </p>
             {fd ? (
               <Panel id="live" code="LIVE" title="Live transfers" meta="Valued at the hour of each transfer" credit={fd.ctx.indexed?.length ? ["cg", "gt"] : "cg"} source={["rpc-signatures", "rpc-transaction", "cg-wallet-transfers", "evm-transfers", "esplora", "cg-market-chart", "registry"]} className="mt-5" i={1}>
