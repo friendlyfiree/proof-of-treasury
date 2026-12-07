@@ -138,7 +138,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
               JSON
             </a>
           ) : null}
-          {h.kind !== "government" ? <CoverageBadge status={h.status} /> : null}
+          {h.kind !== "government" ? <CoverageBadge status={h.status} oldAsOf={h.old_as_of} /> : null}
           <span className="border border-border-strong px-1.5 text-[12px] tracking-wider text-muted-foreground">{back.tag}</span>
           {h.country ? <span className="text-[12px] text-muted-foreground">{h.country}</span> : null}
           <span className="ml-auto flex items-center gap-3">
@@ -185,6 +185,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
           status={h.status}
           coverage={h.coverage}
           asOf={null}
+          oldAsOf={h.old_as_of}
           test={null}
           verify
           note={h.kind === "government" ? "A government figure covers all its known holdings, so these seized-coin addresses are compared with it only in part." : undefined}

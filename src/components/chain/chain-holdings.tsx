@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBadge, CoverageBar, ExtLink } from "@/components/ui";
-import { STATUS, TONE_CLS } from "@/lib/status";
+import { OLD_NOTE, STATUS, TONE_CLS } from "@/lib/status";
 import { type ChainRow, chainRows, read } from "@/lib/data";
 import * as f from "@/lib/format";
 import { logoOf } from "@/lib/logos";
@@ -42,11 +42,13 @@ const COPY: Record<Kind, { id: string; title: string; who: string; figure: strin
 const amt = (n: number | null | undefined) => (n === null || n === undefined ? "--" : f.sol(n));
 const grid = "grid grid-cols-[minmax(0,1fr)_40px_72px_70px] items-baseline gap-x-3 sm:grid-cols-[minmax(0,1fr)_44px_88px_80px_160px_44px]";
 
+const PLAIN = `inline-flex border px-1.5 py-px text-[12px] font-medium uppercase tracking-wider whitespace-nowrap ${TONE_CLS.none}`;
+
 function Status({ r }: { r: ChainRow }) {
-  if (r.coverage === null) {
-    return <span className={`inline-flex border px-1.5 py-px text-[12px] font-medium uppercase tracking-wider whitespace-nowrap ${TONE_CLS.none}`}>{COPY[r.kind as Kind]?.none ?? STATUS.no_figure.label}</span>;
-  }
-  return <CoverageBadge status={r.status} />;
+  // a holder's second coin with none of its attributed addresses holding it
+  if (r.status === "not_attributed") return <span className={PLAIN} title={STATUS.not_attributed.note}>No {coinLabel(r.coin)} addresses attributed yet</span>;
+  if (r.coverage === null && r.status !== "zero") return <span className={PLAIN}>{COPY[r.kind as Kind]?.none ?? STATUS.no_figure.label}</span>;
+  return <CoverageBadge status={r.status} unit={coinLabel(r.coin)} oldAsOf={r.old ? r.disclosed?.as_of : null} />;
 }
 
 /** Our RPC reading next to Coingecko's on-chain wallet balances API for the same addresses. */
@@ -113,7 +115,12 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
             <span className="text-right tabular-nums">{amt(r.onchain)}</span>
             <span className="text-right text-muted-foreground tabular-nums">{f.usd(usd(r))}</span>
             <span className="hidden text-right tabular-nums sm:block">
-              {r.disclosed && (usd(r) ?? 0) < f.DUST_USD && (r.coverage ?? 0) < 0.01 ? (
+              {r.status === "not_attributed" && r.disclosed ? (
+                <span className="flex items-center justify-end gap-2" title={STATUS.not_attributed.note}>
+                  {amt(r.disclosed.amount)}
+                  <span className="w-[72px] text-dim">unchecked</span>
+                </span>
+              ) : r.disclosed && (usd(r) ?? 0) < f.DUST_USD && (r.coverage ?? 0) < 0.01 ? (
                 <span className="flex items-center justify-end gap-2" title="The attributed addresses now hold less than $1,000 of it. Open the row for the addresses.">
                   {amt(r.disclosed.amount)}
                   <span className="w-[72px] text-dim">emptied</span>
@@ -135,16 +142,16 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
           <div className="border-t border-border bg-background/40 px-3 py-2">
             <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[12px] text-muted-foreground">
               <Status r={r} />
-              {r.coverage !== null && <span className="tabular-nums">{f.pct(r.coverage)} of the {kind === "government" ? "Coingecko" : "disclosed"} figure found.</span>}
+              {r.coverage !== null && r.status !== "not_attributed" && <span className="tabular-nums">{f.pct(r.coverage)} of the {kind === "government" ? "Coingecko" : "disclosed"} figure found.</span>}
               {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
                 <ExtLink href={r.disclosed.source_url}>{r.disclosed.via ? `Issuer figure via ${r.disclosed.via}` : `${kind === "etf" ? "Issuer" : "Company"} figure`} as of {f.day(r.disclosed.as_of)}</ExtLink>
               ) : null}
               <span>{WHERE[r.coin]}</span>
               {r.coingecko_wallets != null ? <CgCheck ours={r.onchain} theirs={r.coingecko_wallets} coin={coinLabel(r.coin)} /> : null}
               {r.status === "above" ? <span>More on-chain than disclosed: the disclosed figure may be older than the latest purchases, or part of the coins may be held for others.</span> : null}
-              {r.status === "stale" ? <span>{STATUS.stale.note}</span> : null}
+              {r.old && r.disclosed?.as_of ? <span>{OLD_NOTE}</span> : null}
               {kind === "government" && r.disclosed ? <span>Coingecko&apos;s figure covers all known holdings of this government; these wallets are one part of it.</span> : null}
-              {r.onchain === 0 || (r.coverage !== null && r.coverage < 0.01) ? <span>The attributed addresses hold {r.onchain === 0 ? "none" : "almost none"} of it now.</span> : null}
+              {r.status !== "not_attributed" && (r.onchain === 0 || (r.coverage !== null && r.coverage < 0.01)) ? <span>The attributed addresses hold {r.onchain === 0 ? "none" : "almost none"} of it now.</span> : null}
             </div>
             <ul className="grid gap-x-6 sm:grid-cols-2">
               {r.addresses.slice(0, SHOWN).map((a) => (

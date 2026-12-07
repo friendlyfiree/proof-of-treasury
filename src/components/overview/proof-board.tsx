@@ -68,7 +68,7 @@ function Row({ h, right, tone }: { h: HolderSummary; right: ReactNode; tone: "ve
 
 /** Funds and companies ranked two ways: the largest at 98% or more of what they disclose, and the largest amounts not yet found on-chain. Old disclosures are left out of both. */
 export function ProofBoard({ list }: { list: HolderSummary[] }) {
-  const scored = list.filter((h) => h.kind !== "government" && h.coverage !== null);
+  const scored = list.filter((h) => h.kind !== "government" && h.coverage !== null && !h.old_as_of);
   const found = scored.filter((h) => h.status === "matches" || h.status === "above").sort((a, b) => b.usd - a.usd);
   const gaps = scored
     .filter((h) => h.status === "partial" || h.status === "not_found")

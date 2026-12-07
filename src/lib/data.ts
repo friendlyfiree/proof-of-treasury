@@ -1,6 +1,6 @@
 import "server-only";
 import { shortAddress } from "./format";
-import { type Status, atLeast, statusOf } from "./status";
+import { type Status, atLeast, isOld, statusOf } from "./status";
 import { coinLogo, logoOf, rowLogo, validatorLogo } from "./logos";
 import type { Transfer, TransferEntity } from "./transfers";
 import type { CreditKind } from "@/components/cg";
@@ -165,8 +165,10 @@ export type Row = {
   compared_sol: number | null;
   compared_on: string | null;
   coverage: number | null;
-  /** coverage in words, with the age of the disclosed figure: see lib/status */
+  /** coverage in words: see lib/status */
   status: Status;
+  /** the disclosed figure is more than 92 days older than our read: shown as a date tag next to the status */
+  old: boolean;
   staked_share: number | null;
   avg_cost_usd: number | null;
   cost_basis_usd: number | null;
@@ -269,7 +271,7 @@ export function rows(): Row[] {
   const funds = read<{ funds: EtfFund[] }>("etf/holdings.json")?.funds ?? [];
   const out: Row[] = [];
 
-  const withChain = (base: Omit<Row, "onchain_sol" | "compared_sol" | "compared_on" | "coverage" | "status" | "staked_share">): Row => {
+  const withChain = (base: Omit<Row, "onchain_sol" | "compared_sol" | "compared_on" | "coverage" | "status" | "old" | "staked_share">): Row => {
     const oc = base.registry_id ? onchain.get(base.registry_id) : undefined;
     // a disclosure is compared with the chain on its own date, so a figure nobody updates keeps its coverage
     const after = oc && base.disclosed ? onchainAfter(base.registry_id!, base.disclosed.as_of) : null;
@@ -281,8 +283,9 @@ export function rows(): Row[] {
       compared_sol: compared,
       compared_on: after?.date ?? null,
       coverage,
-      // a figure with no attributed address yet is not found on-chain, not a missing figure
-      status: !oc && base.disclosed?.sol ? "not_found" : statusOf(coverage, base.disclosed?.as_of, summary?.fetched_at),
+      // a figure with no attributed address yet is not checked on-chain; a disclosed 0 is a figure too
+      status: !oc && base.disclosed?.sol ? "not_attributed" : base.disclosed?.sol === 0 ? "zero" : statusOf(coverage),
+      old: isOld(base.disclosed?.as_of, summary?.fetched_at),
       staked_share: oc && oc.total_sol > 0 ? oc.staked_share : null,
     };
   };
@@ -868,17 +871,31 @@ export type ChainRow = {
   disclosed: { amount: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null; via?: string } | null;
   coverage: number | null;
   status: Status;
+  /** the disclosed figure is more than 92 days older than our read */
+  old: boolean;
+  /** a coin after the holder's first one: its addresses are only those that hold it */
+  second: boolean;
   /** source: the reading that counts for an EVM address (Coingecko, checked by RPC); absent for Bitcoin and older snapshots */
   addresses: { address: string; amount: number; from?: string; source?: "coingecko" | "rpc"; reason?: string | null; rpc?: number; coingecko?: number | null }[];
 };
-type EvmFile = { fetched_at: string; entities: Omit<ChainRow, "key" | "status">[] };
+type EvmFile = { fetched_at: string; entities: Omit<ChainRow, "key" | "status" | "old" | "second">[] };
 
 /** Every entity and coin checked on Bitcoin or an EVM chain, in one shape. */
 export function chainRows(): { rows: ChainRow[]; btc_block: number | null; fetched_at: string | null } {
   const btc = btcData();
   const evm = read<EvmFile>("onchain/evm.json");
+  const seen = new Set<string>();
+  // a holder's first coin keeps every attributed address; on a second coin only those that hold it count,
+  // so wallets attributed for one coin do not read as checked for another
+  const own = (r: Omit<ChainRow, "second" | "status">): ChainRow => {
+    const second = seen.has(r.id);
+    seen.add(r.id);
+    const addresses = second ? r.addresses.filter((a) => a.amount > 0) : r.addresses;
+    const status = second && !addresses.length && r.disclosed?.amount ? "not_attributed" : r.disclosed?.amount === 0 ? "zero" : statusOf(r.coverage);
+    return { ...r, addresses, second, status };
+  };
   const rows: ChainRow[] = [
-    ...(btc?.entities ?? []).map((e) => ({
+    ...(btc?.entities ?? []).map((e) => own({
       key: `${e.id}:bitcoin`,
       id: e.id,
       name: e.name,
@@ -888,10 +905,10 @@ export function chainRows(): { rows: ChainRow[]; btc_block: number | null; fetch
       onchain: e.onchain_btc,
       disclosed: e.disclosed ? { ...e.disclosed, amount: e.disclosed.btc } : null,
       coverage: e.coverage,
-      status: statusOf(e.coverage, e.disclosed?.as_of, btc?.fetched_at),
+      old: isOld(e.disclosed?.as_of, btc?.fetched_at),
       addresses: e.addresses.map((a) => ({ address: a.address, amount: a.btc, ...(a.followed_from ? { from: a.followed_from } : {}) })),
     })),
-    ...(evm?.entities ?? []).map((e) => ({ ...e, key: `${e.id}:${e.coin}`, status: statusOf(e.coverage, e.disclosed?.as_of, evm?.fetched_at) })),
+    ...(evm?.entities ?? []).map((e) => own({ ...e, key: `${e.id}:${e.coin}`, old: isOld(e.disclosed?.as_of, evm?.fetched_at) })),
   ];
   return { rows, btc_block: btc?.block_height ?? null, fetched_at: evm?.fetched_at ?? btc?.fetched_at ?? null };
 }

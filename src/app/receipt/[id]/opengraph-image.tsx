@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { OgCredit } from "@/lib/og-credit";
 import * as f from "@/lib/format";
-import { type Verdict, receipt, receiptIds } from "@/lib/receipt";
+import { type Verdict, receipt, receiptIds, zeroUnit } from "@/lib/receipt";
 
 // Share card for a holdings proof. Images cannot read CSS variables, so colors are written out.
 const BG = "#07080a";
@@ -15,7 +15,8 @@ const TONE: Record<Verdict, { screen: string; ink: string; text: string }> = {
   partial: { screen: "#ffb224", ink: "#b46a00", text: "PARTLY FOUND" },
   above: { screen: "#6cb6ff", ink: "#1f6fbf", text: "ABOVE DISCLOSURE" },
   not_found: { screen: FG, ink: "#3b4350", text: "NOT YET FOUND" },
-  stale: { screen: FG, ink: "#3b4350", text: "OLD DISCLOSURE" },
+  not_attributed: { screen: FG, ink: "#3b4350", text: "NOT ATTRIBUTED YET" },
+  zero: { screen: FG, ink: "#3b4350", text: "REPORTS 0" },
   no_figure: { screen: FG, ink: "#3b4350", text: "FOUND ON-CHAIN" },
   custody: { screen: FG, ink: "#3b4350", text: "HELD ON-CHAIN" },
 };
@@ -89,8 +90,9 @@ export default async function Image({ params }: { params: Promise<{ id: string }
               padding: "8px 16px",
             }}
           >
-            <div style={{ display: "flex", fontSize: 26, fontWeight: 700, letterSpacing: 3 }}>{tone.text}</div>
+            <div style={{ display: "flex", fontSize: 26, fontWeight: 700, letterSpacing: 3 }}>{r.verdict === "zero" && zeroUnit(r) ? `${tone.text} ${zeroUnit(r)}` : tone.text}</div>
             <div style={{ display: "flex", fontSize: 14, fontWeight: 700, letterSpacing: 2 }}>{r.sections[0].read_at.toUpperCase()}</div>
+            {r.old_as_of ? <div style={{ display: "flex", fontSize: 14, fontWeight: 700, letterSpacing: 2, color: ACCENT }}>{`AGAINST THE FIGURE OF ${f.day(r.old_as_of).toUpperCase()}`}</div> : null}
           </div>
         </div>
       </div>

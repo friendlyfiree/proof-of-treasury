@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { purchaseChecks } from "@/lib/data";
 import * as f from "@/lib/format";
-import { STATUS } from "@/lib/status";
+import { STALE_DAYS, STATUS } from "@/lib/status";
 
 export const metadata: Metadata = { title: "Methodology" };
 
@@ -71,12 +71,16 @@ export default function Methodology() {
         attributed yet. It is never a finding about the company or fund.
       </p>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-pretty">
-        {(["matches", "above", "partial", "not_found", "stale", "no_figure"] as const).map((k) => (
+        {(["matches", "above", "partial", "not_found", "not_attributed", "zero", "no_figure"] as const).map((k) => (
           <li key={k}>
             <span className="font-medium">{STATUS[k].label}.</span> {STATUS[k].note}
           </li>
         ))}
       </ul>
+      <p className={P}>
+        A disclosed figure more than {STALE_DAYS} days older than the on-chain read keeps its status and carries its date as a tag next to it, as in
+        &ldquo;Above, figure 15 Jun 2026&rdquo;: the comparison says less about today, but what is at the addresses still shows.
+      </p>
       <p className={P}>
         VERIFY LIVE on a proof page has your own browser read the same addresses again, including each liquid staking token account and the stake
         pool&apos;s SOL per token, and compare the sum with the daily read. A difference within 0.5% counts as the same holdings.

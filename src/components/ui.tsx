@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import * as f from "@/lib/format";
-import { STATUS, type Status, TONE_CLS, atLeast } from "@/lib/status";
+import { OLD_NOTE, STATUS, type Status, TONE_CLS, atLeast } from "@/lib/status";
 
 /** Numbers always render in tabular monospace; the title carries the raw value. */
 export function Num({ value, children, className = "" }: { value: number | null | undefined; children: ReactNode; className?: string }) {
@@ -38,12 +38,32 @@ export function SolChange({ n }: { n: number | null | undefined }) {
   );
 }
 
-/** short: for a Status column, where the header already says what is compared */
-export function CoverageBadge({ status, short = false }: { status: Status; short?: boolean }) {
+/**
+ * short: for a Status column, where the header already says what is compared.
+ * unit: the coin, so a reported zero reads "Reports 0 SOL".
+ * oldAsOf: the date of a disclosed figure older than a quarter, shown as its own tag next to the result.
+ */
+export function CoverageBadge({ status, short = false, unit, oldAsOf }: { status: Status; short?: boolean; unit?: string; oldAsOf?: string | null }) {
   const s = STATUS[status];
-  return (
+  const badge = (
     <span className={`inline-flex items-center border px-1.5 py-px text-[12px] font-medium uppercase tracking-wider whitespace-nowrap ${TONE_CLS[s.tone]}`} title={`${s.label}. ${s.note}`}>
-      {short ? s.short : s.label}
+      {status === "zero" && unit ? `${s.label} ${unit}` : short ? s.short : s.label}
+    </span>
+  );
+  if (!oldAsOf) return badge;
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1">
+      {badge}
+      <OldTag asOf={oldAsOf} />
+    </span>
+  );
+}
+
+/** The date of a disclosed figure more than a quarter older than the on-chain read, next to the result. */
+export function OldTag({ asOf }: { asOf: string }) {
+  return (
+    <span className="inline-flex items-center border border-accent/40 px-1.5 py-px text-[12px] tracking-wider whitespace-nowrap text-accent uppercase" title={OLD_NOTE}>
+      Figure {f.day(asOf)}
     </span>
   );
 }

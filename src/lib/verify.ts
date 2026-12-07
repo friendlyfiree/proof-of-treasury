@@ -1,12 +1,27 @@
 // The verify feed: for every holder the site checks, what it reports next to what the chain shows, under Coingecko's
 // own entity ids where Coingecko lists the holder. Built from the data files only.
 import { chainRows, holderTransfers, onchainEntity, read, rows, secondReading } from "@/lib/data";
-import { STATUS, type Status } from "@/lib/status";
+import { coinLabel } from "@/lib/mnav";
+import { type FeedStatus, STATUS, type Status, feedStatus } from "@/lib/status";
 
 export const SITE = "https://proof-of-treasury.vercel.app";
 const CG = "Powered by Coingecko API";
 /** The guide's text form with the API page, on every verify answer. */
 export const ATTRIBUTION = "Powered by Coingecko API, https://www.coingecko.com/en/api";
+
+// the labels the status field was first published with
+const FEED_LABEL: Record<FeedStatus, string> = {
+  matches: "Matches disclosure",
+  above: "Above disclosure",
+  partial: "Partly found",
+  not_found: "Not yet found on-chain",
+  stale: "Old disclosure",
+  no_figure: "No disclosed figure",
+};
+const statusFields = (s: Status, old: boolean, unit: string) => {
+  const feed = feedStatus(s, old);
+  return { status: feed, status_label: FEED_LABEL[feed], result: s, result_label: s === "zero" ? `${STATUS.zero.label} ${unit}` : STATUS[s].label, reported_old: old };
+};
 
 export type VerifyHolding = {
   coin: string;
@@ -15,8 +30,13 @@ export type VerifyHolding = {
   /** the share of the reported figure found at the attributed addresses */
   coverage: number | null;
   /** null for governments: their figure covers all known holdings, so the addresses are compared with it only in part */
-  status: Status | null;
+  status: FeedStatus | null;
   status_label: string | null;
+  /** the comparison alone, whatever the age of the reported figure (status says stale for any result against an old figure) */
+  result: Status | null;
+  result_label: string | null;
+  /** the reported figure is more than 92 days older than the on-chain read */
+  reported_old: boolean | null;
   note?: string;
   /** where the on-chain amount comes from, address by address: Coingecko's on-chain wallet balances API, checked by RPC; null for Bitcoin */
   reading: Reading | null;
@@ -108,8 +128,7 @@ export function verifyEntries(): VerifyEntry[] {
             : null,
           onchain: { amount: r.onchain_sol, read_at: solAt },
           coverage: r.coverage,
-          status: r.status,
-          status_label: STATUS[r.status].label,
+          ...statusFields(r.status, r.old, "SOL"),
           ...(() => {
             const ht = r.registry_id ? holderTransfers(r.registry_id) : null;
             return ht
@@ -155,8 +174,8 @@ export function verifyEntries(): VerifyEntry[] {
       onchain: { amount: c.onchain, read_at: c.coin === "bitcoin" ? btcAt : evmAt },
       coverage: c.coverage,
       ...(c.kind === "government"
-        ? { status: null, status_label: null, note: "A government figure covers all its known holdings, so these addresses are compared with it only in part." }
-        : { status: c.status, status_label: STATUS[c.status].label }),
+        ? { status: null, status_label: null, result: null, result_label: null, reported_old: null, note: "A government figure covers all its known holdings, so these addresses are compared with it only in part." }
+        : statusFields(c.status, c.old, coinLabel(c.coin))),
       reading:
         c.coin === "bitcoin" || !c.addresses.some((a) => a.source)
           ? null
