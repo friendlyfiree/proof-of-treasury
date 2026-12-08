@@ -23,8 +23,9 @@ export type Wallet = {
   /** ISO date the wallet was added to the registry. */
   added: string;
   /**
-   * Bitcoin only: the holder spends this address forward to a fresh one (a UTXO chain, such as a cold chain that pays a
-   * monthly fee). Once it is empty, the daily read follows its coins to the address that holds them now.
+   * Bitcoin only: the holder moves this address's coins on to fresh ones (a cold chain that pays a monthly fee, or a
+   * vault the custodian sweeps). Once it is empty, or after a sweep, the daily read follows the coins to the addresses
+   * that hold them now.
    */
   follow?: boolean;
 };

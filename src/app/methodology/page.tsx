@@ -104,6 +104,12 @@ export default function Methodology() {
         Coingecko&apos;s figure. A government figure covers all its known holdings, so
         one set of seized-coin wallets usually covers only part of it.
       </p>
+      <p className={P}>
+        Some Bitcoin custodians move a vault&apos;s coins on to fresh addresses, often split over several of them. For addresses marked so in the
+        registry, the daily read follows such a move, an emptied address or a sweep of most of its balance, through every fresh address the coins
+        reach, and counts the addresses that hold them now. Busy addresses, such as exchanges, end the walk. Moves along that path are the
+        holder&apos;s own, not transfers.
+      </p>
 
       <h2 className={H2}>Latest transfers</h2>
       <p className={P}>
@@ -122,6 +128,10 @@ export default function Methodology() {
         Holders on Bitcoin and EVM chains list their transfers of up to the last 180 days: BTC through the public Esplora API, Ethereum through
         Blockscout, RAIN on Arbitrum through Coingecko&apos;s wallet transfers endpoint and AVAX through Routescan. The live feed on the home page
         keeps the last 30 days.
+      </p>
+      <p className={P}>
+        When at least a tenth of a holder&apos;s SOL left its known wallets on one day and has not come back, its page and share image say so
+        with the amount and the date. It is a fact about the addresses: where the SOL went is not attributed.
       </p>
 
       <h2 className={H2} id="entry-prices">

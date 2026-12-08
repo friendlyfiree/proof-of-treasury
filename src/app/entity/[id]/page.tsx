@@ -16,7 +16,7 @@ import { Logo } from "@/components/logo";
 import { lstLogo, rowLogo } from "@/lib/logos";
 import { dailyTest, holderCase } from "@/lib/cases";
 import { chainHolder, chainHolderIds } from "@/lib/holder";
-import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, rewards, row, rows, secondReading, holderTransfers, lstTopHolders, newsFor, solPrice, tokenized, validators } from "@/lib/data";
+import { company, flows, flowsData, mnavData, onchainEntity, registryEntity, rewards, row, rows, secondReading, holderTransfers, largeMove, lstTopHolders, newsFor, solPrice, tokenized, validators } from "@/lib/data";
 import { OpenOnHash } from "@/components/entity/open-on-hash";
 import { NewsPanel } from "@/components/entity/news-panel";
 import { TokenizedShares } from "@/components/entity/tokenized-shares";
@@ -128,6 +128,7 @@ export default async function EntityPage({ params }: Props) {
   const px: Prices = Object.fromEntries(Object.entries(md?.prices ?? {}).map(([k, v]) => [k, v.usd]));
   const sim = mc ? simulate(mc, px, px, { shocks: {}, beta: 1 }) : null;
   const vsCost = r.avg_cost_usd && price ? price.usd / r.avg_cost_usd - 1 : null;
+  const moved = r.registry_id ? largeMove(r.registry_id) : null;
   const gap = r.status === "partial" || r.status === "not_found" ? (r.disclosed?.sol ?? 0) - (r.compared_sol ?? 0) : null;
   const asOf = r.disclosed ? (r.disclosed.source_url ? <ExtLink href={r.disclosed.source_url}>{f.day(r.disclosed.as_of)}</ExtLink> : f.day(r.disclosed.as_of)) : null;
 
@@ -218,6 +219,14 @@ export default async function EntityPage({ params }: Props) {
             </div>
           ))}
         </dl>
+        {moved ? (
+          <p className="border-t border-border px-4 py-2 font-sans text-[12px]" data-source={dataSource(["rpc-signatures", "rpc-transaction"])} data-source-at="title">
+            {f.sol(moved.sol)} SOL moved from its known wallets on {f.day(moved.day)}: {f.count(moved.transfers, "transfer")} to {f.count(moved.addresses, "other address", "other addresses")}.{" "}
+            <a href="#flow" className="text-accent hover:underline">
+              Transfers &darr;
+            </a>
+          </p>
+        ) : null}
         {r.status === "not_attributed" && r.disclosed ? (
           <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-muted-foreground">
             No addresses are attributed to this {r.kind === "etf" ? "fund" : "company"} yet, so its {f.sol(r.disclosed.sol)} SOL is not checked on-chain. It is not a finding about the {r.kind === "etf" ? "fund" : "company"}.

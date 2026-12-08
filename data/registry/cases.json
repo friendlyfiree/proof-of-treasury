@@ -459,7 +459,7 @@
       ]
     },
     "coinshares-bitc": {
-      "summary": "CoinShares' physical Bitcoin ETP holds its bitcoin in three addresses created in a one-day custody migration at the end of Mar 2026: a main vault that receives creations, a cold chain and a redemption float.",
+      "summary": "CoinShares' physical Bitcoin ETP holds its bitcoin in addresses created in a one-day custody migration at the end of Mar 2026: a main vault that receives creations, a cold chain and a redemption float. The daily read follows their coins when they move on to fresh addresses.",
       "points": [
         {
           "text": "The combined balance matches the product's published size.",
@@ -471,6 +471,10 @@
         {
           "text": "Creations arrive and redemptions leave in whole lots of securities at the published coin entitlement.",
           "tx": "https://mempool.space/address/36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3"
+        },
+        {
+          "text": "On 7 Dec 2026 the main vault moved 16,433 BTC to four fresh addresses. With them, the total matches the issuer's figure for that day.",
+          "tx": "https://mempool.space/tx/275a56a756954a686af1599ea60935f28bade5fafc11d08d664ea6b28cc867d9"
         },
         {
           "text": "The 0.15% management fee leaves the cold chain every month."
