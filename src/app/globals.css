@@ -216,13 +216,16 @@ html[data-js] [data-countup="pending"] { visibility: hidden; animation: countup-
 /* Sources mode (X): an outline on every sourced element, labels in a fixed layer that never moves the layout */
 html[data-sources] [data-source]:not([data-source=""]) { outline: 1px solid var(--accent); outline-offset: -1px; }
 .sources-layer { position: fixed; inset: 0; z-index: 70; pointer-events: none; font-family: var(--font-mono); }
-.sources-group { position: absolute; top: 0; left: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; padding: 2px; will-change: transform; }
+.sources-group { position: absolute; top: 0; left: 0; display: flex; flex-wrap: nowrap; justify-content: flex-end; gap: 2px; padding: 2px; will-change: transform; }
 .sources-group a { pointer-events: auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: var(--accent); color: var(--accent-foreground); font-size: 12px; line-height: 18px; font-weight: 600; padding: 0 6px; }
 .sources-group a:hover, .sources-group a:focus-visible { background: var(--foreground); outline: none; }
 .sources-group .more { display: none; }
 .sources-group:hover .more, .sources-group:focus-within .more, .sources-group.open .more { display: block; }
 .sources-group .more-chip { pointer-events: auto; background: var(--card); color: var(--accent); border: 1px solid var(--accent); font-size: 12px; line-height: 16px; font-weight: 600; padding: 0 6px; }
 .sources-group:hover .more-chip, .sources-group:focus-within .more-chip, .sources-group.open .more-chip { order: 99; }
+/* labels keep to one line; hovered or opened they may wrap across the element's width */
+.sources-group .more-chip { flex-shrink: 0; }
+.sources-group:hover, .sources-group:focus-within, .sources-group.open { flex-wrap: wrap; max-width: var(--full) !important; }
 .sources-legend { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); pointer-events: auto; display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 24px); border: 1px solid var(--accent); background: var(--card); color: var(--foreground); font-size: 12px; line-height: 18px; padding: 6px 10px; }
 .sources-legend button { flex-shrink: 0; border: 1px solid var(--border-strong); padding: 0 6px; color: var(--muted-foreground); letter-spacing: 0.1em; }
 .sources-legend button:hover { color: var(--foreground); }

@@ -12,7 +12,7 @@ import { holderCase } from "@/lib/cases";
 import { logoOf } from "@/lib/logos";
 import * as f from "@/lib/format";
 import type { ChainHolder } from "@/lib/holder";
-import { newsFor, tokenized } from "@/lib/data";
+import { coinPrice, newsFor, tokenized } from "@/lib/data";
 import { coinLabel } from "@/lib/mnav";
 import { TX_URL } from "@/lib/transfers";
 import { feedFor } from "@/lib/verify";
@@ -93,8 +93,12 @@ export function CoinTable({ h }: { h: ChainHolder }) {
 export function ChainHolderPage({ h }: { h: ChainHolder }) {
   const back = BACK[h.kind];
   const feed = feedFor(h.id);
+  // the holder's own coins at their price, other coins it moved (a stablecoin, say) at Coingecko's snapshot price
   const price = new Map(h.coins.map((r) => [r.coin, r.price]));
-  const usdOf = (coin: string, n: number) => (price.get(coin) ? n * price.get(coin)! : null);
+  const usdOf = (coin: string, n: number) => {
+    const p = price.get(coin) ?? coinPrice(coin);
+    return p ? n * p : null;
+  };
   const month = h.transfers.filter((t) => t.time > h.transfers_at - 30 * 86_400_000);
   const net = month.reduce((s, t) => s + (usdOf(t.coin, t.amount) ?? 0) * (t.type === "IN" ? 1 : -1), 0);
   const gap = h.status === "partial" || h.status === "not_found";
@@ -170,7 +174,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
         </div>
         <dl className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
           {kpis.map((k) => (
-            <div key={k.l} data-source={dataSource(k.s)} className="min-w-0 px-4 py-2.5">
+            <div key={k.l} data-source={dataSource(k.s)} data-source-at="title" className="min-w-0 px-4 py-2.5">
               <dt className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
               <dd className="mt-1 text-[20px] tabular-nums">{k.v}</dd>
               <dd className="text-[12px] text-dim">{k.note}</dd>

@@ -180,6 +180,11 @@ export type Row = {
   coingecko_id: string | null;
 };
 
+/** A coin's Coingecko price taken with the mNAV snapshot, the one the transfer pipeline filters by. */
+export function coinPrice(coin: string): number | null {
+  return read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices[coin]?.usd ?? null;
+}
+
 /** The one SOL price every static figure uses: Coingecko, taken with the mNAV snapshot. */
 export type SolPrice = { usd: number; day: string; at: string };
 
