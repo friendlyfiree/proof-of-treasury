@@ -41,7 +41,7 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
       className={`m-0 ${fill ? "lg:flex lg:flex-1 lg:flex-col" : ""}`}
       data-source={dataSource(SOL_ONCHAIN, solana ? [] : OTHER_CHAINS, "issuer", solana ? "cg-treasury-coin" : "cg-treasury-entity", "cg-simple-price")}
     >
-      <div className={`relative w-full ${fill ? "aspect-[23/20] lg:aspect-auto lg:min-h-[420px] lg:flex-1" : "aspect-[3/2]"}`} role="list" aria-label="Holdings found on-chain, by holder">
+      <div className={`relative w-full ${fill ? "aspect-[23/20] lg:aspect-auto lg:min-h-[420px] lg:flex-1" : "aspect-[3/2]"}`} role="group" aria-label="Holdings found on-chain, by holder">
         {map.tiles.map((t, i) => {
           const tn = tone(t);
           const coins = t.coins.map(coinLabel).join(" ");
@@ -59,7 +59,6 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
             <Link
               key={t.id}
               href={t.href}
-              role="listitem"
               data-holder={t.id}
               style={box(t, i)}
               title={`${t.name}: ${f.usd(t.usd)} on-chain in ${coins}${cov ? `, ${f.pct(t.coverage, { decimals: 0 })} of the disclosed figure${t.old_as_of ? ` of ${f.day(t.old_as_of)}` : ""}` : ""}`}
@@ -99,7 +98,7 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
                   ) : (
                     <span className="truncate">{sol !== null ? `${f.sol(sol)}${t.w >= 11 ? " SOL" : ""}` : f.usd(t.usd)}</span>
                   )}
-                  <span className={`truncate text-[12px] text-dim ${show(t, 3)}`}>{cov ?? coins}</span>
+                  <span className={`truncate text-[12px] text-muted-foreground ${show(t, 3)}`}>{cov ?? coins}</span>
                 </span>
                 </span>
                 <span className="pm-dot live-dot absolute top-1.5 right-1.5 hidden size-1.5" aria-hidden="true" />
@@ -108,7 +107,7 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
           );
         })}
         {map.rest ? (
-          <div role="listitem" style={box(map.rest, map.tiles.length)} className="pm-tile absolute p-[2px]" title={`${map.rest.count} smaller holders, ${f.usd(map.rest.usd)} on-chain`}>
+          <div style={box(map.rest, map.tiles.length)} className="pm-tile absolute p-[2px]" title={`${map.rest.count} smaller holders, ${f.usd(map.rest.usd)} on-chain`}>
             <span className="flex h-full w-full items-center justify-center border border-border bg-background/60 text-center text-[12px] leading-tight text-dim">
               <span className={show(map.rest, 1)}>+{map.rest.count}</span>
             </span>

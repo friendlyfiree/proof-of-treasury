@@ -83,7 +83,7 @@ export function ProofBoard({ list }: { list: HolderSummary[] }) {
         </p>
         <ul>
           {found.slice(0, 8).map((h) => (
-            <Row key={h.id} h={h} tone="verified" right={<>{f.usd(h.usd)} <span className="text-[12px] text-dim">{KIND[h.kind]}</span></>} />
+            <Row key={h.id} h={h} tone="verified" right={<>{f.usd(h.usd)} <span className="text-[12px] text-muted-foreground">{KIND[h.kind]}</span></>} />
           ))}
         </ul>
       </div>
@@ -93,7 +93,7 @@ export function ProofBoard({ list }: { list: HolderSummary[] }) {
         </p>
         <ul>
           {gaps.slice(0, 8).map(({ h, gap }) => (
-            <Row key={h.id} h={h} tone="partial" right={<>{f.usd(gap)} <span className="text-[12px] text-dim">{f.pct(h.coverage, { decimals: 0 })}</span></>} />
+            <Row key={h.id} h={h} tone="partial" right={<>{f.usd(gap)} <span className="text-[12px] text-muted-foreground">{f.pct(h.coverage, { decimals: 0 })}</span></>} />
           ))}
         </ul>
       </div>
