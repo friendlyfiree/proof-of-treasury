@@ -1,20 +1,20 @@
 {
   "entity_id": "3iq-solq",
   "name": "3iQ Solana Staking ETF",
-  "slot": 478482552,
-  "fetched_at": "2026-12-07T06:20:00.893Z",
+  "slot": 478878454,
+  "fetched_at": "2026-12-08T05:45:08.463Z",
   "address_kinds": {
     "stake_account": 42,
     "wallet": 2
   },
   "totals": {
-    "wallet_sol": 499.1208,
-    "stake_sol": 994081.2454,
+    "wallet_sol": 16874.2761,
+    "stake_sol": 994177.3069,
     "lst_sol": 0,
     "lst_unvalued": [],
-    "total_sol": 994580.3662,
-    "active_stake_sol": 993972.7678,
-    "staked_share": 0.9994,
+    "total_sol": 1011051.583,
+    "active_stake_sol": 994067.3537,
+    "staked_share": 0.9832,
     "stake_accounts": 47,
     "stake_accounts_via_authority": 5
   },
@@ -22,12 +22,12 @@
     "disclosed_sol": 994317.9,
     "disclosed_as_of": "2026-11-30",
     "disclosed_source": "https://www.3iq.io/our-funds/3iq-solana-staking-etf",
-    "coverage": 1.0003
+    "coverage": 1.0168
   },
   "validators": [
     {
       "voter": "AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF",
-      "delegated_sol": 993972.7678
+      "delegated_sol": 994067.3537
     }
   ],
   "wallets": [
@@ -56,8 +56,8 @@
       "address": "3VdP42bgWFBKH6JYaYKGrN7Z8G4RJsPmZW7hLu6Mq7BQ",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1916705040616,
-      "sol": 1916.705
+      "lamports": 1916890246020,
+      "sol": 1916.8902
     },
     {
       "address": "4evQtBRptCjxdgHVrBntTEqrDbF8uKTfsjUSjbZEoQme",
@@ -182,8 +182,8 @@
       "address": "BdUMxPNuAHTSKcKrEGDfiBEQX19b7YYdVQpqY9HjXBPQ",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 946098433558176,
-      "sol": 946098.4336
+      "lamports": 946189858433321,
+      "sol": 946189.8584
     },
     {
       "address": "CM43C1q1VMUaUk1sgXmh23E9x7tkE7JeUhmqrKMbo4r",
@@ -245,22 +245,22 @@
       "address": "FsFrxhiVBJTWzzHaeJi8yhffgP4gwRiZWoR6iYf1KMn2",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 10049966960350,
-      "sol": 10049.967
+      "lamports": 10050938129301,
+      "sol": 10050.9381
     },
     {
       "address": "GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
-      "lamports": 499071897506,
-      "sol": 499.0719,
+      "lamports": 16874227214026,
+      "sol": 16874.2272,
       "reading": {
         "source": "coingecko",
         "reason": null,
-        "rpc_sol": 499.0719,
-        "coingecko_sol": 499.0719,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:20:19.648Z"
+        "rpc_sol": 16874.2272,
+        "coingecko_sol": 16874.2272,
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:45:28.199Z"
       }
     },
     {
@@ -302,8 +302,8 @@
         "reason": null,
         "rpc_sol": 0.0489,
         "coingecko_sol": 0.0489,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:20:20.678Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:45:30.562Z"
       }
     },
     {
@@ -359,68 +359,68 @@
   "stake_accounts": [
     {
       "address": "BdUMxPNuAHTSKcKrEGDfiBEQX19b7YYdVQpqY9HjXBPQ",
-      "lamports": 946098433558176,
+      "lamports": 946189858433321,
       "staker": "GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL",
       "withdrawer": "GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL",
       "voter": "AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF",
       "status": "active",
-      "delegated_lamports": 945996076180801,
+      "delegated_lamports": 946086096590497,
       "activation_epoch": "1047",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 946098.4336
+      "sol": 946189.8584
     },
     {
       "address": "J6hZvBgAodvXSpUpHS8RmU3q2957F93i4eC3fmpRjpVq",
-      "lamports": 24010520381658,
+      "lamports": 24012840837688,
       "staker": "GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL",
       "withdrawer": "GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL",
       "voter": "AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF",
       "status": "active",
-      "delegated_lamports": 24010339600833,
+      "delegated_lamports": 24012624410106,
       "activation_epoch": "1101",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 24010.5204
+      "sol": 24012.8408
     },
     {
       "address": "7fxLL7cgdrLbF7UNPtxPfkNoqQRg2YgjDYer8Y8MpAL8",
-      "lamports": 12001077591982,
+      "lamports": 12002237422518,
       "staker": "GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL",
       "withdrawer": "GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL",
       "voter": "AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF",
       "status": "active",
-      "delegated_lamports": 12001056992000,
+      "delegated_lamports": 12002199005264,
       "activation_epoch": "1105",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 12001.0776
+      "sol": 12002.2374
     },
     {
       "address": "FsFrxhiVBJTWzzHaeJi8yhffgP4gwRiZWoR6iYf1KMn2",
-      "lamports": 10049966960350,
+      "lamports": 10050938129301,
       "staker": "GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL",
       "withdrawer": "GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL",
       "voter": "AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF",
       "status": "active",
-      "delegated_lamports": 10048928333479,
+      "delegated_lamports": 10049884583370,
       "activation_epoch": "1050",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 10049.967
+      "sol": 10050.9381
     },
     {
       "address": "3VdP42bgWFBKH6JYaYKGrN7Z8G4RJsPmZW7hLu6Mq7BQ",
-      "lamports": 1916705040616,
+      "lamports": 1916890246020,
       "staker": "GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL",
       "withdrawer": "GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL",
       "voter": "AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF",
       "status": "active",
-      "delegated_lamports": 1916366702939,
+      "delegated_lamports": 1916549063225,
       "activation_epoch": "1057",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1916.705
+      "sol": 1916.8902
     },
     {
       "address": "387dXXvkGun282fzQuuwG9AgHU2ugCmaLxvdqy1EPGsp",
