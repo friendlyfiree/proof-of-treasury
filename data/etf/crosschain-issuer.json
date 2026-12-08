@@ -1,17 +1,17 @@
 {
   "note": "Holdings reported by each issuer, read from its own page or API (pipeline/lib/etp-sources.ts). Key: <entity_id>:<coingecko coin id>.",
-  "fetched_at": "2026-12-05T18:17:40.643Z",
+  "fetched_at": "2026-12-08T05:45:06.541Z",
   "entries": {
     "globalx-ebtc:bitcoin": {
-      "amount": 1364.544634557725,
-      "as_of": "2026-12-04",
+      "amount": 1364.527811628055,
+      "as_of": "2026-12-07",
       "source_url": "https://www.globalxetfs.com.au/funds/ebtc/",
       "note": "coin per share times shares outstanding",
       "method": "21shares_api"
     },
     "globalx-eeth:ethereum": {
-      "amount": 12868.427436386108,
-      "as_of": "2026-12-04",
+      "amount": 12868.268786553726,
+      "as_of": "2026-12-07",
       "source_url": "https://www.globalxetfs.com.au/funds/eeth/",
       "note": "coin per share times shares outstanding",
       "method": "21shares_api"
@@ -29,29 +29,29 @@
       "method": "hashdex"
     },
     "bitwise-bitw:bitcoin": {
-      "amount": 6493.158000780308,
+      "amount": 6577.7087144880115,
       "as_of": "2026-12-04",
       "source_url": "https://bitwiseinvestments.com/crypto-funds/bitw",
       "note": "market value divided by price, both from the issuer's holdings table",
       "method": "bitwise_index"
     },
     "bitwise-bitw:ethereum": {
-      "amount": 39476.49837553032,
+      "amount": 41469.84195852218,
       "as_of": "2026-12-04",
       "source_url": "https://bitwiseinvestments.com/crypto-funds/bitw",
       "note": "market value divided by price, both from the issuer's holdings table",
       "method": "bitwise_index"
     },
     "ishares-ib1t:bitcoin": {
-      "amount": 21206.843049113093,
-      "as_of": "2026-12-04",
+      "amount": 21527.763926104046,
+      "as_of": "2026-12-07",
       "source_url": "https://www.ishares.com/uk/individual/en/products/337088/ishares-bitcoin-etp-ib1t",
       "note": "series value divided by the index level (CME CF Bitcoin Reference Rate), both from the issuer's page",
       "method": "ishares"
     },
     "virtune-virbtc:bitcoin": {
       "amount": 1024.21,
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-07",
       "source_url": "https://www.virtune.com/en/product/bitcoin",
       "note": "collateral in custody, from the issuer's product page",
       "method": "virtune"
@@ -80,13 +80,11 @@
       "error": "HTTP 403 from www.digitalx.com"
     },
     "dda-bitcoin:bitcoin": {
-      "amount": 203.26816946655453,
-      "as_of": "2026-12-03",
+      "amount": 203.2469218040233,
+      "as_of": "2026-12-07",
       "source_url": "https://deutschedigitalassets.com/products/etp/xbti-dda-funds-physical-bitcoin-etp/",
       "note": "notes outstanding from the issuer's product page times the bitcoin per note (0.0001 at launch, less the 0.95% yearly fee), checked against the NAV",
-      "method": "dda",
-      "stale": true,
-      "error": "NAV implies BTC at 51138, Coingecko has 44303: entitlement formula is off"
+      "method": "dda"
     },
     "nxtassets:bitcoin": {
       "amount": 549.68613261,
@@ -111,22 +109,22 @@
       "method": "hashdex"
     },
     "virtune:solana": {
-      "amount": 302577.66,
-      "as_of": "2026-12-04",
+      "amount": 302647.54,
+      "as_of": "2026-12-07",
       "source_url": "https://www.virtune.com/en/product/solana",
       "note": "collateral in custody, from the issuer's product page",
       "method": "virtune"
     },
     "bitwise-bsol-eu:solana": {
-      "amount": 89416.88,
-      "as_of": "2026-12-05",
+      "amount": 96235.05,
+      "as_of": "2026-12-08",
       "source_url": "https://bitwiseinvestments.eu/products/bitwise-solana-staking-etp/",
       "note": "assets in cold storage, from the issuer's product page",
       "method": "bitwise_eu"
     },
     "bitwise-esol:solana": {
-      "amount": 139754.54,
-      "as_of": "2026-12-05",
+      "amount": 139731.92,
+      "as_of": "2026-12-08",
       "source_url": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/",
       "note": "assets in cold storage, from the issuer's product page",
       "method": "bitwise_eu"

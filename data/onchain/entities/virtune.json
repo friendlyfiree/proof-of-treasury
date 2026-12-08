@@ -1,45 +1,45 @@
 {
   "entity_id": "virtune",
   "name": "Virtune (all ETPs)",
-  "slot": 478482552,
-  "fetched_at": "2026-12-07T06:20:00.893Z",
+  "slot": 478878454,
+  "fetched_at": "2026-12-08T05:45:08.463Z",
   "address_kinds": {
     "stake_account": 97,
     "wallet": 98
   },
   "totals": {
     "wallet_sol": 5.3255,
-    "stake_sol": 302647.5421,
+    "stake_sol": 302681.8001,
     "lst_sol": 0,
     "lst_unvalued": [],
-    "total_sol": 302652.8676,
-    "active_stake_sol": 259859.7418,
+    "total_sol": 302687.1257,
+    "active_stake_sol": 259893.8089,
     "staked_share": 0.8586,
     "stake_accounts": 97,
     "stake_accounts_via_authority": 0
   },
   "comparison": {
-    "disclosed_sol": 302577.66,
-    "disclosed_as_of": "2026-12-04",
+    "disclosed_sol": 302647.54,
+    "disclosed_as_of": "2026-12-07",
     "disclosed_source": "https://www.virtune.com/en/product/solana",
-    "coverage": 1.0002
+    "coverage": 1.0001
   },
   "validators": [
     {
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
-      "delegated_sol": 121814.9982
+      "delegated_sol": 121830.7746
     },
     {
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
-      "delegated_sol": 72983.219
+      "delegated_sol": 72992.9162
     },
     {
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
-      "delegated_sol": 50012.9945
+      "delegated_sol": 50019.4921
     },
     {
       "voter": "CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1",
-      "delegated_sol": 15048.5301
+      "delegated_sol": 15050.6261
     }
   ],
   "wallets": [
@@ -47,8 +47,8 @@
       "address": "13oFJ7FTKHsRWhad7hgzBNgKcdddroxtpKYP4yhhPdHX",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1160427053377,
-      "sol": 1160.4271
+      "lamports": 1160577600685,
+      "sol": 1160.5776
     },
     {
       "address": "282LevFoSJDZNaR72EdxZvf5teTEjQKgh6VUFA3x74bv",
@@ -61,23 +61,23 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:17.506Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:46:58.852Z"
       }
     },
     {
       "address": "2BFPyc9Qmpx4qrFcFzW4na1fSvDwRdm5yrBBKxfurtmP",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1176033217101,
-      "sol": 1176.0332
+      "lamports": 1176185984341,
+      "sol": 1176.186
     },
     {
       "address": "2DLP7YLxNDAHa9bTigbajjG8gAN1Br72NXvGAbmnhfHY",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1816695011630,
-      "sol": 1816.695
+      "lamports": 1816936480935,
+      "sol": 1816.9365
     },
     {
       "address": "2HQ23srVTBhDPHTfzc171TWwAQPi2kVxG7jpzKgepzcx",
@@ -90,16 +90,16 @@
         "reason": null,
         "rpc_sol": 0.0499,
         "coingecko_sol": 0.0499,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:18.181Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:46:59.373Z"
       }
     },
     {
       "address": "2KAjCipMm2yCx2e1D3v1JnyMK1iQk4QyNekV2bvzz7ok",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 4093629607193,
-      "sol": 4093.6296
+      "lamports": 4094203600840,
+      "sol": 4094.2036
     },
     {
       "address": "2T1qkGGx8eYB62r85PRGb6tiB6ZCR26tbAxY1CmoNiFg",
@@ -112,16 +112,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:18.987Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:00.049Z"
       }
     },
     {
       "address": "2YMHveW38WyULudDXynq67dWm51Exp4ZffJqyu4U87JA",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 4018067821091,
-      "sol": 4018.0678
+      "lamports": 4018630181831,
+      "sol": 4018.6302
     },
     {
       "address": "2YnF8ea3DmWySsPNcVv9WQ1c69EibbPKk2uqcYCqEDUe",
@@ -134,16 +134,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:19.661Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:01.642Z"
       }
     },
     {
       "address": "2bBYKMVVYUxuMX5C5MM4pxxmvrPpZifLyhy5YfBJamL3",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 5664816099842,
-      "sol": 5664.8161
+      "lamports": 5665609544730,
+      "sol": 5665.6095
     },
     {
       "address": "2cYrZBaBTrASxxNM6Tkgzw1JcUTdzA3Xbm3DKQxwXnjE",
@@ -156,8 +156,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:20.333Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:03.290Z"
       }
     },
     {
@@ -171,16 +171,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:21.132Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:03.997Z"
       }
     },
     {
       "address": "2iHeu2xb3JT4GzrGaseR8nZNFRhgnDUXxvEscnjMv6JW",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1611441883298,
-      "sol": 1611.4419
+      "lamports": 1611651212724,
+      "sol": 1611.6512
     },
     {
       "address": "2yTye7G68XD49meNw6tydDH7boJk1jULxNX1TZfHtLmo",
@@ -193,8 +193,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:21.863Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:04.776Z"
       }
     },
     {
@@ -208,16 +208,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:22.602Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:05.305Z"
       }
     },
     {
       "address": "37iNQtktpH4KLr8LLABmQTazwiszC8r8G2jwFScchLef",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 10788005039508,
-      "sol": 10788.005
+      "lamports": 10789410249006,
+      "sol": 10789.4102
     },
     {
       "address": "3ACQD1bJenaC1bF9LtayUyUuTML8NroDWqogwtV6v6hW",
@@ -230,8 +230,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:23.339Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:05.926Z"
       }
     },
     {
@@ -245,8 +245,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:24.523Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:06.685Z"
       }
     },
     {
@@ -260,16 +260,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:25.777Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:07.396Z"
       }
     },
     {
       "address": "3VT3GMAhhCarpCiSBQnoWzyqp1572tiJsH99weFHGNKe",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2840964821692,
-      "sol": 2840.9648
+      "lamports": 2841334274137,
+      "sol": 2841.3343
     },
     {
       "address": "3bXtYQfG42uvqxEt3hvnjR5fuSp7HaFM7sMDu3ExS9ok",
@@ -282,16 +282,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:26.567Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:08.001Z"
       }
     },
     {
       "address": "3iUpcPnY3KX9eTmYSte6wVzhVW26Lzv9vkxEo2Kr1q6q",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1050481509861,
-      "sol": 1050.4815
+      "lamports": 1050617967186,
+      "sol": 1050.618
     },
     {
       "address": "3pnhjVWdcsRutptgmhsDwkdyZpsRKnoikHq7W8Nsex6f",
@@ -304,8 +304,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:27.298Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:08.868Z"
       }
     },
     {
@@ -319,16 +319,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:28.196Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:09.495Z"
       }
     },
     {
       "address": "4215rWHU8MALhHNF61Ds2ESYkQ5vofW4jpYpiJd2n5wY",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1458781575854,
-      "sol": 1458.7816
+      "lamports": 1458971073795,
+      "sol": 1458.9711
     },
     {
       "address": "44phdkJTPLXSgFfqVp3atFD6Y7ZvM9YQYEgcW7GdtYjy",
@@ -341,16 +341,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:29.014Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:10.252Z"
       }
     },
     {
       "address": "45YFyEjUMUUXtEJVmanGRfHFuhe75LKhoXQbx8ZrLD6g",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2609125075314,
-      "sol": 2609.1251
+      "lamports": 2609464347705,
+      "sol": 2609.4643
     },
     {
       "address": "48KZpDEKg4bjxaWqBeKm4cnBW1tKkzN7fXvTMNcoHnMw",
@@ -370,16 +370,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:31.256Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:10.729Z"
       }
     },
     {
       "address": "4CrZcjUPXyvm56iPPZm3iaKvUg5gfu1HVUYLqXckZPtK",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2133832724092,
-      "sol": 2133.8327
+      "lamports": 2134109561045,
+      "sol": 2134.1096
     },
     {
       "address": "4E8QYSKK7ydWxhWDPesMcjZq5tCxtvU98cKLrbqDk9oH",
@@ -392,30 +392,30 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:31.967Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:11.277Z"
       }
     },
     {
       "address": "4EMddAuDNhRgBJ6Fi4Dp9hQoXqyKsc7WwjQ2NraqbhuS",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1798112638457,
-      "sol": 1798.1126
+      "lamports": 1798345919089,
+      "sol": 1798.3459
     },
     {
       "address": "4eAMCyKBfSNGv1xz8132ANgQW4fX8XFVvwKNFYS8EAh6",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1794586428238,
-      "sol": 1794.5864
+      "lamports": 1794819549235,
+      "sol": 1794.8195
     },
     {
       "address": "4gvaGbMB2Pa7UqYNL6DF4dV4XRGS7irkcYECBYJK3Zv5",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2461244870119,
-      "sol": 2461.2449
+      "lamports": 2461572013294,
+      "sol": 2461.572
     },
     {
       "address": "4kPcoGBDcaBbyFpWqmtw7tL4Bvi48UEXs7xTzAArob65",
@@ -428,8 +428,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:32.674Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:11.926Z"
       }
     },
     {
@@ -443,8 +443,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:33.423Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:12.468Z"
       }
     },
     {
@@ -458,30 +458,30 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:34.526Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:13.013Z"
       }
     },
     {
       "address": "5JqZ9X5Zog23GdizPvkkDHCsoeNNNQC8Mb5XvGEGaXUj",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 391836395818,
-      "sol": 391.8364
+      "lamports": 391887250281,
+      "sol": 391.8873
     },
     {
       "address": "5MYRH1qMPX5A3VqzokMzxbNSWop8c4PMyN1CGQTHWSQ7",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2714692513384,
-      "sol": 2714.6925
+      "lamports": 2715046490972,
+      "sol": 2715.0465
     },
     {
       "address": "5N5CPXyKxmfQyrAEnbmQHfpSdfLPLJ8zJBECJrC4L8cf",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2754666813614,
-      "sol": 2754.6668
+      "lamports": 2755025411196,
+      "sol": 2755.0254
     },
     {
       "address": "5PrJdSobZ624sX3ZBaeN3eLR5aQ1gLc9bhqbbnYKi3E6",
@@ -494,16 +494,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:35.395Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:13.881Z"
       }
     },
     {
       "address": "5ZZNuzjKcY9CndLGeiFkPoESeX6S4XhgckgNauMsAKQH",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1088863933695,
-      "sol": 1088.8639
+      "lamports": 1089005377125,
+      "sol": 1089.0054
     },
     {
       "address": "5qEJrkVEgJkMwoQTbWfB4R2mgxetNtooUytLhRP1qHJQ",
@@ -516,16 +516,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:36.342Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:14.705Z"
       }
     },
     {
       "address": "5w16AxkxrRB82kVeTCT5brqesETWG5RtPXyGMzfZ88FT",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2742843282043,
-      "sol": 2742.8433
+      "lamports": 2743208307601,
+      "sol": 2743.2083
     },
     {
       "address": "5zPP2vtYmnQDsZ65YQZVZ9ecnFrewhsuaeepM88WdgvN",
@@ -538,8 +538,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:37.269Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:15.597Z"
       }
     },
     {
@@ -553,16 +553,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:37.963Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:16.122Z"
       }
     },
     {
       "address": "61ibaxjC9DddpMWwxEVsknen8KT5WKD5H8VVwzmD8XNc",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1903951520409,
-      "sol": 1903.9515
+      "lamports": 1904198625792,
+      "sol": 1904.1986
     },
     {
       "address": "65exooVu2daTz7m6RpHTfuzt5dtpqbk1gKCtMt5y4XLR",
@@ -575,23 +575,23 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:38.682Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:16.738Z"
       }
     },
     {
       "address": "66Tt64mQE42KubJqYiF6fsTN9J9WhP7U7BB2Ur47CvG1",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1812327399544,
-      "sol": 1812.3274
+      "lamports": 1812562825199,
+      "sol": 1812.5628
     },
     {
       "address": "682RNeGdkAWVHPR3N1Ca6o2V5WTwsLbWgGtHKjCP6Nc7",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1248939237527,
-      "sol": 1248.9392
+      "lamports": 1249101908632,
+      "sol": 1249.1019
     },
     {
       "address": "6AQbj43Nt2VuewpQbSALTjSnwYLqs6FkkyU9jRvZc2n",
@@ -604,8 +604,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:39.557Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:17.518Z"
       }
     },
     {
@@ -619,30 +619,30 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:41.652Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:18.088Z"
       }
     },
     {
       "address": "6P2CYnko2nyyzJyaR5whjp6ZzaU8BkTYEqzqXSKqeJ9L",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1020942252133,
-      "sol": 1020.9423
+      "lamports": 1021074557109,
+      "sol": 1021.0746
     },
     {
       "address": "6Wgi4fyNw4Z2MKaNE1PXUmzPjtnUEjRB96P71tj1MqQd",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 642639698069,
-      "sol": 642.6397
+      "lamports": 642723149803,
+      "sol": 642.7231
     },
     {
       "address": "6YXa5aHa2wfoH5vPntqwK89Xf12Q5WkjvYezCKp1SKpV",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2246608889978,
-      "sol": 2246.6089
+      "lamports": 2246901028870,
+      "sol": 2246.901
     },
     {
       "address": "6aGUkwTHvp76K6WMVsRgczmtAAvM2JGGqckwvKSuUD7q",
@@ -655,8 +655,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:42.366Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:20.433Z"
       }
     },
     {
@@ -670,16 +670,16 @@
         "reason": null,
         "rpc_sol": 0.0977,
         "coingecko_sol": 0.0977,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:43.670Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:21.374Z"
       }
     },
     {
       "address": "74zn2wWjNriC8DHcXrzXcCNpXQ2CJTf2RTZmKNXmSTpB",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 9061291281784,
-      "sol": 9061.2913
+      "lamports": 9062471575269,
+      "sol": 9062.4716
     },
     {
       "address": "76J5SmY1G4qJ3KzGoQ2y2aPE7WyU41j2bfPweAoy63vc",
@@ -692,8 +692,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:44.364Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:21.939Z"
       }
     },
     {
@@ -707,44 +707,44 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:45.134Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:22.771Z"
       }
     },
     {
       "address": "77e1oBxAbwzV2oBszyxCJpFoE4eEzrQc2BvTQR1uPHL2",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1388158172786,
-      "sol": 1388.1582
+      "lamports": 1388338496325,
+      "sol": 1388.3385
     },
     {
       "address": "7AkRUCWjvFKKZzea9RWUN9sSXDfpB327f56zTQ1T3EDk",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2281249133872,
-      "sol": 2281.2491
+      "lamports": 2281545475260,
+      "sol": 2281.5455
     },
     {
       "address": "7LLV2SDAFVGdKEcQhaeeUYVR5EkA8JdRL2mm2aFNP7h",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1694391351912,
-      "sol": 1694.3914
+      "lamports": 1694611456970,
+      "sol": 1694.6115
     },
     {
       "address": "7RZcBeYdR9EUvJV8zyDzDhmyV2ihNW7n4WgQPTwHqBR5",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 509022920803,
-      "sol": 509.0229
+      "lamports": 509090573721,
+      "sol": 509.0906
     },
     {
       "address": "7UBFwxCavQt5ijVtR6cdq89cgg572EZ7ZDwJQPrRi68w",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 641652082900,
-      "sol": 641.6521
+      "lamports": 641735652919,
+      "sol": 641.7357
     },
     {
       "address": "7Xh5EnuWmgDKT23vBES6DsSfoKhKiC2xYjohrnVANcdn",
@@ -757,16 +757,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:46.157Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:23.602Z"
       }
     },
     {
       "address": "7uDtmnvSGwLn6xM27wV8mhaZRt4gk1RetCahPgCky7KW",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1809162442129,
-      "sol": 1809.1624
+      "lamports": 1809397456636,
+      "sol": 1809.3975
     },
     {
       "address": "7wGVJQJv7DD6isnV6TTtU7WtDmrVhPSbhJWzMA3JJWGd",
@@ -779,8 +779,8 @@
         "reason": null,
         "rpc_sol": 0.1931,
         "coingecko_sol": 0.1931,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:46.966Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:24.232Z"
       }
     },
     {
@@ -794,16 +794,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:47.804Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:24.784Z"
       }
     },
     {
       "address": "7y56APW51g4F5dLRV5Han63BdVx8LUfBpL1BcxYb2c5t",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2356609509591,
-      "sol": 2356.6095
+      "lamports": 2356915291630,
+      "sol": 2356.9153
     },
     {
       "address": "7zmReKTJwaNTJ2JHLfxBh6sY24DmnatTfVcGT834RkZe",
@@ -816,8 +816,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:48.543Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:25.529Z"
       }
     },
     {
@@ -831,8 +831,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:49.366Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:26.048Z"
       }
     },
     {
@@ -846,23 +846,23 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:51.654Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:26.633Z"
       }
     },
     {
       "address": "8QhzXfoZjdrEgUswiAhjFUz58KYa9HwkdiDaExF2ZU2S",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2306144912918,
-      "sol": 2306.1449
+      "lamports": 2306444960777,
+      "sol": 2306.445
     },
     {
       "address": "8a5VW8PhEhR96JyMKHD6gU5vuvVTFniXKYMBNnL3sk1B",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1795962127997,
-      "sol": 1795.9621
+      "lamports": 1796195427705,
+      "sol": 1796.1954
     },
     {
       "address": "8fJupVBcXKJLjQmS6RekDy96TJZrMt8G1RX2VgwybN2d",
@@ -875,8 +875,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:52.334Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:27.137Z"
       }
     },
     {
@@ -890,8 +890,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:54.416Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:27.817Z"
       }
     },
     {
@@ -905,8 +905,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:55.258Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:28.632Z"
       }
     },
     {
@@ -920,16 +920,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:56.216Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:29.426Z"
       }
     },
     {
       "address": "8prBqMtzJ1UWuJ5NQAP6Wg6abwTKkxPWdy7hZdYV3hGj",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2467106226107,
-      "sol": 2467.1062
+      "lamports": 2467434148376,
+      "sol": 2467.4341
     },
     {
       "address": "8vM6qZWgXNoFRa4MyeMtdvm5rcR1oHB5St3JLh84mJaz",
@@ -942,8 +942,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:56.929Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:30.153Z"
       }
     },
     {
@@ -957,8 +957,8 @@
         "reason": null,
         "rpc_sol": 0.0499,
         "coingecko_sol": 0.0499,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:22:59.052Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:31.533Z"
       }
     },
     {
@@ -972,8 +972,8 @@
       "address": "94TGdc4qfqttBJYU4tDsy8z2wyW5YDf7P3Z4rWYDDMsS",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1007649357285,
-      "sol": 1007.6494
+      "lamports": 1007780214900,
+      "sol": 1007.7802
     },
     {
       "address": "97uBb2coFZDFvgdqRJofvkFkJDY8idMPWjbBJ7yA92DE",
@@ -986,8 +986,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:00.349Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:32.433Z"
       }
     },
     {
@@ -1001,8 +1001,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:01.091Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:33.162Z"
       }
     },
     {
@@ -1016,65 +1016,65 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:01.859Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:33.763Z"
       }
     },
     {
       "address": "9eoGfE4cBRueQy9dw9ZE5oGHmnaVjYJ995ArgBadz55",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 9941053893668,
-      "sol": 9941.0539
+      "lamports": 9942348782116,
+      "sol": 9942.3488
     },
     {
       "address": "9exCVJFFK9aZL9EyxoYrnL8nRTzqXCxPo5HHue9xgab1",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1218247545951,
-      "sol": 1218.2475
+      "lamports": 1218406022220,
+      "sol": 1218.406
     },
     {
       "address": "9kE6J6n8qKtigD76AxzcnyiWJz59P55eG9xCVKuK6TbE",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2481094227258,
-      "sol": 2481.0942
+      "lamports": 2481417406074,
+      "sol": 2481.4174
     },
     {
       "address": "9t9GS8kA1p5k1nrdHa5k3BBYbDFLFMXh77cafiGKp2P3",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1837866863731,
-      "sol": 1837.8669
+      "lamports": 1838111147209,
+      "sol": 1838.1111
     },
     {
       "address": "9z7mbm3bR89eXEKmmp7Cp58EzUnixh17H77DSKNYzzgq",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1778385674839,
-      "sol": 1778.3857
+      "lamports": 1778616396094,
+      "sol": 1778.6164
     },
     {
       "address": "ASqtMsWYETuhhqKU6KV9wbJSC9idx9LwyoN2wp5xKZaS",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1815637186234,
-      "sol": 1815.6372
+      "lamports": 1815872741880,
+      "sol": 1815.8727
     },
     {
       "address": "ATgo1DkoyYunh8M9dPHS6wDwiSjpWmpcEFTS5SQ26etA",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2246995354598,
-      "sol": 2246.9954
+      "lamports": 2247287602810,
+      "sol": 2247.2876
     },
     {
       "address": "AbxfSv4tWzNfocFNwyodBAEQsYwubFjcDRsfsu94eYnL",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 757236475146,
-      "sol": 757.2365
+      "lamports": 757334959618,
+      "sol": 757.335
     },
     {
       "address": "Aiedj46ChjR8aZcbpttP1JsRoTrySisUAZbKtqCm8Xyh",
@@ -1087,8 +1087,8 @@
         "reason": null,
         "rpc_sol": 0.0498,
         "coingecko_sol": 0.0498,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:02.673Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:34.445Z"
       }
     },
     {
@@ -1102,8 +1102,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:05.361Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:35.699Z"
       }
     },
     {
@@ -1117,8 +1117,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:06.076Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:36.548Z"
       }
     },
     {
@@ -1132,37 +1132,37 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:08.370Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:37.166Z"
       }
     },
     {
       "address": "AzbheCvUVz9Gciy8hQk87LseWeMtZqnYRtzvtXRP4Ujc",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 4907804143956,
-      "sol": 4907.8041
+      "lamports": 4908459159240,
+      "sol": 4908.4592
     },
     {
       "address": "B4ccpQxmPoop36QjQhXpmsAhkH6NrNxQYsAqQZsmMja7",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 968854361624,
-      "sol": 968.8544
+      "lamports": 968980081242,
+      "sol": 968.9801
     },
     {
       "address": "BBoWjWz9Btht5uaD1PpLkHEx77PiYNMzUB8Wu5Kcuvfz",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1361508637730,
-      "sol": 1361.5086
+      "lamports": 1361685341784,
+      "sol": 1361.6853
     },
     {
       "address": "BfDB8oYFAJaPShkzWh4RQjiv1NSZczND8XiQi5txtSR9",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2037133121252,
-      "sol": 2037.1331
+      "lamports": 2037397424430,
+      "sol": 2037.3974
     },
     {
       "address": "BfgtmJXR34aD7P3SPtNS2tCEpHM4g2hLGot1GhekQGPL",
@@ -1175,23 +1175,23 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:09.335Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:38.360Z"
       }
     },
     {
       "address": "BkN2sSSxkypWyZxzXiYMoGLK4m9zHYTbsV8Q9ZtnBeD1",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1190220912021,
-      "sol": 1190.2209
+      "lamports": 1190375331814,
+      "sol": 1190.3753
     },
     {
       "address": "BkaGdkJVXQRcBJgsi8vnPb4cVQy22BvHKqwbjKCMxQ74",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1017347009722,
-      "sol": 1017.347
+      "lamports": 1017479080413,
+      "sol": 1017.4791
     },
     {
       "address": "Brru6RR1fRHMprvcYW9N1QCq6utzdVTKU1X4T22PfUdC",
@@ -1204,8 +1204,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:10.076Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:38.859Z"
       }
     },
     {
@@ -1219,8 +1219,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:11.050Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:39.875Z"
       }
     },
     {
@@ -1234,16 +1234,16 @@
         "reason": null,
         "rpc_sol": 0.0499,
         "coingecko_sol": 0.0499,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:12.668Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:40.719Z"
       }
     },
     {
       "address": "CL48SU9JtH32n7WvtdPmVzkCNsZgptPR4Ux3YxXfvB7W",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 4905744900208,
-      "sol": 4905.7449
+      "lamports": 4906399640656,
+      "sol": 4906.3996
     },
     {
       "address": "CRUWeVMvBqfybjEonmexvapL4MGJdtEAcsrt4h5PSHoD",
@@ -1256,8 +1256,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:13.438Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:41.347Z"
       }
     },
     {
@@ -1271,16 +1271,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:14.126Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:42.093Z"
       }
     },
     {
       "address": "CVzzbMxgrhd8Bzm26W3qLsYWmWNtY2n3hv9XzME5RSCw",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2136159894901,
-      "sol": 2136.1599
+      "lamports": 2136437084803,
+      "sol": 2136.4371
     },
     {
       "address": "CX2dWrHeBSEpomV9TtqMTgZAR81rwgvg2ygJTtL2JkFc",
@@ -1293,8 +1293,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:15.039Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:42.712Z"
       }
     },
     {
@@ -1308,16 +1308,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:15.886Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:43.509Z"
       }
     },
     {
       "address": "Co2tNBgziCNi2NbeLEJbSRhzL7g7F3MCXa4XEDPKE7zs",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 4549129583699,
-      "sol": 4549.1296
+      "lamports": 4549722756295,
+      "sol": 4549.7228
     },
     {
       "address": "CxcMo7SXmXGoTfPLruEWHsxfnVzdhSVnYQD4ZZ4BVaue",
@@ -1330,30 +1330,30 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:16.582Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:44.069Z"
       }
     },
     {
       "address": "D1L1L7GfNGHadZuypRN34K2zWoHbGd4oD5cuTRzz4zuv",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1290204133186,
-      "sol": 1290.2041
+      "lamports": 1290384668368,
+      "sol": 1290.3847
     },
     {
       "address": "D2zHN5W3Yozt25LSC872mqUqfzysfyoAgW632EZHGEF2",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 4769151401776,
-      "sol": 4769.1514
+      "lamports": 4769772191908,
+      "sol": 4769.7722
     },
     {
       "address": "DAefHfrEuqS9VJaMZTJUVxa9hMMroFYdx8mAxCFuFKXH",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2165746988755,
-      "sol": 2165.747
+      "lamports": 2166028678619,
+      "sol": 2166.0287
     },
     {
       "address": "DCHbSneVTHz8Y83ry6UWvitQRfWiKR95ZjkqmyNCUKeH",
@@ -1366,16 +1366,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:17.323Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:44.772Z"
       }
     },
     {
       "address": "DDMMbxN45EdwTMVUHNGR3u5pHYsESUekbj1LRYAX6M6X",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2317648522582,
-      "sol": 2317.6485
+      "lamports": 2317949887583,
+      "sol": 2317.9499
     },
     {
       "address": "DG4MP9yykjVKZjQPoTA3eZsVx3BKTiKEQ5oG4Pt1WVFW",
@@ -1388,30 +1388,30 @@
         "reason": null,
         "rpc_sol": 0.0492,
         "coingecko_sol": 0.0492,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:18.207Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:45.430Z"
       }
     },
     {
       "address": "DJ3yQ1mVpqyFaBf8g8iiFYWLmwAokrKJSJMhVjfhG3UV",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1622263455715,
-      "sol": 1622.2635
+      "lamports": 1622474190929,
+      "sol": 1622.4742
     },
     {
       "address": "DL3b1y6erUJEuEPEBhMQqtrkMaGSafDaDe16Q1tTC1s2",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1267455873044,
-      "sol": 1267.4559
+      "lamports": 1267620405405,
+      "sol": 1267.6204
     },
     {
       "address": "DNmd7ixmDFDv5JrDGsxKSNQBmpAafk5bE3pF4UU5xz8r",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2734844604849,
-      "sol": 2734.8446
+      "lamports": 2735200271809,
+      "sol": 2735.2003
     },
     {
       "address": "DWjfUh3vwj5wHhEjWmAWyTg1xYNa3sn7rmZY3Y2LzSUS",
@@ -1424,8 +1424,8 @@
         "reason": null,
         "rpc_sol": 0.0011,
         "coingecko_sol": 0.0011,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:18.988Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:45.960Z"
       }
     },
     {
@@ -1439,8 +1439,8 @@
         "reason": null,
         "rpc_sol": 0.3362,
         "coingecko_sol": 0.3362,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:19.961Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:46.617Z"
       }
     },
     {
@@ -1454,16 +1454,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:20.819Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:47.427Z"
       }
     },
     {
       "address": "Dc1AJMxVMkh3uH52sbk8kjWcitSUUdumNubt8aEKMwk3",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2142725473239,
-      "sol": 2142.7255
+      "lamports": 2143003463937,
+      "sol": 2143.0035
     },
     {
       "address": "DctN9BkAbsWeX113ypXLeGEnRfcxyYqBUSFniWtTE7rq",
@@ -1476,8 +1476,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:21.668Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:48.323Z"
       }
     },
     {
@@ -1491,16 +1491,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:22.469Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:48.973Z"
       }
     },
     {
       "address": "DiTNDkvgBZVK3USxDe5q3P7rAgC7Ssgg33QUwnBWX5az",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 8131508647164,
-      "sol": 8131.5086
+      "lamports": 8132593911219,
+      "sol": 8132.5939
     },
     {
       "address": "Dpsu3tKjYbDkw1Z8ttkHfRUxaz49zYFVfbssmd4xsNgD",
@@ -1513,23 +1513,23 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:23.434Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:49.618Z"
       }
     },
     {
       "address": "DqY498Hxk6N7fwFP3w7V8UBuZeQYnoz9d9M2jSUW5Yza",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1351168933549,
-      "sol": 1351.1689
+      "lamports": 1351344451965,
+      "sol": 1351.3445
     },
     {
       "address": "DyafEmcPs7riWzRd13jNxvytn8D1MpjnmRkj6qsnMKe",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1729688258432,
-      "sol": 1729.6883
+      "lamports": 1729912739718,
+      "sol": 1729.9127
     },
     {
       "address": "E6aNgrbM9jwn3jAY5oDQhKvEvGPMPLhZnqaGtSEHNZXL",
@@ -1542,23 +1542,23 @@
         "reason": null,
         "rpc_sol": 0.0499,
         "coingecko_sol": 0.0499,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:24.328Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:50.509Z"
       }
     },
     {
       "address": "EFevnx7Sg7UHvdydBna7sydqpfBkXidoVCa4Ms6fwMVX",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 14484944664763,
-      "sol": 14484.9447
+      "lamports": 14486831820770,
+      "sol": 14486.8318
     },
     {
       "address": "EPgrVfDkSFsWnnhd1PvyJDsA688G4haJLfpXzTP9ZEhc",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 4028730135613,
-      "sol": 4028.7301
+      "lamports": 4029267826088,
+      "sol": 4029.2678
     },
     {
       "address": "EQBdcNcuX4kXVv79nGS3HN9JiUTac9rUiMu2sLRLkQQg",
@@ -1571,8 +1571,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:25.139Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:52.008Z"
       }
     },
     {
@@ -1593,8 +1593,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:25.993Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:52.654Z"
       }
     },
     {
@@ -1608,8 +1608,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:26.782Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:53.401Z"
       }
     },
     {
@@ -1623,8 +1623,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:27.812Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:54.689Z"
       }
     },
     {
@@ -1638,23 +1638,23 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:29.075Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:55.436Z"
       }
     },
     {
       "address": "Excx3DU7pammSb7hC2kUDBr9VjtRa34Dqcjo9oAeRMqa",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 649284628718,
-      "sol": 649.2846
+      "lamports": 649369069057,
+      "sol": 649.3691
     },
     {
       "address": "EygzkW7Z46weJAeDLcbAkwCzBitvEzdcLinwyTa4aWoL",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 3995731093045,
-      "sol": 3995.7311
+      "lamports": 3996264379333,
+      "sol": 3996.2644
     },
     {
       "address": "F3Wn6asxXxeRVAV8g3wakS3tiaL5j8HP26jY2i4huGaF",
@@ -1667,23 +1667,23 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:31.910Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:55.969Z"
       }
     },
     {
       "address": "FH8RDnaYQUBXG9wMu95DoEgyZ6ubqyZ96r1B2ysLDWAj",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 977659517856,
-      "sol": 977.6595
+      "lamports": 977786671724,
+      "sol": 977.7867
     },
     {
       "address": "FHpgoLp5fW6TUyuUimfe4qMeJarBSwsfUJ7YFu2LMExr",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1420090060493,
-      "sol": 1420.0901
+      "lamports": 1420274532175,
+      "sol": 1420.2745
     },
     {
       "address": "FRk81tjhKGahbz6V6nUoMjwdtTFnuqYZv471ujpCv3sW",
@@ -1696,16 +1696,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:33.517Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:56.559Z"
       }
     },
     {
       "address": "FSjzZDyXaExp8ZroNkGrgUGAfmiUUT2abwamX8ibBiDY",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1819633853704,
-      "sol": 1819.6339
+      "lamports": 1819870228511,
+      "sol": 1819.8702
     },
     {
       "address": "FUvi7kJ2bHSLjJMQjX8pDNRTE5oJ8n25nf9r3hL61EHB",
@@ -1718,8 +1718,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:34.330Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:57.422Z"
       }
     },
     {
@@ -1733,16 +1733,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:35.059Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:58.094Z"
       }
     },
     {
       "address": "Fd4ELRY6ZCyhD5VCHHp9jcRqYAj5YAuU8PMcruXgNNVG",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1713699759742,
-      "sol": 1713.6998
+      "lamports": 1713922643387,
+      "sol": 1713.9226
     },
     {
       "address": "FeGfsu1WXyVvKJiovVvHgQjoS36Y1WhCtVj63UFrynxz",
@@ -1755,8 +1755,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:35.843Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:58.921Z"
       }
     },
     {
@@ -1770,23 +1770,23 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:36.577Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:47:59.779Z"
       }
     },
     {
       "address": "Fi7HfH6sknyGKVfYfqWA5JRHF7Eom4Kk1cPcU6DZEiTA",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2037738525138,
-      "sol": 2037.7385
+      "lamports": 2038002991304,
+      "sol": 2038.003
     },
     {
       "address": "FoDd57QZzk7DyvJDjqPJxL5fp9xJSgJtG1vdPpGvsX2k",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1857276854040,
-      "sol": 1857.2769
+      "lamports": 1857523717503,
+      "sol": 1857.5237
     },
     {
       "address": "G8QouVVpZ1jk977vGLkYiJrmDBmzBfYqAp75RoY4zEZM",
@@ -1799,23 +1799,23 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:37.351Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:00.494Z"
       }
     },
     {
       "address": "G98zbtMBoK2bV1VNge8LvgPx7HoNG7dYkELv5TTp9iom",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 4578501350056,
-      "sol": 4578.5014
+      "lamports": 4579097730175,
+      "sol": 4579.0977
     },
     {
       "address": "GD9J2qEJ3s9dU8aXPewhNGQdYn42mQYv3gsn1d9ftgmF",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2244630916970,
-      "sol": 2244.6309
+      "lamports": 2244922501432,
+      "sol": 2244.9225
     },
     {
       "address": "GKNrt8JeHuZJt8zoDmeWZkUTGboXYQnk1jKc9knACWm4",
@@ -1828,8 +1828,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:38.746Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:01.257Z"
       }
     },
     {
@@ -1843,30 +1843,30 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:39.577Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:02.463Z"
       }
     },
     {
       "address": "GMnNnviP2HZBAQnosobrcqpYQ9QaT5gukkwhF9x6vYEE",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1627819708165,
-      "sol": 1627.8197
+      "lamports": 1628030917394,
+      "sol": 1628.0309
     },
     {
       "address": "GP2uPGWb9rthAwecpBfW9k7fm591LpSmzFePyRk19i1o",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1325092665694,
-      "sol": 1325.0927
+      "lamports": 1325264576718,
+      "sol": 1325.2646
     },
     {
       "address": "Ghc1f4eD3FdwVSSiYdFCZTeuB6mF5C4Z3G56YJ9gZYcy",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1127338738126,
-      "sol": 1127.3387
+      "lamports": 1127485179663,
+      "sol": 1127.4852
     },
     {
       "address": "GsPN84vEq1AwYmHgTFSgyGQkmMUJkabVLLhwKGXN4E3o",
@@ -1879,16 +1879,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:40.272Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:03.093Z"
       }
     },
     {
       "address": "HA7QUGWmH6Y5EEjZMK12GdTwbGTGeRJfMidTm7tRprCe",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1906622644076,
-      "sol": 1906.6226
+      "lamports": 1906870872387,
+      "sol": 1906.8709
     },
     {
       "address": "HBAvbVG6oJMA7A3gm93EhJok7wjEC7sDCdU19Bp9BVtF",
@@ -1901,16 +1901,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:41.297Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:04.273Z"
       }
     },
     {
       "address": "HHUU9yMndzsmsGfwLZT1S92dXNVjNqdFmvrSy1mVHevf",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1577072229367,
-      "sol": 1577.0722
+      "lamports": 1577277031628,
+      "sol": 1577.277
     },
     {
       "address": "HNV8VfJ6K8wRk3qUgsF4AKFBRJDBzgUF8uPWENcGnas9",
@@ -1923,16 +1923,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:42.353Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:05.048Z"
       }
     },
     {
       "address": "HTxWGwXxQVvjDvacFkPoqRFvR3xeAPCkEWERRcCYPcP6",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 4042420123749,
-      "sol": 4042.4201
+      "lamports": 4042947225175,
+      "sol": 4042.9472
     },
     {
       "address": "HX22YmJgCstbQpC3xHqwQ1PTC57C6ujo9fcvcMZhNm9o",
@@ -1945,16 +1945,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:43.470Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:06.221Z"
       }
     },
     {
       "address": "Hb6jXLHLsn1k71HcWsupyJ6spx2vqroP9SfYRhdXzMe",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1345815528909,
-      "sol": 1345.8155
+      "lamports": 1345990133876,
+      "sol": 1345.9901
     },
     {
       "address": "HhrecHsJzprsHbgBSAKmVMo9BJcSpZVQ9ozuUQGVb7zj",
@@ -1967,8 +1967,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:44.460Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:07.032Z"
       }
     },
     {
@@ -1982,23 +1982,23 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:45.451Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:07.537Z"
       }
     },
     {
       "address": "HsdWscPsqZpd9RZ7oFoMn7hCnHu5Lsar8dPRGcmYxPQ5",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 627747129568,
-      "sol": 627.7471
+      "lamports": 627828566987,
+      "sol": 627.8286
     },
     {
       "address": "HxaqRorZSop5nmfpt4X5cqyAvf4X2LYYa25vP1oJdgMQ",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1615921164529,
-      "sol": 1615.9212
+      "lamports": 1616131075841,
+      "sol": 1616.1311
     },
     {
       "address": "Hzf7wiWSXYFBWQxtEQ1aTPbHQ3kJRYtMH26rYbcVpJqY",
@@ -2011,16 +2011,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:46.347Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:08.355Z"
       }
     },
     {
       "address": "J7t5zNxjZtdF6CMtcDwV5NpwYw8jWZDHSXZoDYNAoTq2",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 30628035835780,
-      "sol": 30628.0358
+      "lamports": 30632125696163,
+      "sol": 30632.1257
     },
     {
       "address": "JBdiFqNUEt56dhTsZ7tv1ftPTCqijeYiqdn6zxhSxc7W",
@@ -2033,8 +2033,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:47.251Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:09.012Z"
       }
     },
     {
@@ -2048,8 +2048,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:48.257Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:10.431Z"
       }
     },
     {
@@ -2063,8 +2063,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:49.348Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:11.067Z"
       }
     },
     {
@@ -2078,23 +2078,23 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:50.372Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:11.893Z"
       }
     },
     {
       "address": "V9aZ4YBTuEXDnAgSs7B1EMQJQSQHkDZcMC2sv5uFGgt",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1167406621180,
-      "sol": 1167.4066
+      "lamports": 1167558074017,
+      "sol": 1167.5581
     },
     {
       "address": "X5yZaT794b5NQzwnRz48J6XxXc8Va7uu8LECTSXWSa8",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 883599826626,
-      "sol": 883.5998
+      "lamports": 883714848241,
+      "sol": 883.7148
     },
     {
       "address": "YS7ctxcmZqUrUKYMXkLqyZv52SsFm2aSeeMQUHXt63d",
@@ -2107,8 +2107,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:52.099Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:12.606Z"
       }
     },
     {
@@ -2122,16 +2122,16 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:53.109Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:13.390Z"
       }
     },
     {
       "address": "eYvNxhMFbiDQxK5332uQCKLRgfwBm5SZjq7WTZNpqQJ",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1637019117820,
-      "sol": 1637.0191
+      "lamports": 1637231769882,
+      "sol": 1637.2318
     },
     {
       "address": "eaznYp3wZ7jpWY9VM6JiwU2WWWr9gvaEJWo2yU1F7WA",
@@ -2144,8 +2144,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:53.994Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:14.068Z"
       }
     },
     {
@@ -2159,23 +2159,23 @@
         "reason": null,
         "rpc_sol": 0.0499,
         "coingecko_sol": 0.0499,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:55.083Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:14.843Z"
       }
     },
     {
       "address": "iL7NHdQ9puKRZRk5ZycWZYhuhrqNsbgBeqECUgt4pzV",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 1252007208957,
-      "sol": 1252.0072
+      "lamports": 1252169637874,
+      "sol": 1252.1696
     },
     {
       "address": "jqczzjvUPnYhRb4pY9m92bLteAy4h4NsV78a7c3sT9C",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 2780715482240,
-      "sol": 2780.7155
+      "lamports": 2781085548032,
+      "sol": 2781.0855
     },
     {
       "address": "tDZVvSGUwWBAS7CS1A5Viozc6pXcMzDxkZeF5K8kzNz",
@@ -2188,8 +2188,8 @@
         "reason": null,
         "rpc_sol": 0.05,
         "coingecko_sol": 0.05,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:23:55.994Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:48:15.434Z"
       }
     }
   ],
@@ -2209,1225 +2209,1225 @@
     },
     {
       "address": "J7t5zNxjZtdF6CMtcDwV5NpwYw8jWZDHSXZoDYNAoTq2",
-      "lamports": 30628035835780,
+      "lamports": 30632125696163,
       "staker": "DYqVh1Tecv2DdyzS7UhFhkZipe7mvAiAgFDKvoMDR59h",
       "withdrawer": "DYqVh1Tecv2DdyzS7UhFhkZipe7mvAiAgFDKvoMDR59h",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
       "status": "active",
-      "delegated_lamports": 30626155503452,
+      "delegated_lamports": 30630224773872,
       "activation_epoch": "600",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 30628.0358
+      "sol": 30632.1257
     },
     {
       "address": "EFevnx7Sg7UHvdydBna7sydqpfBkXidoVCa4Ms6fwMVX",
-      "lamports": 14484944664763,
+      "lamports": 14486831820770,
       "staker": "7wGVJQJv7DD6isnV6TTtU7WtDmrVhPSbhJWzMA3JJWGd",
       "withdrawer": "7wGVJQJv7DD6isnV6TTtU7WtDmrVhPSbhJWzMA3JJWGd",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 14479620780250,
+      "delegated_lamports": 14481496051793,
       "activation_epoch": "1040",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 14484.9447
+      "sol": 14486.8318
     },
     {
       "address": "37iNQtktpH4KLr8LLABmQTazwiszC8r8G2jwFScchLef",
-      "lamports": 10788005039508,
+      "lamports": 10789410249006,
       "staker": "Dpsu3tKjYbDkw1Z8ttkHfRUxaz49zYFVfbssmd4xsNgD",
       "withdrawer": "Dpsu3tKjYbDkw1Z8ttkHfRUxaz49zYFVfbssmd4xsNgD",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 10781779875552,
+      "delegated_lamports": 10783176235670,
       "activation_epoch": "956",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 10788.005
+      "sol": 10789.4102
     },
     {
       "address": "9eoGfE4cBRueQy9dw9ZE5oGHmnaVjYJ995ArgBadz55",
-      "lamports": 9941053893668,
+      "lamports": 9942348782116,
       "staker": "DctN9BkAbsWeX113ypXLeGEnRfcxyYqBUSFniWtTE7rq",
       "withdrawer": "DctN9BkAbsWeX113ypXLeGEnRfcxyYqBUSFniWtTE7rq",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 9935317279485,
+      "delegated_lamports": 9936604013305,
       "activation_epoch": "865",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 9941.0539
+      "sol": 9942.3488
     },
     {
       "address": "74zn2wWjNriC8DHcXrzXcCNpXQ2CJTf2RTZmKNXmSTpB",
-      "lamports": 9061291281784,
+      "lamports": 9062471575269,
       "staker": "DgSw4xddGFstqKritSBv6WgWuAhXB4ypEqe5ui6pGZUC",
       "withdrawer": "DgSw4xddGFstqKritSBv6WgWuAhXB4ypEqe5ui6pGZUC",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 9056062144139,
+      "delegated_lamports": 9057235004664,
       "activation_epoch": "821",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 9061.2913
+      "sol": 9062.4716
     },
     {
       "address": "DiTNDkvgBZVK3USxDe5q3P7rAgC7Ssgg33QUwnBWX5az",
-      "lamports": 8131508647164,
+      "lamports": 8132593911219,
       "staker": "2HQ23srVTBhDPHTfzc171TWwAQPi2kVxG7jpzKgepzcx",
       "withdrawer": "2HQ23srVTBhDPHTfzc171TWwAQPi2kVxG7jpzKgepzcx",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
       "status": "active",
-      "delegated_lamports": 8126797159572,
+      "delegated_lamports": 8127876959982,
       "activation_epoch": "669",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 8131.5086
+      "sol": 8132.5939
     },
     {
       "address": "2bBYKMVVYUxuMX5C5MM4pxxmvrPpZifLyhy5YfBJamL3",
-      "lamports": 5664816099842,
+      "lamports": 5665609544730,
       "staker": "ByiAJ9NpSb8SoyBinqjFNazWgDhFWhBmpuxQw5t4utcC",
       "withdrawer": "ByiAJ9NpSb8SoyBinqjFNazWgDhFWhBmpuxQw5t4utcC",
       "voter": "CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1",
       "status": "active",
-      "delegated_lamports": 5657955893111,
+      "delegated_lamports": 5658743929873,
       "activation_epoch": "618",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 5664.8161
+      "sol": 5665.6095
     },
     {
       "address": "AzbheCvUVz9Gciy8hQk87LseWeMtZqnYRtzvtXRP4Ujc",
-      "lamports": 4907804143956,
+      "lamports": 4908459159240,
       "staker": "hBpphdMvtnZWtgnorayBzyFkq85QnQbtdYuKpJfhbwj",
       "withdrawer": "hBpphdMvtnZWtgnorayBzyFkq85QnQbtdYuKpJfhbwj",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
       "status": "active",
-      "delegated_lamports": 4904959602548,
+      "delegated_lamports": 4905611320228,
       "activation_epoch": "601",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 4907.8041
+      "sol": 4908.4592
     },
     {
       "address": "CL48SU9JtH32n7WvtdPmVzkCNsZgptPR4Ux3YxXfvB7W",
-      "lamports": 4905744900208,
+      "lamports": 4906399640656,
       "staker": "E6aNgrbM9jwn3jAY5oDQhKvEvGPMPLhZnqaGtSEHNZXL",
       "withdrawer": "E6aNgrbM9jwn3jAY5oDQhKvEvGPMPLhZnqaGtSEHNZXL",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
       "status": "active",
-      "delegated_lamports": 4902901551373,
+      "delegated_lamports": 4903552995601,
       "activation_epoch": "602",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 4905.7449
+      "sol": 4906.3996
     },
     {
       "address": "D2zHN5W3Yozt25LSC872mqUqfzysfyoAgW632EZHGEF2",
-      "lamports": 4769151401776,
+      "lamports": 4769772191908,
       "staker": "5zUW8muUtNVsxair3GuwEDY2w3BTSMoUi5vViMpLYxZb",
       "withdrawer": "5zUW8muUtNVsxair3GuwEDY2w3BTSMoUi5vViMpLYxZb",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 4763149244497,
+      "delegated_lamports": 4763766125171,
       "activation_epoch": "984",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 4769.1514
+      "sol": 4769.7722
     },
     {
       "address": "G98zbtMBoK2bV1VNge8LvgPx7HoNG7dYkELv5TTp9iom",
-      "lamports": 4578501350056,
+      "lamports": 4579097730175,
       "staker": "5PrJdSobZ624sX3ZBaeN3eLR5aQ1gLc9bhqbbnYKi3E6",
       "withdrawer": "5PrJdSobZ624sX3ZBaeN3eLR5aQ1gLc9bhqbbnYKi3E6",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 4575858035726,
+      "delegated_lamports": 4576450660110,
       "activation_epoch": "846",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 4578.5014
+      "sol": 4579.0977
     },
     {
       "address": "Co2tNBgziCNi2NbeLEJbSRhzL7g7F3MCXa4XEDPKE7zs",
-      "lamports": 4549129583699,
+      "lamports": 4549722756295,
       "staker": "FeGfsu1WXyVvKJiovVvHgQjoS36Y1WhCtVj63UFrynxz",
       "withdrawer": "FeGfsu1WXyVvKJiovVvHgQjoS36Y1WhCtVj63UFrynxz",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 4546551923564,
+      "delegated_lamports": 4547142597795,
       "activation_epoch": "733",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 4549.1296
+      "sol": 4549.7228
     },
     {
       "address": "2KAjCipMm2yCx2e1D3v1JnyMK1iQk4QyNekV2bvzz7ok",
-      "lamports": 4093629607193,
+      "lamports": 4094203600840,
       "staker": "73mhLnakCCo6yKTgXD42KuWXRcmcex7xKq1Mnzi67fKx",
       "withdrawer": "73mhLnakCCo6yKTgXD42KuWXRcmcex7xKq1Mnzi67fKx",
       "voter": "CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1",
       "status": "active",
-      "delegated_lamports": 4093076640951,
+      "delegated_lamports": 4093646722253,
       "activation_epoch": "605",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 4093.6296
+      "sol": 4094.2036
     },
     {
       "address": "HTxWGwXxQVvjDvacFkPoqRFvR3xeAPCkEWERRcCYPcP6",
-      "lamports": 4042420123749,
+      "lamports": 4042947225175,
       "staker": "DaiiwW63b4rTs4tQrMTFMbpvUMK5oDTZoSJQX6qDJqK",
       "withdrawer": "DaiiwW63b4rTs4tQrMTFMbpvUMK5oDTZoSJQX6qDJqK",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 4040129324802,
+      "delegated_lamports": 4040654206146,
       "activation_epoch": "752",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 4042.4201
+      "sol": 4042.9472
     },
     {
       "address": "EPgrVfDkSFsWnnhd1PvyJDsA688G4haJLfpXzTP9ZEhc",
-      "lamports": 4028730135613,
+      "lamports": 4029267826088,
       "staker": "7zmReKTJwaNTJ2JHLfxBh6sY24DmnatTfVcGT834RkZe",
       "withdrawer": "7zmReKTJwaNTJ2JHLfxBh6sY24DmnatTfVcGT834RkZe",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
       "status": "active",
-      "delegated_lamports": 4026394692931,
+      "delegated_lamports": 4026929676461,
       "activation_epoch": "655",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 4028.7301
+      "sol": 4029.2678
     },
     {
       "address": "2YMHveW38WyULudDXynq67dWm51Exp4ZffJqyu4U87JA",
-      "lamports": 4018067821091,
+      "lamports": 4018630181831,
       "staker": "F3Wn6asxXxeRVAV8g3wakS3tiaL5j8HP26jY2i4huGaF",
       "withdrawer": "F3Wn6asxXxeRVAV8g3wakS3tiaL5j8HP26jY2i4huGaF",
       "voter": "CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1",
       "status": "active",
-      "delegated_lamports": 4010123846070,
+      "delegated_lamports": 4010682373755,
       "activation_epoch": "635",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 4018.0678
+      "sol": 4018.6302
     },
     {
       "address": "EygzkW7Z46weJAeDLcbAkwCzBitvEzdcLinwyTa4aWoL",
-      "lamports": 3995731093045,
+      "lamports": 3996264379333,
       "staker": "RWgxDj4iiTuJePMZjFJY8fukCov4Ysp9huz624VGA3R",
       "withdrawer": "RWgxDj4iiTuJePMZjFJY8fukCov4Ysp9huz624VGA3R",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
       "status": "active",
-      "delegated_lamports": 3993414761123,
+      "delegated_lamports": 3993945362639,
       "activation_epoch": "662",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 3995.7311
+      "sol": 3996.2644
     },
     {
       "address": "3VT3GMAhhCarpCiSBQnoWzyqp1572tiJsH99weFHGNKe",
-      "lamports": 2840964821692,
+      "lamports": 2841334274137,
       "staker": "7768HYxFFpwHd4wkyQYiAf7hZPJ6Ry8AbaALQtBifFWM",
       "withdrawer": "7768HYxFFpwHd4wkyQYiAf7hZPJ6Ry8AbaALQtBifFWM",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2834705396893,
+      "delegated_lamports": 2835072522692,
       "activation_epoch": "929",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2840.9648
+      "sol": 2841.3343
     },
     {
       "address": "jqczzjvUPnYhRb4pY9m92bLteAy4h4NsV78a7c3sT9C",
-      "lamports": 2780715482240,
+      "lamports": 2781085548032,
       "staker": "EqXA1jjunz3pzj93cEHPjqT2gqZQepJLqzFNJWgsQP6y",
       "withdrawer": "EqXA1jjunz3pzj93cEHPjqT2gqZQepJLqzFNJWgsQP6y",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
       "status": "active",
-      "delegated_lamports": 2771168568911,
+      "delegated_lamports": 2771536771647,
       "activation_epoch": "703",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2780.7155
+      "sol": 2781.0855
     },
     {
       "address": "5N5CPXyKxmfQyrAEnbmQHfpSdfLPLJ8zJBECJrC4L8cf",
-      "lamports": 2754666813614,
+      "lamports": 2755025411196,
       "staker": "G8QouVVpZ1jk977vGLkYiJrmDBmzBfYqAp75RoY4zEZM",
       "withdrawer": "G8QouVVpZ1jk977vGLkYiJrmDBmzBfYqAp75RoY4zEZM",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2751419059556,
+      "delegated_lamports": 2751775398851,
       "activation_epoch": "989",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2754.6668
+      "sol": 2755.0254
     },
     {
       "address": "5w16AxkxrRB82kVeTCT5brqesETWG5RtPXyGMzfZ88FT",
-      "lamports": 2742843282043,
+      "lamports": 2743208307601,
       "staker": "2cYrZBaBTrASxxNM6Tkgzw1JcUTdzA3Xbm3DKQxwXnjE",
       "withdrawer": "2cYrZBaBTrASxxNM6Tkgzw1JcUTdzA3Xbm3DKQxwXnjE",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
       "status": "active",
-      "delegated_lamports": 2733425715100,
+      "delegated_lamports": 2733788902976,
       "activation_epoch": "696",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2742.8433
+      "sol": 2743.2083
     },
     {
       "address": "DNmd7ixmDFDv5JrDGsxKSNQBmpAafk5bE3pF4UU5xz8r",
-      "lamports": 2734844604849,
+      "lamports": 2735200271809,
       "staker": "3ACQD1bJenaC1bF9LtayUyUuTML8NroDWqogwtV6v6hW",
       "withdrawer": "3ACQD1bJenaC1bF9LtayUyUuTML8NroDWqogwtV6v6hW",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 2726117686843,
+      "delegated_lamports": 2726471855781,
       "activation_epoch": "714",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2734.8446
+      "sol": 2735.2003
     },
     {
       "address": "5MYRH1qMPX5A3VqzokMzxbNSWop8c4PMyN1CGQTHWSQ7",
-      "lamports": 2714692513384,
+      "lamports": 2715046490972,
       "staker": "BfgtmJXR34aD7P3SPtNS2tCEpHM4g2hLGot1GhekQGPL",
       "withdrawer": "BfgtmJXR34aD7P3SPtNS2tCEpHM4g2hLGot1GhekQGPL",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 2713168978720,
+      "delegated_lamports": 2713521465401,
       "activation_epoch": "718",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2714.6925
+      "sol": 2715.0465
     },
     {
       "address": "45YFyEjUMUUXtEJVmanGRfHFuhe75LKhoXQbx8ZrLD6g",
-      "lamports": 2609125075314,
+      "lamports": 2609464347705,
       "staker": "8njxVa47bNArLgegWsW9XvFB3nPqz6YLsxwQhvyx5yqi",
       "withdrawer": "8njxVa47bNArLgegWsW9XvFB3nPqz6YLsxwQhvyx5yqi",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2603142282658,
+      "delegated_lamports": 2603479418464,
       "activation_epoch": "924",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2609.1251
+      "sol": 2609.4643
     },
     {
       "address": "9kE6J6n8qKtigD76AxzcnyiWJz59P55eG9xCVKuK6TbE",
-      "lamports": 2481094227258,
+      "lamports": 2481417406074,
       "staker": "HjSnbBrCSTuQxS3Ar6r4LLqrGD45eU1gvFnjQkYXzZ4w",
       "withdrawer": "HjSnbBrCSTuQxS3Ar6r4LLqrGD45eU1gvFnjQkYXzZ4w",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2479660767582,
+      "delegated_lamports": 2479981911163,
       "activation_epoch": "793",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2481.0942
+      "sol": 2481.4174
     },
     {
       "address": "8prBqMtzJ1UWuJ5NQAP6Wg6abwTKkxPWdy7hZdYV3hGj",
-      "lamports": 2467106226107,
+      "lamports": 2467434148376,
       "staker": "Bx43NmtdwC6oEb2mFPNb52eZVo2rzizkbBbLsh1nUmJ8",
       "withdrawer": "Bx43NmtdwC6oEb2mFPNb52eZVo2rzizkbBbLsh1nUmJ8",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
       "status": "active",
-      "delegated_lamports": 2455584665848,
+      "delegated_lamports": 2455910937228,
       "activation_epoch": "707",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2467.1062
+      "sol": 2467.4341
     },
     {
       "address": "4gvaGbMB2Pa7UqYNL6DF4dV4XRGS7irkcYECBYJK3Zv5",
-      "lamports": 2461244870119,
+      "lamports": 2461572013294,
       "staker": "tDZVvSGUwWBAS7CS1A5Viozc6pXcMzDxkZeF5K8kzNz",
       "withdrawer": "tDZVvSGUwWBAS7CS1A5Viozc6pXcMzDxkZeF5K8kzNz",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
       "status": "active",
-      "delegated_lamports": 2449750564565,
+      "delegated_lamports": 2450076060773,
       "activation_epoch": "603",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2461.2449
+      "sol": 2461.572
     },
     {
       "address": "7y56APW51g4F5dLRV5Han63BdVx8LUfBpL1BcxYb2c5t",
-      "lamports": 2356609509591,
+      "lamports": 2356915291630,
       "staker": "6AQbj43Nt2VuewpQbSALTjSnwYLqs6FkkyU9jRvZc2n",
       "withdrawer": "6AQbj43Nt2VuewpQbSALTjSnwYLqs6FkkyU9jRvZc2n",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2346180162729,
+      "delegated_lamports": 2346484019090,
       "activation_epoch": "818",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2356.6095
+      "sol": 2356.9153
     },
     {
       "address": "DDMMbxN45EdwTMVUHNGR3u5pHYsESUekbj1LRYAX6M6X",
-      "lamports": 2317648522582,
+      "lamports": 2317949887583,
       "staker": "2yTye7G68XD49meNw6tydDH7boJk1jULxNX1TZfHtLmo",
       "withdrawer": "2yTye7G68XD49meNw6tydDH7boJk1jULxNX1TZfHtLmo",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2312289461367,
+      "delegated_lamports": 2312588928507,
       "activation_epoch": "923",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2317.6485
+      "sol": 2317.9499
     },
     {
       "address": "8QhzXfoZjdrEgUswiAhjFUz58KYa9HwkdiDaExF2ZU2S",
-      "lamports": 2306144912918,
+      "lamports": 2306444960777,
       "staker": "4AzkizmddDjz3zVFETWuM1FaFDnPfp73HSyrtNFfc1U6",
       "withdrawer": "4AzkizmddDjz3zVFETWuM1FaFDnPfp73HSyrtNFfc1U6",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2302183390402,
+      "delegated_lamports": 2302481548694,
       "activation_epoch": "957",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2306.1449
+      "sol": 2306.445
     },
     {
       "address": "7AkRUCWjvFKKZzea9RWUN9sSXDfpB327f56zTQ1T3EDk",
-      "lamports": 2281249133872,
+      "lamports": 2281545475260,
       "staker": "c4peEHk5appgGGZqHaxt6yzbMvvtAn9HwgXqJWeAiBA",
       "withdrawer": "c4peEHk5appgGGZqHaxt6yzbMvvtAn9HwgXqJWeAiBA",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 2271398779698,
+      "delegated_lamports": 2271693872935,
       "activation_epoch": "726",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2281.2491
+      "sol": 2281.5455
     },
     {
       "address": "ATgo1DkoyYunh8M9dPHS6wDwiSjpWmpcEFTS5SQ26etA",
-      "lamports": 2246995354598,
+      "lamports": 2247287602810,
       "staker": "8CqF6k52HTdftCgRRVUAEE1a1RBW1d2MtAW7Zh9nL1Vr",
       "withdrawer": "8CqF6k52HTdftCgRRVUAEE1a1RBW1d2MtAW7Zh9nL1Vr",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2242338891150,
+      "delegated_lamports": 2242629298914,
       "activation_epoch": "936",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2246.9954
+      "sol": 2247.2876
     },
     {
       "address": "6YXa5aHa2wfoH5vPntqwK89Xf12Q5WkjvYezCKp1SKpV",
-      "lamports": 2246608889978,
+      "lamports": 2246901028870,
       "staker": "7xfmRYUQV242LBYHDzAstRfL2okhT2ywM9AMb4AU27eB",
       "withdrawer": "7xfmRYUQV242LBYHDzAstRfL2okhT2ywM9AMb4AU27eB",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2241500101039,
+      "delegated_lamports": 2241790400171,
       "activation_epoch": "925",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2246.6089
+      "sol": 2246.901
     },
     {
       "address": "GD9J2qEJ3s9dU8aXPewhNGQdYn42mQYv3gsn1d9ftgmF",
-      "lamports": 2244630916970,
+      "lamports": 2244922501432,
       "staker": "416tAg5gfN5kQzfJfj4Xd4xQNsy7XfevWnwx41kpX8vY",
       "withdrawer": "416tAg5gfN5kQzfJfj4Xd4xQNsy7XfevWnwx41kpX8vY",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 2234937879854,
+      "delegated_lamports": 2235228236201,
       "activation_epoch": "754",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2244.6309
+      "sol": 2244.9225
     },
     {
       "address": "DAefHfrEuqS9VJaMZTJUVxa9hMMroFYdx8mAxCFuFKXH",
-      "lamports": 2165746988755,
+      "lamports": 2166028678619,
       "staker": "AnCWPGxq8PvLVdpiR6jzSkpGA1ja6dfNA8FPqrqGqhvm",
       "withdrawer": "AnCWPGxq8PvLVdpiR6jzSkpGA1ja6dfNA8FPqrqGqhvm",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2161327633391,
+      "delegated_lamports": 2161607549299,
       "activation_epoch": "938",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2165.747
+      "sol": 2166.0287
     },
     {
       "address": "Dc1AJMxVMkh3uH52sbk8kjWcitSUUdumNubt8aEKMwk3",
-      "lamports": 2142725473239,
+      "lamports": 2143003463937,
       "staker": "YS7ctxcmZqUrUKYMXkLqyZv52SsFm2aSeeMQUHXt63d",
       "withdrawer": "YS7ctxcmZqUrUKYMXkLqyZv52SsFm2aSeeMQUHXt63d",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2132944960794,
+      "delegated_lamports": 2133221200831,
       "activation_epoch": "772",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2142.7255
+      "sol": 2143.0035
     },
     {
       "address": "CVzzbMxgrhd8Bzm26W3qLsYWmWNtY2n3hv9XzME5RSCw",
-      "lamports": 2136159894901,
+      "lamports": 2136437084803,
       "staker": "CX2dWrHeBSEpomV9TtqMTgZAR81rwgvg2ygJTtL2JkFc",
       "withdrawer": "CX2dWrHeBSEpomV9TtqMTgZAR81rwgvg2ygJTtL2JkFc",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2126800673970,
+      "delegated_lamports": 2127076118254,
       "activation_epoch": "821",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2136.1599
+      "sol": 2136.4371
     },
     {
       "address": "4CrZcjUPXyvm56iPPZm3iaKvUg5gfu1HVUYLqXckZPtK",
-      "lamports": 2133832724092,
+      "lamports": 2134109561045,
       "staker": "6aGUkwTHvp76K6WMVsRgczmtAAvM2JGGqckwvKSuUD7q",
       "withdrawer": "6aGUkwTHvp76K6WMVsRgczmtAAvM2JGGqckwvKSuUD7q",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2124092596204,
+      "delegated_lamports": 2124367689762,
       "activation_epoch": "807",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2133.8327
+      "sol": 2134.1096
     },
     {
       "address": "Fi7HfH6sknyGKVfYfqWA5JRHF7Eom4Kk1cPcU6DZEiTA",
-      "lamports": 2037738525138,
+      "lamports": 2038002991304,
       "staker": "2cyy7tcoYiQeaMu34zFQCroTyjPEw1t5nfsM3dU6qZ94",
       "withdrawer": "2cyy7tcoYiQeaMu34zFQCroTyjPEw1t5nfsM3dU6qZ94",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2029175012940,
+      "delegated_lamports": 2029437813617,
       "activation_epoch": "822",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2037.7385
+      "sol": 2038.003
     },
     {
       "address": "BfDB8oYFAJaPShkzWh4RQjiv1NSZczND8XiQi5txtSR9",
-      "lamports": 2037133121252,
+      "lamports": 2037397424430,
       "staker": "HX22YmJgCstbQpC3xHqwQ1PTC57C6ujo9fcvcMZhNm9o",
       "withdrawer": "HX22YmJgCstbQpC3xHqwQ1PTC57C6ujo9fcvcMZhNm9o",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 2027924448053,
+      "delegated_lamports": 2028187086768,
       "activation_epoch": "812",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2037.1331
+      "sol": 2037.3974
     },
     {
       "address": "HA7QUGWmH6Y5EEjZMK12GdTwbGTGeRJfMidTm7tRprCe",
-      "lamports": 1906622644076,
+      "lamports": 1906870872387,
       "staker": "Enxzoc4CWiaSoUdJcSXQrGBSZg73QgQXfsKhwcgK87Hq",
       "withdrawer": "Enxzoc4CWiaSoUdJcSXQrGBSZg73QgQXfsKhwcgK87Hq",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1904586486548,
+      "delegated_lamports": 1904833151629,
       "activation_epoch": "996",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1906.6226
+      "sol": 1906.8709
     },
     {
       "address": "61ibaxjC9DddpMWwxEVsknen8KT5WKD5H8VVwzmD8XNc",
-      "lamports": 1903951520409,
+      "lamports": 1904198625792,
       "staker": "8jXmFZKju9nXU1bHqWtTrvN4WHHpaCsv2p1zHCZALZjk",
       "withdrawer": "8jXmFZKju9nXU1bHqWtTrvN4WHHpaCsv2p1zHCZALZjk",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1895970572374,
+      "delegated_lamports": 1896216121598,
       "activation_epoch": "836",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1903.9515
+      "sol": 1904.1986
     },
     {
       "address": "FoDd57QZzk7DyvJDjqPJxL5fp9xJSgJtG1vdPpGvsX2k",
-      "lamports": 1857276854040,
+      "lamports": 1857523717503,
       "staker": "8ihnmkZ15vBU4tVDuStvdwxrjnDDYe3oKw4Pgz5WgbqC",
       "withdrawer": "8ihnmkZ15vBU4tVDuStvdwxrjnDDYe3oKw4Pgz5WgbqC",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
       "status": "active",
-      "delegated_lamports": 1848590938366,
+      "delegated_lamports": 1848836559022,
       "activation_epoch": "666",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1857.2769
+      "sol": 1857.5237
     },
     {
       "address": "9t9GS8kA1p5k1nrdHa5k3BBYbDFLFMXh77cafiGKp2P3",
-      "lamports": 1837866863731,
+      "lamports": 1838111147209,
       "staker": "HNV8VfJ6K8wRk3qUgsF4AKFBRJDBzgUF8uPWENcGnas9",
       "withdrawer": "HNV8VfJ6K8wRk3qUgsF4AKFBRJDBzgUF8uPWENcGnas9",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
       "status": "active",
-      "delegated_lamports": 1829271202534,
+      "delegated_lamports": 1829514256194,
       "activation_epoch": "694",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1837.8669
+      "sol": 1838.1111
     },
     {
       "address": "FSjzZDyXaExp8ZroNkGrgUGAfmiUUT2abwamX8ibBiDY",
-      "lamports": 1819633853704,
+      "lamports": 1819870228511,
       "staker": "37aNf5AFz4UtoaFjH8iY7BK1pxjcAzrA5eGZ29gxGJh5",
       "withdrawer": "37aNf5AFz4UtoaFjH8iY7BK1pxjcAzrA5eGZ29gxGJh5",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1811766664182,
+      "delegated_lamports": 1812002043410,
       "activation_epoch": "713",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1819.6339
+      "sol": 1819.8702
     },
     {
       "address": "2DLP7YLxNDAHa9bTigbajjG8gAN1Br72NXvGAbmnhfHY",
-      "lamports": 1816695011630,
+      "lamports": 1816936480935,
       "staker": "HBAvbVG6oJMA7A3gm93EhJok7wjEC7sDCdU19Bp9BVtF",
       "withdrawer": "HBAvbVG6oJMA7A3gm93EhJok7wjEC7sDCdU19Bp9BVtF",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
       "status": "active",
-      "delegated_lamports": 1808197797389,
+      "delegated_lamports": 1808438051043,
       "activation_epoch": "675",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1816.695
+      "sol": 1816.9365
     },
     {
       "address": "ASqtMsWYETuhhqKU6KV9wbJSC9idx9LwyoN2wp5xKZaS",
-      "lamports": 1815637186234,
+      "lamports": 1815872741880,
       "staker": "CRUWeVMvBqfybjEonmexvapL4MGJdtEAcsrt4h5PSHoD",
       "withdrawer": "CRUWeVMvBqfybjEonmexvapL4MGJdtEAcsrt4h5PSHoD",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1807352669764,
+      "delegated_lamports": 1807586741986,
       "activation_epoch": "769",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1815.6372
+      "sol": 1815.8727
     },
     {
       "address": "66Tt64mQE42KubJqYiF6fsTN9J9WhP7U7BB2Ur47CvG1",
-      "lamports": 1812327399544,
+      "lamports": 1812562825199,
       "staker": "FUvi7kJ2bHSLjJMQjX8pDNRTE5oJ8n25nf9r3hL61EHB",
       "withdrawer": "FUvi7kJ2bHSLjJMQjX8pDNRTE5oJ8n25nf9r3hL61EHB",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1804491599570,
+      "delegated_lamports": 1804726033643,
       "activation_epoch": "739",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1812.3274
+      "sol": 1812.5628
     },
     {
       "address": "7uDtmnvSGwLn6xM27wV8mhaZRt4gk1RetCahPgCky7KW",
-      "lamports": 1809162442129,
+      "lamports": 1809397456636,
       "staker": "EoUF5z5xgkCgx8kdLXXL8n2iLjmywGzDw4WLo1wFbA3m",
       "withdrawer": "EoUF5z5xgkCgx8kdLXXL8n2iLjmywGzDw4WLo1wFbA3m",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1801340239252,
+      "delegated_lamports": 1801574263909,
       "activation_epoch": "727",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1809.1624
+      "sol": 1809.3975
     },
     {
       "address": "4EMddAuDNhRgBJ6Fi4Dp9hQoXqyKsc7WwjQ2NraqbhuS",
-      "lamports": 1798112638457,
+      "lamports": 1798345919089,
       "staker": "282LevFoSJDZNaR72EdxZvf5teTEjQKgh6VUFA3x74bv",
       "withdrawer": "282LevFoSJDZNaR72EdxZvf5teTEjQKgh6VUFA3x74bv",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1789897113162,
+      "delegated_lamports": 1790128924697,
       "activation_epoch": "772",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1798.1126
+      "sol": 1798.3459
     },
     {
       "address": "8a5VW8PhEhR96JyMKHD6gU5vuvVTFniXKYMBNnL3sk1B",
-      "lamports": 1795962127997,
+      "lamports": 1796195427705,
       "staker": "GMZWaXNkZQ3ykyBVAAepX4eJzG3e7mB7wtz87rxSG7x6",
       "withdrawer": "GMZWaXNkZQ3ykyBVAAepX4eJzG3e7mB7wtz87rxSG7x6",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1788196635523,
+      "delegated_lamports": 1788428952603,
       "activation_epoch": "747",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1795.9621
+      "sol": 1796.1954
     },
     {
       "address": "4eAMCyKBfSNGv1xz8132ANgQW4fX8XFVvwKNFYS8EAh6",
-      "lamports": 1794586428238,
+      "lamports": 1794819549235,
       "staker": "AmX4CQQvDW6CLDCE3NSV63vvHkvV2KktHpTF3r6A1bge",
       "withdrawer": "AmX4CQQvDW6CLDCE3NSV63vvHkvV2KktHpTF3r6A1bge",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1786826845977,
+      "delegated_lamports": 1787058985099,
       "activation_epoch": "755",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1794.5864
+      "sol": 1794.8195
     },
     {
       "address": "9z7mbm3bR89eXEKmmp7Cp58EzUnixh17H77DSKNYzzgq",
-      "lamports": 1778385674839,
+      "lamports": 1778616396094,
       "staker": "EQBdcNcuX4kXVv79nGS3HN9JiUTac9rUiMu2sLRLkQQg",
       "withdrawer": "EQBdcNcuX4kXVv79nGS3HN9JiUTac9rUiMu2sLRLkQQg",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1770259735425,
+      "delegated_lamports": 1770489003701,
       "activation_epoch": "776",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1778.3857
+      "sol": 1778.6164
     },
     {
       "address": "DyafEmcPs7riWzRd13jNxvytn8D1MpjnmRkj6qsnMKe",
-      "lamports": 1729688258432,
+      "lamports": 1729912739718,
       "staker": "4E8QYSKK7ydWxhWDPesMcjZq5tCxtvU98cKLrbqDk9oH",
       "withdrawer": "4E8QYSKK7ydWxhWDPesMcjZq5tCxtvU98cKLrbqDk9oH",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1722382197036,
+      "delegated_lamports": 1722605264640,
       "activation_epoch": "832",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1729.6883
+      "sol": 1729.9127
     },
     {
       "address": "Fd4ELRY6ZCyhD5VCHHp9jcRqYAj5YAuU8PMcruXgNNVG",
-      "lamports": 1713699759742,
+      "lamports": 1713922643387,
       "staker": "FhC7z65NMbw4VFHT6F31kdEsy4n3Zm7Vb6Sz4XxvKCEE",
       "withdrawer": "FhC7z65NMbw4VFHT6F31kdEsy4n3Zm7Vb6Sz4XxvKCEE",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1708359553119,
+      "delegated_lamports": 1708581498008,
       "activation_epoch": "876",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1713.6998
+      "sol": 1713.9226
     },
     {
       "address": "7LLV2SDAFVGdKEcQhaeeUYVR5EkA8JdRL2mm2aFNP7h",
-      "lamports": 1694391351912,
+      "lamports": 1694611456970,
       "staker": "51RydbQAWr1eNjLZVe3fG5JD5mGQ4ifVaQ54qwQ2DBK2",
       "withdrawer": "51RydbQAWr1eNjLZVe3fG5JD5mGQ4ifVaQ54qwQ2DBK2",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1687062221908,
+      "delegated_lamports": 1687281399913,
       "activation_epoch": "723",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1694.3914
+      "sol": 1694.6115
     },
     {
       "address": "eYvNxhMFbiDQxK5332uQCKLRgfwBm5SZjq7WTZNpqQJ",
-      "lamports": 1637019117820,
+      "lamports": 1637231769882,
       "staker": "JPRfEVQmSdyy6AsnQDTQmmEkT579ZBCdY5Ki3945L3N",
       "withdrawer": "JPRfEVQmSdyy6AsnQDTQmmEkT579ZBCdY5Ki3945L3N",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1629936467046,
+      "delegated_lamports": 1630148223446,
       "activation_epoch": "744",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1637.0191
+      "sol": 1637.2318
     },
     {
       "address": "GMnNnviP2HZBAQnosobrcqpYQ9QaT5gukkwhF9x6vYEE",
-      "lamports": 1627819708165,
+      "lamports": 1628030917394,
       "staker": "JBdiFqNUEt56dhTsZ7tv1ftPTCqijeYiqdn6zxhSxc7W",
       "withdrawer": "JBdiFqNUEt56dhTsZ7tv1ftPTCqijeYiqdn6zxhSxc7W",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1620549410869,
+      "delegated_lamports": 1620759289997,
       "activation_epoch": "816",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1627.8197
+      "sol": 1628.0309
     },
     {
       "address": "DJ3yQ1mVpqyFaBf8g8iiFYWLmwAokrKJSJMhVjfhG3UV",
-      "lamports": 1622263455715,
+      "lamports": 1622474190929,
       "staker": "FRk81tjhKGahbz6V6nUoMjwdtTFnuqYZv471ujpCv3sW",
       "withdrawer": "FRk81tjhKGahbz6V6nUoMjwdtTFnuqYZv471ujpCv3sW",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1615244197372,
+      "delegated_lamports": 1615454044997,
       "activation_epoch": "748",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1622.2635
+      "sol": 1622.4742
     },
     {
       "address": "HxaqRorZSop5nmfpt4X5cqyAvf4X2LYYa25vP1oJdgMQ",
-      "lamports": 1615921164529,
+      "lamports": 1616131075841,
       "staker": "8fJupVBcXKJLjQmS6RekDy96TJZrMt8G1RX2VgwybN2d",
       "withdrawer": "8fJupVBcXKJLjQmS6RekDy96TJZrMt8G1RX2VgwybN2d",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1608929153559,
+      "delegated_lamports": 1609138180752,
       "activation_epoch": "757",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1615.9212
+      "sol": 1616.1311
     },
     {
       "address": "2iHeu2xb3JT4GzrGaseR8nZNFRhgnDUXxvEscnjMv6JW",
-      "lamports": 1611441883298,
+      "lamports": 1611651212724,
       "staker": "FVBtLGHaWBfk8Lbn3VLMysTTfnqUxq8g3aSyZyWFYqDd",
       "withdrawer": "FVBtLGHaWBfk8Lbn3VLMysTTfnqUxq8g3aSyZyWFYqDd",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1604469115947,
+      "delegated_lamports": 1604677563705,
       "activation_epoch": "759",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1611.4419
+      "sol": 1611.6512
     },
     {
       "address": "HHUU9yMndzsmsGfwLZT1S92dXNVjNqdFmvrSy1mVHevf",
-      "lamports": 1577072229367,
+      "lamports": 1577277031628,
       "staker": "97uBb2coFZDFvgdqRJofvkFkJDY8idMPWjbBJ7yA92DE",
       "withdrawer": "97uBb2coFZDFvgdqRJofvkFkJDY8idMPWjbBJ7yA92DE",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1571390534411,
+      "delegated_lamports": 1571594046919,
       "activation_epoch": "862",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1577.0722
+      "sol": 1577.277
     },
     {
       "address": "4215rWHU8MALhHNF61Ds2ESYkQ5vofW4jpYpiJd2n5wY",
-      "lamports": 1458781575854,
+      "lamports": 1458971073795,
       "staker": "Brru6RR1fRHMprvcYW9N1QCq6utzdVTKU1X4T22PfUdC",
       "withdrawer": "Brru6RR1fRHMprvcYW9N1QCq6utzdVTKU1X4T22PfUdC",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1452464658811,
+      "delegated_lamports": 1452653358612,
       "activation_epoch": "714",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1458.7816
+      "sol": 1458.9711
     },
     {
       "address": "FHpgoLp5fW6TUyuUimfe4qMeJarBSwsfUJ7YFu2LMExr",
-      "lamports": 1420090060493,
+      "lamports": 1420274532175,
       "staker": "HhrecHsJzprsHbgBSAKmVMo9BJcSpZVQ9ozuUQGVb7zj",
       "withdrawer": "HhrecHsJzprsHbgBSAKmVMo9BJcSpZVQ9ozuUQGVb7zj",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1413939367689,
+      "delegated_lamports": 1414123062401,
       "activation_epoch": "730",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1420.0901
+      "sol": 1420.2745
     },
     {
       "address": "77e1oBxAbwzV2oBszyxCJpFoE4eEzrQc2BvTQR1uPHL2",
-      "lamports": 1388158172786,
+      "lamports": 1388338496325,
       "staker": "8CkA1PSA49K71GHn2kL5AgyCBE2fMP9U9yVV1xneHhpD",
       "withdrawer": "8CkA1PSA49K71GHn2kL5AgyCBE2fMP9U9yVV1xneHhpD",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1382144663886,
+      "delegated_lamports": 1382324227926,
       "activation_epoch": "751",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1388.1582
+      "sol": 1388.3385
     },
     {
       "address": "BBoWjWz9Btht5uaD1PpLkHEx77PiYNMzUB8Wu5Kcuvfz",
-      "lamports": 1361508637730,
+      "lamports": 1361685341784,
       "staker": "2YnF8ea3DmWySsPNcVv9WQ1c69EibbPKk2uqcYCqEDUe",
       "withdrawer": "2YnF8ea3DmWySsPNcVv9WQ1c69EibbPKk2uqcYCqEDUe",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1355800843984,
+      "delegated_lamports": 1355976435235,
       "activation_epoch": "836",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1361.5086
+      "sol": 1361.6853
     },
     {
       "address": "DqY498Hxk6N7fwFP3w7V8UBuZeQYnoz9d9M2jSUW5Yza",
-      "lamports": 1351168933549,
+      "lamports": 1351344451965,
       "staker": "44phdkJTPLXSgFfqVp3atFD6Y7ZvM9YQYEgcW7GdtYjy",
       "withdrawer": "44phdkJTPLXSgFfqVp3atFD6Y7ZvM9YQYEgcW7GdtYjy",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1345314335661,
+      "delegated_lamports": 1345489114817,
       "activation_epoch": "734",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1351.1689
+      "sol": 1351.3445
     },
     {
       "address": "Hb6jXLHLsn1k71HcWsupyJ6spx2vqroP9SfYRhdXzMe",
-      "lamports": 1345815528909,
+      "lamports": 1345990133876,
       "staker": "5qEJrkVEgJkMwoQTbWfB4R2mgxetNtooUytLhRP1qHJQ",
       "withdrawer": "5qEJrkVEgJkMwoQTbWfB4R2mgxetNtooUytLhRP1qHJQ",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1339695138239,
+      "delegated_lamports": 1339868643623,
       "activation_epoch": "811",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1345.8155
+      "sol": 1345.9901
     },
     {
       "address": "GP2uPGWb9rthAwecpBfW9k7fm591LpSmzFePyRk19i1o",
-      "lamports": 1325092665694,
+      "lamports": 1325264576718,
       "staker": "EeugZjwTyhidaTJY3nZvXignrH2Bj7TYtD6euQQiXC8M",
       "withdrawer": "EeugZjwTyhidaTJY3nZvXignrH2Bj7TYtD6euQQiXC8M",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1319025261750,
+      "delegated_lamports": 1319196090156,
       "activation_epoch": "794",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1325.0927
+      "sol": 1325.2646
     },
     {
       "address": "D1L1L7GfNGHadZuypRN34K2zWoHbGd4oD5cuTRzz4zuv",
-      "lamports": 1290204133186,
+      "lamports": 1290384668368,
       "staker": "3bXtYQfG42uvqxEt3hvnjR5fuSp7HaFM7sMDu3ExS9ok",
       "withdrawer": "3bXtYQfG42uvqxEt3hvnjR5fuSp7HaFM7sMDu3ExS9ok",
       "voter": "CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1",
       "status": "active",
-      "delegated_lamports": 1287373724200,
+      "delegated_lamports": 1287553028853,
       "activation_epoch": "626",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1290.2041
+      "sol": 1290.3847
     },
     {
       "address": "DL3b1y6erUJEuEPEBhMQqtrkMaGSafDaDe16Q1tTC1s2",
-      "lamports": 1267455873044,
+      "lamports": 1267620405405,
       "staker": "2T1qkGGx8eYB62r85PRGb6tiB6ZCR26tbAxY1CmoNiFg",
       "withdrawer": "2T1qkGGx8eYB62r85PRGb6tiB6ZCR26tbAxY1CmoNiFg",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1262410843464,
+      "delegated_lamports": 1262574339674,
       "activation_epoch": "844",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1267.4559
+      "sol": 1267.6204
     },
     {
       "address": "iL7NHdQ9puKRZRk5ZycWZYhuhrqNsbgBeqECUgt4pzV",
-      "lamports": 1252007208957,
+      "lamports": 1252169637874,
       "staker": "5zPP2vtYmnQDsZ65YQZVZ9ecnFrewhsuaeepM88WdgvN",
       "withdrawer": "5zPP2vtYmnQDsZ65YQZVZ9ecnFrewhsuaeepM88WdgvN",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1246271707343,
+      "delegated_lamports": 1246433113356,
       "activation_epoch": "789",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1252.0072
+      "sol": 1252.1696
     },
     {
       "address": "682RNeGdkAWVHPR3N1Ca6o2V5WTwsLbWgGtHKjCP6Nc7",
-      "lamports": 1248939237527,
+      "lamports": 1249101908632,
       "staker": "6LvmeM9dNKVyEE46sHLUxqAE9X7k63RTHn49DQ8woxTW",
       "withdrawer": "6LvmeM9dNKVyEE46sHLUxqAE9X7k63RTHn49DQ8woxTW",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1248129947680,
+      "delegated_lamports": 1248291594356,
       "activation_epoch": "1030",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1248.9392
+      "sol": 1249.1019
     },
     {
       "address": "9exCVJFFK9aZL9EyxoYrnL8nRTzqXCxPo5HHue9xgab1",
-      "lamports": 1218247545951,
+      "lamports": 1218406022220,
       "staker": "3pnhjVWdcsRutptgmhsDwkdyZpsRKnoikHq7W8Nsex6f",
       "withdrawer": "3pnhjVWdcsRutptgmhsDwkdyZpsRKnoikHq7W8Nsex6f",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1214689610398,
+      "delegated_lamports": 1214847419186,
       "activation_epoch": "889",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1218.2475
+      "sol": 1218.406
     },
     {
       "address": "BkN2sSSxkypWyZxzXiYMoGLK4m9zHYTbsV8Q9ZtnBeD1",
-      "lamports": 1190220912021,
+      "lamports": 1190375331814,
       "staker": "4kPcoGBDcaBbyFpWqmtw7tL4Bvi48UEXs7xTzAArob65",
       "withdrawer": "4kPcoGBDcaBbyFpWqmtw7tL4Bvi48UEXs7xTzAArob65",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1184819934461,
+      "delegated_lamports": 1184973381788,
       "activation_epoch": "812",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1190.2209
+      "sol": 1190.3753
     },
     {
       "address": "2BFPyc9Qmpx4qrFcFzW4na1fSvDwRdm5yrBBKxfurtmP",
-      "lamports": 1176033217101,
+      "lamports": 1176185984341,
       "staker": "Ccj4dZRgyr7M8yCZnzhr4p4xBKXw1VC2FBnHNPD8kreB",
       "withdrawer": "Ccj4dZRgyr7M8yCZnzhr4p4xBKXw1VC2FBnHNPD8kreB",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1170931027062,
+      "delegated_lamports": 1171083150867,
       "activation_epoch": "745",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1176.0332
+      "sol": 1176.186
     },
     {
       "address": "V9aZ4YBTuEXDnAgSs7B1EMQJQSQHkDZcMC2sv5uFGgt",
-      "lamports": 1167406621180,
+      "lamports": 1167558074017,
       "staker": "Hzf7wiWSXYFBWQxtEQ1aTPbHQ3kJRYtMH26rYbcVpJqY",
       "withdrawer": "Hzf7wiWSXYFBWQxtEQ1aTPbHQ3kJRYtMH26rYbcVpJqY",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1162055315451,
+      "delegated_lamports": 1162205814506,
       "activation_epoch": "787",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1167.4066
+      "sol": 1167.5581
     },
     {
       "address": "13oFJ7FTKHsRWhad7hgzBNgKcdddroxtpKYP4yhhPdHX",
-      "lamports": 1160427053377,
+      "lamports": 1160577600685,
       "staker": "8vM6qZWgXNoFRa4MyeMtdvm5rcR1oHB5St3JLh84mJaz",
       "withdrawer": "8vM6qZWgXNoFRa4MyeMtdvm5rcR1oHB5St3JLh84mJaz",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1155107443918,
+      "delegated_lamports": 1155257043147,
       "activation_epoch": "793",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1160.4271
+      "sol": 1160.5776
     },
     {
       "address": "Ghc1f4eD3FdwVSSiYdFCZTeuB6mF5C4Z3G56YJ9gZYcy",
-      "lamports": 1127338738126,
+      "lamports": 1127485179663,
       "staker": "CV5NnDjkn5GaB96XzKBMtS9JQHbUB3sUgQCenGDxkE7Y",
       "withdrawer": "CV5NnDjkn5GaB96XzKBMtS9JQHbUB3sUgQCenGDxkE7Y",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1122445746456,
+      "delegated_lamports": 1122591571201,
       "activation_epoch": "742",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1127.3387
+      "sol": 1127.4852
     },
     {
       "address": "5ZZNuzjKcY9CndLGeiFkPoESeX6S4XhgckgNauMsAKQH",
-      "lamports": 1088863933695,
+      "lamports": 1089005377125,
       "staker": "7Xh5EnuWmgDKT23vBES6DsSfoKhKiC2xYjohrnVANcdn",
       "withdrawer": "7Xh5EnuWmgDKT23vBES6DsSfoKhKiC2xYjohrnVANcdn",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1084136235236,
+      "delegated_lamports": 1084277082925,
       "activation_epoch": "741",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1088.8639
+      "sol": 1089.0054
     },
     {
       "address": "3iUpcPnY3KX9eTmYSte6wVzhVW26Lzv9vkxEo2Kr1q6q",
-      "lamports": 1050481509861,
+      "lamports": 1050617967186,
       "staker": "5GGZ4b7MJ2mRV18KuTodsvLJRzpN1CK6wTiPNiiSy74z",
       "withdrawer": "5GGZ4b7MJ2mRV18KuTodsvLJRzpN1CK6wTiPNiiSy74z",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 1045918707730,
+      "delegated_lamports": 1046054590315,
       "activation_epoch": "731",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1050.4815
+      "sol": 1050.618
     },
     {
       "address": "6P2CYnko2nyyzJyaR5whjp6ZzaU8BkTYEqzqXSKqeJ9L",
-      "lamports": 1020942252133,
+      "lamports": 1021074557109,
       "staker": "AsaZJVmKtNXhadxSXpyvXzrSXdd2Z7wEFvKGkmARD8YG",
       "withdrawer": "AsaZJVmKtNXhadxSXpyvXzrSXdd2Z7wEFvKGkmARD8YG",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1015139127448,
+      "delegated_lamports": 1015270599227,
       "activation_epoch": "843",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1020.9423
+      "sol": 1021.0746
     },
     {
       "address": "BkaGdkJVXQRcBJgsi8vnPb4cVQy22BvHKqwbjKCMxQ74",
-      "lamports": 1017347009722,
+      "lamports": 1017479080413,
       "staker": "GsPN84vEq1AwYmHgTFSgyGQkmMUJkabVLLhwKGXN4E3o",
       "withdrawer": "GsPN84vEq1AwYmHgTFSgyGQkmMUJkabVLLhwKGXN4E3o",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1013341521236,
+      "delegated_lamports": 1013472760205,
       "activation_epoch": "846",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1017.347
+      "sol": 1017.4791
     },
     {
       "address": "94TGdc4qfqttBJYU4tDsy8z2wyW5YDf7P3Z4rWYDDMsS",
-      "lamports": 1007649357285,
+      "lamports": 1007780214900,
       "staker": "65exooVu2daTz7m6RpHTfuzt5dtpqbk1gKCtMt5y4XLR",
       "withdrawer": "65exooVu2daTz7m6RpHTfuzt5dtpqbk1gKCtMt5y4XLR",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 1004033927473,
+      "delegated_lamports": 1004163961006,
       "activation_epoch": "863",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 1007.6494
+      "sol": 1007.7802
     },
     {
       "address": "FH8RDnaYQUBXG9wMu95DoEgyZ6ubqyZ96r1B2ysLDWAj",
-      "lamports": 977659517856,
+      "lamports": 977786671724,
       "staker": "DCHbSneVTHz8Y83ry6UWvitQRfWiKR95ZjkqmyNCUKeH",
       "withdrawer": "DCHbSneVTHz8Y83ry6UWvitQRfWiKR95ZjkqmyNCUKeH",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 975616110523,
+      "delegated_lamports": 975742463633,
       "activation_epoch": "935",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 977.6595
+      "sol": 977.7867
     },
     {
       "address": "B4ccpQxmPoop36QjQhXpmsAhkH6NrNxQYsAqQZsmMja7",
-      "lamports": 968854361624,
+      "lamports": 968980081242,
       "staker": "9FbZFcJb1etwdXnwTN464VYBKrzE7KG8Mr5ofySaAuBX",
       "withdrawer": "9FbZFcJb1etwdXnwTN464VYBKrzE7KG8Mr5ofySaAuBX",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 964611520781,
+      "delegated_lamports": 964736448674,
       "activation_epoch": "823",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 968.8544
+      "sol": 968.9801
     },
     {
       "address": "X5yZaT794b5NQzwnRz48J6XxXc8Va7uu8LECTSXWSa8",
-      "lamports": 883599826626,
+      "lamports": 883714848241,
       "staker": "CxcMo7SXmXGoTfPLruEWHsxfnVzdhSVnYQD4ZZ4BVaue",
       "withdrawer": "CxcMo7SXmXGoTfPLruEWHsxfnVzdhSVnYQD4ZZ4BVaue",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 882528726128,
+      "delegated_lamports": 882643023389,
       "activation_epoch": "987",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 883.5998
+      "sol": 883.7148
     },
     {
       "address": "AbxfSv4tWzNfocFNwyodBAEQsYwubFjcDRsfsu94eYnL",
-      "lamports": 757236475146,
+      "lamports": 757334959618,
       "staker": "92AhPvakBek1AizH7oG6vRSMhjgN6aZXfFJhaLLVnNdp",
       "withdrawer": "92AhPvakBek1AizH7oG6vRSMhjgN6aZXfFJhaLLVnNdp",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 754864224417,
+      "delegated_lamports": 754962294086,
       "activation_epoch": "875",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 757.2365
+      "sol": 757.335
     },
     {
       "address": "Excx3DU7pammSb7hC2kUDBr9VjtRa34Dqcjo9oAeRMqa",
-      "lamports": 649284628718,
+      "lamports": 649369069057,
       "staker": "76J5SmY1G4qJ3KzGoQ2y2aPE7WyU41j2bfPweAoy63vc",
       "withdrawer": "76J5SmY1G4qJ3KzGoQ2y2aPE7WyU41j2bfPweAoy63vc",
       "voter": "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK",
       "status": "active",
-      "delegated_lamports": 647218692426,
+      "delegated_lamports": 647302777114,
       "activation_epoch": "872",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 649.2846
+      "sol": 649.3691
     },
     {
       "address": "6Wgi4fyNw4Z2MKaNE1PXUmzPjtnUEjRB96P71tj1MqQd",
-      "lamports": 642639698069,
+      "lamports": 642723149803,
       "staker": "3NGarGXmcoAYveNEQGuYoEgTju4iU1jwSyj4jgdUfTnH",
       "withdrawer": "3NGarGXmcoAYveNEQGuYoEgTju4iU1jwSyj4jgdUfTnH",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 640301851861,
+      "delegated_lamports": 640384778054,
       "activation_epoch": "861",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 642.6397
+      "sol": 642.7231
     },
     {
       "address": "7UBFwxCavQt5ijVtR6cdq89cgg572EZ7ZDwJQPrRi68w",
-      "lamports": 641652082900,
+      "lamports": 641735652919,
       "staker": "9GEwvvFcsrzAG1Z6mvnpjmjaJ3U2XMfVmaLzso6SGukT",
       "withdrawer": "9GEwvvFcsrzAG1Z6mvnpjmjaJ3U2XMfVmaLzso6SGukT",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 641209420640,
+      "delegated_lamports": 641292464373,
       "activation_epoch": "1020",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 641.6521
+      "sol": 641.7357
     },
     {
       "address": "HsdWscPsqZpd9RZ7oFoMn7hCnHu5Lsar8dPRGcmYxPQ5",
-      "lamports": 627747129568,
+      "lamports": 627828566987,
       "staker": "3EFgb8oZmsggmEPgiJQPB9Z2sECmMY4MstMm7AMoop8H",
       "withdrawer": "3EFgb8oZmsggmEPgiJQPB9Z2sECmMY4MstMm7AMoop8H",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 624846574639,
+      "delegated_lamports": 624927499202,
       "activation_epoch": "786",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 627.7471
+      "sol": 627.8286
     },
     {
       "address": "7RZcBeYdR9EUvJV8zyDzDhmyV2ihNW7n4WgQPTwHqBR5",
-      "lamports": 509022920803,
+      "lamports": 509090573721,
       "staker": "eaznYp3wZ7jpWY9VM6JiwU2WWWr9gvaEJWo2yU1F7WA",
       "withdrawer": "eaznYp3wZ7jpWY9VM6JiwU2WWWr9gvaEJWo2yU1F7WA",
       "voter": "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9",
       "status": "active",
-      "delegated_lamports": 506606248867,
+      "delegated_lamports": 506673561194,
       "activation_epoch": "694",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 509.0229
+      "sol": 509.0906
     },
     {
       "address": "5JqZ9X5Zog23GdizPvkkDHCsoeNNNQC8Mb5XvGEGaXUj",
-      "lamports": 391836395818,
+      "lamports": 391887250281,
       "staker": "GKNrt8JeHuZJt8zoDmeWZkUTGboXYQnk1jKc9knACWm4",
       "withdrawer": "GKNrt8JeHuZJt8zoDmeWZkUTGboXYQnk1jKc9knACWm4",
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
       "status": "active",
-      "delegated_lamports": 390192098259,
+      "delegated_lamports": 390242632464,
       "activation_epoch": "836",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 391.8364
+      "sol": 391.8873
     },
     {
       "address": "93aeuAzomEBUePeC2855xQvtnfCPahpMwcMxeE37GrN8",

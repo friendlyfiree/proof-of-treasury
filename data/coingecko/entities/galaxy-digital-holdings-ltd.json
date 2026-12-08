@@ -9,7 +9,7 @@
     "transactions": "/public_treasury/galaxy-digital-holdings-ltd/transaction_history?coin_ids=solana",
     "holding_chart": "/public_treasury/galaxy-digital-holdings-ltd/solana/holding_chart?days=max"
   },
-  "fetched_at": "2026-12-05T18:15:38.778Z",
+  "fetched_at": "2026-12-08T05:42:24.953Z",
   "profile": {
     "name": "Galaxy Digital Holdings Ltd",
     "id": "galaxy-digital-holdings-ltd",
@@ -19,43 +19,43 @@
     "figi": "BBG0120SWLS0",
     "website_url": "https://www.galaxy.com/",
     "twitter_screen_name": "GalaxyHQ",
-    "total_treasury_value_usd": 1181430472.559664,
-    "unrealized_pnl": -463455527.440336,
-    "m_nav": 6.14,
-    "total_asset_value_per_share_usd": 3.036315786583562,
+    "total_treasury_value_usd": 1254517342.6509976,
+    "unrealized_pnl": -390368657.34900236,
+    "m_nav": 5.65,
+    "total_asset_value_per_share_usd": 3.2241514845823636,
     "holdings": [
       {
         "coin_id": "bitcoin",
         "amount": 21084,
         "percentage_of_total_supply": 0.1,
         "amount_per_share": 0.000054186584425597535,
-        "entity_value_usd_percentage": 79.065,
-        "current_value_usd": 934094822.7132549,
+        "entity_value_usd_percentage": 79.375,
+        "current_value_usd": 995770214.3416078,
         "total_entry_value_usd": 1307858000,
         "average_entry_value_usd": 62030.82906469361,
-        "unrealized_pnl": -373763177.2867451
+        "unrealized_pnl": -312087785.6583922
       },
       {
         "coin_id": "ethereum",
         "amount": 97764,
         "percentage_of_total_supply": 0.08,
         "amount_per_share": 0.0002512567463377024,
-        "entity_value_usd_percentage": 11.141,
-        "current_value_usd": 131621127.04460944,
+        "entity_value_usd_percentage": 11.257,
+        "current_value_usd": 141226249.8321244,
         "total_entry_value_usd": 158183000,
         "average_entry_value_usd": 1618.0086739495111,
-        "unrealized_pnl": -26561872.955390558
+        "unrealized_pnl": -16956750.167875588
       },
       {
         "coin_id": "hyperliquid",
         "amount": 1212527,
         "percentage_of_total_supply": 0.51,
         "amount_per_share": 0.0031162349010537137,
-        "entity_value_usd_percentage": 6.134,
-        "current_value_usd": 72466766.95180042,
+        "entity_value_usd_percentage": 5.741,
+        "current_value_usd": 72021668.71491499,
         "total_entry_value_usd": 81975000,
         "average_entry_value_usd": 67.6067419529627,
-        "unrealized_pnl": -9508233.04819958
+        "unrealized_pnl": -9953331.285085008
       },
       {
         "coin_id": "near",
@@ -84,11 +84,11 @@
         "amount": 760835,
         "percentage_of_total_supply": 0.128,
         "amount_per_share": 0.0019553713698278077,
-        "entity_value_usd_percentage": 3.661,
-        "current_value_usd": 43247755.849999316,
+        "entity_value_usd_percentage": 3.627,
+        "current_value_usd": 45499209.76235045,
         "total_entry_value_usd": 96870000,
         "average_entry_value_usd": 127.3206411376974,
-        "unrealized_pnl": -53622244.150000684
+        "unrealized_pnl": -51370790.23764955
       }
     ]
   },

@@ -1,8 +1,8 @@
 {
   "note": "Confirmed balances of attributed Bitcoin addresses, read through the public mempool.space API.",
   "source": "https://mempool.space/docs/api/rest",
-  "fetched_at": "2026-12-05T18:19:30.398Z",
-  "block_height": 978916,
+  "fetched_at": "2026-12-08T05:51:03.588Z",
+  "block_height": 979245,
   "entities": [
     {
       "id": "us-government",
@@ -12,7 +12,7 @@
       "coingecko_entity_id": "united-states",
       "disclosed": {
         "btc": 329693,
-        "as_of": "2026-12-05",
+        "as_of": "2026-12-08",
         "source": "coingecko",
         "source_url": null
       },
@@ -118,14 +118,9 @@
         "source": "issuer",
         "source_url": "https://coinshares.com/de/etp/physical-bitcoin/"
       },
-      "onchain_btc": 22401.94769952,
-      "coverage": 1.0124231461170168,
+      "onchain_btc": 6100.84220467,
+      "coverage": 0.2757186090095114,
       "addresses": [
-        {
-          "address": "36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3",
-          "btc": 16358.81855178,
-          "tx_count": 209
-        },
         {
           "address": "3PZ6abUkYCzghNbLbuSovCMFMhdjSxn2WG",
           "btc": 5291.85852443,
@@ -137,6 +132,11 @@
           "btc": 751.27046937,
           "tx_count": 1,
           "followed_from": "3Ax76kUSvsPB3Yk4HdAvVErZ3yaH4TM5Xd"
+        },
+        {
+          "address": "36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3",
+          "btc": 57.71305693,
+          "tx_count": 212
         },
         {
           "address": "3GdKseQ2SXYc6KmW8D73UUEWod12oQ9F7a",
@@ -172,13 +172,13 @@
       "ticker": "IB1T",
       "coingecko_entity_id": null,
       "disclosed": {
-        "btc": 21206.843049113093,
-        "as_of": "2026-12-04",
+        "btc": 21527.763926104046,
+        "as_of": "2026-12-07",
         "source": "issuer",
         "source_url": "https://www.ishares.com/uk/individual/en/products/337088/ishares-bitcoin-etp-ib1t"
       },
-      "onchain_btc": 18850.008879790003,
-      "coverage": 0.8888644498445676,
+      "onchain_btc": 18847.542207100003,
+      "coverage": 0.8754992981061971,
       "addresses": [
         {
           "address": "bc1q2w0yg8n5hmy3phyvjj24sc6e3dt98qh93ck2u0",
@@ -259,11 +259,6 @@
           "address": "bc1qtehqfshjuklz6lpkut9ha2atp7qggwh9hv30j7",
           "btc": 300.0000033,
           "tx_count": 3
-        },
-        {
-          "address": "bc1qtgejywlprt5676zaz4zl04apt6tg06eq4s0vfy",
-          "btc": 300.0000033,
-          "tx_count": 8
         },
         {
           "address": "bc1qwea9vuut8hwsqjhzkfh37ehgr4pkunk2da6mzx",
@@ -461,6 +456,11 @@
           "tx_count": 5
         },
         {
+          "address": "bc1qtgejywlprt5676zaz4zl04apt6tg06eq4s0vfy",
+          "btc": 297.53333061,
+          "tx_count": 10
+        },
+        {
           "address": "bc1q0ksxmfgzvkp0zpr30delsjmvcxpcylppu4uewx",
           "btc": 297.38347779,
           "tx_count": 16
@@ -504,13 +504,13 @@
       "ticker": "BITW",
       "coingecko_entity_id": null,
       "disclosed": {
-        "btc": 6493.158000780308,
+        "btc": 6577.7087144880115,
         "as_of": "2026-12-04",
         "source": "issuer",
         "source_url": "https://bitwiseinvestments.com/crypto-funds/bitw"
       },
       "onchain_btc": 3534.78175921,
-      "coverage": 0.5443856069396759,
+      "coverage": 0.537388004340222,
       "addresses": [
         {
           "address": "bc1q4ps3r2qc3rzghpuysmeww3pje0nz6ktnx05r7e",
@@ -577,7 +577,7 @@
       "coingecko_entity_id": "procap-btc",
       "disclosed": {
         "btc": 4590,
-        "as_of": "2026-12-05",
+        "as_of": "2026-12-08",
         "source": "coingecko",
         "source_url": null
       },
@@ -739,8 +739,8 @@
         "source_url": "https://bold.report/etfs/bitcoin/de-btic",
         "via": "The BOLD Report"
       },
-      "onchain_btc": 2882.70491806,
-      "coverage": 1.0164685888787024,
+      "onchain_btc": 2896.31515806,
+      "coverage": 1.0212676861988716,
       "addresses": [
         {
           "address": "3EhncgvJufeE3hLP8XuCEjLWGsqitLpR33",
@@ -750,8 +750,8 @@
         },
         {
           "address": "3FRMghJN3VJaWKcDGt3R73235M1Y5kou94",
-          "btc": 106.93971258,
-          "tx_count": 268
+          "btc": 120.54995258,
+          "tx_count": 269
         },
         {
           "address": "31sKvf7BMgdeLQfPQmf3X2EFRnkZhVHtFc",
@@ -794,13 +794,13 @@
         "source": "issuer",
         "source_url": "https://www.monochrome.au/products/monochrome-bitcoin-etf"
       },
-      "onchain_btc": 1464.32016016,
-      "coverage": 0.990315533300871,
+      "onchain_btc": 1472.20662736,
+      "coverage": 0.9956491284964561,
       "addresses": [
         {
           "address": "37UswEdhZuHDyknPN9FfH73qkZNR2cqnso",
-          "btc": 1464.32016016,
-          "tx_count": 652
+          "btc": 1472.20662736,
+          "tx_count": 653
         }
       ]
     },
@@ -812,7 +812,7 @@
       "coingecko_entity_id": "anap-holdings",
       "disclosed": {
         "btc": 1431.9716,
-        "as_of": "2026-12-05",
+        "as_of": "2026-12-08",
         "source": "coingecko",
         "source_url": null
       },
@@ -833,13 +833,13 @@
       "ticker": "EBTC",
       "coingecko_entity_id": null,
       "disclosed": {
-        "btc": 1364.544634557725,
-        "as_of": "2026-12-04",
+        "btc": 1364.527811628055,
+        "as_of": "2026-12-07",
         "source": "issuer",
         "source_url": "https://www.globalxetfs.com.au/funds/ebtc/"
       },
       "onchain_btc": 1326.60902674,
-      "coverage": 0.9721990715019588,
+      "coverage": 0.9722110575065429,
       "addresses": [
         {
           "address": "bc1qav373ch95upect688lm9rly3n0w0nu9h0ungpk",
@@ -876,7 +876,7 @@
       "coingecko_entity_id": null,
       "disclosed": {
         "btc": 1024.21,
-        "as_of": "2026-12-04",
+        "as_of": "2026-12-07",
         "source": "issuer",
         "source_url": "https://www.virtune.com/en/product/bitcoin"
       },
@@ -908,7 +908,7 @@
       "coingecko_entity_id": "yueda-digital-holding",
       "disclosed": {
         "btc": 819.07,
-        "as_of": "2026-12-05",
+        "as_of": "2026-12-08",
         "source": "coingecko",
         "source_url": null
       },
@@ -997,13 +997,13 @@
       "ticker": null,
       "coingecko_entity_id": null,
       "disclosed": null,
-      "onchain_btc": 611.56182856,
+      "onchain_btc": 635.46942111,
       "coverage": null,
       "addresses": [
         {
           "address": "bc1qtfzkmtefrwpkdjceaw4tj6nlasrpd906grc24p",
-          "btc": 488.92356363,
-          "tx_count": 176
+          "btc": 512.83115618,
+          "tx_count": 177
         },
         {
           "address": "bc1qjy45lft509e9ud0yla8lf45mwxlsedewdjk238",
@@ -1077,13 +1077,13 @@
         "source_url": "https://etfexpress.com/2026/11/26/switzerlands-first-spot-bitcoin-etf-begins-trading/",
         "via": "ETF Express"
       },
-      "onchain_btc": 376.70620722,
-      "coverage": 1.0763034492,
+      "onchain_btc": 409.86190722,
+      "coverage": 1.1710340206285714,
       "addresses": [
         {
           "address": "bc1qv2qz397zder2uze74xej0atjjvua5wjptf9pfv6rk9lw5n0k0tfqd06qxr",
-          "btc": 376.70620722,
-          "tx_count": 7
+          "btc": 409.86190722,
+          "tx_count": 8
         }
       ]
     },
@@ -1138,13 +1138,13 @@
       "ticker": null,
       "coingecko_entity_id": null,
       "disclosed": null,
-      "onchain_btc": 263.75720967,
+      "onchain_btc": 278.73377967,
       "coverage": null,
       "addresses": [
         {
           "address": "32v9FiyRBn8KALzj6xykBX1H6MgRKXott5",
-          "btc": 263.75720967,
-          "tx_count": 19
+          "btc": 278.73377967,
+          "tx_count": 20
         }
       ]
     },
@@ -1187,13 +1187,13 @@
       "ticker": null,
       "coingecko_entity_id": null,
       "disclosed": {
-        "btc": 203.26816946655453,
-        "as_of": "2026-12-03",
+        "btc": 203.2469218040233,
+        "as_of": "2026-12-07",
         "source": "issuer",
         "source_url": "https://deutschedigitalassets.com/products/etp/xbti-dda-funds-physical-bitcoin-etp/"
       },
       "onchain_btc": 111.95710866,
-      "coverage": 0.5507852456870838,
+      "coverage": 0.5508428253981252,
       "addresses": [
         {
           "address": "bc1q39h2newn67l7jrqee2zx8844naswwkahv3x0pq",
@@ -1257,7 +1257,7 @@
       "coingecko_entity_id": "finland",
       "disclosed": {
         "btc": 90,
-        "as_of": "2026-12-05",
+        "as_of": "2026-12-08",
         "source": "coingecko",
         "source_url": null
       },
@@ -1379,7 +1379,7 @@
       "coingecko_entity_id": "roswell-new-mexico",
       "disclosed": {
         "btc": 0.035,
-        "as_of": "2026-12-05",
+        "as_of": "2026-12-08",
         "source": "coingecko",
         "source_url": null
       },

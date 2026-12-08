@@ -2,12 +2,12 @@
   "attribution": "Powered by Coingecko API",
   "source": "/onchain/networks/solana/tokens/{mint}/top_holders?holders=20",
   "note": "Top 20 holders of each company's own liquid staking token. attributed: the address is one of that company's attributed wallets.",
-  "fetched_at": "2026-12-07T07:51:28.164Z",
+  "fetched_at": "2026-12-08T05:48:15.908Z",
   "tokens": {
     "cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm": {
       "symbol": "fwdSOL",
       "company": "forward-industries",
-      "last_updated_at": "2026-12-07T07:50:02.427Z",
+      "last_updated_at": "2026-12-08T04:06:51.473Z",
       "holders": [
         {
           "rank": 1,
@@ -47,15 +47,15 @@
         {
           "rank": 6,
           "address": "7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z",
-          "amount": 93.550530405,
-          "percentage": 0.0024,
+          "amount": 94.339487587,
+          "percentage": 0.0025,
           "attributed": false
         },
         {
           "rank": 7,
           "address": "8JS6XsMPo2u3EyeeY3p2jvzHEhdUtCKgarHpJ3PAonyv",
-          "amount": 49.123715997,
-          "percentage": 0.0013,
+          "amount": 42.241725081,
+          "percentage": 0.0011,
           "attributed": false
         },
         {
@@ -150,7 +150,7 @@
           "attributed": false
         }
       ],
-      "read_at": "2026-12-07T07:51:28.163Z"
+      "read_at": "2026-12-08T05:48:15.908Z"
     }
   }
 }

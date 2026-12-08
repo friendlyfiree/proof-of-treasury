@@ -1,18 +1,18 @@
 {
   "entity_id": "forward-industries",
   "name": "Forward Industries",
-  "slot": 478482552,
-  "fetched_at": "2026-12-07T06:20:00.893Z",
+  "slot": 478878454,
+  "fetched_at": "2026-12-08T05:45:08.463Z",
   "address_kinds": {
     "wallet": 6,
     "stake_account": 1
   },
   "totals": {
-    "wallet_sol": 2929795.8598,
+    "wallet_sol": 1334827.8597,
     "stake_sol": 0.05,
-    "lst_sol": 826017.937,
+    "lst_sol": 826006.3482,
     "lst_unvalued": [],
-    "total_sol": 3755813.8468,
+    "total_sol": 2160834.2579,
     "active_stake_sol": 0,
     "staked_share": 0,
     "stake_accounts": 1,
@@ -25,15 +25,15 @@
       "address": "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
-      "lamports": 2268533644088367,
-      "sol": 2268533.6441,
+      "lamports": 1309565643987534,
+      "sol": 1309565.644,
       "reading": {
         "source": "coingecko",
         "reason": null,
-        "rpc_sol": 2268533.6441,
-        "coingecko_sol": 2268533.6441,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:20:42.201Z"
+        "rpc_sol": 1309565.644,
+        "coingecko_sol": 1309565.644,
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:45:44.553Z"
       }
     },
     {
@@ -47,23 +47,23 @@
         "reason": null,
         "rpc_sol": 0.0984,
         "coingecko_sol": 0.0984,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:20:43.225Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:45:45.289Z"
       }
     },
     {
       "address": "Gft3xmznZdiMeSDz9m6MpBZCs4Gghk6Vj5pm4HgcsuKb",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
-      "lamports": 661255225895594,
-      "sol": 661255.2259,
+      "lamports": 25255225905595,
+      "sol": 25255.2259,
       "reading": {
         "source": "coingecko",
         "reason": null,
-        "rpc_sol": 661255.2259,
-        "coingecko_sol": 661255.2259,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:20:45.273Z"
+        "rpc_sol": 25255.2259,
+        "coingecko_sol": 25255.2259,
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:45:45.960Z"
       }
     },
     {
@@ -77,8 +77,8 @@
         "reason": null,
         "rpc_sol": 0.3791,
         "coingecko_sol": 0.3791,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:20:46.194Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:45:46.946Z"
       }
     },
     {
@@ -92,8 +92,8 @@
         "reason": null,
         "rpc_sol": 0.004,
         "coingecko_sol": 0.004,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:20:47.221Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:45:47.770Z"
       }
     },
     {
@@ -114,8 +114,8 @@
         "reason": null,
         "rpc_sol": 6.5084,
         "coingecko_sol": 6.5084,
-        "rpc_at": "2026-12-07T06:20:00.893Z",
-        "coingecko_at": "2026-12-07T06:20:48.857Z"
+        "rpc_at": "2026-12-08T05:45:08.463Z",
+        "coingecko_at": "2026-12-08T05:45:48.478Z"
       }
     }
   ],
@@ -141,8 +141,8 @@
       "mint": "cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm",
       "symbol": "fwdSOL",
       "amount": 520759.234965626,
-      "sol_per_token": 1.06158,
-      "sol": 552827.7868,
+      "sol_per_token": 1.061736,
+      "sol": 552909.0446,
       "source": "coingecko"
     },
     {
@@ -150,9 +150,9 @@
       "owner": "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1",
       "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "symbol": "JitoSOL",
-      "amount": 21629.125516743,
-      "sol_per_token": 1.31306,
-      "sol": 28400.3366,
+      "amount": 0.000260667,
+      "sol_per_token": 1.307105,
+      "sol": 0.0003,
       "source": "coingecko"
     },
     {
@@ -161,7 +161,7 @@
       "mint": "cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm",
       "symbol": "fwdSOL",
       "amount": 0.08004063,
-      "sol_per_token": 1.06158,
+      "sol_per_token": 1.061736,
       "sol": 0.085,
       "source": "coingecko"
     },
@@ -171,7 +171,7 @@
       "mint": "cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm",
       "symbol": "fwdSOL",
       "amount": 0.000816665,
-      "sol_per_token": 1.06158,
+      "sol_per_token": 1.061736,
       "sol": 0.0009,
       "source": "coingecko"
     },
@@ -181,8 +181,8 @@
       "mint": "cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm",
       "symbol": "fwdSOL",
       "amount": 230580,
-      "sol_per_token": 1.06158,
-      "sol": 244779.2041,
+      "sol_per_token": 1.061736,
+      "sol": 244815.1832,
       "source": "coingecko"
     },
     {
@@ -190,9 +190,9 @@
       "owner": "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb",
       "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "symbol": "JitoSOL",
-      "amount": 5.735836767,
-      "sol_per_token": 1.31306,
-      "sol": 7.5315,
+      "amount": 21634.86135351,
+      "sol_per_token": 1.307105,
+      "sol": 28279.0416,
       "source": "coingecko"
     },
     {
@@ -201,8 +201,8 @@
       "mint": "cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm",
       "symbol": "fwdSOL",
       "amount": 2.818554764,
-      "sol_per_token": 1.06158,
-      "sol": 2.9921,
+      "sol_per_token": 1.061736,
+      "sol": 2.9926,
       "source": "coingecko"
     }
   ],
@@ -210,6 +210,6 @@
     "attribution": "Powered by Coingecko API",
     "method": "LST USD price / SOL USD price, or SOL per token in the stake pool",
     "source": "/onchain/networks/solana/tokens/multi/J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn,mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So,bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1,5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm,jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v,7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj,he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A,Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ,7Q2afV64in6N6SeZsAAB81TJzwDoD6zpqmHkzi9Dcavn,cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm and /simple/price?ids=solana; fwdSOL from its stake pool on Solana",
-    "fetched_at": "2026-12-07T06:18:39.320Z"
+    "fetched_at": "2026-12-08T05:45:08.772Z"
   }
 }

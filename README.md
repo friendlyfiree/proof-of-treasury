@@ -6,12 +6,12 @@ Funds, companies and governments say how much crypto they hold. Proof of Treasur
 
 ![The home page: the value proven on-chain counts up and re-prices at Coingecko prices, the proof map fills each holder up to the share of its disclosed holdings found at its addresses, then Replay plays the latest real transfers and flashes each holder on the map](docs/gifs/live-home.gif)
 
-## What the data says (7 Dec 2026)
+## What the data says (8 Dec 2026)
 
-The site traces about **$6.1B in crypto held by 54 funds, companies and governments at 2,887 addresses** on Solana, Bitcoin, Ethereum, Hyperliquid and five more chains. Every address comes from our own on-chain research, with the evidence on its holder page; none is copied from an explorer or a label provider.
+The site traces about **$5.1B in crypto held by 54 funds, companies and governments at 2,890 addresses** on Solana, Bitcoin, Ethereum, Hyperliquid and five more chains. Every address comes from our own on-chain research, with the evidence on its holder page; none is copied from an explorer or a label provider.
 
 - 13 of 16 SOL ETFs and ETPs hold 98% or more of what they report at the addresses attributed to them. The other three are not fully attributed yet, which is not a finding about the funds.
-- Funds and companies stake 21.35M SOL with 29 validators. The top 3 hold 65.8% of that stake, and 44.4% sits with validators that publish no name.
+- Funds and companies stake 21.33M SOL with 29 validators. The top 3 hold 66.0% of that stake, and 44.3% sits with validators that publish no name.
 - 22 of the 74 treasury companies with an mNAV on Coingecko are valued below their crypto (mNAV under 1).
 - Where a company's own release is newer than its Coingecko entry, the site compares with the release: H100 reports 3,506.4 BTC after an acquisition, and 91.6% of it sits at its addresses.
 
