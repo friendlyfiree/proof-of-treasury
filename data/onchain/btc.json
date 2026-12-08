@@ -1,8 +1,8 @@
 {
   "note": "Confirmed balances of attributed Bitcoin addresses, read through the public mempool.space API.",
   "source": "https://mempool.space/docs/api/rest",
-  "fetched_at": "2026-12-08T05:51:03.588Z",
-  "block_height": 979245,
+  "fetched_at": "2026-12-08T11:11:54.001Z",
+  "block_height": 979273,
   "entities": [
     {
       "id": "us-government",
@@ -118,14 +118,38 @@
         "source": "issuer",
         "source_url": "https://coinshares.com/de/etp/physical-bitcoin/"
       },
-      "onchain_btc": 6100.84220467,
-      "coverage": 0.2757186090095114,
+      "onchain_btc": 22544.796925209997,
+      "coverage": 1.0188790072070124,
       "addresses": [
+        {
+          "address": "3C5mdvs8tCVa3ExjuLZh1gDzHVYwFYd2J5",
+          "btc": 13826.96303944,
+          "tx_count": 1,
+          "followed_from": "36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3"
+        },
         {
           "address": "3PZ6abUkYCzghNbLbuSovCMFMhdjSxn2WG",
           "btc": 5291.85852443,
           "tx_count": 1,
           "followed_from": "3GdKseQ2SXYc6KmW8D73UUEWod12oQ9F7a"
+        },
+        {
+          "address": "3R12BvouZmXEBLLCEMyw5bzXtXpqqGddgP",
+          "btc": 950.001,
+          "tx_count": 2,
+          "followed_from": "36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3"
+        },
+        {
+          "address": "3C24Xw6oroJp5yqE3oNN6oDQKhiZaSJxrF",
+          "btc": 880.907,
+          "tx_count": 2,
+          "followed_from": "36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3"
+        },
+        {
+          "address": "3F6zWVQziAShYVcGXCHZ4NcwHow6HptyFM",
+          "btc": 775.503,
+          "tx_count": 2,
+          "followed_from": "36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3"
         },
         {
           "address": "36deVHLhDZZcgn2ZvMaSHsSSPXne8tC6bP",
@@ -135,8 +159,8 @@
         },
         {
           "address": "36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3",
-          "btc": 57.71305693,
-          "tx_count": 212
+          "btc": 68.29373803,
+          "tx_count": 213
         },
         {
           "address": "3GdKseQ2SXYc6KmW8D73UUEWod12oQ9F7a",
@@ -880,18 +904,18 @@
         "source": "issuer",
         "source_url": "https://www.virtune.com/en/product/bitcoin"
       },
-      "onchain_btc": 1024.20571681,
-      "coverage": 0.999995818054891,
+      "onchain_btc": 1034.09625175,
+      "coverage": 1.009652563195048,
       "addresses": [
         {
           "address": "bc1qwq6rnqtq9kt3yxzq2c0yaa04xxnwyh2huu0unc",
-          "btc": 1024.20571681,
-          "tx_count": 218
+          "btc": 1034.09625175,
+          "tx_count": 219
         },
         {
           "address": "1BYd4LRw6Feyfh1hKkJ2XwCH6cjkuFnMhy",
           "btc": 0,
-          "tx_count": 514
+          "tx_count": 517
         },
         {
           "address": "bc1q2afpzyx99gqr5k5wk39d463unrrdemck9ufx68",
@@ -997,13 +1021,13 @@
       "ticker": null,
       "coingecko_entity_id": null,
       "disclosed": null,
-      "onchain_btc": 635.46942111,
+      "onchain_btc": 658.38039319,
       "coverage": null,
       "addresses": [
         {
           "address": "bc1qtfzkmtefrwpkdjceaw4tj6nlasrpd906grc24p",
-          "btc": 512.83115618,
-          "tx_count": 177
+          "btc": 535.74212826,
+          "tx_count": 178
         },
         {
           "address": "bc1qjy45lft509e9ud0yla8lf45mwxlsedewdjk238",
