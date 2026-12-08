@@ -200,7 +200,7 @@ export default async function EntityPage({ params }: Props) {
             ) : null}
             {r.kind === "company" && (
               <Link href={`/treasuries?sel=${r.id}`} className="text-[12px] tracking-wider text-accent hover:underline">
-                STRESS TEST &rarr;
+                CUSHION &rarr;
               </Link>
             )}
             {oc ? (
@@ -383,7 +383,7 @@ export default async function EntityPage({ params }: Props) {
 
         <div className="space-y-3 xl:col-span-4">
           {sim ? (
-            <Panel code="RISK" title="Risk score" meta={<Link href={`/treasuries?sel=${r.id}`} className="hover:text-foreground">Stress test &rarr;</Link>} credit="cg" source={["cg-treasury-entity", "cg-simple-price"]} i={1}>
+            <Panel code="RISK" title="Risk score" meta={<Link href={`/treasuries?sel=${r.id}`} className="hover:text-foreground">Cushion &rarr;</Link>} credit="cg" source={["cg-treasury-entity", "cg-simple-price"]} i={1}>
               <div className="flex items-baseline gap-3 px-4 pt-3">
                 <span className={`text-[34px] leading-none tabular-nums ${sim.risk === null ? "text-dim" : sim.risk >= 67 ? "text-negative" : sim.risk >= 34 ? "text-accent" : "text-positive"}`}>{sim.risk ?? "--"}</span>
                 <span className="text-muted-foreground">{riskLevel(sim.risk) ?? ""}</span>
