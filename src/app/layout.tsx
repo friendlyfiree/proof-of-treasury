@@ -28,9 +28,9 @@ const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], 
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://proof-of-treasury.vercel.app"),
-  title: { default: "Proof of Treasury", template: "%s | Proof of Treasury" },
+  title: { default: "Proof of Treasury: SOL ETFs and treasury companies, checked on-chain", template: "%s | Proof of Treasury" },
   description:
-    "Public companies and ETFs say how much SOL they hold. Proof of Treasury shows how much of it can be seen on Solana right now, with every number linked to its source.",
+    "SOL ETFs and treasury companies, checked on-chain. Funds, companies and governments say how much crypto they hold; Proof of Treasury reads it at their addresses and links every figure to its source.",
 };
 
 // Runs before paint: marks JS, so counters start hidden and then count up.

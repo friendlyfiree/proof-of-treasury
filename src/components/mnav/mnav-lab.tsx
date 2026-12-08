@@ -8,6 +8,8 @@ import type { CoinHead, MnavCompany, MnavData } from "@/lib/data";
 import * as f from "@/lib/format";
 import { COINS, OTHERS, type Prices, type Result, type Scenario, coinLabel, riskLevel, simulate, stressCurve } from "@/lib/mnav";
 import { RISK_NOTE, Risk } from "@/components/ui";
+import type { ChainCheck } from "@/lib/receipt";
+import { dataSource, OTHER_CHAINS, SOL_ONCHAIN } from "@/lib/sources";
 import { PurchaseHistory } from "./purchase-history";
 
 type SortKey = "nav" | "risk" | "pnlPct" | "mnav" | "breakEven" | "mnavOne" | "name";
@@ -144,7 +146,7 @@ function CoinHeader({ h, price, change }: { h: CoinHead; price: number | null; c
   );
 }
 
-export function MnavLab({ data, heads = {} }: { data: MnavData; heads?: Record<string, CoinHead> }) {
+export function MnavLab({ data, heads = {}, checks = {} }: { data: MnavData; heads?: Record<string, CoinHead>; checks?: Record<string, ChainCheck[]> }) {
   const base: Prices = useMemo(() => Object.fromEntries(Object.entries(data.prices).map(([k, v]) => [k, v.usd])), [data.prices]);
   const [live, setLive] = useState<Prices>(base);
   const [change, setChange] = useState<Record<string, number | null>>(() => Object.fromEntries(Object.entries(data.prices).map(([k, v]) => [k, v.change_24h])));
@@ -525,6 +527,7 @@ export function MnavLab({ data, heads = {} }: { data: MnavData; heads?: Record<s
               </div>
             ))}
           </dl>
+          <OnchainCheck checks={checks[selected.c.id]} main={selected.r.main} />
           <div className="px-2 py-2">
             <p className="px-1 pb-1 text-[12px] tracking-[0.14em] text-muted-foreground">RISK AS {coinLabel(selected.r.main)} MOVES</p>
             <Curve c={selected.c} base={base} live={live} s={scenario} />
@@ -537,6 +540,41 @@ export function MnavLab({ data, heads = {} }: { data: MnavData; heads?: Record<s
           ) : null}
         </Panel>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * Next to the Cushion: how much of each reported coin sits at the company's addresses, and for SOL how much is in active stake accounts and in liquid staking tokens.
+ * A fact about the addresses; it does not change the risk score.
+ */
+function OnchainCheck({ checks, main }: { checks?: ChainCheck[]; main: string }) {
+  if (!checks?.length) return <p className="border-b border-border px-3 py-2 text-[12px] text-dim">On-chain: not attributed yet.</p>;
+  const list = [...checks].sort((a, b) => Number(b.coin === main) - Number(a.coin === main));
+  const sol = list.some((c) => c.staked !== null && c.staked > 0);
+  return (
+    <div className="border-b border-border px-3 py-2 text-[12px]" data-source={dataSource(list.some((c) => c.coin === "solana") ? SOL_ONCHAIN : [], list.some((c) => c.coin !== "solana") ? OTHER_CHAINS : [])} data-source-at="title">
+      <p className="uppercase tracking-[0.14em] text-muted-foreground">On-chain check</p>
+      <ul className="mt-1 space-y-0.5 tabular-nums">
+        {list.map((c) => (
+          <li key={c.coin}>
+            <span className="text-foreground">{f.pct(c.coverage, { decimals: 1 })}</span> of reported {c.unit} at its addresses.
+            {c.staked !== null ? (
+              <span className="block">
+                Of that, <span className="text-foreground">{f.pct(c.staked, { decimals: 1 })}</span> in active stake accounts
+                {c.lst !== null ? (
+                  <>
+                    {" "}
+                    and <span className="text-foreground">{f.pct(c.lst, { decimals: 1 })}</span> in liquid staking tokens
+                  </>
+                ) : null}
+                .
+              </span>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-1 text-dim">{sol ? "Unstaking ends with the current epoch, at most about a day now. " : ""}Not part of the risk score.</p>
     </div>
   );
 }
