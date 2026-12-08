@@ -88,6 +88,13 @@ export default function Methodology() {
         VERIFY LIVE on a proof page has your own browser read the same addresses again, including each liquid staking token account and the stake
         pool&apos;s SOL per token, and compare the sum with the daily read. A difference within 0.5% counts as the same holdings.
       </p>
+      <p id="monitor" className={P}>
+        The SOL ETF monitor on the ETF tab does the same for every SOL ETF at once: your browser reads all their stake accounts and wallets, 100
+        a call, every 5 minutes while the page is open. Each stake account&apos;s delegation is read against the current epoch (the slot divided by
+        432,000), which shows the SOL activating, unstaking or sitting in stake accounts without a delegation. A fund whose sum moved more than
+        0.5% from the daily read shows the difference as a fact about its known accounts, not as an inflow or outflow: custodians split stake into
+        new accounts, and only the twice-daily read finds those by the fund&apos;s keys.
+      </p>
       <p id="read-twice" className={P}>
         Wallet balances come from Coingecko&apos;s on-chain wallet balances API: native SOL plus liquid staking tokens, each at the same SOL per
         token. Solana RPC reads every wallet too, as the check. Where Coingecko has no reading, or the two differ by 0.01 SOL or more (a millionth

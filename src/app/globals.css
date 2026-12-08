@@ -189,6 +189,22 @@ summary:focus-visible {
 html[data-js] [data-countup="pending"] { visibility: hidden; animation: countup-show 0s linear 1.5s forwards; }
 @keyframes countup-show { to { visibility: visible; } }
 
+/* SOL ETF monitor (components/etf/etf-monitor.tsx): one cell per account, its state in data-s */
+@layer components {
+  .mon-cells { display: flex; flex-wrap: wrap; gap: 1px; }
+  .mon-cells > i { width: 7px; height: 7px; background: var(--border-strong); transition: background-color 0.3s, box-shadow 0.3s; }
+  .mon-cells > i[data-s="1"] { background: var(--muted-foreground); }
+  .mon-cells > i[data-s="2"] { background: color-mix(in srgb, var(--verified) 75%, transparent); }
+  .mon-cells > i[data-s="3"] { background: var(--accent); }
+  .mon-cells > i[data-s="4"] { background: var(--link); }
+  .mon-cells > i[data-s="5"] { background: transparent; box-shadow: inset 0 0 0 1px var(--dim); }
+  .mon-cells > i[data-s="6"] { opacity: 0; }
+  .mon-bar { flex-wrap: nowrap; gap: 0; height: 6px; overflow: hidden; background: var(--border-strong); }
+  /* the smallest parts get a visible sliver; the largest gives that room back so the bar keeps its width */
+  .mon-bar > i { height: 6px; flex: 0 1 auto; min-width: 0; }
+  @media (prefers-reduced-motion: reduce) { .mon-cells > i { transition: none; } }
+}
+
 
 /* ---------- VERIFY LIVE slip: feeds out of the panel's slot, then the stamp lands ---------- */
 .vl-slot { position: relative; height: 8px; background: #050607; border: 1px solid var(--border); box-shadow: inset 0 3px 4px rgb(0 0 0 / 0.8); }

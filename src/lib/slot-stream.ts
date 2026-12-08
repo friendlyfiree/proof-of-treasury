@@ -8,6 +8,9 @@ const HTTP_URLS = ["https://solana-rpc.publicnode.com", "/api/rpc"];
 const POLL_MS = 2_000;
 const RETRY_MS = 30_000; // on HTTP, the socket is tried again after this long
 const SILENT_MS = 10_000; // a socket that brings no slot for this long counts as down
+// the site's proxy allows 60 calls a minute per visitor and the SOL ETF monitor needs 18 a read: the slot takes at most 10
+const PROXY_MS = 6_000;
+let proxyAt = 0;
 
 const listeners = new Set<() => void>();
 let slot: number | null = null;
@@ -24,6 +27,10 @@ function publish(s: number) {
 
 async function pollOnce() {
   for (const url of HTTP_URLS) {
+    if (url.startsWith("/")) {
+      if (Date.now() - proxyAt < PROXY_MS) return;
+      proxyAt = Date.now();
+    }
     try {
       const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getSlot", params: [{ commitment: "processed" }] });
       const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body, signal: AbortSignal.timeout(4_000) });

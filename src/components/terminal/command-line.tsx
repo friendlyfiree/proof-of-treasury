@@ -5,8 +5,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { keysOn, openHelp, ringPanel, typingIn } from "@/lib/keys";
 import { PANEL_ALIASES } from "@/lib/nav";
+import { VERIFY_ETFS_EVENT } from "@/lib/verify-etfs";
 
-export type Entry = { key: string; label: string; name: string; href: string; tag: "ETF" | "TRSY" | "GOV" | "CMD"; receipt?: boolean; why?: boolean; fill?: string; help?: boolean };
+export type Entry = { key: string; label: string; name: string; href: string; tag: "ETF" | "TRSY" | "GOV" | "CMD"; receipt?: boolean; why?: boolean; fill?: string; help?: boolean; read?: boolean };
 
 // Function words, before or after the ticker: VERIFY ASOL, ASOL VERIFY, RCPT IB1T, WHY MSOL
 const VERBS: Record<string, { label: string; what: string; query: string; why?: true }> = {
@@ -17,6 +18,10 @@ const VERBS: Record<string, { label: string; what: string; query: string; why?: 
   WHY: { label: "WHY", what: "why these addresses are its own", query: "#why", why: true },
 };
 
+// VERIFY ETFS: the SOL ETF monitor re-reads every fund at once
+const ETFS = /^(ALL )?(SOL )?ETFS?$/;
+const VERIFY_ETFS: Entry = { key: "VERIFY-ETFS", label: "VERIFY ETFS", name: "Every SOL ETF: re-read all their accounts live", href: "/etfs#mon", tag: "CMD", read: true };
+
 /** A verb and a holder in the query: the receipt commands for the holders that match the rest. */
 function verbResults(entries: Entry[], query: string): Entry[] | null {
   const words = query.split(" ").filter(Boolean);
@@ -26,7 +31,9 @@ function verbResults(entries: Entry[], query: string): Entry[] | null {
   const rest = words.filter((_, i) => i !== at).join(" ");
   const holders = entries.filter((e) => (v.why ? e.why : e.receipt));
   const hits = rest ? holders.map((e) => ({ e, s: score(e, rest) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).map((x) => x.e) : holders;
-  return hits.slice(0, 8).map((e) => ({ key: `${v.label}-${e.key}`, label: `${v.label} ${e.label}`, name: `${e.name}: ${v.what}`, href: v.why ? `/entity/${e.key}${v.query}` : `/receipt/${e.key}${v.query}`, tag: e.tag }));
+  const all = v.label === "VERIFY" && (!rest || ETFS.test(rest)) ? [VERIFY_ETFS] : [];
+  if (ETFS.test(rest)) return all;
+  return [...all, ...hits.slice(0, 8 - all.length).map((e) => ({ key: `${v.label}-${e.key}`, label: `${v.label} ${e.label}`, name: `${e.name}: ${v.what}`, href: v.why ? `/entity/${e.key}${v.query}` : `/receipt/${e.key}${v.query}`, tag: e.tag }))];
 }
 
 function score(e: Entry, q: string): number {
@@ -116,6 +123,13 @@ export function CommandLine({ entries }: { entries: Entry[] }) {
     setOpen(false);
     input.current?.blur();
     if (e.help) return openHelp();
+    // on the ETF page the monitor starts a read; anywhere else the ETF page opens and reads on its own
+    if (e.read && path === "/etfs") {
+      window.dispatchEvent(new Event(VERIFY_ETFS_EVENT));
+      const mon = document.querySelector<HTMLElement>('section[data-code="MON"]');
+      if (mon) ringPanel(mon);
+      return;
+    }
     // a code whose panel is on this page scrolls there; anywhere else its page opens at the panel
     const panel = e.tag === "CMD" ? document.querySelector<HTMLElement>(`section[data-code="${PANEL_ALIASES[e.key] ?? e.key}"]`) : null;
     if (panel) ringPanel(panel);

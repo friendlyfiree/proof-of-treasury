@@ -39,6 +39,7 @@ export const SOURCES = {
   "cg-wallet-balances": { kind: "coingecko", path: "/onchain/wallets/{address}/balances", docs: CG("wallet-token-balances"), note: "the wallet balance that counts, RPC as the check, twice a day" },
 
   "rpc-accounts": { kind: "solana-rpc", path: "getMultipleAccounts", docs: RPC("getMultipleAccounts"), note: "address kinds, stake accounts and the wallet check, twice a day" },
+  "rpc-live": { kind: "solana-rpc", path: "getMultipleAccounts", docs: RPC("getMultipleAccounts"), note: "the SOL ETF monitor's live read, from your browser through the site's read-only proxy, every 5 minutes while the page is open" },
   "rpc-program-accounts": { kind: "solana-rpc", path: "getProgramAccounts", docs: RPC("getProgramAccounts"), note: "stake accounts by withdraw authority, validator info" },
   "rpc-token-accounts": { kind: "solana-rpc", path: "getTokenAccountsByOwner", docs: RPC("getTokenAccountsByOwner"), note: "liquid staking token check" },
   "rpc-signatures": { kind: "solana-rpc", path: "getSignaturesForAddress", docs: RPC("getSignaturesForAddress"), note: "new transactions, every few seconds on active addresses" },
