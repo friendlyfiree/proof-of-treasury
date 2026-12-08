@@ -1,5 +1,7 @@
 # Proof of Treasury
 
+**SOL ETFs and treasury companies, checked on-chain.**
+
 Funds, companies and governments say how much crypto they hold. Proof of Treasury checks it at their addresses on-chain, ETFs included, links every figure to its source, and lets your own browser re-read the chain.
 
 **[Live site](https://proof-of-treasury.vercel.app)** · **Demo video (3 min):** to come · **[Verify feed (JSON)](https://proof-of-treasury.vercel.app/api/verify)** · Built from 1 Dec 2026 for the Coingecko Long Tail hackathon, Analytics track.

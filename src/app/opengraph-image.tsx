@@ -34,7 +34,8 @@ export default function Image() {
             <div style={{ display: "flex", background: ACCENT, color: BG, padding: "2px 10px", marginRight: 14, fontWeight: 700 }}>POT</div>
             PROOF OF TREASURY
           </div>
-          <div style={{ display: "flex", fontSize: 92, fontWeight: 700, marginTop: 52, letterSpacing: -2 }}>{f.usd(map.usd)}</div>
+          <div style={{ display: "flex", fontSize: 21, color: MUTED, marginTop: 14 }}>SOL ETFs and treasury companies, checked on-chain.</div>
+          <div style={{ display: "flex", fontSize: 92, fontWeight: 700, marginTop: 30, letterSpacing: -2 }}>{f.usd(map.usd)}</div>
           <div style={{ display: "flex", fontSize: 32, marginTop: 4 }}>in crypto, traced on-chain.</div>
           <div style={{ display: "flex", fontSize: 22, color: MUTED, marginTop: 18, lineHeight: 1.35 }}>
             {`${map.holders} funds, companies and governments, read on every chain each day.`}
