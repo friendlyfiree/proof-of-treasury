@@ -12,7 +12,7 @@ const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefe
 /** Under this, a fund's SOL activating, unstaking or not delegated is left out: empty stake accounts hold only their rent. */
 const SHOWN = 100;
 
-/** Eases the shown number towards the latest figure, so the total climbs as batches land. */
+/** Eases the shown number towards the latest figure. */
 function useTween(to: number, on: boolean) {
   const [n, setN] = useState(to);
   const from = useRef(to);
@@ -37,13 +37,15 @@ function useTween(to: number, on: boolean) {
   return n;
 }
 
-/** The On-chain KPI: climbs as the live read's batches land; the daily read until it starts, and whenever it cannot finish. */
+/** The On-chain KPI: the daily read until a live read is complete, then that read's sum; stays on the last one whenever a read cannot finish. */
 export function LiveOnchain({ daily }: { daily: number }) {
   const s = useMon();
-  const live = s.phase === "reading" || s.phase === "done";
-  const still = reduced();
-  const target = !live || (still && s.phase !== "done") ? daily : s.sum;
-  const n = useTween(target, live && !still);
+  // the daily figure until a read is complete, then the live sum; a re-read keeps the last one until it is done
+  const [shown, setShown] = useState(daily);
+  useEffect(() => {
+    if (s.phase === "done") setShown(s.sum);
+  }, [s.phase, s.sum]);
+  const n = useTween(shown, !reduced());
   return (
     <span className="tabular-nums" data-countup={s.phase === "off" || s.phase === "loading" ? "pending" : undefined}>
       {f.sol(n)}
