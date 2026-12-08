@@ -16,15 +16,20 @@ const browser = await chromium.launch({ channel: "chrome" }).catch(() => chromiu
 const page = await browser.newPage({ viewport: { width: W, height: H }, reducedMotion: "no-preference", colorScheme: "dark" });
 mkdirSync(OUT, { recursive: true });
 
-/** Screenshots the page while run() plays, then writes a looping GIF with each frame shown as long as it was on screen. */
-async function record(name, run, { fps = 8, width = 960, hold = 2500 } = {}) {
+/**
+ * Screenshots the page while run() plays, then writes a looping GIF with each frame shown as long as it was on screen.
+ * poster (ms) opens the GIF on its last frame for that long, so a viewer who sees only the first frame sees the result.
+ */
+async function record(name, run, { fps = 8, width = 960, hold = 2500, poster = 0 } = {}) {
   if (only.length && !only.includes(name)) return;
   const frames = [];
   let on = true;
   const loop = (async () => {
     while (on) {
       const t = Date.now();
-      frames.push({ buf: await page.screenshot({ type: "png" }), t });
+      // a page in the middle of navigating cannot be captured: that frame is skipped
+      const buf = await page.screenshot({ type: "png" }).catch(() => null);
+      if (buf) frames.push({ buf, t });
       const wait = 1000 / fps - (Date.now() - t);
       if (wait > 0) await sleep(wait);
     }
@@ -34,8 +39,12 @@ async function record(name, run, { fps = 8, width = 960, hold = 2500 } = {}) {
   await loop;
   const delay = frames.map((f, i) => (i < frames.length - 1 ? Math.max(40, frames[i + 1].t - f.t) : hold));
   const small = await Promise.all(frames.map((f) => sharp(f.buf).resize(width).png().toBuffer()));
+  if (poster) {
+    small.unshift(small.at(-1));
+    delay.unshift(poster);
+  }
   await sharp(small, { join: { animated: true } }).gif({ delay, loop: 0, colours: 96, effort: 8, dither: 0 }).toFile(`${OUT}/${name}.gif`);
-  console.log(`${name}.gif: ${frames.length} frames`);
+  console.log(`${name}.gif: ${small.length} frames, ${(delay.reduce((a, b) => a + b, 0) / 1000).toFixed(1)} s`);
 }
 
 // 1. Type VERIFY BSOL in the command line: the proof opens, the browser re-reads 139 stake accounts, the slip prints and is stamped
@@ -53,7 +62,7 @@ await record("verify-live", async () => {
   await page.locator(".vl-slot").scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, 160));
   await sleep(3000);
-});
+}, { poster: 1500 });
 
 // 2. The home page: the total counts up and re-prices at live Coingecko prices, the proof map fills,
 // then Replay plays the latest real moves again, oldest first, flashing each holder on the map
@@ -62,11 +71,12 @@ await record(
   "live-home",
   async () => {
     await page.goto(BASE, { waitUntil: "commit" });
-    await sleep(3800);
+    await sleep(3000);
     await page.getByRole("button", { name: /replay/i }).click();
-    await sleep(10_500);
+    // ten moves, 850 ms apart
+    await sleep(8300);
   },
-  { fps: 6 },
+  { fps: 6, hold: 1400, poster: 1200 },
 );
 
 // 3. The stress test: crash crypto by half and watch treasury companies cross mNAV 1 and their risk go red
@@ -122,23 +132,31 @@ await record("live-blocks", async () => {
   await sleep(4000);
 });
 
-// 6. Sources mode on Forward Industries: press X and every figure gets the Coingecko endpoint or Solana RPC method behind
-// it, then the page scrolls to the holdings and the transfer list with their labels
+// 6. Sources mode on Forward Industries: every figure carries the Coingecko endpoint or Solana RPC method behind it, the
+// labels follow the page down to the holdings and the transfer list, close with Esc and come back with X
 if (!only.length || only.includes("sources-mode")) {
   await page.goto(`${BASE}/entity/forward-industries`, { waitUntil: "load" });
   await sleep(2500);
-}
-await record("sources-mode", async () => {
-  await sleep(1500);
   await page.keyboard.press("x");
-  await sleep(3500);
-  for (let i = 0; i < 6; i++) {
-    await page.mouse.wheel(0, 110);
-    await sleep(160);
-  }
-  await sleep(3500);
-  await page.keyboard.press("Escape");
-  await sleep(1200);
-});
+  await sleep(800);
+}
+await record(
+  "sources-mode",
+  async () => {
+    await sleep(2200);
+    for (let i = 0; i < 6; i++) {
+      await page.mouse.wheel(0, 110);
+      await sleep(160);
+    }
+    await sleep(2800);
+    await page.keyboard.press("Escape");
+    await sleep(1000);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await sleep(900);
+    await page.keyboard.press("x");
+    await sleep(600);
+  },
+  { hold: 1500 },
+);
 
 await browser.close();
