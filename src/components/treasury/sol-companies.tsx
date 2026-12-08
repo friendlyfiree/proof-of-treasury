@@ -80,7 +80,7 @@ export function SolCompanies() {
         credit={walletCredit()}
         source={["cg-treasury-coin", "cg-transactions", ...SOL_ONCHAIN]}
         className="xl:col-span-8"
-        i={2}
+        i={0}
       >
         <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
@@ -160,7 +160,7 @@ export function SolCompanies() {
         source={["cg-transactions", "cg-market-chart"]}
         className="xl:col-span-4"
         bodyClassName="flex flex-col"
-        i={3}
+        i={1}
       >
         <div className="xl:relative xl:min-h-80 xl:flex-1">
         <ul className="max-xl:[&>li:nth-child(n+10)]:hidden xl:absolute xl:inset-0 xl:overflow-y-auto">
