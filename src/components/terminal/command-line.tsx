@@ -3,10 +3,10 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { keysOn, ringPanel, typingIn } from "@/lib/keys";
+import { keysOn, openHelp, ringPanel, typingIn } from "@/lib/keys";
 import { PANEL_ALIASES } from "@/lib/nav";
 
-export type Entry = { key: string; label: string; name: string; href: string; tag: "ETF" | "TRSY" | "GOV" | "CMD"; receipt?: boolean; why?: boolean; fill?: string };
+export type Entry = { key: string; label: string; name: string; href: string; tag: "ETF" | "TRSY" | "GOV" | "CMD"; receipt?: boolean; why?: boolean; fill?: string; help?: boolean };
 
 // Function words, before or after the ticker: VERIFY ASOL, ASOL VERIFY, RCPT IB1T, WHY MSOL
 const VERBS: Record<string, { label: string; what: string; query: string; why?: true }> = {
@@ -115,6 +115,7 @@ export function CommandLine({ entries }: { entries: Entry[] }) {
     setQ("");
     setOpen(false);
     input.current?.blur();
+    if (e.help) return openHelp();
     // a code whose panel is on this page scrolls there; anywhere else its page opens at the panel
     const panel = e.tag === "CMD" ? document.querySelector<HTMLElement>(`section[data-code="${PANEL_ALIASES[e.key] ?? e.key}"]`) : null;
     if (panel) ringPanel(panel);

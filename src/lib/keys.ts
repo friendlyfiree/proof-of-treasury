@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-// The terminal's keys. F1 to F4 and Ctrl/Cmd+K always work; the single-key shortcuts (digits, letters and /) can be
+// The terminal's keys. F1 to F4 and Ctrl/Cmd+K always work; the single-key shortcuts (digits, letters, / and ?) can be
 // switched off with the KEYS chip in the status bar, and the choice is kept in localStorage.
 
 const STORE = "pot-keys";
@@ -78,3 +78,43 @@ export function ringPanel(el: HTMLElement) {
   void el.offsetWidth; // restarts the ring when the same panel is asked for again
   el.classList.add("ring-once");
 }
+
+// The HELP screen: ?, the HELP command and the KEYS chip open it. Until it is first opened, the status bar shows a hint.
+const HELP_SEEN = "pot-help";
+const HELP_EVENT = "pot:help";
+const helpListeners = new Set<() => void>();
+
+export const openHelp = () => window.dispatchEvent(new Event(HELP_EVENT));
+
+export function onHelp(open: () => void) {
+  window.addEventListener(HELP_EVENT, open);
+  return () => window.removeEventListener(HELP_EVENT, open);
+}
+
+function helpSeen(): boolean {
+  try {
+    return localStorage.getItem(HELP_SEEN) === "1";
+  } catch {
+    return true;
+  }
+}
+
+export function setHelpSeen() {
+  try {
+    localStorage.setItem(HELP_SEEN, "1");
+  } catch {
+    // private mode: the hint comes back on the next visit
+  }
+  for (const l of helpListeners) l();
+}
+
+/** Whether the HELP screen was opened before; the server renders as seen, so first visits add the hint after load. */
+export const useHelpSeen = () =>
+  useSyncExternalStore(
+    (l) => {
+      helpListeners.add(l);
+      return () => helpListeners.delete(l);
+    },
+    helpSeen,
+    () => true,
+  );

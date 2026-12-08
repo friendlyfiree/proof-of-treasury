@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CommandLine, type Entry } from "@/components/terminal/command-line";
 import { FnNav } from "@/components/terminal/fn-nav";
 import { KeyShortcuts } from "@/components/terminal/key-shortcuts";
+import { HelpScreen } from "@/components/terminal/help-screen";
 import { KeysChip } from "@/components/terminal/keys-chip";
 import { SourcesButton, SourcesLayer } from "@/components/terminal/sources-mode";
 import { TargetRing } from "@/components/terminal/target-ring";
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const entries: Entry[] = [
     { key: "VERIFY", label: "VERIFY", name: "VERIFY <TICKER>: show the proof and re-check it live", href: "", fill: "VERIFY ", tag: "CMD" as const },
     { key: "WHY", label: "WHY", name: "WHY <TICKER>: why these addresses are its own", href: "", fill: "WHY ", tag: "CMD" as const },
+    { key: "HELP", label: "HELP", name: "Every key and command", href: "", help: true, tag: "CMD" as const },
     ...[...COMMANDS, ...PANELS].map((s) => ({ key: s.cmd, label: s.cmd, name: s.name, href: s.href, tag: "CMD" as const })),
     ...all.map((r) => ({
       key: r.id,
@@ -96,6 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <LogoLoader />
           <TargetRing />
           <KeyShortcuts />
+          <HelpScreen />
           <SourcesLayer />
           <div className="z-40 bg-background lg:sticky lg:top-0">
             <TickerTape />
