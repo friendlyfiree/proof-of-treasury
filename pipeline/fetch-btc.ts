@@ -51,9 +51,10 @@ async function sweeps(a: string, balance: number): Promise<Tx[]> {
  * that parks a lot at a new address and sends the rest on. From the spend, every output of at least 0.01 BTC at a
  * fresh address (five transactions or fewer) is walked: one that still holds coins is a tip, one that spent them is
  * followed in turn. Payouts go to busy addresses (exchanges, redemption accounts) or to addresses already in the
- * registry, which are read anyway, so the walk skips them and keeps only what stayed in custody.
+ * registry, which are read anyway, so the walk skips them and keeps only what stayed in custody. The addresses the coins
+ * passed through go into `through`, so the transfer reader counts the move as the holder's own.
  */
-async function walk(spend: Tx, seen: Set<string>): Promise<Tip[]> {
+async function walk(spend: Tx, seen: Set<string>, through: string[]): Promise<Tip[]> {
   const tips: Tip[] = [];
   const queue = [spend];
   for (let reads = 0; queue.length && reads < 80; ) {
@@ -67,6 +68,7 @@ async function walk(spend: Tx, seen: Set<string>): Promise<Tip[]> {
       if (s.tx_count > 5) continue;
       if (held(s) >= MIN) tips.push({ address: a, btc: held(s) / 1e8, tx_count: s.tx_count });
       else {
+        through.push(a);
         const next = await newestSpend(a);
         reads++;
         if (next) queue.push(next);
@@ -106,9 +108,10 @@ const problems: string[] = [];
 for (const f of files) {
   const e = readJson<RegistryEntity>(`${DIR}/${f}`)!;
   const addresses: { address: string; btc: number; tx_count: number; followed_from?: string }[] = [];
+  const through: string[] = [];
   const seen = new Set(e.wallets.map((w) => w.address));
   const follow = async (spend: Tx | null, from: string) => {
-    for (const tip of spend ? await walk(spend, seen) : []) addresses.push({ ...tip, followed_from: from });
+    for (const tip of spend ? await walk(spend, seen, through) : []) addresses.push({ ...tip, followed_from: from });
   };
   let complete = true;
   for (const w of e.wallets) {
@@ -150,6 +153,7 @@ for (const f of files) {
     onchain_btc: onchain,
     coverage: d ? onchain / d.btc : null,
     addresses,
+    ...(through.length ? { followed_through: through } : {}),
   });
 }
 

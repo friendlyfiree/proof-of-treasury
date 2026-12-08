@@ -74,6 +74,9 @@ for (const e of flows)
 
 // Bitcoin
 const btcOwner = new Map(btc.flatMap((e) => e.wallets.map((w) => [w.address, e.entity_id] as const)));
+// addresses the daily Bitcoin read followed a holder's coins to, or through, so a custody move is not counted as an outflow
+for (const e of readJson<{ entities: { id: string; addresses: { address: string; followed_from?: string }[]; followed_through?: string[] }[] }>("data/onchain/btc.json")?.entities ?? [])
+  for (const a of [...e.addresses.filter((x) => x.followed_from).map((x) => x.address), ...(e.followed_through ?? [])]) if (!btcOwner.has(a)) btcOwner.set(a, e.id);
 const btcTxs = new Map<string, BtcTx>();
 for (const e of btc)
   for (const w of e.wallets) {
