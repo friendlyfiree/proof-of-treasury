@@ -202,3 +202,21 @@ export function receiptIds(): string[] {
   ids = [...new Set([...sol, ...chainHolderIds()])];
   return ids;
 }
+
+/** Next to a company's Cushion: how much of each reported coin is at its addresses, and for SOL how much is in active stake accounts and in liquid staking tokens. */
+export type ChainCheck = { coin: string; unit: string; coverage: number | null; staked: number | null; lst: number | null };
+export function chainChecks(companyIds: string[]): Record<string, ChainCheck[]> {
+  const have = new Set(receiptIds());
+  return Object.fromEntries(
+    companyIds
+      .filter((id) => have.has(id))
+      .map((id) => {
+        const reg = row(id)?.registry_id;
+        const oc = reg ? onchainEntity(reg) : null;
+        const staked = oc?.staked_share ?? null;
+        const lst = oc?.total_sol ? oc.lst_sol / oc.total_sol : null;
+        const sol = (s: ReceiptSection) => s.coin === "solana";
+        return [id, (receipt(id)?.sections ?? []).map((s) => ({ coin: s.coin, unit: s.unit, coverage: s.coverage, staked: sol(s) ? staked : null, lst: sol(s) && lst ? lst : null }))];
+      }),
+  );
+}
