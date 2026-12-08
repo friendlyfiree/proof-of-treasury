@@ -9,7 +9,7 @@ import { LiveTotal, PriceStamp } from "@/components/terminal/live-total";
 import { Panel } from "@/components/terminal/panel";
 import { CoverageBar, ExtLink, RISK_NOTE, Risk, SolChange } from "@/components/ui";
 import { type Prices, simulate } from "@/lib/mnav";
-import { flowsData, latestPurchases, liveFeed, mnavData, rows, solPrice, solShare, terminalStats, walletCredit } from "@/lib/data";
+import { flowsData, latestPurchases, liveFeed, mnavData, onchainMeta, rows, solPrice, solShare, terminalStats, walletCredit } from "@/lib/data";
 import { LiveTransfers } from "@/components/live/live-transfers";
 import * as f from "@/lib/format";
 import { CgText } from "@/components/cg";
@@ -42,6 +42,8 @@ export default function Overview() {
   const map = proofMap(1.15);
   // the hero leads with Solana: SOL funds and companies only, the full map one tab away
   const solMap = proofMap(1.15, 0.004, true);
+  // the finding under the total, with the slot the addresses were read at
+  const slot = onchainMeta()?.slot ?? null;
   // the share of all circulating SOL, on the same SOL total the Solana map shows
   const share = solShare(solMap.amounts.solana ?? 0);
   const solFunds = solMap.list.filter((h) => h.kind === "etf").length;
@@ -82,6 +84,14 @@ export default function Overview() {
               </span>
               <span className="mt-3 block font-sans text-[22px] leading-snug font-normal sm:text-[28px]">in crypto, traced on-chain.</span>
             </h1>
+            {slot ? (
+              <p data-source={dataSource(SOL_ONCHAIN, "issuer")} className="mt-4 max-w-xl font-sans text-[18px] leading-snug sm:text-[20px]">
+                <span className="text-positive tabular-nums">
+                  {solMap.funds.verified} of {solMap.funds.checked}
+                </span>{" "}
+                SOL ETFs hold what they report: 98% or more of it sits at their addresses, read at Solana slot <span className="tabular-nums">{f.num(slot)}</span>.
+              </p>
+            ) : null}
             <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground">
               Held by {map.holders} funds, companies and governments at {(feed?.addresses ?? stats.wallets).toLocaleString("en-US")} addresses we traced. Read on every chain
               each day, checked against what they disclose, and watched live. <PriceStamp at={md?.fetched_at ?? price?.at ?? null} />
