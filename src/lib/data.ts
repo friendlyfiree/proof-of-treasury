@@ -1180,6 +1180,27 @@ export function holderTransfers(registryId: string): { rows: HolderTransfer[]; c
 }
 
 /** Coingecko's share of every holder's 30-day transfer list, for the footer. */
+/** A move of at least 10% of a holder's SOL out of its known wallets in one UTC day, still away today: the latest in the flows window. */
+export type LargeMove = { day: string; sol: number; transfers: number; addresses: number };
+export function largeMove(registryId: string): LargeMove | null {
+  const points = read<{ points: { date: string; total_sol: number }[] }>(`onchain/history/${registryId}.json`)?.points ?? [];
+  const now = points.at(-1)?.total_sol;
+  if (now === undefined) return null;
+  const days = new Map<string, FlowFileEvent[]>();
+  for (const e of read<{ events: FlowFileEvent[] }>("onchain/flows.json")?.events ?? []) {
+    if (e.fund !== registryId || e.type !== "OUT") continue;
+    const day = new Date(e.time).toISOString().slice(0, 10);
+    days.set(day, [...(days.get(day) ?? []), e]);
+  }
+  for (const [day, evs] of [...days].sort((a, b) => b[0].localeCompare(a[0]))) {
+    const before = points.findLast((p) => p.date < day)?.total_sol;
+    const sol = evs.reduce((s, e) => s + e.sol, 0);
+    // the total today sits below the total before that day by at least half of what moved, so it has not come back
+    if (before && sol >= 0.1 * before && before - now >= sol / 2) return { day, sol, transfers: evs.length, addresses: new Set(evs.map((e) => e.counterparty)).size };
+  }
+  return null;
+}
+
 export function transferCounts(): { coingecko: number; total: number } | null {
   const cgFile = read<CgTransferFile>("coingecko/transfers.json");
   if (!cgFile) return null;

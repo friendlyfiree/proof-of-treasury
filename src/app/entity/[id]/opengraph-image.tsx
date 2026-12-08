@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { OgCredit } from "@/lib/og-credit";
-import { row, rows } from "@/lib/data";
+import { largeMove, row, rows } from "@/lib/data";
 import { type ChainHolder, chainHolder, chainHolderIds } from "@/lib/holder";
 import { coinLabel } from "@/lib/mnav";
 import * as f from "@/lib/format";
@@ -37,6 +37,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const level = STATUS[s].tone;
   const status = s === "zero" ? `${STATUS.zero.label} SOL` : STATUS[s].label;
   const oldAsOf = r?.old && r.disclosed ? r.disclosed.as_of : null;
+  const moved = r?.registry_id ? largeMove(r.registry_id) : null;
 
   const stat = (label: string, value: string) => (
     <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "28px 32px", border: `2px solid ${BORDER}`, borderRadius: 16 }}>
@@ -58,6 +59,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           {status}
           <OldTag asOf={oldAsOf} />
         </div>
+        {moved ? <div style={{ display: "flex", marginTop: 12, fontSize: 28, color: MUTED }}>{`${f.sol(moved.sol)} SOL moved from its known wallets on ${f.day(moved.day)}`}</div> : null}
         <div style={{ display: "flex", gap: 24, marginTop: "auto" }}>
           {stat("Disclosed SOL", f.sol(r?.disclosed?.sol))}
           {stat("On-chain SOL", f.sol(r?.onchain_sol))}
