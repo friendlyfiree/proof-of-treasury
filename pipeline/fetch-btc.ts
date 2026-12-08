@@ -14,41 +14,66 @@ const HISTORY = "data/onchain/btc-history.json";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 type Stats = { funded_txo_sum: number; spent_txo_sum: number; tx_count: number };
-type Tx = { vin: { prevout?: { scriptpubkey_address?: string; value: number } }[]; vout: { scriptpubkey_address?: string; value: number }[] };
+type Tx = {
+  status?: { confirmed: boolean };
+  vin: { prevout?: { scriptpubkey_address?: string; value: number } }[];
+  vout: { scriptpubkey_address?: string; value: number }[];
+};
+type Tip = { address: string; btc: number; tx_count: number };
+const MIN = 1e6; // 0.01 BTC in satoshis
+const held = (s: Stats) => s.funded_txo_sum - s.spent_txo_sum;
+const sent = (t: Tx, a: string) => t.vin.reduce((s, v) => s + (v.prevout?.scriptpubkey_address === a ? v.prevout.value : 0), 0);
+const got = (t: Tx, a: string) => t.vout.reduce((s, o) => s + (o.scriptpubkey_address === a ? o.value : 0), 0);
+
+async function newestSpend(a: string): Promise<Tx | null> {
+  return (await get<Tx[]>(`/address/${a}/txs`)).find((t) => sent(t, a) > 0) ?? null;
+}
 
 /**
- * Where a UTXO chain stands now. From an emptied address, follows each spend to the largest output at a fresh address
- * (five transactions or fewer), step by step to the address that holds the coins. Payouts go to busy addresses
- * (exchanges, redemption accounts) or to addresses already in the registry, which are read anyway, so the chain skips
- * them and keeps only what stayed in custody. It ends without a result when no output of at least 0.01 BTC goes to a
- * fresh address.
+ * Sweeps among an address's recent transactions: spends that took at least 1 BTC and 90% of what it held just
+ * before. A vault that still receives creations keeps a balance, so its moves to fresh custody show up this way.
  */
-async function follow(start: string, known: Set<string>): Promise<{ address: string; btc: number; tx_count: number } | null> {
-  let addr = start;
-  for (let step = 0; step < 40; step++) {
-    const txs = await get<Tx[]>(`/address/${addr}/txs`);
-    const spend = txs.find((t) => t.vin.some((v) => v.prevout?.scriptpubkey_address === addr));
-    if (!spend) return null;
-    const outs = spend.vout
-      .filter((o) => o.scriptpubkey_address && o.value >= 1e6 && !known.has(o.scriptpubkey_address))
-      .sort((x, y) => y.value - x.value)
-      .slice(0, 3);
-    let next: { address: string; s: Stats } | null = null;
-    for (const o of outs) {
-      const s = (await get<{ chain_stats: Stats }>(`/address/${o.scriptpubkey_address}`)).chain_stats;
-      if (s.tx_count <= 5) {
-        next = { address: o.scriptpubkey_address!, s };
-        break;
-      }
-      await sleep(150);
-    }
-    if (!next) return null;
-    addr = next.address;
-    const btc = (next.s.funded_txo_sum - next.s.spent_txo_sum) / 1e8;
-    if (btc > 0.01) return { address: addr, btc, tx_count: next.s.tx_count };
-    await sleep(150);
+async function sweeps(a: string, balance: number): Promise<Tx[]> {
+  const found: Tx[] = [];
+  let after = balance;
+  for (const t of await get<Tx[]>(`/address/${a}/txs`)) {
+    if (t.status && !t.status.confirmed) continue; // not in the confirmed balance yet
+    const out = sent(t, a) - got(t, a);
+    const before = after + out;
+    if (out >= 100 * MIN && out >= 0.9 * before) found.push(t);
+    after = before;
   }
-  return null;
+  return found;
+}
+
+/**
+ * Where coins sit after a custody move. A custodian often splits a sweep over several fresh addresses: a peel chain
+ * that parks a lot at a new address and sends the rest on. From the spend, every output of at least 0.01 BTC at a
+ * fresh address (five transactions or fewer) is walked: one that still holds coins is a tip, one that spent them is
+ * followed in turn. Payouts go to busy addresses (exchanges, redemption accounts) or to addresses already in the
+ * registry, which are read anyway, so the walk skips them and keeps only what stayed in custody.
+ */
+async function walk(spend: Tx, seen: Set<string>): Promise<Tip[]> {
+  const tips: Tip[] = [];
+  const queue = [spend];
+  for (let reads = 0; queue.length && reads < 80; ) {
+    for (const o of queue.shift()!.vout) {
+      const a = o.scriptpubkey_address;
+      if (!a || o.value < MIN || seen.has(a)) continue;
+      seen.add(a);
+      const s = (await get<{ chain_stats: Stats }>(`/address/${a}`)).chain_stats;
+      reads++;
+      await sleep(150);
+      if (s.tx_count > 5) continue;
+      if (held(s) >= MIN) tips.push({ address: a, btc: held(s) / 1e8, tx_count: s.tx_count });
+      else {
+        const next = await newestSpend(a);
+        reads++;
+        if (next) queue.push(next);
+      }
+    }
+  }
+  return tips;
 }
 type Disclosed = { btc: number; as_of: string | null; source: "coingecko" | "issuer"; source_url: string | null; via?: string };
 
@@ -74,28 +99,44 @@ function disclosed(e: RegistryEntity): Disclosed | null {
 
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
 const height = await get<number>("/blocks/tip/height");
+// tips found by earlier reads are read again, so coins stay counted once their move has left the recent transactions
+const earlier = readJson<{ entities: { id: string; addresses: { address: string; followed_from?: string }[] }[] }>(OUT);
 const entities = [];
 const problems: string[] = [];
 for (const f of files) {
   const e = readJson<RegistryEntity>(`${DIR}/${f}`)!;
   const addresses: { address: string; btc: number; tx_count: number; followed_from?: string }[] = [];
-  const known = new Set(e.wallets.map((w) => w.address));
+  const seen = new Set(e.wallets.map((w) => w.address));
+  const follow = async (spend: Tx | null, from: string) => {
+    for (const tip of spend ? await walk(spend, seen) : []) addresses.push({ ...tip, followed_from: from });
+  };
+  let complete = true;
   for (const w of e.wallets) {
     try {
-      const a = await get<{ chain_stats: Stats }>(`/address/${w.address}`);
-      const btc = (a.chain_stats.funded_txo_sum - a.chain_stats.spent_txo_sum) / 1e8;
-      addresses.push({ address: w.address, btc, tx_count: a.chain_stats.tx_count });
-      const tip = w.follow && btc < 0.01 ? await follow(w.address, known) : null;
-      if (tip) {
-        known.add(tip.address);
-        addresses.push({ ...tip, followed_from: w.address });
-      }
+      const s = (await get<{ chain_stats: Stats }>(`/address/${w.address}`)).chain_stats;
+      addresses.push({ address: w.address, btc: held(s) / 1e8, tx_count: s.tx_count });
+      if (w.follow && held(s) < MIN) await follow(await newestSpend(w.address), w.address);
+      else if (w.follow) for (const t of await sweeps(w.address, held(s))) await follow(t, w.address);
     } catch (err) {
+      complete = false;
       problems.push(`${e.entity_id} ${w.address}: ${(err as Error).message}`);
     }
     await sleep(150);
   }
-  if (addresses.filter((a) => !a.followed_from).length < e.wallets.length) continue; // an incomplete total would understate holdings
+  for (const p of earlier?.entities.find((x) => x.id === e.entity_id)?.addresses ?? []) {
+    if (!complete || !p.followed_from || seen.has(p.address)) continue;
+    seen.add(p.address);
+    try {
+      const s = (await get<{ chain_stats: Stats }>(`/address/${p.address}`)).chain_stats;
+      if (held(s) >= MIN) addresses.push({ address: p.address, btc: held(s) / 1e8, tx_count: s.tx_count, followed_from: p.followed_from });
+      else await follow(await newestSpend(p.address), p.followed_from);
+    } catch (err) {
+      complete = false;
+      problems.push(`${e.entity_id} ${p.address}: ${(err as Error).message}`);
+    }
+    await sleep(150);
+  }
+  if (!complete) continue; // an incomplete total would understate holdings; the previous reading stays
   addresses.sort((a, b) => b.btc - a.btc);
   const onchain = addresses.reduce((s, a) => s + a.btc, 0);
   const d = disclosed(e);
@@ -116,8 +157,7 @@ if (!entities.length) {
   console.log("No Bitcoin balances fetched, keeping the previous file.");
   process.exit(0);
 }
-const prev = readJson<{ entities: { id: string }[] }>(OUT);
-for (const p of prev?.entities ?? []) if (!entities.some((e) => e.id === p.id)) entities.push(p as (typeof entities)[number]);
+for (const p of earlier?.entities ?? []) if (!entities.some((e) => e.id === p.id)) entities.push(p as (typeof entities)[number]);
 entities.sort((a, b) => (b.disclosed?.btc ?? b.onchain_btc) - (a.disclosed?.btc ?? a.onchain_btc));
 
 writeJson(OUT, {
