@@ -1,18 +1,24 @@
 "use client";
 
-import { setKeysOn, useKeysOn } from "@/lib/keys";
+import { openHelp, useHelpSeen, useKeysOn } from "@/lib/keys";
 
-/** The status bar's key hint, and the switch for the single-key shortcuts (digits, letters and /). */
+/** The status bar's key hint and KEYS chip. Both open the HELP screen, which also switches the single keys on or off. */
 export function KeysChip() {
   const on = useKeysOn();
+  const seen = useHelpSeen();
   return (
     <span className="ml-auto hidden items-center gap-3 md:flex">
-      <span>F1-F4 SECTIONS · / COMMAND · CODE ⏎ PANEL</span>
+      {seen ? (
+        <span>F1-F4 SECTIONS · / COMMAND · ? HELP</span>
+      ) : (
+        <button type="button" onClick={openHelp} className="border border-accent px-1.5 tracking-wider text-accent hover:text-foreground">
+          ? FOR KEYS
+        </button>
+      )}
       <button
         type="button"
-        aria-pressed={on}
-        onClick={() => setKeysOn(!on)}
-        title="Single-key shortcuts: 1 to 4, letters and /. F1 to F4 and Ctrl+K always work."
+        onClick={openHelp}
+        title="Every key and command, and the switch for the single keys"
         className={`border px-1.5 tracking-wider ${on ? "border-accent text-accent" : "border-border-strong text-muted-foreground"} hover:text-foreground`}
       >
         KEYS {on ? "ON" : "OFF"}

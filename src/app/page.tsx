@@ -155,7 +155,7 @@ export default function Overview() {
           </Panel>
         </div>
 
-        <Panel code="MNAV" title="Treasury companies" meta={<Link href="/treasuries" className="hover:text-foreground">Stress test &rarr;</Link>} credit="cg" source={["cg-treasury-entity", "cg-treasury-coin", "cg-simple-price"]} i={2}>
+        <Panel code="MNAV" title="Treasury companies" meta={<Link href="/treasuries#cush" className="hover:text-foreground">Cushion &rarr;</Link>} credit="cg" source={["cg-treasury-entity", "cg-treasury-coin", "cg-simple-price"]} i={2}>
           <Link href="/treasuries" className="block border-b border-border px-3 py-2 text-[12px] hover:bg-accent-soft">
             <span className="text-negative tabular-nums">{belowOne}</span>
             <span className="text-muted-foreground"> of {withMnav.length} crypto treasury companies trade below the crypto they hold (mNAV under 1). </span>

@@ -432,7 +432,7 @@ export function MnavLab({ data, heads = {} }: { data: MnavData; heads?: Record<s
           />
         </div>
         {coin !== "all" && heads[coin] ? <CoinHeader h={heads[coin]} price={live[coin] ?? null} change={change[coin] ?? null} /> : null}
-        {/* on wide screens the table fills the height the stress test panel gives the row, and scrolls */}
+        {/* on wide screens the table fills the height the cushion panel gives the row, and scrolls */}
         <div className="xl:relative xl:min-h-[420px] xl:flex-1">
         <div className="max-h-[620px] overflow-auto xl:absolute xl:inset-0 xl:max-h-none">
           <table className="w-full text-[12px]">
@@ -500,7 +500,7 @@ export function MnavLab({ data, heads = {} }: { data: MnavData; heads?: Record<s
       </Panel>
 
       {selected ? (
-        <Panel code="STRS" title={selected.c.name} meta={`${coinLabel(selected.r.main)} stress test`} credit="cg" source={["cg-treasury-entity", "cg-transactions", "cg-simple-price"]} className="xl:col-span-4 xl:self-start" i={2}>
+        <Panel code="CUSH" title={selected.c.name} meta={`Cushion: how far ${coinLabel(selected.r.main)} can fall before the company is below cost, or valued under its crypto`} credit="cg" source={["cg-treasury-entity", "cg-transactions", "cg-simple-price"]} className="xl:col-span-4 xl:self-start" i={2}>
           <dl className="grid grid-cols-2 border-b border-border text-[12px]">
             {[
               { l: "mNAV now", v: f.ratio(selected.r.mnavNow), cls: mnavTone(selected.r.mnavNow) },

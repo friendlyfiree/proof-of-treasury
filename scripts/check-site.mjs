@@ -194,14 +194,25 @@ for (const p of apis) {
   await page.keyboard.press("Enter");
   const rang = await page.waitForSelector('section[data-code="VAL"].ring-once', { timeout: 5_000 }).then(() => true, () => false);
   if (!rang || !at("/etfs")) fail(where, '"val" and Enter on /etfs did not ring its VAL panel');
-  await page.getByRole("button", { name: /^KEYS/ }).click();
-  for (const key of ["3", "v", "/"]) await page.keyboard.press(key);
+  // ? opens the HELP screen and Esc closes it; the KEYS chip opens it too, and its switch turns the single keys off
+  const help = page.getByRole("dialog", { name: /keys and commands/i });
+  const keys = async () => {
+    await page.getByRole("button", { name: /^KEYS/ }).click();
+    await help.getByRole("button", { name: /^KEYS/ }).click();
+    await page.keyboard.press("Escape");
+  };
+  await page.keyboard.press("?");
+  await help.waitFor({ timeout: 3_000 }).catch(() => fail(where, "? did not open the HELP screen"));
+  await page.keyboard.press("Escape");
+  await help.waitFor({ state: "detached", timeout: 3_000 }).catch(() => fail(where, "Esc did not close the HELP screen"));
+  await keys();
+  for (const key of ["3", "v", "/", "?"]) await page.keyboard.press(key);
   await page.waitForTimeout(500);
   const role = await page.evaluate(() => document.activeElement?.getAttribute("role"));
-  if (!at("/etfs") || role === "combobox") fail(where, "with KEYS off, 3, v or / still did something");
+  if (!at("/etfs") || role === "combobox" || (await help.count())) fail(where, "with KEYS off, 3, v, / or ? still did something");
   await page.keyboard.press("F3");
   await opened("/treasuries", "F3 with KEYS off");
-  await page.getByRole("button", { name: /^KEYS/ }).click();
+  await keys();
   await page.getByRole("combobox", { name: /ticker or command/i }).click();
   await page.keyboard.press("2");
   await page.keyboard.press("F1");

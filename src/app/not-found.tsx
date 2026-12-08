@@ -15,7 +15,7 @@ export default function NotFound() {
   return (
     <Panel code="404" title="No page at this address">
       <div className="space-y-3 px-4 py-4">
-        <p className="font-sans text-[13px] text-muted-foreground">The link may be old or mistyped. Type a ticker in the command line above, such as BSOL or HSDT, or open a section.</p>
+        <p className="font-sans text-[13px] text-muted-foreground">The link may be old or mistyped. Type a ticker in the command line above, such as BSOL or HSDT, or open a section. Press ? for every key and command.</p>
         <ul className="flex flex-wrap gap-2 text-[12px] tracking-wider uppercase">
           {SECTIONS.map(([key, label, href]) => (
             <li key={href}>
