@@ -79,18 +79,43 @@ await record(
   { fps: 6, hold: 1400, poster: 1200 },
 );
 
-// 3. The stress test: crash crypto by half and watch treasury companies cross mNAV 1 and their risk go red
-if (!only.length || only.includes("stress-test")) await page.goto(`${BASE}/treasuries`, { waitUntil: "load" });
-await sleep(1500);
-await record("stress-test", async () => {
-  await sleep(600);
-  await page.getByRole("button", { name: /CRASH/i }).first().click();
-  await sleep(2600);
-  await page.getByRole("button", { name: /BULL/i }).first().click();
-  await sleep(2200);
-  await page.getByRole("button", { name: /NOW/i }).first().click();
+// 3. Type CUSH, pick the SOL companies, then two of them: next to each Cushion, how much of the reported SOL is at its addresses
+if (!only.length || only.includes("cushion")) {
+  await page.goto(BASE, { waitUntil: "load" });
+  await sleep(1500);
+}
+await record("cushion", async () => {
+  await sleep(400);
+  await page.getByRole("combobox", { name: /ticker or command/i }).click();
+  await page.keyboard.type("cush", { delay: 110 });
+  await sleep(500);
+  await page.keyboard.press("Enter");
+  await page.waitForSelector("#cush", { timeout: 20_000 });
+  await sleep(1600);
+  const lab = page.locator("#lab-trsy");
+  await lab.getByRole("button", { name: /^SOL/ }).click();
   await sleep(1200);
-});
+  for (const name of ["Solana Company", "Forward Industries"]) {
+    await lab.locator("tbody tr", { hasText: name }).first().click();
+    await sleep(3200);
+  }
+}, { poster: 1500 });
+
+// 3b. Type VERIFY ETFS: the ETF page opens and the browser re-reads every account of the SOL ETFs, one cell per account
+if (!only.length || only.includes("etf-monitor")) {
+  await page.goto(BASE, { waitUntil: "load" });
+  await sleep(1500);
+}
+await record("etf-monitor", async () => {
+  await sleep(400);
+  await page.getByRole("combobox", { name: /ticker or command/i }).click();
+  await page.keyboard.type("verify etfs", { delay: 110 });
+  await sleep(500);
+  await page.keyboard.press("Enter");
+  await page.waitForURL(/\/etfs/, { timeout: 20_000 });
+  await page.waitForFunction(() => /read in/.test(document.querySelector('#mon [data-source="rpc-live"] [aria-live]')?.textContent ?? ""), null, { timeout: 60_000 });
+  await sleep(3000);
+}, { poster: 1500 });
 
 // 4. Type WHY MSOL: the fund page opens at its case and rings it once: the first deposit is the prospectus seed, with the transaction and the filing
 if (!only.length || only.includes("why-these-addresses")) {
