@@ -16,6 +16,7 @@ const KEYS: [string, string][] = [
 const FORMS: [string, string][] = [
   ["ASOL", "A ticker or a name opens its page"],
   ["VERIFY ASOL", "Its proof, re-read live in your browser"],
+  ["VERIFY ETFS", "Every SOL ETF account, re-read live at once"],
   ["WHY ASOL", "Why these addresses are its own"],
   ["HELP", "This screen"],
 ];

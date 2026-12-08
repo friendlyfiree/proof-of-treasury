@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import * as f from "@/lib/format";
 import { LIVE_EVM, readEvm } from "@/lib/live-read";
 import type { LiveLst } from "@/lib/receipt";
+import { rpc, sleep, TOLERANCE, u64s } from "@/lib/sol-live";
 import { POOL_SUPPLY_OFFSET, POOL_TOTAL_OFFSET } from "@/lib/stake-pools";
 
 export type LiveCheck = { coin: string; unit: string; chain: "solana" | "bitcoin" | "evm"; addresses: string[]; lst: LiveLst[]; receipt: number };
@@ -18,9 +19,6 @@ type Ctx<T> = { context: { slot: number }; value: T[] };
 type TokenAccount = { data: { parsed?: { info?: { mint: string; owner: string; tokenAmount: { amount: string; decimals: number } } } } } | null;
 
 const chainName = (c: LiveCheck) => (c.chain === "solana" ? "Solana" : c.chain === "bitcoin" ? "Bitcoin" : (LIVE_EVM[c.coin] ?? c.coin));
-// staking rewards and small moves land between daily snapshots: within half a percent counts as the same holdings
-const TOLERANCE = 0.005;
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Two public Esplora APIs with the same answers: Blockstream first, mempool.space when it refuses. A burst can get 429s, so back off and retry. */
 const ESPLORA = ["https://blockstream.info/api", "https://mempool.space/api"];
@@ -37,24 +35,10 @@ async function esplora<T>(path: string): Promise<T> {
   }
 }
 
-async function rpc<T>(method: string, params: unknown[]): Promise<T> {
-  const res = await fetch("/api/rpc", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
-  const j = (await res.json()) as { result?: T; error?: { message: string } };
-  if (!j.result) throw new Error(j.error?.message ?? `RPC ${res.status}`);
-  return j.result;
-}
-
 const amount = (n: number) => f.sol(n, "exact");
 const pct = (d: number, of: number) => `${d >= 0 ? "+" : "-"}${Math.abs(of ? (d / of) * 100 : 0).toFixed(2)}%`;
 const diffText = (found: number, receipt: number) => (Math.abs(found - receipt) < 0.005 ? "exact" : `${found > receipt ? "+" : "-"}${amount(Math.abs(found - receipt))} (${pct(found - receipt, receipt)})`);
 const utc = (iso: string) => `${f.day(iso)}, ${iso.slice(11, 16)} UTC`;
-
-/** u64 little-endian values from a base64 account slice. */
-function u64s(b64: string, count: number): bigint[] {
-  const bytes = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0));
-  const view = new DataView(bytes.buffer);
-  return Array.from({ length: count }, (_, i) => (bytes.length >= (i + 1) * 8 ? view.getBigUint64(i * 8, true) : BigInt(0)));
-}
 
 /**
  * VERIFY LIVE: the visitor's browser re-reads every attributed address straight from the chain and adds them up,

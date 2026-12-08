@@ -9,8 +9,10 @@ import { Kpi, Panel } from "@/components/terminal/panel";
 import { CoverageBadge, CoverageBar, ExtLink, Sol } from "@/components/ui";
 import { DisclosureAge } from "@/components/terminal/disclosure-age";
 import { EntryCost } from "@/components/etf/entry-cost";
+import { EtfMonitor, LiveOnchain, LiveOnchainNote } from "@/components/etf/etf-monitor";
+import { monitorRows } from "@/lib/etf-monitor";
 import { atLeast } from "@/lib/status";
-import { type Row, etfNews, insights, rows, solPrice, terminalStats, underwater, walletCredit } from "@/lib/data";
+import { type Row, etfNews, etfStaking, insights, rows, solPrice, terminalStats, underwater, walletCredit } from "@/lib/data";
 import { NewsPanel } from "@/components/entity/news-panel";
 import { SOL_ONCHAIN } from "@/lib/sources";
 import * as f from "@/lib/format";
@@ -61,6 +63,8 @@ export default function Etfs() {
   const price = solPrice();
   const uw = underwater();
   const stats = terminalStats();
+  // the last completed epoch's staking income; the epoch now is the one after it
+  const staking = etfStaking();
   const ins = insights();
   const custody = [...ins.custody].sort((a, b) => b.onchain_sol - a.onchain_sol).slice(0, 7);
   const vals = [...ins.validators].sort((a, b) => b.tracked_sol - a.tracked_sol).slice(0, 7);
@@ -85,7 +89,7 @@ export default function Etfs() {
           </div>
           <div className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
             <Kpi label="SOL disclosed" source={["issuer"]} value={<CountUp to={disclosedTotal} format="sol" />} note={`${all.filter((r) => r.disclosed).length} funds with an issuer figure`} />
-            <Kpi label="On-chain" source={SOL_ONCHAIN} value={<CountUp to={onchainTotal} format="sol" />} note={`${stats.wallets} attributed wallets`} />
+            <Kpi label="On-chain" source={[...SOL_ONCHAIN, "rpc-live"]} value={<LiveOnchain daily={onchainTotal} />} note={<LiveOnchainNote daily={`${stats.wallets} attributed wallets`} />} />
             <Kpi
               label="Funds at 98%+"
               source={[...SOL_ONCHAIN, "issuer"]}
@@ -101,6 +105,7 @@ export default function Etfs() {
             <Kpi label="SOL / USD" source={["cg-simple-price"]} value={price ? <span className="flex items-baseline gap-2 [&>span:last-child]:text-[12px]"><LivePrice coin="solana" usd={price.usd} /></span> : "--"} note={livePrices() || !price ? "Live" : `${f.day(price.at)}, ${price.at.slice(11, 16)} UTC`} />
           </div>
         </div>
+        <EtfMonitor rows={monitorRows()} epoch={staking ? staking.epoch + 1 : null} earned={staking} />
       </Panel>
 
       {uw && price ? (
