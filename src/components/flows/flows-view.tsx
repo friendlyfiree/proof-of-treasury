@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { Logo } from "@/components/logo";
 import { Ago } from "@/components/terminal/ago";
 import { Panel } from "@/components/terminal/panel";
 import { type PanelTab, TabbedPanel } from "@/components/terminal/tabbed-panel";
@@ -155,12 +156,16 @@ function NetTable({ table, range }: { table: { fund: FlowsData["funds"][number];
                   <tr key={fund.id} className="border-t border-border hover:bg-muted/60">
                     <td className={td}>
                       {fund.page ? (
-                        <Link href={`/entity/${fund.page}`} className="group flex items-baseline gap-2.5" title={fund.name}>
-                          <span className="w-14 font-semibold text-accent group-hover:underline">{fund.ticker}</span>
-                          <span className="hidden max-w-[150px] truncate text-muted-foreground 2xl:inline">{fund.name}</span>
+                        <Link href={`/entity/${fund.page}`} className="group flex items-center gap-2" title={fund.name}>
+                          <Logo src={fund.logo} name={fund.name} size={16} />
+                          <span className="w-14 shrink-0 font-semibold text-accent">{fund.ticker}</span>
+                          <span className="max-w-[110px] truncate text-muted-foreground group-hover:text-foreground">{fund.short}</span>
                         </Link>
                       ) : (
-                        <span className="font-semibold text-accent">{fund.ticker}</span>
+                        <span className="flex items-center gap-2" title={fund.name}>
+                          <Logo src={fund.logo} name={fund.name} size={16} />
+                          <span className="font-semibold text-accent">{fund.ticker}</span>
+                        </span>
                       )}
                     </td>
                     <td className={`${tdNum} ${t.in ? "text-positive" : "text-dim"}`}>{t.in ? f.sol(t.in) : "--"}</td>
@@ -186,7 +191,10 @@ function Tape({ data }: { data: FlowsData }) {
               <a href={`https://solscan.io/tx/${e.sig}`} target="_blank" rel="noopener noreferrer" className="flex items-baseline gap-2.5 px-3 py-1.5 text-[12px]">
                 <Ago t={e.t} className="w-14 shrink-0 text-[12px] text-dim tabular-nums" />
                 <span className={`w-[62px] shrink-0 border px-1 text-center text-[12px] font-semibold tracking-wider ${KIND[e.k]}`}>{e.k}</span>
-                <span className="w-14 shrink-0 font-semibold text-accent" title={data.funds[e.f].name}>{data.funds[e.f].ticker}</span>
+                <span className="flex w-[84px] shrink-0 items-center gap-1.5 font-semibold text-accent" title={data.funds[e.f].name}>
+                  <Logo src={data.funds[e.f].logo} name={data.funds[e.f].name} size={14} />
+                  {data.funds[e.f].ticker}
+                </span>
                 <span className="ml-auto shrink-0 tabular-nums">{f.sol(e.s, "detailed")}</span>
                 <span className="hidden w-28 shrink-0 truncate text-right text-muted-foreground sm:inline">{e.c ?? ""}</span>
               </a>

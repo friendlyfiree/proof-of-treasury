@@ -1,5 +1,5 @@
 import "server-only";
-import { shortAddress } from "./format";
+import { shortAddress, shortName } from "./format";
 import { type Status, atLeast, isOld, statusOf } from "./status";
 import { coinLogo, logoOf, rowLogo, validatorLogo } from "./logos";
 import type { Transfer, TransferEntity } from "./transfers";
@@ -770,7 +770,7 @@ type FlowFileEvent = { sig: string; time: number; fund: string; type: "IN" | "OU
 export type FlowKind = FlowFileEvent["type"];
 /** compact event for the browser: time (ms), fund index, kind, SOL, counterparty label */
 export type FlowEv = { t: number; f: number; k: FlowKind; s: number; c: string | null; sig: string };
-export type FlowFund = { id: string; page: string | null; ticker: string; name: string };
+export type FlowFund = { id: string; page: string | null; ticker: string; name: string; short: string; logo: string | null };
 export type FlowTotals = { in: number; out: number; staked: number; unstaked: number; count: number; last: number | null };
 export type FlowsData = { fetched_at: string; window_days: number; funds: FlowFund[]; events: FlowEv[]; totals: Record<"1" | "7" | "30", FlowTotals[]> };
 
@@ -784,7 +784,10 @@ export function flowsData(maxEvents = 1500): FlowsData | null {
   const funds: FlowFund[] = ids.map((id) => {
     const r = byRegistry.get(id);
     const reg = registryEntity(id);
-    return { id, page: r?.id ?? null, ticker: r?.ticker ?? reg?.ticker ?? id.slice(0, 5).toUpperCase(), name: r?.name ?? reg?.name ?? id };
+    const name = r?.name ?? reg?.name ?? id;
+    const etf = (r?.kind ?? reg?.kind) === "etf";
+    // the issuer for a fund (Bitwise), the short name for a company, and its logo, for the per-fund tables
+    return { id, page: r?.id ?? null, ticker: r?.ticker ?? reg?.ticker ?? id.slice(0, 5).toUpperCase(), name, short: shortName(name, etf ? "etf" : undefined), logo: r ? rowLogo(r) : logoOf({ id, name, kind: etf ? "etf" : "treasury_company" }) };
   });
   const idx = new Map(ids.map((id, i) => [id, i]));
   const label = (e: FlowFileEvent): string | null => {
