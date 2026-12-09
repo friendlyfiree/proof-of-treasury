@@ -141,7 +141,7 @@ export default function Etfs() {
             code: "ETF",
             label: (
               <>
-                SOL ETFs <span className="text-dim">{etfs.length}</span>
+                SOL ETFs <span className="tabular-nums">{etfs.length}</span>
               </>
             ),
             title: "ETFs and ETPs",
@@ -193,7 +193,7 @@ export default function Etfs() {
                   ...chains,
                   label: (
                     <>
-                      Other chains <span className="text-dim">{chainHolders("etf")}</span>
+                      Other chains <span className="tabular-nums">{chainHolders("etf")}</span>
                     </>
                   ),
                 },

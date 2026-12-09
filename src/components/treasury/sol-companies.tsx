@@ -84,7 +84,7 @@ export function SolCompanies() {
             ...t,
             label: (
               <>
-                {name} <span className="text-dim">{chainHolders(kind)}</span>
+                {name} <span className="tabular-nums">{chainHolders(kind)}</span>
               </>
             ),
           },
@@ -104,7 +104,7 @@ export function SolCompanies() {
             code: "TRSY",
             label: (
               <>
-                SOL companies <span className="text-dim">{companies.length}</span>
+                SOL companies <span className="tabular-nums">{companies.length}</span>
               </>
             ),
             title: "SOL treasury companies on Solana",
