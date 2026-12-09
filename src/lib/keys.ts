@@ -71,6 +71,12 @@ export function typingIn(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 }
 
+/** Asks a panel with tabs to open the tab that holds a code (the event's detail), before the panel is rung. */
+export const TAB_EVENT = "pot:tab";
+
+/** The panel on this page that shows a code, alone or as one of its tabs. */
+export const panelOf = (code: string) => document.querySelector<HTMLElement>(`section[data-code="${code}"], section[data-codes~="${code}"]`);
+
 /** Scrolls to a panel on this page and rings it once. */
 export function ringPanel(el: HTMLElement) {
   el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
