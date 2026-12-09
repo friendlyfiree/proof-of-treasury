@@ -217,9 +217,8 @@ export default function Overview() {
         </Panel>
       </div>
 
-      {/* the ETF tab's finding: what the funds paid for their SOL, against the live price; filings and governments beside it.
-          Below the first screens, so it is laid out once scrolled near and the first paint does not wait for its 500 dots */}
-      <div className="grid gap-3 [content-visibility:auto] [contain-intrinsic-size:auto_560px] lg:grid-cols-3">
+      {/* the ETF tab's finding: what the funds paid for their SOL, against the live price; filings and governments beside it */}
+      <div className="grid gap-3 lg:grid-cols-3">
         {cost ? (
           <Panel
             code="COST"
