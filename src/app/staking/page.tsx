@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { BlockTape, type TapeValidator } from "@/components/staking/block-tape";
+import { BlockTape } from "@/components/staking/block-tape";
+import { tapeValidators } from "@/lib/tape";
 import { BlocksCell } from "@/components/staking/blocks-cell";
+import { FlowsView } from "@/components/flows/flows-view";
 import { Panel } from "@/components/terminal/panel";
+import { type PanelTab, TabbedPanel } from "@/components/terminal/tabbed-panel";
 import { ExtLink, solscan } from "@/components/ui";
-import { insights, onchainEntity, rewards, solPrice, validators as validatorFile } from "@/lib/data";
+import { type CustodyInsight, type RewardEpoch, type RewardHolder, flowsData, insights, onchainEntity, rewards, solPrice, validators as validatorFile } from "@/lib/data";
 import * as f from "@/lib/format";
 import { flagLogo } from "@/lib/logos";
 import { type SourceId, dataSource } from "@/lib/sources";
 
 export const metadata: Metadata = {
-  title: "Validators",
-  description: "Which validators the SOL funds stake with, how much of their SOL is staked, and how many keys control it.",
+  title: "Staking",
+  description: "Which validators the SOL funds stake with and the blocks they make, the funds' SOL moving on Solana, their staking income and how many keys control it.",
 };
 
 const th = "h-7 px-2.5 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
@@ -55,6 +58,8 @@ export default function Validators() {
   const paidSol = earned.reduce((a, x) => a + (x.h?.sol ?? 0), 0);
   const paidStake = earned.reduce((a, x) => a + (x.h?.stake ?? 0), 0);
   const total = { sol: paidSol, stake: paidStake, rate: rwd && paidStake ? (paidSol / paidStake) * ((365.25 * 86_400) / rwd.seconds) : null };
+  const tabs = perFund({ earned, total, price, rwd, custody });
+  const flows = flowsData();
 
   // the validators as block makers: node identity, country and the funds staked there, for BLK and VAL
   const meta = validatorFile()?.validators ?? {};
@@ -62,12 +67,7 @@ export default function Validators() {
     const code = meta[vote]?.country;
     return code ? { code, file: flagLogo(code) } : null;
   };
-  const tape: TapeValidator[] = validators.flatMap((v) => {
-    const identity = meta[v.vote]?.identity;
-    if (!identity) return [];
-    const funds = [...v.entities].sort((a, b) => b.sol - a.sol).map((e) => ({ id: e.id, name: e.name, logo: e.logo, sol: e.sol }));
-    return [{ identity, vote: v.vote, name: v.name, logo: v.logo, flag: flag(v.vote), funds }];
-  });
+  const tape = tapeValidators();
   // the tracked stake by the country its validator's node runs in
   const region = new Intl.DisplayNames(["en"], { type: "region" });
   const byCountry = [
@@ -107,6 +107,9 @@ export default function Validators() {
           Counters from getBlockProduction, every minute.
         </p>
       </Panel>
+
+      {/* the funds' SOL moving in, out and into stake, and beside it one box of per-fund tables */}
+      {flows ? <FlowsView data={flows} extra={tabs} /> : <TabbedPanel label="Per fund" tabs={tabs} i={2} />}
 
       <Panel code="VAL" title="Where the funds stake" meta={`${validators.length} validators, Solana mainnet`} source={["rpc-vote-accounts", "rpc-program-accounts", "rpc-cluster-nodes", "dbip"]} i={1}>
         {byCountry.length ? (
@@ -223,13 +226,37 @@ export default function Validators() {
         </p>
       </Panel>
 
-      {/* income and control per holder, side by side: both list the same holders */}
-      <div className="grid gap-3 xl:grid-cols-2">
-        {rwd ? (
-          <Panel id="rwd" code="RWD" title="Staking income, last epoch" meta={`Epoch ${rwd.epoch}, from ${f.day(rwd.start)}, ${Math.round(rwd.seconds / 3600)} h long`} credit="cg" source={["rpc-rewards", "rpc-epoch", "cg-simple-price"]} i={2}>
-            <div className="overflow-x-auto">
+    </div>
+  );
+}
+
+const KEEP = "xl:max-h-[520px] xl:overflow-y-auto";
+
+type PerFundData = {
+  earned: { c: CustodyInsight; h: RewardHolder | null; lst: boolean; fee: number | null }[];
+  total: { sol: number; stake: number; rate: number | null };
+  price: number | null;
+  rwd: RewardEpoch | null;
+  custody: CustodyInsight[];
+};
+
+/** The per-holder tables of the staking page, as tabs next to the flows: income in the last epoch, and who controls the stake. */
+function perFund({ earned, total, price, rwd, custody }: PerFundData): PanelTab[] {
+  const income: PanelTab[] = rwd
+    ? [
+        {
+          id: "rwd",
+          code: "RWD",
+          label: "Income",
+          title: "Staking income, last epoch",
+          meta: `Epoch ${rwd.epoch}, from ${f.day(rwd.start)}, ${Math.round(rwd.seconds / 3600)} h long`,
+          credit: "cg",
+          source: ["rpc-rewards", "rpc-epoch", "cg-simple-price"],
+          body: (
+            <>
+            <div className={`overflow-x-auto ${KEEP}`}>
               <table className="w-full min-w-[560px] text-[12px]">
-                <thead>
+                <thead className="xl:sticky xl:top-0 xl:z-[1] xl:bg-card">
                   <tr>
                     <th className={th}>Holder</th>
                     <th className={thNum}>SOL earned</th>
@@ -264,6 +291,9 @@ export default function Validators() {
                       )}
                     </tr>
                   ))}
+                </tbody>
+                {/* the total stays in view under the scrolling holders */}
+                <tfoot className="xl:sticky xl:bottom-0 xl:z-[1] xl:bg-card xl:shadow-[inset_0_1px_0_var(--border-strong)]">
                   <tr className="border-t border-border-strong">
                     <td className={`${td} font-medium`}>Total</td>
                     <td className={tdNum}>+{f.sol(total.sol, "detailed")}</td>
@@ -272,7 +302,7 @@ export default function Validators() {
                     <td className={tdNum} />
                     <td className={tdNum}>{f.sol(total.stake)}</td>
                   </tr>
-                </tbody>
+                </tfoot>
               </table>
             </div>
             <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
@@ -280,13 +310,24 @@ export default function Validators() {
               rate a year is simple: the reward on the stake it was paid on, scaled to a year by the epoch&apos;s own length. Comm. is the share of rewards its validators keep, as read now and weighted by its active
               stake; with how many votes those validators land, it sets the rate. USD at the Coingecko price.
             </p>
-          </Panel>
-        ) : null}
+            </>
+          ),
+        },
+      ]
+    : [];
 
-        <Panel code="CTRL" title="Staking and control per fund" meta="Control is the withdraw authority" source={["rpc-program-accounts", "registry"]} className={rwd ? "" : "xl:col-span-2"} i={3}>
-          <div className="overflow-x-auto">
+  const control: PanelTab = {
+    id: "ctrl",
+    code: "CTRL",
+    label: "Control",
+    title: "Staking and control per fund",
+    meta: "Control is the withdraw authority",
+    source: ["rpc-program-accounts", "registry"],
+    body: (
+        <>
+          <div className={`overflow-x-auto ${KEEP}`}>
             <table className="w-full min-w-[560px] text-[12px]">
-              <thead>
+              <thead className="xl:sticky xl:top-0 xl:z-[1] xl:bg-card">
                 <tr>
                   <th className={th}>Fund</th>
                   <th className={thNum}>On-chain</th>
@@ -331,8 +372,8 @@ export default function Validators() {
             </Link>
             .
           </p>
-        </Panel>
-      </div>
-    </div>
-  );
+        </>
+    ),
+  };
+  return [...income, control];
 }

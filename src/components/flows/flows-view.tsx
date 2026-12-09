@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Ago } from "@/components/terminal/ago";
 import { Panel } from "@/components/terminal/panel";
+import { type PanelTab, TabbedPanel } from "@/components/terminal/tabbed-panel";
 import type { FlowKind, FlowsData } from "@/lib/data";
 import * as f from "@/lib/format";
 import { FlowReplay } from "./flow-replay";
@@ -27,7 +28,11 @@ const td = "px-3 py-1.5 whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
 const chip = "h-6 border px-2.5 text-[12px] font-semibold tracking-wider";
 
-export function FlowsView({ data }: { data: FlowsData }) {
+/**
+ * The replay of real fund transactions, and beside it one box of per-fund tables: net flows for the replay's window, the
+ * tables the page adds (staking income, control) and the latest transactions.
+ */
+export function FlowsView({ data, extra = [] }: { data: FlowsData; extra?: PanelTab[] }) {
   const [range, setRange] = useState<(typeof RANGES)[number]>(RANGES[1]);
   const [playing, setPlaying] = useState(true);
   const to = Date.parse(data.fetched_at);
@@ -43,21 +48,21 @@ export function FlowsView({ data }: { data: FlowsData }) {
         .sort((a, b) => Math.abs(b.t.in - b.t.out) - Math.abs(a.t.in - a.t.out) || b.t.count - a.t.count),
     [data.funds, totals],
   );
-  const feed = data.events.slice(0, 40);
+  const netTable = <NetTable table={table} range={range.label} />;
+  const tape = <Tape data={data} />;
 
   return (
     <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
       <Panel
         code="FLOW"
         title="Fund flows on Solana"
-        meta={`Real transactions, read on mainnet, updated ${f.day(data.fetched_at)}`}
-        className="xl:col-span-12"
-        i={0}
+        meta={`Real transactions, updated ${f.day(data.fetched_at)}`}
+        source={["rpc-signatures", "rpc-transaction", "registry"]}
+        className="xl:col-span-6"
+        i={2}
       >
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-border px-4 py-2.5">
-          <p className="font-sans text-[13px] text-muted-foreground">
-            Fund flows show up on Solana the moment they happen. Issuers publish holdings the next day.
-          </p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-border px-3 py-2">
+          <p className="font-sans text-[13px] text-muted-foreground">Flows show up on Solana the moment they happen; issuers publish holdings the next day.</p>
           <div className="ml-auto flex items-center gap-1.5">
             {RANGES.map((r) => (
               <button
@@ -81,24 +86,58 @@ export function FlowsView({ data }: { data: FlowsData }) {
             { l: "Net", v: `${sum.in - sum.out >= 0 ? "+" : "-"}${f.sol(Math.abs(sum.in - sum.out))}`, cls: sum.in - sum.out >= 0 ? "text-positive" : "text-negative" },
             { l: "Newly staked", v: f.sol(sum.staked), cls: "text-accent" },
           ].map((k) => (
-            <div key={k.l} className="px-4 py-2.5">
-              <p className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</p>
-              <p className={`mt-1 text-[20px] tabular-nums ${k.cls}`}>
+            <div key={k.l} className="px-3 py-2">
+              <p className="text-[12px] uppercase tracking-[0.14em] text-muted-foreground">{k.l}</p>
+              <p className={`mt-0.5 text-[18px] leading-snug tabular-nums ${k.cls}`}>
                 {k.v} <span className="text-[12px] text-dim">SOL</span>
               </p>
             </div>
           ))}
         </div>
         <FlowReplay funds={data.funds} events={data.events} from={from} to={to} loopMs={range.loop} playing={playing} />
-        <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-dim">
-          A time-lapse of real transactions. Each dot is one transaction, sized by SOL. OUT means SOL left the wallets attributed to the fund: a redemption, or a move to a wallet not yet attributed. Moves between a fund&apos;s own wallet and stake accounts are not counted.
+        <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
+          A time-lapse of real transactions, each dot one transaction sized by SOL. OUT means SOL left the fund&apos;s attributed wallets: a redemption, or a move to a wallet not yet attributed. Moves between a fund&apos;s own wallets and stake accounts are not counted.
         </p>
       </Panel>
 
-      <Panel code="NET" title={`Net flows by fund, ${range.label}`} meta="SOL" className="xl:col-span-7" i={1}>
-        <div className="overflow-x-auto">
+      <TabbedPanel
+        label="Per fund"
+        className="xl:col-span-6"
+        i={3}
+        tabs={[
+          {
+            id: "net",
+            code: "NET",
+            label: `Net flows ${range.label}`,
+            title: `Net flows by fund, ${range.label}`,
+            meta: "SOL, the replay's window",
+            source: ["rpc-signatures", "rpc-transaction", "registry"],
+            body: netTable,
+          },
+          ...extra,
+          {
+            id: "tape",
+            code: "TAPE",
+            label: "Transactions",
+            title: "Latest fund transactions",
+            meta: "Open any line on Solscan",
+            source: ["rpc-signatures", "rpc-transaction"],
+            body: tape,
+          },
+        ]}
+      />
+    </div>
+  );
+}
+
+const KEEP = "xl:max-h-[520px] xl:overflow-y-auto";
+
+function NetTable({ table, range }: { table: { fund: FlowsData["funds"][number]; t: FlowsData["totals"]["7"][number] }[]; range: string }) {
+  return (
+        <div className={`overflow-x-auto ${KEEP}`}>
           <table className="w-full text-[12px]">
-            <thead>
+            <caption className="sr-only">Net flows by fund, {range}, in SOL</caption>
+            <thead className="xl:sticky xl:top-0 xl:z-[1] xl:bg-card">
               <tr>
                 <th className={th}>Fund</th>
                 <th className={thNum}>In</th>
@@ -116,9 +155,9 @@ export function FlowsView({ data }: { data: FlowsData }) {
                   <tr key={fund.id} className="border-t border-border hover:bg-muted/60">
                     <td className={td}>
                       {fund.page ? (
-                        <Link href={`/entity/${fund.page}`} className="group flex items-baseline gap-2.5">
-                          <span className="w-12 font-semibold text-accent">{fund.ticker}</span>
-                          <span className="max-w-[200px] truncate group-hover:underline">{fund.name}</span>
+                        <Link href={`/entity/${fund.page}`} className="group flex items-baseline gap-2.5" title={fund.name}>
+                          <span className="w-14 font-semibold text-accent group-hover:underline">{fund.ticker}</span>
+                          <span className="hidden max-w-[150px] truncate text-muted-foreground 2xl:inline">{fund.name}</span>
                         </Link>
                       ) : (
                         <span className="font-semibold text-accent">{fund.ticker}</span>
@@ -136,23 +175,23 @@ export function FlowsView({ data }: { data: FlowsData }) {
             </tbody>
           </table>
         </div>
-      </Panel>
+  );
+}
 
-      <Panel code="TAPE" title="Latest fund transactions" meta="Open any line on Solscan" className="xl:col-span-5" i={2}>
-        <ul className="max-h-[520px] overflow-auto">
-          {feed.map((e) => (
+function Tape({ data }: { data: FlowsData }) {
+  return (
+        <ul className={`max-h-[520px] overflow-auto ${KEEP}`}>
+          {data.events.slice(0, 40).map((e) => (
             <li key={`${e.sig}-${e.f}-${e.k}`} className="border-t border-border first:border-t-0 hover:bg-muted/60">
               <a href={`https://solscan.io/tx/${e.sig}`} target="_blank" rel="noopener noreferrer" className="flex items-baseline gap-2.5 px-3 py-1.5 text-[12px]">
                 <Ago t={e.t} className="w-14 shrink-0 text-[12px] text-dim tabular-nums" />
                 <span className={`w-[62px] shrink-0 border px-1 text-center text-[12px] font-semibold tracking-wider ${KIND[e.k]}`}>{e.k}</span>
-                <span className="w-12 shrink-0 font-semibold text-accent" title={data.funds[e.f].name}>{data.funds[e.f].ticker}</span>
+                <span className="w-14 shrink-0 font-semibold text-accent" title={data.funds[e.f].name}>{data.funds[e.f].ticker}</span>
                 <span className="ml-auto shrink-0 tabular-nums">{f.sol(e.s, "detailed")}</span>
                 <span className="hidden w-28 shrink-0 truncate text-right text-muted-foreground sm:inline">{e.c ?? ""}</span>
               </a>
             </li>
           ))}
         </ul>
-      </Panel>
-    </div>
   );
 }

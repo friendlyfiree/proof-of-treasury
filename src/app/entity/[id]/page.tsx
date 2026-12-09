@@ -303,7 +303,7 @@ export default async function EntityPage({ params }: Props) {
           ) : null}
 
           {tx.length || ht?.rows.length || r.kind === "etf" ? (
-            <Panel code="FLOW" title="Transfers on Solana" credit={ht?.coingecko ? "gt" : undefined} source={["cg-wallet-transfers", "rpc-signatures", "rpc-transaction"]} meta={<Link href="/flows" className="hover:text-foreground">All funds &rarr;</Link>} i={2}>
+            <Panel code="FLOW" title="Transfers on Solana" credit={ht?.coingecko ? "gt" : undefined} source={["cg-wallet-transfers", "rpc-signatures", "rpc-transaction"]} meta={<Link href="/staking#flow" className="hover:text-foreground">All funds &rarr;</Link>} i={2}>
               {t30 && (
                 <div className="grid grid-cols-4 divide-x divide-border border-b border-border text-[12px]">
                   {[
