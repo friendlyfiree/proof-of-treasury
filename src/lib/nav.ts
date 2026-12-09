@@ -2,7 +2,7 @@
 export const SECTIONS = [
   { k: "F1", cmd: "LIVE", label: "Live", name: "Live: SOL funds found on Solana, transfers as they happen", href: "/" },
   { k: "F2", cmd: "ETF", label: "ETFs", name: "ETFs: SOL funds checked on Solana", href: "/etfs" },
-  { k: "F3", cmd: "TRSY", label: "Treasuries", name: "Treasury companies: checked at their addresses, mNAV and cushion", href: "/treasuries" },
+  { k: "F3", cmd: "TRSY", label: "Treasuries", name: "Treasury companies: mNAV, Cushion and their addresses checked", href: "/treasuries" },
   { k: "F4", cmd: "STAKE", label: "Staking", name: "Staking: which validators the funds stake with, and who controls the keys", href: "/staking" },
 ] as const;
 

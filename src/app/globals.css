@@ -192,7 +192,8 @@ html[data-js] [data-countup="pending"] { visibility: hidden; animation: countup-
 /* SOL ETF monitor (components/etf/etf-monitor.tsx): one cell per account, its state in data-s */
 @layer components {
   .mon-cells { display: flex; flex-wrap: wrap; gap: 1px; }
-  .mon-cells > i { width: 7px; height: 7px; background: var(--border-strong); transition: background-color 0.3s, box-shadow 0.3s; }
+  .mon-cells > i { width: 5px; height: 5px; background: var(--border-strong); transition: background-color 0.3s, box-shadow 0.3s; }
+  .mon-key > i { width: 7px; height: 7px; }
   .mon-cells > i[data-s="1"] { background: var(--muted-foreground); }
   .mon-cells > i[data-s="2"] { background: color-mix(in srgb, var(--verified) 75%, transparent); }
   .mon-cells > i[data-s="3"] { background: var(--accent); }
