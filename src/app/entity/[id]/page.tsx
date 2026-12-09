@@ -22,6 +22,7 @@ import { NewsPanel } from "@/components/entity/news-panel";
 import { TokenizedShares } from "@/components/entity/tokenized-shares";
 import * as f from "@/lib/format";
 import { STAKE_POOLS } from "@/lib/stake-pools";
+import { marketOf } from "@/lib/market";
 import { type Prices, coinLabel, riskLevel, simulate } from "@/lib/mnav";
 
 export const dynamicParams = false;
@@ -105,6 +106,7 @@ export default async function EntityPage({ params }: Props) {
   const tx = fd && fi >= 0 ? fd.events.filter((e) => e.f === fi) : [];
   const t30 = fd && fi >= 0 ? fd.totals["30"][fi] : null;
   const net30 = t30 ? t30.in - t30.out : null;
+  const mq = r.kind === "etf" ? marketOf(r.id) : null;
   // the 30-day transfer list: Coingecko's wallet transfers, and Solana RPC for the moves it does not show
   const ht = r.registry_id ? holderTransfers(r.registry_id) : null;
   // on-chain balance over the flow window, rebuilt backwards from today's balance and each IN or OUT
@@ -160,6 +162,22 @@ export default async function EntityPage({ params }: Props) {
         ]
       : [
           { l: "Staked", s: ["rpc-program-accounts"] as SourceId[], v: f.pct(r.staked_share), note: "of on-chain SOL" },
+          // a US fund's closing share price (Alpha Vantage) and premium to NAV (SoSoValue)
+          ...(mq?.quote
+            ? [
+                {
+                  l: "Share price",
+                  s: ["av-quote", "soso-etf"] as SourceId[],
+                  v: (
+                    <span className="flex items-baseline gap-2">
+                      {f.usd(mq.quote.price, "detailed")}
+                      <span className={`text-[12px] ${mq.quote.change_pct === 0 ? "text-muted-foreground" : mq.quote.change_pct > 0 ? "text-positive" : "text-negative"}`}>{f.pct(mq.quote.change_pct, { signed: true, decimals: 2 })}</span>
+                    </span>
+                  ),
+                  note: `close ${f.day(mq.quote.day).replace(/ \d{4}$/, "")}${mq.fund?.premium !== null && mq.fund?.premium !== undefined ? `, ${f.pct(mq.fund.premium, { signed: true, decimals: 2 })} to NAV` : ""}`,
+                },
+              ]
+            : []),
           { l: "Net flow, 30d", s: ["rpc-signatures", "rpc-transaction"] as SourceId[], v: <span className={net30 === null || net30 === 0 ? "" : net30 > 0 ? "text-positive" : "text-negative"}>{net30 === null ? "--" : `${net30 > 0 ? "+" : net30 < 0 ? "-" : ""}${f.sol(Math.abs(net30))}`}</span>, note: t30 ? (
               <>
                 {f.count(t30.count, "transaction")}
@@ -210,7 +228,7 @@ export default async function EntityPage({ params }: Props) {
             ) : null}
           </span>
         </div>
-        <dl className="grid grid-cols-2 divide-border sm:grid-cols-5 sm:divide-x">
+        <dl className={`grid grid-cols-2 divide-border sm:divide-x ${kpis.length > 5 ? "sm:grid-cols-3 xl:grid-cols-6" : "sm:grid-cols-5"}`}>
           {kpis.map((k) => (
             <div key={k.l} data-source={dataSource(k.s)} data-source-at="title" className="min-w-0 px-4 py-2.5">
               <dt className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
