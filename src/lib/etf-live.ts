@@ -50,6 +50,8 @@ export const MIN_GAP_MS = 30_000;
 export const EVERY_MS = 5 * 60_000;
 let running = false;
 let last = 0;
+/** When the last read began, 0 before the first: the next may start MIN_GAP_MS after it. */
+export const lastRead = () => last;
 
 // delegated stake, activation epoch, deactivation epoch: bytes 156 to 180 of a stake account
 const SLICE = { offset: 156, length: 24 };

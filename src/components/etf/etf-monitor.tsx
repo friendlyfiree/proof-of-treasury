@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import * as f from "@/lib/format";
-import { CELL, EVERY_MS, type FundRead, MIN_GAP_MS, type MonRow, type MonState, readAll, serverSnapshot, snapshot, subscribe } from "@/lib/etf-live";
+import { CELL, EVERY_MS, type FundRead, MIN_GAP_MS, type MonRow, type MonState, lastRead, readAll, serverSnapshot, snapshot, subscribe } from "@/lib/etf-live";
 import { SLOTS_PER_EPOCH, TOLERANCE } from "@/lib/sol-live";
 import { VERIFY_ETFS_EVENT } from "@/lib/verify-etfs";
 
@@ -220,7 +220,14 @@ export function EtfMonitor({ rows, epoch, earned }: { rows: MonRow[]; epoch: num
   const at = new Map((s.list?.funds ?? []).map((x, i) => [x.id, i]));
   // a read that stopped half way shows nothing of itself: the rows keep the daily read
   const reads = rows.map((r) => (busy || (still && !done) ? undefined : s.funds[at.get(r.id) ?? -1]));
-  const canReread = !reading && (!s.at || now - s.at >= MIN_GAP_MS);
+  // a new read may start 30 s after the last one began: until then the button counts down instead of doing nothing
+  const wait = now && lastRead() ? Math.max(0, MIN_GAP_MS - (now - lastRead())) : 0;
+  const canReread = !reading && wait === 0;
+  useEffect(() => {
+    if (reading || !wait) return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [reading, wait > 0]); // restarts only when the countdown starts or ends
 
   return (
     <div className="flex flex-1 flex-col border-t border-border" data-source="rpc-live" data-source-at="title">
@@ -244,18 +251,19 @@ export function EtfMonitor({ rows, epoch, earned }: { rows: MonRow[]; epoch: num
             type="button"
             onClick={() => {
               tried.current = Date.now();
+              setNow(Date.now());
               void readAll();
             }}
             disabled={!canReread}
-            title="Re-read every account now (at most once every 30 s)"
-            className="ml-auto border border-border-strong px-1.5 py-0.5 font-semibold tracking-[0.12em] whitespace-nowrap text-foreground hover:border-accent hover:text-accent disabled:cursor-default disabled:opacity-40 disabled:hover:border-border-strong disabled:hover:text-foreground"
+            title={reading ? "Reading every account now" : wait ? `The next re-read can start in ${Math.ceil(wait / 1000)} s (at most once every 30 s)` : "Re-read every account now (at most once every 30 s)"}
+            className="ml-auto min-w-[136px] border border-border-strong px-1.5 py-0.5 text-center font-semibold tracking-[0.12em] whitespace-nowrap text-foreground tabular-nums hover:border-accent hover:text-accent disabled:cursor-default disabled:text-dim disabled:hover:border-border-strong disabled:hover:text-dim"
           >
-            RE-READ ALL
+            {reading ? "READING" : wait ? `RE-READ IN ${Math.ceil(wait / 1000)} S` : "RE-READ ALL"}
           </button>
         </div>
         <p className="mt-0.5 min-h-[18px] tabular-nums text-dim max-sm:min-h-9 sm:truncate">
-          {ep ? `Epoch ${ep.epoch}, ${ep.pct}% done${ep.left ? `, next staking income in about ${ep.left} h` : ""}` : epoch ? `Epoch ${epoch}` : null}
-          {earned ? <span className="max-md:hidden">. Last epoch the funds earned {f.sol(earned.sol, "detailed")} SOL</span> : null}
+          {ep ? `Epoch ${ep.epoch}, ${ep.pct}% done${ep.left ? `, next income in about ${ep.left} h` : ""}` : epoch ? `Epoch ${epoch}` : null}
+          {earned ? <span className="max-md:hidden">. Last epoch +{f.sol(earned.sol, "detailed")} SOL</span> : null}
         </p>
       </div>
 
