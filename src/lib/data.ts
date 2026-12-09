@@ -701,6 +701,7 @@ export function sources(): Source[] {
     { key: "flows", label: "Solana flows", at: at("onchain/flows.json") },
     { key: "transfers", label: "Transfers", at: at("onchain/transfers.json") },
     { key: "validators", label: "Validators", at: at("onchain/validators.json") },
+    { key: "market", label: "ETF prices and flows", at: at("market/etf-market.json") },
   ];
 }
 

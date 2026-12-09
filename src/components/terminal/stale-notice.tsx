@@ -11,7 +11,7 @@ const STALE_MS = 30 * 3_600_000;
 // The sources each page shows, by path.
 const PAGES: [RegExp, string[]][] = [
   [/^\/$/, ["onchain", "etf", "treasury", "mnav", "purchases", "btc", "evm", "transfers", "validators"]],
-  [/^\/etfs/, ["etf", "etp", "onchain", "btc", "evm", "validators"]],
+  [/^\/etfs/, ["etf", "etp", "onchain", "btc", "evm", "validators", "market"]],
   [/^\/treasuries/, ["treasury", "mnav", "purchases", "onchain", "btc", "evm"]],
   [/^\/staking/, ["validators", "onchain", "flows"]],
   [/^\/entity\//, ["onchain", "etf", "treasury", "purchases", "btc", "evm", "flows", "transfers"]],

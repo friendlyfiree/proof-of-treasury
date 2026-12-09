@@ -1,0 +1,186 @@
+{
+  "fetched_at": "2026-12-09T07:53:49.240Z",
+  "sosovalue": {
+    "read_at": "2026-12-09T07:53:50.004Z",
+    "source": "POST https://openapi.sosovalue.com/openapi/v2/etf/currentEtfDataMetrics {\"type\":\"us-sol-spot\"}",
+    "as_of": "2026-12-08",
+    "total": {
+      "net_assets": 836314544.123,
+      "daily_net_inflow": -12215300.029999986,
+      "cum_net_inflow": 1493765707.229,
+      "value_traded": 44018522,
+      "sol_held": 13954845.2580229,
+      "share_of_sol_market_cap": 0.0234983
+    },
+    "funds": {
+      "BSOL": {
+        "issuer": "Bitwise",
+        "as_of": "2026-12-08",
+        "daily_net_inflow": -2501703.9,
+        "cum_net_inflow": 1093127315.93,
+        "net_assets": 599158084.05,
+        "value_traded": 21855032,
+        "premium": -0.00108082335403481,
+        "fee": 0.002
+      },
+      "GSOL": {
+        "issuer": "Grayscale",
+        "as_of": "2026-12-08",
+        "daily_net_inflow": -361936.00000000006,
+        "cum_net_inflow": 115301377.754,
+        "net_assets": 78061180.18800001,
+        "value_traded": 5132254,
+        "premium": 0.0012819946067812449,
+        "fee": 0.0035
+      },
+      "VSOL": {
+        "issuer": "VanEck",
+        "as_of": "2026-12-08",
+        "daily_net_inflow": 0,
+        "cum_net_inflow": 19178467.75,
+        "net_assets": 11167269,
+        "value_traded": 80311,
+        "premium": -0.0018094397117147665,
+        "fee": 0.003
+      },
+      "FSOL": {
+        "issuer": "Fidelity",
+        "as_of": "2026-12-08",
+        "daily_net_inflow": -9269414.699999986,
+        "cum_net_inflow": 209979218.875,
+        "net_assets": 104993947.275,
+        "value_traded": 16162224,
+        "premium": -0.001447200328624887,
+        "fee": 0.0025
+      },
+      "SOLC": {
+        "issuer": "Canary",
+        "as_of": "2026-12-08",
+        "daily_net_inflow": -244856.00000000003,
+        "cum_net_inflow": 3365966,
+        "net_assets": 2081276.0000000002,
+        "value_traded": 65181,
+        "premium": -0.002409579507955728,
+        "fee": 0.005
+      },
+      "TSOL": {
+        "issuer": "21Shares",
+        "as_of": "2026-12-08",
+        "daily_net_inflow": 0,
+        "cum_net_inflow": 0,
+        "net_assets": 2998279.29,
+        "value_traded": 74286,
+        "premium": -0.0009319645469052507,
+        "fee": 0.0021
+      },
+      "SOEZ": {
+        "issuer": "Franklin",
+        "as_of": "2026-12-08",
+        "daily_net_inflow": 0,
+        "cum_net_inflow": 12633780.55,
+        "net_assets": 8301196.8,
+        "value_traded": 371164,
+        "premium": -0.0006934903651482083,
+        "fee": 0.0019
+      },
+      "QSOL": {
+        "issuer": "Invesco",
+        "as_of": "2026-12-08",
+        "daily_net_inflow": 0,
+        "cum_net_inflow": 2621965.0200000005,
+        "net_assets": 2559956.9,
+        "value_traded": 33282,
+        "premium": 0.002120387261207446,
+        "fee": 0.0025
+      },
+      "MSOL": {
+        "issuer": "Morgan Stanley",
+        "as_of": "2026-12-08",
+        "daily_net_inflow": 162610.57,
+        "cum_net_inflow": 37557615.35,
+        "net_assets": 26993354.62,
+        "value_traded": 244788,
+        "premium": 0.0010111888790500512,
+        "fee": 0.0014
+      }
+    }
+  },
+  "quotes": {
+    "read_at": "2026-12-09T07:55:37.392Z",
+    "source": "https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol={ticker}",
+    "funds": {
+      "BSOL": {
+        "day": "2026-12-08",
+        "price": 8.33,
+        "previous_close": 8.25,
+        "change": 0.08,
+        "change_pct": 0.009697,
+        "volume": 2633909
+      },
+      "GSOL": {
+        "day": "2026-12-08",
+        "price": 4.53,
+        "previous_close": 4.5,
+        "change": 0.03,
+        "change_pct": 0.006666999999999999,
+        "volume": 1133885
+      },
+      "VSOL": {
+        "day": "2026-12-08",
+        "price": 7.8225,
+        "previous_close": 7.7789,
+        "change": 0.0436,
+        "change_pct": 0.005605,
+        "volume": 10322
+      },
+      "FSOL": {
+        "day": "2026-12-08",
+        "price": 7.12,
+        "previous_close": 7.08,
+        "change": 0.04,
+        "change_pct": 0.00565,
+        "volume": 2273154
+      },
+      "SOLC": {
+        "day": "2026-12-08",
+        "price": 12.2133,
+        "previous_close": 12.144,
+        "change": 0.0693,
+        "change_pct": 0.005707,
+        "volume": 5314
+      },
+      "TSOL": {
+        "day": "2026-12-08",
+        "price": 5.8735,
+        "previous_close": 5.86,
+        "change": 0.0135,
+        "change_pct": 0.002304,
+        "volume": 12813
+      },
+      "SOEZ": {
+        "day": "2026-12-08",
+        "price": 10.3693,
+        "previous_close": 10.28,
+        "change": 0.0893,
+        "change_pct": 0.008687,
+        "volume": 35991
+      },
+      "QSOL": {
+        "day": "2026-12-08",
+        "price": 6.0362,
+        "previous_close": 5.99,
+        "change": 0.0462,
+        "change_pct": 0.007713,
+        "volume": 5510
+      },
+      "MSOL": {
+        "day": "2026-12-08",
+        "price": 16.2775,
+        "previous_close": 16.17,
+        "change": 0.1075,
+        "change_pct": 0.006647999999999999,
+        "volume": 15214
+      }
+    }
+  }
+}

@@ -9,6 +9,8 @@ import { Kpi, Panel } from "@/components/terminal/panel";
 import { TabbedPanel } from "@/components/terminal/tabbed-panel";
 import { CoverageBadge, CoverageBar, ExtLink, Sol, VerifyLink } from "@/components/ui";
 import { receiptIds } from "@/lib/receipt";
+import { market } from "@/lib/market";
+import { MarketTable } from "@/components/etf/market-table";
 import { DisclosureAge } from "@/components/terminal/disclosure-age";
 import { EntryCost } from "@/components/etf/entry-cost";
 import { entryCostProps } from "@/components/etf/cost-props";
@@ -17,7 +19,7 @@ import { monitorRows } from "@/lib/etf-monitor";
 import { atLeast } from "@/lib/status";
 import { type Row, etfNews, etfStaking, insights, rows, solPrice, terminalStats, walletCredit } from "@/lib/data";
 import { NewsPanel } from "@/components/entity/news-panel";
-import { SOL_ONCHAIN } from "@/lib/sources";
+import { SOL_ONCHAIN, type SourceId } from "@/lib/sources";
 import * as f from "@/lib/format";
 import { livePrices } from "@/lib/server/env";
 
@@ -74,6 +76,7 @@ export default function Etfs() {
   const vals = [...ins.validators].sort((a, b) => b.tracked_sol - a.tracked_sol).slice(0, 12);
   const proof = new Set(receiptIds());
   const chains = chainTab("etf");
+  const mkt = market();
 
   const disclosedTotal = all.reduce((a, r) => a + (r.disclosed?.sol ?? 0), 0);
   const onchainTotal = all.reduce((a, r) => a + (r.onchain_sol ?? 0), 0);
@@ -187,6 +190,25 @@ export default function Etfs() {
               </div>
             ),
           },
+          // the US funds on the market: closing prices, premium to NAV and the day's flows
+          ...(mkt
+            ? [
+                {
+                  id: "mkt",
+                  code: "MKT",
+                  label: (
+                    <>
+                      US market <span className="tabular-nums">{mkt.rows.length}</span>
+                    </>
+                  ),
+                  title: "US SOL ETFs on the market",
+                  meta: `Closing prices and flows of ${mkt.as_of ? f.day(mkt.as_of) : "--"}`,
+                  credit: "cg" as const,
+                  source: ["av-quote", "soso-etf", "cg-market-chart"] as SourceId[],
+                  body: <MarketTable m={mkt} />,
+                },
+              ]
+            : []),
           ...(chains
             ? [
                 {

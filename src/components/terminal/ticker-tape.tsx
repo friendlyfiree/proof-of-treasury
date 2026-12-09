@@ -11,8 +11,9 @@ import { atLeast } from "@/lib/status";
 import { MIN_USD } from "@/lib/transfers";
 import { LastMove } from "./last-move";
 import { livePrices } from "@/lib/server/env";
+import { market } from "@/lib/market";
 
-type Item = { key: string; href?: string; logo?: string | null; label: string; name?: string; value: string; delta?: { text: string; up: boolean } | null; live?: { coin: string; usd: number }; entry?: { avg: number; usd: number }; note?: string };
+type Item = { key: string; href?: string; logo?: string | null; label: string; name?: string; value: string; delta?: { text: string; up: boolean } | null; live?: { coin: string; usd: number }; entry?: { avg: number; usd: number }; note?: string; quote?: { price: string; change: string; up: boolean | null } };
 
 function items(live: boolean): Item[] {
   const price = solPrice();
@@ -28,11 +29,19 @@ function items(live: boolean): Item[] {
   if (avg && price) out.splice(out.findIndex((it) => it.key === "solana") + 1, 0, { key: "etf-entry", href: "/etfs#cost", label: "ETF AVG ENTRY", value: f.usd(avg, "detailed"), entry: { avg, usd: price.usd } });
   const staking = etfStaking();
   if (staking?.sol) out.push({ key: "etf-staking", href: "/staking#rwd", label: "ETF STAKING LAST EPOCH", value: `+${f.sol(staking.sol, "detailed")} SOL${staking.usd ? ` (${f.usd(staking.usd)})` : ""}` });
+  // the US funds' reported net flow of the last trading day (SoSoValue), next to the staking income
+  const mkt = market();
+  const flow = mkt?.total?.daily_net_inflow;
+  if (mkt?.as_of && flow !== null && flow !== undefined)
+    out.push({ key: "etf-flow", href: "/etfs#mkt", label: "US SOL ETF FLOW", value: f.day(mkt.as_of).replace(/ \d{4}$/, "").toUpperCase(), delta: { text: `${flow > 0 ? "+" : ""}${f.usd(flow)}`, up: flow >= 0 } });
   const all = rows();
   for (const r of all.filter((r) => r.kind === "etf" && r.ticker).sort((a, b) => (b.disclosed?.sol ?? 0) - (a.disclosed?.sol ?? 0))) {
     const held = r.disclosed?.sol ?? r.onchain_sol;
     if (held === null || held === undefined) continue;
+    // the closing share price of a US fund (Alpha Vantage), after its SOL
+    const q = mkt?.rows.find((x) => x.id === r.id)?.quote;
     out.push({
+      quote: q ? { price: f.usd(q.price, "detailed"), change: f.pct(q.change_pct, { signed: true, decimals: 2 }), up: q.change_pct === 0 ? null : q.change_pct > 0 } : undefined,
       key: r.id,
       href: `/entity/${r.id}`,
       logo: rowLogo(r),
@@ -78,6 +87,12 @@ function Row({ list, hidden }: { list: Item[]; hidden?: boolean }) {
             {it.entry ? <LiveVsEntry avg={it.entry.avg} usd={it.entry.usd} /> : null}
             {it.delta ? <span className={`tabular-nums ${it.delta.up ? "text-positive" : "text-negative"}`}>{it.delta.text}</span> : null}
             {it.note ? <span className="text-muted-foreground tabular-nums">{it.note}</span> : null}
+            {it.quote ? (
+              <span className="flex items-center gap-1.5 tabular-nums">
+                <span className="text-foreground">{it.quote.price}</span>
+                <span className={it.quote.up === null ? "text-muted-foreground" : it.quote.up ? "text-positive" : "text-negative"}>{it.quote.change}</span>
+              </span>
+            ) : null}
           </>
         );
         return (

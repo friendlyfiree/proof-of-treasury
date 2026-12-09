@@ -19,6 +19,7 @@
     "fetch:cg-transfers": "node pipeline/fetch-cg-transfers.ts",
     "fetch:purchases": "node pipeline/fetch-purchases.ts",
     "fetch:etfs": "node pipeline/fetch-etfs.ts",
+    "fetch:market": "node pipeline/fetch-market.ts",
     "fetch:onchain": "node pipeline/fetch-onchain.ts",
     "fetch:arrivals": "node pipeline/fetch-arrivals.ts",
     "derive:underwater": "node pipeline/derive-underwater.ts",

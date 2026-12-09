@@ -26,6 +26,7 @@ export const PANELS = [
   { cmd: "COST", name: "What the ETFs paid for their SOL", href: "/etfs#cost" },
   { cmd: "CUST", name: "Custody concentration", href: "/etfs#cust" },
   { cmd: "XCH", name: "Crypto ETFs on their own chains", href: "/etfs#chains" },
+  { cmd: "MKT", name: "US SOL ETFs on the market: closing prices, premium to NAV and the day's flows", href: "/etfs#mkt" },
   { cmd: "LAB", name: "mNAV Lab: treasury companies if crypto moves", href: "/treasuries#lab" },
   { cmd: "CUSH", name: "Cushion: how far each coin can fall before a company is below cost, or valued under its crypto", href: "/treasuries#cush" },
   { cmd: "STRS", name: "Cushion, by its old code", href: "/treasuries#cush" },

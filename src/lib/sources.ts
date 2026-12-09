@@ -2,7 +2,7 @@
 // feed actually called in pipeline/ or src/, with its docs page. Elements name theirs in data-source="id id".
 // Templates only: never a full request URL or a key.
 
-export type SourceKind = "coingecko" | "solana-rpc" | "solana-ws" | "evm-rpc" | "hyperliquid" | "esplora" | "issuer" | "registry" | "dbip";
+export type SourceKind = "coingecko" | "solana-rpc" | "solana-ws" | "evm-rpc" | "hyperliquid" | "esplora" | "issuer" | "registry" | "dbip" | "sosovalue" | "alphavantage";
 
 export const KIND_LABEL: Record<SourceKind, string> = {
   coingecko: "Coingecko",
@@ -14,6 +14,8 @@ export const KIND_LABEL: Record<SourceKind, string> = {
   issuer: "Issuer file",
   registry: "Wallet registry",
   dbip: "DB-IP Lite",
+  sosovalue: "SoSoValue API",
+  alphavantage: "Alpha Vantage API",
 };
 
 type Source = { kind: SourceKind; path: string; docs: string; note: string };
@@ -61,6 +63,8 @@ export const SOURCES = {
   issuer: { kind: "issuer", path: "fund holdings and shares", docs: "/methodology#sources", note: "each issuer's own page or file, daily" },
   registry: { kind: "registry", path: "data/registry", docs: "https://github.com/friendlyfiree/proof-of-treasury/tree/main/data/registry", note: "attributed addresses with evidence, by the analyst" },
   dbip: { kind: "dbip", path: "IP to country", docs: "https://db-ip.com/db/lite.php", note: "node countries, CC BY 4.0" },
+  "soso-etf": { kind: "sosovalue", path: "POST /openapi/v2/etf/currentEtfDataMetrics", docs: "https://sosovalue-1.gitbook.io/sosovalue-api-doc", note: "US SOL ETF net flows, net assets and premium to NAV, daily" },
+  "av-quote": { kind: "alphavantage", path: "GLOBAL_QUOTE", docs: "https://www.alphavantage.co/documentation/#latestprice", note: "ETF closing share prices, end of day" },
 } as const satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof SOURCES;
@@ -77,6 +81,6 @@ export const SOL_ONCHAIN: SourceId[] = ["cg-wallet-balances", "rpc-accounts", "r
 /** Bitcoin and EVM holdings. */
 export const OTHER_CHAINS: SourceId[] = ["cg-wallet-balances", "evm-balance", "hyperliquid", "esplora"];
 
-const ORDER: SourceKind[] = ["coingecko", "solana-rpc", "solana-ws", "evm-rpc", "hyperliquid", "esplora", "issuer", "registry", "dbip"];
+const ORDER: SourceKind[] = ["coingecko", "solana-rpc", "solana-ws", "evm-rpc", "hyperliquid", "esplora", "issuer", "registry", "dbip", "sosovalue", "alphavantage"];
 /** Coingecko first, then Solana, then the rest, as the labels show them. */
 export const byKind = (ids: SourceId[]) => [...ids].sort((a, b) => ORDER.indexOf(SOURCES[a].kind) - ORDER.indexOf(SOURCES[b].kind));

@@ -41,9 +41,9 @@ For investors, analysts and journalists who hold or cover these ETFs and treasur
 | Section | What you get |
 | --- | --- |
 | Live (F1) | The value proven on-chain at live prices, the proof map, and transfers on every chain as they land |
-| ETFs (F2) | The SOL ETF monitor, re-read live from your browser: every SOL ETF and ETP reported, found and staked, what the funds paid for their SOL, who holds the keys |
+| ETFs (F2) | The SOL ETF monitor, re-read live from your browser: every SOL ETF and ETP reported, found and staked, what the funds paid for their SOL, who holds the keys, and the US funds on the market: closing share price, premium to NAV and the day's flow (prices by Alpha Vantage, flows by SoSoValue) |
 | Treasuries (F3) | SOL companies checked at their addresses first, then the Cushion: how far each coin can fall before a company is below cost or valued under its crypto, in the mNAV Lab for every treasury company Coingecko lists |
-| Staking (F4) | How concentrated the funds' stake is, what it earned in the last epoch, and their validators' blocks |
+| Staking (F4) | How concentrated the funds' stake is, what it earned in the last epoch, their validators' blocks, and a replay of the SOL moving into and out of the funds' wallets |
 | Holder pages | Why these addresses, reported against found over time, every address with its evidence, recent transfers |
 | Proofs | VERIFY LIVE on Solana, Bitcoin, six EVM chains and Hyperliquid, a slip, and a JSON feed |
 
@@ -80,7 +80,7 @@ Coingecko first: every figure the Coingecko API can give comes from it. It suppl
 | `/public_treasury/{entity_id}/transaction_history` | 1,991 purchases and sales, each with its filing | purchase charts, estimated average cost, latest filings |
 | `/public_treasury/{entity_id}/solana/holding_chart` | reported holdings over time | company pages, under the on-chain line |
 | `/coins/{coin}/market_chart`, daily | the price on any day | trades listed without USD, ETF entry prices |
-| `/coins/{coin}/market_chart`, hourly | the price of each hour, last 30 days | each transfer at its own hour |
+| `/coins/{coin}/market_chart`, hourly | the price of each hour, last 30 days | each transfer at its own hour, a US ETF's daily flow in SOL at the 4 pm New York close |
 | `/simple/price` | live prices through `/api/prices` and `/api/live`, cached 60 s, key kept on the server | headline total, ticker, live transfers, mNAV |
 | `/coins/markets` | circulating supply, 24h and 7d change, 7-day line | share of all SOL held, the mNAV Lab's coin header |
 | `/rwas/{id}` | logos of 10 treasury stocks and the price of their tokenized shares | logos, holder pages |
@@ -131,7 +131,7 @@ cp .env.example .env
 npm run refresh
 ```
 
-`.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY`, `SOLANA_RPC_URL` (any Solana mainnet RPC; empty uses the public endpoint, which is slower) and an optional `SOLANA_RPC_BACKUP_URL`. `npm run typecheck` checks the pipeline and the site. The GIFs are recorded with `node scripts/record-gifs.mjs` (needs Chrome or Edge).
+`.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY`, `SOLANA_RPC_URL` (any Solana mainnet RPC; empty uses the public endpoint, which is slower) an optional `SOLANA_RPC_BACKUP_URL`, and the optional `SOSOVALUE_API_KEY` and `ALPHAVANTAGE_API_KEY` (free key) for the US ETF flows and closing prices; without them the committed figures stay, with their dates. `npm run typecheck` checks the pipeline and the site. The GIFs are recorded with `node scripts/record-gifs.mjs` (needs Chrome or Edge).
 
 ## Layout
 

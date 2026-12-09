@@ -95,6 +95,14 @@ export default function Methodology() {
         0.5% from the daily read shows the difference as a fact about its known accounts, not as an inflow or outflow: custodians split stake into
         new accounts, and only the twice-daily read finds those by the fund&apos;s keys.
       </p>
+      <p id="market" className={P}>
+        The US market tab on the ETF page shows each US spot SOL ETF as the market sees it. The closing share price and its change from the previous
+        close come from Alpha Vantage, read once a day after the close. The day&apos;s net flow (creations less redemptions, in USD), net assets,
+        value traded and premium or discount to NAV come from SoSoValue, as the funds report them the next day; a flow the fund did not publish shows as
+        not published, never as 0. A flow is turned into SOL at Coingecko&apos;s SOL price of the 4 pm New York close, so it is close to, not exactly,
+        the SOL the fund bought or sold. These are reported figures: the SOL moving in the funds&apos; own wallets is read on Solana and shown on the
+        staking tab.
+      </p>
       <p id="read-twice" className={P}>
         Wallet balances come from Coingecko&apos;s on-chain wallet balances API: native SOL plus liquid staking tokens, each at the same SOL per
         token. Solana RPC reads every wallet too, as the check. Where Coingecko has no reading, or the two differ by 0.01 SOL or more (a millionth
