@@ -40,7 +40,8 @@ function Holder({ href, logo, ticker, name, flag }: { href?: string | null; logo
     <>
       <Logo src={logo} name={name ?? ticker ?? "?"} size={16} />
       {ticker ? <span className="w-[68px] shrink-0 truncate font-semibold text-accent">{ticker}</span> : null}
-      {name ? <span className="min-w-0 truncate text-muted-foreground group-hover:text-foreground">{name}</span> : null}
+      {/* on phones a ticker is enough; a fund without one keeps its name */}
+      {name ? <span className={`min-w-0 truncate text-muted-foreground group-hover:text-foreground ${ticker ? "hidden sm:inline" : ""}`}>{name}</span> : null}
       {flag ? (
         // eslint-disable-next-line @next/next/no-img-element -- 64 px PNG
         <img data-src={flag.file} alt={`Listed in ${flag.code.toUpperCase()}`} title={`Listed in ${flag.code.toUpperCase()}`} width={14} height={10} className="h-[10px] w-[14px] shrink-0 rounded-[1px] object-cover" />
@@ -310,7 +311,7 @@ export function EntryCost(p: EntryCostProps) {
         {/* next to the monitor the table takes the room the monitor leaves and scrolls; stacked, it shows whole. The gutter is
             kept for the scrollbar on every tab, so a long list does not push its columns left */}
         <div className="relative xl:min-h-[168px] xl:flex-1">
-          <div role="tabpanel" id="cost-table" aria-labelledby={`cost-tab-${cur.key}`} className="xl:absolute xl:inset-0 xl:overflow-y-auto xl:[scrollbar-gutter:stable]">
+          <div role="tabpanel" id="cost-table" aria-labelledby={`cost-tab-${cur.key}`} className="max-xl:overflow-x-auto xl:absolute xl:inset-0 xl:overflow-y-auto xl:[scrollbar-gutter:stable]">
             {view === "funds" ? (
               <table className="w-full">
                 <caption className="sr-only">By fund: SOL with an arrival date, the average entry and now against it</caption>
@@ -373,7 +374,7 @@ export function EntryCost(p: EntryCostProps) {
                 <tbody>
                   {months.map(([m, v]) => (
                     <tr key={m} className="border-t border-border tabular-nums first:border-t-0 hover:bg-muted/60">
-                      <td className="w-[92px] py-1 pr-2 pl-3 whitespace-nowrap text-muted-foreground">{f.day(`${m}-01`).replace(/^\d+ /, "")}</td>
+                      <td className="w-[76px] py-1 pr-2 pl-3 whitespace-nowrap text-muted-foreground sm:w-[92px]">{f.day(`${m}-01`).replace(/^\d+ /, "")}</td>
                       <td className="py-1 pr-2">
                         <span className="flex items-center gap-2">
                           <span aria-hidden className="relative h-2.5 w-14 shrink-0 bg-border sm:w-32">
