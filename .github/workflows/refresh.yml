@@ -76,6 +76,8 @@ jobs:
           SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }} # any Solana mainnet RPC URL; when empty, the older key setting below
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
           SOLANA_RPC_BACKUP_URL: ${{ secrets.SOLANA_RPC_BACKUP_URL }} # optional second Solana RPC
+          SOSOVALUE_API_KEY: ${{ secrets.SOSOVALUE_API_KEY }} # optional: US SOL ETF flows, net assets and premium
+          ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }} # optional: ETF closing prices, read once a day
           POT_LABELS: ${{ secrets.POT_LABELS }} # private counterparty labels, gzip then base64; never in the repository
           POT_FAIL_STEP: ${{ inputs.fail_step }}
 

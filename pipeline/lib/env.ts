@@ -10,6 +10,10 @@ function fromConfigFile(name: string): string | undefined {
   return existsSync(p) ? readFileSync(p, "utf8").trim() : undefined;
 }
 
+/** Keys of the ETF market sources. Optional: without one, that source is skipped and its last answer kept. */
+export const sosovalueKey = () => process.env.SOSOVALUE_API_KEY?.trim() || fromConfigFile("sosovalue_key");
+export const alphaVantageKey = () => process.env.ALPHAVANTAGE_API_KEY?.trim() || fromConfigFile("alphavantage_key");
+
 export type CoinGeckoPlan = "pro" | "demo";
 
 export function coingeckoConfig(): { plan: CoinGeckoPlan; key: string } {
