@@ -141,8 +141,8 @@ function Summary({ text }: { text: string }) {
   }, [text, open]);
   const btn = "font-semibold tracking-[0.12em] text-accent hover:underline";
   return (
-    <div className="relative min-w-0 flex-1 basis-[420px]">
-      <p id="mon-summary" ref={p} className={`min-h-[72px] text-muted-foreground ${open ? "" : "line-clamp-4"}`}>
+    <div className="relative min-w-0 flex-1 basis-[320px]">
+      <p id="mon-summary" ref={p} className={`min-h-[54px] text-muted-foreground ${open ? "" : "line-clamp-3"}`}>
         {text}
         {open ? (
           <>
@@ -223,15 +223,15 @@ export function EtfMonitor({ rows, epoch, earned }: { rows: MonRow[]; epoch: num
   const canReread = !reading && (!s.at || now - s.at >= MIN_GAP_MS);
 
   return (
-    <div className="border-t border-border" data-source="rpc-live" data-source-at="title">
+    <div className="flex flex-1 flex-col border-t border-border" data-source="rpc-live" data-source-at="title">
       {/* every line here has its room from the first paint, so nothing below moves when the read lands */}
-      <div className="border-b border-border px-4 py-2 text-[12px] leading-[18px]">
+      <div className="border-b border-border px-3 py-1.5 text-[12px] leading-[18px]">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="flex items-center gap-2 font-semibold tracking-[0.14em] text-muted-foreground">
             <span className={`size-1.5 rounded-full ${busy ? "bg-negative" : reading ? "animate-pulse bg-accent motion-reduce:animate-none" : done ? "bg-verified" : "bg-dim"}`} aria-hidden="true" />
             LIVE READ
           </span>
-          <span className="tabular-nums text-muted-foreground max-sm:order-last max-sm:min-h-9 max-sm:basis-full" aria-live="polite">
+          <span className="order-last basis-full tabular-nums text-muted-foreground max-sm:min-h-9 sm:truncate" aria-live="polite">
             {busy
               ? "Public RPC busy, showing the daily read"
               : done
@@ -253,13 +253,13 @@ export function EtfMonitor({ rows, epoch, earned }: { rows: MonRow[]; epoch: num
             RE-READ ALL
           </button>
         </div>
-        <p className="mt-1 min-h-[18px] tabular-nums text-dim max-sm:min-h-9">
+        <p className="mt-0.5 min-h-[18px] tabular-nums text-dim max-sm:min-h-9 sm:truncate">
           {ep ? `Epoch ${ep.epoch}, ${ep.pct}% done${ep.left ? `, next staking income in about ${ep.left} h` : ""}` : epoch ? `Epoch ${epoch}` : null}
-          {earned ? <span className="hidden md:inline">. Last epoch the funds earned {f.sol(earned.sol, "detailed")} SOL</span> : null}
+          {earned ? <span className="max-md:hidden">. Last epoch the funds earned {f.sol(earned.sol, "detailed")} SOL</span> : null}
         </p>
       </div>
 
-      <ul className="divide-y divide-border">
+      <ul className="flex-1 divide-y divide-border">
         {rows.map((fund, i) => {
           const r = reads[i];
           const c = done && r ? change(fund, r) : null;
@@ -267,7 +267,7 @@ export function EtfMonitor({ rows, epoch, earned }: { rows: MonRow[]; epoch: num
             <li
               key={fund.id}
               title={done && r ? stakeNow(r) || undefined : undefined}
-              className="grid grid-cols-[60px_minmax(0,1fr)] items-center gap-x-3 px-4 py-1.5 sm:grid-cols-[64px_minmax(0,1fr)_minmax(0,330px)]"
+              className="grid grid-cols-[60px_minmax(0,1fr)] items-center gap-x-3 px-3 py-0.5 sm:grid-cols-[56px_minmax(0,1fr)_minmax(0,140px)]"
             >
               <Link href={`/entity/${fund.id}`} className="text-[12px] font-semibold text-accent hover:underline">
                 {fund.ticker}
@@ -276,16 +276,27 @@ export function EtfMonitor({ rows, epoch, earned }: { rows: MonRow[]; epoch: num
                 <Cells n={fund.n} cells={r?.cells} v={r ? r.read : -1} />
                 <Bar n={fund.n} r={r} />
               </div>
-              <div className="col-span-2 flex min-w-0 items-baseline justify-between gap-3 text-[12px] tabular-nums sm:col-span-1">
-                <span className="whitespace-nowrap">{r && r.read > 0 ? `${f.sol(r.sol, "detailed")} SOL` : <span className="text-dim">{f.sol(fund.total, "detailed")} SOL daily</span>}</span>
-                {c ? <span className={`truncate ${c.same ? "text-verified" : "text-accent"}`}>{c.same ? `✓ re-read ${ago(now - (s.at ?? now))}` : c.short}</span> : null}
+              <div className="col-span-2 flex min-w-0 items-baseline justify-between gap-3 text-[12px] leading-[18px] tabular-nums sm:col-span-1 sm:flex-col sm:items-end sm:gap-0">
+                <span className="whitespace-nowrap">
+                  {c?.same ? (
+                    <span className="mr-1.5 text-verified" title={`Re-read ${ago(now - (s.at ?? now))}, the same as the daily read`}>
+                      ✓
+                    </span>
+                  ) : null}
+                  {r && r.read > 0 ? `${f.sol(r.sol, "detailed")} SOL` : <span className="text-dim">{f.sol(fund.total, "detailed")} SOL daily</span>}
+                </span>
+                {c && !c.same ? (
+                  <span className="max-w-full truncate text-accent" title={c.long}>
+                    {c.short}
+                  </span>
+                ) : null}
               </div>
             </li>
           );
         })}
       </ul>
 
-      <div className="flex flex-wrap items-start gap-x-4 gap-y-1 border-t border-border px-4 py-2 text-[12px] leading-[18px]">
+      <div className="flex flex-wrap items-start gap-x-4 gap-y-1 border-t border-border px-3 py-2 text-[12px] leading-[18px]">
         <Summary text={done ? summary(rows, reads) : busy ? "The figures above are the daily read." : " "} />
         <Legend />
       </div>
@@ -330,13 +341,13 @@ function Legend() {
     [CELL.active, "staked"],
     [CELL.activating, "activating"],
     [CELL.deactivating, "unstaking"],
-    [CELL.idle, "in a stake account, not delegated"],
+    [CELL.idle, "not delegated"],
     [CELL.wallet, "wallet"],
   ];
   return (
     <span className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-dim">
       {items.map(([s, t]) => (
-        <span key={t} className="mon-cells items-center gap-1.5">
+        <span key={t} className="mon-cells mon-key items-center gap-1.5">
           <i data-s={s} aria-hidden="true" />
           {t}
         </span>

@@ -76,40 +76,50 @@ export default function Etfs() {
 
   return (
     <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
-      <Panel code="MON" title="SOL ETF monitor" meta="Issuer figures vs SOL visible on Solana" credit={walletCredit()} className="xl:col-span-12" i={0}>
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-          <div className="border-b border-border px-4 py-4 lg:border-r lg:border-b-0">
-            <h1 className="font-sans text-[22px] leading-tight font-medium tracking-tight text-balance sm:text-[26px]">
-              How much of the SOL the funds report can you see on Solana?
-            </h1>
-            <p className="mt-2 font-sans text-[13px] leading-relaxed text-muted-foreground text-pretty">
-              Issuers publish the SOL behind each share. We trace the wallets and stake accounts that hold it, read them on mainnet every day and link every
-              figure to its source.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
-            <Kpi label="SOL disclosed" source={["issuer"]} value={<CountUp to={disclosedTotal} format="sol" />} note={`${all.filter((r) => r.disclosed).length} funds with an issuer figure`} />
-            <Kpi label="On-chain" source={[...SOL_ONCHAIN, "rpc-live"]} value={<LiveOnchain daily={onchainTotal} />} note={<LiveOnchainNote daily={`${stats.wallets} attributed wallets`} />} />
-            <Kpi
-              label="Funds at 98%+"
-              source={[...SOL_ONCHAIN, "issuer"]}
-              tone="text-positive"
-              value={
-                <>
-                  {found}
-                  <span className="text-dim"> / {withBoth.length}</span>
-                </>
-              }
-              note="of their disclosed SOL found on-chain"
-            />
-            <Kpi label="SOL / USD" source={["cg-simple-price"]} value={price ? <span className="flex items-baseline gap-2 [&>span:last-child]:text-[12px]"><LivePrice coin="solana" usd={price.usd} /></span> : "--"} note={livePrices() || !price ? "Live" : `${f.day(price.at)}, ${price.at.slice(11, 16)} UTC`} />
-          </div>
+      <h1 className="sr-only">SOL ETFs: the SOL each issuer reports next to the SOL its wallets and stake accounts hold on Solana</h1>
+      {/* the monitor sits on the right of the first row and the entry prices on its left; on phones the monitor comes first */}
+      <Panel
+        code="MON"
+        title="SOL ETF monitor"
+        meta="Issuer figures vs SOL on Solana"
+        credit={walletCredit()}
+        className={uw && price ? "xl:col-span-5 xl:col-start-8 xl:row-start-1" : "xl:col-span-12"}
+        bodyClassName="flex flex-col"
+        i={0}
+      >
+        {/* four across, or two by two where the monitor column is narrow */}
+        <div className="grid grid-cols-2 gap-px bg-border sm:max-xl:grid-cols-4 min-[1400px]:grid-cols-4 [&>*]:bg-card">
+          <Kpi label="SOL disclosed" source={["issuer"]} value={<CountUp to={disclosedTotal} format="sol" />} note={`${all.filter((r) => r.disclosed).length} funds report it`} />
+          <Kpi label="On-chain" source={[...SOL_ONCHAIN, "rpc-live"]} value={<LiveOnchain daily={onchainTotal} />} note={<LiveOnchainNote daily={`${stats.wallets} wallets`} />} />
+          <Kpi
+            label="Funds at 98%+"
+            source={[...SOL_ONCHAIN, "issuer"]}
+            tone="text-positive"
+            value={
+              <>
+                {found}
+                <span className="text-dim"> / {withBoth.length}</span>
+              </>
+            }
+            note="of disclosed SOL on-chain"
+          />
+          <Kpi label="SOL / USD" source={["cg-simple-price"]} value={price ? <span className="flex items-baseline gap-2 [&>span:last-child]:text-[12px]"><LivePrice coin="solana" usd={price.usd} /></span> : "--"} note={livePrices() || !price ? "Live" : `${f.day(price.at)}, ${price.at.slice(11, 16)} UTC`} />
         </div>
         <EtfMonitor rows={monitorRows()} epoch={staking ? staking.epoch + 1 : null} earned={staking} />
       </Panel>
 
       {uw && price ? (
-        <Panel id="cost" code="COST" title="What the ETFs paid" meta="Arrival price of the SOL they hold, daily price" credit="cg" source={["cg-market-chart", "rpc-history", "rpc-signatures", "rpc-transaction", "cg-simple-price"]} className="xl:col-span-12" i={1}>
+        <Panel
+          id="cost"
+          code="COST"
+          title="What the ETFs paid"
+          meta="Arrival price of the SOL they hold"
+          credit="cg"
+          source={["cg-market-chart", "rpc-history", "rpc-signatures", "rpc-transaction", "cg-simple-price"]}
+          className="xl:col-span-7 xl:col-start-1 xl:row-start-1"
+          bodyClassName="flex flex-col"
+          i={1}
+        >
           <EntryCost
             lots={uw.etf.lots.map((l) => [l.date, l.price, l.sol, l.funds.join(" ")])}
             avg={uw.etf.avg_entry}

@@ -87,93 +87,96 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
       source={[...OTHER_CHAINS, kind === "etf" ? "issuer" : "cg-treasury-entity", "cg-simple-price"]}
       i={i}
     >
-      <div className={`${grid} h-7 px-3 text-[12px] uppercase tracking-[0.12em] text-muted-foreground`}>
-        <span>{copy.who}</span>
-        <span>Coin</span>
-        <span className="text-right">On-chain</span>
-        <span className="text-right">Value</span>
-        <span className="hidden text-right sm:block">{copy.figure}</span>
-        <span className="hidden text-right sm:block">Addr.</span>
-      </div>
-      {list.map((r, n) => {
-        const more = n > 0 && list[n - 1].id === r.id; // the same holder's next coin
-        return (
-        <details key={r.key} className={`group border-t ${more ? "border-border/40" : "border-border"}`}>
-          <summary className={`${grid} cursor-pointer list-none px-3 py-1.5 text-[12px] hover:bg-muted/60 [&::-webkit-details-marker]:hidden`}>
-            {more ? (
-              <span className="pl-3 text-dim" aria-label={`${r.ticker ?? r.name}, ${coinLabel(r.coin)}`}>
-                &#8627;
-              </span>
-            ) : (
-              <Link href={`/entity/${r.id}`} className="group/n flex min-h-6 min-w-0 items-center gap-2.5">
-                <Logo src={logoOf(r)} name={r.name} size={16} />
-                <span className="w-14 shrink-0 font-semibold text-accent">{r.ticker ?? "--"}</span>
-                <span className="truncate group-hover/n:underline">{r.name}</span>
-              </Link>
-            )}
-            <span className="text-muted-foreground">{coinLabel(r.coin)}</span>
-            <span className="text-right tabular-nums">{amt(r.onchain)}</span>
-            <span className="text-right text-muted-foreground tabular-nums">{f.usd(usd(r))}</span>
-            <span className="hidden text-right tabular-nums sm:block">
-              {r.status === "not_attributed" && r.disclosed ? (
-                <span className="flex items-center justify-end gap-2" title={STATUS.not_attributed.note}>
-                  {amt(r.disclosed.amount)}
-                  <span className="w-[72px] text-dim">unchecked</span>
-                </span>
-              ) : r.disclosed && (usd(r) ?? 0) < f.DUST_USD && (r.coverage ?? 0) < 0.01 ? (
-                <span className="flex items-center justify-end gap-2" title="The attributed addresses now hold less than $1,000 of it. Open the row for the addresses.">
-                  {amt(r.disclosed.amount)}
-                  <span className="w-[72px] text-dim">emptied</span>
-                </span>
-              ) : r.disclosed ? (
-                <span className="flex items-center justify-end gap-2">
-                  {amt(r.disclosed.amount)}
-                  {r.status === "above" ? <span className="w-[72px] text-link">{f.pct(r.coverage, { decimals: 0 })}</span> : <CoverageBar coverage={r.coverage} />}
+      {/* on wide screens a long list scrolls inside the panel, under its column heads, so the page stays short */}
+      <div className="lg:max-h-[440px] lg:overflow-y-auto">
+        <div className={`${grid} h-7 bg-card px-3 lg:sticky lg:top-0 lg:z-[1] text-[12px] uppercase tracking-[0.12em] text-muted-foreground`}>
+          <span>{copy.who}</span>
+          <span>Coin</span>
+          <span className="text-right">On-chain</span>
+          <span className="text-right">Value</span>
+          <span className="hidden text-right sm:block">{copy.figure}</span>
+          <span className="hidden text-right sm:block">Addr.</span>
+        </div>
+        {list.map((r, n) => {
+          const more = n > 0 && list[n - 1].id === r.id; // the same holder's next coin
+          return (
+          <details key={r.key} className={`group border-t ${more ? "border-border/40" : "border-border"}`}>
+            <summary className={`${grid} cursor-pointer list-none px-3 py-1.5 text-[12px] hover:bg-muted/60 [&::-webkit-details-marker]:hidden`}>
+              {more ? (
+                <span className="pl-3 text-dim" aria-label={`${r.ticker ?? r.name}, ${coinLabel(r.coin)}`}>
+                  &#8627;
                 </span>
               ) : (
-                <span className="text-dim">{kind === "government" ? "not tracked" : "not sourced yet"}</span>
+                <Link href={`/entity/${r.id}`} className="group/n flex min-h-6 min-w-0 items-center gap-2.5">
+                  <Logo src={logoOf(r)} name={r.name} size={16} />
+                  <span className="w-14 shrink-0 font-semibold text-accent">{r.ticker ?? "--"}</span>
+                  <span className="truncate group-hover/n:underline">{r.name}</span>
+                </Link>
               )}
-            </span>
-            <span className="hidden text-right text-muted-foreground tabular-nums sm:block">
-              {r.addresses.length}
-              <span className="ml-1 inline-block transition-transform group-open:rotate-90">&rsaquo;</span>
-            </span>
-          </summary>
-          <div className="border-t border-border bg-background/40 px-3 py-2">
-            <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[12px] text-muted-foreground">
-              <Status r={r} />
-              {r.coverage !== null && r.status !== "not_attributed" && <span className="tabular-nums">{f.pct(r.coverage)} of the {kind === "government" ? "Coingecko" : "disclosed"} figure found.</span>}
-              {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
-                <ExtLink href={r.disclosed.source_url}>{r.disclosed.via ? `Issuer figure via ${r.disclosed.via}` : `${kind === "etf" ? "Issuer" : "Company"} figure`} as of {f.day(r.disclosed.as_of)}</ExtLink>
-              ) : null}
-              <span>{WHERE[r.coin]}</span>
-              {r.coingecko_wallets != null ? <CgCheck ours={r.onchain} theirs={r.coingecko_wallets} coin={coinLabel(r.coin)} /> : null}
-              {r.status === "above" ? <span>More on-chain than disclosed: the disclosed figure may be older than the latest purchases, or part of the coins may be held for others.</span> : null}
-              {r.old && r.disclosed?.as_of ? <span>{OLD_NOTE}</span> : null}
-              {kind === "government" && r.disclosed ? <span>Coingecko&apos;s figure covers all known holdings of this government; these wallets are one part of it.</span> : null}
-              {r.status !== "not_attributed" && (r.onchain === 0 || (r.coverage !== null && r.coverage < 0.01)) ? <span>The attributed addresses hold {r.onchain === 0 ? "none" : "almost none"} of it now.</span> : null}
-            </div>
-            <ul className="grid gap-x-6 sm:grid-cols-2">
-              {r.addresses.slice(0, SHOWN).map((a) => (
-                <li key={a.address} className="flex items-baseline justify-between gap-3 text-[12px]">
-                  <ExtLink href={(EXPLORER[r.coin] ?? EXPLORER.ethereum)(a.address)} className="truncate">
-                    {f.shortAddress(a.address)}
-                  </ExtLink>
-                  <span className={`tabular-nums ${a.amount ? "" : "text-dim"}`}>
-                    {amt(a.amount)} {coinLabel(r.coin)}
+              <span className="text-muted-foreground">{coinLabel(r.coin)}</span>
+              <span className="text-right tabular-nums">{amt(r.onchain)}</span>
+              <span className="text-right text-muted-foreground tabular-nums">{f.usd(usd(r))}</span>
+              <span className="hidden text-right tabular-nums sm:block">
+                {r.status === "not_attributed" && r.disclosed ? (
+                  <span className="flex items-center justify-end gap-2" title={STATUS.not_attributed.note}>
+                    {amt(r.disclosed.amount)}
+                    <span className="w-[72px] text-dim">unchecked</span>
                   </span>
-                </li>
-              ))}
-            </ul>
-            {r.addresses.length > SHOWN && (
-              <Link href={`/entity/${r.id}`} className="mt-1 inline-block text-[12px] text-dim underline decoration-dotted underline-offset-2 hover:text-foreground">
-                and {r.addresses.length - SHOWN} more on the holder page
-              </Link>
-            )}
-          </div>
-        </details>
-        );
-      })}
+                ) : r.disclosed && (usd(r) ?? 0) < f.DUST_USD && (r.coverage ?? 0) < 0.01 ? (
+                  <span className="flex items-center justify-end gap-2" title="The attributed addresses now hold less than $1,000 of it. Open the row for the addresses.">
+                    {amt(r.disclosed.amount)}
+                    <span className="w-[72px] text-dim">emptied</span>
+                  </span>
+                ) : r.disclosed ? (
+                  <span className="flex items-center justify-end gap-2">
+                    {amt(r.disclosed.amount)}
+                    {r.status === "above" ? <span className="w-[72px] text-link">{f.pct(r.coverage, { decimals: 0 })}</span> : <CoverageBar coverage={r.coverage} />}
+                  </span>
+                ) : (
+                  <span className="text-dim">{kind === "government" ? "not tracked" : "not sourced yet"}</span>
+                )}
+              </span>
+              <span className="hidden text-right text-muted-foreground tabular-nums sm:block">
+                {r.addresses.length}
+                <span className="ml-1 inline-block transition-transform group-open:rotate-90">&rsaquo;</span>
+              </span>
+            </summary>
+            <div className="border-t border-border bg-background/40 px-3 py-2">
+              <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[12px] text-muted-foreground">
+                <Status r={r} />
+                {r.coverage !== null && r.status !== "not_attributed" && <span className="tabular-nums">{f.pct(r.coverage)} of the {kind === "government" ? "Coingecko" : "disclosed"} figure found.</span>}
+                {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
+                  <ExtLink href={r.disclosed.source_url}>{r.disclosed.via ? `Issuer figure via ${r.disclosed.via}` : `${kind === "etf" ? "Issuer" : "Company"} figure`} as of {f.day(r.disclosed.as_of)}</ExtLink>
+                ) : null}
+                <span>{WHERE[r.coin]}</span>
+                {r.coingecko_wallets != null ? <CgCheck ours={r.onchain} theirs={r.coingecko_wallets} coin={coinLabel(r.coin)} /> : null}
+                {r.status === "above" ? <span>More on-chain than disclosed: the disclosed figure may be older than the latest purchases, or part of the coins may be held for others.</span> : null}
+                {r.old && r.disclosed?.as_of ? <span>{OLD_NOTE}</span> : null}
+                {kind === "government" && r.disclosed ? <span>Coingecko&apos;s figure covers all known holdings of this government; these wallets are one part of it.</span> : null}
+                {r.status !== "not_attributed" && (r.onchain === 0 || (r.coverage !== null && r.coverage < 0.01)) ? <span>The attributed addresses hold {r.onchain === 0 ? "none" : "almost none"} of it now.</span> : null}
+              </div>
+              <ul className="grid gap-x-6 sm:grid-cols-2">
+                {r.addresses.slice(0, SHOWN).map((a) => (
+                  <li key={a.address} className="flex items-baseline justify-between gap-3 text-[12px]">
+                    <ExtLink href={(EXPLORER[r.coin] ?? EXPLORER.ethereum)(a.address)} className="truncate">
+                      {f.shortAddress(a.address)}
+                    </ExtLink>
+                    <span className={`tabular-nums ${a.amount ? "" : "text-dim"}`}>
+                      {amt(a.amount)} {coinLabel(r.coin)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {r.addresses.length > SHOWN && (
+                <Link href={`/entity/${r.id}`} className="mt-1 inline-block text-[12px] text-dim underline decoration-dotted underline-offset-2 hover:text-foreground">
+                  and {r.addresses.length - SHOWN} more on the holder page
+                </Link>
+              )}
+            </div>
+          </details>
+          );
+        })}
+      </div>
       <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
         Addresses attributed by our analyst, read on each chain: Bitcoin through mempool.space or blockstream.info, EVM chains through public RPC nodes (cross-checked with
         Coingecko&apos;s on-chain wallet balances), Hyperliquid through its API. {kind === "etf" ? "Issuer figures are read from each issuer's own page or API; the rest are being added." : <>{kind === "government" ? "Government figures" : "Disclosed holdings"}: Coingecko{kind === "treasury_company" ? ", or the company's own release where it is newer" : null}.</>}{" "}
