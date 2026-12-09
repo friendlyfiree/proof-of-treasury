@@ -268,7 +268,12 @@ if (process.argv.includes("--lighthouse")) {
       console.log(`  LCP element ${node.slice(0, 90)}\n  ${phases}\n  layout shifts: ${shifts.join("; ") || "none"}\n  long tasks: ${tasks.join("; ") || "none"}`);
       fail(path, `Lighthouse performance ${r.perf} (< 90)`);
     }
-    if (r.a11y < 95) fail(path, `Lighthouse accessibility ${r.a11y} (< 95)`);
+    if (r.a11y < 95) {
+      // the accessibility audits that failed, each with its first element, to know what to fix
+      const failed = Object.values(r.json?.audits ?? {}).filter((x) => x.score === 0 && r.json.categories.accessibility.auditRefs.some((ref) => ref.id === x.id && ref.weight > 0));
+      for (const x of failed) console.log(`  ${x.id}: ${(x.details?.items?.[0]?.node?.snippet ?? "?").slice(0, 160)}`);
+      fail(path, `Lighthouse accessibility ${r.a11y} (< 95)`);
+    }
   }
 }
 
