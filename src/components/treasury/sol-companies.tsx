@@ -18,9 +18,9 @@ import { OLD_NOTE } from "@/lib/status";
 import { CgChecks } from "@/components/treasury/cg-checks";
 
 const th =
-  "h-7 px-3 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
+  "h-7 px-2.5 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
-const td = "px-3 py-1.5 align-middle whitespace-nowrap";
+const td = "px-2.5 py-1.5 align-middle whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
 const tr = "border-t border-border transition-colors hover:bg-muted/60";
 
@@ -35,7 +35,7 @@ function Name({ r }: { r: Row }) {
         <span className="w-12 shrink-0 font-semibold text-accent">
           {r.ticker ?? "--"}
         </span>
-        <span className="max-w-[190px] truncate text-foreground group-hover:underline 2xl:max-w-[260px]">
+        <span className="max-w-[120px] truncate text-foreground group-hover:underline min-[1600px]:max-w-[190px] min-[1800px]:max-w-[260px]" title={r.name}>
           {r.name}
         </span>
       </Link>
@@ -80,11 +80,12 @@ export function SolCompanies() {
         credit={walletCredit()}
         source={["cg-treasury-coin", "cg-transactions", ...SOL_ONCHAIN]}
         className="xl:col-span-8"
-        i={0}
+        i={2}
       >
-        <div className="overflow-x-auto">
+        {/* on wide screens the companies scroll under their column heads, and the filings beside them take the same height */}
+        <div className="overflow-x-auto xl:max-h-[520px] xl:overflow-y-auto">
           <table className="w-full text-[12px]">
-            <thead>
+            <thead className="xl:sticky xl:top-0 xl:z-[1] xl:bg-card">
               <tr>
                 <th className={th}>Company</th>
                 <th className={thNum}>SOL held</th>
@@ -160,7 +161,7 @@ export function SolCompanies() {
         source={["cg-transactions", "cg-market-chart"]}
         className="xl:col-span-4"
         bodyClassName="flex flex-col"
-        i={1}
+        i={3}
       >
         <div className="xl:relative xl:min-h-80 xl:flex-1">
         <ul className="max-xl:[&>li:nth-child(n+10)]:hidden xl:absolute xl:inset-0 xl:overflow-y-auto">
