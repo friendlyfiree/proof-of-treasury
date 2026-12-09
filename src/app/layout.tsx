@@ -42,7 +42,8 @@ const LIVE_SITE = "https://proof-of-treasury.vercel.app";
 
 /** Outside production (a local copy, a preview, the PR check), one neutral line with the time of the data it was built with. */
 function SnapshotLine() {
-  const times = sources().flatMap((s) => (s.at ? [Date.parse(s.at)] : []));
+  // the market file is read on its own once a day and shows its dates where it is used
+  const times = sources().flatMap((s) => (s.at && s.key !== "market" ? [Date.parse(s.at)] : []));
   if (!times.length) return null;
   const at = new Date(Math.max(...times)).toISOString();
   return (
