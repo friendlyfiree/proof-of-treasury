@@ -1,7 +1,9 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Logo } from "@/components/logo";
 import { Panel } from "@/components/terminal/panel";
-import { CoverageBadge, CoverageBar, ExtLink } from "@/components/ui";
+import type { PanelTab } from "@/components/terminal/tabbed-panel";
+import { CoverageBadge, CoverageBar, ExtLink, VerifyLink } from "@/components/ui";
 import { OLD_NOTE, STATUS, TONE_CLS } from "@/lib/status";
 import { type ChainRow, chainRows, read } from "@/lib/data";
 import * as f from "@/lib/format";
@@ -40,7 +42,8 @@ const COPY: Record<Kind, { id: string; title: string; who: string; figure: strin
 };
 
 const amt = (n: number | null | undefined) => (n === null || n === undefined ? "--" : f.sol(n));
-const grid = "grid grid-cols-[minmax(0,1fr)_40px_72px_70px] items-baseline gap-x-3 sm:grid-cols-[minmax(0,1fr)_44px_88px_80px_160px_44px]";
+// centered, so a row's name and its figures sit on one line whatever the logo and bar heights
+const grid = "grid grid-cols-[minmax(0,1fr)_40px_72px_70px] items-center gap-x-3 sm:grid-cols-[minmax(0,1fr)_44px_88px_80px_160px_44px]";
 
 const PLAIN = `inline-flex border px-1.5 py-px text-[12px] font-medium uppercase tracking-wider whitespace-nowrap ${TONE_CLS.none}`;
 
@@ -62,31 +65,56 @@ function CgCheck({ ours, theirs, coin }: { ours: number; theirs: number; coin: s
   );
 }
 
-/** ETFs, treasury companies or governments checked on Bitcoin and EVM chains: attributed addresses next to the disclosed figure. */
-export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
+/** One kind of holder on Bitcoin and EVM chains, a block per holder: holders by total value, then each holder's coins by value. */
+function chainList(kind: Kind) {
   const { rows, btc_block } = chainRows();
   const prices = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
   const usd = (r: ChainRow) => (prices[r.coin]?.usd ? r.onchain * prices[r.coin].usd! : null);
-  // One block per holder: holders by total value, then each holder's coins by value, so a name shows once.
   const mine = rows.filter((r) => r.kind === kind);
   const byHolder = new Map<string, number>();
   for (const r of mine) byHolder.set(r.id, (byHolder.get(r.id) ?? 0) + (usd(r) ?? 0));
   const list = mine.sort((a, b) => byHolder.get(b.id)! - byHolder.get(a.id)! || a.id.localeCompare(b.id) || (usd(b) ?? 0) - (usd(a) ?? 0));
-  if (!list.length) return null;
   const total = list.reduce((a, r) => a + (usd(r) ?? 0), 0);
   const coins = [...new Set(list.map((r) => coinLabel(r.coin)))];
-  const copy = COPY[kind];
+  return { list, usd, btc_block, holders: byHolder.size, meta: `${f.usd(total)} in ${coins.join(", ")}${btc_block ? `, BTC block ${btc_block.toLocaleString("en-US")}` : ""}` };
+}
 
+/** The panel parts of one kind, for a panel of its own or a tab of a bigger one; null when there is no such holder. */
+export function chainTab(kind: Kind, label?: ReactNode): PanelTab | null {
+  const c = chainList(kind);
+  if (!c.list.length) return null;
+  const copy = COPY[kind];
+  return {
+    id: copy.id,
+    code: kind === "government" ? "GOV" : "XCH",
+    label: label ?? copy.title,
+    title: copy.title,
+    meta: c.meta,
+    credit: c.list.some((r) => r.coingecko_wallets != null || r.addresses.some((a) => a.source === "coingecko")) ? ["cg", "gt"] : "cg",
+    source: [...OTHER_CHAINS, kind === "etf" ? "issuer" : "cg-treasury-entity", "cg-simple-price"],
+    body: <ChainBody kind={kind} />,
+  };
+}
+
+/** How many holders of one kind are read on Bitcoin and EVM chains, for a tab label. */
+export const chainHolders = (kind: Kind) => chainList(kind).holders;
+
+/** ETFs, treasury companies or governments checked on Bitcoin and EVM chains: attributed addresses next to the disclosed figure. */
+export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
+  const t = chainTab(kind);
+  if (!t) return null;
   return (
-    <Panel
-      id={copy.id}
-      code={kind === "government" ? "GOV" : "XCH"}
-      title={copy.title}
-      meta={`${f.usd(total)} in ${coins.join(", ")}${btc_block ? `, BTC block ${btc_block.toLocaleString("en-US")}` : ""}`}
-      credit={list.some((r) => r.coingecko_wallets != null || r.addresses.some((a) => a.source === "coingecko")) ? ["cg", "gt"] : "cg"}
-      source={[...OTHER_CHAINS, kind === "etf" ? "issuer" : "cg-treasury-entity", "cg-simple-price"]}
-      i={i}
-    >
+    <Panel id={t.id} code={t.code} title={t.title} meta={t.meta} credit={t.credit} source={t.source} i={i}>
+      {t.body}
+    </Panel>
+  );
+}
+
+function ChainBody({ kind }: { kind: Kind }) {
+  const { list, usd } = chainList(kind);
+  const copy = COPY[kind];
+  return (
+    <>
       {/* on wide screens a long list scrolls inside the panel, under its column heads, so the page stays short */}
       <div className="lg:max-h-[440px] lg:overflow-y-auto">
         <div className={`${grid} h-7 bg-card px-3 lg:sticky lg:top-0 lg:z-[1] text-[12px] uppercase tracking-[0.12em] text-muted-foreground`}>
@@ -144,6 +172,7 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
             <div className="border-t border-border bg-background/40 px-3 py-2">
               <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[12px] text-muted-foreground">
                 <Status r={r} />
+                <VerifyLink id={r.id} ticker={r.ticker ?? r.name} />
                 {r.coverage !== null && r.status !== "not_attributed" && <span className="tabular-nums">{f.pct(r.coverage)} of the {kind === "government" ? "Coingecko" : "disclosed"} figure found.</span>}
                 {r.disclosed?.source === "issuer" && r.disclosed.source_url ? (
                   <ExtLink href={r.disclosed.source_url}>{r.disclosed.via ? `Issuer figure via ${r.disclosed.via}` : `${kind === "etf" ? "Issuer" : "Company"} figure`} as of {f.day(r.disclosed.as_of)}</ExtLink>
@@ -182,6 +211,6 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
         Coingecko&apos;s on-chain wallet balances), Hyperliquid through its API. {kind === "etf" ? "Issuer figures are read from each issuer's own page or API; the rest are being added." : <>{kind === "government" ? "Government figures" : "Disclosed holdings"}: Coingecko{kind === "treasury_company" ? ", or the company's own release where it is newer" : null}.</>}{" "}
         {kind === "government" ? "Mostly seized coins held in custody; Tron balances are not read yet. " : null}Click a row for its addresses.
       </p>
-    </Panel>
+    </>
   );
 }
