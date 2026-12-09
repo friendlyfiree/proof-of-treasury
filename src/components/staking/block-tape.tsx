@@ -151,7 +151,7 @@ export function BlockTape({ validators }: { validators: TapeValidator[] }) {
     {
       l: "Made this epoch",
       v: funds ? `${f.num(funds.made)} of ${f.num(funds.due)}` : "--",
-      note: scheduled !== null && sched ? `${f.num(scheduled)} slots scheduled in epoch ${sched.epoch}` : "blocks due so far",
+      note: scheduled !== null && sched ? `${f.num(scheduled)} due in epoch ${sched.epoch}` : "blocks due so far",
     },
     { l: "Skip rate", v: skip === null ? "--" : f.pct(skip, { decimals: 2 }), note: netSkip === null ? "of the slots they led" : `network ${f.pct(netSkip, { decimals: 2 })}` },
     {

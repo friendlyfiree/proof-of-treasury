@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { keysOn, openHelp, ringPanel, typingIn } from "@/lib/keys";
+import { TAB_EVENT, keysOn, openHelp, panelOf, ringPanel, typingIn } from "@/lib/keys";
 import { PANEL_ALIASES } from "@/lib/nav";
 import { VERIFY_ETFS_EVENT } from "@/lib/verify-etfs";
 
@@ -130,10 +130,13 @@ export function CommandLine({ entries }: { entries: Entry[] }) {
       if (mon) ringPanel(mon);
       return;
     }
-    // a code whose panel is on this page scrolls there; anywhere else its page opens at the panel
-    const panel = e.tag === "CMD" ? document.querySelector<HTMLElement>(`section[data-code="${PANEL_ALIASES[e.key] ?? e.key}"]`) : null;
-    if (panel) ringPanel(panel);
-    else router.push(e.href);
+    // a code whose panel is on this page scrolls there, opening its tab; anywhere else its page opens at the panel
+    const code = PANEL_ALIASES[e.key] ?? e.key;
+    const panel = e.tag === "CMD" ? panelOf(code) : null;
+    if (panel) {
+      window.dispatchEvent(new CustomEvent(TAB_EVENT, { detail: code }));
+      ringPanel(panel);
+    } else router.push(e.href);
   };
 
   return (

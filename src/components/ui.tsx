@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import * as f from "@/lib/format";
 import { OLD_NOTE, STATUS, type Status, TONE_CLS, atLeast } from "@/lib/status";
@@ -101,6 +102,20 @@ export function ExtLink({ href, children, className = "" }: { href: string; chil
 }
 
 export const solscan = (address: string) => `https://solscan.io/account/${address}`;
+
+/** Opens a holder's proof and re-reads its addresses live, as VERIFY <TICKER> does in the command line. */
+export function VerifyLink({ id, ticker, className = "" }: { id: string; ticker: string; className?: string }) {
+  return (
+    <Link
+      href={`/receipt/${id}?verify=1`}
+      aria-label={`Verify ${ticker} live`}
+      title={`Re-read ${ticker}'s addresses on-chain now and compare the sum with its disclosed figure`}
+      className={`inline-flex items-center border border-border-strong px-1.5 py-px text-[12px] font-semibold tracking-[0.12em] whitespace-nowrap text-foreground hover:border-accent hover:text-accent ${className}`}
+    >
+      VERIFY
+    </Link>
+  );
+}
 
 export const RISK_NOTE = "Risk 0-100: half how close the holdings are to their cost, half how far the stock trades below the crypto it holds. A * marks a score from one half only, when Coingecko gives no cost or no mNAV.";
 

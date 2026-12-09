@@ -18,6 +18,8 @@ export type EntryCostProps = {
   companies: { id: string; name: string; sol: number; avg_cost: number }[];
   combined: { sol: number; avg_entry: number };
   price: number;
+  /** the KPI row and the chart only, for the home page; the tables stay on the ETF page */
+  compact?: boolean;
 };
 
 // the amber step that passes the chart palette checks on the card surface (dataviz validator, dark mode)
@@ -246,12 +248,14 @@ export function EntryCost(p: EntryCostProps) {
         <Kpi label="Bought above today's price" value={underText} note="of that SOL, by its arrival price" />
         <Kpi label="With companies" tone={tone(combinedPaper)} value={signedUsd(combinedPaper)} note={`${f.count(p.companies.length, "company", "companies")} at Coingecko average cost added; entry ${f.usd(p.combined.avg_entry, "detailed")}`} />
       </div>
-      <div className="min-w-0 border-b border-border px-3 pt-2 pb-2">
+      <div className={`min-w-0 px-3 pt-2 pb-2 ${p.compact ? "" : "border-b border-border"}`}>
         <p className="mb-2 font-sans text-[12px] text-muted-foreground">
           One dot per arrival day, at Coingecko&apos;s SOL price that day; dot area is the SOL still held. Hover or use the arrow keys for a day.
         </p>
         <EntryChart lots={p.lots} avg={p.avg} live={live} />
       </div>
+      {p.compact ? null : (
+      <>
       <div className="flex min-h-0 flex-1 flex-col text-[12px]">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border px-3 py-1.5">
           <div role="tablist" aria-label="Entry prices by" className="flex gap-1">
@@ -364,6 +368,8 @@ export function EntryCost(p: EntryCostProps) {
         ))}
         . Results are unrealized.
       </p>
+      </>
+      )}
     </>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MnavLab } from "@/components/mnav/mnav-lab";
-import { ChainHoldings } from "@/components/chain/chain-holdings";
 import { SolCompanies } from "@/components/treasury/sol-companies";
 import { coinHeads, mnavData } from "@/lib/data";
 import { chainChecks } from "@/lib/receipt";
@@ -20,15 +19,10 @@ export default function MnavPage() {
       <h1 className="sr-only">Treasury companies: mNAV Lab, Cushion and holdings checked on-chain</h1>
       {/* the mNAV Lab and Cushion first, then what the companies hold at their addresses */}
       <MnavLab data={data} heads={coinHeads()} checks={chainChecks(data.companies.map((c) => c.id))} />
-      {/* below the first screens: laid out once scrolled near, so the first paint does not wait for these tables */}
-      <div className="[content-visibility:auto] [contain-intrinsic-size:auto_1000px]">
+      {/* below the first screens: laid out once scrolled near, so the first paint does not wait for these tables; SOL
+          companies, companies on other chains and governments are tabs of one box, the filings beside it */}
+      <div className="[content-visibility:auto] [contain-intrinsic-size:auto_760px]">
         <SolCompanies />
-      </div>
-      <div className="[content-visibility:auto] [contain-intrinsic-size:auto_640px]">
-        <ChainHoldings kind="treasury_company" i={4} />
-      </div>
-      <div className="[content-visibility:auto] [contain-intrinsic-size:auto_620px]">
-        <ChainHoldings kind="government" i={5} />
       </div>
     </div>
   );

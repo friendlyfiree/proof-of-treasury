@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { rowLogo } from "@/lib/logos";
 import { Panel } from "@/components/terminal/panel";
+import { type PanelTab, TabbedPanel } from "@/components/terminal/tabbed-panel";
+import { chainHolders, chainTab } from "@/components/chain/chain-holdings";
 import {
   Change,
   CoverageBadge,
@@ -67,21 +69,63 @@ export function SolCompanies() {
   const companies = rows()
     .filter((r) => r.kind === "company")
     .sort((a, b) => (b.disclosed?.sol ?? 0) - (a.disclosed?.sol ?? 0));
-  const price = solPrice();
   const buys = latestPurchases(30); // 9 on narrow screens; on wide ones the list fills the row and scrolls
+  // companies and governments on their own chains, as the next tabs of the same box
+  const more = (
+    [
+      ["treasury_company", "Other chains"],
+      ["government", "Governments"],
+    ] as const
+  ).flatMap(([kind, name]): PanelTab[] => {
+    const t = chainTab(kind);
+    return t
+      ? [
+          {
+            ...t,
+            label: (
+              <>
+                {name} <span className="tabular-nums">{chainHolders(kind)}</span>
+              </>
+            ),
+          },
+        ]
+      : [];
+  });
 
   return (
     <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
-      <Panel
-        id="trsy"
-        code="TRSY"
-        title="SOL treasury companies on Solana"
-        meta="Holdings and purchases from filings"
-        credit={walletCredit()}
-        source={["cg-treasury-coin", "cg-transactions", ...SOL_ONCHAIN]}
+      <TabbedPanel
+        label="Holders checked on-chain"
         className="xl:col-span-8"
         i={2}
-      >
+        tabs={[
+          {
+            id: "trsy",
+            code: "TRSY",
+            label: (
+              <>
+                SOL companies <span className="tabular-nums">{companies.length}</span>
+              </>
+            ),
+            title: "SOL treasury companies on Solana",
+            meta: "Holdings and purchases from filings",
+            credit: walletCredit(),
+            source: ["cg-treasury-coin", "cg-transactions", ...SOL_ONCHAIN],
+            body: <SolTable companies={companies} />,
+          },
+          ...more,
+        ]}
+      />
+      <FilingsPanel buys={buys} />
+    </div>
+  );
+}
+
+/** The SOL companies, disclosed against what we can see on Solana. */
+function SolTable({ companies }: { companies: Row[] }) {
+  const price = solPrice();
+  return (
+    <>
         {/* on wide screens the companies scroll under their column heads, and the filings beside them take the same height */}
         <div className="overflow-x-auto xl:max-h-[520px] xl:overflow-y-auto">
           <table className="w-full text-[12px]">
@@ -151,8 +195,13 @@ export function SolCompanies() {
             </>
           ) : null}
         </p>
-      </Panel>
+    </>
+  );
+}
 
+/** The newest company filings, beside the holders. */
+function FilingsPanel({ buys }: { buys: ReturnType<typeof latestPurchases> }) {
+  return (
       <Panel
         code="FILE"
         title="Latest treasury filings"
@@ -197,6 +246,5 @@ export function SolCompanies() {
         </div>
         <CgChecks />
       </Panel>
-    </div>
   );
 }

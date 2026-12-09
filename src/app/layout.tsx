@@ -111,10 +111,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <CommandLine entries={entries} />
               </div>
               <div className="ml-auto flex items-center gap-3 text-[12px] tracking-wider text-muted-foreground">
-                <span className="flex items-center gap-1.5">
-                  <span className="live-dot size-1.5 bg-positive" aria-hidden="true" />
-                  <span className="text-foreground">SOLANA MAINNET</span>
-                </span>
                 <LiveSlot snapshot={stats.slot} />
                 <SourcesButton />
               </div>

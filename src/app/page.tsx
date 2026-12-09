@@ -18,6 +18,11 @@ import { proofMap } from "@/lib/proof-map";
 import { feedData } from "@/lib/feed-data";
 import { MIN_USD } from "@/lib/transfers";
 import { CgChecks } from "@/components/treasury/cg-checks";
+import { EntryCost } from "@/components/etf/entry-cost";
+import { entryCostProps } from "@/components/etf/cost-props";
+import { BlockTape } from "@/components/staking/block-tape";
+import { TabbedPanel } from "@/components/terminal/tabbed-panel";
+import { tapeValidators } from "@/lib/tape";
 
 const td = "px-3 py-1.5 whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
@@ -30,7 +35,8 @@ export default function Overview() {
     .filter((r) => r.kind === "company" && r.disclosed)
     .sort((a, b) => b.disclosed!.sol - a.disclosed!.sol)
     .slice(0, 7);
-  const buys = latestPurchases(6);
+  const buys = latestPurchases(12);
+  const cost = entryCostProps();
   const md = mnavData();
   const withMnav = (md?.companies ?? []).filter((c) => c.m_nav !== null);
   const px: Prices = Object.fromEntries(Object.entries(md?.prices ?? {}).map(([k, v]) => [k, v.usd]));
@@ -62,7 +68,7 @@ export default function Overview() {
     { big: `${solMap.funds.verified} of ${solMap.funds.checked}`, source: [...SOL_ONCHAIN, "issuer"] as SourceId[], cls: "text-positive", text: "SOL ETFs and ETPs we trace hold 98% or more of what their issuer reports, at Solana addresses we can show you.", href: "/etfs" },
     { big: `${belowOne} of ${withMnav.length}`, source: ["cg-treasury-entity", "cg-simple-price"] as SourceId[], cls: "text-negative", text: "crypto treasury companies with an mNAV trade below the crypto they hold.", href: "/treasuries" },
     ...(move && Math.abs(move.net) >= 1
-      ? [{ big: `${move.net < 0 ? "" : "+"}${f.sol(Math.abs(move.net))} SOL`, source: ["rpc-signatures", "rpc-transaction", "registry"] as SourceId[], cls: move.net < 0 ? "text-negative" : "text-positive", text: `${move.net < 0 ? "left" : "went into"} ${move.fund.name} wallets in 30 days.`, href: "/flows" }]
+      ? [{ big: `${move.net < 0 ? "" : "+"}${f.sol(Math.abs(move.net))} SOL`, source: ["rpc-signatures", "rpc-transaction", "registry"] as SourceId[], cls: move.net < 0 ? "text-negative" : "text-positive", text: `${move.net < 0 ? "left" : "went into"} ${move.fund.name} wallets in 30 days.`, href: "/staking#flow" }]
       : []),
   ];
 
@@ -211,36 +217,105 @@ export default function Overview() {
         </Panel>
       </div>
 
-      <div className="grid gap-3 lg:grid-cols-2">
-        <Panel code="FILE" title="Latest filings" meta="Company filings, newest first" credit="cg" source={["cg-transactions", "cg-market-chart"]} i={3}>
-          <ul>
-            {buys.map((b, i) => (
-              <li key={`${b.id}-${b.day}-${i}`} className="flex items-baseline justify-between gap-3 border-t border-border px-3 py-1.5 text-[12px] first:border-t-0 hover:bg-muted/60">
-                <span className="min-w-0 truncate">
-                  <span className="text-muted-foreground tabular-nums">{b.day.slice(5)}</span>{" "}
-                  <Logo src={logoOf({ id: b.id, name: b.name, kind: "treasury_company" })} name={b.name} size={14} className="mx-1 -mt-0.5" />
-                  <Link href={`/entity/${b.id}`} className="font-semibold text-accent hover:underline">
-                    {b.ticker}
-                  </Link>{" "}
-                  <span className="text-[12px] text-muted-foreground">{f.shortName(b.name)}</span>
-                </span>
-                <span className="flex items-baseline gap-3">
-                  <SolChange n={b.holding_net_change} />
-                  {b.source_url ? (
-                    <ExtLink href={b.source_url} className="text-[12px]">
-                      SRC
-                    </ExtLink>
-                  ) : null}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <CgChecks />
-        </Panel>
-        <Panel code="GOV" title="Governments" meta={<Link href="/treasuries#chains-governments" className="hover:text-foreground">Seized coins in custody &rarr;</Link>} credit="cg" source={["cg-treasury-entity", ...OTHER_CHAINS, "cg-simple-price"]} i={4}>
-          <GovernmentList list={map.list} />
-        </Panel>
+      {/* the ETF tab's finding: what the funds paid for their SOL, against the live price; filings and governments beside it */}
+      <div className="grid gap-3 lg:grid-cols-3">
+        {cost ? (
+          <Panel
+            code="COST"
+            title="What the ETFs paid"
+            meta={
+              <Link href="/etfs#cost" className="hover:text-foreground">
+                By fund and month &rarr;
+              </Link>
+            }
+            credit="cg"
+            source={["cg-market-chart", "rpc-history", "rpc-signatures", "rpc-transaction", "cg-simple-price"]}
+            className="lg:col-span-2"
+            bodyClassName="flex flex-col"
+            i={3}
+          >
+            <EntryCost {...cost} compact />
+          </Panel>
+        ) : null}
+        <TabbedPanel
+          label="Filings and governments"
+          className={cost ? "" : "lg:col-span-3"}
+          i={4}
+          tabs={[
+            {
+              id: "file",
+              code: "FILE",
+              label: "Filings",
+              title: "Latest filings",
+              meta: "Company filings, newest first",
+              credit: "cg",
+              source: ["cg-transactions", "cg-market-chart"],
+              body: (
+                <>
+                  {/* six on phones, where the panel stands alone; beside the chart, as many as its height takes */}
+                  <ul className="max-lg:[&>li:nth-child(n+7)]:hidden">
+                    {buys.map((b, i) => (
+                      <li key={`${b.id}-${b.day}-${i}`} className="flex items-baseline justify-between gap-3 border-t border-border px-3 py-1.5 text-[12px] first:border-t-0 hover:bg-muted/60">
+                        <span className="min-w-0 truncate">
+                          <span className="text-muted-foreground tabular-nums">{b.day.slice(5)}</span>{" "}
+                          <Logo src={logoOf({ id: b.id, name: b.name, kind: "treasury_company" })} name={b.name} size={14} className="mx-1 -mt-0.5" />
+                          <Link href={`/entity/${b.id}`} className="font-semibold text-accent hover:underline">
+                            {b.ticker}
+                          </Link>{" "}
+                          <span className="text-[12px] text-muted-foreground">{f.shortName(b.name)}</span>
+                        </span>
+                        <span className="flex items-baseline gap-3">
+                          <SolChange n={b.holding_net_change} />
+                          {b.source_url ? (
+                            <ExtLink href={b.source_url} className="text-[12px]">
+                              SRC
+                            </ExtLink>
+                          ) : null}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <CgChecks />
+                </>
+              ),
+            },
+            {
+              id: "gov",
+              code: "GOV",
+              label: "Governments",
+              title: "Governments",
+              meta: (
+                <Link href="/treasuries#chains-governments" className="hover:text-foreground">
+                  Seized coins in custody &rarr;
+                </Link>
+              ),
+              credit: "cg",
+              source: ["cg-treasury-entity", ...OTHER_CHAINS, "cg-simple-price"],
+              body: <GovernmentList list={map.list} />,
+            },
+          ]}
+        />
       </div>
+
+      {/* the staking tab's live part: blocks the funds' validators make, slot by slot */}
+      <Panel
+        id="blk"
+        code="BLK"
+        title="Blocks made by the funds' validators"
+        meta={
+          <Link href="/staking" className="hover:text-foreground">
+            Validators and flows &rarr;
+          </Link>
+        }
+        source={["rpc-leaders", "rpc-blocks", "rpc-block-production", "rpc-epoch", "ws-slot"]}
+        className="relative z-10"
+        i={5}
+      >
+        <BlockTape validators={tapeValidators()} />
+        <p className="border-t border-border px-3 py-1.5 font-sans text-[12px] text-dim">
+          Each cell is a leader window of four slots. Amber: a validator the funds stake with, one mark per slot under it, red if skipped. Gray: any other validator.
+        </p>
+      </Panel>
     </div>
   );
 }
