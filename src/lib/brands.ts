@@ -28,6 +28,26 @@ export const ISSUERS: { key: string; match: RegExp; site: string }[] = [
 
 export const issuerOf = (name: string) => ISSUERS.find((b) => b.match.test(name))?.key ?? null;
 
+/** Where each SOL fund is listed (ISO 3166-1 alpha-2, lower case), by registry id: its flag next to the fund's name. */
+export const LISTED_IN: Record<string, string> = {
+  "bitwise-bsol": "us",
+  "fidelity-fsol": "us",
+  "grayscale-gsol": "us",
+  "morgan-stanley-msol": "us",
+  "rex-osprey-ssk": "us",
+  "vaneck-vsol": "us",
+  "hashdex-nciq": "us",
+  "franklin-soez": "us",
+  "21shares-tsol": "us",
+  "invesco-qsol": "us",
+  "21shares-asol": "ch",
+  "bitwise-esol": "de",
+  "bitwise-bsol-eu": "de",
+  "3iq-solq": "ca",
+  "purpose-soll": "ca",
+  virtune: "se",
+};
+
 /** Country codes (ISO 3166-1 alpha-2) of each government we read, by registry or Coingecko id. Two codes for a joint seizure. */
 export const GOV_FLAGS: Record<string, string[]> = {
   "us-government": ["us"],

@@ -6,6 +6,10 @@ import { Credit, type CreditKind } from "@/components/cg";
 import { TAB_EVENT } from "@/lib/keys";
 import { type SourceId, dataSource } from "@/lib/sources";
 
+/** A tab button: the open one solid amber like the range keys of the flows, the others framed and readable, so both look pressable. */
+export const tabClass = (on: boolean) =>
+  `border px-2.5 py-1 text-[12px] font-semibold tracking-wider uppercase transition-colors ${on ? "border-accent bg-accent text-accent-foreground" : "border-border-strong bg-panel-head text-foreground hover:border-accent hover:text-accent"}`;
+
 export type PanelTab = {
   /** the anchor that opens this tab, as in /staking#ctrl */
   id: string;
@@ -83,7 +87,7 @@ export function TabbedPanel({ tabs, label, i = 0, className = "" }: { tabs: Pane
         </div>
         {cur.meta ? <div className="ml-auto max-w-full py-1 pl-3 text-[12px] leading-snug uppercase tracking-wider text-muted-foreground sm:truncate sm:py-0">{cur.meta}</div> : null}
       </header>
-      <div role="tablist" aria-label={label} className="flex shrink-0 flex-wrap gap-1 border-b border-border px-3 py-1.5 text-[12px]">
+      <div role="tablist" aria-label={label} className="flex shrink-0 flex-wrap gap-1.5 border-b border-border px-3 py-2 text-[12px]">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -93,7 +97,7 @@ export function TabbedPanel({ tabs, label, i = 0, className = "" }: { tabs: Pane
             aria-selected={t.id === cur.id}
             aria-controls={`${base}-panel-${t.id}`}
             onClick={() => setOn(t.id)}
-            className={`border px-2 py-0.5 tracking-wider uppercase transition-colors ${t.id === cur.id ? "border-accent bg-accent-soft text-accent" : "border-border text-muted-foreground hover:text-foreground"}`}
+            className={tabClass(t.id === cur.id)}
           >
             {t.label}
           </button>

@@ -3,7 +3,7 @@
 // Writes data/logos.json. Skips logos already on disk unless run with --force.
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import sharp from "sharp";
-import { GOV_FLAGS, ISSUERS, flagKey, issuerKey } from "../src/lib/brands.ts";
+import { GOV_FLAGS, ISSUERS, LISTED_IN, flagKey, issuerKey } from "../src/lib/brands.ts";
 import { cg } from "./lib/coingecko.ts";
 import { readJson, writeJson } from "./lib/io.ts";
 import { LST_MINTS } from "./lib/lst.ts";
@@ -122,9 +122,11 @@ async function main() {
     }),
   );
 
-  // Governments and the countries validators run in: flags from flagcdn.com, two side by side for a joint seizure
+  // Governments, the countries validators run in and where the funds are listed: flags from flagcdn.com, two side by side
+  // for a joint seizure
   const nodes = Object.values(readJson<{ validators: Record<string, { country?: string | null }> }>("data/onchain/validators.json")?.validators ?? {}).flatMap((v) => (v.country ? [[v.country]] : []));
-  for (const codes of new Map([...Object.values(GOV_FLAGS), ...nodes].map((c) => [c.join("-"), c])).values()) {
+  const listings = Object.values(LISTED_IN).map((c) => [c]);
+  for (const codes of new Map([...Object.values(GOV_FLAGS), ...nodes, ...listings].map((c) => [c.join("-"), c])).values()) {
     const key = flagKey(codes);
     if (!want(key)) {
       logos[key] = prev[key];

@@ -189,10 +189,11 @@ export default function Validators() {
                       <td className={`${td} max-w-[300px]`}>
                         <div className="truncate" title={byStake.map((e) => `${e.name} ${f.sol(e.sol)}`).join(", ")}>
                           {byStake.map((e) => (
-                            <span key={e.id} className="mr-3">
+                            <span key={e.id} className="mr-3 inline-flex items-center gap-1.5 align-middle">
+                              <Logo src={e.logo} name={e.name} size={14} />
                               <Link href={`/entity/${e.id}`} className="font-semibold text-accent hover:underline">
                                 {e.name}
-                              </Link>{" "}
+                              </Link>
                               <span className="text-muted-foreground tabular-nums">{f.sol(e.sol)}</span>
                             </span>
                           ))}

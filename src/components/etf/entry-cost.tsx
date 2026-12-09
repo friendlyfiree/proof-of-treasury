@@ -1,8 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Logo } from "@/components/logo";
 import { PRICE_EVENT } from "@/components/terminal/live-total";
 import { Kpi } from "@/components/terminal/panel";
+import { tabClass } from "@/components/terminal/tabbed-panel";
 import * as f from "@/lib/format";
 
 /** [arrival day, Coingecko price that day, SOL still held, funds] */
@@ -14,8 +17,8 @@ export type EntryCostProps = {
   dated: number;
   all: number;
   excluded: { reason: string; sol: number; why: string }[];
-  funds: { ticker: string; dated: number; avg_entry: number }[];
-  companies: { id: string; name: string; sol: number; avg_cost: number }[];
+  funds: { ticker: string; dated: number; avg_entry: number; href?: string | null; issuer?: string | null; logo?: string | null; flag?: { code: string; file: string } | null }[];
+  companies: { id: string; name: string; sol: number; avg_cost: number; ticker?: string | null; href?: string | null; logo?: string | null }[];
   combined: { sol: number; avg_entry: number };
   price: number;
   /** the KPI row and the chart only, for the home page; the tables stay on the ETF page */
@@ -24,6 +27,35 @@ export type EntryCostProps = {
 
 // the amber step that passes the chart palette checks on the card surface (dataviz validator, dark mode)
 const AMBER = "#d28e05";
+
+// column heads of the three tables, kept in view while the rows scroll
+const HEAD = "bg-card xl:sticky xl:top-0 xl:z-[1]";
+const TH0 = "h-7 px-2 text-[12px] font-medium uppercase tracking-[0.12em] whitespace-nowrap text-muted-foreground";
+const TH = `${TH0} text-right`;
+const THL = `${TH0} text-left`;
+
+/** A fund or company: its logo, ticker, issuer or short name, and the flag of where a fund is listed. */
+function Holder({ href, logo, ticker, name, flag }: { href?: string | null; logo?: string | null; ticker: string | null; name: string | null; flag?: { code: string; file: string } | null }) {
+  const body = (
+    <>
+      <Logo src={logo} name={name ?? ticker ?? "?"} size={16} />
+      {ticker ? <span className="w-[68px] shrink-0 truncate font-semibold text-accent">{ticker}</span> : null}
+      {/* on phones a ticker is enough; a fund without one keeps its name */}
+      {name ? <span className={`min-w-0 truncate text-muted-foreground group-hover:text-foreground ${ticker ? "hidden sm:inline" : ""}`}>{name}</span> : null}
+      {flag ? (
+        // eslint-disable-next-line @next/next/no-img-element -- 64 px PNG
+        <img data-src={flag.file} alt={`Listed in ${flag.code.toUpperCase()}`} title={`Listed in ${flag.code.toUpperCase()}`} width={14} height={10} className="h-[10px] w-[14px] shrink-0 rounded-[1px] object-cover" />
+      ) : null}
+    </>
+  );
+  return href ? (
+    <Link href={href} className="group flex min-w-0 items-center gap-2">
+      {body}
+    </Link>
+  ) : (
+    <span className="flex min-w-0 items-center gap-2">{body}</span>
+  );
+}
 const H = 260;
 const PAD = { l: 8, r: 8, t: 14, b: 22 };
 const DAY_MS = 86_400_000;
@@ -257,8 +289,8 @@ export function EntryCost(p: EntryCostProps) {
       {p.compact ? null : (
       <>
       <div className="flex min-h-0 flex-1 flex-col text-[12px]">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border px-3 py-1.5">
-          <div role="tablist" aria-label="Entry prices by" className="flex gap-1">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-border px-3 py-2">
+          <div role="tablist" aria-label="Entry prices by" className="flex gap-1.5">
             {views.map((v) => (
               <button
                 key={v.key}
@@ -268,7 +300,7 @@ export function EntryCost(p: EntryCostProps) {
                 aria-selected={v.key === cur.key}
                 aria-controls="cost-table"
                 onClick={() => setView(v.key)}
-                className={`border px-2 py-0.5 tracking-wider uppercase transition-colors ${v.key === cur.key ? "border-accent bg-accent-soft text-accent" : "border-border text-muted-foreground hover:text-foreground"}`}
+                className={tabClass(v.key === cur.key)}
               >
                 {v.label}
               </button>
@@ -276,27 +308,30 @@ export function EntryCost(p: EntryCostProps) {
           </div>
           <p className="ml-auto text-dim">{cur.about}</p>
         </div>
-        {/* next to the monitor the table takes the room the monitor leaves and scrolls; stacked, it shows whole */}
+        {/* next to the monitor the table takes the room the monitor leaves and scrolls; stacked, it shows whole. The gutter is
+            kept for the scrollbar on every tab, so a long list does not push its columns left */}
         <div className="relative xl:min-h-[168px] xl:flex-1">
-          <div role="tabpanel" id="cost-table" aria-labelledby={`cost-tab-${cur.key}`} className="xl:absolute xl:inset-0 xl:overflow-y-auto">
+          <div role="tabpanel" id="cost-table" aria-labelledby={`cost-tab-${cur.key}`} className="max-xl:overflow-x-auto xl:absolute xl:inset-0 xl:overflow-y-auto xl:[scrollbar-gutter:stable]">
             {view === "funds" ? (
               <table className="w-full">
                 <caption className="sr-only">By fund: SOL with an arrival date, the average entry and now against it</caption>
-                <thead className="sr-only">
+                <thead className={HEAD}>
                   <tr>
-                    <th>Fund</th>
-                    <th>SOL with an arrival date</th>
-                    <th>Average entry</th>
-                    <th>Now against entry</th>
+                    <th className={`${THL} pl-3`}>Fund</th>
+                    <th className={TH}>Dated SOL</th>
+                    <th className={TH}>Avg entry</th>
+                    <th className={`${TH} pr-3`}>Now</th>
                   </tr>
                 </thead>
                 <tbody>
                   {p.funds.map((x) => (
-                    <tr key={x.ticker} className="border-t border-border tabular-nums first:border-t-0 hover:bg-muted/60">
-                      <td className="px-3 py-1 font-semibold text-accent">{x.ticker}</td>
+                    <tr key={x.ticker || x.issuer || x.href} className="border-t border-border tabular-nums first:border-t-0 hover:bg-muted/60">
+                      <td className="py-1 pr-2 pl-3">
+                        <Holder href={x.href} logo={x.logo} ticker={x.ticker || null} name={x.issuer ?? null} flag={x.flag ?? null} />
+                      </td>
                       <td className="px-2 py-1 text-right">{f.sol(x.dated)}</td>
                       <td className="px-2 py-1 text-right text-muted-foreground">{f.usd(x.avg_entry, "detailed")}</td>
-                      <td className={`px-3 py-1 text-right ${tone(live - x.avg_entry)}`}>{f.pct(live / x.avg_entry - 1, { signed: true, decimals: 0 })}</td>
+                      <td className={`py-1 pr-3 pl-2 text-right ${tone(live - x.avg_entry)}`}>{f.pct(live / x.avg_entry - 1, { signed: true, decimals: 0 })}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -304,21 +339,23 @@ export function EntryCost(p: EntryCostProps) {
             ) : view === "companies" ? (
               <table className="w-full">
                 <caption className="sr-only">Companies: SOL, the Coingecko average cost and now against it</caption>
-                <thead className="sr-only">
+                <thead className={HEAD}>
                   <tr>
-                    <th>Company</th>
-                    <th>SOL</th>
-                    <th>Average cost</th>
-                    <th>Now against cost</th>
+                    <th className={`${THL} pl-3`}>Company</th>
+                    <th className={TH}>SOL</th>
+                    <th className={TH}>Avg cost</th>
+                    <th className={`${TH} pr-3`}>Now</th>
                   </tr>
                 </thead>
                 <tbody>
                   {p.companies.map((c) => (
                     <tr key={c.id} className="border-t border-border tabular-nums first:border-t-0 hover:bg-muted/60">
-                      <td className="max-w-0 truncate px-3 py-1">{f.shortName(c.name)}</td>
+                      <td className="max-w-0 py-1 pr-2 pl-3">
+                        <Holder href={c.href} logo={c.logo} ticker={c.ticker ?? null} name={f.shortName(c.name)} />
+                      </td>
                       <td className="px-2 py-1 text-right">{f.sol(c.sol)}</td>
                       <td className="px-2 py-1 text-right text-muted-foreground">{f.usd(c.avg_cost, "detailed")}</td>
-                      <td className={`px-3 py-1 text-right ${tone(live - c.avg_cost)}`}>{f.pct(live / c.avg_cost - 1, { signed: true, decimals: 0 })}</td>
+                      <td className={`py-1 pr-3 pl-2 text-right ${tone(live - c.avg_cost)}`}>{f.pct(live / c.avg_cost - 1, { signed: true, decimals: 0 })}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -326,25 +363,25 @@ export function EntryCost(p: EntryCostProps) {
             ) : (
               <table className="w-full">
                 <caption className="sr-only">Arrivals by month: SOL still held, its share, the average entry and the result at today&apos;s price</caption>
-                <thead className="sr-only">
+                <thead className={HEAD}>
                   <tr>
-                    <th>Month</th>
-                    <th>SOL still held</th>
-                    <th>Average entry</th>
-                    <th>Now</th>
+                    <th className={`${THL} pl-3`}>Month</th>
+                    <th className={`${THL}`}>SOL still held</th>
+                    <th className={TH}>Avg entry</th>
+                    <th className={`${TH} pr-3`}>Now</th>
                   </tr>
                 </thead>
                 <tbody>
                   {months.map(([m, v]) => (
                     <tr key={m} className="border-t border-border tabular-nums first:border-t-0 hover:bg-muted/60">
-                      <td className="w-[76px] py-1 pr-2 pl-3 whitespace-nowrap text-muted-foreground">{f.day(`${m}-01`).replace(/^\d+ /, "")}</td>
+                      <td className="w-[76px] py-1 pr-2 pl-3 whitespace-nowrap text-muted-foreground sm:w-[92px]">{f.day(`${m}-01`).replace(/^\d+ /, "")}</td>
                       <td className="py-1 pr-2">
                         <span className="flex items-center gap-2">
-                          <span aria-hidden className="relative h-2.5 w-14 shrink-0 sm:w-36">
+                          <span aria-hidden className="relative h-2.5 w-14 shrink-0 bg-border sm:w-32">
                             <span className="absolute inset-y-0 left-0" style={{ width: `${Math.max(3, (v.sol / topMonth) * 100)}%`, background: AMBER, opacity: 0.85 }} />
                           </span>
-                          <span className="whitespace-nowrap">{f.sol(v.sol)}</span>
-                          <span className="hidden text-dim sm:inline">{f.pct(v.sol / p.dated, { decimals: 0 })}</span>
+                          <span className="w-16 text-right whitespace-nowrap">{f.sol(v.sol)}</span>
+                          <span className="hidden w-10 text-right text-dim sm:inline">{f.pct(v.sol / p.dated, { decimals: 0 })}</span>
                         </span>
                       </td>
                       <td className="px-2 py-1 text-right whitespace-nowrap">{f.usd(v.cost / v.sol, "detailed")}</td>
