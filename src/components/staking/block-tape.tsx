@@ -176,17 +176,22 @@ export function BlockTape({ validators }: { validators: TapeValidator[] }) {
 
   return (
     <div ref={root}>
+      {/* each counter on two lines: its label, then the figure with its note beside it */}
       <dl className="grid grid-cols-2 border-b border-border sm:grid-cols-4 sm:divide-x sm:divide-border">
         {kpis.map((k) => (
-          <div key={k.l} className="min-w-0 px-4 py-2.5">
-            <dt className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
-            <dd className="mt-1 text-[20px] tabular-nums">{k.v}</dd>
-            <dd className="truncate text-[12px] text-dim">{k.note}</dd>
+          <div key={k.l} className="min-w-0 px-3 py-1.5">
+            <dt className="truncate text-[12px] uppercase tracking-[0.14em] text-muted-foreground">{k.l}</dt>
+            <dd className="flex min-w-0 items-baseline gap-2">
+              <span className="shrink-0 text-[15px] tabular-nums">{k.v}</span>
+              <span className="min-w-0 truncate text-[12px] text-dim" title={k.note}>
+                {k.note}
+              </span>
+            </dd>
           </div>
         ))}
       </dl>
-      <div className="relative h-[76px] overflow-x-clip" aria-label="Leader windows around the current slot" role="group">
-        {anchor === null ? <p className="px-3 py-6 text-[12px] text-muted-foreground">Waiting for the newest slot from Solana mainnet...</p> : null}
+      <div className="relative h-[66px] overflow-x-clip" aria-label="Leader windows around the current slot" role="group">
+        {anchor === null ? <p className="px-3 py-5 text-[12px] text-muted-foreground">Waiting for the newest slot from Solana mainnet...</p> : null}
         {cells.map((w) => {
           const id = windows.get(w);
           const v = id ? byId.get(id) : undefined;
@@ -194,7 +199,7 @@ export function BlockTape({ validators }: { validators: TapeValidator[] }) {
           if (!v) {
             const unknown = !sched || w < sched.first_slot || w >= sched.first_slot + sched.slots_in_epoch;
             return (
-              <span key={w} aria-hidden="true" className="absolute top-[34px] left-0 flex h-2.5 w-[38px] justify-center" style={style}>
+              <span key={w} aria-hidden="true" className="absolute top-[29px] left-0 flex h-2.5 w-[38px] justify-center" style={style}>
                 <span className={`h-full w-0.5 ${unknown ? "bg-border/50" : "bg-border"}`} />
               </span>
             );
@@ -226,7 +231,7 @@ export function BlockTape({ validators }: { validators: TapeValidator[] }) {
               onMouseLeave={() => setHover(null)}
               onFocus={() => setHover(w)}
               onBlur={() => setHover(null)}
-              className={`absolute top-2 left-0 flex h-[60px] w-[38px] flex-col items-center gap-1 rounded-[3px] border pt-1.5 outline-offset-2 ${tone}`}
+              className={`absolute top-1.5 left-0 flex h-[54px] w-[38px] flex-col items-center gap-1 rounded-[3px] border pt-1 outline-offset-2 ${tone}`}
               style={style}
             >
               <span className="relative">

@@ -15,9 +15,9 @@ export const metadata: Metadata = {
   description: "Which validators the SOL funds stake with, how much of their SOL is staked, and how many keys control it.",
 };
 
-const th = "h-7 px-3 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
+const th = "h-7 px-2.5 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
-const td = "px-3 py-2 align-top";
+const td = "px-2.5 py-1 align-middle whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums whitespace-nowrap`;
 const tr = "border-t border-border transition-colors hover:bg-muted/60";
 
@@ -85,15 +85,15 @@ export default function Validators() {
   return (
     <div className="space-y-3">
       <header className="border border-border bg-card">
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-border px-4 py-3">
-          <h1 className="font-sans text-[20px] font-medium tracking-tight">Validators</h1>
-          <p className="font-sans text-[12px] text-muted-foreground">Who the SOL funds stake with, read on Solana. Active delegations as of {f.day(fetched_at)}.</p>
+        <div className="flex min-h-8 flex-wrap items-baseline gap-x-4 gap-y-0.5 border-b border-border bg-panel-head px-3 py-1.5">
+          <h1 className="text-[12px] font-medium uppercase tracking-[0.14em] text-foreground">Validators</h1>
+          <p className="text-[12px] text-muted-foreground">Who the SOL funds stake with, read on Solana. Active delegations as of {f.day(fetched_at)}.</p>
         </div>
         <dl className="grid grid-cols-2 divide-border sm:grid-cols-5 sm:divide-x">
           {kpis.map((k) => (
-            <div key={k.l} data-source={dataSource(k.s)} data-source-at="title" className="min-w-0 px-4 py-2.5">
-              <dt className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{k.l}</dt>
-              <dd className={`mt-1 text-[20px] tabular-nums ${k.tone ?? ""}`}>{k.v}</dd>
+            <div key={k.l} data-source={dataSource(k.s)} data-source-at="title" className="min-w-0 px-3 py-2">
+              <dt className="text-[12px] uppercase tracking-[0.14em] text-muted-foreground">{k.l}</dt>
+              <dd className={`mt-0.5 text-[18px] leading-snug tabular-nums ${k.tone ?? ""}`}>{k.v}</dd>
               <dd className="text-[12px] text-dim">{k.note}</dd>
             </div>
           ))}
@@ -102,10 +102,9 @@ export default function Validators() {
 
       <Panel id="blk" code="BLK" title="Blocks made by the funds' validators" meta="Slots from Solana mainnet, leaders from the epoch's leader schedule" source={["rpc-leaders", "rpc-blocks", "rpc-block-production", "rpc-epoch", "ws-slot"]} i={1} className="relative z-10">
         <BlockTape validators={tape} />
-        <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
-          Each cell is a leader window: four slots in which one validator makes the blocks. Amber cells belong to validators the funds stake with, with the
-          funds staked there; a gray mark is any other validator. Under each amber cell, one mark per slot: its block made, or skipped in red. The counters
-          come from getBlockProduction and refresh every minute.
+        <p className="border-t border-border px-3 py-1.5 font-sans text-[12px] text-dim">
+          Each cell is a leader window of four slots. Amber: a validator the funds stake with, one mark per slot under it, red if skipped. Gray: any other validator.
+          Counters from getBlockProduction, every minute.
         </p>
       </Panel>
 
@@ -134,83 +133,79 @@ export default function Validators() {
         {validators.length === 0 ? (
           <p className="px-3 py-3 text-[12px] text-muted-foreground">No delegations found yet for the tracked funds.</p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[920px] text-[12px]">
-              <thead>
+          // one line per validator; on wide screens the list scrolls inside the panel, under its column heads
+          <div className="overflow-x-auto lg:max-h-[456px] lg:overflow-y-auto">
+            <table className="w-full min-w-[1000px] text-[12px]">
+              <thead className="bg-card lg:sticky lg:top-0 lg:z-[1]">
                 <tr>
                   <th className={th}>Validator</th>
                   <th className={th}>Funds</th>
                   <th className={thNum}>Fund stake</th>
                   <th className={thNum}>Share</th>
                   <th className={thNum}>Validator stake</th>
+                  <th className={thNum} title="The share of the validator's own stake that comes from these funds">
+                    From funds
+                  </th>
                   <th className={thNum}>Comm.</th>
                   <th className={thNum}>Blocks this epoch</th>
                 </tr>
               </thead>
               <tbody>
                 {validators.map((v) => {
-                  const top = [...v.entities].sort((a, b) => b.sol - a.sol)[0];
+                  const byStake = [...v.entities].sort((a, b) => b.sol - a.sol);
                   const fl = flag(v.vote);
-                  const mostlyFunds = !v.name && v.tracked_share !== null && v.tracked_share >= 0.5 && top;
+                  // an unnamed validator that runs mostly on these funds' stake
+                  const mostlyFunds = !v.name && v.tracked_share !== null && v.tracked_share >= 0.5;
                   return (
                     <tr key={v.vote} className={tr}>
-                      <td className={td}>
-                        <div className="flex items-start gap-2.5">
-                          {v.name ? <Logo src={v.logo} name={v.name} size={18} className="mt-0.5" /> : <span aria-hidden="true" className="w-[18px] shrink-0" />}
-                          <div className="min-w-0">
-                            <div className={v.name ? "font-sans text-[13px] text-foreground" : "font-sans text-[13px] text-muted-foreground"}>
-                              {v.name ?? "No public name"}
-                              {fl ? (
-                                <span className="ml-1.5 inline-flex items-center gap-1 align-middle text-[12px] uppercase tracking-wider text-muted-foreground" title={`Node in ${fl.code.toUpperCase()}, from its gossip address`}>
-                                  {fl.file ? (
-                                    // eslint-disable-next-line @next/next/no-img-element -- 64 px PNG
-                                    <img data-src={fl.file} alt="" width={14} height={10} className="h-[10px] w-[14px] rounded-[1px] object-cover" />
-                                  ) : null}
-                                  {fl.code}
-                                </span>
+                      <td className={`${td} max-w-[340px]`}>
+                        <div className="flex min-w-0 items-center gap-2">
+                          {v.name ? <Logo src={v.logo} name={v.name} size={16} /> : <span aria-hidden="true" className="w-4 shrink-0" />}
+                          <span className={`truncate font-sans text-[13px] ${v.name ? "text-foreground" : "text-muted-foreground"}`} title={v.name ?? undefined}>
+                            {v.name ?? "No public name"}
+                          </span>
+                          {fl ? (
+                            <span className="inline-flex shrink-0 items-center gap-1 text-[12px] uppercase tracking-wider text-muted-foreground" title={`Node in ${fl.code.toUpperCase()}, from its gossip address`}>
+                              {fl.file ? (
+                                // eslint-disable-next-line @next/next/no-img-element -- 64 px PNG
+                                <img data-src={fl.file} alt="" width={14} height={10} className="h-[10px] w-[14px] rounded-[1px] object-cover" />
                               ) : null}
-                              {v.name_source === "label" && v.label_source ? (
-                                <ExtLink href={v.label_source} className="ml-1.5 text-[12px] tracking-wider">
-                                  LABEL
-                                </ExtLink>
-                              ) : null}
-                            </div>
-                            <ExtLink href={solscan(v.vote)} className="text-[12px] text-muted-foreground">
-                              {f.shortAddress(v.vote)}
+                              {fl.code}
+                            </span>
+                          ) : null}
+                          {v.name_source === "label" && v.label_source ? (
+                            <ExtLink href={v.label_source} className="shrink-0 text-[12px] tracking-wider">
+                              LABEL
                             </ExtLink>
-                            {mostlyFunds ? (
-                              <div className="mt-0.5 text-[12px] text-partial">
-                                {f.pct(v.tracked_share, { decimals: 0 })} of its stake is from {v.entities.length > 2 ? "these funds" : v.entities.map((e) => e.name).join(" and ")}
-                              </div>
-                            ) : null}
-                          </div>
+                          ) : null}
+                          <ExtLink href={solscan(v.vote)} className="shrink-0 text-[12px] text-muted-foreground">
+                            {f.shortAddress(v.vote)}
+                          </ExtLink>
                         </div>
                       </td>
-                      <td className={td}>
-                        <ul className="flex max-w-[280px] flex-wrap gap-x-3 gap-y-0.5">
-                          {[...v.entities]
-                            .sort((a, b) => b.sol - a.sol)
-                            .map((e) => (
-                              <li key={e.id} className="whitespace-nowrap">
-                                <Link href={`/entity/${e.id}`} className="font-semibold text-accent hover:underline">
-                                  {e.name}
-                                </Link>{" "}
-                                <span className="text-muted-foreground tabular-nums">{f.sol(e.sol)}</span>
-                              </li>
-                            ))}
-                        </ul>
+                      <td className={`${td} max-w-[300px]`}>
+                        <div className="truncate" title={byStake.map((e) => `${e.name} ${f.sol(e.sol)}`).join(", ")}>
+                          {byStake.map((e) => (
+                            <span key={e.id} className="mr-3">
+                              <Link href={`/entity/${e.id}`} className="font-semibold text-accent hover:underline">
+                                {e.name}
+                              </Link>{" "}
+                              <span className="text-muted-foreground tabular-nums">{f.sol(e.sol)}</span>
+                            </span>
+                          ))}
+                        </div>
                       </td>
                       <td className={tdNum}>
-                        {f.sol(v.tracked_sol)}
-                        <div className="mt-1 ml-auto h-0.5 w-24 bg-border">
-                          <div className="ml-auto h-full bg-accent" style={{ width: `${Math.max(2, (v.tracked_sol / maxStake) * 100)}%` }} />
-                        </div>
+                        <span className="flex items-center justify-end gap-2">
+                          <span aria-hidden="true" className="h-0.5 w-16 bg-border">
+                            <span className="ml-auto block h-full bg-accent" style={{ width: `${Math.max(2, (v.tracked_sol / maxStake) * 100)}%` }} />
+                          </span>
+                          {f.sol(v.tracked_sol)}
+                        </span>
                       </td>
                       <td className={tdNum}>{f.pct(share(v.tracked_sol))}</td>
-                      <td className={tdNum}>
-                        {f.sol(v.validator_stake_sol)}
-                        {v.tracked_share !== null && <div className="text-[12px] text-dim">{f.pct(v.tracked_share, { decimals: 0 })} from these funds</div>}
-                      </td>
+                      <td className={tdNum}>{f.sol(v.validator_stake_sol)}</td>
+                      <td className={`${tdNum} ${mostlyFunds ? "text-partial" : "text-muted-foreground"}`}>{f.pct(v.tracked_share, { decimals: 0 })}</td>
                       <td className={tdNum}>{v.commission === null ? "--" : `${v.commission}%`}</td>
                       <td className={tdNum}>
                         <BlocksCell identity={meta[v.vote]?.identity ?? null} />
@@ -228,107 +223,116 @@ export default function Validators() {
         </p>
       </Panel>
 
-      {rwd ? (
-        <Panel id="rwd" code="RWD" title="Staking income, last epoch" meta={`Epoch ${rwd.epoch}, from ${f.day(rwd.start)}, ${Math.round(rwd.seconds / 3600)} h long`} credit="cg" source={["rpc-rewards", "rpc-epoch", "cg-simple-price"]} i={2}>
+      {/* income and control per holder, side by side: both list the same holders */}
+      <div className="grid gap-3 xl:grid-cols-2">
+        {rwd ? (
+          <Panel id="rwd" code="RWD" title="Staking income, last epoch" meta={`Epoch ${rwd.epoch}, from ${f.day(rwd.start)}, ${Math.round(rwd.seconds / 3600)} h long`} credit="cg" source={["rpc-rewards", "rpc-epoch", "cg-simple-price"]} i={2}>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[560px] text-[12px]">
+                <thead>
+                  <tr>
+                    <th className={th}>Holder</th>
+                    <th className={thNum}>SOL earned</th>
+                    <th className={thNum}>USD</th>
+                    <th className={thNum}>Rate a year</th>
+                    <th className={thNum}>Comm.</th>
+                    <th className={thNum}>Stake paid on</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {earned.map(({ c, h, lst, fee }) => (
+                    <tr key={c.id} className={tr}>
+                      <td className={`${td} whitespace-nowrap`}>
+                        <Link href={`/entity/${c.id}`} className="group/n inline-flex items-center gap-2">
+                          <Logo src={c.logo} name={c.name} size={16} />
+                          <span className="font-semibold text-accent group-hover/n:underline">{c.ticker ?? c.name}</span>
+                          {c.ticker ? <span className="hidden text-[12px] text-muted-foreground 2xl:inline">{f.shortName(c.name, "etf")}</span> : null}
+                        </Link>
+                      </td>
+                      {h?.paid ? (
+                        <>
+                          <td className={tdNum}>+{f.sol(h.sol, "detailed")}</td>
+                          <td className={tdNum}>{price ? f.usd(h.sol * price) : "--"}</td>
+                          <td className={tdNum}>{f.pct(h.rate, { decimals: 2 })}</td>
+                          <td className={tdNum}>{fee === null ? "--" : `${Math.round(fee * 10) / 10}%`}</td>
+                          <td className={tdNum}>{f.sol(h.stake)}</td>
+                        </>
+                      ) : (
+                        <td colSpan={5} className={`${td} text-right whitespace-normal text-muted-foreground`}>
+                          {lst ? "Staked through liquid staking tokens, whose rewards show in their price" : "Not staked"}
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                  <tr className="border-t border-border-strong">
+                    <td className={`${td} font-medium`}>Total</td>
+                    <td className={tdNum}>+{f.sol(total.sol, "detailed")}</td>
+                    <td className={tdNum}>{price ? f.usd(total.sol * price) : "--"}</td>
+                    <td className={tdNum}>{f.pct(total.rate, { decimals: 2 })}</td>
+                    <td className={tdNum} />
+                    <td className={tdNum}>{f.sol(total.stake)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
+              Inflation rewards Solana paid to each holder&apos;s stake accounts for the epoch, read with getInflationReward; MEV tips are not included. The
+              rate a year is simple: the reward on the stake it was paid on, scaled to a year by the epoch&apos;s own length. Comm. is the share of rewards its validators keep, as read now and weighted by its active
+              stake; with how many votes those validators land, it sets the rate. USD at the Coingecko price.
+            </p>
+          </Panel>
+        ) : null}
+
+        <Panel code="CTRL" title="Staking and control per fund" meta="Control is the withdraw authority" source={["rpc-program-accounts", "registry"]} className={rwd ? "" : "xl:col-span-2"} i={3}>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] text-[12px]">
+            <table className="w-full min-w-[560px] text-[12px]">
               <thead>
                 <tr>
-                  <th className={th}>Holder</th>
-                  <th className={thNum}>SOL earned</th>
-                  <th className={thNum}>USD</th>
-                  <th className={thNum}>Rate a year</th>
-                  <th className={thNum}>Comm.</th>
-                  <th className={thNum}>Stake paid on</th>
+                  <th className={th}>Fund</th>
+                  <th className={thNum}>On-chain</th>
+                  <th className={thNum}>Staked</th>
+                  <th className={thNum}>Validators</th>
+                  <th className={thNum} title="The share of its stake at its largest validator">
+                    Top val.
+                  </th>
+                  <th className={thNum} title="Withdraw authorities that control its wallets and stake accounts">
+                    Keys
+                  </th>
+                  <th className={thNum} title="The share of its SOL controlled by its largest key">
+                    Top key
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                {earned.map(({ c, h, lst, fee }) => (
+                {custody.map((c) => (
                   <tr key={c.id} className={tr}>
                     <td className={`${td} whitespace-nowrap`}>
                       <Link href={`/entity/${c.id}`} className="group/n inline-flex items-center gap-2">
                         <Logo src={c.logo} name={c.name} size={16} />
                         <span className="font-semibold text-accent group-hover/n:underline">{c.ticker ?? c.name}</span>
-                        {c.ticker ? <span className="text-[12px] text-muted-foreground">{f.shortName(c.name, "etf")}</span> : null}
+                        {c.ticker ? <span className="hidden text-[12px] text-muted-foreground 2xl:inline">{f.shortName(c.name, "etf")}</span> : null}
                       </Link>
                     </td>
-                    {h?.paid ? (
-                      <>
-                        <td className={tdNum}>+{f.sol(h.sol, "detailed")}</td>
-                        <td className={tdNum}>{price ? f.usd(h.sol * price) : "--"}</td>
-                        <td className={tdNum}>{f.pct(h.rate, { decimals: 2 })}</td>
-                        <td className={tdNum}>{fee === null ? "--" : `${Math.round(fee * 10) / 10}%`}</td>
-                        <td className={tdNum}>{f.sol(h.stake)}</td>
-                      </>
-                    ) : (
-                      <td colSpan={5} className={`${td} text-right text-muted-foreground`}>
-                        {lst ? "Staked through liquid staking tokens, whose rewards show in their price" : "Not staked"}
-                      </td>
-                    )}
+                    <td className={tdNum}>{f.sol(c.onchain_sol)}</td>
+                    <td className={tdNum}>{f.pct(c.staked_share)}</td>
+                    <td className={tdNum}>{c.validator_count}</td>
+                    <td className={tdNum}>{c.validator_count ? f.pct(c.top_validator_share) : "--"}</td>
+                    <td className={tdNum}>{c.controlling_keys}</td>
+                    <td className={tdNum}>{f.pct(c.largest_key_share)}</td>
                   </tr>
                 ))}
-                <tr className="border-t border-border-strong">
-                  <td className={`${td} font-medium`}>Total</td>
-                  <td className={tdNum}>+{f.sol(total.sol, "detailed")}</td>
-                  <td className={tdNum}>{price ? f.usd(total.sol * price) : "--"}</td>
-                  <td className={tdNum}>{f.pct(total.rate, { decimals: 2 })}</td>
-                  <td className={tdNum} />
-                  <td className={tdNum}>{f.sol(total.stake)}</td>
-                </tr>
               </tbody>
             </table>
           </div>
           <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
-            Inflation rewards Solana paid to each holder&apos;s stake accounts for the epoch, read with getInflationReward; MEV tips are not included. The
-            rate a year is simple: the reward on the stake it was paid on, scaled to a year by the epoch&apos;s own length. Comm. is the share of rewards its validators keep, as read now and weighted by its active
-            stake; with how many votes those validators land, it sets the rate. USD at the Coingecko price.
+            Few controlling keys is normal for a custodian and says nothing about how the keys are secured. Only attributed wallets are counted; see the{" "}
+            <Link href="/methodology" className="underline">
+              methodology
+            </Link>
+            .
           </p>
         </Panel>
-      ) : null}
-
-      <Panel code="CTRL" title="Staking and control per fund" meta="A stake account is controlled by its withdraw authority" source={["rpc-program-accounts", "registry"]} i={2}>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] text-[12px]">
-            <thead>
-              <tr>
-                <th className={th}>Fund</th>
-                <th className={thNum}>On-chain SOL</th>
-                <th className={thNum}>Staked</th>
-                <th className={thNum}>Validators</th>
-                <th className={thNum}>Top validator</th>
-                <th className={thNum}>Controlling keys</th>
-                <th className={thNum}>Largest key</th>
-              </tr>
-            </thead>
-            <tbody>
-              {custody.map((c) => (
-                <tr key={c.id} className={tr}>
-                  <td className={`${td} whitespace-nowrap`}>
-                    <Link href={`/entity/${c.id}`} className="group/n inline-flex items-center gap-2">
-                      <Logo src={c.logo} name={c.name} size={16} />
-                      <span className="font-semibold text-accent group-hover/n:underline">{c.ticker ?? c.name}</span>
-                      {c.ticker ? <span className="text-[12px] text-muted-foreground">{f.shortName(c.name, "etf")}</span> : null}
-                    </Link>
-                  </td>
-                  <td className={tdNum}>{f.sol(c.onchain_sol)}</td>
-                  <td className={tdNum}>{f.pct(c.staked_share)}</td>
-                  <td className={tdNum}>{c.validator_count}</td>
-                  <td className={tdNum}>{c.validator_count ? f.pct(c.top_validator_share) : "--"}</td>
-                  <td className={tdNum}>{c.controlling_keys}</td>
-                  <td className={tdNum}>{f.pct(c.largest_key_share)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
-          Few controlling keys is normal for a custodian and says nothing about how the keys are secured. Only attributed wallets are counted; see the{" "}
-          <Link href="/methodology" className="underline">
-            methodology
-          </Link>
-          .
-        </p>
-      </Panel>
+      </div>
     </div>
   );
 }

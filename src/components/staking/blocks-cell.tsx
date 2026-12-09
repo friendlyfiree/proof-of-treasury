@@ -12,7 +12,7 @@ export function BlocksCell({ identity }: { identity: string | null }) {
   return (
     <>
       {f.num(p.produced)} of {f.num(p.leader_slots)}
-      <div className="text-[12px] text-dim">{skipped ? `${f.num(skipped)} skipped` : "none skipped"}</div>
+      <span className="ml-1.5 text-dim">{skipped ? `${f.num(skipped)} skipped` : "none skipped"}</span>
     </>
   );
 }
