@@ -10,9 +10,14 @@ ETFs and public companies hold billions in SOL, BTC and ETH, and investors take 
 
 ## The problem
 
-- ETFs and treasury companies publish their holdings in press releases, issuer pages and quarterly filings. None of them shows the wallets.
-- Checking a figure takes three things most readers do not have: the custody wallets (attribution work sold by on-chain analytics platforms), a way to read them on-chain, and market data for cost and valuation.
-- So investors, analysts and journalists take the number on trust, or pay for several tools and still join the pieces by hand.
+ETFs and public companies now hold **6.73% of all circulating SOL**: 24 companies report 18.8M SOL (Coingecko) and 16 ETFs and ETPs report 21.2M SOL (issuer pages). The US spot SOL ETFs alone have taken in a net $1.49B since launch (SoSoValue). All figures as of 8 Dec 2026.
+
+Every one of those figures is a number on a page, and checking it is hard:
+
+- **Many cannot even be read automatically.** For 8 of the 16 SOL funds the issuer's page blocks automated reads, so the figure has to be copied by hand.
+- **Reports are far apart.** For half of the 24 SOL treasury companies, the newest purchase or sale on Coingecko's record is 350 days old or more. Until the next report, that record is all the public has.
+- **The chain moves first.** A fund's SOL moves on Solana when it creates or redeems shares; the issuer publishes its holdings the next day.
+- **Checking takes paid tools.** The custody wallets come from attribution work sold by on-chain analytics platforms, and cost and valuation need market data from another source. So investors, analysts and journalists take the number on trust.
 
 Proof of Treasury does it in one place, free: **the reported figure** (Coingecko, issuer pages), **the coins at the holder's addresses today** (Solana and eight other chains), and **what it means at today's price** (Coingecko).
 
