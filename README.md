@@ -1,26 +1,60 @@
 # Proof of Treasury
 
-**SOL ETFs and treasury companies, checked on-chain.**
+**SOL ETFs and treasury companies: what they report, checked on Solana.**
 
-Funds, companies and governments say how much crypto they hold. Proof of Treasury checks it at their addresses on-chain, ETFs included, links every figure to its source, and lets your own browser re-read the chain.
+ETFs and public companies hold billions in SOL, BTC and ETH, and investors take their word for it. Proof of Treasury puts what each holder reports next to what sits at its addresses on-chain right now, prices it with Coingecko data, and lets your own browser re-check the chain.
 
-**[Live site](https://proof-of-treasury.vercel.app)** · **Demo video (3 min):** to come · **[Verify feed (JSON)](https://proof-of-treasury.vercel.app/api/verify)** · Built from 1 Dec 2026 for the Coingecko Long Tail hackathon, Analytics track.
+**[Live site](https://proof-of-treasury.vercel.app)** · **Demo video (3 min):** to come · **[Verify feed (JSON)](https://proof-of-treasury.vercel.app/api/verify)** · Coingecko Long Tail hackathon, Analytics track · built from 3 Dec 2026
 
 ![The home page: the value proven on-chain counts up and re-prices at Coingecko prices, the proof map fills each holder up to the share of its disclosed holdings found at its addresses, then Replay plays the latest real transfers and flashes each holder on the map](docs/gifs/live-home.gif)
 
+## The problem
+
+ETFs and public companies now hold **6.73% of all circulating SOL**: 24 companies report 18.8M SOL (Coingecko) and 16 ETFs and ETPs report 21.2M SOL (issuer pages). The US spot SOL ETFs alone have taken in a net $1.49B since launch (SoSoValue). All figures as of 8 Dec 2026.
+
+Every one of those figures is a number on a page, and checking it is hard:
+
+- **Many cannot even be read automatically.** For 8 of the 16 SOL funds the issuer's page blocks automated reads, so the figure has to be copied by hand.
+- **Reports are far apart.** For half of the 24 SOL treasury companies, the newest purchase or sale on Coingecko's record is 350 days old or more. Until the next report, that record is all the public has.
+- **The chain moves first.** A fund's SOL moves on Solana when it creates or redeems shares; the issuer publishes its holdings the next day.
+- **Checking takes paid tools.** The custody wallets come from attribution work sold by on-chain analytics platforms, and cost and valuation need market data from another source. So investors, analysts and journalists take the number on trust.
+
+Proof of Treasury does it in one place, free: **the reported figure** (Coingecko, issuer pages), **the coins at the holder's addresses today** (Solana and eight other chains), and **what it means at today's price** (Coingecko).
+
+## Who it is for
+
+- **Investors and traders in SOL ETFs and treasury stocks** (BSOL, FSOL, GSOL; FWDI, DFDV, UPXI): check the coins behind a ticker before buying it, see a fund's flows on Solana the day before the issuer publishes, and see how far SOL can fall before a company is below its cost.
+- **Analysts**: the dated entry price of the ETFs' SOL, staking income per fund, validator concentration, and mNAV with a risk score for 219 treasury companies, with CSV and JSON exports.
+- **Journalists**: a proof page per holder to cite, with every source linked, a share image and a live re-check anyone can run.
+
 ## What the data says (8 Dec 2026)
 
-The site traces about **$5.9B in crypto held by 54 funds, companies and governments at 2,918 addresses** on Solana, Bitcoin, Ethereum, Hyperliquid and five more chains. Every address comes from our own on-chain research, with the evidence on its holder page; we took none from an explorer or a label provider.
+About **$5.9B in crypto held by 54 funds, companies and governments at 2,918 addresses** on Solana, Bitcoin, Ethereum, Hyperliquid and five more chains. Every address comes from our own on-chain research, with its evidence on the holder's page; none was taken from an explorer or a label provider.
 
-- 13 of 16 SOL ETFs and ETPs hold 98% or more of what they report at the addresses attributed to them. The other three are not fully attributed yet, which is not a finding about the funds.
-- The SOL the ETFs hold arrived at an average price of $118.96, against $59.80 for SOL at this snapshot: 17.44M SOL with an arrival date, each lot dated on-chain and priced at that day's Coingecko price.
-- Funds and companies stake 21.33M SOL with 29 validators. The top 3 hold 66.0% of that stake, and 44.3% sits with validators that publish no name. In epoch 1107 the SOL ETFs' stake earned 2,895 SOL.
-- 22 of the 74 treasury companies with an mNAV on Coingecko are valued below their crypto (mNAV under 1).
+- **13 of 16 SOL ETFs and ETPs hold 98% or more of what they report** at the addresses attributed to them. The other three are not fully attributed yet, which is not a finding about the funds.
+- **The ETFs bought their SOL at $118.96 on average, about twice its price of $59.80** at this snapshot: 17.44M SOL, each lot dated on-chain and priced at that day's Coingecko price.
+- **22 of the 74 treasury companies with an mNAV on Coingecko are valued below the crypto they hold** (mNAV under 1).
+- **Funds and companies stake 21.33M SOL with 29 validators; the top 3 hold 66.0%** of it, and 44.3% sits with validators that publish no name. In epoch 1107 the SOL ETFs' stake earned 2,895 SOL.
+- **US spot SOL ETFs** reported a net flow of -$12.2M on 8 Dec, on $836M of net assets, and traded within 0.25% of their NAV (SoSoValue).
 - Where a company's own release is newer than its Coingecko entry, the site compares with the release: H100 reports 3,506.4 BTC after an acquisition, and 91.6% of it sits at its addresses.
+
+## For judges
+
+| Criterion | Where to see it |
+| --- | --- |
+| **Usefulness** | The problem above. Every ETF row has a [VERIFY](https://proof-of-treasury.vercel.app/receipt/bitwise-bsol?verify=1) button that re-reads the fund's addresses from your browser. The [Cushion](https://proof-of-treasury.vercel.app/treasuries#cush) shows how far a coin can fall before a company is below cost. |
+| **Coingecko data at work** | 14 endpoints from five families drive the product: what holders report, every purchase with its filing, daily, hourly and live prices, mNAV, supply, and the first reading of every attributed wallet. The two headline insights, the ETFs' entry price and mNAV under 1, exist only with Coingecko data. [Details](#how-coingecko-api-is-used). |
+| **Solana integration** | Stake accounts found by withdraw authority, 1,729 ETF accounts re-read live from the visitor's browser, every stake account's history read to date each lot, staking income per epoch, and the funds' validators' blocks as they are made. [Details](#how-solana-is-used). |
+| **Execution** | Three commands and no keys run it from this repository ([Setup](#setup)). The live site refreshes itself twice a day, keeps the last good data when a source fails, and every pull request is checked on 136 pages at desktop and phone width. |
+| **Design and demo** | A keyboard-first terminal: F1 to F4, a command line with tickers and verbs, panel codes, X to label every figure with its source. [Design](#design-and-keys). |
+| **Original, accurate, shareable** | We have not found on-chain proof of SOL ETF holdings, or the dated cost of the funds' SOL, published anywhere else. Every figure links to its source and can be re-checked live. Every holder has a proof page with a share image, and the JSON verify feed uses Coingecko's own entity ids for companies. |
+| **Track idea 1: treasury company risk tracker** | Holdings, cost basis against market value, every purchase over time, a 0 to 100 risk score, how far the coin can fall before holdings drop below cost, and valuation against holdings (Coingecko's mNAV), for the 219 treasury companies Coingecko lists across 21 coins, plus on-chain proof for the SOL holders. |
+
+Submission items: live site and verify feed above; setup and `.env.example` in [Setup](#setup); [How Coingecko API is used](#how-coingecko-api-is-used); [How Solana is used](#how-solana-is-used); four GIFs on this page; [Built during the hackathon](#built-during-the-hackathon); Coingecko attribution next to every Coingecko figure on the site, in share images, CSV and JSON.
 
 ## See it move
 
-**VERIFY ETFS.** Type `verify etfs` in the command line. Your browser re-reads all 1,729 known accounts of the 16 SOL ETFs on Solana in a few seconds, lights one cell per account by its state (staked, activating, unstaking, in a stake account but not delegated, or wallet) and stamps each fund whose total still matches the daily read. The monitor re-reads every 5 minutes while the page is open.
+**VERIFY ETFS.** Type `verify etfs` in the command line. Your browser re-reads all 1,729 known accounts of the 16 SOL ETFs on Solana in a few seconds, lights one cell per account by its state (staked, activating, unstaking, in a stake account but not delegated, or wallet) and stamps each fund whose total still matches the daily read.
 
 ![Typing verify etfs: the ETF page opens and the browser re-reads 1,729 accounts on Solana, one cell per account lights up by its stake state, and each fund is stamped re-read when its total matches the daily read](docs/gifs/etf-monitor.gif)
 
@@ -28,26 +62,99 @@ The site traces about **$5.9B in crypto held by 54 funds, companies and governme
 | --- | --- |
 | ![Pressing X on the Forward Industries page labels every figure with the Coingecko endpoint or Solana RPC method behind it, and a legend counts the endpoints and methods on the page](docs/gifs/sources-mode.gif) | ![Typing why msol: the fund page opens at its case, where the first deposit is the seed in the prospectus and every later deposit a whole creation basket, each with its transaction and filing](docs/gifs/why-these-addresses.gif) |
 
-**WHY.** Type `why msol`. The fund page opens at the case behind its addresses: the first deposit, 13,537.5 SOL, is the $1M seed in the prospectus, and every later deposit is a whole creation basket, each with the transaction and the filing. Every holder with attributed addresses has a case like this, re-tested against each new disclosed figure.
+**WHY.** Type `why msol`. The fund page opens at the case behind its addresses: the first deposit, 13,537.5 SOL, is the $1M seed in the prospectus, and every later deposit is a whole creation basket, each with its transaction and filing. Every holder with attributed addresses has a case, re-tested against each new disclosed figure.
 
-**VERIFY LIVE.** Type `verify bsol`. Your browser re-reads every stake account of the Bitwise Solana Staking ETF on Solana, adds them up and prints a slip, stamped when the total still matches the proof. [Watch it](docs/gifs/verify-live.gif).
+**VERIFY LIVE.** Type `verify bsol`, or press VERIFY on a fund's row. Your browser re-reads every stake account of the Bitwise Solana Staking ETF, adds them up and prints a slip, stamped when the total still matches the proof. [Watch it](docs/gifs/verify-live.gif).
 
-**CUSHION.** Type `cush`. For any treasury company, how far its coin can fall before the company is below cost, or valued under its crypto. Where its addresses are attributed, the share of the coin it reports that sits there is shown next to it. [Watch it](docs/gifs/cushion.gif).
+**CUSHION.** Type `cush`. For any treasury company, how far its coin can fall before the company is below cost, or valued under its crypto, next to the share of its coins seen at its addresses. [Watch it](docs/gifs/cushion.gif).
 
 ## What it shows
 
-For investors, analysts and journalists who hold or cover these ETFs and treasury stocks, and today take a press release on trust. The [methodology page](https://proof-of-treasury.vercel.app/methodology) has the statuses, thresholds and sources.
-
 | Section | What you get |
 | --- | --- |
-| Live (F1) | The value proven on-chain at live prices, the proof map, and transfers on every chain as they land |
-| ETFs (F2) | The SOL ETF monitor, re-read live from your browser: every SOL ETF and ETP reported, found and staked, what the funds paid for their SOL, who holds the keys, and the US funds on the market: closing share price, premium to NAV and the day's flow (prices by Alpha Vantage, flows by SoSoValue) |
-| Treasuries (F3) | SOL companies checked at their addresses first, then the Cushion: how far each coin can fall before a company is below cost or valued under its crypto, in the mNAV Lab for every treasury company Coingecko lists |
-| Staking (F4) | How concentrated the funds' stake is, what it earned in the last epoch, their validators' blocks, and a replay of the SOL moving into and out of the funds' wallets |
-| Holder pages | Why these addresses, reported against found over time, every address with its evidence, recent transfers |
-| Proofs | VERIFY LIVE on Solana, Bitcoin, six EVM chains and Hyperliquid, a slip, and a JSON feed |
+| Live (F1) | The value proven on-chain at live prices, the proof map, transfers on every chain as they land, what the ETFs paid for their SOL, and the funds' validators' blocks |
+| ETFs (F2) | The SOL ETF monitor re-read from your browser, what the funds paid for their SOL, every SOL ETF and ETP reported against found, the US funds' closing prices, premium to NAV and daily flows, custody keys and validators |
+| Treasuries (F3) | The mNAV Lab for every treasury company Coingecko lists (move BTC, ETH, SOL and other coin prices and watch mNAV, profit or loss and risk), the Cushion, and the SOL companies checked at their addresses |
+| Staking (F4) | How concentrated the funds' stake is, their validators' blocks live, a replay of real fund transactions, and staking income, control and net flows per fund |
+| Holder pages | Why these addresses, reported against found over time, every address with its evidence, transfers and news |
+| Proof pages | VERIFY LIVE on Solana, Bitcoin, six EVM chains and Hyperliquid, a slip, a share image and a JSON feed |
 
-Type a ticker, `verify <ticker>`, `verify etfs` or `why <ticker>` in the command line, press X on any page for the source of every figure, and press ? for every key and command. The site runs from the keyboard, works on phones and follows your reduced-motion setting.
+The [methodology page](https://proof-of-treasury.vercel.app/methodology) gives the statuses, thresholds and sources.
+
+## How Coingecko API is used
+
+Coingecko is the data backbone: every figure the Coingecko API can give comes from it. It supplies what each holder reports, every price the site uses, and the first on-chain reading of every attributed wallet on Solana and EVM chains, which RPC nodes then check. The site uses 14 endpoints from five families (Public Treasury, market data, real-world assets, news and on-chain). It prices every SOL lot an ETF received on the day it arrived, sets the on-chain price of tokenized treasury stocks beside Coingecko's mNAV, and gives back a verify feed under Coingecko's own entity ids. The detail is in [docs/coingecko.md](docs/coingecko.md).
+
+| Endpoint | What it gives | Where it shows |
+|---|---|---|
+| `/companies/public_treasury/{coin}`, `/public_treasury/{entity_id}` | holdings, cost basis, mNAV, share count and website for 219 companies holding 21 coins, and each government's figure | mNAV Lab, Cushion, SOL companies, governments |
+| `/entities/list` | entity ids for companies and governments | links, verify feed |
+| `/public_treasury/{entity_id}/transaction_history` | 1,991 purchases and sales, each with its filing | purchase charts, average cost, latest filings |
+| `/public_treasury/{entity_id}/solana/holding_chart` | reported holdings over time | company pages, under the on-chain line |
+| `/coins/{coin}/market_chart`, daily | the price on any day | ETF entry prices, trades listed without USD |
+| `/coins/{coin}/market_chart`, hourly | the price of each hour, last 30 days | each transfer at its own hour, a US ETF's daily flow in SOL |
+| `/simple/price` | live prices through `/api/prices` and `/api/live`, cached 60 s, key kept on the server | headline total, ticker, live transfers, mNAV |
+| `/coins/markets` | circulating supply, 24h and 7d change, 7-day line | share of all SOL held, the mNAV Lab's coin header |
+| `/rwas/{id}` | logos of 10 treasury stocks and the price of their tokenized shares | logos, holder pages |
+| `/news` | headlines that name a holder | holder pages, ETF page |
+| `/onchain/networks/solana/tokens/multi` | LST prices and logos | LSTs converted to SOL |
+| `/onchain/wallets/{address}/balances` | native coins, LSTs and tokens of every attributed wallet on Solana and EVM chains | wallet holdings on every holder page, checked by RPC |
+| `/onchain/networks/{network}/wallets/{address}/transfers` | each token transfer of an attributed wallet on Solana and Arbitrum, with its transaction hash | transfer lists on holder pages |
+| `/onchain/networks/solana/tokens/{address}/top_holders` | the top holders of a company's LST | company pages |
+
+Every data set from these endpoints carries a credit as Coingecko's attribution guide asks, on the page, in share images, CSV exports and JSON feeds. The client switches between a Pro and a free Demo key (`COINGECKO_API_PLAN`).
+
+Other sources, each credited where it shows: issuer pages for the funds' reported holdings, SoSoValue for the US SOL ETFs' daily flows and premium to NAV, Alpha Vantage for their closing share prices, DB-IP for validator countries.
+
+Powered by [Coingecko API](https://www.coingecko.com/en/api?utm_source=proof-of-treasury&utm_medium=referral)
+
+## How Solana is used
+
+The proof is read on Solana. A fund's SOL sits in stake accounts, not in a wallet balance, so the site finds every stake account its keys control, reads its state, and re-reads it from your browser on demand. Any Solana mainnet RPC works. The detail is in [docs/solana.md](docs/solana.md).
+
+| Method | What it gives | Where it shows |
+|---|---|---|
+| `getProgramAccounts` (Stake program) | the stake accounts each attributed key controls, by withdraw authority, with validator and state | holder pages, ETFs, staking |
+| `getMultipleAccounts` | the type and balance of every attributed address | holder pages, the check of Coingecko's readings, the ETF monitor's live read |
+| `getTokenAccountsByOwner` | liquid staking token balances, valued from the stake pool when the market is thin | holder pages |
+| `getSignaturesForAddress`, `getTransaction` | each fund's flows, netted across its own accounts | live transfers, fund flows, holder pages |
+| `getTransactionsForAddress` | the whole history of every ETF stake account, to date each SOL lot | ETF entry prices |
+| `getInflationReward` | staking income per stake account, epoch by epoch | staking, ticker |
+| `getVoteAccounts`, `getClusterNodes` | validator names, stake, commission and country | staking |
+| `getLeaderSchedule`, `getBlockProduction`, `getBlocks` | the funds' validators' leader slots, produced or skipped | block tape |
+| `slotSubscribe` (WebSocket), `getSlot` | the live slot | header, block tape |
+
+VERIFY LIVE and the ETF monitor make these reads from your browser through `/api/rpc`, a proxy that allows only read methods. Bitcoin and EVM holders get the same check through public Esplora, RPC nodes and the Hyperliquid API.
+
+## Design and keys
+
+- **Keyboard first.** F1 to F4 (or 1 to 4) open the four sections. `/` or Ctrl+K opens the command line: a ticker opens its page, `verify <ticker>` its live proof, `why <ticker>` its case. A panel's code, such as `cost`, `val` or `mkt`, opens that panel and its tab. `?` lists every key.
+- **Sources mode.** Press X on any page: every figure is labeled with the Coingecko endpoint or Solana RPC method behind it.
+- **Motion only for real events**: a new transfer, a new block, a price tick, a re-read. The site follows the reduced-motion setting.
+- **Readable everywhere.** Text is 12 px or larger, statuses, gains and losses never rely on color alone (each has a word or a sign), and the layout works on phones. Every pull request is checked on 136 pages at 1440 and 390 px, with Lighthouse on six pages (performance 90+, accessibility 95+).
+
+## Setup
+
+Node 22.18 or later (`node -v`). No keys are needed: the repository holds a snapshot of the data.
+
+```
+git clone https://github.com/friendlyfiree/proof-of-treasury.git
+cd proof-of-treasury
+npm ci
+npm run build
+npm start
+```
+
+Then open http://localhost:3000. On a laptop the install takes about a minute and the build about two (279 pages). A line under the header gives the date of the snapshot, prices stay at that snapshot, and VERIFY LIVE re-reads the addresses from public Solana, Bitcoin and EVM endpoints in your browser. If port 3000 is taken, run `npm start -- -p 3001`.
+
+To fetch fresh data, copy `.env.example` to `.env` (Windows: `copy .env.example .env`), fill in the keys, then run the pipeline:
+
+```
+cp .env.example .env
+npm run refresh
+```
+
+`.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY`, `SOLANA_RPC_URL` (any Solana mainnet RPC; empty uses the public endpoint, which is slower), an optional `SOLANA_RPC_BACKUP_URL`, and the optional `SOSOVALUE_API_KEY` and `ALPHAVANTAGE_API_KEY` (free key) for the US ETF flows and closing prices; without them the committed figures stay, with their dates. `npm run typecheck` checks the pipeline and the site, and `npm run check:site` checks every page after a build (needs Chrome).
 
 ## How it works
 
@@ -69,76 +176,16 @@ flowchart LR
 
 A GitHub Action runs `npm run refresh` twice a day, at 05:17 and 17:17 UTC, then builds the site from the new data and deploys it to Vercel. Each step keeps its last good data when it fails, and `/status.json` records every step's result. A second Action checks the live site every 2 hours and starts a refresh when a scheduled one was missed.
 
-## How Coingecko API is used
+## Built during the hackathon
 
-Coingecko first: every figure the Coingecko API can give comes from it. It supplies what each holder reports, the prices, and the first on-chain reading of every attributed wallet on Solana and EVM chains; RPC nodes check those readings. The site uses 14 endpoints from five families (Public Treasury, market data, real-world assets, news and on-chain). It prices every SOL lot an ETF received on the day it arrived, sets the on-chain price of tokenized treasury stocks beside Coingecko's mNAV, and gives back a verify feed under Coingecko's own entity ids. The detail is in [docs/coingecko.md](docs/coingecko.md).
-
-| Endpoint | What it gives | Where it shows |
-|---|---|---|
-| `/companies/public_treasury/{coin}`, `/public_treasury/{entity_id}` | holdings, cost basis, mNAV, share count and website for 219 companies holding 21 coins, and each government's figure | mNAV Lab, SOL companies table, governments |
-| `/entities/list` | entity ids for companies and governments | links, verify feed |
-| `/public_treasury/{entity_id}/transaction_history` | 1,991 purchases and sales, each with its filing | purchase charts, estimated average cost, latest filings |
-| `/public_treasury/{entity_id}/solana/holding_chart` | reported holdings over time | company pages, under the on-chain line |
-| `/coins/{coin}/market_chart`, daily | the price on any day | trades listed without USD, ETF entry prices |
-| `/coins/{coin}/market_chart`, hourly | the price of each hour, last 30 days | each transfer at its own hour, a US ETF's daily flow in SOL at the 4 pm New York close |
-| `/simple/price` | live prices through `/api/prices` and `/api/live`, cached 60 s, key kept on the server | headline total, ticker, live transfers, mNAV |
-| `/coins/markets` | circulating supply, 24h and 7d change, 7-day line | share of all SOL held, the mNAV Lab's coin header |
-| `/rwas/{id}` | logos of 10 treasury stocks and the price of their tokenized shares | logos, holder pages |
-| `/news` | headlines that name a holder | holder pages, ETF page |
-| `/onchain/networks/solana/tokens/multi` | LST prices and logos | LSTs converted to SOL |
-| `/onchain/wallets/{address}/balances` | native coins, LSTs and tokens of every attributed wallet on Solana and EVM chains | wallet holdings on every holder page, checked by RPC |
-| `/onchain/networks/{network}/wallets/{address}/transfers` | each token transfer of an attributed wallet on Solana and Arbitrum, with its transaction hash | transfer lists on holder pages |
-| `/onchain/networks/solana/tokens/{address}/top_holders` | the top holders of a company's LST | company pages |
-
-Every data set from these endpoints carries a credit as Coingecko's attribution guide asks, on the page, in share images, CSV exports and JSON feeds. The client switches between a Pro and a free Demo key (`COINGECKO_API_PLAN`).
-
-Powered by [Coingecko API](https://www.coingecko.com/en/api?utm_source=proof-of-treasury&utm_medium=referral)
-
-## How Solana is used
-
-Solana RPC reads what Coingecko does not cover and checks every wallet balance Coingecko reports. Any Solana mainnet RPC works. The detail is in [docs/solana.md](docs/solana.md).
-
-| Method | What it gives | Where it shows |
-|---|---|---|
-| `getMultipleAccounts` | the type and balance of every attributed address | holder pages, the check of Coingecko's readings, the ETF monitor's live read |
-| `getProgramAccounts` (Stake program) | the stake accounts each wallet controls, by withdraw authority, with validator and state | holder pages, ETFs, staking |
-| `getTokenAccountsByOwner` | liquid staking token balances, valued from the stake pool when the market is thin | holder pages |
-| `getSignaturesForAddress`, `getTransaction` | each fund's flows, netted across its own accounts | transfers, holder pages |
-| `getTransactionsForAddress` | the whole history of every ETF stake account, to date each SOL lot | ETF entry prices |
-| `getVoteAccounts`, `getClusterNodes` | validator names, stake, commission and country | staking |
-| `getLeaderSchedule`, `getBlockProduction`, `getBlocks` | the funds' validators' leader slots, produced or skipped | block tape on the staking page |
-| `getInflationReward` | staking income per stake account, epoch by epoch | staking, ticker |
-| `slotSubscribe` (WebSocket), `getSlot` | the live slot | header |
-
-VERIFY LIVE and the ETF monitor make these reads from your browser through `/api/rpc`, a proxy that allows only read methods. Bitcoin and EVM holders get the same check through public Esplora, RPC nodes and the Hyperliquid API.
-
-## Setup
-
-Node 22.18 or later. No keys are needed: the repository holds a snapshot of the data.
-
-```
-npm ci
-npm run build
-npm start
-```
-
-Then open http://localhost:3000. On a laptop the install takes about a minute and the build about two (279 pages). A line under the header gives the date of the snapshot, prices stay at that snapshot, and VERIFY LIVE re-reads the addresses from public Solana, Bitcoin and EVM endpoints in your browser.
-
-To fetch fresh data, copy `.env.example` to `.env` (Windows: `copy`), fill in the keys, then run the pipeline:
-
-```
-cp .env.example .env
-npm run refresh
-```
-
-`.env.example` lists the variables: `COINGECKO_API_PLAN` (`pro` or `demo`), `COINGECKO_API_KEY`, `SOLANA_RPC_URL` (any Solana mainnet RPC; empty uses the public endpoint, which is slower) an optional `SOLANA_RPC_BACKUP_URL`, and the optional `SOSOVALUE_API_KEY` and `ALPHAVANTAGE_API_KEY` (free key) for the US ETF flows and closing prices; without them the committed figures stay, with their dates. `npm run typecheck` checks the pipeline and the site. The GIFs are recorded with `node scripts/record-gifs.mjs` (needs Chrome or Edge).
+The whole project was built during the hackathon: the first commit is from 3 Dec 2026, and the repository has more than 500 commits in more than 110 pull requests since. Its main parts: the Coingecko client and treasury data, the wallet registry, on-chain verification on Solana, the site and its twice-daily refresh, the mNAV Lab and risk score, Bitcoin and EVM holders, proof pages with VERIFY LIVE, live transfers, the ETF entry prices, staking income, live blocks, the keyboard, sources mode, the ETF monitor, and the US ETF prices and flows.
 
 ## Layout
 
 - `pipeline/`: scripts that fetch data and write JSON to `data/`.
 - `data/registry/`: attributed wallets with evidence and confidence (`npm run check:registry` validates them).
 - `src/`: the Next.js site, generated at build time from `data/`.
-- `scripts/`: site checks and the GIF recorder.
+- `scripts/`: site checks and the GIF recorder (`node scripts/record-gifs.mjs`, needs Chrome or Edge).
 - `docs/`: the Coingecko and Solana detail, and the GIFs.
 
 ## License
