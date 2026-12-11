@@ -1,6 +1,6 @@
 {
   "note": "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM (with kHYPE counted one for one), RAIN on Arbitrum, USDT and USDC on Ethereum. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
-  "fetched_at": "2026-12-08T05:56:27.419Z",
+  "fetched_at": "2026-12-11T08:51:27.114Z",
   "entities": [
     {
       "id": "3iq-ethq",
@@ -10,21 +10,21 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": {
-        "amount": 13166.49980754,
+        "amount": 14039.87174964,
         "as_of": "2026-11-30",
         "source": "issuer",
         "source_url": "https://www.3iq.io/our-funds/ether-staking-etf"
       },
-      "onchain": 7589.752702351413,
-      "coverage": 0.5764442192909177,
+      "onchain": 7102.615360020917,
+      "coverage": 0.50588890601533,
       "addresses": [
         {
           "address": "0xa9fb11b6030eb7ce6d10cFe911A996b92F1f5252",
-          "amount": 7584.849454003743,
+          "amount": 7096.96129433254,
           "source": "coingecko",
           "reason": null,
-          "rpc": 7584.849454003742,
-          "coingecko": 7584.849454003743
+          "rpc": 7096.96129433254,
+          "coingecko": 7096.96129433254
         },
         {
           "address": "0x044DEBB5dDBcDd0aefF89a86a5CA1C82F1E33Bb1",
@@ -36,43 +36,43 @@
         },
         {
           "address": "0xa24e91aB76Eb40991006415FB6de816a81de8575",
-          "amount": 0.233218913000001,
+          "amount": 0.406468893000001,
           "source": "coingecko",
           "reason": null,
-          "rpc": 0.233218913000001,
-          "coingecko": 0.233218913000001
+          "rpc": 0.40646889300000105,
+          "coingecko": 0.406468893000001
         },
         {
           "address": "0x562FceE4A5Ec5e7E440d08E743acaa414f140401",
-          "amount": 0.232017225295499,
+          "amount": 0.405706079295499,
           "source": "coingecko",
           "reason": null,
-          "rpc": 0.232017225295499,
-          "coingecko": 0.232017225295499
-        },
-        {
-          "address": "0x1160ee9D0CBc19DD3EfEC42A83a4945e44110B27",
-          "amount": 0.178310586000001,
-          "source": "coingecko",
-          "reason": null,
-          "rpc": 0.178310586000001,
-          "coingecko": 0.178310586000001
+          "rpc": 0.405706079295499,
+          "coingecko": 0.405706079295499
         },
         {
           "address": "0x7Ca48447B7B1561d21741a3619bE8926971761c1",
-          "amount": 0.178192398839921,
+          "amount": 0.403600620839921,
           "source": "coingecko",
           "reason": null,
-          "rpc": 0.178192398839921,
-          "coingecko": 0.178192398839921
+          "rpc": 0.40360062083992104,
+          "coingecko": 0.403600620839921
+        },
+        {
+          "address": "0x1160ee9D0CBc19DD3EfEC42A83a4945e44110B27",
+          "amount": 0.351705702000001,
+          "source": "coingecko",
+          "reason": null,
+          "rpc": 0.351705702000001,
+          "coingecko": 0.351705702000001
         },
         {
           "address": "0x62a5fB989C40f2426019E73cB154d0E280dE37Ab",
-          "amount": 0.09689943773058884,
+          "amount": 0.10197460643720982,
           "source": "coingecko",
           "reason": null,
-          "rpc": 0.09689943773058883,
-          "coingecko": 0.09689943773058884
+          "rpc": 0.10197460643720983,
+          "coingecko": 0.10197460643720982
         },
         {
           "address": "0x0C329C0566476e4c3dc7692842EEeFB580e6d368",
@@ -163,7 +163,7 @@
           "coingecko": 1.00001e-10
         }
       ],
-      "coingecko_wallets": 7589.752702351413,
+      "coingecko_wallets": 7102.615360020917,
       "reading": {
         "coingecko": 18,
         "rpc": 0
@@ -177,117 +177,117 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": {
-        "amount": 38095.496694,
+        "amount": 37998.6814818,
         "as_of": "2026-11-30",
         "source": "issuer",
         "source_url": "https://www.3iq.io/our-funds/the-ether-fund"
       },
-      "onchain": 239.13246218076335,
-      "coverage": 0.006277184521351219,
+      "onchain": 140.55972401557034,
+      "coverage": 0.003699068455385574,
       "addresses": [
         {
           "address": "0xEE34fcaA27E5F9b6AeC5cc193ada26FD0389587a",
-          "amount": 222.88619949382147,
+          "amount": 107.96921804262846,
           "source": "coingecko",
           "reason": null,
-          "rpc": 222.88619949382147,
-          "coingecko": 222.88619949382147
-        },
-        {
-          "address": "0x61E357744B26CCF94C97FEA1ae89BB260a72121C",
-          "amount": 1.5490016335355261,
-          "source": "coingecko",
-          "reason": null,
-          "rpc": 1.5490016335355261,
-          "coingecko": 1.5490016335355261
+          "rpc": 107.96921804262846,
+          "coingecko": 107.96921804262846
         },
         {
           "address": "0x77B5aAF23E46e0DafD041623133518da1195428d",
-          "amount": 1.450875704583855,
+          "amount": 2.9215727475838547,
           "source": "coingecko",
           "reason": null,
-          "rpc": 1.450875704583855,
-          "coingecko": 1.450875704583855
-        },
-        {
-          "address": "0xb8F514006b07226c70551acd33eF0C8c49f1aFb9",
-          "amount": 1.450276030262265,
-          "source": "coingecko",
-          "reason": null,
-          "rpc": 1.450276030262265,
-          "coingecko": 1.450276030262265
+          "rpc": 2.921572747583855,
+          "coingecko": 2.9215727475838547
         },
         {
           "address": "0xe405606F7b34b7d2C18EE58891F8A96fcBD02FC2",
-          "amount": 1.3998550687289528,
+          "amount": 2.9210805337289525,
           "source": "coingecko",
           "reason": null,
-          "rpc": 1.3998550687289528,
-          "coingecko": 1.3998550687289528
-        },
-        {
-          "address": "0x77dD200d68f5C1BcD4aC070454c1d8E1CB27E648",
-          "amount": 1.3984919660025843,
-          "source": "coingecko",
-          "reason": null,
-          "rpc": 1.398491966002584,
-          "coingecko": 1.3984919660025843
+          "rpc": 2.9210805337289525,
+          "coingecko": 2.9210805337289525
         },
         {
           "address": "0x1a3489fF8893a1EAc3Bb39B9cc39daCe629676a6",
-          "amount": 1.39785053686736,
+          "amount": 2.91768719486736,
           "source": "coingecko",
           "reason": null,
-          "rpc": 1.3978505368673602,
-          "coingecko": 1.39785053686736
+          "rpc": 2.9176871948673595,
+          "coingecko": 2.91768719486736
         },
         {
-          "address": "0x7FaA6bc18e0fB44Dad6ef4a7Ae1E82E981CF073A",
-          "amount": 1.391104552675493,
+          "address": "0xb8F514006b07226c70551acd33eF0C8c49f1aFb9",
+          "amount": 2.866252905262265,
           "source": "coingecko",
           "reason": null,
-          "rpc": 1.3911045526754928,
-          "coingecko": 1.391104552675493
+          "rpc": 2.8662529052622645,
+          "coingecko": 2.866252905262265
         },
         {
           "address": "0xA66dd9b78c0216c88afD7cd0804bC43A66b9d06D",
-          "amount": 1.2942614837682518,
+          "amount": 2.7652038577682516,
           "source": "coingecko",
           "reason": null,
-          "rpc": 1.2942614837682518,
-          "coingecko": 1.2942614837682518
+          "rpc": 2.7652038577682516,
+          "coingecko": 2.7652038577682516
         },
         {
           "address": "0x98DD835e0b0164CCEC4dF512F999AE6CCcC4d43C",
-          "amount": 1.2908499718146302,
+          "amount": 2.7129534778146303,
           "source": "coingecko",
           "reason": null,
-          "rpc": 1.2908499718146302,
-          "coingecko": 1.2908499718146302
+          "rpc": 2.7129534778146303,
+          "coingecko": 2.7129534778146303
+        },
+        {
+          "address": "0x61E357744B26CCF94C97FEA1ae89BB260a72121C",
+          "amount": 2.705871264535526,
+          "source": "coingecko",
+          "reason": null,
+          "rpc": 2.7058712645355256,
+          "coingecko": 2.705871264535526
+        },
+        {
+          "address": "0x7FaA6bc18e0fB44Dad6ef4a7Ae1E82E981CF073A",
+          "amount": 2.701071897675493,
+          "source": "coingecko",
+          "reason": null,
+          "rpc": 2.701071897675493,
+          "coingecko": 2.701071897675493
+        },
+        {
+          "address": "0x77dD200d68f5C1BcD4aC070454c1d8E1CB27E648",
+          "amount": 2.658425440002584,
+          "source": "coingecko",
+          "reason": null,
+          "rpc": 2.658425440002584,
+          "coingecko": 2.658425440002584
         },
         {
           "address": "0xE99D0c8A5a294bB8d9DE5e363088BDBD05E93410",
-          "amount": 1.239969061888085,
+          "amount": 2.6546142948880846,
           "source": "coingecko",
           "reason": null,
-          "rpc": 1.239969061888085,
-          "coingecko": 1.239969061888085
-        },
-        {
-          "address": "0xd2eb07b6c70b5802864A45a8DA6c977877dD2e3c",
-          "amount": 1.226355508492925,
-          "source": "coingecko",
-          "reason": null,
-          "rpc": 1.226355508492925,
-          "coingecko": 1.226355508492925
+          "rpc": 2.6546142948880846,
+          "coingecko": 2.6546142948880846
         },
         {
           "address": "0x3e51333158eD1768668aC5dC6AC75fE1E3074fa8",
-          "amount": 1.1573597528219484,
+          "amount": 2.4439336728219483,
           "source": "coingecko",
           "reason": null,
-          "rpc": 1.1573597528219481,
-          "coingecko": 1.1573597528219484
+          "rpc": 2.4439336728219483,
+          "coingecko": 2.4439336728219483
+        },
+        {
+          "address": "0xd2eb07b6c70b5802864A45a8DA6c977877dD2e3c",
+          "amount": 2.321827270492925,
+          "source": "coingecko",
+          "reason": null,
+          "rpc": 2.321827270492925,
+          "coingecko": 2.321827270492925
         },
         {
           "address": "0x66Aa8a0d8C13C2e016f073CBD1FfB7927C7701C4",
@@ -306,7 +306,7 @@
           "coingecko": 0
         }
       ],
-      "coingecko_wallets": 239.13246218076335,
+      "coingecko_wallets": 140.55972401557034,
       "reading": {
         "coingecko": 15,
         "rpc": 0
@@ -320,24 +320,24 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": null,
-      "onchain": 2444.1585223164466,
+      "onchain": 2432.7543645094734,
       "coverage": null,
       "addresses": [
         {
           "address": "0x61372d4521889752eFC8219b995B3f72cAC33112",
           "amount": 1178.7943142180422,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 1178.7943142180422,
-          "coingecko": 1e-7
+          "coingecko": 1178.7943142180422
         },
         {
           "address": "0x5498439Dc72758111E2A731c56F427554d5CE702",
           "amount": 274.033019493615,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 274.033019493615,
-          "coingecko": 1e-7
+          "coingecko": 274.033019493615
         },
         {
           "address": "0xCf5A425EB7dee87e23E2226Db85B8161dc88e575",
@@ -350,10 +350,10 @@
         {
           "address": "0x84a4E9647C48e93B1a6B9834456F7980a9B85bEB",
           "amount": 142.7683575746736,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 142.7683575746736,
-          "coingecko": 1e-7
+          "coingecko": 142.7683575746736
         },
         {
           "address": "0x11f813C91b62725563F85b945CA680701A68Bc4f",
@@ -366,42 +366,34 @@
         {
           "address": "0x8694Cf7CC049B044F4723942E8D2BE464109B3e0",
           "amount": 73.70638591397507,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 73.70638591397507,
-          "coingecko": 1e-7
+          "coingecko": 73.70638591397507
         },
         {
           "address": "0x8A0f94eDE50a12bB01c726fa6b688E3108B0Df0F",
           "amount": 63.99829482,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 63.99829482,
-          "coingecko": 1e-7
+          "coingecko": 63.99829482
         },
         {
           "address": "0x3E71f7efdE69A210641F697D31c5fdBaDCb45026",
           "amount": 46.56418174379118,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 46.56418174379118,
-          "coingecko": 1e-7
-        },
-        {
-          "address": "0x421e755F7314929a8e769f831Cb50f83E952999b",
-          "amount": 34.70285678874636,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
-          "rpc": 34.70285678874636,
-          "coingecko": 0
+          "coingecko": 46.56418174379118
         },
         {
           "address": "0x4951148966454b7b736021b2A1251396AcfCDa18",
           "amount": 31.915823,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 31.915823,
-          "coingecko": 0
+          "coingecko": 31.915823
         },
         {
           "address": "0x27cd741fD4ACd864E475a59C616D67736B227eb6",
@@ -414,10 +406,10 @@
         {
           "address": "0x4f0894033e21621EbB64d70E738558463622f105",
           "amount": 28.6526511,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 28.6526511,
-          "coingecko": 1e-7
+          "coingecko": 28.6526511
         },
         {
           "address": "0xD87Fb3f68F610c1f4de4dE77f351e3c9Ab7ec0C6",
@@ -430,10 +422,10 @@
         {
           "address": "0x7D7629c8a99a730883EF194394450588974a532e",
           "amount": 24.845796260195307,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 24.845796260195307,
-          "coingecko": 0
+          "coingecko": 24.845796260195307
         },
         {
           "address": "0x0e8D1579Bc56B9919e2AD6a062B82797150D35bf",
@@ -446,18 +438,26 @@
         {
           "address": "0x86c77e6F9A0803fA8D1175e0F629c64D4922CCC6",
           "amount": 23.02554657707887,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 23.02554657707887,
-          "coingecko": 0
+          "coingecko": 23.02554657707887
+        },
+        {
+          "address": "0x421e755F7314929a8e769f831Cb50f83E952999b",
+          "amount": 20,
+          "source": "coingecko",
+          "reason": null,
+          "rpc": 20,
+          "coingecko": 20
         },
         {
           "address": "0x30172FDD3dBfafFf1F3F9545A0333294E216028f",
           "amount": 19.613865786720474,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 19.613865786720474,
-          "coingecko": 0
+          "coingecko": 19.613865786720474
         },
         {
           "address": "0xEd396528E548390b6A45AFA43F5f5C1DC61000C5",
@@ -486,10 +486,10 @@
         {
           "address": "0x96d8C6Ffe159f84B9b6Bc038dc88a8fb024f18fb",
           "amount": 13.00022550567734,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 13.00022550567734,
-          "coingecko": 1e-7
+          "coingecko": 13.00022550567734
         },
         {
           "address": "0xb71125df00a98A671f82c7b2e70E646eA2Fa5894",
@@ -502,10 +502,10 @@
         {
           "address": "0x5B245Ac4C53BE51E9a7E0c3b513E2EF4876912Ad",
           "amount": 11.206631177875675,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 11.206631177875675,
-          "coingecko": 0
+          "coingecko": 11.206631177875675
         },
         {
           "address": "0xd0B2edE0c3b9d7802D891A26F92269268b3A6976",
@@ -558,10 +558,10 @@
         {
           "address": "0x57284FE45f19C09dC8D262E52211109a5FB9dAE7",
           "amount": 4.058387204571616,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 4.058387204571616,
-          "coingecko": 0
+          "coingecko": 4.058387204571616
         },
         {
           "address": "0x080aCf6e1Cab9A0806395bBd8Eb48850f442EA09",
@@ -590,10 +590,10 @@
         {
           "address": "0x82f772e6c4b6C47FEb6dD7A58658745F11F6cCd1",
           "amount": 3.02415188,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 3.02415188,
-          "coingecko": 0
+          "coingecko": 3.02415188
         },
         {
           "address": "0xd029BB9641d215487d1E79176e219f007A9B3aEa",
@@ -638,10 +638,10 @@
         {
           "address": "0x93AC30c2DA157B882F43A585e3d00cb7B761992b",
           "amount": 2.146990498300945,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 2.146990498300945,
-          "coingecko": 1e-7
+          "coingecko": 2.146990498300945
         },
         {
           "address": "0xB023E95f42c3f9AE0c7DE18644a250069bfC532a",
@@ -658,6 +658,14 @@
           "reason": null,
           "rpc": 2.005219953459398,
           "coingecko": 2.005219953459398
+        },
+        {
+          "address": "0x99DcC8Ae004992BC39b8934FD8440D7335816f4a",
+          "amount": 1.9691035230188474,
+          "source": "coingecko",
+          "reason": null,
+          "rpc": 1.9691035230188474,
+          "coingecko": 1.9691035230188474
         },
         {
           "address": "0x2CB52D16De1462ba53D71D14eEb2B77Da54dEb09",
@@ -678,26 +686,34 @@
         {
           "address": "0x469eE3297B312CB9E00F93bdA82220F7fFc2aD6f",
           "amount": 1.6021845410671163,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 1.6021845410671163,
-          "coingecko": 0
+          "coingecko": 1.6021845410671163
         },
         {
           "address": "0x8b6bd0316ec39894ae40c836Db6C973C3420E79b",
           "amount": 1.4354928816285273,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 1.4354928816285273,
-          "coingecko": 0
+          "coingecko": 1.4354928816285273
         },
         {
           "address": "0x4E1DE9A5C25B03470f3aC58d46724522F163eec3",
           "amount": 1.38864251,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 1.38864251,
-          "coingecko": 0
+          "coingecko": 1.38864251
+        },
+        {
+          "address": "0xc7E915d8408FB5fcEECf403177A5296b48538826",
+          "amount": 1.354006758121334,
+          "source": "coingecko",
+          "reason": null,
+          "rpc": 1.354006758121334,
+          "coingecko": 1.354006758121334
         },
         {
           "address": "0xA7F0Dcaa0f35255226ae76b77C8E009cdb7C2499",
@@ -726,10 +742,10 @@
         {
           "address": "0x68Cef4901a41E5602983AC3010d2C2432ED27E74",
           "amount": 1.186988330921307,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 1.186988330921307,
-          "coingecko": 0
+          "coingecko": 1.186988330921307
         },
         {
           "address": "0x20092Fd7ee4e283772B2446c0d04C8918C40b334",
@@ -766,18 +782,18 @@
         {
           "address": "0x5E317976202efB54248884AafBB77616D0f80cf2",
           "amount": 0.9988301,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 0.9988301,
-          "coingecko": 0
+          "coingecko": 0.9988301
         },
         {
           "address": "0x16F9b4711425F9B285eFe1659ae7856DC017444f",
-          "amount": 0.960018788063299,
+          "amount": 0.9596456069830792,
           "source": "coingecko",
           "reason": null,
-          "rpc": 0.960018788063299,
-          "coingecko": 0.960018788063299
+          "rpc": 0.9596456069830792,
+          "coingecko": 0.9596456069830792
         },
         {
           "address": "0xeE68E4066055C815C09C3Ce48c2E1b512e2B329C",
@@ -790,18 +806,18 @@
         {
           "address": "0x6FA9b7079b14551dA86C46C656ccA60c1E0F9BF3",
           "amount": 0.92791228,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 0.92791228,
-          "coingecko": 0
+          "coingecko": 0.92791228
         },
         {
           "address": "0x5b80Df291e6E864F25b41632415923474C77C49c",
-          "amount": 0.8941364289655582,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
-          "rpc": 0.8941364289655582,
-          "coingecko": 1e-7
+          "amount": 0.8936064673758847,
+          "source": "coingecko",
+          "reason": null,
+          "rpc": 0.8936064673758848,
+          "coingecko": 0.8936064673758847
         },
         {
           "address": "0x20E52975C9f64F1c1136C64B770B1eC3C9F02F72",
@@ -870,18 +886,18 @@
         {
           "address": "0x7B9CBfEF0499f0C9a7Efd11899A0FB362B18E32D",
           "amount": 0.530432,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 0.530432,
-          "coingecko": 0
+          "coingecko": 0.530432
         },
         {
           "address": "0x68A45fa8a7Ce69cF27Ee7E614CA7081BCcEda08A",
           "amount": 0.4974363138098697,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 0.4974363138098697,
-          "coingecko": 0
+          "coingecko": 0.4974363138098697
         },
         {
           "address": "0x1e01E935b9e7217a72a1BC8c8C4267984b1072C8",
@@ -894,10 +910,10 @@
         {
           "address": "0x3b72D4Fcf14b44bDd06185f0Dc7877f5aad2B3fA",
           "amount": 0.453249879470907,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 0.453249879470907,
-          "coingecko": 0
+          "coingecko": 0.453249879470907
         },
         {
           "address": "0x32ee8A132774d4E9b3De1B23a3fd3B060944C1A0",
@@ -909,19 +925,19 @@
         },
         {
           "address": "0x6862C91c515314303537d29D5220b05E2b344e85",
-          "amount": 0.43436685741199543,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "amount": 0.4343668574119955,
+          "source": "coingecko",
+          "reason": null,
           "rpc": 0.43436685741199543,
-          "coingecko": 0
+          "coingecko": 0.4343668574119955
         },
         {
           "address": "0x53f220D829B8b10f916CDdB1Ce2f2480Fbe15601",
           "amount": 0.41788971,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 0.41788971,
-          "coingecko": 0
+          "coingecko": 0.41788971
         },
         {
           "address": "0xBCAb85901014798fFaC466F754157B55ef3bFf16",
@@ -942,10 +958,10 @@
         {
           "address": "0xA3BB4024416D1ef7e7D35eb904a4Ba4Ec4cbDcf3",
           "amount": 0.26415111,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 0.26415111,
-          "coingecko": 0
+          "coingecko": 0.26415111
         },
         {
           "address": "0xBe6501Ca7784D0686bC371a17bB1fa383F7209CD",
@@ -957,27 +973,27 @@
         },
         {
           "address": "0x8CF0B58d56Ef1C7985C954d7559114171da0be8D",
-          "amount": 0.22299101470143226,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "amount": 0.22299101470143223,
+          "source": "coingecko",
+          "reason": null,
           "rpc": 0.22299101470143226,
-          "coingecko": 0
+          "coingecko": 0.22299101470143223
         },
         {
           "address": "0x696bB9AeD49775a6AeabdC12Fceb0f22be061Fa3",
           "amount": 0.1933164341877808,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 0.1933164341877808,
-          "coingecko": 0
+          "coingecko": 0.1933164341877808
         },
         {
           "address": "0x6aF22856E34202B6657108AB8194275616d8bEaF",
           "amount": 0.18026546847814084,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 0.18026546847814084,
-          "coingecko": 0
+          "coingecko": 0.18026546847814084
         },
         {
           "address": "0xF56EB5350306233247aA7D477E1A1116dD2C29ca",
@@ -990,10 +1006,10 @@
         {
           "address": "0x9d2073DEa56C3395ef4E4adCFd45b7C3fdCe0618",
           "amount": 0.1265861346697802,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 0.1265861346697802,
-          "coingecko": 0
+          "coingecko": 0.1265861346697802
         },
         {
           "address": "0x026E3E35cf95c2E9bf8A89eEEB4516931377C0f1",
@@ -1044,20 +1060,12 @@
           "coingecko": 0.034347179630667475
         },
         {
-          "address": "0xc7E915d8408FB5fcEECf403177A5296b48538826",
-          "amount": 0.023569165508385285,
-          "source": "coingecko",
-          "reason": null,
-          "rpc": 0.023569165508385285,
-          "coingecko": 0.023569165508385285
-        },
-        {
           "address": "0x44019382d56d0145f8B593670e96bD3A3Ed12F31",
           "amount": 0.020626615443511635,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "source": "coingecko",
+          "reason": null,
           "rpc": 0.020626615443511635,
-          "coingecko": 1e-7
+          "coingecko": 0.020626615443511635
         },
         {
           "address": "0xb9Ab1257A1CD8Ec6305A6106A89571712312eE35",
@@ -1077,11 +1085,11 @@
         },
         {
           "address": "0x65E70f8281756473a6884569B28dadaa1Be3c265",
-          "amount": 0.01253111644119092,
-          "source": "rpc",
-          "reason": "differs from Coingecko",
+          "amount": 0.012531116441190919,
+          "source": "coingecko",
+          "reason": null,
           "rpc": 0.01253111644119092,
-          "coingecko": 0
+          "coingecko": 0.012531116441190919
         },
         {
           "address": "0xFd8DfffDCc97A42DD92d42F87B897e975A3b9aD0",
@@ -1164,6 +1172,14 @@
           "coingecko": 0.000136861354077
         },
         {
+          "address": "0x5a2297aB25A5d629382B1B3218a25b989c1A1707",
+          "amount": 0.000057108811052296,
+          "source": "coingecko",
+          "reason": null,
+          "rpc": 0.000057108811052296,
+          "coingecko": 0.000057108811052296
+        },
+        {
           "address": "0x25EEfe4Ef86988144ea95a7A5B433FCcC032759F",
           "amount": 0.000044174527090475,
           "source": "coingecko",
@@ -1237,6 +1253,22 @@
         },
         {
           "address": "0x23D7746eEFc96431768aed91d5a48cDFbcc4FBAA",
+          "amount": 0.000002,
+          "source": "coingecko",
+          "reason": null,
+          "rpc": 0.000002,
+          "coingecko": 0.000002
+        },
+        {
+          "address": "0x77bBf1FCfDbD0f98fF839f30B9078B8CFdF1E74D",
+          "amount": 0.000002,
+          "source": "coingecko",
+          "reason": null,
+          "rpc": 0.000002,
+          "coingecko": 0.000002
+        },
+        {
+          "address": "0x854f7cDE88796008f703407083c25a0a6A7589D7",
           "amount": 0.000002,
           "source": "coingecko",
           "reason": null,
@@ -1532,14 +1564,6 @@
           "coingecko": 1e-7
         },
         {
-          "address": "0x99DcC8Ae004992BC39b8934FD8440D7335816f4a",
-          "amount": 1e-7,
-          "source": "coingecko",
-          "reason": null,
-          "rpc": 1e-7,
-          "coingecko": 1e-7
-        },
-        {
           "address": "0xb5fB64004ADD01F615911B76A1d75D91728d581D",
           "amount": 1e-7,
           "source": "coingecko",
@@ -1772,14 +1796,6 @@
           "coingecko": 0
         },
         {
-          "address": "0x5a2297aB25A5d629382B1B3218a25b989c1A1707",
-          "amount": 0,
-          "source": "coingecko",
-          "reason": null,
-          "rpc": 0.000057108811052296,
-          "coingecko": 0
-        },
-        {
           "address": "0x5E77fb1B48747641323eB4B5624EEc5A329DFc9f",
           "amount": 0,
           "source": "coingecko",
@@ -1812,14 +1828,6 @@
           "coingecko": 0
         },
         {
-          "address": "0x77bBf1FCfDbD0f98fF839f30B9078B8CFdF1E74D",
-          "amount": 0,
-          "source": "coingecko",
-          "reason": null,
-          "rpc": 0.000002,
-          "coingecko": 0
-        },
-        {
           "address": "0x791AFAa0aa76291ee27fb56b0fe5Ec14668522f0",
           "amount": 0,
           "source": "coingecko",
@@ -1849,14 +1857,6 @@
           "source": "coingecko",
           "reason": null,
           "rpc": 0,
-          "coingecko": 0
-        },
-        {
-          "address": "0x854f7cDE88796008f703407083c25a0a6A7589D7",
-          "amount": 0,
-          "source": "coingecko",
-          "reason": null,
-          "rpc": 0.000002,
           "coingecko": 0
         },
         {
@@ -2156,10 +2156,10 @@
           "coingecko": 0
         }
       ],
-      "coingecko_wallets": 456.3130141459862,
+      "coingecko_wallets": 2432.7543645094734,
       "reading": {
-        "coingecko": 193,
-        "rpc": 36
+        "coingecko": 229,
+        "rpc": 0
       }
     },
     {
@@ -2170,7 +2170,7 @@
       "coingecko_entity_id": null,
       "coin": "tether",
       "disclosed": null,
-      "onchain": 36685757.22703799,
+      "onchain": 36701801.763914,
       "coverage": null,
       "addresses": [
         {
@@ -2380,6 +2380,14 @@
           "reason": null,
           "rpc": 24505.299081,
           "coingecko": 24505.299081
+        },
+        {
+          "address": "0xd006B322Cc0559377e38d817aBb8ac90b5401794",
+          "amount": 16044.536876,
+          "source": "coingecko",
+          "reason": null,
+          "rpc": 16044.536876,
+          "coingecko": 16044.536876
         },
         {
           "address": "0x696bB9AeD49775a6AeabdC12Fceb0f22be061Fa3",
@@ -3446,14 +3454,6 @@
           "coingecko": 0
         },
         {
-          "address": "0xd006B322Cc0559377e38d817aBb8ac90b5401794",
-          "amount": 0,
-          "source": "coingecko",
-          "reason": null,
-          "rpc": 0,
-          "coingecko": 0
-        },
-        {
           "address": "0xd021E503a2631ba028703c01E387d545b49946Dd",
           "amount": 0,
           "source": "coingecko",
@@ -4006,7 +4006,7 @@
           "coingecko": 0
         }
       ],
-      "coingecko_wallets": 36685757.22703799,
+      "coingecko_wallets": 36701801.763914,
       "reading": {
         "coingecko": 229,
         "rpc": 0
@@ -5875,24 +5875,16 @@
         "source": "issuer",
         "source_url": "https://www.sec.gov/Archives/edgar/data/2092446/000110465926126194/tmb-20260930x10q.htm"
       },
-      "onchain": 3274779.8167290306,
-      "coverage": 0.24598815667509746,
+      "onchain": 4374779.816439881,
+      "coverage": 0.32861568811681496,
       "addresses": [
         {
           "address": "0x88C358C345Dc7CA89dBB8301cdaEF674Cd6987C0",
-          "amount": 1397501.999861132,
+          "amount": 3497501.9998814384,
           "source": "coingecko",
           "reason": null,
-          "rpc": 1397501.999861132,
-          "coingecko": 1397501.999861132
-        },
-        {
-          "address": "0xEFe6e5574C0C8b4199264a42DeedE219A5d256c9",
-          "amount": 1206624.7721224772,
-          "source": "coingecko",
-          "reason": null,
-          "rpc": 1206624.7721224774,
-          "coingecko": 1206624.7721224772
+          "rpc": 3497501.999881438,
+          "coingecko": 3497501.9998814384
         },
         {
           "address": "0x720EfA4a6193f1D25234674F8B041009C2608f35",
@@ -5901,6 +5893,14 @@
           "reason": null,
           "rpc": 626822.6011120584,
           "coingecko": 626822.6011120585
+        },
+        {
+          "address": "0xEFe6e5574C0C8b4199264a42DeedE219A5d256c9",
+          "amount": 206624.7718130213,
+          "source": "coingecko",
+          "reason": null,
+          "rpc": 206624.7718130213,
+          "coingecko": 206624.7718130213
         },
         {
           "address": "0x97387b9b292Add0317c615d97F1f15dD408Ee2F9",
@@ -6087,7 +6087,7 @@
           "coingecko": 0
         }
       ],
-      "coingecko_wallets": 3274779.8167290306,
+      "coingecko_wallets": 4374779.816439881,
       "reading": {
         "coingecko": 26,
         "rpc": 0
@@ -6102,7 +6102,7 @@
       "coin": "avalanche-2",
       "disclosed": {
         "amount": 13800000,
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-11",
         "source": "coingecko",
         "source_url": null
       },
@@ -6676,13 +6676,13 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": {
-        "amount": 41469.84195852218,
-        "as_of": "2026-12-04",
+        "amount": 38520.336129479954,
+        "as_of": "2026-12-10",
         "source": "issuer",
         "source_url": "https://bitwiseinvestments.com/crypto-funds/bitw"
       },
-      "onchain": 5615.6014260904685,
-      "coverage": 0.1354141024146451,
+      "onchain": 4659.439189733768,
+      "coverage": 0.12096050185210762,
       "addresses": [
         {
           "address": "0x3876cdDB1575bF9D4071D921dF8f5437889FAE23",
@@ -6694,11 +6694,11 @@
         },
         {
           "address": "0x8cEB3A194731a9F9E592E093398Afc430E825F3A",
-          "amount": 1968.1917894268095,
+          "amount": 1012.0295530701094,
           "source": "coingecko",
           "reason": null,
-          "rpc": 1968.1917894268095,
-          "coingecko": 1968.1917894268095
+          "rpc": 1012.0295530701094,
+          "coingecko": 1012.0295530701094
         },
         {
           "address": "0x6195aa5017b72a9d5b03E602e377aeaC12a24Cbc",
@@ -6709,7 +6709,7 @@
           "coingecko": 686.0875719585749
         }
       ],
-      "coingecko_wallets": 5615.6014260904685,
+      "coingecko_wallets": 4659.439189733768,
       "reading": {
         "coingecko": 3,
         "rpc": 0
@@ -6724,7 +6724,7 @@
       "coin": "binancecoin",
       "disclosed": {
         "amount": 515054,
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-11",
         "source": "coingecko",
         "source_url": null
       },
@@ -6763,7 +6763,7 @@
       "coin": "worldcoin-wld",
       "disclosed": {
         "amount": 277222975,
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-11",
         "source": "coingecko",
         "source_url": null
       },
@@ -6866,20 +6866,20 @@
       "coin": "ethereum",
       "disclosed": {
         "amount": 11068,
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-11",
         "source": "coingecko",
         "source_url": null
       },
-      "onchain": 22.013794236173332,
-      "coverage": 0.0019889586407818333,
+      "onchain": 22.139184988326537,
+      "coverage": 0.002000287765479449,
       "addresses": [
         {
           "address": "0x2b0dF88d8636c690fe0Fc26321BFcCf0493C3358",
-          "amount": 22.010883889551824,
+          "amount": 22.13627464170503,
           "source": "coingecko",
           "reason": null,
-          "rpc": 22.010883889551828,
-          "coingecko": 22.010883889551824
+          "rpc": 22.13627464170503,
+          "coingecko": 22.13627464170503
         },
         {
           "address": "0x6B71F27B465e78923597b390967575e39166121e",
@@ -6954,7 +6954,7 @@
           "coingecko": 0
         }
       ],
-      "coingecko_wallets": 22.013794236173332,
+      "coingecko_wallets": 22.139184988326537,
       "reading": {
         "coingecko": 10,
         "rpc": 0
@@ -6969,12 +6969,12 @@
       "coin": "rain",
       "disclosed": {
         "amount": 78819756062,
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-11",
         "source": "coingecko",
         "source_url": null
       },
-      "onchain": 79546193021.66437,
-      "coverage": 1.009216432477829,
+      "onchain": 79550551629.1739,
+      "coverage": 1.0092717308919232,
       "addresses": [
         {
           "address": "0x569d407185d56B7cdC430d3F93e6DF9526cEEbC5",
@@ -7058,11 +7058,11 @@
         },
         {
           "address": "0x7B72bE69F99c0C9D9832Ed6c88e4397E44673Af8",
-          "amount": 3328930533.842854,
+          "amount": 3333289141.352394,
           "source": "coingecko",
           "reason": null,
-          "rpc": 3328930533.842854,
-          "coingecko": 3328930533.842854
+          "rpc": 3333289141.352394,
+          "coingecko": 3333289141.352394
         },
         {
           "address": "0xA49f84688F6b9600A9fCf0C8D3A6a1F1593E1AD3",
@@ -7073,7 +7073,7 @@
           "coingecko": 3030302407.1460934
         }
       ],
-      "coingecko_wallets": 79546193021.66437,
+      "coingecko_wallets": 79550551629.1739,
       "reading": {
         "coingecko": 12,
         "rpc": 0
@@ -7087,13 +7087,13 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": {
-        "amount": 12868.268786553726,
-        "as_of": "2026-12-07",
+        "amount": 12925.509389576586,
+        "as_of": "2026-12-10",
         "source": "issuer",
         "source_url": "https://www.globalxetfs.com.au/funds/eeth/"
       },
-      "onchain": 12818.88561215799,
-      "coverage": 0.9961624072969832,
+      "onchain": 12842.94790600579,
+      "coverage": 0.9936125160655273,
       "addresses": [
         {
           "address": "0x0963D95ae1360AcC5d74FaC983B53760a6B886B8",
@@ -7105,11 +7105,11 @@
         },
         {
           "address": "0xf7Eb579ece18Fce70150875AE3EA9439541E9268",
-          "amount": 3444.1512172956645,
+          "amount": 3468.2135111434645,
           "source": "coingecko",
           "reason": null,
-          "rpc": 3444.1512172956645,
-          "coingecko": 3444.1512172956645
+          "rpc": 3468.2135111434645,
+          "coingecko": 3468.2135111434645
         },
         {
           "address": "0x7Ace13989a8b0b1AD84e22D6fF480E2A43BDD16F",
@@ -7120,7 +7120,7 @@
           "coingecko": 1.00001e-10
         }
       ],
-      "coingecko_wallets": 12818.88561215799,
+      "coingecko_wallets": 12842.94790600579,
       "reading": {
         "coingecko": 3,
         "rpc": 0
@@ -7134,13 +7134,13 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": {
-        "amount": 21410.18,
-        "as_of": "2026-12-04",
+        "amount": 21414,
+        "as_of": "2026-12-09",
         "source": "issuer",
         "source_url": "https://www.hashdex-etfs.com/nciq"
       },
       "onchain": 3449.064642660219,
-      "coverage": 0.16109461212657805,
+      "coverage": 0.16106587478566448,
       "addresses": [
         {
           "address": "0xEda11f473Ed3a422EbdbE2093e1d775Ddc1551Fc",
@@ -7214,19 +7214,19 @@
       "coin": "hyperliquid",
       "disclosed": {
         "amount": 1930000,
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-11",
         "source": "coingecko",
         "source_url": null
       },
-      "onchain": 101529.34628524953,
-      "coverage": 0.052605878904274365,
+      "onchain": 101529.34627352694,
+      "coverage": 0.05260587889820049,
       "addresses": [
         {
           "address": "0x14a2cf7a40DA8dC1ef904615c0234e6ffcA880a1",
-          "amount": 101529.34628524953,
+          "amount": 101529.34627352694,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 101529.34628524953,
+          "rpc": 101529.34627352694,
           "coingecko": null
         }
       ],
@@ -7245,387 +7245,387 @@
       "coin": "hyperliquid",
       "disclosed": {
         "amount": 29275085,
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-11",
         "source": "coingecko",
         "source_url": null
       },
-      "onchain": 12785745.035520416,
-      "coverage": 0.43674493295306965,
+      "onchain": 12788057.6628086,
+      "coverage": 0.4368239293859813,
       "addresses": [
         {
           "address": "0x488d2a9b70cc18ef66057a48ab3d59da1c59fe08",
-          "amount": 3083725.3174621286,
+          "amount": 3084283.0876736986,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 3083725.3174621286,
+          "rpc": 3084283.0876736986,
           "coingecko": null
         },
         {
           "address": "0x7aa14144f5811aab1ba4a07f014a592f8c9d864c",
-          "amount": 1123560.7375661724,
+          "amount": 1123763.9621227623,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 1123560.7375661724,
+          "rpc": 1123763.9621227623,
           "coingecko": null
         },
         {
           "address": "0x4f8613500222a4b6e7f570c23ec59c7d936977f1",
-          "amount": 660799.5310603228,
+          "amount": 660919.0534743727,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 660799.5310603228,
+          "rpc": 660919.0534743727,
           "coingecko": null
         },
         {
           "address": "0x5c28f772c43b12d5e4bcddfca52d8ea663d46ca6",
-          "amount": 628843.1305230515,
+          "amount": 628956.8727998316,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 628843.1305230515,
+          "rpc": 628956.8727998316,
           "coingecko": null
         },
         {
           "address": "0x931dee7d984fdf3a6984937a153580a0bd5492c5",
-          "amount": 628843.0815883687,
+          "amount": 628956.8238651687,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 628843.0815883687,
+          "rpc": 628956.8238651687,
           "coingecko": null
         },
         {
           "address": "0xb6a498c99e2a9a3bfed7d5d7499329f79bb91d47",
-          "amount": 628843.0815531664,
+          "amount": 628956.8238299465,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 628843.0815531664,
+          "rpc": 628956.8238299465,
           "coingecko": null
         },
         {
           "address": "0xDC94648B243bA2B3E627d7984018B72D96Ffb55f",
-          "amount": 594603.1301530352,
+          "amount": 594710.6792593052,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 594603.1301530352,
+          "rpc": 594710.6792593052,
           "coingecko": null
         },
         {
           "address": "0x80d70dB097193AD5a60D434329e72251c19609b9",
-          "amount": 592422.3815959038,
+          "amount": 592529.5362621038,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 592422.3815959038,
+          "rpc": 592529.5362621038,
           "coingecko": null
         },
         {
           "address": "0x3E71175Af4D2a685411d4bB3c9550b525b2FB9eB",
-          "amount": 576541.3754435403,
+          "amount": 576645.6576255603,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 576541.3754435403,
+          "rpc": 576645.6576255603,
           "coingecko": null
         },
         {
           "address": "0x6788a77eAB0023851B1b7b4Ad6B1cc0a79aFBCF1",
-          "amount": 539651.7914197762,
+          "amount": 539749.4011816061,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 539651.7914197762,
+          "rpc": 539749.4011816061,
           "coingecko": null
         },
         {
           "address": "0x1DdF630620b6f46F608f4723b569C42225bD0977",
-          "amount": 416054.2729443841,
+          "amount": 416129.5269258141,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 416054.2729443841,
+          "rpc": 416129.5269258141,
           "coingecko": null
         },
         {
           "address": "0xaCF47525324D000A5A5C42C7622A0e1e26b3Cd50",
-          "amount": 330399.0560417738,
+          "amount": 330458.8171204338,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 330399.0560417738,
+          "rpc": 330458.8171204338,
           "coingecko": null
         },
         {
           "address": "0xeadC430e590E11b987A07e5E801B22dBb24e2525",
-          "amount": 220266.0649993287,
+          "amount": 220305.9057234387,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 220266.0649993287,
+          "rpc": 220305.9057234387,
           "coingecko": null
         },
         {
           "address": "0x7Fac3A828434D45efDA109FdB264D2cB188685C2",
-          "amount": 204283.56050508854,
+          "amount": 204320.51038644853,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 204283.56050508854,
+          "rpc": 204320.51038644853,
           "coingecko": null
         },
         {
           "address": "0x29764F15289E130Efdb57200a2bda61556d39CC0",
-          "amount": 204283.56041076378,
+          "amount": 204320.5102921138,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 204283.56041076378,
+          "rpc": 204320.5102921138,
           "coingecko": null
         },
         {
           "address": "0x058226e191faE1af7f4f400C996a60c13DBE7583",
-          "amount": 198239.11547633278,
+          "amount": 198274.97206597278,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 198239.11547633278,
+          "rpc": 198274.97206597278,
           "coingecko": null
         },
         {
           "address": "0x24B519d78eEa22312308F7369c102E32DF4D33E7",
-          "amount": 167118.37186137916,
+          "amount": 167148.59947061914,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 167118.37186137916,
+          "rpc": 167148.59947061914,
           "coingecko": null
         },
         {
           "address": "0x08d8983f65F2519B757160F42f6184BdF264A3A4",
-          "amount": 154187.1254034671,
+          "amount": 154215.0140695071,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 154187.1254034671,
+          "rpc": 154215.0140695071,
           "coingecko": null
         },
         {
           "address": "0x0d036f7A1b1e66f2e9F9A57c4b1005958C2168C2",
-          "amount": 154186.1039299487,
+          "amount": 154213.9924112187,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 154186.1039299487,
+          "rpc": 154213.9924112187,
           "coingecko": null
         },
         {
           "address": "0xf4311c704bcbf734fb86031dd44f3eea9cb28acd",
-          "amount": 139057.90394243962,
+          "amount": 139083.0561036896,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 139057.90394243962,
+          "rpc": 139083.0561036896,
           "coingecko": null
         },
         {
           "address": "0x1d6a840C77f81A6697B990C64fbcE8d05979e4Ef",
-          "amount": 137891.52652627946,
+          "amount": 137916.46769442945,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 137891.52652627946,
+          "rpc": 137916.46769442945,
           "coingecko": null
         },
         {
           "address": "0x98190b636490F01ceb19ec6280C17Ee6eeC459ea",
-          "amount": 127678.2712580322,
+          "amount": 127701.3651219922,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 127678.2712580322,
+          "rpc": 127701.3651219922,
           "coingecko": null
         },
         {
           "address": "0xa8B0C0E877D7d6f51E988Ff4A2c2Fc89506E1e8C",
-          "amount": 127678.26545550587,
+          "amount": 127701.35931945588,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 127678.26545550587,
+          "rpc": 127701.35931945588,
           "coingecko": null
         },
         {
           "address": "0xf94a788c2d8e711f3c990c82528ea8a9af10907b",
-          "amount": 116350.71034339705,
+          "amount": 116371.75533073704,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 116350.71034339705,
+          "rpc": 116371.75533073704,
           "coingecko": null
         },
         {
           "address": "0xa14d4cd5dd454a02d8c2fe2d76912c5493e79dc4",
-          "amount": 114310.93866400541,
+          "amount": 114331.61470671541,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 114310.93866400541,
+          "rpc": 114331.61470671541,
           "coingecko": null
         },
         {
           "address": "0x6ea367fc3d73ea72341bb0dd1222f5ba99f55eee",
-          "amount": 75076.97781037808,
+          "amount": 75090.55739267808,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 75076.97781037808,
+          "rpc": 75090.55739267808,
           "coingecko": null
         },
         {
           "address": "0xb962ab62df13e83ff21d96be2004fcaf1edcc7bf",
-          "amount": 74518.1397021987,
+          "amount": 74531.6182044087,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 74518.1397021987,
+          "rpc": 74531.6182044087,
           "coingecko": null
         },
         {
           "address": "0x299bbfb54b0550937568258887bc1cea2de14c4c",
-          "amount": 74517.5166476787,
+          "amount": 74530.9950371787,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 74517.5166476787,
+          "rpc": 74530.9950371787,
           "coingecko": null
         },
         {
           "address": "0xd769dae10e32d33fb99e7378d9bba944efe7577c",
-          "amount": 74215.18718687937,
+          "amount": 74228.61089240937,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 74215.18718687937,
+          "rpc": 74228.61089240937,
           "coingecko": null
         },
         {
           "address": "0x1043efcd9ab587605c6587deeb5d69fb39fe4cc6",
-          "amount": 66085.71160827218,
+          "amount": 66097.66489122219,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 66085.71160827218,
+          "rpc": 66097.66489122219,
           "coingecko": null
         },
         {
           "address": "0xf10a13e0baaf40f6ccb1195858320258404ccd5e",
-          "amount": 66085.7114563887,
+          "amount": 66097.6647393087,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 66085.7114563887,
+          "rpc": 66097.6647393087,
           "coingecko": null
         },
         {
           "address": "0xe8afe06775c266018804744ce71b20b024eee34b",
-          "amount": 66080.6043508487,
+          "amount": 66092.5567100287,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 66080.6043508487,
+          "rpc": 66092.5567100287,
           "coingecko": null
         },
         {
           "address": "0x20f7b4577c91ad228a7e80ef7e75d4f496a6b227",
-          "amount": 61285.0471416417,
+          "amount": 61296.1321022517,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 61285.0471416417,
+          "rpc": 61296.1321022517,
           "coingecko": null
         },
         {
           "address": "0xdcf2425fa1c0fab82e8137b1cf2e73f563bc87c1",
-          "amount": 55065.9873089287,
+          "amount": 55075.9473302387,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 55065.9873089287,
+          "rpc": 55075.9473302387,
           "coingecko": null
         },
         {
           "address": "0xb6df9aaa7e287e13acafd5e9c936dc16b72c0adb",
-          "amount": 51070.877912868695,
+          "amount": 51080.1153809887,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 51070.877912868695,
+          "rpc": 51080.1153809887,
           "coingecko": null
         },
         {
           "address": "0x0085578e35e1c403524196677e7e18d485c60058",
-          "amount": 45726.7782176387,
+          "amount": 45735.0490693087,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 45726.7782176387,
+          "rpc": 45735.0490693087,
           "coingecko": null
         },
         {
           "address": "0x403b2c6daacefedbf35a0988f4b7e40852c05b37",
-          "amount": 30837.5994982787,
+          "amount": 30843.1772630187,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 30837.5994982787,
+          "rpc": 30843.1772630187,
           "coingecko": null
         },
         {
           "address": "0xbf628799e503cf2d2e5806f1144f76fb36b6edad",
-          "amount": 29621.0908109487,
+          "amount": 29626.4485391187,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 29621.0908109487,
+          "rpc": 29626.4485391187,
           "coingecko": null
         },
         {
           "address": "0xcabf4d6b321a8c55594594c69053825f9f1afa4c",
-          "amount": 26251.4327806487,
+          "amount": 26256.1810203987,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 26251.4327806487,
+          "rpc": 26256.1810203987,
           "coingecko": null
         },
         {
           "address": "0x86820f1f280e1298c59da1fc048369ba6c9a1c8e",
-          "amount": 26049.19214670834,
+          "amount": 26053.90380610834,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 26049.19214670834,
+          "rpc": 26053.90380610834,
           "coingecko": null
         },
         {
           "address": "0xd6fb7786e7238252d3eacd4321771d13e854155e",
-          "amount": 22697.9198601287,
+          "amount": 22702.0253566387,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 22697.9198601287,
+          "rpc": 22702.0253566387,
           "coingecko": null
         },
         {
           "address": "0x7e0cc0b1f529f58bbee5701f7af7272c953582f3",
-          "amount": 22026.878105167507,
+          "amount": 22030.862226687506,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 22026.878105167507,
+          "rpc": 22030.862226687506,
           "coingecko": null
         },
         {
           "address": "0x03fe1a67d3cdf218b35a53cc849d2a95a1c3b87d",
-          "amount": 12768.2052995287,
+          "amount": 12770.5147544087,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 12768.2052995287,
+          "rpc": 12770.5147544087,
           "coingecko": null
         },
         {
           "address": "0x66970ee143664283becb9158c4439282cbebe45d",
-          "amount": 11013.67397513056,
+          "amount": 11015.666078360558,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 11013.67397513056,
+          "rpc": 11015.666078360558,
           "coingecko": null
         },
         {
           "address": "0xda7dc55bb4907aff1f4bfe502584b9e46160649c",
-          "amount": 11013.409060365488,
+          "amount": 11015.401115685489,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 11013.409060365488,
+          "rpc": 11015.401115685489,
           "coingecko": null
         },
         {
           "address": "0x78dd94b2d725e9a96673391d9e17b7010817ce6e",
-          "amount": 8810.721213627206,
+          "amount": 8812.314856757206,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 8810.721213627206,
+          "rpc": 8812.314856757206,
           "coingecko": null
         },
         {
           "address": "0x1ba80651f613aa05f91ff1f11f0ff7ef6addbaee",
-          "amount": 5107.9672985687,
+          "amount": 5108.891204448701,
           "source": "rpc",
           "reason": "not covered by Coingecko",
-          "rpc": 5107.9672985687,
+          "rpc": 5108.891204448701,
           "coingecko": null
         }
       ],
@@ -7643,32 +7643,32 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": {
-        "amount": 8580.523362580001,
-        "as_of": "2026-12-03",
+        "amount": 8578.87835882,
+        "as_of": "2026-12-10",
         "source": "issuer",
         "source_url": "https://nxtassets.com/asset/de000nxta026/"
       },
-      "onchain": 8676.466407898073,
-      "coverage": 1.0111814910657413,
+      "onchain": 8616.47278771936,
+      "coverage": 1.0043822079445512,
       "addresses": [
         {
           "address": "0xFB295c64D91F91596CaDDf0bBc58AeF36865038e",
-          "amount": 8588.702919870946,
+          "amount": 8581.224593290695,
           "source": "coingecko",
           "reason": null,
-          "rpc": 8588.702919870946,
-          "coingecko": 8588.702919870946
+          "rpc": 8581.224593290695,
+          "coingecko": 8581.224593290695
         },
         {
           "address": "0x2Ae4C9EB368389662b4B0Ce9b25bE9A38c00B50E",
-          "amount": 87.76348802712658,
+          "amount": 35.248194428664384,
           "source": "coingecko",
           "reason": null,
-          "rpc": 87.76348802712658,
-          "coingecko": 87.76348802712658
+          "rpc": 35.248194428664384,
+          "coingecko": 35.248194428664384
         }
       ],
-      "coingecko_wallets": 8676.466407898073,
+      "coingecko_wallets": 8616.47278771936,
       "reading": {
         "coingecko": 2,
         "rpc": 0
@@ -8288,16 +8288,16 @@
       "coingecko_entity_id": null,
       "coin": "ethereum",
       "disclosed": null,
-      "onchain": 6036.602432134915,
+      "onchain": 6180.607817970108,
       "coverage": null,
       "addresses": [
         {
           "address": "0x7415FddEe86FEC4a0afd80Ac8898768E9407759f",
-          "amount": 4163.294933550782,
+          "amount": 4310.131159859292,
           "source": "coingecko",
           "reason": null,
-          "rpc": 4163.294933550782,
-          "coingecko": 4163.294933550782
+          "rpc": 4310.131159859292,
+          "coingecko": 4310.131159859292
         },
         {
           "address": "0x03b08A39075f7e1c070355BcE55030ccE4e0f078",
@@ -8341,11 +8341,11 @@
         },
         {
           "address": "0x5D933fC4294e4252edec1Fe9387fCD93515D77FA",
-          "amount": 22.839762017698217,
+          "amount": 20.00754094156814,
           "source": "coingecko",
           "reason": null,
-          "rpc": 22.839762017698217,
-          "coingecko": 22.839762017698217
+          "rpc": 20.007540941568145,
+          "coingecko": 20.00754094156814
         },
         {
           "address": "0x08260c09bb05b5898b655874650474A980Fa489a",
@@ -8413,19 +8413,19 @@
         },
         {
           "address": "0x8Db75736fCB80b0A0EacD608ce94E57F80DDc6ad",
-          "amount": 0.009667523156455835,
+          "amount": 0.009622588327036583,
           "source": "coingecko",
           "reason": null,
-          "rpc": 0.009667523156455835,
-          "coingecko": 0.009667523156455835
+          "rpc": 0.009622588327036583,
+          "coingecko": 0.009622588327036583
         },
         {
           "address": "0x663247eAB36D1b35b81c80cEB6898C0e505f9e33",
-          "amount": 0.00931323655721205,
+          "amount": 0.009268301727792798,
           "source": "coingecko",
           "reason": null,
-          "rpc": 0.00931323655721205,
-          "coingecko": 0.00931323655721205
+          "rpc": 0.009268301727792798,
+          "coingecko": 0.009268301727792798
         },
         {
           "address": "0x6B3158333C20E7e3a56aFC3855F198e7482824D1",
@@ -8460,20 +8460,20 @@
           "coingecko": 0.004100579747416188
         },
         {
-          "address": "0x2dF90363642E4551DF6b80Fd2c4e5d0D658B1830",
-          "amount": 0.001584697646709478,
+          "address": "0x830cDc8263948e410e7DF2676B0e7B012BD6FF08",
+          "amount": 0.003008175984556097,
           "source": "coingecko",
           "reason": null,
-          "rpc": 0.001584697646709478,
-          "coingecko": 0.001584697646709478
+          "rpc": 0.003008175984556097,
+          "coingecko": 0.003008175984556097
         },
         {
-          "address": "0x830cDc8263948e410e7DF2676B0e7B012BD6FF08",
-          "amount": 0.001492779035766913,
+          "address": "0x2dF90363642E4551DF6b80Fd2c4e5d0D658B1830",
+          "amount": 0.001539773169148642,
           "source": "coingecko",
           "reason": null,
-          "rpc": 0.001492779035766913,
-          "coingecko": 0.001492779035766913
+          "rpc": 0.001539773169148642,
+          "coingecko": 0.001539773169148642
         },
         {
           "address": "0x0e43d3D4bFE82Cf706BAbb3fd5e077FE698Bdb0b",
@@ -8516,7 +8516,7 @@
           "coingecko": 0
         }
       ],
-      "coingecko_wallets": 6036.602432134915,
+      "coingecko_wallets": 6180.607817970108,
       "reading": {
         "coingecko": 28,
         "rpc": 0
@@ -8530,16 +8530,16 @@
       "coingecko_entity_id": null,
       "coin": "avalanche-2",
       "disclosed": null,
-      "onchain": 39224.83246522167,
+      "onchain": 39221.82495644067,
       "coverage": null,
       "addresses": [
         {
           "address": "0x5F8D794F35Bc86ccBBC15cfc7D36C953C8B3444E",
-          "amount": 39224.832439660066,
+          "amount": 39221.82493087907,
           "source": "coingecko",
           "reason": null,
-          "rpc": 39224.832439660066,
-          "coingecko": 39224.832439660066
+          "rpc": 39221.82493087907,
+          "coingecko": 39221.82493087907
         },
         {
           "address": "0x5fD5Df3e794f0140fE2930440c39098B158A000b",
@@ -8758,7 +8758,7 @@
           "coingecko": 0
         }
       ],
-      "coingecko_wallets": 39224.83246522167,
+      "coingecko_wallets": 39221.82495644067,
       "reading": {
         "coingecko": 28,
         "rpc": 0
@@ -8777,16 +8777,16 @@
         "source": "issuer",
         "source_url": "https://etf.deutsche-am.com/download/asset/019540e7-d49c-49dc-9472-3ad449895833"
       },
-      "onchain": 10719.904127381013,
-      "coverage": 1.1132782284117388,
+      "onchain": 10853.741862882012,
+      "coverage": 1.1271774793101323,
       "addresses": [
         {
           "address": "0x5cb64FFeCeD08FFFC7AB8e280d0Fc389d1fA156F",
-          "amount": 8240.753149412669,
+          "amount": 8374.590884913669,
           "source": "coingecko",
           "reason": null,
-          "rpc": 8240.753149412669,
-          "coingecko": 8240.753149412669
+          "rpc": 8374.590884913669,
+          "coingecko": 8374.590884913669
         },
         {
           "address": "0x7F1b1cB4c15d36B27F0a21079d4E577066BD7d69",
@@ -8805,7 +8805,7 @@
           "coingecko": 0.003300105400001
         }
       ],
-      "coingecko_wallets": 10719.904127381013,
+      "coingecko_wallets": 10853.741862882012,
       "reading": {
         "coingecko": 3,
         "rpc": 0
@@ -8820,7 +8820,7 @@
       "coin": "ethereum",
       "disclosed": {
         "amount": 19928.91,
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-11",
         "source": "coingecko",
         "source_url": null
       },
