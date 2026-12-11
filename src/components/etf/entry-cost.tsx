@@ -21,6 +21,8 @@ export type EntryCostProps = {
   companies: { id: string; name: string; sol: number; avg_cost: number; ticker?: string | null; href?: string | null; logo?: string | null }[];
   combined: { sol: number; avg_entry: number };
   price: number;
+  /** Coingecko's daily SOL price, one value a day from `from` */
+  path?: { from: string; usd: number[] } | null;
   /** the KPI row and the chart only, for the home page; the tables stay on the ETF page */
   compact?: boolean;
 };
@@ -58,6 +60,9 @@ function Holder({ href, logo, ticker, name, flag }: { href?: string | null; logo
 }
 const H = 260;
 const PAD = { l: 8, r: 8, t: 14, b: 22 };
+// the strip under the prices where each month's arrivals stand as a bar
+const VOL = 30;
+const GAP = 8;
 const DAY_MS = 86_400_000;
 
 /** The live SOL price: the page's figure until the price feed passes a newer one. */
@@ -102,7 +107,7 @@ function xTicks(t0: number, t1: number, width: number): { t: number; label: stri
   return out;
 }
 
-function EntryChart({ lots, avg, live }: { lots: Lot[]; avg: number; live: number }) {
+function EntryChart({ lots, avg, live, path }: { lots: Lot[]; avg: number; live: number; path?: EntryCostProps["path"] }) {
   const box = useRef<HTMLDivElement>(null);
   // drawn once the box is measured: the page loads no dots, and nothing is ever drawn at the wrong width
   const [w, setW] = useState(0);
@@ -120,9 +125,14 @@ function EntryChart({ lots, avg, live }: { lots: Lot[]; avg: number; live: numbe
   const last = Date.parse(lots[lots.length - 1][0]);
   // room for the last dot, but the axis labels stop at the last arrival: no month that has not happened
   const t1 = last + 30 * DAY_MS;
-  const ymax = Math.max(...lots.map((l) => l[1]), live, avg) * 1.1;
+  // the daily price inside the chart's span, so the line and the dots share one scale
+  const p0 = path ? Date.parse(path.from) : 0;
+  const line = (path?.usd ?? []).map((v, i) => [p0 + i * DAY_MS, v] as const).filter(([t]) => t >= t0 && t <= t1);
+  const ymax = Math.max(...lots.map((l) => l[1]), ...line.map(([, v]) => v), live, avg) * 1.1;
+  // prices above, the monthly arrival bars below them, the date axis at the bottom
+  const bottom = H - PAD.b - VOL - GAP;
   const xs = (t: number) => PAD.l + ((t - t0) / (t1 - t0)) * (w - PAD.l - PAD.r);
-  const ys = (v: number) => PAD.t + (1 - v / ymax) * (H - PAD.t - PAD.b);
+  const ys = (v: number) => PAD.t + (1 - v / ymax) * (bottom - PAD.t);
   const maxSol = Math.max(...lots.map((l) => l[2]));
   const rMax = Math.min(18, Math.max(10, w / 40));
   // dot area follows SOL; the smallest are drawn at 8 px so they stay visible
@@ -135,6 +145,13 @@ function EntryChart({ lots, avg, live }: { lots: Lot[]; avg: number; live: numbe
     [lots, w, ymax, rMax],
   );
   const order = useMemo(() => lots.map((_, i) => i), [lots]); // by date, for the arrow keys
+  // SOL still held, by the month it arrived
+  const months = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const [d, , sol] of lots) m.set(d.slice(0, 7), (m.get(d.slice(0, 7)) ?? 0) + sol);
+    return [...m];
+  }, [lots]);
+  const topMonth = Math.max(...months.map(([, v]) => v));
 
   const nearest = (x: number, y: number) => {
     let best: number | null = null;
@@ -162,6 +179,11 @@ function EntryChart({ lots, avg, live }: { lots: Lot[]; avg: number; live: numbe
   const ticks = yTicks(ymax);
   const avgY = ys(avg);
   const liveY = ys(live);
+  // the band between what the funds paid and the price now, in the site's gain or loss color
+  // it starts at the first arrival: before it the funds had paid nothing
+  const bandX = xs(Date.parse(lots[0][0]));
+  const band = { x: bandX, y: Math.min(avgY, liveY), h: Math.abs(liveY - avgY), color: live < avg ? "var(--negative)" : "var(--positive)" };
+  const pathD = line.map(([t, v], i) => `${i ? "L" : "M"}${xs(t).toFixed(1)} ${ys(v).toFixed(1)}`).join("");
 
   return (
     <div
@@ -180,20 +202,32 @@ function EntryChart({ lots, avg, live }: { lots: Lot[]; avg: number; live: numbe
         {ticks.map((v) => (
           <line key={v} x1={PAD.l} x2={w - PAD.r} y1={ys(v)} y2={ys(v)} stroke="var(--border)" strokeWidth={1} />
         ))}
+        <line x1={PAD.l} x2={w - PAD.r} y1={bottom} y2={bottom} stroke="var(--border)" strokeWidth={1} />
         <line x1={PAD.l} x2={w - PAD.r} y1={H - PAD.b} y2={H - PAD.b} stroke="var(--border-strong)" strokeWidth={1} />
-        <g fill={AMBER} fillOpacity={0.85} stroke="var(--card)" strokeWidth={2}>
+        <rect x={band.x} width={Math.max(0, w - PAD.r - band.x)} y={band.y} height={band.h} fill={band.color} fillOpacity={0.07} />
+        {pathD ? <path d={pathD} fill="none" stroke="var(--muted-foreground)" strokeOpacity={0.7} strokeWidth={1} strokeLinejoin="round" /> : null}
+        <g fill={AMBER} fillOpacity={0.55}>
+          {months.map(([m, sol]) => {
+            const a = Math.max(PAD.l, xs(Date.parse(`${m}-01`)));
+            const [yy, mm] = m.split("-").map(Number);
+            const b = Math.min(w - PAD.r, xs(Date.UTC(yy, mm, 1)));
+            const bh = Math.max(1, (sol / topMonth) * VOL);
+            return <rect key={m} x={(a + 1).toFixed(1)} width={Math.max(1, b - a - 2).toFixed(1)} y={(H - PAD.b - bh).toFixed(1)} height={bh.toFixed(1)} />;
+          })}
+        </g>
+        <g fill={AMBER} fillOpacity={0.75} stroke="var(--card)" strokeWidth={1.5}>
           {dots.map((d) => (
             <circle key={d.i} cx={d.cx.toFixed(1)} cy={d.cy.toFixed(1)} r={d.r.toFixed(1)} />
           ))}
         </g>
-        <line x1={PAD.l} x2={w - PAD.r} y1={avgY} y2={avgY} stroke="var(--muted-foreground)" strokeWidth={1} />
+        <line x1={PAD.l} x2={w - PAD.r} y1={avgY} y2={avgY} stroke="var(--muted-foreground)" strokeWidth={1} strokeDasharray="4 3" />
         <line x1={PAD.l} x2={w - PAD.r} y1={liveY} y2={liveY} stroke="var(--foreground)" strokeWidth={1.5} />
         {hd ? <circle cx={hd.cx} cy={hd.cy} r={hd.r + 2} fill="none" stroke="var(--foreground)" strokeWidth={1.5} /> : null}
       </svg>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 font-mono text-[12px] leading-none">
         {ticks.map((v) => (
           <span key={v} className="absolute -translate-y-[calc(100%+2px)] text-dim" style={{ left: PAD.l + 2, top: ys(v) }}>
-            {f.usd(v)}
+            {f.usd(v).replace(/\.00$/, "")}
           </span>
         ))}
         {xTicks(t0, last, w).map((x) => (
@@ -201,11 +235,19 @@ function EntryChart({ lots, avg, live }: { lots: Lot[]; avg: number; live: numbe
             {x.label}
           </span>
         ))}
-        <span className="absolute right-2 bg-card/80 px-1 text-muted-foreground" style={{ top: avgY, transform: `translateY(${avgY < liveY ? "calc(-100% - 3px)" : "3px"})` }}>
+        <span className="absolute right-2 bg-card px-1 text-muted-foreground" style={{ top: avgY, transform: `translateY(${avgY < liveY ? "calc(-100% - 3px)" : "3px"})` }}>
           ETF average entry {f.usd(avg, "detailed")}
         </span>
-        <span className="absolute right-2 bg-card/80 px-1 text-foreground" style={{ top: liveY, transform: `translateY(${avgY < liveY ? "3px" : "calc(-100% - 3px)"})` }}>
+        <span className="absolute right-2 bg-card px-1 text-foreground" style={{ top: liveY, transform: `translateY(${avgY < liveY ? "3px" : "calc(-100% - 3px)"})` }}>
           SOL now {f.usd(live, "detailed")}
+        </span>
+        {band.h >= 18 ? (
+          <span className={`absolute -translate-y-1/2 bg-card px-1 font-semibold ${tone(live - avg)}`} style={{ left: band.x + 4, top: band.y + band.h / 2 }}>
+            {f.pct(live / avg - 1, { signed: true, decimals: 0 })} from the entry
+          </span>
+        ) : null}
+        <span className="absolute bg-card px-1 text-dim" style={{ left: PAD.l, top: H - PAD.b - VOL - 2 }}>
+          SOL in, by month
         </span>
       </div>
       </>
@@ -282,9 +324,9 @@ export function EntryCost(p: EntryCostProps) {
       </div>
       <div className={`min-w-0 px-3 pt-2 pb-2 ${p.compact ? "" : "border-b border-border"}`}>
         <p className="mb-2 font-sans text-[12px] text-muted-foreground">
-          One dot per arrival day, at Coingecko&apos;s SOL price that day; dot area is the SOL still held. Hover or use the arrow keys for a day.
+          Coingecko&apos;s daily SOL price, with a dot for each day SOL arrived (area: SOL still held) and a bar for each month. Hover for a day.
         </p>
-        <EntryChart lots={p.lots} avg={p.avg} live={live} />
+        <EntryChart lots={p.lots} avg={p.avg} live={live} path={p.path} />
       </div>
       {p.compact ? null : (
       <>
