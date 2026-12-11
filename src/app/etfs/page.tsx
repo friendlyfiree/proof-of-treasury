@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Logo } from "@/components/logo";
-import { rowLogo } from "@/lib/logos";
+import { coinLogo, rowLogo } from "@/lib/logos";
 import Link from "next/link";
 import { chainHolders, chainTab } from "@/components/chain/chain-holdings";
 import { LivePrice } from "@/components/terminal/live-total";
@@ -101,8 +101,8 @@ export default function Etfs() {
       >
         {/* four across, or two by two where the monitor column is narrow */}
         <div className="grid grid-cols-2 gap-px bg-border sm:max-xl:grid-cols-4 min-[1400px]:grid-cols-4 [&>*]:bg-card">
-          <Kpi label="SOL disclosed" source={["issuer"]} value={<CountUp to={disclosedTotal} format="sol" />} note={`${all.filter((r) => r.disclosed).length} funds report it`} />
-          <Kpi label="On-chain" source={[...SOL_ONCHAIN, "rpc-live"]} value={<LiveOnchain daily={onchainTotal} />} note={<LiveOnchainNote daily={`${stats.wallets} wallets`} />} />
+          <Kpi label="SOL disclosed" source={["issuer"]} value={<span className="inline-flex items-center gap-1.5"><Logo src={coinLogo("solana")} name="Solana" size={16} /><CountUp to={disclosedTotal} format="sol" /></span>} note={`${all.filter((r) => r.disclosed).length} funds report it`} />
+          <Kpi label="On-chain" source={[...SOL_ONCHAIN, "rpc-live"]} value={<span className="inline-flex items-center gap-1.5"><Logo src={coinLogo("solana")} name="Solana" size={16} /><LiveOnchain daily={onchainTotal} /></span>} note={<LiveOnchainNote daily={`${stats.wallets} wallets`} />} />
           <Kpi
             label="Funds at 98%+"
             source={[...SOL_ONCHAIN, "issuer"]}

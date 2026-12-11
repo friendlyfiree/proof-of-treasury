@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { type CSSProperties, useEffect, useState, useSyncExternalStore } from "react";
+import { Logo } from "@/components/logo";
 import * as f from "@/lib/format";
 import { MIN_GAP_MS, type MonRow, lastRead, readAll, serverSnapshot, snapshot, subscribe } from "@/lib/etf-live";
 import { TOLERANCE } from "@/lib/sol-live";
@@ -97,8 +98,9 @@ export function VerifyCard({ rows, chips = false }: { rows: MonRow[]; chips?: bo
       {chips ? (
         <ul className="grid grid-cols-4 gap-1" aria-label="Funds">
           {rows.map((r, i) => (
-            <li key={r.id} className={`vc-chip overflow-hidden border px-0.5 py-0.5 text-center text-[12px] font-semibold whitespace-nowrap tabular-nums transition-colors duration-300 ${CHIP[states[i]]}`} style={{ "--i": i } as CSSProperties} title={`${r.name}: ${f.num(r.n)} accounts`}>
+            <li key={r.id} className={`vc-chip flex items-center justify-center gap-1 overflow-hidden border px-0.5 py-0.5 text-center text-[12px] font-semibold whitespace-nowrap tabular-nums transition-colors duration-300 ${CHIP[states[i]]}`} style={{ "--i": i } as CSSProperties} title={`${r.name}: ${f.num(r.n)} accounts`}>
               {states[i] === "same" ? "✓" : states[i] === "moved" ? "±" : ""}
+              <Logo src={r.logo} name={r.name} size={12} />
               {r.ticker}
             </li>
           ))}

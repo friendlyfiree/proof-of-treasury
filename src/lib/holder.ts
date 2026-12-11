@@ -72,4 +72,7 @@ export function chainHolder(id: string): ChainHolder | null {
   };
 }
 
+/** Every address of the holder was published by the holder itself (issuer evidence), not attributed by our research. */
+export const publishedByHolder = (h: ChainHolder) => h.wallets.size > 0 && [...h.wallets.values()].every((w) => w.evidence.some((e) => e.type === "issuer"));
+
 export const chainHolderIds = () => [...new Set(chainRows().rows.map((r) => r.id))];

@@ -891,6 +891,20 @@ export type ChainRow = {
 type EvmFile = { fetched_at: string; entities: Omit<ChainRow, "key" | "status" | "old" | "second">[] };
 
 /** Every entity and coin checked on Bitcoin or an EVM chain, in one shape. */
+/**
+ * Governments Coingecko lists (data/coingecko/mnav.json) that none of our Bitcoin or EVM entries carries: their
+ * Coingecko figure per coin, not yet checked on-chain because their addresses are not attributed.
+ */
+export function untrackedGovernments(): { id: string; name: string; coin: string; amount: number }[] {
+  const ours = new Set<string>();
+  for (const file of ["onchain/btc.json", "onchain/evm.json"])
+    for (const e of read<{ entities?: { coingecko_entity_id?: string | null }[] }>(file)?.entities ?? []) if (e.coingecko_entity_id) ours.add(e.coingecko_entity_id);
+  const govs = read<{ governments?: { id: string; name: string; holdings: { coin: string; amount: number }[] }[] }>("coingecko/mnav.json")?.governments ?? [];
+  return govs
+    .filter((g) => !ours.has(g.id))
+    .flatMap((g) => g.holdings.filter((h) => h.amount > 0).map((h) => ({ id: g.id, name: g.name, coin: h.coin, amount: h.amount })));
+}
+
 export function chainRows(): { rows: ChainRow[]; btc_block: number | null; fetched_at: string | null } {
   const btc = btcData();
   const evm = read<EvmFile>("onchain/evm.json");

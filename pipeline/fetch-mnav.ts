@@ -94,8 +94,15 @@ async function main(): Promise<void> {
     console.log("No companies fetched, keeping the previous file.");
     return;
   }
-  // Governments: Coingecko's figure for each one attributed in the Bitcoin and EVM registries.
+  // Governments: every one Coingecko lists, attributed in our registries or not, so the site can show the ones whose
+  // addresses we have not traced yet next to the ones we read on-chain.
   const govIds = new Set<string>();
+  try {
+    const { body: list } = await cg<{ id: string }[]>("/entities/list", { entity_type: "government", per_page: 250 });
+    for (const g of list) govIds.add(g.id);
+  } catch (err) {
+    problems.push(`government list: ${(err as Error).message}`);
+  }
   for (const dir of ["data/registry/btc", "data/registry/evm"])
     for (const f of existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")) : []) {
       const e = readJson<{ kind: string; coingecko_entity_id: string | null }>(`${dir}/${f}`);
@@ -115,7 +122,7 @@ async function main(): Promise<void> {
   const prev = readJson<{ companies: unknown[] }>(OUT);
   writeJson(OUT, {
     attribution: ATTRIBUTION,
-    sources: ["/companies/public_treasury/{coin_id}", "/public_treasury/{entity_id}", "/simple/price"],
+    sources: ["/companies/public_treasury/{coin_id}", "/public_treasury/{entity_id}", "/entities/list", "/simple/price"],
     fetched_at: priceRes.fetched_at,
     prices: Object.fromEntries([...COINS, ...PRICE_ONLY].map((c) => [c, { usd: priceRes.body[c]?.usd ?? null, change_24h: priceRes.body[c]?.usd_24h_change ?? null }])),
     companies,

@@ -7,6 +7,8 @@ import * as f from "@/lib/format";
 const css = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 type Particle = { e: FlowEv; born: number };
+// half the width of a fund's box in the middle: room for its logo and ticker
+const HALF = 41;
 
 /**
  * Time-lapse replay of real fund transactions. Outside wallets on the left, funds in the middle,
@@ -34,6 +36,17 @@ export function FlowReplay({ funds, events, from, to, loopMs, playing }: { funds
       border: css("--border-strong"),
     };
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // each fund's logo, from the site's own files, drawn once it has loaded
+    const logos = funds.map((fd) => {
+      if (!fd.logo) return null;
+      const img = new Image();
+      // a still replay draws once: draw again when a logo arrives
+      img.onload = () => {
+        if (still) draw(performance.now());
+      };
+      img.src = fd.logo;
+      return img;
+    });
 
     const list = events.filter((e) => e.t >= from && e.t <= to).sort((a, b) => a.t - b.t);
     // funds with activity in this window, busiest on top
@@ -136,10 +149,10 @@ export function FlowReplay({ funds, events, from, to, loopMs, playing }: { funds
       for (const [fi, a] of acc) {
         const y = Y(fi);
         const segs: [FlowEv["k"], number, number, number][] = [
-          ["IN", left, mid - 34, -3],
-          ["OUT", left, mid - 34, 3],
-          ["STAKE", mid + 34, right, -3],
-          ["UNSTAKE", mid + 34, right, 3],
+          ["IN", left, mid - HALF, -3],
+          ["OUT", left, mid - HALF, 3],
+          ["STAKE", mid + HALF, right, -3],
+          ["UNSTAKE", mid + HALF, right, 3],
         ];
         for (const [k, x0, x1, dy] of segs) {
           if (!a[k]) continue;
@@ -170,19 +183,23 @@ export function FlowReplay({ funds, events, from, to, loopMs, playing }: { funds
         ctx.stroke();
         ctx.globalAlpha = 1;
         ctx.fillStyle = "#0c0e11";
-        ctx.fillRect(mid - 34, y - 9, 68, 18);
+        ctx.fillRect(mid - HALF, y - 9, HALF * 2, 18);
         ctx.strokeStyle = C.border;
-        ctx.strokeRect(mid - 34, y - 9, 68, 18);
+        ctx.strokeRect(mid - HALF, y - 9, HALF * 2, 18);
+        // the fund's logo at the left of its box, once the image has loaded
+        const logo = logos[fi];
+        const lit = !!logo && logo.complete && logo.naturalWidth > 0;
+        if (lit) ctx.drawImage(logo, mid - HALF + 4, y - 6, 12, 12);
         ctx.font = `600 11px ${font}`;
         ctx.fillStyle = C.STAKE;
         ctx.textAlign = "center";
-        ctx.fillText(funds[fi].ticker, mid, y + 4);
+        ctx.fillText(funds[fi].ticker, lit ? mid + 7 : mid, y + 4);
         const n = net.get(fi) ?? 0;
         if (Math.abs(n) >= 1) {
           ctx.font = `11px ${font}`;
           ctx.textAlign = "left";
           ctx.fillStyle = n > 0 ? C.IN : C.OUT;
-          ctx.fillText(`${n > 0 ? "+" : "-"}${f.sol(Math.abs(n))}`, mid + 42, y + 4);
+          ctx.fillText(`${n > 0 ? "+" : "-"}${f.sol(Math.abs(n))}`, mid + HALF + 8, y + 4);
         }
       }
 
@@ -213,7 +230,7 @@ export function FlowReplay({ funds, events, from, to, loopMs, playing }: { funds
           continue;
         }
         const ease = 1 - Math.pow(1 - k, 2);
-        const [a, b] = p.e.k === "IN" ? [left, mid - 34] : p.e.k === "OUT" ? [mid - 34, left] : p.e.k === "STAKE" ? [mid + 34, right] : [right, mid + 34];
+        const [a, b] = p.e.k === "IN" ? [left, mid - HALF] : p.e.k === "OUT" ? [mid - HALF, left] : p.e.k === "STAKE" ? [mid + HALF, right] : [right, mid + HALF];
         const x = a + (b - a) * ease;
         const y = Y(p.e.f) + Math.sin(ease * Math.PI) * -10;
         const r = radius(p.e.s);
