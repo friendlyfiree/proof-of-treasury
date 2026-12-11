@@ -5,7 +5,7 @@ import { rpc, sleep, SLOTS_PER_EPOCH, STAKE_PROGRAM, U64_MAX, u64s } from "@/lib
 // The SOL ETF monitor's live read: the visitor's browser re-reads every account of the SOL ETFs through /api/rpc,
 // 100 a call, and classifies each stake account by its delegation against the current epoch.
 
-export type MonFund = { id: string; ticker: string; name: string; total: number; read_at: string; addresses: string[] };
+export type MonFund = { id: string; ticker: string; name: string; logo: string | null; total: number; read_at: string; addresses: string[] };
 /** A fund as the page renders it before the list arrives. */
 export type MonRow = Omit<MonFund, "addresses"> & { n: number };
 export type MonList = { epochs: Record<string, number>; earned: { epoch: number; sol: number; usd: number | null } | null; funds: MonFund[] };

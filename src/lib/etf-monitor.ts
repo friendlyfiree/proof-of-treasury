@@ -1,5 +1,6 @@
 import { etfStaking, onchainEntity, read, rows } from "@/lib/data";
 import type { MonFund, MonList } from "@/lib/etf-live";
+import { rowLogo } from "@/lib/logos";
 import { receipt } from "@/lib/receipt";
 
 /**
@@ -14,7 +15,7 @@ export function monitorList(): MonList {
     .flatMap((r) => {
       const s = receipt(r.id)?.sections.find((x) => x.check?.chain === "solana");
       const at = r.registry_id ? onchainEntity(r.registry_id)?.fetched_at : null;
-      return s?.check && at ? [{ id: r.id, ticker: r.ticker ?? r.name, name: r.name, total: s.total, read_at: at, addresses: s.check.addresses }] : [];
+      return s?.check && at ? [{ id: r.id, ticker: r.ticker ?? r.name, name: r.name, logo: rowLogo(r), total: s.total, read_at: at, addresses: s.check.addresses }] : [];
     })
     .sort((a, b) => b.total - a.total);
   list = { epochs: read<Record<string, number>>("onchain/epoch-times.json") ?? {}, earned: etfStaking(), funds };

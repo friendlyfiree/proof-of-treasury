@@ -76,7 +76,7 @@ Read from the data in this repository, the snapshot of 11 Dec 2026, 09:16 UTC: o
 | Section | What you get |
 | --- | --- |
 | Live (F1) | The value proven on-chain at live prices, the SOL ETF map with each fund's share price, the flow card (SOL in and out of 13 SOL ETFs over 24 hours, 7 or 30 days), transfers on every chain as they land, what the ETFs paid for their SOL, and the funds' validators' blocks |
-| ETFs (F2) | The SOL ETF monitor re-read from your browser, what the funds paid for their SOL, every SOL ETF and ETP reported against found, the US funds' closing prices, premium to NAV and daily flows, custody keys and validators |
+| ETFs (F2) | The SOL ETF monitor re-read from your browser, what the funds paid for their SOL (all funds or one fund, as entry prices or as the paper result day by day), every SOL ETF and ETP reported against found, the US funds' closing prices, premium to NAV and daily flows, custody keys and validators |
 | Treasuries (F3) | The mNAV Lab for every treasury company Coingecko lists (move BTC, ETH, SOL and other coin prices and watch mNAV, profit or loss and risk), the Cushion, and the SOL companies checked at their addresses |
 | Staking (F4) | How concentrated the funds' stake is, their validators' blocks live, a replay of real fund transactions, and staking income, control and net flows per fund |
 | Holder pages | Why these addresses, reported against found over time, every address with its evidence, transfers and news |
@@ -94,7 +94,7 @@ Every figure the Coingecko API can give comes from it. It supplies what each hol
 | `/entities/list` | entity ids for companies and governments | links, verify feed |
 | `/public_treasury/{entity_id}/transaction_history` | every purchase and sale, each with its filing | purchase charts, average cost, latest filings |
 | `/public_treasury/{entity_id}/solana/holding_chart` | reported holdings over time | company pages, under the on-chain line |
-| `/coins/{coin}/market_chart`, daily | the price on any day | ETF entry prices, trades listed without USD |
+| `/coins/{coin}/market_chart`, daily | the price on any day | ETF entry prices, the price line and daily paper result of each fund, trades listed without USD |
 | `/coins/{coin}/market_chart`, hourly | the price of each hour, last 30 days | each transfer at its own hour, a US ETF's daily flow in SOL |
 | `/simple/price` | live prices through `/api/prices` and `/api/live`, cached 60 s, key kept on the server | headline total, ticker, live transfers, mNAV |
 | `/coins/markets` | circulating supply, 24h and 7d change, 7-day line | share of all SOL held, the mNAV Lab's coin header |
