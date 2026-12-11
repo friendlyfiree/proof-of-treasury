@@ -2,13 +2,14 @@
 // feed actually called in pipeline/ or src/, with its docs page. Elements name theirs in data-source="id id".
 // Templates only: never a full request URL or a key.
 
-export type SourceKind = "coingecko" | "solana-rpc" | "solana-ws" | "evm-rpc" | "hyperliquid" | "esplora" | "issuer" | "registry" | "dbip" | "sosovalue" | "alphavantage";
+export type SourceKind = "coingecko" | "solana-rpc" | "solana-ws" | "evm-rpc" | "avalanche" | "hyperliquid" | "esplora" | "issuer" | "registry" | "dbip" | "sosovalue" | "alphavantage";
 
 export const KIND_LABEL: Record<SourceKind, string> = {
   coingecko: "Coingecko",
   "solana-rpc": "Solana RPC",
   "solana-ws": "Solana WebSocket",
   "evm-rpc": "EVM RPC",
+  avalanche: "Avalanche P-Chain API",
   hyperliquid: "Hyperliquid API",
   esplora: "Esplora API",
   issuer: "Issuer file",
@@ -57,6 +58,7 @@ export const SOURCES = {
   "ws-slot": { kind: "solana-ws", path: "slotSubscribe", docs: "https://solana.com/docs/rpc/websocket/slotsubscribe", note: "live slot, getSlot over HTTP as fallback" },
 
   "evm-balance": { kind: "evm-rpc", path: "eth_getBalance, eth_call balanceOf", docs: EVM, note: "the check on Coingecko's EVM wallet balances, twice a day" },
+  "avax-p-chain": { kind: "avalanche", path: "Glacier /p-chain/balances, platform.getCurrentValidators", docs: "https://build.avax.network/docs/rpcs/p-chain", note: "AVAX staked on the P-Chain, twice a day and live" },
   "evm-transfers": { kind: "evm-rpc", path: "Blockscout and Routescan transfer lists (Ethereum, Avalanche)", docs: "https://docs.blockscout.com/devs/apis/rpc", note: "EVM transfers, twice a day" },
   hyperliquid: { kind: "hyperliquid", path: "POST /info", docs: "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint", note: "HYPE staked on HyperCore, twice a day" },
   esplora: { kind: "esplora", path: "/address/{address}", docs: "https://github.com/Blockstream/esplora/blob/master/API.md", note: "confirmed BTC balances and transfers, twice a day" },
@@ -81,6 +83,6 @@ export const SOL_ONCHAIN: SourceId[] = ["cg-wallet-balances", "rpc-accounts", "r
 /** Bitcoin and EVM holdings. */
 export const OTHER_CHAINS: SourceId[] = ["cg-wallet-balances", "evm-balance", "hyperliquid", "esplora"];
 
-const ORDER: SourceKind[] = ["coingecko", "solana-rpc", "solana-ws", "evm-rpc", "hyperliquid", "esplora", "issuer", "registry", "dbip", "sosovalue", "alphavantage"];
+const ORDER: SourceKind[] = ["coingecko", "solana-rpc", "solana-ws", "evm-rpc", "avalanche", "hyperliquid", "esplora", "issuer", "registry", "dbip", "sosovalue", "alphavantage"];
 /** Coingecko first, then Solana, then the rest, as the labels show them. */
 export const byKind = (ids: SourceId[]) => [...ids].sort((a, b) => ORDER.indexOf(SOURCES[a].kind) - ORDER.indexOf(SOURCES[b].kind));

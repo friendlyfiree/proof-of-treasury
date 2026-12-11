@@ -18,7 +18,12 @@ export const EXPLORER: Record<string, (a: string) => string> = {
   bitcoin: (a) => `https://mempool.space/address/${a}`,
   ethereum: (a) => `https://etherscan.io/address/${a}`,
   "worldcoin-wld": (a) => `https://etherscan.io/address/${a}`,
-  "avalanche-2": (a) => `https://snowtrace.io/address/${a}`,
+  "avalanche-2": (a) =>
+    a.startsWith("NodeID-")
+      ? `https://explorer.avax.network/validators/${a}`
+      : a.startsWith("avax1")
+        ? `https://explorer.avax.network/p-chain/address/${a}`
+        : `https://snowtrace.io/address/${a}`,
   binancecoin: (a) => `https://bscscan.com/address/${a}`,
   hyperliquid: (a) => `https://hypurrscan.io/address/${a}`,
   rain: (a) => `https://arbiscan.io/address/${a}`,
@@ -27,7 +32,7 @@ export const WHERE: Record<string, string> = {
   bitcoin: "Confirmed BTC balances on Bitcoin.",
   ethereum: "ETH, stETH, wstETH and WETH on Ethereum. ETH staked on the beacon chain is not read yet.",
   "worldcoin-wld": "WLD on Ethereum, Optimism and World Chain.",
-  "avalanche-2": "AVAX on the C-Chain. AVAX staked on the P-Chain is not read yet.",
+  "avalanche-2": "AVAX on the C-Chain, plus AVAX on the P-Chain at the addresses and validators the holder staked through.",
   binancecoin: "BNB on BNB Chain.",
   hyperliquid: "HYPE on Hyperliquid, spot and staked, and on HyperEVM, with kHYPE counted one for one.",
   rain: "RAIN on Arbitrum.",

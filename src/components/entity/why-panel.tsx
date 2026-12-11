@@ -6,7 +6,7 @@ import * as f from "@/lib/format";
 import type { Status } from "@/lib/status";
 
 /** Explorers a point may link to: these open a transaction or an account on its chain. */
-const EXPLORER = /^https:\/\/(solscan\.io|mempool\.space|etherscan\.io|arbiscan\.io|hyperevmscan\.io)\//;
+const EXPLORER = /^https:\/\/(solscan\.io|mempool\.space|etherscan\.io|arbiscan\.io|hyperevmscan\.io|explorer\.avax\.network)\//;
 
 type Chip = { label: string; url: string; chain: boolean };
 
@@ -20,7 +20,7 @@ function chips(p: CasePoint): Chip[] {
     if (seen.has(l.url)) return [];
     seen.add(l.url);
     const chain = EXPLORER.test(l.url);
-    const kind = /\/tx\//.test(l.url) ? "tx" : /\/(account|address)\//.test(l.url) ? "account" : "link";
+    const kind = /\/tx\//.test(l.url) ? "tx" : /\/(account|address)\//.test(l.url) ? "account" : /\/validators\//.test(l.url) ? "validator" : "link";
     return [{ label: chain ? l.label || kind : l.label, url: l.url, chain }];
   });
 }

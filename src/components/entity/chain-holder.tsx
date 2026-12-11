@@ -109,6 +109,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
   const chainSrc: SourceId[] = [
     ...(h.coins.some((r) => r.addresses.some((a) => a.source === "coingecko")) ? (["cg-wallet-balances"] as const) : []),
     ...(has((c) => c !== "bitcoin" && c !== "hyperliquid") ? (["evm-balance"] as const) : []),
+    ...(h.coins.some((r) => r.addresses.some((a) => a.source === "p-chain")) ? (["avax-p-chain"] as const) : []),
     ...(has((c) => c === "hyperliquid") ? (["hyperliquid"] as const) : []),
     ...(has((c) => c === "bitcoin") ? (["esplora"] as const) : []),
   ];
@@ -281,8 +282,11 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
                       </ExtLink>
                       <span className={`tabular-nums ${a.amount ? "" : "text-dim"}`}>
                         {a.source ? (
-                          <span className="mr-2 text-dim" title={a.reason ? `RPC counts: ${a.reason}` : `Coingecko ${amt(a.coingecko ?? 0)}, RPC ${amt(a.rpc ?? 0)}`}>
-                            {a.source === "coingecko" ? "Coingecko" : "RPC"}
+                          <span
+                            className="mr-2 text-dim"
+                            title={a.source === "p-chain" ? "Read from Avalanche's P-Chain APIs" : a.reason ? `RPC counts: ${a.reason}` : `Coingecko ${amt(a.coingecko ?? 0)}, RPC ${amt(a.rpc ?? 0)}`}
+                          >
+                            {a.source === "coingecko" ? "Coingecko" : a.source === "p-chain" ? "P-Chain" : "RPC"}
                           </span>
                         ) : null}
                         {amt(a.amount)} {coinLabel(a.coin)}
@@ -292,6 +296,8 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
                       <p className="mt-0.5 font-sans text-[12px] text-dim">
                         {[w.custodian, w.role !== "unclassified" ? w.role : null, `confidence ${Math.round(w.confidence * 100)}%`].filter(Boolean).join(", ")}
                       </p>
+                    ) : a.note ? (
+                      <p className="mt-0.5 font-sans text-[12px] text-dim">{a.note}</p>
                     ) : a.from ? (
                       <p className="mt-0.5 font-sans text-[12px] text-dim">followed from {f.shortAddress(a.from)}: the same coins, moved on to a fresh address</p>
                     ) : null}

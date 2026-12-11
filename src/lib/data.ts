@@ -885,7 +885,7 @@ export type ChainRow = {
   /** a coin after the holder's first one: its addresses are only those that hold it */
   second: boolean;
   /** source: the reading that counts for an EVM address (Coingecko, checked by RPC); absent for Bitcoin and older snapshots */
-  addresses: { address: string; amount: number; from?: string; source?: "coingecko" | "rpc"; reason?: string | null; rpc?: number; coingecko?: number | null }[];
+  addresses: { address: string; amount: number; from?: string; source?: "coingecko" | "rpc" | "p-chain"; reason?: string | null; rpc?: number; coingecko?: number | null; note?: string }[];
 };
 type EvmFile = { fetched_at: string; entities: Omit<ChainRow, "key" | "status" | "old" | "second">[] };
 
