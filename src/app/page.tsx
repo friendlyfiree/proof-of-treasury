@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { logoOf, rowLogo } from "@/lib/logos";
+import { coinLogo, logoOf, rowLogo } from "@/lib/logos";
 import { MapTabs } from "@/components/overview/map-tabs";
 import { ProofMap } from "@/components/overview/proof-map";
 import { GovernmentList, MethodBand, ProofBoard } from "@/components/overview/proof-board";
@@ -55,6 +55,8 @@ export default function Overview() {
   const etfs = etfMap(1.15);
   const fc = flowCard();
   const millions = (n: number) => `${(n / 1e6).toFixed(1)}M`;
+  // Coingecko's SOL logo, next to the SOL figures
+  const sol = coinLogo("solana");
   // the finding under the total, with the slot the addresses were read at
   const slot = onchainMeta()?.slot ?? null;
   // the share of all circulating SOL, on the same SOL total the Solana map shows
@@ -102,6 +104,7 @@ export default function Overview() {
             </h1>
             {slot ? (
               <p data-source={dataSource(SOL_ONCHAIN, "issuer")} className="mt-4 max-w-xl font-sans text-[18px] leading-snug sm:text-[20px]">
+                <Logo src={sol} name="Solana" size={20} className="mr-2 -mt-1" />
                 <span className="text-positive tabular-nums">
                   {millions(etfs.found)} of the {millions(etfs.reported)} SOL
                 </span>{" "}
@@ -125,6 +128,7 @@ export default function Overview() {
                 label: "SOL ETFs",
                 summary: (
                   <>
+                    <Logo src={sol} name="Solana" size={14} className="mr-1.5 -mt-0.5" />
                     <span className="text-foreground tabular-nums">{f.sol(etfs.found)} SOL</span> found of the {f.sol(etfs.reported)} SOL that {etfs.holders} SOL ETFs report
                   </>
                 ),
@@ -144,6 +148,7 @@ export default function Overview() {
                 label: "Solana",
                 summary: (
                   <>
+                    <Logo src={sol} name="Solana" size={14} className="mr-1.5 -mt-0.5" />
                     <span className="text-foreground tabular-nums">{f.sol(solMap.amounts.solana ?? 0)} SOL</span> ({f.usd(solMap.usd)}) found on Solana, held by {solFunds} ETFs and {solCompanies} companies
                   </>
                 ),
