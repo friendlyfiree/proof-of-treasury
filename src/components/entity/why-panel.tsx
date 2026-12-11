@@ -1,20 +1,33 @@
 import Link from "next/link";
 import { Panel } from "@/components/terminal/panel";
-import { CoverageBadge, ExtLink } from "@/components/ui";
-import type { DailyTest, HolderCase } from "@/lib/cases";
+import { CoverageBadge } from "@/components/ui";
+import type { CasePoint, DailyTest, HolderCase } from "@/lib/cases";
 import * as f from "@/lib/format";
 import type { Status } from "@/lib/status";
 
-/** What a link in a point opens: a transaction or an account on its explorer. */
-function linkLabel(url: string): string {
-  if (/\/tx\//.test(url)) return "tx";
-  if (/\/(account|address)\//.test(url)) return "account";
-  return "link";
+/** Explorers a point may link to: these open a transaction or an account on its chain. */
+const EXPLORER = /^https:\/\/(solscan\.io|mempool\.space|etherscan\.io|arbiscan\.io|hyperevmscan\.io)\//;
+
+type Chip = { label: string; url: string; chain: boolean };
+
+/** The links of one point: its transaction or account, its document and any further links, each once. */
+function chips(p: CasePoint): Chip[] {
+  const all = [p.tx ? { label: "", url: p.tx } : null, p.source ?? null, ...(p.links ?? [])].filter(
+    (l): l is { label: string; url: string } => !!l,
+  );
+  const seen = new Set<string>();
+  return all.flatMap((l) => {
+    if (seen.has(l.url)) return [];
+    seen.add(l.url);
+    const chain = EXPLORER.test(l.url);
+    const kind = /\/tx\//.test(l.url) ? "tx" : /\/(account|address)\//.test(l.url) ? "account" : "link";
+    return [{ label: chain ? l.label || kind : l.label, url: l.url, chain }];
+  });
 }
 
 /**
- * Why these addresses belong to the holder: the analyst's case in short, the checks behind it with links
- * to the chain and the filings, and how the attribution held up against the disclosed figure since.
+ * Why these addresses belong to the holder: the analyst's case in short, the checks behind it, each with its
+ * transaction on the explorer and the filing or issuer page it matches, and how the attribution held up since.
  */
 export function WhyPanel({
   id,
@@ -44,38 +57,46 @@ export function WhyPanel({
   oldAsOf?: string | null;
   i?: number;
 }) {
+  const rows = c.points.map((p) => ({ text: p.text, links: chips(p) }));
+  const onChain = rows.reduce((n, r) => n + r.links.filter((l) => l.chain).length, 0);
+  const docs = rows.reduce((n, r) => n + r.links.filter((l) => !l.chain).length, 0);
   return (
     <Panel
       id="why"
       code="WHY"
       title="Why these addresses"
-      meta="Analyst research"
+      meta={`Analyst research · ${rows.length} checks · ${onChain} on-chain · ${docs} ${docs === 1 ? "document" : "documents"}`}
       i={i}
     >
-      <p className="px-4 py-3 font-sans text-[13px] leading-relaxed text-pretty">{c.summary}</p>
-      <ol className="divide-y divide-border border-t border-border">
-        {c.points.map((p, k) => (
-          <li key={k} className="flex gap-3 px-4 py-2">
-            <span className="pt-px text-[12px] text-accent tabular-nums">{String(k + 1).padStart(2, "0")}</span>
-            <p className="min-w-0 flex-1 font-sans text-[13px] leading-snug text-pretty break-words">
-              {p.text}
-              {p.tx ? (
-                <>
-                  {" "}
-                  <ExtLink href={p.tx} className="whitespace-nowrap font-mono text-[12px]">
-                    {linkLabel(p.tx)} &#8599;
-                  </ExtLink>
-                </>
-              ) : null}
-              {p.source ? (
-                <>
-                  {" "}
-                  <ExtLink href={p.source.url} className="whitespace-nowrap font-mono text-[12px]">
-                    {p.source.label} &#8599;
-                  </ExtLink>
-                </>
-              ) : null}
-            </p>
+      <p className="mx-4 my-3 border-l-2 border-accent pl-3 font-sans text-[13px] leading-relaxed text-pretty">{c.summary}</p>
+      <ol className="border-t border-border">
+        {rows.map((r, k) => (
+          <li
+            key={k}
+            className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-2 border-b border-border px-4 py-2.5 last:border-b-0 md:grid-cols-[1.75rem_minmax(0,1fr)_minmax(0,13rem)] md:gap-x-4"
+          >
+            <span className="pt-px font-mono text-[12px] text-accent tabular-nums">{String(k + 1).padStart(2, "0")}</span>
+            <p className="min-w-0 font-sans text-[13px] leading-snug text-pretty break-words">{r.text}</p>
+            {r.links.length ? (
+              <p className="col-start-2 mt-1.5 flex flex-wrap gap-1.5 md:col-start-3 md:mt-0 md:content-start md:justify-end">
+                {r.links.map((l) => (
+                  <a
+                    key={l.url}
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={l.url}
+                    className={`inline-flex h-6 items-center gap-1 border px-2 font-mono text-[12px] leading-none whitespace-nowrap transition-colors ${
+                      l.chain ? "border-accent/50 text-accent hover:bg-accent-soft" : "border-border-strong text-link hover:border-link"
+                    }`}
+                  >
+                    <span className="sr-only">{l.chain ? "On-chain: " : "Document: "}</span>
+                    {l.label}
+                    <span aria-hidden>&#8599;</span>
+                  </a>
+                ))}
+              </p>
+            ) : null}
           </li>
         ))}
       </ol>

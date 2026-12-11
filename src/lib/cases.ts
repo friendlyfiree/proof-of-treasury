@@ -1,8 +1,8 @@
 import { type FlowRow, read } from "@/lib/data";
 import { MATCH_HIGH, MATCH_LOW } from "@/lib/status";
 
-/** One check behind an attribution, with the transaction or account to look at and the filing it matches. */
-export type CasePoint = { text: string; tx?: string; source?: { label: string; url: string } };
+/** One check behind an attribution, with the transaction or account to look at, the filing it matches and any further links. */
+export type CasePoint = { text: string; tx?: string; source?: { label: string; url: string }; links?: { label: string; url: string }[] };
 /** Why a holder's addresses are attributed to it: the analyst's research in short (data/registry/cases.json). */
 export type HolderCase = { summary: string; points: CasePoint[] };
 

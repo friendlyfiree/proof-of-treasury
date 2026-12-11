@@ -210,7 +210,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
           oldAsOf={h.old_as_of}
           test={null}
           verify
-          note={h.kind === "government" ? "A government figure covers all its known holdings, so these seized-coin addresses are compared with it only in part." : undefined}
+          note={h.kind === "government" ? "A government figure covers all its known holdings, so these addresses are compared with it only in part." : undefined}
           i={1}
         />
       ) : null}

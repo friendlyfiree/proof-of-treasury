@@ -2,8 +2,15 @@
   "note": "Why each holder's addresses are attributed to it: a short summary of the project analyst's research and the checks behind it, with links to the transactions and filings. The site re-tests every attribution against the disclosed figure each day.",
   "cases": {
     "grayscale-gsol": {
-      "summary": "Grayscale's fund keeps its SOL in Coinbase Custody stake accounts delegated to three validators. Apart from dust, all stake on two of them is in these accounts. The third, hosted by Galaxy, also carries the Invesco Galaxy fund's accounts, which are counted under that fund.",
+      "summary": "Grayscale's fund keeps its SOL in 264 Coinbase Custody stake accounts on three validators. Apart from dust, all stake on two of them is in these accounts. The third, hosted by Galaxy, also carries the Invesco Galaxy fund's accounts, which are counted under that fund.",
       "points": [
+        {
+          "text": "Grayscale reports the fund's SOL as fully staked, with Coinbase Custody as custodian: 1,752,504.17 SOL on 24 Oct 2026. These accounts held 1,752,182 SOL that day.",
+          "source": {
+            "label": "Fund page",
+            "url": "https://etfs.grayscale.com/gsol"
+          }
+        },
         {
           "text": "All three validators took their first stake between 2 and 6 Oct 2025. Grayscale switched on staking for the fund on 6 Oct 2025, and one of these accounts was delegated that evening.",
           "tx": "https://solscan.io/tx/8WPwQE4ZpwH7nazFXoEfm4Cd6K1pCFX1W6GVGkcrdexAt4kHpnv5Dywm6T6wMARAr9xBAJekPubiFotEqywTcvb",
@@ -13,19 +20,23 @@
           }
         },
         {
-          "text": "On all 11 creation days between 21 Aug and 2 Oct 2026, SOL arrived in these accounts equal to the shares created times the fund's SOL per share. Nothing arrived on any other day."
+          "text": "On all 11 creation days between 21 Aug and 2 Oct 2026, SOL arrived in these accounts equal to the shares created times the fund's SOL per share. Nothing arrived on any other day.",
+          "source": {
+            "label": "10-Q Q2 2026",
+            "url": "https://www.sec.gov/Archives/edgar/data/0001896677/000189667726000018/gsol-20260630.htm"
+          }
         },
         {
           "text": "Over twelve months the balance tracks the fund's reported SOL: 0.1% under on 30 Jun 2026 and 0.3% under on 22 Oct 2026.",
           "source": {
-            "label": "Fund page",
-            "url": "https://etfs.grayscale.com/gsol"
+            "label": "10-Q Q1 2026",
+            "url": "https://www.sec.gov/Archives/edgar/data/0001896677/000119312526214618/sol-20260331.htm"
           }
         }
       ]
     },
     "morgan-stanley-msol": {
-      "summary": "Morgan Stanley's trust holds its SOL in Coinbase Custody stake accounts delegated to one validator of its own. The validator took its first stake on the fund's inception day, and every deposit since then matches the fund's share records.",
+      "summary": "Morgan Stanley's trust holds its SOL in nine Coinbase Custody stake accounts on one validator of its own. The validator took its first stake on the fund's inception day, and every deposit since then matches the fund's share records.",
       "points": [
         {
           "text": "First deposit: 13,537.5 SOL on 28 Jul 2026, the first trading day. That is the prospectus' $1M seed of 50,000 shares at $20, or 0.27075 SOL per share.",
@@ -36,40 +47,60 @@
           }
         },
         {
-          "text": "All 16 later deposits are whole multiples of the 10,000-share creation basket. Adding them up with the one redemption gives 1.86M shares in mid-October, the count StockAnalysis reports.",
+          "text": "The validator took its first stake on 27 Jul 2026, the inception date. Apart from two 1 SOL dust accounts, all of its stake is in these accounts.",
+          "tx": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP",
+          "source": {
+            "label": "Launch news",
+            "url": "https://solanacompass.com/news/morgan-stanleys-msse-and-msol-begin-trading-on-nyse-arca-with-staking-from-day-one"
+          }
+        },
+        {
+          "text": "All 16 later deposits are whole multiples of the 10,000-share creation basket. With the one redemption they add up to 1.86M shares in mid-October, the count StockAnalysis reports.",
           "source": {
             "label": "StockAnalysis",
             "url": "https://stockanalysis.com/etf/msol/"
           }
         },
         {
-          "text": "The validator GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP took its first stake on 27 Jul 2026, the inception date. Apart from two 1 SOL dust accounts, all of its stake is in these accounts.",
-          "tx": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+          "text": "The one redemption, 40,756.36 SOL on 5 Oct 2026, is 150,000 shares at 0.271709 SOL per share, the exact rate of the 1 Oct creation. Small amounts leave on each distribution pay date.",
+          "tx": "https://solscan.io/tx/kv28zLnEfPr1RURYXG6MezU5iEDL4reuZFxUwvaz3PzxrPDgbPMjJGmCy4BcSNCLCsv5rhF6PjrBuMHTWgLvQfU",
+          "source": {
+            "label": "Distributions",
+            "url": "https://stockanalysis.com/etf/msol/dividend/"
+          }
         }
       ]
     },
     "invesco-qsol": {
-      "summary": "Invesco's fund holds its SOL in Coinbase Custody stake accounts: intake accounts, unstaked holding accounts and accounts staked with a validator hosted by Galaxy Digital, which the fund names as its validator operator. Its share count, rebuilt from the chain, matches every filing.",
+      "summary": "Invesco's fund holds its SOL in 21 Coinbase Custody stake accounts: intake accounts, unstaked holding accounts and accounts staked with a validator hosted by Galaxy Digital, which the fund names as its validator operator. Its share count, rebuilt from the chain, matches every filing.",
       "points": [
         {
-          "text": "Seed: the 175,000-share creation of 10 Dec 2025 arrives the next day as exactly 17,500 SOL, 0.1 SOL per share, and is split 25% staked and 75% unstaked. The 10-Q reports 25.1% staked at year end.",
+          "text": "Seed: the 175,000-share creation of 10 Dec 2025 arrives the next day as exactly 17,500 SOL, 0.1 SOL per share, and is split 25% staked and 75% unstaked. The fund reports 25.1% staked at year end.",
           "tx": "https://solscan.io/tx/59wgZmUoQF7bnP35LhjbkakLKpac7nRugfsSoJh2m18m8bbPSWf7gZM7oh2vinPPWTKJTDV6BCiBFP4ADjiKGjVx",
           "source": {
-            "label": "10-Q",
+            "label": "10-K 2025",
+            "url": "https://www.sec.gov/Archives/edgar/data/2074409/000119312526096851/qsol-20251231.htm"
+          }
+        },
+        {
+          "text": "Counting the on-chain creations and redemptions gives 180,000 shares on 31 Dec 2025, 665,000 on 31 Mar 2026 and 675,000 on 30 Jun 2026: the exact figures in the filings.",
+          "source": {
+            "label": "10-Q Q2 2026",
             "url": "https://www.sec.gov/Archives/edgar/data/0002074409/000119312526338680/qsol-20260630.htm"
           }
         },
         {
-          "text": "Counting the on-chain creations and redemptions gives 180,000 shares on 31 Dec 2025, 665,000 on 31 Mar 2026 and 675,000 on 30 Jun 2026: the exact figures in the filings."
-        },
-        {
-          "text": "The staked accounts sit on 6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy, a validator hosted by Galaxy Digital. The fund names Galaxy Blockchain Infrastructure as the operator of its validator.",
-          "tx": "https://solscan.io/account/6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy"
+          "text": "The staked accounts sit on a validator hosted by Galaxy Digital. The fund names Galaxy Blockchain Infrastructure as the operator of its validator.",
+          "tx": "https://solscan.io/account/6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy",
+          "source": {
+            "label": "10-Q Q2 2026",
+            "url": "https://www.sec.gov/Archives/edgar/data/0002074409/000119312526338680/qsol-20260630.htm"
+          }
         }
       ]
     },
     "franklin-soez": {
-      "summary": "Franklin Templeton's fund holds its SOL in Coinbase Custody stake accounts delegated to one dedicated validator. The SOL for every creation first lands at the fund's own deposit address, which also receives its monthly staking income.",
+      "summary": "Franklin Templeton's fund holds its SOL in 11 Coinbase Custody stake accounts on one dedicated validator. The SOL for every creation first lands at the fund's own deposit address, which also receives its monthly staking income.",
       "points": [
         {
           "text": "Seed: exactly 17,000 SOL on 26 Nov 2025, the 100,000 shares for 17,000 SOL the 10-Q reports, bought the day before.",
@@ -80,11 +111,23 @@
           }
         },
         {
-          "text": "The seed was staked on the evening of 2 Dec 2025, the night before the fund began trading, on HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT. That validator took its first stake in the same epoch.",
-          "tx": "https://solscan.io/tx/5m2wh4KsEE7b9D9SqCJ2o7Zpoi7M76Sbwz3w6gsCeJNvou7KsaLikaCSX8bBc5hcNePswcG9RH7c4PnBngV57VAa"
+          "text": "The seed was staked on the evening of 2 Dec 2025, the night before the fund began trading. The validator took its first stake in the same epoch, and apart from dust all of its stake is in these accounts.",
+          "tx": "https://solscan.io/tx/5m2wh4KsEE7b9D9SqCJ2o7Zpoi7M76Sbwz3w6gsCeJNvou7KsaLikaCSX8bBc5hcNePswcG9RH7c4PnBngV57VAa",
+          "source": {
+            "label": "Launch release",
+            "url": "https://www.businesswire.com/news/home/20251203492959/en/Franklin-Templeton-Expands-Its-Digital-Asset-ETP-Suite-With-Launch-of-Franklin-Solana-ETF-SOEZ"
+          }
         },
         {
-          "text": "All 13 later deposits are whole 50,000-share creation units. Counting them gives 650,000 shares on 31 Mar and 30 Jun 2026, the 10-Q figures, with no deposits in the quarter the 10-Q reports no creations."
+          "text": "All 13 later deposits are whole 50,000-share creation units. Counting them gives 650,000 shares on 31 Mar and 30 Jun 2026, the 10-Q figures, with no deposits in the quarter the 10-Q reports no creations.",
+          "source": {
+            "label": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/0002057388/000114036126033217/ef20077165_10q.htm"
+          }
+        },
+        {
+          "text": "The only SOL that leaves is a monthly payout, 3,683.27 SOL over twelve payouts, to one deposit address. That address only ever receives the fund's creations, these payouts and the validator's commission.",
+          "tx": "https://solscan.io/tx/4bR6kvhvZfV8Qa1it4Pth5CijW7ahqBKg4oQAtMKGBDaowhdsy1THE8W8hdQcdVBZPnQg1WVxK1jr4GXJE51C8mR"
         }
       ]
     },
@@ -107,36 +150,68 @@
           }
         },
         {
-          "text": "The validator AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF went from about 31,000 SOL of stake before launch to 412,000 SOL two days after it.",
+          "text": "The validator went from about 31,000 SOL of stake before launch to 412,000 SOL two days after it.",
           "tx": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "text": "Creations and redemptions move in steps of about 2,000 SOL, the size of the fund's 25,000-unit basket.",
+          "source": {
+            "label": "Prospectus",
+            "url": "https://cdn.prod.website-files.com/67166f7faf886e483962354e/6abfd749b5779163a2a28070_3iQ%20Solana%20Staking%20ETF_-_Final_Prospectus_-_EN%20-%20Amendment%20%28Final%29.pdf"
+          }
+        },
+        {
+          "text": "On 2 Oct 2026 the intake sent 956,610.16 SOL to the new custody wallet, which staked 966,000 SOL on the same validator four hours later.",
+          "tx": "https://solscan.io/tx/3UKVPQykgBgJcUYX9aUREGiPRU3dipRUi9Q8KUk3JVLkgA1sQUXDvqVjhevefNPbsFrewxrtQtdBhEDx6kWy7AE5",
+          "links": [
+            {
+              "label": "stake",
+              "url": "https://solscan.io/tx/2Jj2TDdeGVgX2sHPANqSa2CCjFibDLG1GekLrVqmwcaBHiiPZpzPXQsNtozXL1CCybHVH4ryt7MkUUShxEggtGia"
+            }
+          ]
         }
       ]
     },
     "21shares-asol": {
-      "summary": "21Shares' Swiss-listed staking ETP holds its SOL in Coinbase Custody stake accounts, about 90% of it on two validators. The SOL per unit in these accounts matches the product's published NAV, and its creations and redemptions come in whole baskets.",
+      "summary": "21Shares' Swiss-listed staking ETP holds its SOL in 71 Coinbase Custody stake accounts, about 90% of it on two validators. The SOL per unit in these accounts matches the product's NAV, and its creations and redemptions come in whole baskets.",
       "points": [
         {
-          "text": "On seven published dates from 31 Oct 2025 to 30 Oct 2026, the NAV divided by these accounts' SOL per unit gives a SOL price inside that day's range six times, and 0.1% above it once."
+          "text": "21Shares names Coinbase Custody and BitGo as the product's custodians and says it stakes the SOL it holds.",
+          "source": {
+            "label": "Factsheet",
+            "url": "https://cdn.21shares.com/uploads/current-documents/factsheets/all/Factsheet_ASOL.pdf"
+          }
         },
         {
-          "text": "436 of the 450 creations and redemptions of 500 SOL or more since 1 Jan 2025 are whole multiples of 2,500 units, within 0.1%. One is a 1,000,000-unit redemption of 658,550.12 SOL on 19 Nov 2025.",
-          "tx": "https://solscan.io/tx/5Uojasz1z8ho9Jq5WYWipt1Jf5jwym29fecbQ3SR1WHVutQnePUYJuhUtrKd9kPUH8yc1S6tfHAcyUt3nkzp4yJ7"
-        },
-        {
-          "text": "On 30 Oct 2026 the product had 8,811,000 units at 0.66792 SOL each, 5,885,043 SOL. These accounts held 99.3% of it.",
+          "text": "On seven published dates from 31 Oct 2025 to 30 Oct 2026, the NAV divided by these accounts' SOL per unit gives a SOL price inside that day's range six times, and 0.1% above it once.",
           "source": {
             "label": "Product page",
             "url": "https://www.21shares.com/en-eu/product/asol"
           }
+        },
+        {
+          "text": "436 of the 450 creations and redemptions of 500 SOL or more since 1 Jan 2025 are whole multiples of 2,500 units. One is a 1,000,000-unit redemption of 658,550.12 SOL on 19 Nov 2025.",
+          "tx": "https://solscan.io/tx/5Uojasz1z8ho9Jq5WYWipt1Jf5jwym29fecbQ3SR1WHVutQnePUYJuhUtrKd9kPUH8yc1S6tfHAcyUt3nkzp4yJ7"
+        },
+        {
+          "text": "On 30 Oct 2026 the product had 8,811,000 units at 0.66792 SOL each, 5,885,043 SOL. These accounts held 99.3% of it."
+        },
+        {
+          "text": "The main validator paid 19 monthly rebates, 26,055.07 SOL in all, into these accounts between May 2025 and Oct 2026. These accounts are 97.6% of its stake.",
+          "tx": "https://solscan.io/tx/3KCJ7q4gex1uj1tpPr6AhRjQhvMLaNFZCB4YLLRCWDB4rfSKHLf776LuALDdEgFEN1JGGjQRweqZ7WTg5LJAVbup"
         }
       ]
     },
     "21shares-tsol": {
-      "summary": "21Shares' US staking ETF holds its SOL mainly in Coinbase Custody stake accounts on three validators, plus the fund's intake, routing and reward accounts. The holdings reconcile with its filings at every reporting date checked.",
+      "summary": "21Shares' US staking ETF holds its SOL mainly in 12 Coinbase Custody stake accounts on three validators, plus the fund's intake, routing and reward accounts. The holdings reconcile with its filings at every reporting date checked.",
       "points": [
         {
           "text": "Seed: the 1 Oct 2025 seed of 20,000 shares for $439,859 arrived that day as 2,000.00 SOL, 0.1 SOL per share.",
-          "tx": "https://solscan.io/tx/3Li95TrVLoEJKfuAapYrmzNTNePxkzMCKG7au2FK5gFyR8HRYdP2tXP2F6ZFcc67GhdNrdbmNGDKsz4HB6F2Agzc"
+          "tx": "https://solscan.io/tx/3Li95TrVLoEJKfuAapYrmzNTNePxkzMCKG7au2FK5gFyR8HRYdP2tXP2F6ZFcc67GhdNrdbmNGDKsz4HB6F2Agzc",
+          "source": {
+            "label": "10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/2028834/000121390026035800/ea0281519-10k_21shares.htm"
+          }
         },
         {
           "text": "The 10-Q reports one in-kind contribution of 2,912.6786 SOL in Q2 2026. On 9 Jun 2026, 2,912.678650938 SOL arrived in these accounts.",
@@ -148,11 +223,22 @@
         },
         {
           "text": "On-chain against reported: 46,542.85 against 46,545.34 SOL on 31 Dec 2025, and 38,684.35 against 38,682.94 SOL on 30 Jun 2026."
+        },
+        {
+          "text": "781,999.99 SOL arrived on 19 Nov 2025, the day after listing. About 807,000 SOL left between 28 Nov and 4 Dec 2025; the 10-K reports 806 baskets redeemed in Q4 2025.",
+          "source": {
+            "label": "10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/2028834/000121390026035800/ea0281519-10k_21shares.htm"
+          }
+        },
+        {
+          "text": "One of the validators is in effect the fund's own: it took its first stake in launch week, the fund is about 96% of its stake, and its vote account paid SOL into a fund account.",
+          "tx": "https://solscan.io/account/8nshUCt7FvxGRphfmiqAr9wdkRMrktfuS7YMhaaP3oUV"
         }
       ]
     },
     "purpose-soll": {
-      "summary": "Purpose's Toronto-listed fund holds its SOL in a Gemini custody wallet, a Coinbase custody vault and stake accounts delegated to Purpose's own validator. The prospectus names Gemini and Coinbase as its sub-custodians, and the fund's financial statements match the chain to the SOL.",
+      "summary": "Purpose's Toronto-listed fund holds its SOL in a Gemini custody wallet, a Coinbase custody vault and stake accounts on Purpose's own validator. The prospectus names Gemini and Coinbase as its sub-custodians, and the fund's financial statements match the chain to the SOL.",
       "points": [
         {
           "text": "On 30 Jun 2026 the schedule of investments reports 263,569 SOL unstaked and 750 SOL staked. On-chain that day the two custody wallets held 263,569.66 SOL and three stake accounts held 750.05 SOL.",
@@ -162,16 +248,31 @@
           }
         },
         {
-          "text": "Purpose runs its own Solana validators. The fund's first stake account, opened in Jul 2025, and all current ones are delegated to purPoSEsip98bLpbh4K7GKZYSdRmEJJKdxSvL6sg3uX.",
-          "tx": "https://solscan.io/account/purPoSEsip98bLpbh4K7GKZYSdRmEJJKdxSvL6sg3uX"
+          "text": "Purpose says it runs its own Solana validators. The fund's first stake account, opened in Jul 2025, and all current ones are delegated to Purpose's validator, hosted in Toronto.",
+          "tx": "https://solscan.io/account/purPoSEsip98bLpbh4K7GKZYSdRmEJJKdxSvL6sg3uX",
+          "source": {
+            "label": "Purpose release",
+            "url": "https://www.purposeinvest.com/thoughtful/purpose-investments-becomes-first-digital-asset-etf-manager-in-canada-to-operate-a-three-sub-custodian-model-adding-anchorage-digital-bank"
+          }
         },
         {
-          "text": "The Gemini wallet's first transaction came two days after the fund's 15 Apr 2025 launch. In Feb and Mar 2026 it moved 314,235 SOL into the new Coinbase custody vault."
+          "text": "The Gemini wallet's first transaction came two days after the fund's 15 Apr 2025 launch. In Feb and Mar 2026 it moved 314,235 SOL into the new Coinbase custody vault.",
+          "source": {
+            "label": "Prospectus",
+            "url": "https://documents.purposeinvest.com/Docs/SOLL/prospectus/en/Purpose%20Solana%20ETF%20Prospectus%202025-04-11.pdf"
+          }
+        },
+        {
+          "text": "The issuer's page showed 260,915.77 SOL on 11 Nov 2026; these accounts held 260,394.35 SOL that afternoon.",
+          "source": {
+            "label": "Fund page",
+            "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
+          }
         }
       ]
     },
     "bitwise-bsol-eu": {
-      "summary": "Bitwise Europe's Solana staking ETP holds its SOL in one BitGo custody wallet and the stake accounts it controls, all delegated to Bitwise's own validator, Bitwise Onchain Solutions 02. The administrator's weekly balance report matches the chain within a few SOL.",
+      "summary": "Bitwise Europe's Solana staking ETP holds its SOL in one BitGo custody wallet and the 23 stake accounts it controls, all on Bitwise's own validator, Bitwise Onchain Solutions 02. The administrator's weekly balance report matches the chain within a few SOL.",
       "points": [
         {
           "text": "Weekly balance report: 178,032.76 SOL of collateral on 12 Nov 2026 against 178,035.26 SOL on-chain that day, and 219,504.09 against 219,504.83 SOL on 5 Nov.",
@@ -182,7 +283,18 @@
         },
         {
           "text": "Units fell from 4,071,100 to 3,291,100 between 5 and 12 Nov 2026. On 12 Nov the wallet unstaked 42,735.70 SOL and sent 42,729.37 SOL out for the redemption.",
-          "tx": "https://solscan.io/tx/xRL4vxww3ZL8SZgTcxjmH7GmnUa5vnTyCnt2a6j7TUoq7uybWMyJtZD7qrbYFquibRp4UNYrGicdBuzymmmBPhB"
+          "tx": "https://solscan.io/tx/xRL4vxww3ZL8SZgTcxjmH7GmnUa5vnTyCnt2a6j7TUoq7uybWMyJtZD7qrbYFquibRp4UNYrGicdBuzymmmBPhB",
+          "source": {
+            "label": "Product page",
+            "url": "https://bitwiseinvestments.eu/products/bitwise-solana-staking-etp/"
+          }
+        },
+        {
+          "text": "All stake is on one validator whose on-chain validator info names it Bitwise Onchain Solutions 02 and links to Bitwise's own site.",
+          "source": {
+            "label": "Proof of holdings",
+            "url": "https://bitwiseinvestments.eu/resources/proof-of-holdings/"
+          }
         },
         {
           "text": "The predecessor wallet received its first SOL on 2 Dec 2024, the day before the product's issue date, and moved 414,022.76 SOL into the current wallet in Apr and May 2026."
@@ -200,22 +312,44 @@
           }
         },
         {
-          "text": "39 of the 41 creations and redemptions since Dec 2025 are whole multiples of 1,000 units times the SOL per unit. The SOL per unit implied by these flows falls 1.948% a year, which is the product's 1.95% fee."
+          "text": "39 of the 41 creations and redemptions since Dec 2025 are whole multiples of 1,000 units times the SOL per unit. The SOL per unit implied by these flows falls 1.948% a year, the product's 1.95% fee.",
+          "source": {
+            "label": "Product page",
+            "url": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/"
+          }
+        },
+        {
+          "text": "Both vaults send round-amount sweeps to the same address that takes sweeps from Bitwise's Solana staking ETP, and redemptions go to the same two addresses that staking ETP uses."
         },
         {
           "text": "On 11 Dec 2025 the holdings moved from the predecessor vault, in use since Dec 2021, to the current account.",
-          "tx": "https://solscan.io/tx/2L8rqotVi7wPmzpiYTw81oYnZSJtbFmFaDrMuQjjSGMespte3KAWkjnFhqSk523g2kxcLKnHPM4VZvkoEbA2awoo"
+          "tx": "https://solscan.io/tx/2L8rqotVi7wPmzpiYTw81oYnZSJtbFmFaDrMuQjjSGMespte3KAWkjnFhqSk523g2kxcLKnHPM4VZvkoEbA2awoo",
+          "source": {
+            "label": "Final terms",
+            "url": "https://bitwiseinvestments.eu/resources/terms_and_conditions/esol_final_terms_2025-01-15.pdf"
+          }
         }
       ]
     },
     "hashdex-nciq": {
-      "summary": "Hashdex's crypto index ETF keeps its coins in one Coinbase Prime custody account: two Bitcoin vaults, an Ethereum vault with its staking addresses, and SOL stake accounts. They move together whenever the fund creates or redeems shares. The fund also uses BitGo and Fidelity Digital Asset Services as custodians, and its unstaked SOL is pooled at Coinbase, so part of its holdings cannot be seen at addresses of its own.",
+      "summary": "Hashdex's crypto index ETF keeps its coins in one Coinbase Prime custody account: two Bitcoin vaults, an Ethereum vault with its staking addresses, and SOL stake accounts. They move together whenever the fund creates or redeems shares. The fund also uses BitGo and Fidelity Digital Asset Services, and its unstaked SOL is pooled at Coinbase, so part of its holdings is not at addresses of its own.",
       "points": [
         {
-          "text": "The BTC vault and the ETH vault were both first funded on 14 Feb 2025, the day the fund began trading."
+          "text": "The BTC vault and the ETH vault were both first funded on 14 Feb 2025, the day the fund began trading.",
+          "source": {
+            "label": "Fund page",
+            "url": "https://hashdex-etfs.com/NCIQ"
+          }
         },
         {
-          "text": "On 6 Aug, 21 Aug and 3 Sep 2026 the BTC, ETH, XRP and SOL legs received creations within four minutes of each other. Every leg is a whole number of 10,000-share baskets."
+          "text": "On 6 Aug, 21 Aug and 3 Sep 2026 the BTC, ETH, XRP and SOL legs received creations within four minutes of each other. Every leg is a whole number of 10,000-share baskets.",
+          "source": {
+            "label": "10-Q Q2 2026",
+            "url": "https://www.sec.gov/Archives/edgar/data/2031069/000121390026088407/ea0301008-10q_hashdex.htm"
+          }
+        },
+        {
+          "text": "On 28 Sep and 9 Oct 2026 all four legs paid redemptions within 25 minutes of each other."
         },
         {
           "text": "Hashdex amended the trust to allow staking on 23 Jul 2026. The next day the ETH vault began funding staking addresses and three SOL stake accounts were opened.",
@@ -227,13 +361,36 @@
       ]
     },
     "virtune": {
-      "summary": "Virtune, the Swedish ETP issuer, holds the reserves of its products in Coinbase Custody addresses on Bitcoin, Ethereum, Solana, Arbitrum and Avalanche. Each address is tied to one product by that product's own published data: a Chainlink Proof of Reserve feed or the coin per ETP on its product page.",
+      "summary": "Virtune, the Swedish ETP issuer, holds the reserves of 12 products in Coinbase Custody addresses on Bitcoin, Ethereum, Solana, Arbitrum and Avalanche. Each address is tied to one product by that product's own published data: a Chainlink Proof of Reserve feed or the coin per ETP on its product page.",
       "points": [
         {
-          "text": "Products with a Chainlink Proof of Reserve feed, Solana included: the vault balance equals the feed, in most cases to the last unit, and each step in the feed is a transfer of the same size into or out of the vault."
+          "text": "Products with a Chainlink Proof of Reserve feed, Solana included: the vault balance equals the feed, in most cases to the last unit, and each step in the feed is a transfer of the same size into or out of the vault.",
+          "source": {
+            "label": "Virtune PoR notice",
+            "url": "https://www.virtune.com/en/news/proof-of-reserves"
+          }
         },
         {
-          "text": "Products that publish coin per ETP: the vaults sit 0.03% to 0.09% above the published figure, because the page accrues the fee daily while the vault pays it monthly. Within one fund the offset is the same on unrelated coins."
+          "text": "Solana: 18 steps in the SOL reserve feed since Jul 2026 equal one creation or redemption of these accounts to the lamport, for example -3,683.349478286 SOL on 29 Oct 2026.",
+          "tx": "https://solscan.io/tx/3H8Hew9MSZdMVocDj8qQQ7rMMsDMJqQP2nNc8Vaa7a6qAUkTNe2RdDJAYhJTwaRLEVbf6azXrcC9kKiGZwKKr6yT",
+          "source": {
+            "label": "Staked Solana ETP",
+            "url": "https://www.virtune.com/en/product/solana"
+          }
+        },
+        {
+          "text": "Virtune names Coinbase and Figment as its staking partners. 95 of the 97 SOL stake accounts are on Coinbase and Figment validators, and the oldest was created on Virtune's inception date.",
+          "source": {
+            "label": "Staked Solana ETP",
+            "url": "https://www.virtune.com/en/product/solana"
+          }
+        },
+        {
+          "text": "Products that publish coin per ETP: the vaults sit 0.03% to 0.09% above the published figure, because the page accrues the fee daily while the vault pays it monthly. Within one fund the offset is the same on unrelated coins.",
+          "source": {
+            "label": "Top 10 Index ETP",
+            "url": "https://www.virtune.com/en/product/top10sek"
+          }
         }
       ]
     },
@@ -260,15 +417,23 @@
       "summary": "VanEck's Solana ETF holds its SOL in one wallet and the stake accounts it controls, all delegated to the validator run by SOL Strategies. The staked share at these addresses matches the share VanEck publishes.",
       "points": [
         {
-          "text": "81.9% of the SOL at these addresses is staked. VanEck's page shows 81.72% staked as of 30 Nov 2026."
+          "text": "81.9% of the SOL at these addresses is staked. VanEck's page shows 81.72% staked as of 30 Nov 2026.",
+          "source": {
+            "label": "Holdings page",
+            "url": "https://www.vaneck.com/us/en/investments/solana-etf-vsol/holdings/"
+          }
         },
         {
           "text": "Every stake account has the same staker authority, 4SiHDfKCEeRykLXVJDUytAALxixpf68YQjPzduNDeEJT, which manages no other accounts.",
           "tx": "https://solscan.io/account/4SiHDfKCEeRykLXVJDUytAALxixpf68YQjPzduNDeEJT"
         },
         {
-          "text": "All stake is on oRAnGeU5h8h2UkvbfnE5cjXnnAa4rBoaxmS4kbFymSe, the validator of SOL Strategies.",
-          "tx": "https://solscan.io/account/oRAnGeU5h8h2UkvbfnE5cjXnnAa4rBoaxmS4kbFymSe"
+          "text": "All stake is on the Orangefin validator of SOL Strategies, which VanEck chose as the fund's staking provider at launch.",
+          "tx": "https://solscan.io/account/oRAnGeU5h8h2UkvbfnE5cjXnnAa4rBoaxmS4kbFymSe",
+          "source": {
+            "label": "The Block",
+            "url": "https://www.theblock.co/post/378985/sol-strategies-staking-vaneck-solana-etf"
+          }
         }
       ]
     },
@@ -280,6 +445,13 @@
         },
         {
           "text": "Each authority wallet is both staker and withdrawer of its accounts and stakes with one validator: 2hK2uke7ssm7QuBzbrgxBs2aStmFmdKyC12yV2iwvvPm, FKBPfTuoqdF9yTmMJowTukend68EnyWXQXdc5Cxd5rSa or DgPHEon4S2ArZ5m1NaNNyCbhr8Gh2fsMN7vAjx71GGq9."
+        },
+        {
+          "text": "The fund's 10-Q for 30 Sep 2026 reports the SOL these wallets are checked against.",
+          "source": {
+            "label": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/2063380/000119312526460394/fsol-20260930.htm"
+          }
         }
       ]
     },
@@ -304,13 +476,42 @@
       ]
     },
     "solana-company": {
-      "summary": "Solana Company (formerly Helius Medical Technologies) runs a validator called Sol Prime. Its location, network, commission and Jito activation dates, stake and governance votes line up with what the company has disclosed. The wallets that stake to it are tied together by shared deposit addresses, funding patterns and timing.",
+      "summary": "Solana Company (formerly Helius Medical Technologies) runs a validator called Sol Prime, whose vote and identity keys both start with hsdt, its ticker. Its location, commission and Jito activation dates, stake and governance votes line up with what the company has disclosed. The wallets that stake to it are tied together by shared deposit addresses, funding patterns and timing.",
       "points": [
         {
-          "text": "The transfers behind the company's discounted SOL purchase from the Solana Foundation line up with the dates it announced: 22 and 29 Sep and 6, 10, 23 and 29 Oct 2025."
+          "text": "The transfers behind the company's SOL purchases line up with the dates it announced: 22 and 29 Sep and 6, 10, 23 and 29 Oct 2025.",
+          "source": {
+            "label": "First purchases",
+            "url": "https://www.globenewswire.com/news-release/2025/09/22/3153779/0/en/Helius-NASDAQ-HSDT-Begins-Purchases-of-SOL-the-Native-Asset-of-Solana-Blockchain.html"
+          },
+          "links": [
+            {
+              "label": "29 Oct holdings",
+              "url": "https://www.globenewswire.com/news-release/2025/10/29/3176511/0/en/solana-company-announces-updated-sol-holdings-and-industry-leading-staking-yield.html"
+            }
+          ]
         },
         {
-          "text": "Sol Prime's commission and Jito activation dates and its governance votes match the timeline and voting preferences the company has made public."
+          "text": "The company says its first institutional validator cluster runs in Tokyo. Sol Prime runs in Tokyo, on a network used by Tokyo bare-metal hosts.",
+          "tx": "https://solscan.io/account/hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT",
+          "source": {
+            "label": "Q2 2026 results",
+            "url": "https://www.sec.gov/Archives/edgar/data/1610853/000161085326000005/pressreleaseexhibit991.htm"
+          }
+        },
+        {
+          "text": "Sol Prime's governance votes match the positions the company published for the first Solana votes it took part in.",
+          "source": {
+            "label": "Votes release",
+            "url": "https://ir.heliusmedical.com/news-releases/news-release-details/solana-company-announces-positions-and-votes-first-solana"
+          }
+        },
+        {
+          "text": "The company added Coinbase, BitGo and Anchorage as custodians in Oct 2025; the staking wallets are funded through those custodians and FalconX.",
+          "source": {
+            "label": "Custodians release",
+            "url": "https://www.globenewswire.com/news-release/2025/10/10/3164820/0/en/Preeminent-SOL-Treasury-Vehicle-Solana-Company-NASDAQ-HSDT-Adds-Coinbase-BitGo-and-Anchorage-Digital-as-Custodians.html"
+          }
         },
         {
           "text": "On 4 Dec 2026 one more wallet staking to Sol Prime, DZmuCz5rndVAYMdFmGfmJ5QrG68w8F9npzSo7aAqrbio, was added: it was funded from a wallet already in the cluster.",
@@ -353,6 +554,19 @@
           "tx": "https://mempool.space/address/bc1qm8955nwl67lw96ew03g9a0f2adl5nt2uqp79my"
         },
         {
+          "text": "The ministry sold part of the gift in online auctions from Mar to May 2025. Three peel chains paid 15 whole-BTC lots, 235 BTC in all, the amount the ministry said it had transferred, and kept the rest.",
+          "source": {
+            "label": "Ceske noviny",
+            "url": "https://www.ceskenoviny.cz/index_view.php?id=2683866"
+          },
+          "links": [
+            {
+              "label": "Forbes Cesko",
+              "url": "https://forbes.cz/casova-osa-bitcoinove-kauzy-od-trziste-na-darknetu-ke-konci-ministra-spravedlnosti/"
+            }
+          ]
+        },
+        {
           "text": "Police secured the ministry's remaining bitcoin in Aug 2025. On 2 Sep 2026 the justice minister said the coins are blocked by the criminal proceedings.",
           "source": {
             "label": "ČT24",
@@ -370,7 +584,13 @@
           "source": {
             "label": "heise",
             "url": "https://heise.de/-11098655"
-          }
+          },
+          "links": [
+            {
+              "label": "Eurojust",
+              "url": "https://www.eurojust.europa.eu/news/cryptocurrency-mixing-service-used-launder-money-taken-down"
+            }
+          ]
         },
         {
           "text": "The swept inputs include the vanity address 1CrypMixXWtTjYGCM5ZJmyQYP1Y39P7aLM, active since 2016, the year Zurich prosecutors say the service began.",
@@ -378,6 +598,9 @@
             "label": "Kanton Zürich",
             "url": "https://www.zh.ch/de/news-uebersicht/medienmitteilungen/2025/12/251201f_crypto.html"
           }
+        },
+        {
+          "text": "Since then the only outflows are monthly payments on the first business day, sized by the days they cover: about 0.45% a year of the balance, in line with a custody fee charged from the day of the seizure."
         }
       ]
     },
@@ -397,6 +620,9 @@
             "label": "Ministry of Justice",
             "url": "https://www.moj.gov.tw/2204/2795/2796/204533/post"
           }
+        },
+        {
+          "text": "Four token amounts in the ministry's inventory of 31 Oct 2025 equal, to the last decimal, the balance of one platform account that day, for example 14,628.73 LPT on Ethereum and 6,385.92 TWT on BNB Chain."
         }
       ]
     },
@@ -421,6 +647,20 @@
             "label": "Banque des Territoires",
             "url": "https://www.banquedesterritoires.fr/actifs-numeriques-service-conservation-securisee"
           }
+        },
+        {
+          "text": "AGRASC tendered for a provider to sell seized crypto, with offers due 7 Nov 2025, and named its providers in Apr 2026. From 30 Mar 2026, 31 vaults paid one disposal wallet, which passes the funds on to the broker Trade Republic and two other addresses.",
+          "tx": "https://etherscan.io/tx/0x1429720365e66c43282386a8ae70d0dd134c3a6caf09bf63d3b6e00814f188f0",
+          "source": {
+            "label": "BOAMP tender",
+            "url": "https://www.boamp.fr/telechargements/FILES/PDF/2025/09/25-105768.pdf"
+          },
+          "links": [
+            {
+              "label": "Chainwire",
+              "url": "https://chainwire.org/2026/04/15/tradias-asset-reality-and-tangany-selected-for-frances-multi-year-framework-for-the-sale-of-seized-cryptocurrencies-first-liquidations-successfully-completed/"
+            }
+          ]
         }
       ]
     },
@@ -444,13 +684,24 @@
       "summary": "The iShares Bitcoin ETP keeps its bitcoin in Coinbase custody addresses, with Coinbase Luxembourg as custodian. Creations and redemptions come in whole securities at the product's daily entitlement, and the balance tracks the reported holdings at every reporting date.",
       "points": [
         {
-          "text": "Launch: the first deposits arrive on 19 Mar 2025, a day after inception: 600.1328 BTC at exactly 0.0001 BTC per security."
+          "text": "Launch: the first deposits arrive on 19 Mar 2025, a day after inception: 600.1328 BTC at exactly 0.0001 BTC per security.",
+          "source": {
+            "label": "Base prospectus",
+            "url": "https://www.ishares.com/gls-download/literature/prospectus/ishares-digital-assets-ag-base-prospectus-7-oct-2025.pdf"
+          }
         },
         {
           "text": "Across all 24 steps of the product's BTC entitlement since launch, the BTC per security on-chain changes one trading day after the iShares product data.",
           "source": {
             "label": "Product page",
             "url": "https://www.ishares.com/uk/professionals/en/products/337088"
+          }
+        },
+        {
+          "text": "These addresses hold 96.2% to 96.8% of the reported BTC at every date checked, for example 15,041.78 of 15,642 BTC on 30 Jun 2026, and grow in step with it.",
+          "source": {
+            "label": "Interim report 2026",
+            "url": "https://www.ishares.com/gls-download/literature/semi-annual-report/isharesdigitalassetsag-interim26-en.pdf"
           }
         },
         {
@@ -466,11 +717,21 @@
           "source": {
             "label": "Product page",
             "url": "https://coinshares.com/etp/physical-bitcoin/"
-          }
+          },
+          "links": [
+            {
+              "label": "Factsheet",
+              "url": "https://coinshares.com/en/d/etp/factsheet/physical-btc/"
+            }
+          ]
         },
         {
           "text": "Creations arrive and redemptions leave in whole lots of securities at the published coin entitlement.",
-          "tx": "https://mempool.space/address/36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3"
+          "tx": "https://mempool.space/address/36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3",
+          "source": {
+            "label": "Coin entitlement",
+            "url": "https://coinshares.com/etp/coin-entitlement/"
+          }
         },
         {
           "text": "On 7 Dec 2026 the main vault moved 16,433 BTC to four fresh addresses. With them, the total matches the issuer's figure for that day.",
@@ -485,18 +746,24 @@
       "summary": "Invesco's physical Bitcoin ETN holds its bitcoin in Zodia Custody wallets: three cold vaults fed by one deposit wallet that receives creations.",
       "points": [
         {
-          "text": "The combined balance matches the published holdings.",
-          "tx": "https://mempool.space/address/3HFCECT7i7KihvhXh4ZPck8PyExGuDg691"
+          "text": "Zodia Custody says it holds the bitcoin of Invesco's BTIC in cold storage. The four addresses held 3,699.15 BTC when the product published 3,692 BTC, within 0.2%.",
+          "tx": "https://mempool.space/address/3HFCECT7i7KihvhXh4ZPck8PyExGuDg691",
+          "source": {
+            "label": "Zodia case study",
+            "url": "https://zodia-custody.com/case-studies/a-secure-springboard-into-bitcoin-etps/"
+          },
+          "links": [
+            {
+              "label": "BOLD Report",
+              "url": "https://bold.report/etfs/bitcoin/de-btic"
+            }
+          ]
         },
         {
           "text": "The large redemption days of Jun and Jul 2026 match vault outflows of the same size."
         },
         {
-          "text": "Creations arrive as whole lots of securities at the ETN's per-security entitlement.",
-          "source": {
-            "label": "Zodia case study",
-            "url": "https://zodia-custody.com/case-studies/a-secure-springboard-into-bitcoin-etps/"
-          }
+          "text": "Creations arrive as whole lots of securities at the ETN's per-security entitlement, and every vault traces back to the one deposit wallet."
         }
       ]
     },
@@ -504,7 +771,11 @@
       "summary": "The Global X 21Shares Bitcoin ETF on the ASX holds its bitcoin in three Coinbase Custody vaults. Two earlier vaults moved their full balances into them.",
       "points": [
         {
-          "text": "68 of the fund's 84 unit changes since Oct 2024 match a transfer into or out of these vaults, each equal to the change in units times that day's entitlement."
+          "text": "68 of the fund's 84 unit changes since Oct 2024 match a transfer into or out of these vaults, each equal to the change in units times that day's entitlement.",
+          "source": {
+            "label": "Fund page",
+            "url": "https://www.globalxetfs.com.au/funds/ebtc/"
+          }
         },
         {
           "text": "The BTC moved per unit falls smoothly from 0.0000971690 in Nov 2024 to 0.0000962372 in Nov 2026, the 0.00009623 entitlement the fund publishes now."
@@ -512,6 +783,9 @@
         {
           "text": "On 14 Nov 2026 the vaults held 1,324.68 BTC, 97.2% of the 1,363.06 BTC implied by the fund's units and entitlement.",
           "tx": "https://mempool.space/address/bc1qav373ch95upect688lm9rly3n0w0nu9h0ungpk"
+        },
+        {
+          "text": "Creation lots reach the vaults from two custody accounts that share one fee payer, each lot a whole number of 10,000-unit blocks at the day's entitlement."
         }
       ]
     },
@@ -528,6 +802,19 @@
         },
         {
           "text": "Earlier figures line up too: 65.63 BTC against about 65.62 BTC on 30 Jun 2024, and 931.21 BTC against about 931.8 BTC on 30 Jun 2025."
+        },
+        {
+          "text": "Gemini announced its appointment as the fund's custodian. The fund publishes its holdings through a proof of reserves service.",
+          "source": {
+            "label": "Gemini",
+            "url": "https://www.gemini.com/blog/gemini-has-been-appointed-as-the-custodian-for-the-monochrome-bitcoin-etf"
+          },
+          "links": [
+            {
+              "label": "Proof of reserves",
+              "url": "https://www.hoseki.app/proof-of-reserves/monochrome-bitcoin-etf"
+            }
+          ]
         }
       ]
     },
@@ -556,6 +843,14 @@
           }
         },
         {
+          "text": "Virtune gives the inception date as 8 Sep 2023. The deposit address received its first funding that day, and the first creation, 23.695068 BTC, on 11 Sep.",
+          "tx": "https://mempool.space/tx/4f0a060a6a78b34326b57dcda54fcbd0f18e88ae5ff90b0dfb09719bc1df28bd",
+          "source": {
+            "label": "Product page",
+            "url": "https://www.virtune.com/en/product/bitcoin"
+          }
+        },
+        {
           "text": "The deposit address is funded by the authorised-participant wallets Virtune itself publishes, and creations and redemptions are whole lots at the published BTC per ETP."
         },
         {
@@ -573,6 +868,22 @@
             "label": "Product page",
             "url": "https://deutschedigitalassets.com/products/etp/xbti-dda-funds-physical-bitcoin-etp"
           }
+        },
+        {
+          "text": "Redemptions are paid to the wallet that Virtune lists as Flow Traders' redemption wallet, each a round number of notes at DDA's entitlement.",
+          "source": {
+            "label": "Entitlement file",
+            "url": "https://deutschedigitalassets.com/wp-content/uploads/product_uploads/funds/etps/xbti-dda-funds-physical-bitcoin-etp/Other%20Documents/2.%20Operational%20Documents/Bitcoin%20Entitlement(Bitcoin%20Factor)(EN).xlsx"
+          },
+          "links": [
+            {
+              "label": "Virtune AP list",
+              "url": "https://www.virtune.com/en/product/bitcoin"
+            }
+          ]
+        },
+        {
+          "text": "The product was issued on 15 Apr 2021 at 0.0001 BTC per note. The deposit address dates from its launch and forwards every creation to the vault."
         }
       ]
     },
@@ -580,15 +891,32 @@
       "summary": "The Xtrackers Galaxy Physical Bitcoin ETC keeps its collateral in three Zodia Custody addresses and one Coinbase Custody address, the custodians the issuer lists.",
       "points": [
         {
+          "text": "The issuer's list of custodians names Zodia Custody and Coinbase Custody, the two custodians of these addresses.",
+          "source": {
+            "label": "List of custodians",
+            "url": "https://etf.dws.com/de-de/AssetDownload/Index/dce06520-72a7-4ca5-93b0-0de43e074cc2/Xtrackers-Digital-Markets-ETC-AG-List-of-Custodians-notice.pdf"
+          }
+        },
+        {
           "text": "The issuer's financial statements report the BTC holdings at three dates, and these addresses match all three within 0.33%.",
           "source": {
             "label": "Financial statements",
             "url": "https://etf.dws.com/download/asset/111b18c3-06bc-4f50-b0f0-0125ccf0f95e"
-          }
+          },
+          "links": [
+            {
+              "label": "Interim statements",
+              "url": "https://etf.dws.com/download/asset/d93c8922-785a-417b-8aaf-8f0ac9a19f7c"
+            }
+          ]
         },
         {
           "text": "Most creations and redemptions are whole lots of 5,000 securities at the coin entitlement.",
           "tx": "https://mempool.space/address/3DAHPC7B1JvD4hcR8GW63MzY3dMnNbmnCc"
+        },
+        {
+          "text": "The deposit address received its first transfer on 25 Mar 2024, the issue date, and the 14 BTC seed two days later. Only the Zodia wallets fund the one Coinbase vault.",
+          "tx": "https://mempool.space/tx/8e4c6977b93d26734cb957fe7f9f9052cf06e0311074ae225e1a80835515dabf"
         }
       ]
     },
@@ -604,7 +932,18 @@
           }
         },
         {
-          "text": "The 10 and 13 Nov 2026 redemptions are exactly 100,000 and 110,000 units at 0.000217077 and 0.000217068 BTC per unit, the second being the entitlement DigitalX published for 12 Nov."
+          "text": "The 10 and 13 Nov 2026 redemptions are exactly 100,000 and 110,000 units at 0.000217077 and 0.000217068 BTC per unit, the second being the entitlement DigitalX published for 12 Nov.",
+          "source": {
+            "label": "Entitlement file",
+            "url": "https://www.digitalx.com/wp-content/uploads/2026/11/BTXX.ETF_.BEC_.20261112.csv"
+          }
+        },
+        {
+          "text": "An earlier vault took its first deposit the week the fund began trading and rolled into the current vault on 28 Feb 2025.",
+          "source": {
+            "label": "Fund page",
+            "url": "https://www.digitalx.com/bitcoin-etf"
+          }
         }
       ]
     },
@@ -617,6 +956,13 @@
           "source": {
             "label": "ETF Express",
             "url": "https://etfexpress.com/2026/11/26/switzerlands-first-spot-bitcoin-etf-begins-trading/"
+          }
+        },
+        {
+          "text": "BIT says the fund launched with 350 BTC held at AMINA Bank. The address received exactly 350.00000000 BTC in one output.",
+          "source": {
+            "label": "BIT release",
+            "url": "https://www.bit.com/pressroom/btc-etf"
           }
         },
         {
@@ -637,6 +983,26 @@
         {
           "text": "Each balance equals units times the published coin per unit within 0.06%.",
           "tx": "https://mempool.space/address/1Bx46EnVyvXMeYYSTJ1MUrrskd4QAZQWMK"
+        },
+        {
+          "text": "Flow Traders, the products' authorised participant, delivers the creations on both chains, and one operator sweeps the fees from all three vaults.",
+          "source": {
+            "label": "Final terms",
+            "url": "https://nxtassets.com/wp-content/uploads/2026/02/nxtAssetsGmbH-Final_Terms_NXTA01_Summaries2026.pdf"
+          }
+        },
+        {
+          "text": "Each vault's first deposit falls on its product's launch on Xetra or SIX.",
+          "source": {
+            "label": "Deutsche Borse",
+            "url": "https://xetra.com/xetra-en/newsroom/press-releases/list-press-releases/Deutsche-B-rse-welcomes-nxtAssets-as-a-new-crypto-ETN-issuer-on-Xetra-4306472"
+          },
+          "links": [
+            {
+              "label": "SIX",
+              "url": "https://www.six-group.com/en/newsroom/media-releases/2025/20250324-nxtassets-crypto-etp-issuer.html"
+            }
+          ]
         }
       ]
     },
@@ -652,6 +1018,14 @@
         },
         {
           "text": "The Bitcoin addresses are linked by vault-to-vault transfers from Mar 2024 to Sep 2025 and pay out to the same four deposit addresses."
+        },
+        {
+          "text": "The Ethereum vault that pays every ETH leg was funded on 1 Jul 2025 with 28,188.80 ETH from an earlier vault of the fund, itself funded in Feb 2023.",
+          "tx": "https://etherscan.io/tx/0xcc4921b63a9e2808db71fcd9dc3e234ce8eb66690a81150075c3b41e637ffcfb",
+          "source": {
+            "label": "Fund page",
+            "url": "https://bitwiseinvestments.com/crypto-funds/bitw"
+          }
         }
       ]
     },
@@ -659,16 +1033,29 @@
       "summary": "H100 Group's bitcoin treasury traces from its 2025 accumulation address, through a custody move in Oct 2026, into two current addresses.",
       "points": [
         {
-          "text": "The accumulation address follows H100's published purchases from about 200 BTC in Jun 2025 to 1,046.66 BTC in Sep 2025, including two final deposits of exactly 21 BTC.",
+          "text": "H100 bought its first bitcoin in Jun 2025. The accumulation address follows each published purchase, from about 200 BTC on 25 Jun 2025 to 628.22 BTC on 23 Jul.",
           "source": {
-            "label": "Press release",
+            "label": "25 Jun release",
+            "url": "https://mfn.se/a/h100-group/h100-group-acquires-19-38-btc-total-holdings-reach-200-21-btc"
+          },
+          "links": [
+            {
+              "label": "23 Jul release",
+              "url": "https://mfn.se/a/h100-group/h100-group-acquires-additional-117-93-btc-total-holdings-reach-628-22-btc"
+            }
+          ]
+        },
+        {
+          "text": "It reached 1,046.66 BTC in Sep 2025, with two final deposits of exactly 21 BTC.",
+          "source": {
+            "label": "Sep release",
             "url": "https://mfn.se/a/h100-group/h100-group-acquires-21-btc-total-holdings-reach-1-046"
           }
         },
         {
-          "text": "In Oct 2026 the balance moved on together with 4.39 BTC more from the address that delivered the earlier purchases. The two current addresses hold 1,051.05 BTC; H100 announced 1,051 BTC after buying 4.39 BTC.",
+          "text": "In Oct 2026 the balance moved on together with 4.39 BTC more from the address that delivered the earlier purchases. The two addresses then held 1,051.05 BTC; H100 announced 1,051 BTC after buying 4.39 BTC.",
           "source": {
-            "label": "Press release",
+            "label": "4.39 BTC release",
             "url": "https://mfn.se/a/h100-group/h100-group-acquires-4-39-btc-total-holdings-reach-1-051-btc"
           }
         }
@@ -678,10 +1065,18 @@
       "summary": "ProCap Financial, renamed Silvia, Inc. on 22 Sep 2026, holds its bitcoin in nine addresses. Each step from its 2025 purchases to these addresses matches a date and an amount in its SEC filings.",
       "points": [
         {
-          "text": "The 8-K says about 4,951 BTC moved between Anchorage custodial accounts at the 5 Dec 2025 closing; 4,950.458 BTC moved that day."
+          "text": "The 8-K says about 4,951 BTC moved between Anchorage custodial accounts at the 5 Dec 2025 closing; 4,950.458 BTC moved that day.",
+          "source": {
+            "label": "8-K Dec 2025",
+            "url": "https://www.sec.gov/Archives/edgar/data/2076163/000121390025120791/ea0268757-8k_procap.htm"
+          }
         },
         {
-          "text": "A custody split in Dec 2025 left 2,500 BTC on one side and 2,499.9995 BTC in five wallets on the other, the annual report's about 2,500 BTC at Anchorage and 2,500 BTC at BitGo."
+          "text": "A custody split in Dec 2025 left 2,500 BTC on one side and 2,499.9995 BTC in five wallets on the other, the annual report's about 2,500 BTC at Anchorage and 2,500 BTC at BitGo.",
+          "source": {
+            "label": "10-K 2025",
+            "url": "https://www.sec.gov/Archives/edgar/data/2076163/000149315226007352/form10-k.htm"
+          }
         },
         {
           "text": "Reported sales of 327 BTC by 23 Sep 2026 equal the 327.16 BTC sent from these addresses by 21 Sep 2026.",
@@ -704,7 +1099,11 @@
           }
         },
         {
-          "text": "Both addresses were emptied on 25 Oct 2025 within the same two hours. Where the coins are held since is not attributed yet."
+          "text": "Both addresses were emptied on 25 Oct 2025 within the same two hours. Where the coins are held since is not attributed yet.",
+          "source": {
+            "label": "Name change",
+            "url": "https://www.stocktitan.net/news/ANTE/air-net-technology-inc-announces-name-change-to-yueda-digital-mfo8bbpekb48.html"
+          }
         }
       ]
     },
@@ -715,9 +1114,15 @@
           "text": "Tranche 1 (240 ETH), Tranche 86 (178.524684 ETH) and Tranche 87 (74.367725 ETH) each arrive at the main vault on their issue date, to the wei.",
           "tx": "https://etherscan.io/address/0x5cb64FFeCeD08FFFC7AB8e280d0Fc389d1fA156F",
           "source": {
-            "label": "Final terms",
-            "url": "https://etf.deutsche-am.com/download/asset/019540e7-d49c-49dc-9472-3ad449895833"
-          }
+            "label": "Tranche 1 terms",
+            "url": "https://etf.deutsche-am.com/download/asset/eeed1b35-4387-459b-99fb-dbb0805dfc85"
+          },
+          "links": [
+            {
+              "label": "Tranche 86 terms",
+              "url": "https://etf.deutsche-am.com/download/asset/d884d0f5-8e15-4229-9bc8-330e3eb0e7f6"
+            }
+          ]
         },
         {
           "text": "Four outflows between 14 and 26 Oct 2026 equal 170,000, 600,000, 270,000 and 120,000 notes, exactly the 1,160,000-note fall between Tranche 86 and Tranche 87."
@@ -736,6 +1141,13 @@
         },
         {
           "text": "Since Jun 2025, 22 creations and redemptions in the fund's daily unit data show up as ETH transfers into or out of these vaults at the fund's ETH per unit."
+        },
+        {
+          "text": "The ETH moved per unit matches the entitlement the fund publishes, and both vaults were opened together on 15 Jun 2025 and deal with the same counterparties.",
+          "source": {
+            "label": "Fund page",
+            "url": "https://www.globalxetfs.com.au/funds/eeth/"
+          }
         }
       ]
     },
@@ -743,7 +1155,7 @@
       "summary": "The ETH of 3iQ's The Ether Fund sits in Coinbase Custody: one hub address and 1,183 validators whose withdrawal addresses are 12 dedicated addresses. Staked ETH sits on the beacon chain, which this site does not read yet, so only the hub and the withdrawal addresses count here.",
       "points": [
         {
-          "text": "On 12 Nov 2026 the fund had 2,344,194 units at 0.0162311 ETH, 38,048.9 ETH. The validators, the hub and the withdrawal addresses hold 38,065.5 ETH, within 0.05%.",
+          "text": "On 12 Nov 2026 the fund had 2,344,194 units at 0.0162311 ETH, 38,048.9 ETH. The validators, the hub and the withdrawal addresses held 38,065.5 ETH, within 0.05%.",
           "tx": "https://etherscan.io/address/0xee34fcaa27e5f9b6aec5cc193ada26fd0389587a",
           "source": {
             "label": "Fund page",
@@ -755,7 +1167,16 @@
           "source": {
             "label": "Redemption notice",
             "url": "https://www.3iq.io/press-media/the-ether-fund-announces-annual-redemption-payment-details-3"
-          }
+          },
+          "links": [
+            {
+              "label": "2025 notice",
+              "url": "https://www.3iq.io/press-media/the-ether-fund-announces-extent-of-participation-in-annual-redemption-2"
+            }
+          ]
+        },
+        {
+          "text": "Its custody move happened in the same block as the one of 3iQ's Ether Staking ETF, and both funds pay the same monthly payees."
         }
       ]
     },
@@ -768,6 +1189,16 @@
         },
         {
           "text": "Since Jun 2025, 19 of the 21 unit changes of 150,000 units or more match hub transfers at the fund's ETH per unit."
+        },
+        {
+          "text": "The 1,575,000-unit redemption of 1 Oct 2026 left the hub as one transfer at the fund's ETH per unit."
+        },
+        {
+          "text": "The hubs follow a staking cycle of fund, stake, exit and restake, and share their setup with 3iQ's The Ether Fund.",
+          "source": {
+            "label": "Fund page",
+            "url": "https://www.3iq.io/our-funds/ether-staking-etf"
+          }
         }
       ]
     },
@@ -777,7 +1208,14 @@
         {
           "text": "The 10-Q says the company pledged 2,990,005 AVAX on 10 Jul 2026 to a segregated account at Anchorage. That day its main wallet sent 5 + 2,990,000 = 2,990,005 AVAX to that account.",
           "source": {
-            "label": "10-Q",
+            "label": "10-Q Q3 2026",
+            "url": "https://www.sec.gov/Archives/edgar/data/2092446/000110465926126194/tmb-20260930x10q.htm"
+          }
+        },
+        {
+          "text": "The 10-Q's sale of 2,082,371 AVAX to the Avalanche Foundation and its 1,180,516 stAVAX at BitGo both appear at these addresses with the same amounts.",
+          "source": {
+            "label": "10-Q Q3 2026",
             "url": "https://www.sec.gov/Archives/edgar/data/2092446/000110465926126194/tmb-20260930x10q.htm"
           }
         },
@@ -790,14 +1228,31 @@
       "summary": "AVAX One Technology runs its AVAX through a BitGo enterprise and Coinbase custody wallets on the Avalanche C-Chain. Behind them, BitGo P-Chain wallets hold its validator stakes, which this site does not read yet.",
       "points": [
         {
-          "text": "The 10-Q says the company deployed about 829,989 AVAX for tAVAX. One of these wallets deposited exactly 829,989.0000 AVAX into tAVAX on 11 Feb 2026 and now holds 98.3% of all tAVAX.",
+          "text": "The 10-Q says the company deployed about 829,989 AVAX for tAVAX. One of these wallets deposited exactly 829,989.0000 AVAX into tAVAX on 11 Feb 2026 and later held 98.3% of all tAVAX.",
           "source": {
             "label": "10-Q",
             "url": "https://www.sec.gov/Archives/edgar/data/1826397/000149315226051431/form10-q.htm"
+          },
+          "links": [
+            {
+              "label": "Treehouse",
+              "url": "https://www.treehouse.finance/blog/avax-one"
+            }
+          ]
+        },
+        {
+          "text": "The company's dashboard shows holdings up by exactly 7,220,216.61 AVAX on 11 Nov 2025. That day a BitGo wallet took in 1.00 + 220,215.61 + 2,000,000 + 5,000,000 = 7,220,216.61 AVAX.",
+          "source": {
+            "label": "Dashboard",
+            "url": "https://analytics-avaxone.theblueprint.xyz/"
           }
         },
         {
-          "text": "The company's dashboard shows holdings up by exactly 7,220,216.61 AVAX on 11 Nov 2025. That day a BitGo wallet took in 1.00 + 220,215.61 + 2,000,000 + 5,000,000 = 7,220,216.61 AVAX."
+          "text": "The BitGo enterprise was set up when the private placement closed, and its wallets sweep the rewards of the company's own validators every month.",
+          "source": {
+            "label": "Holdings release",
+            "url": "https://www.prnewswire.com/news-releases/avax-ones-treasury-holdings-reach-over-13-8-million-avax-as-of-november-23--2025--302624238.html"
+          }
         }
       ]
     },
@@ -805,7 +1260,7 @@
       "summary": "CEA Industries keeps its BNB with Ceffu as primary custodian and pledges part of it in a segregated BitGo Prime collateral account in its own name. The attributed addresses are that collateral wallet and the address used to pledge into it, so the BNB at Ceffu is not counted here.",
       "points": [
         {
-          "text": "Pledged BNB was 27,588 on 30 Apr 2026, under a master loan agreement of that date, and 44,198 on 31 Jul 2026. The collateral wallet holds 44,198.119 BNB.",
+          "text": "Pledged BNB was 27,588 on 30 Apr 2026, under a master loan agreement of that date, and 44,198 on 31 Jul 2026. The collateral wallet held 44,198.119 BNB.",
           "source": {
             "label": "Company filing",
             "url": "https://www.sec.gov/Archives/edgar/data/1482541/000148254126000021/bnc-2026x06x22xpr.htm"
@@ -817,6 +1272,13 @@
             "label": "Asset security",
             "url": "https://www.bnbstandard.com/investors/asset-security"
           }
+        },
+        {
+          "text": "The company's public dashboard reports the BNB it holds and pledges, the figures these addresses are checked against.",
+          "source": {
+            "label": "Dashboard",
+            "url": "https://www.bnbstandard.com/dashboard"
+          }
         }
       ]
     },
@@ -824,10 +1286,277 @@
       "summary": "Hyperliquid Strategies' initial in-kind HYPE contribution sits in 47 HyperCore staking accounts. Their first staking deposits came right after the corporate closing and reconcile with the contribution the company disclosed.",
       "points": [
         {
-          "text": "The 47 accounts' initial staking deposits on 3 Dec 2025 total 12,517,591.95 HYPE, 0.05 HYPE less than the disclosed initial contribution."
+          "text": "The 47 accounts' initial staking deposits on 3 Dec 2025 total 12,517,591.95 HYPE, 0.05 HYPE less than the initial contribution the company disclosed.",
+          "source": {
+            "label": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/2078856/000119312526370281/purr-20260630.htm"
+          }
+        },
+        {
+          "text": "The accounts first delegated to the validator of Anchorage Digital."
         },
         {
           "text": "The same 47 accounts later moved 12,628,744.25 HYPE to the validator Hyperliquid Strategies x Unit in one coordinated migration, every delegation within 30.2 seconds."
+        }
+      ]
+    },
+    "german-government": {
+      "summary": "German authorities swept 401.35 BTC from the eXch swap service into this one address on 30 Apr 2025, the day the BKA and the Frankfurt cybercrime prosecutors (ZIT) shut eXch down. On 7 Aug 2025 the coins went in full to a German broker, and the address has been empty since.",
+      "points": [
+        {
+          "text": "The address had no history before 30 Apr 2025. That day four sweep-all transactions landed in it within 46 minutes, the date the authorities give for the seizure.",
+          "tx": "https://mempool.space/tx/943c34fe63cad4c1983d1091891dca69fdbe43bd392048901c0eb930935cb0eb",
+          "source": {
+            "label": "The Block",
+            "url": "https://www.theblock.co/post/353782/german-authorities-seize-38-million-worth-of-crypto-from-exch-exchange"
+          }
+        },
+        {
+          "text": "The sweeps emptied 305 eXch addresses: the service's hot wallets and 303 single-use deposit addresses funded between 6 and 30 Apr 2025 and never spent before.",
+          "tx": "https://mempool.space/tx/abac587432aba4eb59878304d5f950e7914071bf0bc24225d4b259f2d3788736"
+        },
+        {
+          "text": "401.35 BTC was worth about EUR 33.5M at that day's price. The authorities reported about EUR 34M seized across BTC, ETH, LTC and DASH.",
+          "source": {
+            "label": "Infosecurity",
+            "url": "https://www.infosecurity-magazine.com/news/german-police-shutter-exch-money"
+          }
+        },
+        {
+          "text": "The coins sat untouched for 99 days. On 7 Aug 2025 the full balance went, after a 0.001 BTC test, to a deposit address of the broker Trade Republic.",
+          "tx": "https://mempool.space/tx/334ed5d28f090c955eac66533bfd2d1bce68e447bd07b536b4f147b2c2d661d7"
+        },
+        {
+          "text": "The state of Hesse, home of the Frankfurt prosecutors, sells seized crypto through Bankhaus Scheich, which counts Trade Republic among its clients.",
+          "source": {
+            "label": "Borsen-Zeitung",
+            "url": "https://www.boersen-zeitung.de/banken-finanzen/bankhaus-scheich-geht-krypto-kooperation-mit-hessen-ein-01b5eeca-625d-11ec-9238-3774d74a769d"
+          },
+          "links": [
+            {
+              "label": "cash.ch",
+              "url": "https://www.cash.ch/news/top-news/frankfurter-bankhaus-will-100-kryptowahrungen-gegen-euro-handeln-511787"
+            }
+          ]
+        }
+      ]
+    },
+    "roswell-new-mexico": {
+      "summary": "Roswell, New Mexico set up the first strategic bitcoin reserve of a US city, funded by donations. This address received the first donation and every one since, and has never sent anything out.",
+      "points": [
+        {
+          "text": "The city's first gift was reported as about 0.0305 BTC. This address received 0.03048376 BTC on 28 Apr 2025, nine minutes after a small test transfer.",
+          "tx": "https://mempool.space/tx/e24ee65397bc14bc7193a69da92a8a36a5698ca2006702b4d8c0793fb51285d2",
+          "source": {
+            "label": "The Defiant",
+            "url": "https://thedefiant.io/news/blockchains/roswell-new-mexico-establishes-first-municipal-strategic-bitcoin-reserve-3000-9bec31de"
+          }
+        },
+        {
+          "text": "25 more deposits followed by 1 May 2025, as news of the reserve spread: 27 in all, 0.17428912 BTC."
+        },
+        {
+          "text": "Nothing has ever left the address. The city keeps donated bitcoin for at least ten years.",
+          "source": {
+            "label": "Digital Today",
+            "url": "https://www.digitaltoday.co.kr/en/view/58686/roswell-ufo-city-bitcoin-experiment-holds-donated-btc-for-at-least-10-years"
+          }
+        }
+      ]
+    },
+    "mobcast-holdings-inc": {
+      "summary": "WIZE (formerly Mobcast Holdings), a Tokyo-listed company, keeps its SOL in three stake accounts under one authority wallet, all on one validator. The SOL in them matches the total the company reports, staking rewards included.",
+      "points": [
+        {
+          "text": "After a purchase of about JPY 50 million in Nov 2026, WIZE reported 72,104 SOL including staking rewards. These accounts held 72,202 SOL in early Dec 2026.",
+          "source": {
+            "label": "WIZE release",
+            "url": "https://minkabu.jp/news/4671223"
+          },
+          "links": [
+            {
+              "label": "Coinotag",
+              "url": "https://en.coinotag.com/wize-adds-4592-solana-holdings-72104"
+            }
+          ]
+        },
+        {
+          "text": "That purchase, reported as 4,592 SOL, shows up as a new stake account of 4,596 SOL opened on 1 Dec 2026.",
+          "tx": "https://solscan.io/tx/4jFkArnxoWFqLgG62vBNvuEe7N6dJSdUYVN4udZ8H48gqPr78AxGDREURZNaDmBn6ASEAqt8Bm82p65Nm1L4rP21"
+        },
+        {
+          "text": "The main account, 67,549 SOL in Dec 2026, was opened on 3 Aug 2026, after WIZE handed the management of its Solana treasury to SBI VC Trade in Jun 2026. Its Jul 2026 release put holdings at 66,458 SOL.",
+          "tx": "https://solscan.io/tx/5eTa2ziZ8xbAHdPes6sSJ5ca6H3Cyz2FQHe6pmHu6wDEFjszohfaevQDo6bKPCtHDQwNJUp2anSZDb6gNTQH6WyZ",
+          "source": {
+            "label": "Solana Compass",
+            "url": "https://solanacompass.com/news/sbi-vc-trade-to-manage-wizes-solana-treasury-as-japans-biggest-financial-group-enters-sol-custody"
+          }
+        },
+        {
+          "text": "All three accounts are delegated to one validator, where they are 41.5% of the stake.",
+          "tx": "https://solscan.io/account/3vwstewNgWAwN2uyuJduoZVVhmiwvAbwCxrjeJG6bASy"
+        }
+      ]
+    },
+    "rex-osprey-ssk": {
+      "summary": "The REX-Osprey fund's SOL at addresses of its own sits in three stake accounts under one authority wallet, all on one validator. They hold about a third of the SOL the fund reports; the rest is not attributed yet.",
+      "points": [
+        {
+          "text": "REX-Osprey names Anchorage Digital as the fund's sole custodian and staking partner.",
+          "source": {
+            "label": "The Block",
+            "url": "https://www.theblock.co/post/360756/anchorage-custodian-rex-osprey-solana-staking-etf"
+          }
+        },
+        {
+          "text": "All three accounts have the same staker and withdraw authority and are delegated to one validator, where they are 75.3% of the stake.",
+          "tx": "https://solscan.io/account/FdGcvmbpebUwYA3vSywnagsaC3Tq3pAVmcR6VoxVcdV9"
+        },
+        {
+          "text": "The largest account, 124,674 SOL, was opened on 2 Nov 2026; a 34,860 SOL account followed on 2 Dec 2026.",
+          "tx": "https://solscan.io/tx/kQSSmHCbjSfQND23WiqEenKoNKSe15W91bpqHei2ejouJvJfTfD6VEkNBa9KBvmY3GXxPTwtt3EWMbTCDXGTxJn",
+          "source": {
+            "label": "Fund page",
+            "url": "https://www.rexshares.com/ssk/"
+          }
+        }
+      ]
+    },
+    "sharps-technology": {
+      "summary": "SkyAI, formerly Sharps Technology, built a Solana treasury from Aug 2025. These wallets were funded by FalconX, an investor in its placement, in the days after the placement closed, then staked with Jupiter and moved into Coinbase Prime custody when the company announced each step.",
+      "points": [
+        {
+          "text": "Sharps closed a private placement of over $400M for its Solana treasury on 28 Aug 2025. The first wallet received 230,419 SOL from FalconX two days later and 110,753 SOL on 1 Sep.",
+          "tx": "https://solscan.io/tx/k1g1qQRzaykHiwoZeNxwbt6esMEbNS2pqeEXXiZtw3PtyhLnggCT9z6A56F7H8Bovc8VCZV9gF6Nny1RaKzA2LX",
+          "source": {
+            "label": "Placement closed",
+            "url": "https://www.prnewswire.com/news-releases/sharps-technology-inc-closes-over-400-million-private-placement-launching-solana-digital-asset-treasury-strategy-302541544.html"
+          }
+        },
+        {
+          "text": "A second wallet took 114,686 SOL on 1 Sep and 270,000 SOL more from FalconX by 5 Sep. The company announced more than 2 million SOL on 2 Sep 2025.",
+          "tx": "https://solscan.io/tx/wE3jYpEARZu4yECfo7XuRs2Gseza5LohUdApPE15JSeGh5VH6n787TPzSsX9k1bXsqhrp4fKpGGKSobEkkK15w4",
+          "source": {
+            "label": "2M SOL release",
+            "url": "https://www.prnewswire.com/news-releases/sharps-technology-inc-acquires-over-2-million-sol-the-native-asset-of-solana-the-fastest-and-most-used-public-blockchain-302543683.html"
+          }
+        },
+        {
+          "text": "Sharps announced a staking partnership with Jupiter on 23 Sep 2025. The wallets' stake accounts are delegated to Jupiter's validator, the first from 18 Sep.",
+          "source": {
+            "label": "Jupiter release",
+            "url": "https://www.prnewswire.com/news-releases/sharps-technology-and-jupiter-exchange-announce-staking-partnership-to-accelerate-solana-adoption-302563898.html"
+          }
+        },
+        {
+          "text": "On 7 Oct 2025, two days before Sharps announced its move to Coinbase, 231,813 SOL went into a stake account controlled by Coinbase Prime custody.",
+          "tx": "https://solscan.io/tx/3f72LPordFugdt4nywq3maZPpQDuVG9zhF6DaDXg3WkMkzDNLQb8bPcVuP35fuGbtaEjUhb4zwfamfPPpnK1ADJK",
+          "source": {
+            "label": "Coinbase release",
+            "url": "https://www.prnewswire.com/news-releases/sharps-technology-expands-digital-asset-treasury-strategy-with-coinbase-302579160.html"
+          }
+        }
+      ]
+    },
+    "eightco-holdings": {
+      "summary": "Eightco Holdings, the largest Worldcoin (WLD) treasury company, reported 11,068 ETH and 277M WLD at the end of 2025. One wallet received exactly that ETH, and the WLD sits in fresh wallets filled in lockstep after the company's $270M placement closed.",
+      "points": [
+        {
+          "text": "Eightco closed its $270M private placement for a WLD treasury on 10 Sep 2025. The main wallet received its first transaction the evening before and had no history before it.",
+          "source": {
+            "label": "Placement closed",
+            "url": "https://www.nasdaq.com/press-release/eightco-holdings-inc-closes-270-million-private-placement-first-worldcoin-wld"
+          }
+        },
+        {
+          "text": "The main wallet received exactly 11,068 ETH, the figure in the company's year-end letter, from a wallet funded by Kraken, an investor in the placement. Most of that ETH has since moved on.",
+          "tx": "https://etherscan.io/tx/0xb4585f3b7e0ea828d10bb9fb4a45cafde0778e6e3a7ce0ce1b36e9104497ac01",
+          "source": {
+            "label": "Year-end letter",
+            "url": "https://www.prnewswire.com/news-releases/eightco-orbs-releases-year-end-chairmans-message-302651088.html"
+          }
+        },
+        {
+          "text": "On 19 Sep 2025 three fresh wallets each received 30M WLD, ten minutes apart. Seven more round transfers of 1.1M to 30M WLD followed into the same group until 23 Nov 2025.",
+          "tx": "https://etherscan.io/tx/0x0968fc60048e1a6e05ac8d5b3798bb184bedf84d4afe2c66bf33ccc9596c09c2"
+        },
+        {
+          "text": "The WLD is still at these addresses and is compared each day with the 277M WLD the company reported."
+        }
+      ]
+    },
+    "enlivex": {
+      "summary": "Enlivex Therapeutics moved its treasury into RAIN, the token of the Rain prediction market protocol, from Nov 2025. Its RAIN sits in 12 wallets on Arbitrum, all funded by one control wallet, and their total matches the company's reported holding.",
+      "points": [
+        {
+          "text": "Enlivex announced a $212M private placement on 24 Nov 2025 to build a RAIN treasury. The 12 wallets were first funded from 11 Nov 2025 by the same control wallet.",
+          "source": {
+            "label": "Placement release",
+            "url": "https://www.globenewswire.com/news-release/2025/11/24/3193408/0/en/Enlivex-Announces-212-000-000-Private-Placement-to-Initiate-World-s-First-Prediction-Markets-Digital-Asset-Treasury-Strategy-via-RAIN-token-Accumulation-and-the-Appointment-of-Matt.html"
+          }
+        },
+        {
+          "text": "On 24 Mar 2026 Enlivex bought 3,030,303,030 RAIN from the Rain Foundation. A transfer of that size went into this group.",
+          "tx": "https://arbiscan.io/tx/0x1135a2626be8801a5e0c6f69f42dac64298bc9874d99e1c89e23a446f7aaee69",
+          "source": {
+            "label": "Enlivex release",
+            "url": "https://investors.enlivex.com/press-releases/enlivex-announces-21-million-debt-financing-decentralized-prediction-markets-rain-token-related-updates-and-20-million-share-repurchase-program/"
+          }
+        },
+        {
+          "text": "The 12 wallets hold 78.82B RAIN together, the holding Enlivex reports in its annual report.",
+          "source": {
+            "label": "Form 20-F",
+            "url": "https://www.sec.gov/Archives/edgar/data/1596812/000121390026033857/ea0282960-20f_enlivex.htm"
+          }
+        }
+      ]
+    },
+    "hyperion-defi": {
+      "summary": "Hyperion DeFi holds part of its treasury on HyperEVM, Hyperliquid's EVM chain. This one wallet holds the two token positions the company lists in its annual report, to the unit.",
+      "points": [
+        {
+          "text": "The 10-K for 2025 lists 1,918,478.78 KNTQ tokens received by airdrop and 28,888 kmHYPE liquid staking tokens.",
+          "source": {
+            "label": "10-K 2025",
+            "url": "https://ir.hyperiondefi.com/sec-filings/all-sec-filings/content/0001104659-26-036286/hypd-20251231x10k.htm"
+          }
+        },
+        {
+          "text": "The wallet held 1,918,478.78 sKNTQ, the airdropped KNTQ staked in Kinetiq, and 28,888 kmHYPE: both figures exactly.",
+          "tx": "https://hyperevmscan.io/address/0x14a2cf7a40DA8dC1ef904615c0234e6ffcA880a1"
+        },
+        {
+          "text": "The kmHYPE came from a Kinetiq liquid staking transaction of this wallet.",
+          "tx": "https://hyperevmscan.io/tx/0xd629995f700408de80e0f0e143de6f3d754719ae4087c0e0cf5265e065c1c0bb"
+        }
+      ]
+    },
+    "anap-holdings": {
+      "summary": "ANAP Holdings, a Tokyo-listed company, buys bitcoin through SBI VC Trade and files every purchase to four decimals. Each purchase lands in this cold wallet with the exact quantity, and the wallet has never spent.",
+      "points": [
+        {
+          "text": "ANAP files each purchase as a Tokyo Stock Exchange disclosure, for example 18.6424 BTC on 16 Dec 2025 and 70.4485 BTC in Jan 2026.",
+          "source": {
+            "label": "Disclosure news",
+            "url": "https://www.neweconomy.jp/posts/530094"
+          }
+        },
+        {
+          "text": "Four disclosed purchases, 18.6424, 18.3803, 70.4485 and 9.1785 BTC, each arrived in this wallet with the exact amount, on the purchase day or the day after.",
+          "tx": "https://mempool.space/tx/6535dc3cfe48d32e18c087c6d98fc886179fdd18fd4684f8f9e149b9cdb15200",
+          "source": {
+            "label": "Jan 2026 disclosure",
+            "url": "https://www.neweconomy.jp/posts/540106"
+          }
+        },
+        {
+          "text": "Each time SBI VC Trade first moved the exact amount out of its hot wallet. In the surrounding weeks no other Bitcoin output has any of these four amounts.",
+          "tx": "https://mempool.space/tx/163a1f7dbf9c1287e275c81097758f4fece8cd35dc680cec68e09e1861eaeb60"
+        },
+        {
+          "text": "The wallet opened on 21 Nov 2025 with a 0.0002 BTC test from SBI VC Trade and 70.228 BTC an hour later. It has received ten times and never spent.",
+          "tx": "https://mempool.space/tx/00bbde0a805d755754a875deac4e1dce6bf81b7d8f5f300861138439f4702502"
         }
       ]
     }

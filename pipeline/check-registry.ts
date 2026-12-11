@@ -30,19 +30,23 @@ labels.forEach(([address], i) => {
 });
 
 // the "why these addresses" cases: one per registry entity, every link to an explorer or a public source
-type Case = { summary?: string; points?: { text?: string; tx?: string; source?: { label?: string; url?: string } }[] };
+type Link = { label?: string; url?: string };
+type Case = { summary?: string; points?: { text?: string; tx?: string; source?: Link; links?: Link[] }[] };
 const cases = readJson<{ cases: Record<string, Case> }>("data/registry/cases.json")?.cases ?? {};
 const ids = new Set(files.map((p) => p.split("/").pop()!.replace(/\.json$/, "")));
-const EXPLORER = /^https:\/\/(solscan\.io|mempool\.space|etherscan\.io)\/(tx|account|address)\/\w+$/;
+const EXPLORER = /^https:\/\/(solscan\.io|mempool\.space|etherscan\.io|arbiscan\.io|hyperevmscan\.io)\/(tx|account|address)\/\w+$/;
+const MAX_LINES = 10; // the summary and the points: a case stays short
 const PRIVATE = /docs\.google|drive\.google/i; // shared documents are not public sources
 for (const [id, c] of Object.entries(cases)) {
   if (!ids.has(id)) problems.push(`case ${id}: no registry entity with this id`);
   if (!c.summary?.trim()) problems.push(`case ${id}: no summary`);
   if (!c.points?.length) problems.push(`case ${id}: no points`);
+  if ((c.points?.length ?? 0) + 1 > MAX_LINES) problems.push(`case ${id}: more than ${MAX_LINES} lines`);
   for (const [i, p] of (c.points ?? []).entries()) {
     if (!p.text?.trim()) problems.push(`case ${id} point ${i + 1}: no text`);
     if (p.tx && !EXPLORER.test(p.tx)) problems.push(`case ${id} point ${i + 1}: tx is not an explorer link`);
-    if (p.source && (!p.source.label || !p.source.url?.startsWith("https://"))) problems.push(`case ${id} point ${i + 1}: source needs a label and an https url`);
+    for (const l of [p.source, ...(p.links ?? [])].filter(Boolean))
+      if (!l!.label || !l!.url?.startsWith("https://")) problems.push(`case ${id} point ${i + 1}: a link needs a label and an https url`);
   }
   if (PRIVATE.test(JSON.stringify(c))) problems.push(`case ${id}: links to a private source`);
 }
