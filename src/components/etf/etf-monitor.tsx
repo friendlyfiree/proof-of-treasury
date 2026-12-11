@@ -7,6 +7,7 @@ import { CELL, type FundRead, type MonRow, type MonState, readAll, serverSnapsho
 import { SLOTS_PER_EPOCH, TOLERANCE } from "@/lib/sol-live";
 import { VERIFY_ETFS_EVENT } from "@/lib/verify-etfs";
 import { VerifyCard } from "@/components/etf/verify-card";
+import { Logo } from "@/components/logo";
 
 const useMon = () => useSyncExternalStore(subscribe, snapshot, serverSnapshot);
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -237,10 +238,11 @@ export function EtfMonitor({ rows, epoch, earned }: { rows: MonRow[]; epoch: num
             <li
               key={fund.id}
               title={done && r ? [c && !c.same ? c.long : "", stakeNow(r)].filter(Boolean).join("; ") || undefined : undefined}
-              className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-border px-3 py-[3px] md:odd:border-r xl:odd:border-r-0"
+              className="grid grid-cols-[84px_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-border px-3 py-[3px] md:odd:border-r xl:odd:border-r-0"
             >
-              <Link href={`/entity/${fund.id}`} className="text-[12px] font-semibold text-accent hover:underline">
-                {fund.ticker}
+              <Link href={`/entity/${fund.id}`} className="flex min-w-0 items-center gap-1.5 text-[12px] font-semibold text-accent hover:underline">
+                <Logo src={fund.logo} name={fund.name} size={14} />
+                <span className="truncate">{fund.ticker}</span>
               </Link>
               <Bar n={fund.n} r={r} />
               <span className="flex items-baseline justify-end gap-1.5 text-[12px] leading-[18px] whitespace-nowrap tabular-nums">

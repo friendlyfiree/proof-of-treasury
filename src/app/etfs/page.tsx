@@ -73,6 +73,8 @@ export default function Etfs() {
   const ins = insights();
   // every holder, the list scrolls in its tab; the validators with the most fund stake, the rest on the staking page
   const custody = [...ins.custody].sort((a, b) => b.onchain_sol - a.onchain_sol);
+  // each holder's logo, found through its page's row
+  const rowOf = new Map<string, Row>(rows().flatMap((r): [string, Row][] => (r.registry_id ? [[r.id, r], [r.registry_id, r]] : [[r.id, r]])));
   const vals = [...ins.validators].sort((a, b) => b.tracked_sol - a.tracked_sol).slice(0, 12);
   const proof = new Set(receiptIds());
   const chains = chainTab("etf");
@@ -255,7 +257,8 @@ export default function Etfs() {
                       {custody.map((c) => (
                         <tr key={c.id} className={tr}>
                           <td className={td}>
-                            <Link href={`/entity/${c.id}`} className="font-semibold text-accent hover:underline">
+                            <Link href={`/entity/${c.id}`} className="inline-flex items-center gap-1.5 align-middle font-semibold text-accent hover:underline">
+                              <Logo src={rowOf.get(c.id) ? rowLogo(rowOf.get(c.id)!) : null} name={c.name} size={14} />
                               {c.ticker ?? c.name}
                             </Link>
                             {c.ticker ? <span className="ml-1.5 hidden text-[12px] text-muted-foreground min-[1340px]:inline">{f.shortName(c.name, "etf")}</span> : null}
