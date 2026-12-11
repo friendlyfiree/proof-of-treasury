@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { type FeedCtx, type FeedEvent, type LastMoveInfo, UNIT, ago, agoLong, describe, eventKey } from "@/lib/feed";
 import * as f from "@/lib/format";
 import { LIVE_POLL_SECONDS, TX_URL } from "@/lib/transfers";
@@ -127,6 +127,27 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
     [events, filter, ctx],
   );
   const last = list[0];
+  // the list keeps the height it has with every transfer shown: a filter with fewer moves leaves blank rows instead of
+  // shortening the column, which would redraw the map beside it on the home page
+  const boxRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = boxRef.current;
+    if (!el || filter !== "all" || shown !== PAGE || replay) return;
+    // set on the element itself, not through React, so measuring never leaves it unset
+    const measure = () => {
+      el.style.minHeight = "";
+      el.style.minHeight = `${el.offsetHeight}px`;
+    };
+    let live = true;
+    measure();
+    // web fonts change the rows' height: measure again once they are in, unless the filter changed meanwhile
+    document.fonts?.ready.then(() => live && measure());
+    window.addEventListener("resize", measure);
+    return () => {
+      live = false;
+      window.removeEventListener("resize", measure);
+    };
+  }, [filter, shown, replay, events.length]);
   useEffect(() => {
     listRef.current = list;
   }, [list]);
@@ -199,6 +220,7 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
         </div>
       </div>
 
+      <div ref={boxRef}>
       <ul className="text-[12px]">
         {view.slice(0, shown).map((e) => {
           const d = describe(e, ctx, prices[e.coin]);
@@ -248,6 +270,7 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
         </button>
       ) : null}
       {!list.length ? <p className="border-t border-border px-3 py-3 text-[12px] text-muted-foreground">No transfers in this group over the last 30 days.</p> : null}
+      </div>
       <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
         Moves of $1,000 or more over the last 30 days, netted per holder. The {polled} most recently active of {f.num(props.addresses)} addresses are checked every{" "}
         {LIVE_POLL_SECONDS} s while this tab is open; all are re-read daily. Value at the Coingecko price of the transfer&apos;s hour. A counterparty is named only when its address is in

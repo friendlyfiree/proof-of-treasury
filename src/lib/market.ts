@@ -2,6 +2,7 @@
 // prices from Alpha Vantage; net flows, net assets, value traded and premium to NAV from SoSoValue. A day's flow is turned
 // into SOL at Coingecko's SOL price of the 4 pm New York close, from the hourly prices the site already keeps.
 import { read, rows } from "@/lib/data";
+import type { ShareQuote } from "@/lib/quote";
 
 export type Quote = { day: string; price: number; previous_close: number; change: number; change_pct: number; volume: number };
 type Fund = {
@@ -23,7 +24,20 @@ type MarketFile = {
     funds: Record<string, Fund>;
   } | null;
   quotes: { read_at: string; funds: Record<string, Quote> } | null;
+  /** the other SOL funds' listings, by our ticker */
+  listings?: { read_at: string; funds: Record<string, Quote & { symbol: string; venue: string | null; currency: string }> } | null;
 };
+
+
+/** The share quote of one of our funds by its ticker; null when no listing of it is quoted (VIRSOL). */
+export function shareQuote(ticker: string | null): ShareQuote | null {
+  if (!ticker) return null;
+  const m = read<MarketFile>("market/etf-market.json");
+  const us = m?.quotes?.funds[ticker];
+  if (us) return { day: us.day, price: us.price, change_pct: us.change_pct, currency: "USD", venue: null };
+  const l = m?.listings?.funds[ticker];
+  return l ? { day: l.day, price: l.price, change_pct: l.change_pct, currency: l.currency, venue: l.venue } : null;
+}
 
 export type MarketRow = { ticker: string; id: string | null; name: string; issuer: string | null; quote: Quote | null; fund: Fund | null; flow_sol: number | null };
 export type Market = {

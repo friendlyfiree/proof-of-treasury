@@ -113,8 +113,27 @@ await record("etf-monitor", async () => {
   await sleep(500);
   await page.keyboard.press("Enter");
   await page.waitForURL(/\/etfs/, { timeout: 20_000 });
-  await page.waitForFunction(() => /read in/.test(document.querySelector('#mon [data-source="rpc-live"] [aria-live]')?.textContent ?? ""), null, { timeout: 60_000 });
+  await page.waitForSelector("#mon .vc-stamp", { timeout: 60_000 });
   await sleep(3000);
+}, { poster: 1500 });
+
+// 3c. The flow card: the button over the SOL ETF map opens it, it rises in and counts up; then 30 days, a fund's
+// largest moves with their transactions, and 24 hours
+if (!only.length || only.includes("flow-card")) {
+  await page.goto(BASE, { waitUntil: "load" });
+  await sleep(2000);
+}
+await record("flow-card", async () => {
+  await sleep(600);
+  await page.getByRole("button", { name: /flow card: sol in and out/i }).click();
+  await sleep(3600);
+  const card = page.locator("dialog.fc-dialog");
+  await card.getByRole("button", { name: "30D", exact: true }).click();
+  await sleep(2600);
+  await card.locator("button[aria-expanded]").first().click();
+  await sleep(2600);
+  await card.getByRole("button", { name: "24H", exact: true }).click();
+  await sleep(2400);
 }, { poster: 1500 });
 
 // 4. Type WHY MSOL: the fund page opens at its case and rings it once: the first deposit is the prospectus seed, with the transaction and the filing

@@ -1,3 +1,5 @@
+import { VerifyCard } from "@/components/etf/verify-card";
+import type { MonRow } from "@/lib/etf-live";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { CgText } from "@/components/cg";
@@ -66,8 +68,12 @@ function Row({ h, right, tone }: { h: HolderSummary; right: ReactNode; tone: "ve
   );
 }
 
-/** Funds and companies ranked two ways: the largest at 98% or more of what they disclose, and the largest amounts not yet found on-chain. Old disclosures are left out of both. */
-export function ProofBoard({ list }: { list: HolderSummary[] }) {
+/**
+ * Funds and companies at 98% or more of what they disclose, by value, next to the check anyone can run: with `verify`,
+ * the visitor's browser re-reads every SOL ETF account; without it, the largest amounts not yet found on-chain.
+ * Old disclosures are left out.
+ */
+export function ProofBoard({ list, verify }: { list: HolderSummary[]; verify?: MonRow[] }) {
   const scored = list.filter((h) => h.kind !== "government" && h.coverage !== null && !h.old_as_of);
   const found = scored.filter((h) => h.status === "matches" || h.status === "above").sort((a, b) => b.usd - a.usd);
   const gaps = scored
@@ -87,16 +93,25 @@ export function ProofBoard({ list }: { list: HolderSummary[] }) {
           ))}
         </ul>
       </div>
-      <div className="min-w-0 border-t border-border md:border-t-0">
-        <p className={`${head} text-partial`}>
-          Not yet found on-chain <span className="text-muted-foreground">largest amounts first</span>
-        </p>
-        <ul>
-          {gaps.slice(0, 8).map(({ h, gap }) => (
-            <Row key={h.id} h={h} tone="partial" right={<>{f.usd(gap)} <span className="text-[12px] text-muted-foreground">{f.pct(h.coverage, { decimals: 0 })}</span></>} />
-          ))}
-        </ul>
-      </div>
+      {verify?.length ? (
+        <div className="flex min-w-0 flex-col border-t border-border md:border-t-0">
+          <p className={`${head} text-accent`}>
+            Check it yourself <span className="text-muted-foreground">{verify.length} SOL ETFs, live from your browser</span>
+          </p>
+          <VerifyCard rows={verify} chips />
+        </div>
+      ) : (
+        <div className="min-w-0 border-t border-border md:border-t-0">
+          <p className={`${head} text-partial`}>
+            Not yet found on-chain <span className="text-muted-foreground">largest amounts first</span>
+          </p>
+          <ul>
+            {gaps.slice(0, 8).map(({ h, gap }) => (
+              <Row key={h.id} h={h} tone="partial" right={<>{f.usd(gap)} <span className="text-[12px] text-muted-foreground">{f.pct(h.coverage, { decimals: 0 })}</span></>} />
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

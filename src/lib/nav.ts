@@ -10,6 +10,7 @@ export const SECTIONS = [
 export const COMMANDS = [
   ...SECTIONS,
   { cmd: "FLOW", name: "Fund flows on Solana: replay, net flows by fund", href: "/staking#flow" },
+  { cmd: "CARD", name: "Flow card: SOL in and out of the SOL ETFs over 24 hours, 7 or 30 days, to share", href: "/flows/7d" },
   { cmd: "MNAV", name: "mNAV Lab: treasury companies if crypto moves", href: "/treasuries#lab" },
   { cmd: "SOLCO", name: "SOL treasury companies checked on Solana", href: "/treasuries#trsy" },
   { cmd: "GOV", name: "Government wallets checked on Bitcoin and Ethereum", href: "/treasuries#chains-governments" },

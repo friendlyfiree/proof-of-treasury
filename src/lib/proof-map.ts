@@ -1,6 +1,8 @@
 import { chainRows, read, rows, solPrice } from "@/lib/data";
 import { shortName } from "@/lib/format";
 import { logoOf, rowLogo } from "@/lib/logos";
+import { shareQuote } from "@/lib/market";
+import type { ShareQuote } from "@/lib/quote";
 import { type Status, atLeast, statusOf } from "@/lib/status";
 
 export type HolderKind = "etf" | "treasury_company" | "government";
@@ -22,6 +24,8 @@ export type ProofTile = {
   old_as_of: string | null;
   href: string;
   logo: string | null;
+  /** a fund's last share close and that day's change (the ETF map) */
+  quote?: ShareQuote | null;
   /** position and size in percent of the map box */
   x: number;
   y: number;
@@ -153,5 +157,54 @@ export function proofMap(aspect = 1.5, minShare = 0.004, solanaOnly = false): Pr
     coins: new Set(all.flatMap((a) => [...a.coins])).size,
     funds: { checked: funds.length, verified: funds.filter((a) => atLeast(a.found / a.disclosed)).length },
     rest: small.length ? { count: small.length, usd: values.at(-1)!, ...pct(rects.at(-1)!) } : null,
+  };
+}
+
+/**
+ * The SOL ETF map: every SOL fund with an address we traced, sized by the SOL at its addresses. A fund under `floor` of
+ * the total is drawn at that size so its ticker, amount and share price stay readable; its tooltip and figures stay exact.
+ */
+export function etfMap(aspect = 1.5, floor = 0.025): ProofMap & { reported: number; found: number } {
+  const sol = solPrice()?.usd ?? null;
+  const funds = rows()
+    .filter((r) => r.kind === "etf" && r.registry_id && r.onchain_sol !== null && r.disclosed)
+    .sort((a, b) => b.onchain_sol! - a.onchain_sol!);
+  const total = funds.reduce((s, r) => s + r.onchain_sol!, 0);
+  const rects = squarify(
+    funds.map((r) => Math.max(r.onchain_sol!, total * floor)),
+    { x: 0, y: 0, w: aspect, h: 1 },
+  );
+  const pct = (r: Rect) => ({ x: (r.x / aspect) * 100, y: r.y * 100, w: (r.w / aspect) * 100, h: r.h * 100 });
+  const list: HolderSummary[] = funds.map((r) => ({
+    id: r.registry_id!,
+    label: r.ticker ?? shortName(r.name, "etf"),
+    name: r.name,
+    kind: "etf",
+    coins: ["solana"],
+    usd: sol ? r.onchain_sol! * sol : 0,
+    sol: r.onchain_sol,
+    coverage: r.coverage,
+    status: statusOf(r.coverage),
+    old_as_of: r.old ? (r.disclosed?.as_of ?? null) : null,
+    href: `/entity/${r.id}`,
+    logo: rowLogo(r),
+    quote: shareQuote(r.ticker),
+    disclosed_usd: sol ? r.disclosed!.sol * sol : 0,
+    found_usd: sol ? r.onchain_sol! * sol : 0,
+  }));
+  const reported = funds.reduce((s, r) => s + r.disclosed!.sol, 0);
+  return {
+    tiles: list.map((a, i) => ({ ...a, ...pct(rects[i]) })),
+    list,
+    usd: sol ? total * sol : 0,
+    disclosed: { usd: sol ? reported * sol : 0, found: sol ? funds.reduce((s, r) => s + Math.min(r.onchain_sol!, r.disclosed!.sol), 0) * sol : 0, holders: funds.length },
+    holders: funds.length,
+    amounts: { solana: total },
+    prices: sol ? { solana: sol } : {},
+    coins: 1,
+    funds: { checked: funds.length, verified: funds.filter((r) => atLeast(r.coverage)).length },
+    rest: null,
+    reported,
+    found: total,
   };
 }

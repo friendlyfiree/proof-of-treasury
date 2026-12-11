@@ -8,6 +8,7 @@ import { ProofPulse } from "@/components/overview/proof-pulse";
 import * as f from "@/lib/format";
 import { coinLabel } from "@/lib/mnav";
 import type { ProofMap as Map, ProofTile } from "@/lib/proof-map";
+import { quoteChange, quotePrice, quoteTitle, quoteTone } from "@/lib/quote";
 import type { Status } from "@/lib/status";
 
 type Tone = { box: string; text: string; fill: string; swatch: string; label: string };
@@ -34,12 +35,12 @@ const box = (t: { x: number; y: number; w: number; h: number }, i: number) =>
 
 /** Every holder we read on-chain, sized by the value at its attributed addresses and colored by how much of its disclosed figure that covers. */
 /** With `fill`, the map grows on desktop to the height of the column beside it, so both columns end together. */
-export function ProofMap({ map, recent, solana = false, pulse = true, fill = false }: { map: Map; recent: { id: string; time: number; type: "IN" | "OUT" }[]; solana?: boolean; pulse?: boolean; fill?: boolean }) {
+export function ProofMap({ map, recent, solana = false, pulse = true, fill = false, etf = false }: { map: Map; recent: { id: string; time: number; type: "IN" | "OUT" }[]; solana?: boolean; pulse?: boolean; fill?: boolean; etf?: boolean }) {
   const shown = new Set(map.tiles.map(toneKey));
   return (
     <figure
       className={`m-0 ${fill ? "lg:flex lg:flex-1 lg:flex-col" : ""}`}
-      data-source={dataSource(SOL_ONCHAIN, solana ? [] : OTHER_CHAINS, "issuer", solana ? "cg-treasury-coin" : "cg-treasury-entity", "cg-simple-price")}
+      data-source={etf ? dataSource(SOL_ONCHAIN, "issuer", "cg-simple-price", "av-quote") : dataSource(SOL_ONCHAIN, solana ? [] : OTHER_CHAINS, "issuer", solana ? "cg-treasury-coin" : "cg-treasury-entity", "cg-simple-price")}
     >
       <div className={`relative w-full ${fill ? "aspect-[23/20] lg:aspect-auto lg:min-h-[420px] lg:flex-1" : "aspect-[3/2]"}`} role="group" aria-label="Holdings found on-chain, by holder">
         {map.tiles.map((t, i) => {
@@ -61,7 +62,7 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
               href={t.href}
               data-holder={t.id}
               style={box(t, i)}
-              title={`${t.name}: ${f.usd(t.usd)} on-chain in ${coins}${cov ? `, ${f.pct(t.coverage, { decimals: 0 })} of the disclosed figure${t.old_as_of ? ` of ${f.day(t.old_as_of)}` : ""}` : ""}`}
+              title={`${t.name}: ${etf && t.sol ? `${f.sol(t.sol, "detailed")} SOL` : f.usd(t.usd)} on-chain${etf ? "" : ` in ${coins}`}${cov ? `, ${f.pct(t.coverage, { decimals: 1 })} of the disclosed figure${t.old_as_of ? ` of ${f.day(t.old_as_of)}` : ""}` : ""}${t.quote ? `; ${quoteTitle(t.quote)}` : ""}`}
               className="pm-tile group absolute p-[2px] outline-none"
             >
               <span className={`relative flex h-full w-full flex-col overflow-hidden border bg-background/70 px-2 py-1.5 transition-[filter] group-hover:brightness-150 group-focus-visible:ring-2 group-focus-visible:ring-ring ${tn.box}`}>
@@ -80,6 +81,16 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
                   <span className="truncate">{t.label}</span>
                 </span>
                 <span className={`relative mt-1 truncate font-sans text-[12px] text-muted-foreground ${chip} ${show(t, 3)}`}>{t.name}</span>
+                {t.quote ? (
+                  // under the fund: its share price change on the last trading day, the price itself where there is room
+                  <span className={`relative mt-1 items-baseline gap-1.5 text-[12px] leading-none tabular-nums ${chip} ${show(t, 2, "flex")}`}>
+                    <span className={`shrink-0 font-semibold ${quoteTone(t.quote)}`}>{quoteChange(t.quote)}</span>
+                    <span className={`truncate text-muted-foreground ${show(t, 3)}`}>
+                      {quotePrice(t.quote)}
+                      {t.quote.venue ? ` ${t.quote.venue}` : ""}
+                    </span>
+                  </span>
+                ) : null}
                 <span className="relative mt-auto flex flex-col">
                 {headline ? (
                   <span className={`relative text-[clamp(22px,2.2vw,34px)] leading-none font-medium tracking-tight text-foreground tabular-nums ${show(t, 3)}`}>
@@ -126,9 +137,12 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
           Moved coins in the last 24 h
         </span>
         <span className="w-full font-sans text-[12px] tracking-normal text-dim normal-case">
-          Each tile is a holder, sized by the value found at the addresses we attributed to it, {solana ? "in SOL on Solana" : "on every chain we read"}, and filled up to the share of its disclosed holdings found there.
+          {etf
+            ? "Each tile is a SOL ETF or ETP, sized by the SOL found at its addresses (the smallest are drawn at a minimum size so they stay readable) and filled up to the share of its reported holdings found there. Under each fund: its share price change on the last trading day."
+            : `Each tile is a holder, sized by the value found at the addresses we attributed to it, ${solana ? "in SOL on Solana" : "on every chain we read"}, and filled up to the share of its disclosed holdings found there.`}
         </span>
         <Credit kind={walletCredit({ evm: !solana }) ?? "cg"} />
+        {etf ? <span className="font-sans text-[12px] tracking-normal text-muted-foreground normal-case">Share prices: Alpha Vantage</span> : null}
       </figcaption>
       {pulse ? <ProofPulse recent={recent} /> : null}
     </figure>

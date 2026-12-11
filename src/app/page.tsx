@@ -14,7 +14,10 @@ import { LiveTransfers } from "@/components/live/live-transfers";
 import * as f from "@/lib/format";
 import { CgText } from "@/components/cg";
 import { OTHER_CHAINS, SOL_ONCHAIN, type SourceId, dataSource } from "@/lib/sources";
-import { proofMap } from "@/lib/proof-map";
+import { etfMap, proofMap } from "@/lib/proof-map";
+import { flowCard } from "@/lib/flow-card";
+import { FlowCardButton } from "@/components/flows/flow-card-button";
+import { monitorRows } from "@/lib/etf-monitor";
 import { feedData } from "@/lib/feed-data";
 import { MIN_USD } from "@/lib/transfers";
 import { CgChecks } from "@/components/treasury/cg-checks";
@@ -48,6 +51,10 @@ export default function Overview() {
   const map = proofMap(1.15);
   // the hero leads with Solana: SOL funds and companies only, the full map one tab away
   const solMap = proofMap(1.15, 0.004, true);
+  // the hero opens on the SOL ETFs: every fund we trace, with its share price, and the flow card one click away
+  const etfs = etfMap(1.15);
+  const fc = flowCard();
+  const millions = (n: number) => `${(n / 1e6).toFixed(1)}M`;
   // the finding under the total, with the slot the addresses were read at
   const slot = onchainMeta()?.slot ?? null;
   // the share of all circulating SOL, on the same SOL total the Solana map shows
@@ -64,8 +71,11 @@ export default function Overview() {
   const move = fl?.funds
     .map((fund, i) => ({ fund, net: fl.totals["30"][i].in - fl.totals["30"][i].out }))
     .sort((a, b) => Math.abs(b.net) - Math.abs(a.net))[0];
+  const week = fc?.total["7d"];
   const findings = [
-    { big: `${solMap.funds.verified} of ${solMap.funds.checked}`, source: [...SOL_ONCHAIN, "issuer"] as SourceId[], cls: "text-positive", text: "SOL ETFs and ETPs we trace hold 98% or more of what their issuer reports, at Solana addresses we can show you.", href: "/etfs" },
+    ...(fc && week && week.moves
+      ? [{ big: `${Math.round(week.net) > 0 ? "+" : ""}${f.sol(Math.round(week.net))} SOL`, source: ["rpc-signatures", "rpc-transaction", "registry", "cg-market-chart"] as SourceId[], cls: week.net < 0 ? "text-negative" : "text-positive", text: `net ${week.net < 0 ? "out of" : "into"} ${fc.funds.length} SOL ETFs in 7 days, read on Solana. Open the flow card.`, href: "/flows/7d" }]
+      : [{ big: `${millions(etfs.found)} of ${millions(etfs.reported)}`, source: [...SOL_ONCHAIN, "issuer"] as SourceId[], cls: "text-positive", text: `SOL that ${etfs.holders} SOL ETFs report sits at Solana addresses we can show you.`, href: "/etfs" }]),
     { big: `${belowOne} of ${withMnav.length}`, source: ["cg-treasury-entity", "cg-simple-price"] as SourceId[], cls: "text-negative", text: "crypto treasury companies with an mNAV trade below the crypto they hold.", href: "/treasuries" },
     ...(move && Math.abs(move.net) >= 1
       ? [{ big: `${move.net < 0 ? "" : "+"}${f.sol(Math.abs(move.net))} SOL`, source: ["rpc-signatures", "rpc-transaction", "registry"] as SourceId[], cls: move.net < 0 ? "text-negative" : "text-positive", text: `${move.net < 0 ? "left" : "went into"} ${move.fund.name} wallets in 30 days.`, href: "/staking#flow" }]
@@ -93,9 +103,9 @@ export default function Overview() {
             {slot ? (
               <p data-source={dataSource(SOL_ONCHAIN, "issuer")} className="mt-4 max-w-xl font-sans text-[18px] leading-snug sm:text-[20px]">
                 <span className="text-positive tabular-nums">
-                  {solMap.funds.verified} of {solMap.funds.checked}
+                  {millions(etfs.found)} of the {millions(etfs.reported)} SOL
                 </span>{" "}
-                SOL ETFs hold what they report: 98% or more of it sits at their addresses, read at Solana slot <span className="tabular-nums">{f.num(slot)}</span>.
+                that {etfs.holders} SOL ETFs report sits at their addresses, read at Solana slot <span className="tabular-nums">{f.num(slot)}</span>.
               </p>
             ) : null}
             <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground">
@@ -110,6 +120,25 @@ export default function Overview() {
           </div>
           <MapTabs
             tabs={[
+              {
+                key: "etfs",
+                label: "SOL ETFs",
+                summary: (
+                  <>
+                    <span className="text-foreground tabular-nums">{f.sol(etfs.found)} SOL</span> found of the {f.sol(etfs.reported)} SOL that {etfs.holders} SOL ETFs report
+                  </>
+                ),
+                body: (
+                  <>
+                    {fc ? (
+                      <div className="mb-3">
+                        <FlowCardButton data={fc} />
+                      </div>
+                    ) : null}
+                    <ProofMap map={etfs} recent={recent} solana etf fill />
+                  </>
+                ),
+              },
               {
                 key: "solana",
                 label: "Solana",
@@ -167,7 +196,7 @@ export default function Overview() {
       <div className="grid gap-3 lg:grid-cols-3">
         <div className="min-w-0 lg:col-span-2">
           <Panel code="PROOF" title="Proof leaderboard" meta={<Link href="/etfs" className="hover:text-foreground">All ETFs &rarr;</Link>} credit={walletCredit()} source={[...SOL_ONCHAIN, "issuer", "cg-treasury-coin"]} i={1}>
-            <ProofBoard list={map.list} />
+            <ProofBoard list={map.list} verify={monitorRows()} />
           </Panel>
         </div>
 

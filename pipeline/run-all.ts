@@ -66,8 +66,8 @@ const STEPS: Step[] = [
       return n1 < n0 ? `ETF list shrank from ${n0} to ${n1}` : null;
     },
   },
-  { name: "fetch:market", file: "fetch-market.ts", minutes: 4, out: "data/market/etf-market.json" },
-  { name: "fetch:onchain", file: "fetch-onchain.ts", minutes: 15, out: "data/onchain/summary.json", gate: totalGate },
+  { name: "fetch:market", file: "fetch-market.ts", minutes: 6, out: "data/market/etf-market.json" },
+  { name: "fetch:onchain", file: "fetch-onchain.ts", minutes: 24, out: "data/onchain/summary.json", gate: totalGate },
   { name: "fetch:lst-holders", file: "fetch-lst-holders.ts", minutes: 2, out: "data/coingecko/lst-holders.json" },
   { name: "fetch:arrivals", file: "fetch-arrivals.ts", minutes: 20, out: "data/onchain/arrivals.json" },
   { name: "derive:underwater", file: "derive-underwater.ts", minutes: 2, out: "data/derived/underwater.json" },

@@ -1,6 +1,6 @@
 // The US spot SOL ETFs as the market sees them, once a day: each fund's net flow, net assets and premium or discount to
 // its NAV from SoSoValue, and its closing share price from Alpha Vantage (end of day; the free plan allows 25 calls a
-// day, so quotes are read once a day). Writes data/market/etf-market.json and adds the day to
+// day, so each symbol is read once a day). Writes data/market/etf-market.json and adds the day to
 // data/market/history/etf-market.json. A source that fails, or has no key, keeps its last answer with its own date.
 import { alphaVantageKey, sosovalueKey } from "./lib/env.ts";
 import { fetchRetry } from "./lib/http.ts";
@@ -18,6 +18,17 @@ const QUOTES_EVERY_MS = 20 * 3_600_000;
 const GAP_MS = 13_000;
 /** The funds to quote when SoSoValue has not answered yet. */
 const FALLBACK = ["BSOL", "FSOL", "GSOL", "MSOL", "VSOL", "SOEZ", "TSOL", "QSOL", "SOLC"];
+// The other SOL funds the site tracks, by our ticker: the listing Alpha Vantage quotes. ASOL's home listing is SIX, which
+// Alpha Vantage does not quote, so its Xetra line stands in. VIRSOL (Nasdaq Stockholm) has no Alpha Vantage symbol.
+const LISTINGS: Record<string, { symbol: string; venue: string | null; currency: string }> = {
+  SSK: { symbol: "SSK", venue: null, currency: "USD" },
+  NCIQ: { symbol: "NCIQ", venue: null, currency: "USD" },
+  ASOL: { symbol: "ASOL.DEX", venue: "Xetra", currency: "EUR" },
+  SOLQ: { symbol: "SOLQ.TRT", venue: "TSX", currency: "CAD" },
+  SOLL: { symbol: "SOLL.TRT", venue: "TSX", currency: "CAD" },
+  "BSOL.DE": { symbol: "BSOL.DEX", venue: "Xetra", currency: "EUR" },
+  ESOL: { symbol: "ESOL.DEX", venue: "Xetra", currency: "EUR" },
+};
 
 type Point = { value?: string | null; lastUpdateDate?: string | null; status?: string } | null | undefined;
 type SosoFund = Record<string, Point> & { ticker?: string; institute?: string };
@@ -46,7 +57,12 @@ export type MarketFile = {
     funds: Record<string, MarketFund>;
   } | null;
   quotes: { read_at: string; source: string; funds: Record<string, Quote> } | null;
+  /** share prices of the funds outside SoSoValue's US list, by our ticker */
+  listings?: { read_at: string; source: string; funds: Record<string, Listing> } | null;
+  /** when each Alpha Vantage symbol was last asked for */
+  quote_reads?: Record<string, string>;
 };
+export type Listing = Quote & { symbol: string; venue: string | null; currency: string };
 type History = { days: Record<string, Record<string, { flow: number | null; net_assets: number | null; premium: number | null; price: number | null }>> };
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -115,7 +131,7 @@ async function quote(key: string, symbol: string): Promise<Quote | null> {
 
 async function main(): Promise<void> {
   const prev = readJson<MarketFile>(OUT);
-  const next: MarketFile = { fetched_at: new Date().toISOString(), sosovalue: prev?.sosovalue ?? null, quotes: prev?.quotes ?? null };
+  const next: MarketFile = { fetched_at: new Date().toISOString(), sosovalue: prev?.sosovalue ?? null, quotes: prev?.quotes ?? null, listings: prev?.listings ?? null };
   const failed: string[] = [];
 
   const sk = sosovalueKey();
@@ -130,29 +146,41 @@ async function main(): Promise<void> {
   }
 
   const ak = alphaVantageKey();
-  const last = Date.parse(prev?.quotes?.read_at ?? "") || 0;
   if (!ak) console.log("No ALPHAVANTAGE_API_KEY: keeping the last quotes.");
-  else if (Date.now() - last < QUOTES_EVERY_MS) console.log(`Quotes read ${Math.round((Date.now() - last) / 3_600_000)} h ago: kept.`);
   else {
     const symbols = Object.keys(next.sosovalue?.funds ?? {}).length ? Object.keys(next.sosovalue!.funds) : FALLBACK;
     const funds: Record<string, Quote> = { ...(prev?.quotes?.funds ?? {}) };
+    const other: Record<string, Listing> = { ...(prev?.listings?.funds ?? {}) };
+    // when each symbol was last asked for; a file from before this field has one time for the US list
+    const reads: Record<string, string> = { ...(prev?.quote_reads ?? {}) };
+    if (!prev?.quote_reads && prev?.quotes?.read_at) for (const s of symbols) reads[s] = prev.quotes.read_at;
+    const lastRead = (sym: string) => Date.parse(reads[sym] ?? "") || 0;
+    // each symbol once in QUOTES_EVERY_MS, the ones never read or read longest ago first, so a new listing does not
+    // wait behind the day's limit
+    type Job = { key: string; symbol: string; listing: (typeof LISTINGS)[string] | null };
+    const jobs: Job[] = [...symbols.map((s) => ({ key: s, symbol: s, listing: null })), ...Object.entries(LISTINGS).map(([key, l]) => ({ key, symbol: l.symbol, listing: l }))]
+      .filter((j) => Date.now() - lastRead(j.symbol) >= QUOTES_EVERY_MS)
+      .sort((a, b) => lastRead(a.symbol) - lastRead(b.symbol));
     let got = 0;
-    for (const [i, s] of symbols.entries()) {
+    let gotOther = 0;
+    for (const [i, j] of jobs.entries()) {
       if (i) await sleep(GAP_MS);
       try {
-        const q = await quote(ak, s);
-        if (q) {
-          funds[s] = q;
-          got++;
-        } else console.log(`No quote for ${s}: the last one is kept.`);
+        const q = await quote(ak, j.symbol);
+        reads[j.symbol] = new Date().toISOString();
+        if (!q) console.log(`No quote for ${j.symbol}: the last one is kept.`);
+        else if (j.listing) (other[j.key] = { ...q, ...j.listing }), gotOther++;
+        else (funds[j.key] = q), got++;
       } catch (err) {
-        // a limit message ends the round; every fund keeps its last quote
-        failed.push(`${s}: ${(err as Error).message}`);
+        // a limit message ends the round; every fund keeps its last quote, and the symbols not reached come first next time
+        failed.push(`${j.symbol}: ${(err as Error).message}`);
         break;
       }
     }
     if (got) next.quotes = { read_at: new Date().toISOString(), source: `${AV}?function=GLOBAL_QUOTE&symbol={ticker}`, funds };
-    console.log(`Alpha Vantage: ${got} of ${symbols.length} quotes`);
+    if (gotOther) next.listings = { read_at: new Date().toISOString(), source: `${AV}?function=GLOBAL_QUOTE&symbol={symbol}`, funds: other };
+    next.quote_reads = reads;
+    console.log(jobs.length ? `Alpha Vantage: ${got} US quotes and ${gotOther} other listings, of ${jobs.length} due` : "Every quote was read in the last 20 h: kept.");
   }
 
   writeJson(OUT, next);

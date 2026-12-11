@@ -20,7 +20,7 @@ const VERBS: Record<string, { label: string; what: string; query: string; why?: 
 
 // VERIFY ETFS: the SOL ETF monitor re-reads every fund at once
 const ETFS = /^(ALL )?(SOL )?ETFS?$/;
-const VERIFY_ETFS: Entry = { key: "VERIFY-ETFS", label: "VERIFY ETFS", name: "Every SOL ETF: re-read all their accounts live", href: "/etfs#mon", tag: "CMD", read: true };
+const VERIFY_ETFS: Entry = { key: "VERIFY-ETFS", label: "VERIFY ETFS", name: "Every SOL ETF: re-read all their accounts live", href: "/etfs?verify=1#mon", tag: "CMD", read: true };
 
 /** A verb and a holder in the query: the receipt commands for the holders that match the rest. */
 function verbResults(entries: Entry[], query: string): Entry[] | null {
