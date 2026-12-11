@@ -246,3 +246,30 @@ html[data-sources] [data-source]:not([data-source=""]) { outline: 1px solid var(
 .sources-legend { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); pointer-events: auto; display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 24px); border: 1px solid var(--accent); background: var(--card); color: var(--foreground); font-size: 12px; line-height: 18px; padding: 6px 10px; }
 .sources-legend button { flex-shrink: 0; border: 1px solid var(--border-strong); padding: 0 6px; color: var(--muted-foreground); letter-spacing: 0.1em; }
 .sources-legend button:hover { color: var(--foreground); }
+
+/* ---------- Flow card (components/flows/flow-card.tsx): rises in, a scan line passes, rows and bars arrive in turn ---------- */
+.fc-dialog { max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: transparent; color: var(--foreground); overflow: visible; }
+.fc-dialog::backdrop { background: rgb(3 4 6 / 0.78); backdrop-filter: blur(4px); animation: fade-in 240ms ease-out both; }
+.fc-card { position: relative; background: linear-gradient(180deg, #0e1116 0%, var(--card) 38%); box-shadow: 0 0 0 1px var(--border-strong), 0 30px 80px rgb(0 0 0 / 0.6), 0 0 60px rgb(255 178 36 / 0.07); }
+.fc-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 28px 28px; opacity: 0.35; mask-image: linear-gradient(180deg, #000 0%, transparent 55%); }
+.fc-corner { position: absolute; width: 14px; height: 14px; border-color: var(--accent); pointer-events: none; }
+.fc-open .fc-card { animation: fc-in 620ms cubic-bezier(0.16, 1, 0.3, 1) both; transform-origin: 50% 0%; }
+.fc-scan { position: absolute; left: 0; right: 0; top: 0; height: 90px; pointer-events: none; opacity: 0; background: linear-gradient(180deg, transparent 0%, rgb(255 178 36 / 0.1) 70%, rgb(255 178 36 / 0.55) 98%, transparent 100%); }
+.fc-open .fc-scan { animation: fc-scan 1100ms cubic-bezier(0.45, 0, 0.2, 1) 180ms both; }
+.fc-row { animation: fc-row 420ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 45ms + 260ms); }
+.fc-bar { animation: fc-bar 700ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 45ms + 420ms); }
+.fc-col { transform-origin: 50% 100%; animation: fc-col 520ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 18ms + 300ms); }
+.fc-col[data-neg] { transform-origin: 50% 0%; }
+.fc-late { animation: fade-in 500ms ease-out 900ms both; }
+.fc-glow { animation: fc-glow 1400ms ease-out 1100ms both; }
+@keyframes fc-in { from { opacity: 0; transform: perspective(1400px) rotateX(14deg) translateY(36px) scale(0.95); filter: blur(6px); } 60% { filter: blur(0); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes fc-scan { 0% { opacity: 1; transform: translateY(-90px); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--fc-h, 900px)); } }
+@keyframes fc-row { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes fc-bar { from { transform: scaleX(0); } }
+@keyframes fc-col { from { transform: scaleY(0); } }
+@keyframes fc-glow { 0% { text-shadow: 0 0 0 transparent; } 30% { text-shadow: 0 0 22px rgb(255 178 36 / 0.55); } 100% { text-shadow: 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  .fc-open .fc-card, .fc-row, .fc-late { animation: fade-in 300ms ease-out both; }
+  .fc-open .fc-scan, .fc-glow { animation: none; }
+  .fc-bar, .fc-col { animation: none; }
+}
