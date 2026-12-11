@@ -73,7 +73,7 @@ type EtfFund = {
   issuer: string;
   listing: string;
   page_url: string;
-  method: "21shares_api" | "bitwise_page" | "manual";
+  method: "21shares_api" | "bitwise_page" | "issuer_page" | "manual";
   as_of?: string;
   sol_held?: number;
   sol_per_share?: number | null;
@@ -266,6 +266,7 @@ export function treasuryMeta(): { fetched_at: string } | null {
 const SOURCE_LABEL: Record<EtfFund["method"], string> = {
   "21shares_api": "Issuer data feed",
   bitwise_page: "Issuer website",
+  issuer_page: "Issuer website",
   manual: "Issuer website, recorded by hand",
 };
 
