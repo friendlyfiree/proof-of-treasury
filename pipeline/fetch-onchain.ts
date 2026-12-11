@@ -5,7 +5,9 @@
 // Coingecko first: a wallet's native SOL and liquid staking tokens come from Coingecko's on-chain wallet balances API,
 // read right after Solana RPC reads the same wallet. RPC is the check: when Coingecko has no reading, or the two differ
 // by more than rounding, the RPC reading counts for that wallet and asset, and the difference goes to data/status.json.
-// Stake accounts are not wallet balances: only RPC reads them, and Coingecko is never asked for them.
+// Stake accounts the same way: RPC finds them (by withdraw authority) and reads their stake state, Coingecko's wallet
+// balances API reads their SOL, and the RPC balance is the check. A Coingecko reading that is missing, late or different
+// leaves the RPC reading in place, so the step never fails on Coingecko.
 import { existsSync, readdirSync } from "node:fs";
 import { ATTRIBUTION, cg, coingeckoPlan } from "./lib/coingecko.ts";
 import { stepNote } from "./lib/step-notes.ts";
@@ -61,6 +63,24 @@ async function cgWallet(address: string): Promise<CgWallet | null> {
     return null;
   }
 }
+/** A stake account's SOL from Coingecko's wallet balances API (the native balance only), or null. */
+async function cgStakeSol(address: string): Promise<{ sol: number; at: string } | null> {
+  if (cgOff) return null;
+  try {
+    const { body, fetched_at } = await cg<{ data: { attributes: { balances: Balance[] } } }>(`/onchain/wallets/${address}/balances`, { networks: "solana" }, CG_TTL);
+    let n = 0;
+    for (const b of body.data.attributes.balances) if (b.token_type === "native") n += b.balance != null ? Number(b.balance) : Number(b.balance_raw) / 10 ** b.decimals;
+    return Number.isFinite(n) ? { sol: n, at: fetched_at } : null;
+  } catch (err) {
+    if (/\b40[13]\b/.test((err as Error).message)) cgOff = "Coingecko wallet balances are not in this API plan";
+    return null;
+  }
+}
+// stake accounts are many: a few at a time, and none asked after the budget, which leaves their RPC reading
+const CG_STAKE_WORKERS = 6;
+const CG_STAKE_BUDGET_MS = 8 * 60_000;
+let cgStakeUntil = 0;
+const stakeCount = { read: 0, agree: 0, accounts: 0 };
 const differences: { entity: string; address: string; asset: string; rpc: number; coingecko: number }[] = [];
 type Reading = {
   source: Source;
@@ -180,20 +200,39 @@ async function main(): Promise<void> {
     const lstSol = lstList.reduce((a, h) => a + (h.sol ?? 0), 0);
     for (const s of stakes.keys()) stakeOwners.set(s, (stakeOwners.get(s) ?? new Set()).add(e.entity_id));
 
-    // 3. Totals. Stake accounts listed in the registry are not also counted as wallet balance.
-    const walletSol = wallets.filter((w) => w.kind === "wallet").reduce((a, w) => a + (readings.get(w.address)?.sol ?? sol(w.lamports)), 0);
+    // 3. Each stake account's SOL from Coingecko, checked by the RPC balance read with its stake state.
     const stakeList = [...stakes.values()];
-    const stakeLamports = stakeList.reduce((a, s) => a + s.lamports, 0);
+    const stakeRead = new Map<string, { sol: number; source: Source; cg: number | null }>();
+    const queue = [...stakeList];
+    if (!cgStakeUntil && queue.length) cgStakeUntil = Date.now() + CG_STAKE_BUDGET_MS;
+    await Promise.all(
+      Array.from({ length: CG_STAKE_WORKERS }, async () => {
+        for (let s = queue.shift(); s; s = queue.shift()) {
+          const rpcSol = sol(s.lamports);
+          const c = Date.now() < cgStakeUntil ? await cgStakeSol(s.address) : null;
+          const agrees = c !== null && Math.abs(c.sol - rpcSol) <= AGREE_SOL;
+          if (c) stakeCount.read++;
+          if (agrees) stakeCount.agree++;
+          else if (c) differences.push({ entity: e.entity_id, address: s.address, asset: "SOL in stake account", rpc: round(rpcSol), coingecko: round(c.sol) });
+          stakeRead.set(s.address, { sol: agrees ? c!.sol : rpcSol, source: agrees ? "coingecko" : "rpc", cg: c ? c.sol : null });
+        }
+      }),
+    );
+    stakeCount.accounts += stakeList.length;
+
+    // 4. Totals. Stake accounts listed in the registry are not also counted as wallet balance.
+    const walletSol = wallets.filter((w) => w.kind === "wallet").reduce((a, w) => a + (readings.get(w.address)?.sol ?? sol(w.lamports)), 0);
+    const stakeSolRead = stakeList.reduce((a, s) => a + (stakeRead.get(s.address)?.sol ?? sol(s.lamports)), 0);
     const byValidator = new Map<string, number>();
     for (const s of stakeList) if (s.status === "active" && s.voter) byValidator.set(s.voter, (byValidator.get(s.voter) ?? 0) + s.delegated_lamports);
     const activeLamports = [...byValidator.values()].reduce((a, l) => a + l, 0);
 
-    const totalSol = walletSol + sol(stakeLamports) + lstSol;
+    const totalSol = walletSol + stakeSolRead + lstSol;
     const d = disclosed.get(e.entity_id) ?? null;
     const kinds = wallets.reduce<Record<string, number>>((a, w) => ((a[w.kind] = (a[w.kind] ?? 0) + 1), a), {});
     const totals = {
       wallet_sol: round(walletSol),
-      stake_sol: round(sol(stakeLamports)),
+      stake_sol: round(stakeSolRead),
       lst_sol: round(lstSol),
       lst_unvalued: lstList.filter((h) => h.sol === null).map((h) => `${h.amount} ${h.symbol}`),
       total_sol: round(totalSol),
@@ -217,7 +256,10 @@ async function main(): Promise<void> {
         const r = readings.get(w.address);
         return { ...w, sol: round(r?.sol ?? sol(w.lamports)), ...(r ? { reading: { source: r.source, reason: r.reason, rpc_sol: round(r.rpc_sol), coingecko_sol: r.coingecko_sol === null ? null : round(r.coingecko_sol), rpc_at: fetchedAt, coingecko_at: r.coingecko_at } } : {}) };
       }),
-      stake_accounts: stakeList.sort((a, b) => b.lamports - a.lamports).map((s) => ({ ...s, sol: round(sol(s.lamports)) })),
+      stake_accounts: stakeList.sort((a, b) => b.lamports - a.lamports).map((s) => {
+        const r = stakeRead.get(s.address);
+        return { ...s, sol: round(r?.sol ?? sol(s.lamports)), source: r?.source ?? "rpc", coingecko_sol: r?.cg === null || r?.cg === undefined ? null : round(r.cg) };
+      }),
       lst_holdings: lstList,
       lst_valuation: lstList.length ? { attribution: ATTRIBUTION, method: "LST USD price / SOL USD price, or SOL per token in the stake pool", source: lstRates.source, fetched_at: lstRates.fetched_at } : null,
     });
@@ -252,14 +294,14 @@ async function main(): Promise<void> {
     fetched_at: fetchedAt,
     attribution: ATTRIBUTION,
     source: "/onchain/wallets/{address}/balances?networks=solana",
-    note: "Coingecko reading of each wallet (native SOL plus liquid staking tokens), checked by Solana RPC. The Coingecko reading counts when the two agree within rounding; otherwise the RPC reading counts. Stake accounts are read through RPC only.",
+    note: "Coingecko reading of each wallet (native SOL plus liquid staking tokens) and of each stake account (its SOL), checked by Solana RPC. The Coingecko reading counts when the two agree within rounding; otherwise the RPC reading counts. RPC finds the stake accounts and reads their stake state.",
     agree_within_sol: AGREE_SOL,
-    summary: { wallets: both.length, read: read.length, agree, differ: read.length - agree, ...(cgOff ? { skipped: cgOff } : {}) },
+    summary: { wallets: both.length, read: read.length, agree, differ: read.length - agree, stake_accounts: stakeCount.accounts, stake_read: stakeCount.read, stake_agree: stakeCount.agree, ...(cgOff ? { skipped: cgOff } : {}) },
     wallets: Object.fromEntries(both),
   });
-  stepNote("coingecko_wallets", cgOff ? `skipped: ${cgOff}` : { wallets: both.length, read: read.length, agree });
+  stepNote("coingecko_wallets", cgOff ? `skipped: ${cgOff}` : { wallets: both.length, read: read.length, agree, stake_accounts: stakeCount.accounts, stake_read: stakeCount.read, stake_agree: stakeCount.agree });
   if (differences.length) stepNote("reading_differences", differences.slice(0, 50));
-  console.log(`${both.length} Solana wallets: Coingecko read ${read.length}, ${agree} agree with RPC${cgOff ? ` (${cgOff})` : ""}.`);
+  console.log(`${both.length} Solana wallets: Coingecko read ${read.length}, ${agree} agree with RPC${cgOff ? ` (${cgOff})` : ""}. ${stakeCount.accounts} stake accounts: Coingecko read ${stakeCount.read}, ${stakeCount.agree} agree.`);
   for (const d of differences) console.log(`  ${d.entity} ${d.address} ${d.asset}: RPC ${d.rpc}, Coingecko ${d.coingecko}`);
 }
 
