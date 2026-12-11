@@ -114,10 +114,12 @@ export default function Methodology() {
       <p className={P}>
         The same check runs for ETFs, treasury companies and governments whose Bitcoin and EVM addresses are attributed: confirmed BTC through the
         public Esplora API, ETH (with stETH, wstETH and WETH), USDT, USDC, AVAX, BNB, WLD and RAIN through Coingecko&apos;s on-chain wallet balances
-        API, checked against public RPC nodes the same way, and HYPE through the Hyperliquid API. Funds
+        API, checked against public RPC nodes the same way, and HYPE through the Hyperliquid API. AVAX that a holder moved on to the
+        P-Chain to stake is read there too: P-Chain addresses its wallets exported to, through Avalanche&apos;s Glacier API, and its validators by
+        node id. Funds
         are compared with the issuer&apos;s own figure, read daily from its page or API where it publishes one; companies and governments with
         Coingecko&apos;s figure. A government figure covers all its known holdings, so
-        one set of seized-coin wallets usually covers only part of it.
+        one set of wallets usually covers only part of it.
       </p>
       <p className={P}>
         Some Bitcoin custodians move a vault&apos;s coins on to fresh addresses, often split over several of them. For addresses marked so in the

@@ -1203,7 +1203,7 @@
       ]
     },
     "avalanche-treasury-corp": {
-      "summary": "Avalanche Treasury Corporation runs its AVAX through a main wallet, two loan-collateral accounts, a BitGo enterprise and Coinbase custody vaults on the Avalanche C-Chain. Most of the AVAX it reports has moved to the P-Chain, which this site does not read yet.",
+      "summary": "Avalanche Treasury Corporation runs its AVAX through a main wallet, two loan-collateral accounts, a BitGo enterprise and Coinbase custody vaults on the Avalanche C-Chain. Most of the AVAX it reports moved on to the P-Chain, where it is staked with validators.",
       "points": [
         {
           "text": "The 10-Q says the company pledged 2,990,005 AVAX on 10 Jul 2026 to a segregated account at Anchorage. That day its main wallet sent 5 + 2,990,000 = 2,990,005 AVAX to that account.",
@@ -1220,12 +1220,13 @@
           }
         },
         {
-          "text": "The main wallet and the collateral account have moved about 8.32M AVAX to the P-Chain through cross-chain exports."
+          "text": "The main wallet and the Galaxy collateral account exported about 8.3M AVAX to seven P-Chain addresses. Each of them received AVAX only from these two wallets, one import per export, and they run validators: 7.30M AVAX there on 11 Dec 2026.",
+          "tx": "https://explorer.avax.network/p-chain/address/avax1xvquf0kq6ggztpuzp6z2cs9ynmldt96p9e86kv"
         }
       ]
     },
     "avax-one": {
-      "summary": "AVAX One Technology runs its AVAX through a BitGo enterprise and Coinbase custody wallets on the Avalanche C-Chain. Behind them, BitGo P-Chain wallets hold its validator stakes, which this site does not read yet.",
+      "summary": "AVAX One Technology runs its AVAX through a BitGo enterprise and Coinbase custody wallets on the Avalanche C-Chain. Behind them, six validators on the P-Chain hold its staked AVAX.",
       "points": [
         {
           "text": "The 10-Q says the company deployed about 829,989 AVAX for tAVAX. One of these wallets deposited exactly 829,989.0000 AVAX into tAVAX on 11 Feb 2026 and later held 98.3% of all tAVAX.",
@@ -1246,6 +1247,10 @@
             "label": "Dashboard",
             "url": "https://analytics-avaxone.theblueprint.xyz/"
           }
+        },
+        {
+          "text": "Each BitGo staking wallet exported its AVAX to the P-Chain and staked it as a validator whose rewards go to a BitGo P-Chain wallet of the company. The six validators held 7.06M AVAX on 11 Dec 2026.",
+          "tx": "https://explorer.avax.network/validators/NodeID-9cFYF35nTK7Jv58i491Yj2wKVW9oY9yZW"
         },
         {
           "text": "The BitGo enterprise was set up when the private placement closed, and its wallets sweep the rewards of the company's own validators every month.",

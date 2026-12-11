@@ -34,7 +34,7 @@ type Link = { label?: string; url?: string };
 type Case = { summary?: string; points?: { text?: string; tx?: string; source?: Link; links?: Link[] }[] };
 const cases = readJson<{ cases: Record<string, Case> }>("data/registry/cases.json")?.cases ?? {};
 const ids = new Set(files.map((p) => p.split("/").pop()!.replace(/\.json$/, "")));
-const EXPLORER = /^https:\/\/(solscan\.io|mempool\.space|etherscan\.io|arbiscan\.io|hyperevmscan\.io)\/(tx|account|address)\/\w+$/;
+const EXPLORER = /^https:\/\/(solscan\.io|mempool\.space|etherscan\.io|arbiscan\.io|hyperevmscan\.io|explorer\.avax\.network)\/(p-chain\/|c-chain\/)?(tx|account|address|validators)\/[\w-]+$/;
 const MAX_LINES = 10; // the summary and the points: a case stays short
 const PRIVATE = /docs\.google|drive\.google/i; // shared documents are not public sources
 for (const [id, c] of Object.entries(cases)) {
