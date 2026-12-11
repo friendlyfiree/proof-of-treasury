@@ -38,8 +38,12 @@ export function HoldingChart({ points, onchain = [], label }: { points: Series; 
     d += ` H ${x(x1)}`;
     area = `${d} V ${H - pad.b} H ${x(points[0][0])} Z`;
   }
-  const line = onchain.map((p, i) => `${i ? "L" : "M"} ${x(p[0])} ${y(p[1])}`).join(" ");
-  const below = onchain.length > 1 ? `${line} V ${H - pad.b} H ${x(onchain[0][0])} Z` : "";
+  // a daily on-chain record much younger than the disclosed history would be a few pixels wide: its newest reading is
+  // drawn as one labeled point instead, and the caption says where the record starts
+  const narrow = onchain.length > 1 && x(onchain.at(-1)![0]) - x(onchain[0][0]) < 24;
+  const drawn = narrow ? onchain.slice(-1) : onchain;
+  const line = drawn.map((p, i) => `${i ? "L" : "M"} ${x(p[0])} ${y(p[1])}`).join(" ");
+  const below = drawn.length > 1 ? `${line} V ${H - pad.b} H ${x(drawn[0][0])} Z` : "";
   const last = points.at(-1);
   const lastChain = onchain.at(-1);
   const summary = [
@@ -72,9 +76,9 @@ export function HoldingChart({ points, onchain = [], label }: { points: Series; 
           </g>
         )}
         {d && <path d={d} fill="none" className="stroke-foreground" strokeWidth={1.5} />}
-        {onchain.length > 1 && <path d={line} fill="none" className="stroke-link" strokeWidth={1.5} />}
-        {onchain.length <= 12 &&
-          onchain.map((p) => <circle key={p[0]} cx={x(p[0])} cy={y(p[1])} r={3} className="fill-link" />)}
+        {drawn.length > 1 && <path d={line} fill="none" className="stroke-link" strokeWidth={1.5} />}
+        {drawn.length <= 12 &&
+          drawn.map((p) => <circle key={p[0]} cx={x(p[0])} cy={y(p[1])} r={3} className="fill-link" />)}
       </svg>
       <div aria-hidden="true">
         {[1, 2, 3].map((k) => (
@@ -85,6 +89,11 @@ export function HoldingChart({ points, onchain = [], label }: { points: Series; 
         {level !== null ? (
           <span className={`${tag} -translate-y-[calc(100%+3px)] text-foreground`} style={{ right: px(pad.r), top: py(y(level)) }}>
             {`DISCLOSED ${f.sol(level)}`}
+          </span>
+        ) : null}
+        {narrow && lastChain ? (
+          <span className={`${tag} -translate-y-1/2 bg-card px-1 text-link`} style={{ right: px(W - x(lastChain[0]) + 6), top: py(y(lastChain[1])) }}>
+            {`ON-CHAIN ${f.sol(lastChain[1])}`}
           </span>
         ) : null}
         <span className={`${tag} bottom-0 text-muted-foreground`} style={{ left: px(pad.l) }}>
