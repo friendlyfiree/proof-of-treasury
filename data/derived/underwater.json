@@ -1,22 +1,22 @@
 {
   "attribution": "Powered by Coingecko API",
   "method": "SOL that entered each ETF's wallets and stake accounts from outside, matched against what left first in, first out, and priced at Coingecko's daily SOL price on the day it arrived (UTC). Moves between a fund's own accounts are not arrivals.",
-  "slot": 478878454,
-  "price_through": "2026-12-08",
+  "slot": 480138217,
+  "price_through": "2026-12-11",
   "etf": {
-    "all_sol": 20640288.5094,
-    "dated_sol": 17443841.1924,
-    "avg_entry": 118.9617,
-    "median_entry": 111.1541,
+    "all_sol": 20276207.988,
+    "dated_sol": 17237536.3461,
+    "avg_entry": 118.4443,
+    "median_entry": 109.1773,
     "excluded": [
       {
         "reason": "Grayscale GSOL",
-        "sol": 1306825.4432,
+        "sol": 1303423.9567,
         "why": "a 2021 trust converted to an ETF: its SOL was bought before the fund listed"
       },
       {
         "reason": "staking rewards",
-        "sol": 1889621.8738,
+        "sol": 1735247.6852,
         "why": "SOL held now beyond the arrivals still held: rewards, which cost nothing, and any arrival not seen"
       }
     ],
@@ -24,105 +24,105 @@
       {
         "id": "bitwise-bsol",
         "ticker": "BSOL",
-        "held": 10029954.6093,
-        "dated": 9577134.4583,
-        "avg_entry": 107.1439
+        "held": 9840361.1609,
+        "dated": 9535771.7288,
+        "avg_entry": 107.0111
       },
       {
         "id": "21shares-asol",
         "ticker": "ASOL",
-        "held": 4480083.3293,
-        "dated": 3249275.5779,
-        "avg_entry": 167.9012
+        "held": 4424146.8744,
+        "dated": 3191391.562,
+        "avg_entry": 167.7594
       },
       {
         "id": "fidelity-fsol",
         "ticker": "FSOL",
-        "held": 1904282.4774,
-        "dated": 1829936.8205,
-        "avg_entry": 103.6418
+        "held": 1750852.5723,
+        "dated": 1675650.5745,
+        "avg_entry": 101.1444
       },
       {
         "id": "3iq-solq",
         "ticker": "SOLQ",
-        "held": 1011051.583,
-        "dated": 941487.0569,
-        "avg_entry": 126.162
+        "held": 1027634.2723,
+        "dated": 957795.0569,
+        "avg_entry": 125.0416
       },
       {
         "id": "morgan-stanley-msol",
         "ticker": "MSOL",
-        "held": 446869.4538,
-        "dated": 439600.2795,
-        "avg_entry": 97.1984
+        "held": 449705.1712,
+        "dated": 443160.6304,
+        "avg_entry": 96.8912
       },
       {
         "id": "virtune",
         "ticker": "Virtune (all ETPs)",
-        "held": 302687.1257,
-        "dated": 280372.0717,
-        "avg_entry": 123.1709
+        "held": 319459.0145,
+        "dated": 306037.9056,
+        "avg_entry": 117.8603
       },
       {
         "id": "purpose-soll",
         "ticker": "SOLL",
-        "held": 275324.4751,
+        "held": 275429.0748,
         "dated": 268182.43,
         "avg_entry": 111.4606
       },
       {
         "id": "vaneck-vsol",
         "ticker": "VSOL",
-        "held": 186112.5683,
+        "held": 186182.76,
         "dated": 176906.4713,
         "avg_entry": 100.9218
       },
       {
         "id": "rex-osprey-ssk",
         "ticker": "SSK",
-        "held": 168307.9554,
+        "held": 168378.1458,
         "dated": 167708.1459,
         "avg_entry": 89.8058
       },
       {
         "id": "bitwise-esol",
         "ticker": "ESOL",
-        "held": 143773.529,
-        "dated": 143771.894,
-        "avg_entry": 132.4587
+        "held": 148301.4973,
+        "dated": 148299.8623,
+        "avg_entry": 129.0192
       },
       {
         "id": "franklin-soez",
         "ticker": "SOEZ",
-        "held": 138335.8339,
+        "held": 138397.6049,
         "dated": 133134.9861,
-        "avg_entry": 96.7327
+        "avg_entry": 96.721
       },
       {
         "id": "bitwise-bsol-eu",
         "ticker": "BSOL EU",
-        "held": 101470.5327,
-        "dated": 96017.3892,
-        "avg_entry": 97.4348
+        "held": 98677.3851,
+        "dated": 93183.3812,
+        "avg_entry": 97.8939
       },
       {
         "id": "hashdex-nciq",
         "ticker": "NCIQ",
-        "held": 52364.5757,
+        "held": 52383.204,
         "dated": 51453.0964,
         "avg_entry": 101.7159
       },
       {
         "id": "21shares-tsol",
         "ticker": "TSOL",
-        "held": 50072.8323,
+        "held": 50093.9794,
         "dated": 47460.481,
         "avg_entry": 97.7634
       },
       {
         "id": "invesco-qsol",
         "ticker": "QSOL",
-        "held": 42772.1853,
+        "held": 42781.3144,
         "dated": 41400.0337,
         "avg_entry": 91.8249
       }
@@ -179,7 +179,7 @@
       {
         "date": "2025-03-17",
         "price": 126.1208,
-        "sol": 7706.6427,
+        "sol": 4988.6888,
         "funds": [
           "ESOL",
           "Virtune (all ETPs)"
@@ -445,16 +445,15 @@
       {
         "date": "2025-07-17",
         "price": 173.8659,
-        "sol": 14489.2024,
+        "sol": 1846.627,
         "funds": [
-          "ASOL",
           "Virtune (all ETPs)"
         ]
       },
       {
         "date": "2025-07-18",
         "price": 176.239,
-        "sol": 51118.3463,
+        "sol": 5876.9058,
         "funds": [
           "ASOL",
           "Virtune (all ETPs)"
@@ -1302,7 +1301,7 @@
       {
         "date": "2025-11-17",
         "price": 137.139,
-        "sol": 55589.5136,
+        "sol": 13896.9612,
         "funds": [
           "BSOL",
           "ASOL"
@@ -1498,29 +1497,26 @@
       {
         "date": "2025-12-09",
         "price": 133.2287,
-        "sol": 2205.2558,
+        "sol": 149.3965,
         "funds": [
-          "FSOL",
           "BSOL"
         ]
       },
       {
         "date": "2025-12-10",
         "price": 137.8941,
-        "sol": 130180.699,
+        "sol": 128142.699,
         "funds": [
           "ASOL",
-          "BSOL",
-          "FSOL"
+          "BSOL"
         ]
       },
       {
         "date": "2025-12-11",
         "price": 136.3652,
-        "sol": 47906.4431,
+        "sol": 28780.4431,
         "funds": [
           "BSOL",
-          "FSOL",
           "ASOL",
           "ESOL"
         ]
@@ -1528,11 +1524,10 @@
       {
         "date": "2025-12-12",
         "price": 136.4737,
-        "sol": 47051.3302,
+        "sol": 42830.3302,
         "funds": [
           "BSOL",
-          "ASOL",
-          "FSOL"
+          "ASOL"
         ]
       },
       {
@@ -1555,7 +1550,7 @@
       {
         "date": "2025-12-15",
         "price": 129.4954,
-        "sol": 297089.6232,
+        "sol": 170091.7008,
         "funds": [
           "FSOL",
           "BSOL"
@@ -2317,7 +2312,7 @@
       {
         "date": "2026-03-04",
         "price": 87.0516,
-        "sol": 20910.2435,
+        "sol": 20846.93,
         "funds": [
           "SOEZ",
           "SOLQ",
@@ -3069,7 +3064,7 @@
       {
         "date": "2026-05-28",
         "price": 82.339,
-        "sol": 35702.6158,
+        "sol": 32868.6078,
         "funds": [
           "BSOL EU",
           "VSOL",
@@ -3686,7 +3681,7 @@
       {
         "date": "2026-07-30",
         "price": 73.6112,
-        "sol": 112004.8888,
+        "sol": 111857.2597,
         "funds": [
           "MSOL",
           "BSOL"
@@ -5089,6 +5084,40 @@
           "BSOL",
           "TSOL"
         ]
+      },
+      {
+        "date": "2026-12-08",
+        "price": 59.1642,
+        "sol": 13759.5096,
+        "funds": [
+          "Virtune (all ETPs)",
+          "MSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-12-09",
+        "price": 59.6857,
+        "sol": 31306.1159,
+        "funds": [
+          "SOLQ",
+          "Virtune (all ETPs)",
+          "ESOL",
+          "MSOL",
+          "BSOL"
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "price": 62.3621,
+        "sol": 8407.7827,
+        "funds": [
+          "SOLQ",
+          "Virtune (all ETPs)",
+          "FSOL",
+          "BSOL",
+          "SOEZ"
+        ]
       }
     ]
   },
@@ -5144,7 +5173,7 @@
     }
   ],
   "combined": {
-    "sol": 22909615.8624,
-    "avg_entry": 131.3061
+    "sol": 22703311.0161,
+    "avg_entry": 131.0255
   }
 }

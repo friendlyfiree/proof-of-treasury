@@ -93,7 +93,7 @@ export default async function Image({ params }: { params: Promise<{ w: string }>
                 <div key={x.id} style={{ display: "flex", alignItems: "center", height: 34, borderBottom: `1px solid ${BORDER}`, fontSize: 18 }}>
                   <div style={{ display: "flex", width: 110, color: ACCENT, fontWeight: 700 }}>{x.ticker}</div>
                   <div style={{ display: "flex", width: 96, justifyContent: "flex-end", fontSize: 16, color: x.quote ? (x.quote.change_pct > 0 ? UP : x.quote.change_pct < 0 ? DOWN : MUTED) : MUTED }}>
-                    {x.quote ? `${x.quote.change_pct > 0 ? "+" : ""}${(x.quote.change_pct * 100).toFixed(2)}%` : "no quote"}
+                    {x.quote ? `${x.quote.change_pct > 0 ? "+" : ""}${(x.quote.change_pct * 100).toFixed(2)}%` : "--"}
                   </div>
                   <div style={{ display: "flex", flex: 1, alignItems: "center", marginLeft: 18 }}>
                     <div style={{ display: "flex", width: 150, height: 8, background: "#161a20", position: "relative" }}>

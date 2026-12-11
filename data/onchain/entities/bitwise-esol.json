@@ -1,28 +1,28 @@
 {
   "entity_id": "bitwise-esol",
   "name": "Bitwise Physical Solana ETP",
-  "slot": 478878454,
-  "fetched_at": "2026-12-08T05:45:08.463Z",
+  "slot": 480138217,
+  "fetched_at": "2026-12-11T08:39:05.760Z",
   "address_kinds": {
     "wallet": 2,
     "stake_account": 2
   },
   "totals": {
     "wallet_sol": 0.0996,
-    "stake_sol": 143773.4294,
+    "stake_sol": 148301.3976,
     "lst_sol": 0,
     "lst_unvalued": [],
-    "total_sol": 143773.529,
+    "total_sol": 148301.4973,
     "active_stake_sol": 0,
     "staked_share": 0,
     "stake_accounts": 2,
     "stake_accounts_via_authority": 0
   },
   "comparison": {
-    "disclosed_sol": 139731.92,
-    "disclosed_as_of": "2026-12-08",
+    "disclosed_sol": 146954.45,
+    "disclosed_as_of": "2026-12-11",
     "disclosed_source": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/",
-    "coverage": 1.0289
+    "coverage": 1.0092
   },
   "validators": [],
   "wallets": [
@@ -30,15 +30,15 @@
       "address": "6TN5nwnvgFKKrxdHzFSp9VP3xsbFUpX6np63mThP11bk",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
-      "lamports": 49850000,
-      "sol": 0.0499,
+      "lamports": 49845000,
+      "sol": 0.0498,
       "reading": {
         "source": "coingecko",
         "reason": null,
-        "rpc_sol": 0.0499,
-        "coingecko_sol": 0.0499,
-        "rpc_at": "2026-12-08T05:45:08.463Z",
-        "coingecko_at": "2026-12-08T05:45:33.967Z"
+        "rpc_sol": 0.0498,
+        "coingecko_sol": 0.0498,
+        "rpc_at": "2026-12-11T08:39:05.760Z",
+        "coingecko_at": "2026-12-11T08:39:24.303Z"
       }
     },
     {
@@ -59,22 +59,22 @@
         "reason": null,
         "rpc_sol": 0.0498,
         "coingecko_sol": 0.0498,
-        "rpc_at": "2026-12-08T05:45:08.463Z",
-        "coingecko_at": "2026-12-08T05:45:34.625Z"
+        "rpc_at": "2026-12-11T08:39:05.760Z",
+        "coingecko_at": "2026-12-11T08:39:25.078Z"
       }
     },
     {
       "address": "WBBwDtv3fst5iMDBQV9T1iErrjx598FTxZR4Praocmp",
       "kind": "stake_account",
       "owner_program": "Stake11111111111111111111111111111111111111",
-      "lamports": 143773379377070,
-      "sol": 143773.3794
+      "lamports": 148301347628680,
+      "sol": 148301.3476
     }
   ],
   "stake_accounts": [
     {
       "address": "WBBwDtv3fst5iMDBQV9T1iErrjx598FTxZR4Praocmp",
-      "lamports": 143773379377070,
+      "lamports": 148301347628680,
       "staker": "6TN5nwnvgFKKrxdHzFSp9VP3xsbFUpX6np63mThP11bk",
       "withdrawer": "6TN5nwnvgFKKrxdHzFSp9VP3xsbFUpX6np63mThP11bk",
       "voter": null,
@@ -83,7 +83,7 @@
       "activation_epoch": null,
       "deactivation_epoch": null,
       "found_via": "registry",
-      "sol": 143773.3794
+      "sol": 148301.3476
     },
     {
       "address": "Ag44TCVU5BiR2fy1NZ8QnGjzZaMonj6PHfZPVHDEjZCo",

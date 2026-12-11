@@ -9,9 +9,11 @@ import { LIVE_POLL_SECONDS, TX_URL } from "@/lib/transfers";
 import { PRICE_EVENT } from "@/components/terminal/live-total";
 
 type Filter = "sol" | "all" | "etf" | "treasury_company" | "government";
+// the list opens on Solana; every other chain is one click away
+const FIRST: Filter = "sol";
 const FILTERS: { k: Filter; label: string }[] = [
-  { k: "all", label: "All chains" },
   { k: "sol", label: "SOL" },
+  { k: "all", label: "All chains" },
   { k: "etf", label: "ETFs" },
   { k: "treasury_company", label: "Treasuries" },
   { k: "government", label: "Governments" },
@@ -40,7 +42,7 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
   // when the addresses were last re-read: a quiet chain still shows it is being watched
   const [checkedAt, setCheckedAt] = useState<number | null>(null);
   const [fresh, setFresh] = useState<Set<string>>(new Set());
-  const [filter, setFilter] = useState<Filter>("all");
+  const [filter, setFilter] = useState<Filter>(FIRST);
   const [shown, setShown] = useState(PAGE);
   const [now, setNow] = useState<number | null>(null);
   const [replay, setReplay] = useState<{ n: number; shown: number } | null>(null);
@@ -127,12 +129,12 @@ export function LiveTransfers(props: { initial: FeedEvent[]; ctx: FeedCtx; price
     [events, filter, ctx],
   );
   const last = list[0];
-  // the list keeps the height it has with every transfer shown: a filter with fewer moves leaves blank rows instead of
+  // the list keeps the height it opens with: a filter with fewer moves leaves blank rows instead of
   // shortening the column, which would redraw the map beside it on the home page
   const boxRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = boxRef.current;
-    if (!el || filter !== "all" || shown !== PAGE || replay) return;
+    if (!el || filter !== FIRST || shown !== PAGE || replay) return;
     // set on the element itself, not through React, so measuring never leaves it unset
     const measure = () => {
       el.style.minHeight = "";

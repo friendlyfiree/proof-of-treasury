@@ -1,4 +1,5 @@
 import { VerifyCard } from "@/components/etf/verify-card";
+import { ScopeTabs } from "@/components/overview/scope-tabs";
 import type { MonRow } from "@/lib/etf-live";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
@@ -68,6 +69,16 @@ function Row({ h, right, tone }: { h: HolderSummary; right: ReactNode; tone: "ve
   );
 }
 
+function List({ list }: { list: HolderSummary[] }) {
+  return (
+    <ul>
+      {list.slice(0, 8).map((h) => (
+        <Row key={h.id} h={h} tone="verified" right={<>{f.usd(h.usd)} <span className="text-[12px] text-muted-foreground">{KIND[h.kind]}</span></>} />
+      ))}
+    </ul>
+  );
+}
+
 /**
  * Funds and companies at 98% or more of what they disclose, by value, next to the check anyone can run: with `verify`,
  * the visitor's browser re-reads every SOL ETF account; without it, the largest amounts not yet found on-chain.
@@ -76,6 +87,7 @@ function Row({ h, right, tone }: { h: HolderSummary; right: ReactNode; tone: "ve
 export function ProofBoard({ list, verify }: { list: HolderSummary[]; verify?: MonRow[] }) {
   const scored = list.filter((h) => h.kind !== "government" && h.coverage !== null && !h.old_as_of);
   const found = scored.filter((h) => h.status === "matches" || h.status === "above").sort((a, b) => b.usd - a.usd);
+  const solFound = found.filter((h) => h.coins.includes("solana"));
   const gaps = scored
     .filter((h) => h.status === "partial" || h.status === "not_found")
     .map((h) => ({ h, gap: h.disclosed_usd - h.found_usd }))
@@ -84,14 +96,25 @@ export function ProofBoard({ list, verify }: { list: HolderSummary[]; verify?: M
   return (
     <div className="grid md:grid-cols-2 md:divide-x md:divide-border">
       <div className="min-w-0">
-        <p className={`${head} text-verified`}>
-          98%+ of disclosure found <span className="text-muted-foreground">{found.length} holders, by value</span>
-        </p>
-        <ul>
-          {found.slice(0, 8).map((h) => (
-            <Row key={h.id} h={h} tone="verified" right={<>{f.usd(h.usd)} <span className="text-[12px] text-muted-foreground">{KIND[h.kind]}</span></>} />
-          ))}
-        </ul>
+        {solFound.length && solFound.length < found.length ? (
+          // Solana first: the holders of SOL open, every chain one click away
+          <ScopeTabs
+            title={<span className="text-verified">98%+ of disclosure found</span>}
+            label="Holders shown"
+            className={head}
+            tabs={[
+              { key: "sol", label: `SOL ${solFound.length}`, hint: `${solFound.length} holders of SOL, by value`, body: <List list={solFound} /> },
+              { key: "all", label: `All ${found.length}`, hint: `${found.length} holders on every chain, by value`, body: <List list={found} /> },
+            ]}
+          />
+        ) : (
+          <>
+            <p className={`${head} text-verified`}>
+              98%+ of disclosure found <span className="text-muted-foreground">{found.length} holders, by value</span>
+            </p>
+            <List list={found} />
+          </>
+        )}
       </div>
       {verify?.length ? (
         <div className="flex min-w-0 flex-col border-t border-border md:border-t-0">

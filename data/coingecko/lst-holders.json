@@ -2,33 +2,33 @@
   "attribution": "Powered by Coingecko API",
   "source": "/onchain/networks/solana/tokens/{mint}/top_holders?holders=20",
   "note": "Top 20 holders of each company's own liquid staking token. attributed: the address is one of that company's attributed wallets.",
-  "fetched_at": "2026-12-08T05:48:15.908Z",
+  "fetched_at": "2026-12-11T08:42:12.422Z",
   "tokens": {
     "cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm": {
       "symbol": "fwdSOL",
       "company": "forward-industries",
-      "last_updated_at": "2026-12-08T04:06:51.473Z",
+      "last_updated_at": "2026-12-11T08:35:37.717Z",
       "holders": [
         {
           "rank": 1,
-          "address": "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1",
-          "amount": 520759.234965626,
-          "percentage": 13.6354,
+          "address": "FsBPVNNP9is66hr5SqxUQ7avuQp3qnJhUF7Q1Q74vpcW",
+          "amount": 225456,
+          "percentage": 5.9033,
           "attributed": true
         },
         {
           "rank": 2,
-          "address": "FsBPVNNP9is66hr5SqxUQ7avuQp3qnJhUF7Q1Q74vpcW",
-          "amount": 230580,
-          "percentage": 6.0374,
-          "attributed": true
-        },
-        {
-          "rank": 3,
           "address": "9CKnC2kmqG9ZBtQXDfxR5H7Av7X878geV367DdYtybT4",
           "amount": 170485.3647857,
           "percentage": 4.4639,
           "attributed": false
+        },
+        {
+          "rank": 3,
+          "address": "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1",
+          "amount": 26128.856714426,
+          "percentage": 0.6842,
+          "attributed": true
         },
         {
           "rank": 4,
@@ -47,72 +47,72 @@
         {
           "rank": 6,
           "address": "7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z",
-          "amount": 94.339487587,
+          "amount": 96.326132198,
           "percentage": 0.0025,
           "attributed": false
         },
         {
           "rank": 7,
           "address": "8JS6XsMPo2u3EyeeY3p2jvzHEhdUtCKgarHpJ3PAonyv",
-          "amount": 42.241725081,
+          "amount": 41.3611889,
           "percentage": 0.0011,
           "attributed": false
         },
         {
           "rank": 8,
-          "address": "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb",
-          "amount": 2.818554764,
-          "percentage": 0.0001,
-          "attributed": true
-        },
-        {
-          "rank": 9,
           "address": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
-          "amount": 2.077598602,
+          "amount": 3.102372382,
           "percentage": 0.0001,
           "attributed": false
         },
         {
-          "rank": 10,
+          "rank": 9,
           "address": "6EcyGLYbm9c5ytt4DqdQpym9tCoyEgi5ounGRikmKVVd",
           "amount": 1.349105465,
           "percentage": 0,
           "attributed": false
         },
         {
-          "rank": 11,
+          "rank": 10,
           "address": "291curC4bSvCNEmZaTMASVFCSyKL6af6x9KjSBxCJa7g",
           "amount": 1,
           "percentage": 0,
           "attributed": false
         },
         {
-          "rank": 12,
+          "rank": 11,
           "address": "GRwm4EXMyVwtftQeTft7DZT3HBRxx439PrKq4oM6BwoZ",
           "amount": 1,
           "percentage": 0,
           "attributed": false
         },
         {
-          "rank": 13,
+          "rank": 12,
           "address": "32H1biyekpLKyZb34nduztk5a46rYHqhZ5EafkAEu3oo",
           "amount": 0.940519774,
           "percentage": 0,
           "attributed": false
         },
         {
-          "rank": 14,
+          "rank": 13,
           "address": "BF4Ei4rMZ2DnpSUf6AAyt2aorUJNmLUa7s2mDaPSKScV",
           "amount": 0.903244,
           "percentage": 0,
           "attributed": false
         },
         {
-          "rank": 15,
+          "rank": 14,
           "address": "G23MGVm5hKEHewtT9VWN65pUtZE6DCaHhwtE6MKaUsk8",
           "amount": 0.820995201,
           "percentage": 0,
           "attributed": false
+        },
+        {
+          "rank": 15,
+          "address": "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb",
+          "amount": 0.818554764,
+          "percentage": 0,
+          "attributed": true
         },
         {
           "rank": 16,
@@ -150,7 +150,7 @@
           "attributed": false
         }
       ],
-      "read_at": "2026-12-08T05:48:15.908Z"
+      "read_at": "2026-12-11T08:42:12.422Z"
     }
   }
 }

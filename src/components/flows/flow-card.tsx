@@ -103,7 +103,7 @@ function Row({ x, win, max, i, open, onToggle }: { x: FlowCardFund; win: FlowWin
               <span className="text-dim">{quotePrice(x.quote)}</span>
             </>
           ) : (
-            <span className="text-dim">no quote</span>
+            <span className="text-dim">--</span>
           )}
         </span>
       </span>
@@ -117,7 +117,7 @@ function Row({ x, win, max, i, open, onToggle }: { x: FlowCardFund; win: FlowWin
             </span>
           </>
         ) : (
-          <span className="text-dim">no quote</span>
+          <span className="text-dim">--</span>
         )}
       </span>
       <span className={`hidden text-right text-[13px] tabular-nums sm:block ${Math.round(w.in) ? "text-positive" : "text-dim"}`}>{Math.round(w.in) ? `+${whole(w.in)}` : "0"}</span>

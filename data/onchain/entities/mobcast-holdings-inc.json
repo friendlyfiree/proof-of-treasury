@@ -1,19 +1,19 @@
 {
   "entity_id": "mobcast-holdings-inc",
   "name": "WIZE (formerly Mobcast Holdings)",
-  "slot": 478878454,
-  "fetched_at": "2026-12-08T05:45:08.463Z",
+  "slot": 480138217,
+  "fetched_at": "2026-12-11T08:39:05.760Z",
   "address_kinds": {
     "wallet": 1
   },
   "totals": {
-    "wallet_sol": 23.2085,
-    "stake_sol": 72202.2779,
+    "wallet_sol": 3.3573,
+    "stake_sol": 72223.2733,
     "lst_sol": 0,
     "lst_unvalued": [],
-    "total_sol": 72225.4863,
-    "active_stake_sol": 72191.2399,
-    "staked_share": 0.9995,
+    "total_sol": 72226.6307,
+    "active_stake_sol": 72222.4133,
+    "staked_share": 0.9999,
     "stake_accounts": 3,
     "stake_accounts_via_authority": 3
   },
@@ -21,7 +21,7 @@
   "validators": [
     {
       "voter": "3vwstewNgWAwN2uyuJduoZVVhmiwvAbwCxrjeJG6bASy",
-      "delegated_sol": 72191.2399
+      "delegated_sol": 72222.4133
     }
   ],
   "wallets": [
@@ -29,57 +29,57 @@
       "address": "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW",
       "kind": "wallet",
       "owner_program": "11111111111111111111111111111111",
-      "lamports": 23208465564,
-      "sol": 23.2085,
+      "lamports": 3357332623,
+      "sol": 3.3573,
       "reading": {
         "source": "coingecko",
         "reason": null,
-        "rpc_sol": 23.2085,
-        "coingecko_sol": 23.2085,
-        "rpc_at": "2026-12-08T05:45:08.463Z",
-        "coingecko_at": "2026-12-08T05:46:25.972Z"
+        "rpc_sol": 3.3573,
+        "coingecko_sol": 3.3573,
+        "rpc_at": "2026-12-11T08:39:05.760Z",
+        "coingecko_at": "2026-12-11T08:40:15.893Z"
       }
     }
   ],
   "stake_accounts": [
     {
       "address": "77ihquUbmtE5EJoHtPC6vV3iQY2SwCqW6q7z9h9XzCYy",
-      "lamports": 67549418848687,
+      "lamports": 67568453889032,
       "staker": "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW",
       "withdrawer": "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW",
       "voter": "3vwstewNgWAwN2uyuJduoZVVhmiwvAbwCxrjeJG6bASy",
       "status": "active",
-      "delegated_lamports": 67538489149611,
+      "delegated_lamports": 67567653378793,
       "activation_epoch": "1011",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 67549.4188
+      "sol": 67568.4539
     },
     {
       "address": "5WUHMMHvqyLH145qWfZetJQVxicWWTEKu8xruSBBsbXZ",
-      "lamports": 4595558293699,
+      "lamports": 4597501699675,
       "staker": "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW",
       "withdrawer": "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW",
       "voter": "3vwstewNgWAwN2uyuJduoZVVhmiwvAbwCxrjeJG6bASy",
       "status": "active",
-      "delegated_lamports": 4595460708302,
+      "delegated_lamports": 4597445103730,
       "activation_epoch": "1102",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 4595.5583
+      "sol": 4597.5017
     },
     {
       "address": "CddSd6qEkkyF6Bu9N3pbjbH16bmiXba67fyeDhuySqy9",
-      "lamports": 57300717598,
+      "lamports": 57317729378,
       "staker": "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW",
       "withdrawer": "5q8j7r12W7Z6DTkpG8CD61d9H1ug5f5bpVg8adhGdHqW",
       "voter": "3vwstewNgWAwN2uyuJduoZVVhmiwvAbwCxrjeJG6bASy",
       "status": "active",
-      "delegated_lamports": 57290030623,
+      "delegated_lamports": 57314769397,
       "activation_epoch": "1070",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 57.3007
+      "sol": 57.3177
     }
   ],
   "lst_holdings": [],

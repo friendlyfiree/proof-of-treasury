@@ -51,6 +51,8 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
           // the Solana map speaks SOL; its largest tiles show the amount as a headline
           const sol = solana && t.sol ? t.sol : null;
           const headline = sol !== null && t.w >= 20 && t.h >= 22;
+          // a tile taller than most of the map keeps its amount near the top, where the first screen shows it
+          const tall = headline && t.h >= 60;
           // where the gauge's level line would cross the ticker or name (map about 300 px tall on phones, 700 px on desktop), the text sits on a chip
           const chip =
             t.coverage !== null && tn.fill && [300, 700].some((H) => ((y) => y > 2 && y < 42)((1 - Math.min(t.coverage!, 1)) * (t.h / 100) * H))
@@ -91,7 +93,7 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
                     </span>
                   </span>
                 ) : null}
-                <span className="relative mt-auto flex flex-col">
+                <span className={`relative ${tall ? "mt-4" : "mt-auto"} flex flex-col`}>
                 {headline ? (
                   <span className={`relative text-[clamp(22px,2.2vw,34px)] leading-none font-medium tracking-tight text-foreground tabular-nums ${show(t, 3)}`}>
                     {f.sol(sol)}

@@ -5,8 +5,8 @@
     {
       "entity_id": "21shares-asol",
       "disclosure_source": "data/etf/history/ASOL.json",
-      "disclosures": 4,
-      "onchain_snapshots": 6,
+      "disclosures": 6,
+      "onchain_snapshots": 9,
       "periods": [
         {
           "from": "2026-12-02",
@@ -40,14 +40,36 @@
             "2026-12-05",
             "2026-12-08"
           ]
+        },
+        {
+          "from": "2026-12-07",
+          "to": "2026-12-09",
+          "disclosed_change": 663.28,
+          "onchain_change": -56594.34,
+          "difference": -57257.63,
+          "onchain_snapshots": [
+            "2026-12-08",
+            "2026-12-10"
+          ]
+        },
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-10",
+          "disclosed_change": -56738.61,
+          "onchain_change": 657.89,
+          "difference": 57396.5,
+          "onchain_snapshots": [
+            "2026-12-10",
+            "2026-12-11"
+          ]
         }
       ]
     },
     {
       "entity_id": "21shares-tsol",
       "disclosure_source": "data/etf/history/TSOL.json",
-      "disclosures": 4,
-      "onchain_snapshots": 6,
+      "disclosures": 7,
+      "onchain_snapshots": 9,
       "periods": [
         {
           "from": "2026-12-02",
@@ -81,6 +103,39 @@
             "2026-12-05",
             "2026-12-08"
           ]
+        },
+        {
+          "from": "2026-12-07",
+          "to": "2026-12-08",
+          "disclosed_change": 6.84,
+          "onchain_change": 7.31,
+          "difference": 0.47,
+          "onchain_snapshots": [
+            "2026-12-08",
+            "2026-12-09"
+          ]
+        },
+        {
+          "from": "2026-12-08",
+          "to": "2026-12-09",
+          "disclosed_change": 6.29,
+          "onchain_change": 6.74,
+          "difference": 0.46,
+          "onchain_snapshots": [
+            "2026-12-09",
+            "2026-12-10"
+          ]
+        },
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-10",
+          "disclosed_change": 0.03,
+          "onchain_change": 7.1,
+          "difference": 7.07,
+          "onchain_snapshots": [
+            "2026-12-10",
+            "2026-12-11"
+          ]
         }
       ]
     },
@@ -88,14 +143,14 @@
       "entity_id": "3iq-solq",
       "disclosure_source": "data/etf/history/SOLQ.json",
       "disclosures": 1,
-      "onchain_snapshots": 6,
+      "onchain_snapshots": 9,
       "periods": []
     },
     {
       "entity_id": "bitwise-bsol-eu",
       "disclosure_source": "data/etf/history/BSOL.DE.json",
-      "disclosures": 6,
-      "onchain_snapshots": 6,
+      "disclosures": 9,
+      "onchain_snapshots": 9,
       "periods": [
         {
           "from": "2026-12-03",
@@ -134,11 +189,44 @@
           "from": "2026-12-06",
           "to": "2026-12-07",
           "disclosed_change": 0,
-          "onchain_change": 0.65,
-          "difference": 0.65,
+          "onchain_change": -2833.36,
+          "difference": -2833.36,
           "onchain_snapshots": [
             "2026-12-07",
             "2026-12-08"
+          ]
+        },
+        {
+          "from": "2026-12-07",
+          "to": "2026-12-08",
+          "disclosed_change": 6818.17,
+          "onchain_change": 12.2,
+          "difference": -6805.97,
+          "onchain_snapshots": [
+            "2026-12-08",
+            "2026-12-09"
+          ]
+        },
+        {
+          "from": "2026-12-08",
+          "to": "2026-12-09",
+          "disclosed_change": 14.88,
+          "onchain_change": 13.98,
+          "difference": -0.9,
+          "onchain_snapshots": [
+            "2026-12-09",
+            "2026-12-10"
+          ]
+        },
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-10",
+          "disclosed_change": 6.54,
+          "onchain_change": 14.68,
+          "difference": 8.14,
+          "onchain_snapshots": [
+            "2026-12-10",
+            "2026-12-11"
           ]
         }
       ]
@@ -146,8 +234,8 @@
     {
       "entity_id": "bitwise-bsol",
       "disclosure_source": "data/etf/history/BSOL.json",
-      "disclosures": 6,
-      "onchain_snapshots": 5,
+      "disclosures": 9,
+      "onchain_snapshots": 8,
       "periods": [
         {
           "from": "2026-12-03",
@@ -192,14 +280,47 @@
             "2026-12-07",
             "2026-12-08"
           ]
+        },
+        {
+          "from": "2026-12-07",
+          "to": "2026-12-08",
+          "disclosed_change": -37123.49,
+          "onchain_change": 1436.99,
+          "difference": 38560.48,
+          "onchain_snapshots": [
+            "2026-12-08",
+            "2026-12-09"
+          ]
+        },
+        {
+          "from": "2026-12-08",
+          "to": "2026-12-09",
+          "disclosed_change": -151451.67,
+          "onchain_change": -54086.33,
+          "difference": 97365.34,
+          "onchain_snapshots": [
+            "2026-12-09",
+            "2026-12-10"
+          ]
+        },
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-10",
+          "disclosed_change": 1433.86,
+          "onchain_change": -136944.11,
+          "difference": -138377.97,
+          "onchain_snapshots": [
+            "2026-12-10",
+            "2026-12-11"
+          ]
         }
       ]
     },
     {
       "entity_id": "bitwise-esol",
       "disclosure_source": "data/etf/history/ESOL.json",
-      "disclosures": 6,
-      "onchain_snapshots": 6,
+      "disclosures": 9,
+      "onchain_snapshots": 9,
       "periods": [
         {
           "from": "2026-12-03",
@@ -244,6 +365,39 @@
             "2026-12-07",
             "2026-12-08"
           ]
+        },
+        {
+          "from": "2026-12-07",
+          "to": "2026-12-08",
+          "disclosed_change": -22.62,
+          "onchain_change": 7245.92,
+          "difference": 7268.54,
+          "onchain_snapshots": [
+            "2026-12-08",
+            "2026-12-09"
+          ]
+        },
+        {
+          "from": "2026-12-08",
+          "to": "2026-12-09",
+          "disclosed_change": 7230.46,
+          "onchain_change": -2717.95,
+          "difference": -9948.41,
+          "onchain_snapshots": [
+            "2026-12-09",
+            "2026-12-10"
+          ]
+        },
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-10",
+          "disclosed_change": -7.93,
+          "onchain_change": 0,
+          "difference": 7.93,
+          "onchain_snapshots": [
+            "2026-12-10",
+            "2026-12-11"
+          ]
         }
       ]
     },
@@ -251,35 +405,35 @@
       "entity_id": "fidelity-fsol",
       "disclosure_source": "data/etf/history/FSOL.json",
       "disclosures": 1,
-      "onchain_snapshots": 4,
+      "onchain_snapshots": 7,
       "periods": []
     },
     {
       "entity_id": "forward-industries",
       "disclosure_source": "data/coingecko/entities/forward-industries.json",
       "disclosures": 10,
-      "onchain_snapshots": 5,
+      "onchain_snapshots": 8,
       "periods": []
     },
     {
       "entity_id": "franklin-soez",
       "disclosure_source": "data/etf/history/SOEZ.json",
       "disclosures": 1,
-      "onchain_snapshots": 6,
+      "onchain_snapshots": 9,
       "periods": []
     },
     {
       "entity_id": "grayscale-gsol",
       "disclosure_source": "data/etf/history/GSOL.json",
       "disclosures": 1,
-      "onchain_snapshots": 6,
+      "onchain_snapshots": 9,
       "periods": []
     },
     {
       "entity_id": "hashdex-nciq",
       "disclosure_source": "data/etf/history/NCIQ.json",
-      "disclosures": 2,
-      "onchain_snapshots": 6,
+      "disclosures": 5,
+      "onchain_snapshots": 9,
       "periods": [
         {
           "from": "2026-12-02",
@@ -291,6 +445,39 @@
             "2026-12-03",
             "2026-12-05"
           ]
+        },
+        {
+          "from": "2026-12-04",
+          "to": "2026-12-07",
+          "disclosed_change": 54.59,
+          "onchain_change": 4527.33,
+          "difference": 4472.74,
+          "onchain_snapshots": [
+            "2026-12-05",
+            "2026-12-08"
+          ]
+        },
+        {
+          "from": "2026-12-07",
+          "to": "2026-12-08",
+          "disclosed_change": 18.15,
+          "onchain_change": 6.07,
+          "difference": -12.08,
+          "onchain_snapshots": [
+            "2026-12-08",
+            "2026-12-09"
+          ]
+        },
+        {
+          "from": "2026-12-08",
+          "to": "2026-12-09",
+          "disclosed_change": 18.6,
+          "onchain_change": 6.24,
+          "difference": -12.36,
+          "onchain_snapshots": [
+            "2026-12-09",
+            "2026-12-10"
+          ]
         }
       ]
     },
@@ -298,63 +485,63 @@
       "entity_id": "invesco-qsol",
       "disclosure_source": "data/etf/history/QSOL.json",
       "disclosures": 1,
-      "onchain_snapshots": 6,
+      "onchain_snapshots": 9,
       "periods": []
     },
     {
       "entity_id": "mobcast-holdings-inc",
       "disclosure_source": "data/coingecko/entities/mobcast-holdings-inc.json",
       "disclosures": 6,
-      "onchain_snapshots": 4,
+      "onchain_snapshots": 7,
       "periods": []
     },
     {
       "entity_id": "morgan-stanley-msol",
       "disclosure_source": "data/etf/history/MSOL.json",
       "disclosures": 1,
-      "onchain_snapshots": 6,
+      "onchain_snapshots": 9,
       "periods": []
     },
     {
       "entity_id": "purpose-soll",
       "disclosure_source": "data/etf/history/SOLL.json",
       "disclosures": 1,
-      "onchain_snapshots": 6,
+      "onchain_snapshots": 9,
       "periods": []
     },
     {
       "entity_id": "rex-osprey-ssk",
       "disclosure_source": "data/etf/history/SSK.json",
       "disclosures": 1,
-      "onchain_snapshots": 4,
+      "onchain_snapshots": 7,
       "periods": []
     },
     {
       "entity_id": "sharps-technology",
       "disclosure_source": "data/coingecko/entities/sharps-technology.json",
       "disclosures": 3,
-      "onchain_snapshots": 6,
+      "onchain_snapshots": 9,
       "periods": []
     },
     {
       "entity_id": "solana-company",
       "disclosure_source": "data/coingecko/entities/solana-company.json",
       "disclosures": 4,
-      "onchain_snapshots": 5,
+      "onchain_snapshots": 8,
       "periods": []
     },
     {
       "entity_id": "vaneck-vsol",
       "disclosure_source": "data/etf/history/VSOL.json",
       "disclosures": 1,
-      "onchain_snapshots": 4,
+      "onchain_snapshots": 7,
       "periods": []
     },
     {
       "entity_id": "virtune",
       "disclosure_source": "data/etf/history/VIRSOL.json",
-      "disclosures": 4,
-      "onchain_snapshots": 6,
+      "disclosures": 7,
+      "onchain_snapshots": 9,
       "periods": [
         {
           "from": "2026-12-02",
@@ -381,12 +568,45 @@
         {
           "from": "2026-12-04",
           "to": "2026-12-07",
-          "disclosed_change": 0,
-          "onchain_change": 68.99,
-          "difference": 68.99,
+          "disclosed_change": 12690.07,
+          "onchain_change": 12724.52,
+          "difference": 34.45,
           "onchain_snapshots": [
             "2026-12-05",
             "2026-12-08"
+          ]
+        },
+        {
+          "from": "2026-12-07",
+          "to": "2026-12-08",
+          "disclosed_change": 0,
+          "onchain_change": 34.83,
+          "difference": 34.83,
+          "onchain_snapshots": [
+            "2026-12-08",
+            "2026-12-09"
+          ]
+        },
+        {
+          "from": "2026-12-08",
+          "to": "2026-12-09",
+          "disclosed_change": 70.17,
+          "onchain_change": 4043.71,
+          "difference": 3973.54,
+          "onchain_snapshots": [
+            "2026-12-09",
+            "2026-12-10"
+          ]
+        },
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-10",
+          "disclosed_change": 4045.93,
+          "onchain_change": 37.82,
+          "difference": -4008.11,
+          "onchain_snapshots": [
+            "2026-12-10",
+            "2026-12-11"
           ]
         }
       ]

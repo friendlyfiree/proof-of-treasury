@@ -259,7 +259,8 @@ export function MnavLab({ data, heads = {}, checks = {} }: { data: MnavData; hea
     });
   }, [all, coin, query, sort]);
 
-  const selected = all.find((x) => x.c.id === sel) ?? rows[0] ?? null;
+  // the table shows every company; with none picked, the Cushion opens on the largest SOL company in view
+  const selected = all.find((x) => x.c.id === sel) ?? rows.find((x) => x.r.main === "solana") ?? rows[0] ?? null;
 
   const kpi = useMemo(() => {
     const withCost = rows.filter((x) => x.r.pnl !== null);

@@ -43,7 +43,8 @@
     "fetch:logos": "node pipeline/fetch-logos.ts",
     "fetch:hourly": "node pipeline/fetch-hourly.ts",
     "check:site": "node scripts/check-site.mjs",
-    "check:fresh": "node scripts/check-fresh.mjs"
+    "check:fresh": "node scripts/check-fresh.mjs",
+    "readme": "node scripts/readme-figures.mjs"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
