@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import * as f from "@/lib/format";
-import { CELL, EVERY_MS, type FundRead, MIN_GAP_MS, type MonRow, type MonState, lastRead, readAll, serverSnapshot, snapshot, subscribe } from "@/lib/etf-live";
+import { CELL, type FundRead, type MonRow, type MonState, readAll, serverSnapshot, snapshot, subscribe } from "@/lib/etf-live";
 import { SLOTS_PER_EPOCH, TOLERANCE } from "@/lib/sol-live";
 import { VERIFY_ETFS_EVENT } from "@/lib/verify-etfs";
+import { VerifyCard } from "@/components/etf/verify-card";
 
 const useMon = () => useSyncExternalStore(subscribe, snapshot, serverSnapshot);
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -47,7 +48,7 @@ export function LiveOnchain({ daily }: { daily: number }) {
   }, [s.phase, s.sum]);
   const n = useTween(shown, !reduced());
   return (
-    <span className="tabular-nums" data-countup={s.phase === "off" || s.phase === "loading" ? "pending" : undefined}>
+    <span className="tabular-nums">
       {f.sol(n)}
     </span>
   );
@@ -174,26 +175,21 @@ export function EtfMonitor({ rows, epoch, earned }: { rows: MonRow[]; epoch: num
   const [now, setNow] = useState(0);
   const tried = useRef(0);
 
+  // nothing reads on its own: the visitor starts a read with the button, `verify etfs`, or a link that asks for it (?verify=1)
   useEffect(() => {
     const go = () => {
       tried.current = Date.now();
       void readAll();
     };
-    // after the page has loaded and gone quiet, so the read does not compete with the first paint
     let idle = 0;
     const start = () => {
       idle = window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 2000 }) : window.setTimeout(go, 600);
     };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-    const stale = () => document.visibilityState === "visible" && Date.now() - Math.max(snapshot().at ?? 0, tried.current) > EVERY_MS;
-    const tick = setInterval(() => {
-      setNow(Date.now());
-      if (stale()) go();
-    }, 15_000);
-    const vis = () => stale() && go();
+    const asked = new URLSearchParams(window.location.search).has("verify");
+    if (asked && document.readyState === "complete") start();
+    else if (asked) window.addEventListener("load", start, { once: true });
+    const tick = setInterval(() => setNow(Date.now()), 15_000);
     const verify = () => go();
-    document.addEventListener("visibilitychange", vis);
     window.addEventListener(VERIFY_ETFS_EVENT, verify);
     setNow(Date.now());
     return () => {
@@ -201,7 +197,6 @@ export function EtfMonitor({ rows, epoch, earned }: { rows: MonRow[]; epoch: num
       if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
       clearTimeout(idle);
       clearInterval(tick);
-      document.removeEventListener("visibilitychange", vis);
       window.removeEventListener(VERIFY_ETFS_EVENT, verify);
     };
   }, []);
@@ -220,48 +215,13 @@ export function EtfMonitor({ rows, epoch, earned }: { rows: MonRow[]; epoch: num
   const at = new Map((s.list?.funds ?? []).map((x, i) => [x.id, i]));
   // a read that stopped half way shows nothing of itself: the rows keep the daily read
   const reads = rows.map((r) => (busy || (still && !done) ? undefined : s.funds[at.get(r.id) ?? -1]));
-  // a new read may start 30 s after the last one began: until then the button counts down instead of doing nothing
-  const wait = now && lastRead() ? Math.max(0, MIN_GAP_MS - (now - lastRead())) : 0;
-  const canReread = !reading && wait === 0;
-  useEffect(() => {
-    if (reading || !wait) return;
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, [reading, wait > 0]); // restarts only when the countdown starts or ends
-
   return (
     <div className="flex flex-1 flex-col border-t border-border" data-source="rpc-live" data-source-at="title">
-      {/* every line here has its room from the first paint, so nothing below moves when the read lands */}
-      <div className="border-b border-border px-3 py-1.5 text-[12px] leading-[18px]">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <span className="flex items-center gap-2 font-semibold tracking-[0.14em] text-muted-foreground">
-            <span className={`size-1.5 rounded-full ${busy ? "bg-negative" : reading ? "animate-pulse bg-accent motion-reduce:animate-none" : done ? "bg-verified" : "bg-dim"}`} aria-hidden="true" />
-            LIVE READ
-          </span>
-          <span className="order-last basis-full tabular-nums text-muted-foreground max-sm:min-h-9 sm:truncate" aria-live="polite">
-            {busy
-              ? "Public RPC busy, showing the daily read"
-              : done
-                ? `${f.num(s.of)} accounts, slot ${f.num(s.slot ?? 0)}, read in ${((s.ms ?? 0) / 1000).toFixed(1)} s, checked ${ago(now - (s.at ?? now))}`
-                : s.phase === "reading"
-                  ? `Reading ${f.num(s.read)} of ${f.num(s.of)} accounts from Solana`
-                  : `${f.num(rows.reduce((a, r) => a + r.n, 0))} accounts to re-read from your browser`}
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              tried.current = Date.now();
-              setNow(Date.now());
-              void readAll();
-            }}
-            disabled={!canReread}
-            title={reading ? "Reading every account now" : wait ? `The next re-read can start in ${Math.ceil(wait / 1000)} s (at most once every 30 s)` : "Re-read every account now (at most once every 30 s)"}
-            className="ml-auto min-w-[136px] border border-border-strong px-1.5 py-0.5 text-center font-semibold tracking-[0.12em] whitespace-nowrap text-foreground tabular-nums hover:border-accent hover:text-accent disabled:cursor-default disabled:text-dim disabled:hover:border-border-strong disabled:hover:text-dim"
-          >
-            {reading ? "READING" : wait ? `RE-READ IN ${Math.ceil(wait / 1000)} S` : "RE-READ ALL"}
-          </button>
-        </div>
-        <p className="mt-0.5 min-h-[18px] tabular-nums text-dim max-sm:min-h-9 sm:truncate">
+      {/* the read starts only when the visitor asks for it: the card says what it does, then stamps the result */}
+      <div className="border-b border-border bg-background/40">
+        <VerifyCard rows={rows} />
+        <p className="border-t border-border px-3 py-1 text-[12px] leading-[18px] tabular-nums text-dim sm:truncate">
+          {done ? `Checked ${ago(now - (s.at ?? now))}. ` : ""}
           {ep ? `Epoch ${ep.epoch}, ${ep.pct}% done${ep.left ? `, next income in about ${ep.left} h` : ""}` : epoch ? `Epoch ${epoch}` : null}
           {earned ? <span className="max-md:hidden">. Last epoch +{f.sol(earned.sol, "detailed")} SOL</span> : null}
         </p>

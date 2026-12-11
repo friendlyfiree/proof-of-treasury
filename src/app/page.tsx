@@ -17,6 +17,7 @@ import { OTHER_CHAINS, SOL_ONCHAIN, type SourceId, dataSource } from "@/lib/sour
 import { etfMap, proofMap } from "@/lib/proof-map";
 import { flowCard } from "@/lib/flow-card";
 import { FlowCardButton } from "@/components/flows/flow-card-button";
+import { monitorRows } from "@/lib/etf-monitor";
 import { feedData } from "@/lib/feed-data";
 import { MIN_USD } from "@/lib/transfers";
 import { CgChecks } from "@/components/treasury/cg-checks";
@@ -195,7 +196,7 @@ export default function Overview() {
       <div className="grid gap-3 lg:grid-cols-3">
         <div className="min-w-0 lg:col-span-2">
           <Panel code="PROOF" title="Proof leaderboard" meta={<Link href="/etfs" className="hover:text-foreground">All ETFs &rarr;</Link>} credit={walletCredit()} source={[...SOL_ONCHAIN, "issuer", "cg-treasury-coin"]} i={1}>
-            <ProofBoard list={map.list} />
+            <ProofBoard list={map.list} verify={monitorRows()} />
           </Panel>
         </div>
 

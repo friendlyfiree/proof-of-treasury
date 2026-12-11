@@ -273,3 +273,8 @@ html[data-sources] [data-source]:not([data-source=""]) { outline: 1px solid var(
   .fc-open .fc-scan, .fc-glow { animation: none; }
   .fc-bar, .fc-col { animation: none; }
 }
+
+/* ---------- Check it yourself (components/etf/verify-card.tsx): the result lands as a stamp ---------- */
+.vc-stamp { display: inline-block; transform: rotate(-3deg); animation: vc-stamp 460ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes vc-stamp { 0% { opacity: 0; transform: rotate(-3deg) scale(2); } 65% { opacity: 1; transform: rotate(-3deg) scale(0.95); } 100% { opacity: 1; transform: rotate(-3deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .vc-stamp { animation: fade-in 300ms ease-out both; } }
