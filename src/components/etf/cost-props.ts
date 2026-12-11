@@ -1,6 +1,6 @@
 import type { EntryCostProps } from "@/components/etf/entry-cost";
 import { LISTED_IN } from "@/lib/brands";
-import { rows, solPrice, underwater } from "@/lib/data";
+import { read, rows, solPrice, underwater } from "@/lib/data";
 import * as f from "@/lib/format";
 import { flagLogo, logoOf, rowLogo } from "@/lib/logos";
 
@@ -10,6 +10,10 @@ export function entryCostProps(): EntryCostProps | null {
   const price = solPrice();
   if (!uw || !price) return null;
   const all = rows();
+  // Coingecko's daily SOL price from just before the first arrival, one value a day at two decimals: the line the dots sit on
+  const first = uw.etf.lots[0]?.date;
+  const from = first ? new Date(Date.parse(first) - 20 * 86_400_000).toISOString().slice(0, 10) : null;
+  const daily = from ? (read<{ prices: [string, number][] }>("coingecko/sol-price-daily.json")?.prices ?? []).filter(([d]) => d >= from) : [];
   return {
     lots: uw.etf.lots.map((l) => [l.date, l.price, l.sol, l.funds.join(" ")]),
     avg: uw.etf.avg_entry,
@@ -40,5 +44,6 @@ export function entryCostProps(): EntryCostProps | null {
     }),
     combined: uw.combined,
     price: price.usd,
+    path: daily.length ? { from: daily[0][0], usd: daily.map(([, v]) => Math.round(v * 100) / 100) } : null,
   };
 }
