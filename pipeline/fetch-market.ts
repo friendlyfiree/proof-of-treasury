@@ -18,6 +18,17 @@ const QUOTES_EVERY_MS = 20 * 3_600_000;
 const GAP_MS = 13_000;
 /** The funds to quote when SoSoValue has not answered yet. */
 const FALLBACK = ["BSOL", "FSOL", "GSOL", "MSOL", "VSOL", "SOEZ", "TSOL", "QSOL", "SOLC"];
+// The other SOL funds the site tracks, by our ticker: the listing Alpha Vantage quotes. ASOL's home listing is SIX, which
+// Alpha Vantage does not quote, so its Xetra line stands in. VIRSOL (Nasdaq Stockholm) has no Alpha Vantage symbol.
+const LISTINGS: Record<string, { symbol: string; venue: string | null; currency: string }> = {
+  SSK: { symbol: "SSK", venue: null, currency: "USD" },
+  NCIQ: { symbol: "NCIQ", venue: null, currency: "USD" },
+  ASOL: { symbol: "ASOL.DEX", venue: "Xetra", currency: "EUR" },
+  SOLQ: { symbol: "SOLQ.TRT", venue: "TSX", currency: "CAD" },
+  SOLL: { symbol: "SOLL.TRT", venue: "TSX", currency: "CAD" },
+  "BSOL.DE": { symbol: "BSOL.DEX", venue: "Xetra", currency: "EUR" },
+  ESOL: { symbol: "ESOL.DEX", venue: "Xetra", currency: "EUR" },
+};
 
 type Point = { value?: string | null; lastUpdateDate?: string | null; status?: string } | null | undefined;
 type SosoFund = Record<string, Point> & { ticker?: string; institute?: string };
@@ -46,7 +57,10 @@ export type MarketFile = {
     funds: Record<string, MarketFund>;
   } | null;
   quotes: { read_at: string; source: string; funds: Record<string, Quote> } | null;
+  /** share prices of the funds outside SoSoValue's US list, by our ticker */
+  listings?: { read_at: string; source: string; funds: Record<string, Listing> } | null;
 };
+export type Listing = Quote & { symbol: string; venue: string | null; currency: string };
 type History = { days: Record<string, Record<string, { flow: number | null; net_assets: number | null; premium: number | null; price: number | null }>> };
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -115,7 +129,7 @@ async function quote(key: string, symbol: string): Promise<Quote | null> {
 
 async function main(): Promise<void> {
   const prev = readJson<MarketFile>(OUT);
-  const next: MarketFile = { fetched_at: new Date().toISOString(), sosovalue: prev?.sosovalue ?? null, quotes: prev?.quotes ?? null };
+  const next: MarketFile = { fetched_at: new Date().toISOString(), sosovalue: prev?.sosovalue ?? null, quotes: prev?.quotes ?? null, listings: prev?.listings ?? null };
   const failed: string[] = [];
 
   const sk = sosovalueKey();
@@ -136,23 +150,27 @@ async function main(): Promise<void> {
   else {
     const symbols = Object.keys(next.sosovalue?.funds ?? {}).length ? Object.keys(next.sosovalue!.funds) : FALLBACK;
     const funds: Record<string, Quote> = { ...(prev?.quotes?.funds ?? {}) };
+    const other: Record<string, Listing> = { ...(prev?.listings?.funds ?? {}) };
+    // the US list first, then the other funds' listings, one call each
+    const jobs = [...symbols.map((s) => ({ key: s, symbol: s, listing: null })), ...Object.entries(LISTINGS).map(([key, l]) => ({ key, symbol: l.symbol, listing: l }))];
     let got = 0;
-    for (const [i, s] of symbols.entries()) {
+    let gotOther = 0;
+    for (const [i, j] of jobs.entries()) {
       if (i) await sleep(GAP_MS);
       try {
-        const q = await quote(ak, s);
-        if (q) {
-          funds[s] = q;
-          got++;
-        } else console.log(`No quote for ${s}: the last one is kept.`);
+        const q = await quote(ak, j.symbol);
+        if (!q) console.log(`No quote for ${j.symbol}: the last one is kept.`);
+        else if (j.listing) (other[j.key] = { ...q, ...j.listing }), gotOther++;
+        else (funds[j.key] = q), got++;
       } catch (err) {
         // a limit message ends the round; every fund keeps its last quote
-        failed.push(`${s}: ${(err as Error).message}`);
+        failed.push(`${j.symbol}: ${(err as Error).message}`);
         break;
       }
     }
     if (got) next.quotes = { read_at: new Date().toISOString(), source: `${AV}?function=GLOBAL_QUOTE&symbol={ticker}`, funds };
-    console.log(`Alpha Vantage: ${got} of ${symbols.length} quotes`);
+    if (gotOther) next.listings = { read_at: new Date().toISOString(), source: `${AV}?function=GLOBAL_QUOTE&symbol={symbol}`, funds: other };
+    console.log(`Alpha Vantage: ${got} of ${symbols.length} US quotes, ${gotOther} of ${Object.keys(LISTINGS).length} other listings`);
   }
 
   writeJson(OUT, next);
