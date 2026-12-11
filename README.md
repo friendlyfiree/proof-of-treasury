@@ -10,14 +10,14 @@ ETFs and public companies hold billions in SOL, BTC and ETH, and investors take 
 
 ## The problem
 
-ETFs and public companies now hold **6.73% of all circulating SOL**: 24 companies report 18.8M SOL (Coingecko) and 16 ETFs and ETPs report 21.2M SOL (issuer pages). The US spot SOL ETFs alone have taken in a net $1.49B since launch (SoSoValue). All figures as of 8 Dec 2026.
+ETFs and public companies now hold **6.73% of all circulating SOL**: 24 companies report 18.8M SOL (Coingecko) and 16 ETFs and ETPs report 21.2M SOL (issuer pages). All figures as of 8 Dec 2026. The US spot SOL ETFs alone had taken in a net $1.58B by October 2026 ([The Block](https://www.theblock.co/news/markets/2026-10-10-ether-etfs-extend-outflow-streak-to-nine-days-as-solana-funds-snap-record-14-week-inflow-run-418215)).
 
 Every one of those figures is a number on a page, and checking it is hard:
 
 - **Many cannot even be read automatically.** For 8 of the 16 SOL funds the issuer's page blocks automated reads, so the figure has to be copied by hand.
-- **Reports are far apart.** For half of the 24 SOL treasury companies, the newest purchase or sale on Coingecko's record is 350 days old or more. Until the next report, that record is all the public has.
+- **Reports are far apart.** For half of the 24 SOL treasury companies, the newest purchase or sale on Coingecko's record is 350 days old or more. Until the next report, that record is all the public has, and regulators have looked into trading around these companies' purchase announcements ([The Block](https://www.theblock.co/post/372480/sec-finra-examine-trading-patterns-dats)).
 - **The chain moves first.** A fund's SOL moves on Solana when it creates or redeems shares; the issuer publishes its holdings the next day.
-- **Checking takes paid tools.** The custody wallets come from attribution work sold by on-chain analytics platforms, and cost and valuation need market data from another source. So investors, analysts and journalists take the number on trust.
+- **The addresses are not published.** Two weeks after the US spot bitcoin ETFs launched, Bitwise became the first of ten issuers to share its wallet address ([CoinDesk](https://www.coindesk.com/markets/2024/01/24/bitwise-becomes-first-spot-bitcoin-etf-provider-to-provide-wallet-address)), and few SOL funds publish theirs. One issuer now reconciles its on-chain holdings with its shares every day ([CoinDesk](https://www.coindesk.com/business/2025/07/15/bitwise-adds-proof-of-reserves-for-bitcoin-ether-etfs)); for most funds nobody does this in public, so investors, analysts and journalists take the number on trust.
 
 Proof of Treasury does it in one place, free: **the reported figure** (Coingecko, issuer pages), **the coins at the holder's addresses today** (Solana and eight other chains), and **what it means at today's price** (Coingecko).
 
@@ -36,7 +36,6 @@ About **$5.9B in crypto held by 54 funds, companies and governments at 2,918 add
 - **The ETFs bought their SOL at $118.96 on average, about twice its price of $59.80** at this snapshot: 17.44M SOL, each lot dated on-chain and priced at that day's Coingecko price.
 - **22 of the 74 treasury companies with an mNAV on Coingecko are valued below the crypto they hold** (mNAV under 1).
 - **Funds and companies stake 21.33M SOL with 29 validators; the top 3 hold 66.0%** of it, and 44.3% sits with validators that publish no name. In epoch 1107 the SOL ETFs' stake earned 2,895 SOL.
-- **US spot SOL ETFs** reported a net flow of -$12.2M on 8 Dec, on $836M of net assets, and traded within 0.25% of their NAV (SoSoValue).
 - Where a company's own release is newer than its Coingecko entry, the site compares with the release: H100 reports 3,506.4 BTC after an acquisition, and 91.6% of it sits at its addresses.
 
 ## At a glance
