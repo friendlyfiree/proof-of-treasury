@@ -5,7 +5,7 @@ import { Panel } from "@/components/terminal/panel";
 import type { PanelTab } from "@/components/terminal/tabbed-panel";
 import { CoverageBadge, CoverageBar, ExtLink, VerifyLink } from "@/components/ui";
 import { OLD_NOTE, STATUS, TONE_CLS } from "@/lib/status";
-import { type ChainRow, chainRows, read } from "@/lib/data";
+import { type ChainRow, chainRows, read, untrackedGovernments } from "@/lib/data";
 import * as f from "@/lib/format";
 import { logoOf } from "@/lib/logos";
 import { coinLabel } from "@/lib/mnav";
@@ -118,6 +118,10 @@ export function ChainHoldings({ kind, i = 0 }: { kind: Kind; i?: number }) {
 function ChainBody({ kind }: { kind: Kind }) {
   const { list, usd } = chainList(kind);
   const copy = COPY[kind];
+  // governments on Coingecko whose addresses we have not traced: their figure, valued at Coingecko's price, largest first
+  const prices = read<{ prices: Record<string, { usd: number | null }> }>("coingecko/mnav.json")?.prices ?? {};
+  const value = (g: { coin: string; amount: number }) => (prices[g.coin]?.usd ? g.amount * prices[g.coin].usd! : null);
+  const untracked = kind === "government" ? untrackedGovernments().sort((a, b) => (value(b) ?? 0) - (value(a) ?? 0)) : [];
   return (
     <>
       {/* on wide screens a long list scrolls inside the panel, under its column heads, so the page stays short */}
@@ -210,11 +214,37 @@ function ChainBody({ kind }: { kind: Kind }) {
           </details>
           );
         })}
+        {untracked.length ? (
+          <>
+            <p className="border-t border-border bg-panel-head/60 px-3 py-1.5 text-[12px] tracking-[0.12em] text-muted-foreground uppercase">
+              On Coingecko, addresses not attributed yet
+            </p>
+            {untracked.map((g) => (
+              <div key={`${g.id}:${g.coin}`} className={`${grid} border-t border-border px-3 py-1.5 text-[12px]`} title="Coingecko's figure. Not yet verified on-chain: no addresses attributed yet.">
+                <span className="flex min-h-6 min-w-0 items-center gap-2.5">
+                  <Logo src={logoOf({ id: g.id, name: g.name, kind: "government" })} name={g.name} size={16} />
+                  <span className="w-14 shrink-0 text-dim" aria-hidden="true">
+                    --
+                  </span>
+                  <span className="truncate">{g.name}</span>
+                </span>
+                <span className="text-muted-foreground">{coinLabel(g.coin)}</span>
+                <span className="text-right text-dim">--</span>
+                <span className="text-right text-dim tabular-nums">{f.usd(value(g))}</span>
+                <span className="hidden items-center justify-end gap-2 tabular-nums sm:flex">
+                  {amt(g.amount)}
+                  <span className="w-[72px] text-right text-dim">unchecked</span>
+                </span>
+                <span className="hidden text-right text-dim tabular-nums sm:block">0</span>
+              </div>
+            ))}
+          </>
+        ) : null}
       </div>
       <p className="border-t border-border px-3 py-2 font-sans text-[12px] text-dim">
-        Addresses attributed by our analyst, read on each chain: Bitcoin through mempool.space or blockstream.info, EVM chains through public RPC nodes (cross-checked with
+        Addresses attributed by our analyst or published by the holder itself, read on each chain: Bitcoin through mempool.space or blockstream.info, EVM chains through public RPC nodes (cross-checked with
         Coingecko&apos;s on-chain wallet balances), Hyperliquid through its API. {kind === "etf" ? "Issuer figures are read from each issuer's own page or API; the rest are being added." : <>{kind === "government" ? "Government figures" : "Disclosed holdings"}: Coingecko{kind === "treasury_company" ? ", or the company's own release where it is newer" : null}.</>}{" "}
-        {kind === "government" ? "Mostly seized coins held in custody; Tron balances are not read yet. " : null}Click a row for its addresses.
+        {kind === "government" ? "Mostly seized coins held in custody; Tron balances are not read yet. Governments under the line are on Coingecko with no addresses traced yet: their figure is Coingecko's, not checked on-chain. " : null}Click a row for its addresses.
       </p>
     </>
   );

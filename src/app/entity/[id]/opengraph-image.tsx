@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { OgCredit } from "@/lib/og-credit";
 import { largeMove, row, rows } from "@/lib/data";
-import { type ChainHolder, chainHolder, chainHolderIds } from "@/lib/holder";
+import { type ChainHolder, chainHolder, chainHolderIds, publishedByHolder } from "@/lib/holder";
 import { coinLabel } from "@/lib/mnav";
 import * as f from "@/lib/format";
 import { STATUS } from "@/lib/status";
@@ -79,7 +79,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
 /** Share card of a holder on Bitcoin and EVM chains. */
 function holderImage(h: ChainHolder) {
   const level = h.kind === "government" ? "none" : STATUS[h.status].tone;
-  const status = h.kind === "government" ? "Seized coins in custody" : STATUS[h.status].label;
+  const status = h.kind === "government" ? (publishedByHolder(h) ? "Addresses it publishes" : "Seized coins in custody") : STATUS[h.status].label;
   const top = h.coins[0];
   const stat = (label: string, value: string) => (
     <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "28px 32px", border: `2px solid ${BORDER}`, borderRadius: 16 }}>

@@ -61,6 +61,16 @@ export const GOV_FLAGS: Record<string, string[]> = {
   "german-government": ["de"],
   germany: ["de"],
   "roswell-new-mexico": ["us"],
+  // the other governments Coingecko lists
+  "el-salvador": ["sv"],
+  bhutan: ["bt"],
+  bulgaria: ["bg"],
+  china: ["cn"],
+  "north-korea": ["kp"],
+  texas: ["us"],
+  "united-arab-emirates": ["ae"],
+  "united-kingdom": ["gb"],
+  venezuela: ["ve"],
 };
 
 export const flagKey = (codes: string[]) => `flag-${codes.join("-")}`;

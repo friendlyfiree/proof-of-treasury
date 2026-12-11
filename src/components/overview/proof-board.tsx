@@ -139,7 +139,7 @@ export function ProofBoard({ list, verify }: { list: HolderSummary[]; verify?: M
   );
 }
 
-/** Seized coins in government custody that we read on-chain. */
+/** Government holdings we read on-chain: mostly seized coins in custody, and reserves a government publishes. */
 export function GovernmentList({ list }: { list: HolderSummary[] }) {
   const gov = list.filter((h) => h.kind === "government" && h.usd >= f.DUST_USD).sort((a, b) => b.usd - a.usd);
   return (

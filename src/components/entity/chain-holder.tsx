@@ -11,7 +11,7 @@ import { CoverageBadge, CoverageBar, ExtLink } from "@/components/ui";
 import { holderCase } from "@/lib/cases";
 import { logoOf } from "@/lib/logos";
 import * as f from "@/lib/format";
-import type { ChainHolder } from "@/lib/holder";
+import { type ChainHolder, publishedByHolder } from "@/lib/holder";
 import { coinPrice, newsFor, tokenized } from "@/lib/data";
 import { coinLabel } from "@/lib/mnav";
 import { TX_URL } from "@/lib/transfers";
@@ -130,7 +130,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
       v: h.kind === "government" ? (cg ? <span className="tabular-nums">{f.pct(cg.coverage)}</span> : <span className="text-muted-foreground">not tracked</span>) : <CoverageBar coverage={h.coverage} />,
       note: h.kind === "government" ? (cg ? `of Coingecko's ${coinLabel(cg.coin)} figure` : "no Coingecko figure") : "on-chain / disclosed, by value",
     },
-    { l: "Addresses", s: ["registry"] as SourceId[], v: h.addresses.toLocaleString("en-US"), note: "attributed by our analyst" },
+    { l: "Addresses", s: ["registry"] as SourceId[], v: h.addresses.toLocaleString("en-US"), note: publishedByHolder(h) ? "published by the holder" : "attributed by our analyst" },
     { l: "Net flow, 30d", s: flowSrc, v: <span className={net > 0 ? "text-positive" : net < 0 ? "text-negative" : ""}>{month.length ? `${net > 0 ? "+" : net < 0 ? "-" : ""}${f.usd(Math.abs(net))}` : "--"}</span>, note: (
         <>
           {month.length ? `${f.count(month.length, "transfer")} of $1,000+` : "none of $1,000+ in 30 days"}
@@ -190,7 +190,7 @@ export function ChainHolderPage({ h }: { h: ChainHolder }) {
         ) : null}
         {h.kind === "government" ? (
           <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-muted-foreground">
-            Mostly seized coins held in custody. Coingecko&apos;s figure covers all known holdings of this government. {h.scope_note ?? "These addresses are the part we attributed."}
+            {publishedByHolder(h) ? null : "Mostly seized coins held in custody. "}Coingecko&apos;s figure covers all known holdings of this government. {h.scope_note ?? "These addresses are the part we attributed."}
           </p>
         ) : h.scope_note ? (
           <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-muted-foreground">{h.scope_note}</p>

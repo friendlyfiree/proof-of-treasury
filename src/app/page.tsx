@@ -320,7 +320,7 @@ export default function Overview() {
               title: "Governments",
               meta: (
                 <Link href="/treasuries#chains-governments" className="hover:text-foreground">
-                  Seized coins in custody &rarr;
+                  Government holdings &rarr;
                 </Link>
               ),
               credit: "cg",
