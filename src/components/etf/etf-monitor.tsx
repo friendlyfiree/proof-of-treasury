@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import * as f from "@/lib/format";
 import { CELL, type FundRead, type MonRow, type MonState, readAll, serverSnapshot, snapshot, subscribe } from "@/lib/etf-live";
 import { SLOTS_PER_EPOCH, TOLERANCE } from "@/lib/sol-live";
@@ -227,38 +227,34 @@ export function EtfMonitor({ rows, epoch, earned }: { rows: MonRow[]; epoch: num
         </p>
       </div>
 
-      <ul className="flex-1 divide-y divide-border">
+      {/* two columns where the monitor spans the page, one where it sits beside the entry prices */}
+      <ul className="grid flex-1 content-start md:grid-cols-2 xl:grid-cols-1">
         {rows.map((fund, i) => {
           const r = reads[i];
           const c = done && r ? change(fund, r) : null;
           return (
+            // one line per fund: a bar that fills as its accounts are read, then splits by what the SOL is doing
             <li
               key={fund.id}
-              title={done && r ? stakeNow(r) || undefined : undefined}
-              className="grid grid-cols-[60px_minmax(0,1fr)] items-center gap-x-3 px-3 py-0.5 sm:grid-cols-[56px_minmax(0,1fr)_minmax(0,140px)]"
+              title={done && r ? [c && !c.same ? c.long : "", stakeNow(r)].filter(Boolean).join("; ") || undefined : undefined}
+              className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-border px-3 py-[3px] md:odd:border-r xl:odd:border-r-0"
             >
               <Link href={`/entity/${fund.id}`} className="text-[12px] font-semibold text-accent hover:underline">
                 {fund.ticker}
               </Link>
-              <div className="min-w-0">
-                <Cells n={fund.n} cells={r?.cells} v={r ? r.read : -1} />
-                <Bar n={fund.n} r={r} />
-              </div>
-              <div className="col-span-2 flex min-w-0 items-baseline justify-between gap-3 text-[12px] leading-[18px] tabular-nums sm:col-span-1 sm:flex-col sm:items-end sm:gap-0">
-                <span className="whitespace-nowrap">
-                  {c?.same ? (
-                    <span className="mr-1.5 text-verified" title={`Re-read ${ago(now - (s.at ?? now))}, the same as the daily read`}>
-                      ✓
-                    </span>
-                  ) : null}
-                  {r && r.read > 0 ? `${f.sol(r.sol, "detailed")} SOL` : <span className="text-dim">{f.sol(fund.total, "detailed")} SOL daily</span>}
-                </span>
-                {c && !c.same ? (
-                  <span className="max-w-full truncate text-accent" title={c.long}>
-                    {c.short}
+              <Bar n={fund.n} r={r} />
+              <span className="flex items-baseline justify-end gap-1.5 text-[12px] leading-[18px] whitespace-nowrap tabular-nums">
+                {c?.same ? (
+                  <span className="text-verified" title={`Re-read ${ago(now - (s.at ?? now))}, the same as the daily read`}>
+                    ✓
+                  </span>
+                ) : c ? (
+                  <span className="text-accent" title={c.long}>
+                    ±
                   </span>
                 ) : null}
-              </div>
+                {r && r.read > 0 ? `${f.sol(r.sol, "detailed")} SOL` : <span className="text-dim">{f.sol(fund.total, "detailed")} SOL daily</span>}
+              </span>
             </li>
           );
         })}
@@ -272,18 +268,7 @@ export function EtfMonitor({ rows, epoch, earned }: { rows: MonRow[]; epoch: num
   );
 }
 
-/** One cell per account, its state in data-s; v changes when the fund's batch lands, so only that fund re-renders. */
-const Cells = memo(function Cells({ n, cells }: { n: number; cells?: Uint8Array; v: number }) {
-  return (
-    <div className="mon-cells max-sm:hidden" aria-hidden="true">
-      {Array.from({ length: n }, (_, i) => (
-        <i key={i} data-s={cells?.[i] || undefined} />
-      ))}
-    </div>
-  );
-});
-
-/** On phones: one thin bar per fund, filling as its accounts are read, then split by what the SOL is doing. */
+/** One thin bar per fund, filling as its accounts are read, then split by what the SOL is doing. */
 function Bar({ n, r }: { n: number; r?: FundRead }) {
   const p = r ? r.read / n : 0;
   const full = !!r && p >= 1 && r.sol > 0;
@@ -298,7 +283,7 @@ function Bar({ n, r }: { n: number; r?: FundRead }) {
     : [[p, CELL.wallet]];
   const of = full ? r.sol : 1;
   return (
-    <div className="mon-cells mon-bar sm:hidden" aria-hidden="true">
+    <div className="mon-cells mon-bar" aria-hidden="true">
       {parts.map(([v, s], k) => (v > 0 ? <i key={k} data-s={s} style={{ width: `${Math.max((v / of) * 100, v / of > 0.001 ? 0.8 : 0)}%` }} /> : null))}
     </div>
   );
