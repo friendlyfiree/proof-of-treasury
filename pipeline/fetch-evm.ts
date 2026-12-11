@@ -10,6 +10,7 @@ import { isoDay, readJson, writeJson } from "./lib/io.ts";
 import type { RegistryEntity } from "./lib/registry.ts";
 import { cg, coingeckoPlan } from "./lib/coingecko.ts";
 import { stepNote } from "./lib/step-notes.ts";
+import { readPChain } from "../src/lib/p-chain.ts";
 
 const DIR = "data/registry/evm";
 const OUT = "data/onchain/evm.json";
@@ -210,7 +211,15 @@ for (const f of existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".js
         const reason = agrees ? null : g !== null ? "differs from Coingecko" : CG_READ[coin] ? (cgOff ? "Coingecko wallet balances not available on this plan" : "no Coingecko reading") : "not covered by Coingecko";
         return { address, amount: agrees ? g! : rpc, source: agrees ? ("coingecko" as const) : ("rpc" as const), reason, rpc, coingecko: g };
       });
-      const amounts = picked.map((p) => p.amount);
+      // AVAX on the P-Chain: the addresses and validators the holder's C-Chain wallets staked through, read from Avalanche's
+      // public APIs (Coingecko reads the C-Chain only)
+      const pIds = coin === "avalanche-2" ? (e.p_chain ?? []) : [];
+      const pAmounts = pIds.length ? await readPChain(pIds.map((p) => p.id)) : [];
+      const all: { address: string; amount: number; source: "coingecko" | "rpc" | "p-chain"; reason: string | null; rpc: number; coingecko: number | null; note?: string }[] = [
+        ...picked,
+        ...pIds.map((p, i) => ({ address: p.id, amount: pAmounts[i], source: "p-chain" as const, reason: null, rpc: pAmounts[i], coingecko: null, note: p.note })),
+      ];
+      const amounts = all.map((p) => p.amount);
       const onchain = amounts.reduce((a, b) => a + b, 0);
       const cgAmount = cgAmounts.every((g) => g !== null) && cgAmounts.length ? cgAmounts.reduce((a, g) => a + g!, 0) : null;
       rows.push({
@@ -223,7 +232,7 @@ for (const f of existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".js
         disclosed: d,
         onchain,
         coverage: d ? onchain / d.amount : null,
-        addresses: picked.sort((a, b) => b.amount - a.amount),
+        addresses: all.sort((a, b) => b.amount - a.amount),
         coingecko_wallets: cgAmount,
         reading: { coingecko: picked.filter((p) => p.source === "coingecko").length, rpc: picked.filter((p) => p.source === "rpc").length },
       });
@@ -242,7 +251,7 @@ const prev = readJson<{ entities: (typeof rows)[number][] }>(OUT);
 for (const p of prev?.entities ?? []) if (!rows.some((r) => key(r) === key(p))) rows.push(p);
 
 writeJson(OUT, {
-  note: "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM (with kHYPE counted one for one), RAIN on Arbitrum, USDT and USDC on Ethereum. ETH staked on the beacon chain and AVAX staked on the P-Chain are not read yet.",
+  note: "Balances of attributed EVM addresses: ETH (with stETH, wstETH and WETH) on Ethereum, AVAX on the C-Chain and, for the addresses and validators listed in the registry, on the P-Chain, BNB on BNB Chain, WLD on Ethereum, Optimism and World Chain, HYPE on Hyperliquid (spot and staking) and HyperEVM (with kHYPE counted one for one), RAIN on Arbitrum, USDT and USDC on Ethereum. ETH staked on the beacon chain is not read yet.",
   fetched_at: new Date().toISOString(),
   entities: rows,
 });

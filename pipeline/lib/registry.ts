@@ -44,6 +44,12 @@ export type RegistryEntity = {
   /** Where the disclosed holdings come from. */
   disclosure: { source: "coingecko" | "issuer"; url: string | null };
   wallets: Wallet[];
+  /**
+   * EVM holders of AVAX only: where their AVAX sits on the P-Chain. A P-Chain address (avax1...) that the holder's
+   * C-Chain wallets exported to, or a validator (NodeID-...) whose reward owner is the holder's P-Chain wallet. The
+   * note says how it is tied to the holder and shows next to it on the holder's page.
+   */
+  p_chain?: { id: string; note: string }[];
 };
 
 const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -51,6 +57,7 @@ const BTC = /^(bc1[02-9ac-hj-np-z]{11,71}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/;
 const EVM = /^0x[0-9a-fA-F]{40}$/;
 const FORMAT = { solana: [BASE58, "Solana"], bitcoin: [BTC, "Bitcoin"], evm: [EVM, "EVM"] } as const;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const P_CHAIN = /^(avax1[02-9ac-hj-np-z]{38}|NodeID-[1-9A-HJ-NP-Za-km-z]{30,40})$/;
 
 /** Returns a list of problems, empty when the entity is valid. */
 export function validateEntity(e: RegistryEntity, fileId: string): string[] {
@@ -78,6 +85,11 @@ export function validateEntity(e: RegistryEntity, fileId: string): string[] {
       if (!EVIDENCE_TYPES.includes(ev.type)) at(`${where}: bad evidence type "${ev.type}"`);
       if (!ev.description) at(`${where}: evidence without description`);
     }
+  }
+  if (e.p_chain?.length && !e.coins?.includes("avalanche-2")) at("p_chain needs the coin avalanche-2");
+  for (const [i, pc] of (e.p_chain ?? []).entries()) {
+    if (!P_CHAIN.test(pc.id)) at(`p_chain ${i + 1}: "${pc.id}" is not a P-Chain address or NodeID`);
+    if (!pc.note?.trim()) at(`p_chain ${i + 1}: needs a note`);
   }
   return p;
 }
