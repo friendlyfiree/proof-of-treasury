@@ -40,7 +40,7 @@ Read from the data in this repository, the snapshot of 11 Dec 2026, 09:16 UTC: o
 | SOL the ETFs report, found on Solana | 20.28M of the 20.99M SOL that 16 SOL ETFs and ETPs report sits at their addresses; 13 of the 16 funds hold 98% or more. A fund under that is not fully attributed yet, which is not a finding about the fund. | [ETFs](https://proof-of-treasury.vercel.app/etfs) |
 | SOL in and out of the ETFs | In the 7 days to 11 Dec 2026, 13 SOL ETFs took in 113,225 SOL and paid out 293,345 SOL on Solana: -180,120 SOL net (-$10.6M at the SOL price of each move). Coingecko's on-chain wallet transfers report 10 of these moves too, all with the same SOL. | [Flow card](https://proof-of-treasury.vercel.app/flows/7d) |
 | What the ETFs paid for their SOL | $118.44 per SOL on average, against $57.22 at this snapshot: 17.24M SOL, each lot dated on-chain and priced at that day's Coingecko price. | [Entry prices](https://proof-of-treasury.vercel.app/etfs#cost) |
-| Treasury companies valued below their crypto | 21 of the 74 companies with an mNAV on Coingecko (mNAV under 1). | [mNAV Lab](https://proof-of-treasury.vercel.app/treasuries?coin=all) |
+| Treasury companies valued below their crypto | 21 of the 74 companies with an mNAV on Coingecko (mNAV under 1). | [mNAV Lab](https://proof-of-treasury.vercel.app/treasuries) |
 | Where the funds stake | Funds and companies stake 21.05M SOL with 29 validators; the top 3 hold 65.7% of it, and 44.6% sits with validators that publish no name. In epoch 1110 the SOL ETFs' stake earned 2,928 SOL. | [Staking](https://proof-of-treasury.vercel.app/staking) |
 <!-- /figures:data -->
 

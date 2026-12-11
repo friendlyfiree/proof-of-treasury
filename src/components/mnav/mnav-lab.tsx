@@ -35,10 +35,8 @@ const tone = (x: number | null, flip = false) => (x === null || x === 0 ? "" : (
 const mnavTone = (m: number | null) => (m === null ? "text-dim" : m < 1 ? "text-negative" : m < 1.5 ? "text-partial" : "text-foreground");
 
 const SLIDERS: string[] = [...COINS, OTHERS];
-// the table opens on the SOL companies; a link to one company (?sel=) opens on that company's coin
-const FIRST_COIN = "solana";
 
-function readUrl(): { shocks: Record<string, number>; beta: number; coin: string | null; sel: string | null } {
+function readUrl(): { shocks: Record<string, number>; beta: number; coin: string; sel: string | null } {
   const q = new URLSearchParams(window.location.search);
   const shocks: Record<string, number> = {};
   for (const c of SLIDERS) {
@@ -47,7 +45,7 @@ function readUrl(): { shocks: Record<string, number>; beta: number; coin: string
   }
   const raw = q.get("beta");
   const beta = raw === null ? 1 : Number(raw); // default: the share price follows its main coin
-  return { shocks, beta: Number.isFinite(beta) ? Math.max(0, Math.min(2, beta)) : 1, coin: q.get("coin"), sel: q.get("sel") };
+  return { shocks, beta: Number.isFinite(beta) ? Math.max(0, Math.min(2, beta)) : 1, coin: q.get("coin") ?? "all", sel: q.get("sel") };
 }
 
 function Curve({ c, base, live, s }: { c: MnavCompany; base: Prices; live: Prices; s: Scenario }) {
@@ -155,7 +153,7 @@ export function MnavLab({ data, heads = {}, checks = {} }: { data: MnavData; hea
   const [liveAt, setLiveAt] = useState<string | null>(null);
   const [shocks, setShocks] = useState<Record<string, number>>({});
   const [beta, setBeta] = useState(1);
-  const [coin, setCoin] = useState(FIRST_COIN);
+  const [coin, setCoin] = useState("all");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: "nav", desc: true });
   const [sel, setSel] = useState<string | null>(null);
@@ -168,9 +166,7 @@ export function MnavLab({ data, heads = {}, checks = {} }: { data: MnavData; hea
     const u = readUrl();
     if (Object.keys(u.shocks).length) setShocks(u.shocks); // an empty scenario keeps the first render, so the table is not worked out twice
     setBeta(u.beta);
-    const picked = u.sel ? data.companies.find((c) => c.id === u.sel) : undefined;
-    const main = picked ? simulate(picked, base, base, { shocks: {}, beta: 1 }).main : null;
-    setCoin(u.coin ?? (main ? ((COINS as readonly string[]).includes(main) ? main : OTHERS) : FIRST_COIN));
+    setCoin(u.coin);
     setSel(u.sel);
   }, []);
 
@@ -221,7 +217,7 @@ export function MnavLab({ data, heads = {}, checks = {} }: { data: MnavData; hea
     const q = new URLSearchParams();
     for (const c of SLIDERS) if (shocks[c]) q.set(coinLabel(c).toLowerCase(), String(shocks[c]));
     if (beta !== 1) q.set("beta", String(beta));
-    if (coin !== FIRST_COIN) q.set("coin", coin);
+    if (coin !== "all") q.set("coin", coin);
     if (sel) q.set("sel", sel);
     const s = q.toString();
     window.history.replaceState(null, "", s ? `?${s}` : window.location.pathname);
@@ -263,7 +259,8 @@ export function MnavLab({ data, heads = {}, checks = {} }: { data: MnavData; hea
     });
   }, [all, coin, query, sort]);
 
-  const selected = all.find((x) => x.c.id === sel) ?? rows[0] ?? null;
+  // the table shows every company; with none picked, the Cushion opens on the largest SOL company in view
+  const selected = all.find((x) => x.c.id === sel) ?? rows.find((x) => x.r.main === "solana") ?? rows[0] ?? null;
 
   const kpi = useMemo(() => {
     const withCost = rows.filter((x) => x.r.pnl !== null);

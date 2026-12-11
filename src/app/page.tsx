@@ -76,7 +76,7 @@ export default function Overview() {
     ...(fc && week && week.moves
       ? [{ big: `${Math.round(week.net) > 0 ? "+" : ""}${f.sol(Math.round(week.net))} SOL`, source: ["rpc-signatures", "rpc-transaction", "registry", "cg-market-chart"] as SourceId[], cls: week.net < 0 ? "text-negative" : "text-positive", text: `net ${week.net < 0 ? "out of" : "into"} ${fc.funds.length} SOL ETFs in 7 days, read on Solana. Open the flow card.`, href: "/flows/7d" }]
       : [{ big: `${millions(etfs.found)} of ${millions(etfs.reported)}`, source: [...SOL_ONCHAIN, "issuer"] as SourceId[], cls: "text-positive", text: `SOL that ${etfs.holders} SOL ETFs report sits at Solana addresses we can show you.`, href: "/etfs" }]),
-    { big: `${belowOne} of ${withMnav.length}`, source: ["cg-treasury-entity", "cg-simple-price"] as SourceId[], cls: "text-negative", text: "crypto treasury companies with an mNAV trade below the crypto they hold.", href: "/treasuries?coin=all" },
+    { big: `${belowOne} of ${withMnav.length}`, source: ["cg-treasury-entity", "cg-simple-price"] as SourceId[], cls: "text-negative", text: "crypto treasury companies with an mNAV trade below the crypto they hold.", href: "/treasuries" },
     ...(move && Math.abs(move.net) >= 1
       ? [{ big: `${move.net < 0 ? "" : "+"}${f.sol(Math.abs(move.net))} SOL`, source: ["rpc-signatures", "rpc-transaction", "registry"] as SourceId[], cls: move.net < 0 ? "text-negative" : "text-positive", text: `${move.net < 0 ? "left" : "went into"} ${move.fund.name} wallets in 30 days.`, href: "/staking#flow" }]
       : []),
@@ -201,7 +201,7 @@ export default function Overview() {
         </div>
 
         <Panel code="MNAV" title="Treasury companies" meta={<Link href="/treasuries#cush" className="hover:text-foreground">Cushion &rarr;</Link>} credit="cg" source={["cg-treasury-entity", "cg-treasury-coin", "cg-simple-price"]} i={2}>
-          <Link href="/treasuries?coin=all" className="block border-b border-border px-3 py-2 text-[12px] hover:bg-accent-soft">
+          <Link href="/treasuries" className="block border-b border-border px-3 py-2 text-[12px] hover:bg-accent-soft">
             <span className="text-negative tabular-nums">{belowOne}</span>
             <span className="text-muted-foreground"> of {withMnav.length} crypto treasury companies trade below the crypto they hold (mNAV under 1). </span>
             <span className="text-accent">Open mNAV Lab</span>
