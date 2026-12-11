@@ -13,6 +13,7 @@ import { market } from "@/lib/market";
 import { MarketTable } from "@/components/etf/market-table";
 import { DisclosureAge } from "@/components/terminal/disclosure-age";
 import { EntryCost } from "@/components/etf/entry-cost";
+import { fundChips } from "@/lib/fund-lots";
 import { entryCostProps } from "@/components/etf/cost-props";
 import { EtfMonitor, LiveOnchain, LiveOnchainNote } from "@/components/etf/etf-monitor";
 import { monitorRows } from "@/lib/etf-monitor";
@@ -131,7 +132,7 @@ export default function Etfs() {
           bodyClassName="flex flex-col"
           i={1}
         >
-          <EntryCost {...cost} />
+          <EntryCost {...cost} chips={fundChips()} />
         </Panel>
       ) : null}
 
