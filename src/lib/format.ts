@@ -115,7 +115,8 @@ export function day(iso: string | null | undefined): string {
   return Number.isNaN(d.getTime()) ? DASH : `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
-export const shortAddress = (a: string) => `${a.slice(0, 4)}...${a.slice(-4)}`;
+/** First and last four characters; an Avalanche validator keeps its NodeID- prefix. */
+export const shortAddress = (a: string) => (a.startsWith("NodeID-") ? `NodeID-${a.slice(7, 11)}...${a.slice(-4)}` : `${a.slice(0, 4)}...${a.slice(-4)}`);
 
 const LEGAL = /,?\s+(Inc\.?|Corp\.?|Corporation|Ltd\.?|Limited|PLC|S\.A\.|AG|SE|N\.V\.|Co\.,?\s*Ltd\.?|Co\.?|Holdings?|Group|L\.P\.)$/i;
 

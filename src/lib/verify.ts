@@ -45,7 +45,7 @@ export type VerifyHolding = {
 };
 
 /** reading: the one that counts for that address; reason: why RPC counts when it does. */
-export type AddressReading = { address: string; reading: "coingecko" | "rpc"; reason: string | null; coingecko: number | null; rpc: number | null };
+export type AddressReading = { address: string; reading: "coingecko" | "rpc" | "p-chain"; reason: string | null; coingecko: number | null; rpc: number | null };
 
 export type Reading = {
   source: string;
@@ -57,6 +57,8 @@ export type Reading = {
   /** how many addresses count the Coingecko reading and how many the RPC one */
   coingecko: number;
   rpc: number;
+  /** AVAX only: P-Chain addresses and validators, read from Avalanche's P-Chain APIs */
+  p_chain?: number;
   addresses: AddressReading[];
 };
 
@@ -77,7 +79,8 @@ const TOKENS = new Set(["tether", "usd-coin", "worldcoin-wld", "rain"]);
 
 function summarize(addresses: AddressReading[], r: Omit<Reading, "provider" | "coingecko" | "rpc" | "addresses">): Reading {
   const coingecko = addresses.filter((a) => a.reading === "coingecko").length;
-  return { ...r, provider: CG, coingecko, rpc: addresses.length - coingecko, addresses };
+  const pChain = addresses.filter((a) => a.reading === "p-chain").length;
+  return { ...r, provider: CG, coingecko, rpc: addresses.length - coingecko - pChain, ...(pChain ? { p_chain: pChain } : {}), addresses };
 }
 
 /** The Coingecko entity id of a holder checked on Bitcoin or an EVM chain, from its registry file. */

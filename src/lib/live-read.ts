@@ -1,6 +1,8 @@
 // Reads EVM and Hyperliquid holdings from the browser, the same way pipeline/fetch-evm.ts reads them each day,
 // so VERIFY LIVE can re-add a holder's coins without our server. Every endpoint below is public and allows browser calls.
 
+import { isPChain, readPChain } from "@/lib/p-chain";
+
 const RPC: Record<string, string> = {
   ethereum: "https://ethereum-rpc.publicnode.com",
   avalanche: "https://avalanche-c-chain-rpc.publicnode.com",
@@ -99,8 +101,13 @@ export async function readEvm(coin: string, addrs: string[], onRead: (done: numb
       const wst = await step(tokenBalances("ethereum", TOKENS.wstETH, addrs), n);
       return total(native, st, weth, wst.map((w) => w * units(rate)));
     }
-    case "avalanche-2":
-      return total(await step(balances("avalanche", addrs), n));
+    case "avalanche-2": {
+      // C-Chain wallets on the RPC, P-Chain addresses and validators on Avalanche's public P-Chain APIs
+      const c = addrs.filter((a) => !isPChain(a));
+      const p = addrs.filter(isPChain);
+      const onC = await step(balances("avalanche", c), c.length);
+      return total(onC, p.length ? await step(readPChain(p), n) : []);
+    }
     case "binancecoin":
       return total(await step(balances("bnb", addrs), n));
     case "worldcoin-wld": {
