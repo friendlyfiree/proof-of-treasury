@@ -746,7 +746,7 @@
       "summary": "Invesco's physical Bitcoin ETN holds its bitcoin in Zodia Custody wallets: three cold vaults fed by one deposit wallet that receives creations.",
       "points": [
         {
-          "text": "Zodia Custody says it holds the bitcoin of Invesco's BTIC in cold storage. The four addresses hold 3,699.15 BTC against the 3,692 BTC published for the product, within 0.2%.",
+          "text": "Zodia Custody says it holds the bitcoin of Invesco's BTIC in cold storage. The four addresses held 3,699.15 BTC when the product published 3,692 BTC, within 0.2%.",
           "tx": "https://mempool.space/address/3HFCECT7i7KihvhXh4ZPck8PyExGuDg691",
           "source": {
             "label": "Zodia case study",
@@ -959,7 +959,7 @@
           }
         },
         {
-          "text": "BIT says the fund launched with 350 BTC held at AMINA Bank. The address holds exactly 350.00000000 BTC from one output and has not moved it.",
+          "text": "BIT says the fund launched with 350 BTC held at AMINA Bank. The address received exactly 350.00000000 BTC in one output.",
           "source": {
             "label": "BIT release",
             "url": "https://www.bit.com/pressroom/btc-etf"
@@ -1053,7 +1053,7 @@
           }
         },
         {
-          "text": "In Oct 2026 the balance moved on together with 4.39 BTC more from the address that delivered the earlier purchases. The two current addresses hold 1,051.05 BTC; H100 announced 1,051 BTC after buying 4.39 BTC.",
+          "text": "In Oct 2026 the balance moved on together with 4.39 BTC more from the address that delivered the earlier purchases. The two addresses then held 1,051.05 BTC; H100 announced 1,051 BTC after buying 4.39 BTC.",
           "source": {
             "label": "4.39 BTC release",
             "url": "https://mfn.se/a/h100-group/h100-group-acquires-4-39-btc-total-holdings-reach-1-051-btc"
@@ -1155,7 +1155,7 @@
       "summary": "The ETH of 3iQ's The Ether Fund sits in Coinbase Custody: one hub address and 1,183 validators whose withdrawal addresses are 12 dedicated addresses. Staked ETH sits on the beacon chain, which this site does not read yet, so only the hub and the withdrawal addresses count here.",
       "points": [
         {
-          "text": "On 12 Nov 2026 the fund had 2,344,194 units at 0.0162311 ETH, 38,048.9 ETH. The validators, the hub and the withdrawal addresses hold 38,065.5 ETH, within 0.05%.",
+          "text": "On 12 Nov 2026 the fund had 2,344,194 units at 0.0162311 ETH, 38,048.9 ETH. The validators, the hub and the withdrawal addresses held 38,065.5 ETH, within 0.05%.",
           "tx": "https://etherscan.io/address/0xee34fcaa27e5f9b6aec5cc193ada26fd0389587a",
           "source": {
             "label": "Fund page",
@@ -1228,7 +1228,7 @@
       "summary": "AVAX One Technology runs its AVAX through a BitGo enterprise and Coinbase custody wallets on the Avalanche C-Chain. Behind them, BitGo P-Chain wallets hold its validator stakes, which this site does not read yet.",
       "points": [
         {
-          "text": "The 10-Q says the company deployed about 829,989 AVAX for tAVAX. One of these wallets deposited exactly 829,989.0000 AVAX into tAVAX on 11 Feb 2026 and now holds 98.3% of all tAVAX.",
+          "text": "The 10-Q says the company deployed about 829,989 AVAX for tAVAX. One of these wallets deposited exactly 829,989.0000 AVAX into tAVAX on 11 Feb 2026 and later held 98.3% of all tAVAX.",
           "source": {
             "label": "10-Q",
             "url": "https://www.sec.gov/Archives/edgar/data/1826397/000149315226051431/form10-q.htm"
@@ -1260,7 +1260,7 @@
       "summary": "CEA Industries keeps its BNB with Ceffu as primary custodian and pledges part of it in a segregated BitGo Prime collateral account in its own name. The attributed addresses are that collateral wallet and the address used to pledge into it, so the BNB at Ceffu is not counted here.",
       "points": [
         {
-          "text": "Pledged BNB was 27,588 on 30 Apr 2026, under a master loan agreement of that date, and 44,198 on 31 Jul 2026. The collateral wallet holds 44,198.119 BNB.",
+          "text": "Pledged BNB was 27,588 on 30 Apr 2026, under a master loan agreement of that date, and 44,198 on 31 Jul 2026. The collateral wallet held 44,198.119 BNB.",
           "source": {
             "label": "Company filing",
             "url": "https://www.sec.gov/Archives/edgar/data/1482541/000148254126000021/bnc-2026x06x22xpr.htm"
@@ -1368,7 +1368,7 @@
       "summary": "WIZE (formerly Mobcast Holdings), a Tokyo-listed company, keeps its SOL in three stake accounts under one authority wallet, all on one validator. The SOL in them matches the total the company reports, staking rewards included.",
       "points": [
         {
-          "text": "After a purchase of about JPY 50 million in Nov 2026, WIZE reported 72,104 SOL including staking rewards. These accounts hold 72,202 SOL.",
+          "text": "After a purchase of about JPY 50 million in Nov 2026, WIZE reported 72,104 SOL including staking rewards. These accounts held 72,202 SOL in early Dec 2026.",
           "source": {
             "label": "WIZE release",
             "url": "https://minkabu.jp/news/4671223"
@@ -1385,7 +1385,7 @@
           "tx": "https://solscan.io/tx/4jFkArnxoWFqLgG62vBNvuEe7N6dJSdUYVN4udZ8H48gqPr78AxGDREURZNaDmBn6ASEAqt8Bm82p65Nm1L4rP21"
         },
         {
-          "text": "The main account, now 67,549 SOL, was opened on 3 Aug 2026, after WIZE handed the management of its Solana treasury to SBI VC Trade in Jun 2026. Its Jul 2026 release put holdings at 66,458 SOL.",
+          "text": "The main account, 67,549 SOL in Dec 2026, was opened on 3 Aug 2026, after WIZE handed the management of its Solana treasury to SBI VC Trade in Jun 2026. Its Jul 2026 release put holdings at 66,458 SOL.",
           "tx": "https://solscan.io/tx/5eTa2ziZ8xbAHdPes6sSJ5ca6H3Cyz2FQHe6pmHu6wDEFjszohfaevQDo6bKPCtHDQwNJUp2anSZDb6gNTQH6WyZ",
           "source": {
             "label": "Solana Compass",
@@ -1459,7 +1459,7 @@
       ]
     },
     "eightco-holdings": {
-      "summary": "Eightco Holdings, the largest Worldcoin (WLD) treasury company, reported 11,068 ETH and 277M WLD at the end of 2025. One wallet holds exactly that ETH, and the WLD sits in fresh wallets filled in lockstep after the company's $270M placement closed.",
+      "summary": "Eightco Holdings, the largest Worldcoin (WLD) treasury company, reported 11,068 ETH and 277M WLD at the end of 2025. One wallet received exactly that ETH, and the WLD sits in fresh wallets filled in lockstep after the company's $270M placement closed.",
       "points": [
         {
           "text": "Eightco closed its $270M private placement for a WLD treasury on 10 Sep 2025. The main wallet received its first transaction the evening before and had no history before it.",
@@ -1469,7 +1469,7 @@
           }
         },
         {
-          "text": "The main wallet holds exactly 11,068 ETH, the figure in the company's year-end letter. The ETH came from a wallet funded by Kraken, an investor in the placement.",
+          "text": "The main wallet received exactly 11,068 ETH, the figure in the company's year-end letter, from a wallet funded by Kraken, an investor in the placement. Most of that ETH has since moved on.",
           "tx": "https://etherscan.io/tx/0xb4585f3b7e0ea828d10bb9fb4a45cafde0778e6e3a7ce0ce1b36e9104497ac01",
           "source": {
             "label": "Year-end letter",
@@ -1481,7 +1481,7 @@
           "tx": "https://etherscan.io/tx/0x0968fc60048e1a6e05ac8d5b3798bb184bedf84d4afe2c66bf33ccc9596c09c2"
         },
         {
-          "text": "Together these wallets hold about 194M of the 277M WLD reported. The rest is not attributed yet."
+          "text": "The WLD is still at these addresses and is compared each day with the 277M WLD the company reported."
         }
       ]
     },
@@ -1523,7 +1523,7 @@
           }
         },
         {
-          "text": "The wallet holds 1,918,478.78 sKNTQ, the airdropped KNTQ staked in Kinetiq, and 28,888 kmHYPE: both figures exactly.",
+          "text": "The wallet held 1,918,478.78 sKNTQ, the airdropped KNTQ staked in Kinetiq, and 28,888 kmHYPE: both figures exactly.",
           "tx": "https://hyperevmscan.io/address/0x14a2cf7a40DA8dC1ef904615c0234e6ffcA880a1"
         },
         {
