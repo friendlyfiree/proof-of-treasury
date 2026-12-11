@@ -1,7 +1,7 @@
 import "server-only";
 import { LISTED_IN } from "@/lib/brands";
 import { onchainEntity, read, rows, solPrice } from "@/lib/data";
-import { shortName } from "@/lib/format";
+import { shortAddress, shortName } from "@/lib/format";
 import { flagLogo, rowLogo } from "@/lib/logos";
 import { shareQuote } from "@/lib/market";
 import type { ShareQuote } from "@/lib/quote";
@@ -23,7 +23,9 @@ const SPAN: Record<FlowWindow, number> = { "24h": DAY, "7d": 7 * DAY, "30d": 30 
 const STEP: Record<FlowWindow, number> = { "24h": HOUR, "7d": DAY, "30d": DAY };
 const NATIVE = "11111111111111111111111111111111";
 
-export type Flow = { in: number; out: number; net: number; usd: number; moves: number };
+/** one move of a fund: its transaction, time (ms), SOL (+ in, - out) and the other side's name when we have one */
+export type FlowMove = { sig: string; t: number; sol: number; cp: string | null };
+export type Flow = { in: number; out: number; net: number; usd: number; moves: number; top: FlowMove[] };
 export type FlowCardFund = {
   id: string;
   href: string;
@@ -59,7 +61,9 @@ export type FlowCardData = {
   sol_usd: number | null;
 };
 
-type Ev = { sig: string; time: number; fund: string; type: string; sol: number; counterparty?: string };
+type Ev = { sig: string; time: number; fund: string; type: string; sol: number; counterparty?: string; counterparty_label?: string; counterparty_fund?: string };
+/** the largest moves of a fund in a window, shown when its row opens */
+const TOP = 5;
 type CgT = { hash: string; time: number; direction: "in" | "out"; token: string; amount: number; counterparty: string; entity: string };
 
 /** USD price at a time (ms): the last hourly Coingecko point at or before it. */
@@ -105,7 +109,9 @@ export function flowCard(): FlowCardData | null {
     cgNet.set(k, (cgNet.get(k) ?? 0) + (t.direction === "in" ? t.amount : -t.amount));
   }
 
-  const empty = (): Flow => ({ in: 0, out: 0, net: 0, usd: 0, moves: 0 });
+  const empty = (): Flow => ({ in: 0, out: 0, net: 0, usd: 0, moves: 0, top: [] });
+  const tickerOf = new Map(etfs.map((r) => [r.registry_id!, r.ticker ?? r.name]));
+  const cpOf = (e: Ev) => e.counterparty_label ?? (e.counterparty_fund ? (tickerOf.get(e.counterparty_fund) ?? null) : null) ?? (e.counterparty ? shortAddress(e.counterparty) : null);
   const funds: FlowCardFund[] = traced.map((r) => {
     const code = LISTED_IN[r.registry_id!];
     const flag = code ? flagLogo(code) : null;
@@ -136,6 +142,7 @@ export function flowCard(): FlowCardData | null {
       const usd = (priceAt(hourly, e.time) ?? 0) * e.sol;
       x.moves++;
       x.net += signed;
+      x.top.push({ sig: e.sig, t: e.time, sol: Math.round(signed * 100) / 100, cp: cpOf(e) });
       x.usd += e.type === "IN" ? usd : -usd;
       if (e.type === "IN") (x.in += e.sol), (t.in_usd += usd);
       else (x.out += e.sol), (t.out_usd += usd);
@@ -148,6 +155,7 @@ export function flowCard(): FlowCardData | null {
     }
     for (const x of funds) {
       const y = x.w[win];
+      y.top = y.top.sort((a, b) => Math.abs(b.sol) - Math.abs(a.sol)).slice(0, TOP);
       t.in += y.in;
       t.out += y.out;
       t.net += y.net;

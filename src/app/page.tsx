@@ -16,7 +16,7 @@ import { CgText } from "@/components/cg";
 import { OTHER_CHAINS, SOL_ONCHAIN, type SourceId, dataSource } from "@/lib/sources";
 import { etfMap, proofMap } from "@/lib/proof-map";
 import { flowCard } from "@/lib/flow-card";
-import { FlowCardButton } from "@/components/flows/flow-card";
+import { FlowCardButton } from "@/components/flows/flow-card-button";
 import { feedData } from "@/lib/feed-data";
 import { MIN_USD } from "@/lib/transfers";
 import { CgChecks } from "@/components/treasury/cg-checks";

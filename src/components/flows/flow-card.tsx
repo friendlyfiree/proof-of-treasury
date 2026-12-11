@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { Credit } from "@/components/cg";
 import { Logo } from "@/components/logo";
 import type { FlowCardData, FlowCardFund, FlowWindow } from "@/lib/flow-card";
@@ -14,7 +14,6 @@ import { quoteChange, quotePrice, quoteTitle, quoteTone } from "@/lib/quote";
 const WINDOWS: FlowWindow[] = ["24h", "7d", "30d"];
 const LABEL: Record<FlowWindow, string> = { "24h": "24H", "7d": "7D", "30d": "30D" };
 const SPAN: Record<FlowWindow, string> = { "24h": "24 hours", "7d": "7 days", "30d": "30 days" };
-export const FLOW_CARD_EVENT = "pot:flowcard";
 
 /** whole SOL with its sign: +28,568, -1,121, 0 */
 const signed = (n: number) => {
@@ -69,7 +68,13 @@ function Bars({ bars, win }: { bars: number[]; win: FlowWindow }) {
   );
 }
 
-function Row({ x, win, max, i }: { x: FlowCardFund; win: FlowWindow; max: number; i: number }) {
+/** "7 Dec 14:02 UTC" */
+const when = (ms: number) => {
+  const iso = new Date(ms).toISOString();
+  return `${f.day(iso).replace(/ \d{4}$/, "")} ${iso.slice(11, 16)} UTC`;
+};
+
+function Row({ x, win, max, i, open, onToggle }: { x: FlowCardFund; win: FlowWindow; max: number; i: number; open: boolean; onToggle: () => void }) {
   const w = x.w[win];
   const share = max ? Math.abs(w.net) / max : 0;
   return (
@@ -84,6 +89,12 @@ function Row({ x, win, max, i }: { x: FlowCardFund; win: FlowWindow; max: number
           ) : null}
           <span className="min-w-0 truncate font-sans text-[12px] text-muted-foreground">{x.issuer}</span>
         </Link>
+        {w.moves ? (
+          <button type="button" onClick={onToggle} aria-expanded={open} className="w-fit text-left text-[12px] text-dim hover:text-accent">
+            {open ? "▾" : "▸"} {f.count(w.moves, "move")}
+            {open ? "" : ", see the largest"}
+          </button>
+        ) : null}
         {/* under the fund: its share price change on the last trading day */}
         <span className="flex items-baseline gap-1.5 text-[12px] leading-none tabular-nums sm:hidden" title={x.quote ? quoteTitle(x.quote) : "No listing of this fund is quoted"}>
           {x.quote ? (
@@ -127,6 +138,24 @@ function Row({ x, win, max, i }: { x: FlowCardFund; win: FlowWindow; max: number
           ) : null}
         </span>
       </span>
+      {open ? (
+        // the largest moves behind the row, each with its transaction on Solscan
+        <ul className="col-span-2 mt-2 space-y-1 border-l-2 border-accent/50 pl-3 text-[12px] tabular-nums sm:col-span-5">
+          {w.top.map((m) => (
+            <li key={m.sig} className="flex flex-wrap items-baseline gap-x-3">
+              <span className={`w-[88px] text-right font-semibold ${m.sol > 0 ? "text-positive" : "text-negative"}`}>{signed(m.sol)} SOL</span>
+              <span className="text-muted-foreground">{when(m.t)}</span>
+              <span className="min-w-0 truncate text-dim">
+                {m.sol > 0 ? "from" : "to"} {m.cp ?? "an address outside the fund"}
+              </span>
+              <a href={`https://solscan.io/tx/${m.sig}`} target="_blank" rel="noopener noreferrer" className="ml-auto text-link hover:underline">
+                tx &#8599;
+              </a>
+            </li>
+          ))}
+          {w.moves > w.top.length ? <li className="text-dim">and {f.count(w.moves - w.top.length, "smaller move")}; every move is on the fund&apos;s page.</li> : null}
+        </ul>
+      ) : null}
     </li>
   );
 }
@@ -135,7 +164,10 @@ function Row({ x, win, max, i }: { x: FlowCardFund; win: FlowWindow; max: number
 export function FlowCardBody({ data, win, onWin, actions, titleId, onClose }: { data: FlowCardData; win: FlowWindow; onWin: (w: FlowWindow) => void; actions?: React.ReactNode; titleId?: string; onClose?: () => void }) {
   const t = data.total[win];
   const net = useCount(t.net);
+  const [open, setOpen] = useState<string | null>(null);
+  useEffect(() => setOpen(null), [win]);
   const sorted = [...data.funds].sort((a, b) => b.w[win].net - a.w[win].net || b.sol - a.sol);
+  const lead = [...data.funds].sort((a, b) => Math.abs(b.w[win].net) - Math.abs(a.w[win].net))[0];
   const max = Math.max(0, ...data.funds.map((x) => Math.abs(x.w[win].net)));
   const solChange = t.sol_from && t.sol_to ? t.sol_to / t.sol_from - 1 : null;
   return (
@@ -206,6 +238,15 @@ export function FlowCardBody({ data, win, onWin, actions, titleId, onClose }: { 
             <span className="text-positive">+{whole(t.in)}</span> in ({f.usd(t.in_usd)}) <span className="text-dim">·</span>{" "}
             <span className="text-negative">-{whole(t.out)}</span> out ({f.usd(t.out_usd)}) <span className="text-dim">·</span> {f.count(t.moves, "move")}
           </p>
+          {lead && Math.round(lead.w[win].net) !== 0 ? (
+            <p className="fc-late mt-3 flex items-center gap-2 text-[12px] text-muted-foreground">
+              <span className="tracking-[0.14em]">LARGEST</span>
+              <Logo src={lead.logo} name={lead.issuer} size={16} />
+              <span className="font-semibold text-accent">{lead.ticker}</span>
+              <span className={`font-semibold tabular-nums ${tone(lead.w[win].net)}`}>{signed(lead.w[win].net)} SOL</span>
+              <span className="tabular-nums">({signedUsd(lead.w[win].usd)})</span>
+            </p>
+          ) : null}
         </div>
         <div className="min-w-0">
           <Bars key={win} bars={t.bars} win={win} />
@@ -227,7 +268,7 @@ export function FlowCardBody({ data, win, onWin, actions, titleId, onClose }: { 
         </p>
         <ol key={win}>
           {sorted.map((x, i) => (
-            <Row key={x.id} x={x} win={win} max={max} i={i} />
+            <Row key={x.id} x={x} win={win} max={max} i={i} open={open === x.id} onToggle={() => setOpen(open === x.id ? null : x.id)} />
           ))}
         </ol>
         <p className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] items-baseline gap-x-3 border-t border-accent/50 bg-accent-soft px-4 py-2.5 tabular-nums sm:grid-cols-[minmax(0,1.35fr)_88px_92px_92px_minmax(0,1.6fr)] sm:px-6">
@@ -322,68 +363,8 @@ export function FlowCardPage({ data, initial }: { data: FlowCardData; initial: F
   );
 }
 
-/** The home page's button and the card it opens, over the page. */
-export function FlowCardButton({ data }: { data: FlowCardData }) {
-  const ref = useRef<HTMLDialogElement>(null);
+/** The card inside the home page's dialog: loaded when the button is first used (components/flows/flow-card-button.tsx). */
+export function FlowCardDialogContent({ data, onClose }: { data: FlowCardData; onClose: () => void }) {
   const [win, setWin] = useState<FlowWindow>("7d");
-  const [open, setOpen] = useState(false);
-  const t = data.total["7d"];
-
-  const show = useCallback(() => {
-    const d = ref.current;
-    if (!d || d.open) return;
-    setOpen(true);
-    d.showModal();
-    document.documentElement.style.overflow = "hidden";
-  }, []);
-
-  useEffect(() => {
-    const onEvent = () => show();
-    window.addEventListener(FLOW_CARD_EVENT, onEvent);
-    if (window.location.hash === "#flows") show();
-    return () => {
-      window.removeEventListener(FLOW_CARD_EVENT, onEvent);
-      // a fund link inside the card leaves the page: the page scrolls again
-      document.documentElement.style.overflow = "";
-    };
-  }, [show]);
-
-  return (
-    <>
-      <button
-        type="button"
-        onClick={show}
-        className="group relative flex w-full items-center gap-3 overflow-hidden border border-accent bg-accent-soft px-3 py-2 text-left transition-colors hover:bg-accent hover:text-accent-foreground"
-      >
-        <span className="flex size-7 shrink-0 items-center justify-center bg-accent text-[13px] font-semibold text-accent-foreground group-hover:bg-accent-foreground group-hover:text-accent" aria-hidden="true">
-          ▶
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[14px] font-semibold text-accent group-hover:text-accent-foreground">Flow card: SOL in and out of {data.funds.length} SOL ETFs</span>
-          <span className="block font-sans text-[12px] text-muted-foreground group-hover:text-accent-foreground">
-            Last 7 days: <span className="tabular-nums">{signed(t.net)} SOL</span> net, read on Solana. 24H, 7D and 30D, ready to share.
-          </span>
-        </span>
-        <span className="hidden shrink-0 text-[12px] tracking-wider text-accent group-hover:text-accent-foreground sm:block">OPEN</span>
-      </button>
-      <dialog
-        ref={ref}
-        aria-label={`Flow card: SOL in and out of ${data.funds.length} SOL ETFs`}
-        className={`fc-dialog w-[min(920px,calc(100vw-16px))] ${open ? "fc-open" : ""}`}
-        onClose={() => {
-          setOpen(false);
-          document.documentElement.style.overflow = "";
-        }}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) ref.current?.close();
-        }}
-      >
-        {open ? (
-          <div className="max-h-[calc(100dvh-16px)] overflow-y-auto">
-            <FlowCardBody data={data} win={win} onWin={setWin} titleId="flow-card-title" onClose={() => ref.current?.close()} actions={<Share data={data} win={win} />} />
-          </div>
-        ) : null}
-      </dialog>
-    </>
-  );
+  return <FlowCardBody data={data} win={win} onWin={setWin} titleId="flow-card-title" onClose={onClose} actions={<Share data={data} win={win} />} />;
 }
