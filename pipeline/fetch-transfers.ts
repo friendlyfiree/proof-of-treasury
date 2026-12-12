@@ -2,7 +2,7 @@
 // feed. Writes data/onchain/transfers.json with the last WINDOW_DAYS of transfers worth MIN_USD or more:
 // - Solana: IN and OUT events from data/onchain/flows.json (run fetch-flows.ts first).
 // - Bitcoin: the latest transactions of each address, through Esplora (mempool.space, blockstream.info).
-// - Ethereum: native ETH and known tokens (stETH, wstETH, WETH, USDT, USDC, WLD), through Blockscout.
+// - Ethereum: native ETH and known tokens (stETH, wstETH, WETH, USDT, USDC, WLD), through Blockscout, or Routescan while Blockscout is down.
 // - Arbitrum: RAIN, through Coingecko's on-chain wallet transfers. Avalanche C-Chain: native AVAX, through Routescan.
 // Also writes, per chain, the most recently active addresses ("hot"), which /api/live polls every few
 // seconds, and the keys it needs to net new transactions the same way. BNB and HYPE are not read yet.
@@ -13,7 +13,7 @@ import type { RegistryEntity } from "./lib/registry.ts";
 import type { FlowEvent } from "../src/lib/sol-events.ts";
 import {
   BLOCKSCOUT,
-  ROUTESCAN_AVAX,
+  ROUTESCAN,
   type BsTokenTransfer,
   type BsTx,
   type BtcTx,
@@ -29,12 +29,16 @@ import {
 
 const OUT = "data/onchain/transfers.json";
 const WINDOW_DAYS = 30;
-const MAX_EVENTS = 500;
+const MAX_EVENTS = 800;
 // Holder pages also list older moves: up to OLDER_PER_HOLDER per holder from the last HISTORY_DAYS, taken
 // from the same pages of each address, so no extra requests. Solana keeps the window of flows.json.
 const HISTORY_DAYS = 180;
 const OLDER_PER_HOLDER = 20;
 const HOT = { bitcoin: 8, ethereum: 4, solana: 8 };
+// run-all.ts stops this step after 20 minutes and then nothing is saved. Explorers slow down at times, so the
+// step stops reading by itself before that and keeps the last file's moves for what it did not get to.
+const STOP_AT = Date.now() + 15 * 60_000;
+const outOfTime = () => Date.now() > STOP_AT;
 const cutoff = Date.now() - WINDOW_DAYS * 86_400_000;
 const historyCutoff = Date.now() - HISTORY_DAYS * 86_400_000;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -66,6 +70,8 @@ async function pool<T>(items: T[], n: number, fn: (x: T) => Promise<void>) {
 
 const events: Transfer[] = [];
 const problems: string[] = [];
+const unread = new Map<string, number>(); // chain -> addresses left when the time was up
+const late = (chain: string) => unread.set(chain, (unread.get(chain) ?? 0) + 1);
 
 // Solana, from the flows already read by fetch-flows.ts
 const flows = readJson<{ events: FlowEvent[] }>("data/onchain/flows.json")?.events ?? [];
@@ -78,21 +84,27 @@ const btcOwner = new Map(btc.flatMap((e) => e.wallets.map((w) => [w.address, e.e
 for (const e of readJson<{ entities: { id: string; addresses: { address: string; followed_from?: string }[]; followed_through?: string[] }[] }>("data/onchain/btc.json")?.entities ?? [])
   for (const a of [...e.addresses.filter((x) => x.followed_from).map((x) => x.address), ...(e.followed_through ?? [])]) if (!btcOwner.has(a)) btcOwner.set(a, e.id);
 const btcTxs = new Map<string, BtcTx>();
-for (const e of btc)
-  for (const w of e.wallets) {
-    try {
-      const txs = await esplora<BtcTx[]>(`/address/${w.address}/txs`);
-      for (const t of txs) {
-        if (!t.status.confirmed) continue;
-        seen(w.address, t.status.block_time! * 1000);
-        btcTxs.set(t.txid, t);
+// Runs next to the EVM chains below: they use other hosts, so neither has to wait for the other.
+const btcRead = (async () => {
+  for (const e of btc)
+    for (const w of e.wallets) {
+      if (outOfTime()) {
+        late("bitcoin");
+        continue;
       }
-    } catch (err) {
-      problems.push(`bitcoin ${e.entity_id} ${w.address}: ${(err as Error).message}`);
+      try {
+        const txs = await esplora<BtcTx[]>(`/address/${w.address}/txs`);
+        for (const t of txs) {
+          if (!t.status.confirmed) continue;
+          seen(w.address, t.status.block_time! * 1000);
+          btcTxs.set(t.txid, t);
+        }
+      } catch (err) {
+        problems.push(`bitcoin ${e.entity_id} ${w.address}: ${(err as Error).message}`);
+      }
+      await sleep(250);
     }
-    await sleep(250);
-  }
-for (const t of btcTxs.values()) events.push(...btcTransfers(t, btcOwner));
+})();
 
 // Ethereum and Arbitrum
 const evmOwner = new Map(evm.flatMap((e) => e.wallets.map((w) => [w.address.toLowerCase(), e.entity_id] as const)));
@@ -111,18 +123,42 @@ async function blockscout<T>(chain: keyof typeof BLOCKSCOUT, path: string): Prom
   for (let attempt = 0; ; attempt++) {
     const res = await fetch(`${BLOCKSCOUT[chain]}${path}`, { signal: AbortSignal.timeout(20_000) }).catch((err: Error) => err);
     if (!(res instanceof Error) && res.ok) return ((await res.json()) as { items: T[] }).items ?? [];
-    if (attempt >= 5) throw new Error(res instanceof Error ? res.message : `HTTP ${res.status} for ${path}`);
-    await sleep(3000 * (attempt + 1)); // Blockscout allows a few requests per second without a key
+    const busy = !(res instanceof Error) && res.status === 429; // Blockscout allows a few requests per second without a key
+    if (attempt >= (busy ? 5 : 1)) throw new Error(res instanceof Error ? res.message : `HTTP ${res.status} for ${path}`);
+    await sleep(3000 * (attempt + 1));
   }
 }
 const jobs = evm.flatMap((e) => chainsOf(e).flatMap((chain) => e.wallets.map((w) => ({ e, chain, a: w.address }))));
 const evmBy: Record<EvmChain, { txs: BsTx[]; tokens: BsTokenTransfer[] }> = { ethereum: { txs: [], tokens: [] }, arbitrum: { txs: [], tokens: [] }, avalanche: { txs: [], tokens: [] } };
 type RsTx = { hash: string; timeStamp: string; from: string; to: string; value: string; isError: string };
-async function routescan(address: string): Promise<BsTx[]> {
-  const res = await fetch(`${ROUTESCAN_AVAX}?module=account&action=txlist&address=${address}&page=1&offset=50&sort=desc`, { signal: AbortSignal.timeout(20_000) });
-  const body = (await res.json()) as { result: RsTx[] | string };
-  if (!Array.isArray(body.result)) return [];
-  return body.result.map((t) => ({ hash: t.hash, timestamp: new Date(Number(t.timeStamp) * 1000).toISOString(), from: { hash: t.from }, to: { hash: t.to }, value: t.value, result: t.isError === "0" ? "success" : "error" }));
+type RsToken = { hash: string; timeStamp: string; from: string; to: string; value: string; tokenDecimal: string; contractAddress: string };
+async function routescan<T>(chain: keyof typeof ROUTESCAN, action: "txlist" | "tokentx", address: string): Promise<T[]> {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(`${ROUTESCAN[chain]}?module=account&action=${action}&address=${address}&page=1&offset=100&sort=desc`, { signal: AbortSignal.timeout(20_000) }).catch((err: Error) => err);
+    const body = res instanceof Error || !res.ok ? null : ((await res.json()) as { message?: string; result: T[] | string });
+    if (Array.isArray(body?.result)) return body.result;
+    if (/^no .* found/i.test(body?.message ?? "")) return [];
+    if (attempt >= 3) throw new Error(`Routescan ${res instanceof Error ? res.message : (body?.message ?? `HTTP ${res.status}`)}`);
+    await sleep(2000 * (attempt + 1));
+  }
+}
+const isoTime = (seconds: string) => new Date(Number(seconds) * 1000).toISOString();
+const rsTxs = async (chain: keyof typeof ROUTESCAN, a: string): Promise<BsTx[]> =>
+  (await routescan<RsTx>(chain, "txlist", a)).map((t) => ({ hash: t.hash, timestamp: isoTime(t.timeStamp), from: { hash: t.from }, to: { hash: t.to }, value: t.value, result: t.isError === "0" ? "success" : "error" }));
+const rsTokens = async (chain: keyof typeof ROUTESCAN, a: string): Promise<BsTokenTransfer[]> =>
+  (await routescan<RsToken>(chain, "tokentx", a)).map((t) => ({ transaction_hash: t.hash, timestamp: isoTime(t.timeStamp), from: { hash: t.from }, to: { hash: t.to }, total: { value: t.value, decimals: t.tokenDecimal }, token: { address: t.contractAddress } }));
+// Blockscout can be down for hours (HTTP 500 on most calls on 11 and 12 Dec 2026): the first address it does not
+// answer for moves the rest of the run to Routescan, which lists the same transactions.
+let blockscoutUp = true;
+async function ethereum(a: string): Promise<[BsTx[], BsTokenTransfer[]]> {
+  if (blockscoutUp)
+    try {
+      return [await blockscout<BsTx>("ethereum", `/addresses/${a}/transactions`), await blockscout<BsTokenTransfer>("ethereum", `/addresses/${a}/token-transfers?type=ERC-20`)];
+    } catch (err) {
+      if (blockscoutUp) console.log(`Blockscout: ${(err as Error).message}. Ethereum comes from Routescan for the rest of this run.`);
+      blockscoutUp = false;
+    }
+  return [await rsTxs("ethereum", a), await rsTokens("ethereum", a)];
 }
 // Arbitrum: Coingecko's on-chain transfers of each wallet, in windows of up to 30 days back HISTORY_DAYS
 // (Blockscout's Arbitrum API answers 403 behind a browser check). Loaded on first use, so the other
@@ -146,11 +182,13 @@ async function coingecko(network: string, address: string): Promise<BsTokenTrans
   }
   return out;
 }
+// Each run starts at another place in the list, so a slow day does not leave out the same addresses every time.
+jobs.push(...jobs.splice(0, (Math.floor(Date.now() / 3_600_000) * 101) % jobs.length));
 await pool(jobs, 2, async ({ e, chain, a }) => {
+  if (outOfTime()) return void late(chain);
   await sleep(400);
   try {
-    const txs = chain === "avalanche" ? await routescan(a) : chain === "ethereum" ? await blockscout<BsTx>(chain, `/addresses/${a}/transactions`) : [];
-    const tokens = chain === "avalanche" ? [] : chain === "arbitrum" ? await coingecko("arbitrum", a) : await blockscout<BsTokenTransfer>(chain, `/addresses/${a}/token-transfers?type=ERC-20`);
+    const [txs, tokens]: [BsTx[], BsTokenTransfer[]] = chain === "ethereum" ? await ethereum(a) : chain === "avalanche" ? [await rsTxs(chain, a), []] : [[], await coingecko("arbitrum", a)];
     for (const t of [...txs.map((x) => x.timestamp), ...tokens.map((x) => x.timestamp)]) seen(a.toLowerCase(), Date.parse(t));
     evmBy[chain].txs.push(...txs);
     evmBy[chain].tokens.push(...tokens);
@@ -158,6 +196,9 @@ await pool(jobs, 2, async ({ e, chain, a }) => {
     problems.push(`${chain} ${e.entity_id} ${a}: ${(err as Error).message}`);
   }
 });
+await btcRead;
+for (const t of btcTxs.values()) events.push(...btcTransfers(t, btcOwner));
+for (const [chain, n] of unread) problems.push(`${chain} ${n} addresses not read, out of time`);
 for (const chain of ["ethereum", "arbitrum", "avalanche"] as const) {
   const uniq = <T>(list: T[], k: (x: T) => string) => [...new Map(list.map((x) => [k(x), x])).values()];
   const txs = uniq(evmBy[chain].txs, (t) => t.hash);
@@ -167,7 +208,12 @@ for (const chain of ["ethereum", "arbitrum", "avalanche"] as const) {
 // A chain with a failed read keeps the moves of the last file, so an outage, or a Demo key without wallet
 // transfers on Coingecko, does not empty a holder's list. The dedupe below drops the repeats.
 const failed = new Set(problems.map((p) => p.split(" ")[0]));
-if (failed.size) events.push(...(readJson<{ events: Transfer[] }>(OUT)?.events ?? []).filter((t) => failed.has(t.chain)));
+const last = readJson<{ fetched_at: string; hot: Record<string, { address: string }[]>; events: Transfer[] }>(OUT);
+if (failed.size && last) {
+  events.push(...last.events.filter((t) => failed.has(t.chain)));
+  // the same for the addresses the live feed watches
+  for (const chain of ["bitcoin", "ethereum"]) if (failed.has(chain)) for (const h of last.hot[chain] ?? []) if (!lastSeen.has(h.address)) seen(h.address, Date.parse(last.fetched_at));
+}
 
 // Keep the window, drop dust, dedupe, newest first; then a few older moves per holder for its page
 const unique = [...new Map(events.filter((t) => t.time >= historyCutoff && big(t)).map((t) => [transferKey(t), t])).values()].sort((a, b) => b.time - a.time);
@@ -205,7 +251,7 @@ const group = (owner: Map<string, string>) => {
 };
 
 writeJson(OUT, {
-  note: `Transfers of attributed ETFs, treasury companies and governments over the last ${WINDOW_DAYS} days, worth ${MIN_USD} USD or more at the current Coingecko price, netted per entity. Solana from fetch-flows.ts, Bitcoin through Esplora, Ethereum through Blockscout, Arbitrum through Coingecko, Avalanche through Routescan. Holder pages also keep older transfers, back ${HISTORY_DAYS} days. BNB and HYPE are not read yet.`,
+  note: `Transfers of attributed ETFs, treasury companies and governments over the last ${WINDOW_DAYS} days, worth ${MIN_USD} USD or more at the current Coingecko price, netted per entity. Solana from fetch-flows.ts, Bitcoin through Esplora, Ethereum through Blockscout or Routescan, Arbitrum through Coingecko, Avalanche through Routescan. Holder pages also keep older transfers, back ${HISTORY_DAYS} days. BNB and HYPE are not read yet.`,
   fetched_at: new Date().toISOString(),
   window_days: WINDOW_DAYS,
   history_days: HISTORY_DAYS,
