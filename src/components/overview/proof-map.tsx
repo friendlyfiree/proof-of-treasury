@@ -77,7 +77,8 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
                   />
                 ) : null}
                 <span className={`relative min-w-0 items-center gap-1.5 leading-none font-semibold ${chip} ${tn.text} ${fit(t) === 3 ? "text-[13px] sm:text-[15px]" : fit(t) === 2 ? "text-[12px] sm:text-[12px]" : "text-[12px]"} ${show(t, 1, "flex")}`}>
-                  <span className={show(t, 2)}>
+                  {/* the narrowest tiles have room for the ticker alone */}
+                  <span className={t.w < 9.5 ? "hidden" : show(t, 2)}>
                     <Logo src={t.logo} name={t.name} size={fit(t) === 3 ? 18 : 14} />
                   </span>
                   <span className="truncate">{t.label}</span>
@@ -86,7 +87,7 @@ export function ProofMap({ map, recent, solana = false, pulse = true, fill = fal
                 {t.quote ? (
                   // under the fund: its share price change on the last trading day, the price itself where there is room
                   <span className={`relative mt-1 items-baseline gap-1.5 text-[12px] leading-none tabular-nums ${chip} ${show(t, 2, "flex")}`}>
-                    <span className={`shrink-0 font-semibold ${quoteTone(t.quote)}`}>{quoteChange(t.quote)}</span>
+                    <span className={`shrink-0 font-semibold ${quoteTone(t.quote)} ${t.w < 9.5 ? "hidden xl:inline" : ""}`}>{t.w < 9.5 ? f.pct(t.quote.change_pct, { signed: true, decimals: 2 }) : quoteChange(t.quote)}</span>
                     <span className={`truncate text-muted-foreground ${show(t, 3)}`}>
                       {quotePrice(t.quote)}
                       {t.quote.venue ? ` ${t.quote.venue}` : ""}

@@ -16,7 +16,8 @@ export function validatorLabel(v: ValidatorInsight): string {
   if (v.name) return v.name;
   const top = [...v.entities].sort((a, b) => b.sol - a.sol)[0];
   const share = top && v.validator_stake_sol ? top.sol / v.validator_stake_sol : 0;
-  if (top && share >= 0.5) return `${top.name}'s dedicated validator (${Math.floor(share * 100)}% of its stake)`;
+  // stake delegated this epoch counts for the fund before it counts for the validator: the share stops at 100%
+  if (top && share >= 0.5) return `${top.name}'s dedicated validator (${Math.min(100, Math.floor(share * 100))}% of its stake)`;
   return `validator ${f.shortAddress(v.vote)}`;
 }
 
