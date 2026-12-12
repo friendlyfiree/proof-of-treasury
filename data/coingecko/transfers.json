@@ -2,11 +2,37 @@
   "attribution": "Powered by Coingecko API",
   "source": "/onchain/networks/solana/wallets/{address}/transfers?from={unix}&to={unix}&per_page=300",
   "note": "Transfers of attributed Solana wallets, native SOL and liquid staking tokens, last 30 days. Public facts only.",
-  "fetched_at": "2026-12-11T09:04:32.958Z",
+  "fetched_at": "2026-12-11T20:52:51.543Z",
   "window_days": 30,
   "wallets": 225,
   "read": 225,
   "transfers": [
+    {
+      "id": "solana_480319319_4vQizqQJGWknGaoSeR7xK5DRTZx3v96gvEvVpoaQzk6wWHoEm8NmR9eaZBpw4GNuTin5z9F961tkRkZtuAmEeMbt_0_2_in",
+      "hash": "4vQizqQJGWknGaoSeR7xK5DRTZx3v96gvEvVpoaQzk6wWHoEm8NmR9eaZBpw4GNuTin5z9F961tkRkZtuAmEeMbt",
+      "time": 1797017231000,
+      "direction": "in",
+      "token": "11111111111111111111111111111111",
+      "symbol": "SOL",
+      "amount": 15.72,
+      "sol": 15.72,
+      "wallet": "9ggSjgTeNnvSGQYmMQJ1TwjiRmUFGCFfdUG54Gg2QCe3",
+      "counterparty": "SwzcepGBsnVWsnEzXVzU3p2btkaLg4Zbeaot5gcV4v8",
+      "entity": "solana-company"
+    },
+    {
+      "id": "solana_480200337_2M9TNZWuQRYg77YQXTRqDAQPPr8kRz5xae8fpeEujve7L3bJXP9U6mD8sthTmcUjqF4kUogrDiM9uuFktGgZUL3N_1_-1_in",
+      "hash": "2M9TNZWuQRYg77YQXTRqDAQPPr8kRz5xae8fpeEujve7L3bJXP9U6mD8sthTmcUjqF4kUogrDiM9uuFktGgZUL3N",
+      "time": 1796991665000,
+      "direction": "in",
+      "token": "11111111111111111111111111111111",
+      "symbol": "SOL",
+      "amount": 20.038224577,
+      "sol": 20.038224577,
+      "wallet": "87sSw6ncmBY46eecz1G8WkiNsNXjuMG6ys3PYxX2epPQ",
+      "counterparty": "33rT4vBczLppkUhGmueSQATzfYuLZBq7kcWgYwfiYRJN",
+      "entity": "21shares-tsol"
+    },
     {
       "id": "solana_480136326_55HNi4ASTaDKu3AKT2kf8aMqQpNsF339Z7GynxPFp3YyoAFdrnqBhUVMZ31hjsSHzXGDzACQvYeNSrkhr8UqpBEr_2_-1_in",
       "hash": "55HNi4ASTaDKu3AKT2kf8aMqQpNsF339Z7GynxPFp3YyoAFdrnqBhUVMZ31hjsSHzXGDzACQvYeNSrkhr8UqpBEr",
@@ -1354,7 +1380,7 @@
       "token": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "symbol": "JitoSOL",
       "amount": 21.634861354,
-      "sol": 28.339418348159185,
+      "sol": 28.445147915596184,
       "wallet": "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb",
       "counterparty": "GSyXx6WRm2o6Qu4RWxTH17swLZKpTKQdQTS2uGcus1NF",
       "entity": "forward-industries"
@@ -1367,7 +1393,7 @@
       "token": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "symbol": "JitoSOL",
       "amount": 21613.226492156,
-      "sol": 28311.078929169176,
+      "sol": 28416.702767036346,
       "wallet": "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb",
       "counterparty": "",
       "entity": "forward-industries"
@@ -1406,7 +1432,7 @@
       "token": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "symbol": "JitoSOL",
       "amount": 0.000129856,
-      "sol": 0.00017009785497599999,
+      "sol": 0.000170732461248,
       "wallet": "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1",
       "counterparty": "AromMFkkDHN6CA2czX6nN2ZJi2mRnxtnWFmKFJL2KYcb",
       "entity": "forward-industries"
@@ -1419,7 +1445,7 @@
       "token": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "symbol": "JitoSOL",
       "amount": 0.000130811,
-      "sol": 0.000171348805656,
+      "sol": 0.00017198807901299998,
       "wallet": "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1",
       "counterparty": "AromMFkkDHN6CA2czX6nN2ZJi2mRnxtnWFmKFJL2KYcb",
       "entity": "forward-industries"
@@ -1432,7 +1458,7 @@
       "token": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "symbol": "JitoSOL",
       "amount": 21629.125516743,
-      "sol": 28331.904997879585,
+      "sol": 28437.606534279912,
       "wallet": "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1",
       "counterparty": "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb",
       "entity": "forward-industries"
@@ -1445,7 +1471,7 @@
       "token": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "symbol": "JitoSOL",
       "amount": 21629.125516743,
-      "sol": 28331.904997879585,
+      "sol": 28437.606534279912,
       "wallet": "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb",
       "counterparty": "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1",
       "entity": "forward-industries"
@@ -2043,7 +2069,7 @@
       "token": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "symbol": "JitoSOL",
       "amount": 0.000151187,
-      "sol": 0.00019803924655199999,
+      "sol": 0.00019877809742100002,
       "wallet": "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb",
       "counterparty": "76yGbJhyV9gVxiwhsNzmDzWFNMNUGczMRiTXz226pVQA",
       "entity": "forward-industries"
@@ -8768,19 +8794,6 @@
       "wallet": "7mFgSiRU4hFAgmCQvwaRBMvGaRe8ZKLGTu75uXsXwpp2",
       "counterparty": "59L2oxymiQQ9Hvhh92nt8Y7nDYjsauFkdb3SybdnsG6h",
       "entity": "morgan-stanley-msol"
-    },
-    {
-      "id": "solana_468164997_4uNb4g38g88b8ULncrkBcdyGssbQCjE5B8Laag11FZQb4Wom4yS6eLhTHuSBsW3xfKPzuvtZzwZTZrb5xEXNazXz_0_-1_in",
-      "hash": "4uNb4g38g88b8ULncrkBcdyGssbQCjE5B8Laag11FZQb4Wom4yS6eLhTHuSBsW3xfKPzuvtZzwZTZrb5xEXNazXz",
-      "time": 1794409049000,
-      "direction": "in",
-      "token": "11111111111111111111111111111111",
-      "symbol": "SOL",
-      "amount": 1068.15089673,
-      "sol": 1068.15089673,
-      "wallet": "GPfeyaNMkmFXiBeewcx9qFHY9L4w27PS2ug7PFQsGSRn",
-      "counterparty": "3vxheE5C46XzK4XftziRhwAf8QAfipD7HXXWj25mgkom",
-      "entity": "bitwise-bsol-eu"
     }
   ]
 }

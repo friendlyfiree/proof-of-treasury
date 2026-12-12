@@ -134,7 +134,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
               {twice?.read ? (
                 <Link href="/methodology#read-twice" data-source="cg-wallet-balances rpc-accounts" className="inline-flex min-h-6 items-center tabular-nums hover:text-foreground">
-                  {twice.read} SOLANA WALLETS FROM COINGECKO, RPC CHECK {twice.agree === twice.read ? "AGREES" : `DIFFERS ON ${twice.read - twice.agree}`}
+                  {twice.read} SOLANA WALLETS{twice.stake_agree ? ` AND ${twice.stake_agree.toLocaleString("en-US")} STAKE ACCOUNTS` : ""} FROM COINGECKO, RPC CHECK {twice.agree === twice.read ? "AGREES" : `DIFFERS ON ${twice.read - twice.agree}`}
                 </Link>
               ) : null}
               {moves?.total ? (

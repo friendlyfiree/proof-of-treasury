@@ -63,7 +63,7 @@ export function FlowsView({ data, extra = [] }: { data: FlowsData; extra?: Panel
         i={2}
       >
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-border px-3 py-2">
-          <p className="font-sans text-[13px] text-muted-foreground">Flows show up on Solana the moment they happen; issuers publish holdings the next day.</p>
+          <p className="font-sans text-[13px] text-muted-foreground">Each flow is the SOL itself moving, with its transaction. A US fund books a creation or redemption on its trade date; the SOL follows one or two business days later.</p>
           <div className="ml-auto flex items-center gap-1.5">
             {RANGES.map((r) => (
               <button

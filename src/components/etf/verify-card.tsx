@@ -7,8 +7,9 @@ import * as f from "@/lib/format";
 import { MIN_GAP_MS, type MonRow, lastRead, readAll, serverSnapshot, snapshot, subscribe } from "@/lib/etf-live";
 import { TOLERANCE } from "@/lib/sol-live";
 
-// "Check it yourself": the visitor's browser re-reads every account of the SOL ETFs from a public Solana RPC and checks
-// each fund against the daily read. Nothing starts on its own: the read begins with the button (or `verify etfs`).
+// "Check it yourself": the visitor's browser re-reads every account of the SOL ETFs on Solana and checks each fund
+// against the daily read. The calls go through /api/rpc, which passes on read methods only: public Solana nodes refuse
+// account reads that come from a browser. Nothing starts on its own: the read begins with the button (or `verify etfs`).
 
 const useMon = () => useSyncExternalStore(subscribe, snapshot, serverSnapshot);
 type FundState = "wait" | "reading" | "same" | "moved";
@@ -77,14 +78,14 @@ export function VerifyCard({ rows, chips = false }: { rows: MonRow[]; chips?: bo
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <p className="min-w-0 flex-1 basis-[260px] font-sans text-[13px] text-muted-foreground">
             {s.phase === "busy" ? (
-              "The public Solana RPC is busy right now. The figures stay those of the daily read; try again in a minute."
+              "The Solana RPC is busy right now. The figures stay those of the daily read; try again in a minute."
             ) : reading ? (
               <>
                 Reading <span className="text-foreground tabular-nums">{f.num(s.read)}</span> of <span className="tabular-nums">{f.num(s.of || accounts)}</span> accounts from Solana...
               </>
             ) : (
               <>
-                <span className="text-foreground">Don&apos;t take our word for it.</span> Your browser reads all {f.num(accounts)} accounts of the {rows.length} SOL ETFs straight from Solana, with no server in between, and checks each fund against our daily read. About 5 seconds.
+                <span className="text-foreground">Don&apos;t take our word for it.</span> Your browser reads all {f.num(accounts)} accounts of the {rows.length} SOL ETFs on Solana through a read-only proxy, adds them up and checks each fund against our daily read. About 5 seconds.
               </>
             )}
           </p>

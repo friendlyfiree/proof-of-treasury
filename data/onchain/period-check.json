@@ -5,7 +5,7 @@
     {
       "entity_id": "21shares-asol",
       "disclosure_source": "data/etf/history/ASOL.json",
-      "disclosures": 6,
+      "disclosures": 7,
       "onchain_snapshots": 9,
       "periods": [
         {
@@ -56,8 +56,8 @@
           "from": "2026-12-09",
           "to": "2026-12-10",
           "disclosed_change": -56738.61,
-          "onchain_change": 657.89,
-          "difference": 57396.5,
+          "onchain_change": 40791.65,
+          "difference": 97530.25,
           "onchain_snapshots": [
             "2026-12-10",
             "2026-12-11"
@@ -130,8 +130,8 @@
           "from": "2026-12-09",
           "to": "2026-12-10",
           "disclosed_change": 0.03,
-          "onchain_change": 7.1,
-          "difference": 7.07,
+          "onchain_change": 27.14,
+          "difference": 27.11,
           "onchain_snapshots": [
             "2026-12-10",
             "2026-12-11"
@@ -307,8 +307,8 @@
           "from": "2026-12-09",
           "to": "2026-12-10",
           "disclosed_change": 1433.86,
-          "onchain_change": -136944.11,
-          "difference": -138377.97,
+          "onchain_change": -137007.03,
+          "difference": -138440.89,
           "onchain_snapshots": [
             "2026-12-10",
             "2026-12-11"
@@ -432,7 +432,7 @@
     {
       "entity_id": "hashdex-nciq",
       "disclosure_source": "data/etf/history/NCIQ.json",
-      "disclosures": 5,
+      "disclosures": 6,
       "onchain_snapshots": 9,
       "periods": [
         {
@@ -477,6 +477,17 @@
           "onchain_snapshots": [
             "2026-12-09",
             "2026-12-10"
+          ]
+        },
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-10",
+          "disclosed_change": 4047.97,
+          "onchain_change": -3779.68,
+          "difference": -7827.65,
+          "onchain_snapshots": [
+            "2026-12-10",
+            "2026-12-11"
           ]
         }
       ]
@@ -540,7 +551,7 @@
     {
       "entity_id": "virtune",
       "disclosure_source": "data/etf/history/VIRSOL.json",
-      "disclosures": 7,
+      "disclosures": 8,
       "onchain_snapshots": 9,
       "periods": [
         {

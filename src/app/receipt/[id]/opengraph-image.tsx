@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { OgCredit } from "@/lib/og-credit";
 import * as f from "@/lib/format";
+import { matchedOn } from "@/lib/status";
 import { type Verdict, receipt, receiptIds, zeroUnit } from "@/lib/receipt";
 
 // Share card for a holdings proof. Images cannot read CSS variables, so colors are written out.
@@ -40,7 +41,8 @@ const Line = ({ l, v, bold = false }: { l: string; v: string; bold?: boolean }) 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const r = receipt((await params).id);
   if (!r) return new ImageResponse(<div style={{ display: "flex", width: "100%", height: "100%", background: BG }} />, size);
-  const tone = TONE[r.verdict];
+  const tone = r.left_since ? { ...TONE.matches, text: matchedOn(r.left_since).toUpperCase() } : TONE[r.verdict];
+  const dated = r.old_as_of ?? (r.left_since ? r.sections[0].disclosed?.as_of : null);
   const big = r.coverage !== null ? f.pct(r.coverage) : f.usd(r.usd);
   return new ImageResponse(
     (
@@ -53,7 +55,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           <div style={{ display: "flex", fontSize: 46, fontWeight: 700, marginTop: 44, lineHeight: 1.1 }}>{r.name}</div>
           <div style={{ display: "flex", fontSize: 120, fontWeight: 700, color: tone.screen, marginTop: 26, letterSpacing: -3 }}>{big}</div>
           <div style={{ display: "flex", fontSize: 26, color: MUTED, marginTop: 4 }}>
-            {r.coverage !== null ? "of what it reports, found on-chain" : `held at ${f.count(r.addresses, "address", "addresses")} we traced`}
+            {r.coverage !== null ? (dated ? `of what it reported on ${f.day(dated)}, found on-chain` : "of what it reports, found on-chain") : `held at ${f.count(r.addresses, "address", "addresses")} we traced`}
           </div>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 18, color: MUTED, marginTop: "auto" }}>
             <div style={{ display: "flex" }}>Every address on the receipt links to a public explorer.</div>

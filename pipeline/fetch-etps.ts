@@ -95,11 +95,12 @@ async function read(src: EtpSource): Promise<Omit<Entry, "method">> {
       return { amount, as_of: `${d[3]}-${d[2]}-${d[1]}`, source_url: src.page_url, note: "assets in cold storage, from the issuer's product page" };
     }
     case "3iq": {
-      // "Units Outstanding 2344194 ‡ Units per ETH 61.5199 ‡ ETH per Unit 0.0162549 ‡ ... ‡ As of November 30, 2026"
+      // "Units Outstanding 2344194 ‡ Units per ETH 61.5199 ‡ ETH per Unit 0.0162549 ‡ ... Key facts & terms ... ‡ December 10, 2026".
+      // The "‡ As of" lines higher up date the returns tables, which stop at the last month end.
       const t = text(await page(one));
       const units = num(t.match(/Units Outstanding ([\d,]+)/)?.[1]);
       const per = num(t.match(new RegExp(String.raw`${src.symbol} per Unit ([\d.]+)`))?.[1]);
-      const asOf = t.match(/‡ As of (\w+ \d{1,2}, \d{4})/)?.[1];
+      const asOf = t.match(/Key facts .{0,600}?‡ (\w+ \d{1,2}, \d{4})/)?.[1];
       if (!units || !per || !asOf) throw new Error("units outstanding or coin per unit not found (layout changed?)");
       return { amount: units * per, as_of: longDate(asOf), source_url: src.page_url, note: `units outstanding times ${src.symbol} per unit, both from the issuer's fund page` };
     }

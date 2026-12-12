@@ -69,7 +69,9 @@ export default function Methodology() {
       <p className={P}>
         Coverage is on-chain SOL divided by disclosed SOL. A disclosed figure is compared with the chain on its own date: the first daily snapshot in
         the two days after its as-of date, taken once the holder&apos;s addresses were attributed. Without such a snapshot it is compared with
-        today&apos;s total, which is what the on-chain columns show. A fund figure is marked OLD once more than 3 US business days have passed since
+        today&apos;s total, which is what the on-chain columns show. When that total is short of an older fund figure, the balance of the figure&apos;s own
+        date is worked back from the chain: today&apos;s total with every later move into or out of the fund&apos;s addresses undone. If that balance
+        matches the figure, the status says so with its date (&ldquo;Matched 1 Oct 2026&rdquo;): the rest left after the report. A fund figure is marked OLD once more than 3 US business days have passed since
         its as-of date. Each holder gets one of these statuses. A low coverage means some custody wallets are not
         attributed yet. It is never a finding about the company or fund.
       </p>
@@ -106,8 +108,9 @@ export default function Methodology() {
       <p id="read-twice" className={P}>
         Wallet balances come from Coingecko&apos;s on-chain wallet balances API: native SOL plus liquid staking tokens, each at the same SOL per
         token. Solana RPC reads every wallet too, as the check. Where Coingecko has no reading, or the two differ by 0.01 SOL or more (a millionth
-        of a token), the RPC reading counts, and each address on a holder&apos;s page names the reading it counts and why. Stake accounts are not
-        wallet balances, so only Solana RPC reads them.
+        of a token), the RPC reading counts, and each address on a holder&apos;s page names the reading it counts and why. The SOL in stake accounts
+        is read the same way: Solana RPC finds the accounts a fund&apos;s keys control and reads their stake state, Coingecko reads their balance,
+        and the RPC balance is the check.
       </p>
 
       <h2 className={H2}>Other chains and governments</h2>

@@ -41,7 +41,7 @@ export default async function FlowsPage({ params }: Props) {
         / FLOWS / {WINDOW_LABEL[w]}
       </p>
       <FlowCardPage data={d} initial={w} />
-      <p className="mx-auto max-w-[920px] font-sans text-[13px] text-muted-foreground">
+      <p className="mx-auto max-w-[880px] font-sans text-[13px] text-muted-foreground">
         How a fund&apos;s moves are read: <Link href="/methodology" className="text-link hover:underline">methodology</Link>. Every move of a fund, with its transaction, is on its page and in the{" "}
         <Link href="/staking#flow" className="text-link hover:underline">flow tape</Link>.
       </p>

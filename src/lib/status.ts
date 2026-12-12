@@ -1,3 +1,5 @@
+import * as f from "./format";
+
 /**
  * How what we found at a holder's addresses compares with what it discloses.
  * One place for the thresholds and the words, so every page, card and badge says the same thing.
@@ -33,6 +35,16 @@ export function feedStatus(s: Status, old: boolean): FeedStatus {
   if (s === "zero" || s === "no_figure") return "no_figure";
   return old ? "stale" : s;
 }
+
+/**
+ * What a fund's addresses held the day after its last figure, and the SOL that moved since: net, in (+) or out (-). Set
+ * when that total matched the figure and today's is short of it: the rest left after the report, it is not missing.
+ */
+export type LeftSince = { on: string; total_sol: number; coverage: number; net: number };
+/** The status words of such a fund, in place of "Partly found". */
+export const matchedOn = (l: LeftSince) => `Matched ${f.day(l.on)}`;
+export const leftSinceNote = (l: LeftSince) =>
+  `These addresses held ${f.num(Math.round(l.total_sol))} SOL on ${f.day(l.on)}, the day after the figure's date, which is ${f.pct(l.coverage)} of it. Since then ${f.num(Math.round(Math.abs(l.net)))} SOL net has left them.`;
 
 /** 98% or more of the disclosed figure found, whatever the age of the figure: the count the headlines use. */
 export const atLeast = (coverage: number | null | undefined) => coverage !== null && coverage !== undefined && coverage >= MATCH_LOW;

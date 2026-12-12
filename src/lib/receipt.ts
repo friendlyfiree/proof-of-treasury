@@ -6,7 +6,7 @@ import { logoOf, rowLogo } from "@/lib/logos";
 import { LIVE_EVM } from "@/lib/live-read";
 import { coinLabel } from "@/lib/mnav";
 import { STAKE_POOLS } from "@/lib/stake-pools";
-import { type Status, statusOf } from "@/lib/status";
+import { type LeftSince, type Status, statusOf } from "@/lib/status";
 
 /**
  * A proof receipt: what a holder reports next to what we found, added up from addresses anyone can open.
@@ -28,6 +28,8 @@ export type ReceiptSection = {
   status: Status;
   /** the disclosed figure is more than 92 days older than our read */
   old: boolean;
+  /** what the addresses held on the figure's date, when the coins short of it today left later */
+  left_since?: LeftSince | null;
   price: number | null;
   read_at: string;
   at: string | null;
@@ -49,6 +51,8 @@ export type Receipt = {
   verdict: Verdict;
   /** the newest disclosed date when every figure is more than 92 days old: shown next to the verdict */
   old_as_of: string | null;
+  /** for a holder with one coin: see ReceiptSection.left_since */
+  left_since: LeftSince | null;
   number: string;
   issued: string | null;
   addresses: number;
@@ -116,6 +120,7 @@ function solSection(id: string): ReceiptSection | null {
     coverage: r.coverage,
     status: r.status,
     old: r.old,
+    left_since: r.left_since,
     price: solPrice()?.usd ?? null,
     read_at: `Solana slot ${oc.slot.toLocaleString("en-US")}`,
     at: oc.fetched_at,
@@ -185,6 +190,7 @@ export function receipt(id: string): Receipt | null {
     coverage,
     verdict: verdictOf(kind, coverage, sections),
     old_as_of: kind === "government" ? null : oldAsOf(sections),
+    left_since: sections.length === 1 ? (sections[0].left_since ?? null) : null,
     number: `POT-${(issued ?? "").slice(0, 10).replace(/-/g, "")}-${(ticker ?? id).toUpperCase().replace(/[^A-Z0-9]/g, "")}`,
     issued,
     // EVM addresses repeat across coins: the holder counts each once

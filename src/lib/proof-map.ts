@@ -20,7 +20,7 @@ export type ProofTile = {
   coverage: number | null;
   /** coverage in words */
   status: Status;
-  /** the date of the holder's newest disclosed figure when every figure it discloses is more than 92 days old */
+  /** the date of the holder's newest disclosed figure when every figure it discloses is more than 92 days old, or the SOL short of it left since */
   old_as_of: string | null;
   href: string;
   logo: string | null;
@@ -109,7 +109,7 @@ export function proofMap(aspect = 1.5, minShare = 0.004, solanaOnly = false): Pr
     if (!r.registry_id || r.onchain_sol === null || !sol) continue;
     const kind: HolderKind = r.kind === "etf" ? "etf" : "treasury_company";
     count("solana", r.onchain_sol, sol);
-    add(r.registry_id, () => ({ id: r.registry_id!, label: r.ticker ?? shortName(r.name, kind), name: r.name, kind, href: `/entity/${r.id}`, logo: rowLogo(r) }), "solana", r.onchain_sol * sol, r.disclosed ? r.disclosed.sol * sol : null, r.old, r.disclosed?.as_of);
+    add(r.registry_id, () => ({ id: r.registry_id!, label: r.ticker ?? shortName(r.name, kind), name: r.name, kind, href: `/entity/${r.id}`, logo: rowLogo(r) }), "solana", r.onchain_sol * sol, r.disclosed ? r.disclosed.sol * sol : null, r.old || !!r.left_since, r.disclosed?.as_of);
     const acc = by.get(r.registry_id)!;
     acc.sol = (acc.sol ?? 0) + r.onchain_sol;
   }
@@ -185,7 +185,7 @@ export function etfMap(aspect = 1.5, floor = 0.025): ProofMap & { reported: numb
     sol: r.onchain_sol,
     coverage: r.coverage,
     status: statusOf(r.coverage),
-    old_as_of: r.old ? (r.disclosed?.as_of ?? null) : null,
+    old_as_of: r.old || r.left_since ? (r.disclosed?.as_of ?? null) : null,
     href: `/entity/${r.id}`,
     logo: rowLogo(r),
     quote: shareQuote(r.ticker),

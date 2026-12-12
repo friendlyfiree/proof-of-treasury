@@ -1,18 +1,15 @@
 {
   "attribution": "Powered by Coingecko API",
   "source": "/coins/markets?vs_currency=usd&ids=bitcoin%2Cethereum%2Csolana&sparkline=true&price_change_percentage=24h%2C7d",
-  "fetched_at": "2026-12-11T08:35:49.584Z",
+  "fetched_at": "2026-12-11T20:24:17.662Z",
   "coins": {
     "bitcoin": {
       "symbol": "BTC",
       "image": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400",
-      "price": 46691,
-      "change_24h": -3.09166,
-      "change_7d": -9.9759,
+      "price": 46501,
+      "change_24h": -2.05803,
+      "change_7d": -4.7961,
       "sparkline_7d": [
-        50508.1,
-        51064.2,
-        51108.4,
         48711,
         45365.1,
         44090,
@@ -52,20 +49,20 @@
         47454.6,
         46899.5,
         46621.6,
-        46818.3
+        46267,
+        46907.5,
+        46701,
+        46775.2
       ],
-      "last_updated": "2026-12-11T08:34:50.000Z"
+      "last_updated": "2026-12-11T20:23:47.000Z"
     },
     "ethereum": {
       "symbol": "ETH",
       "image": "https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?1696501628",
-      "price": 1446.23,
-      "change_24h": -1.67951,
-      "change_7d": -7.6288,
+      "price": 1437.01,
+      "change_24h": -2.39035,
+      "change_7d": -6.3762,
       "sparkline_7d": [
-        1544.25,
-        1565.35,
-        1557.19,
         1546.59,
         1412.19,
         1388.24,
@@ -105,24 +102,24 @@
         1470.97,
         1448.65,
         1448.61,
-        1447.9
+        1432.95,
+        1458.69,
+        1440.05,
+        1445.09
       ],
-      "last_updated": "2026-12-11T08:34:50.000Z"
+      "last_updated": "2026-12-11T20:23:47.000Z"
     },
     "solana": {
-      "circulating_supply": 594180796.1253214,
-      "total_supply": 639073634.0921234,
+      "circulating_supply": 594180596.3125112,
+      "total_supply": 639073429.6685566,
       "max_supply": null,
-      "market_cap": 34013722418,
+      "market_cap": 33311332997,
       "symbol": "SOL",
       "image": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756",
-      "price": 57.24,
-      "change_24h": -4.78042,
-      "change_7d": -16.0389,
+      "price": 56.06,
+      "change_24h": -5.33163,
+      "change_7d": -10.0963,
       "sparkline_7d": [
-        66.8954,
-        66.565,
-        64.2641,
         62.0418,
         57.5391,
         56.2159,
@@ -162,9 +159,12 @@
         59.274,
         57.9544,
         57.9519,
-        57.6405
+        56.6644,
+        57.4283,
+        56.859,
+        56.5795
       ],
-      "last_updated": "2026-12-11T08:34:50.000Z"
+      "last_updated": "2026-12-11T20:23:47.000Z"
     }
   },
   "check": {

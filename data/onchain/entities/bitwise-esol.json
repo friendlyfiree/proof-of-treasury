@@ -1,8 +1,8 @@
 {
   "entity_id": "bitwise-esol",
   "name": "Bitwise Physical Solana ETP",
-  "slot": 480138217,
-  "fetched_at": "2026-12-11T08:39:05.760Z",
+  "slot": 480336102,
+  "fetched_at": "2026-12-11T20:27:13.645Z",
   "address_kinds": {
     "wallet": 2,
     "stake_account": 2
@@ -19,7 +19,7 @@
     "stake_accounts_via_authority": 0
   },
   "comparison": {
-    "disclosed_sol": 146954.45,
+    "disclosed_sol": 146946.52,
     "disclosed_as_of": "2026-12-11",
     "disclosed_source": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/",
     "coverage": 1.0092
@@ -37,8 +37,8 @@
         "reason": null,
         "rpc_sol": 0.0498,
         "coingecko_sol": 0.0498,
-        "rpc_at": "2026-12-11T08:39:05.760Z",
-        "coingecko_at": "2026-12-11T08:39:24.303Z"
+        "rpc_at": "2026-12-11T20:27:13.645Z",
+        "coingecko_at": "2026-12-11T20:28:28.702Z"
       }
     },
     {
@@ -59,8 +59,8 @@
         "reason": null,
         "rpc_sol": 0.0498,
         "coingecko_sol": 0.0498,
-        "rpc_at": "2026-12-11T08:39:05.760Z",
-        "coingecko_at": "2026-12-11T08:39:25.078Z"
+        "rpc_at": "2026-12-11T20:27:13.645Z",
+        "coingecko_at": "2026-12-11T20:28:29.385Z"
       }
     },
     {
@@ -83,7 +83,9 @@
       "activation_epoch": null,
       "deactivation_epoch": null,
       "found_via": "registry",
-      "sol": 148301.3476
+      "sol": 148301.3476,
+      "source": "coingecko",
+      "coingecko_sol": 148301.3476
     },
     {
       "address": "Ag44TCVU5BiR2fy1NZ8QnGjzZaMonj6PHfZPVHDEjZCo",
@@ -96,7 +98,9 @@
       "activation_epoch": null,
       "deactivation_epoch": null,
       "found_via": "registry",
-      "sol": 0.05
+      "sol": 0.05,
+      "source": "coingecko",
+      "coingecko_sol": 0.05
     }
   ],
   "lst_holdings": [],

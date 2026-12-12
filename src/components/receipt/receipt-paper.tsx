@@ -2,7 +2,7 @@ import { Credit } from "@/components/cg";
 import { Logo } from "@/components/logo";
 import * as f from "@/lib/format";
 import type { Receipt, ReceiptSection, Verdict } from "@/lib/receipt";
-import { OLD_NOTE, STATUS } from "@/lib/status";
+import { OLD_NOTE, STATUS, leftSinceNote, matchedOn } from "@/lib/status";
 
 const STAMP: Record<Verdict, { text: string; cls: string }> = {
   matches: { text: "Matches disclosure", cls: "text-positive border-positive/40 bg-verified-bg" },
@@ -90,7 +90,7 @@ function Section({ s, top, multi }: { s: ReceiptSection; top: number; multi: boo
 /** The proof: what the holder reports, what we read at its addresses, and the verdict, in a terminal panel. */
 export function ReceiptPaper({ r }: { r: Receipt }) {
   const multi = r.sections.length > 1;
-  const stamp = STAMP[r.verdict];
+  const stamp = r.left_since ? { ...STAMP.matches, text: matchedOn(r.left_since) } : STAMP[r.verdict];
   // a reported zero names its coin: "Reports 0 SOL"
   const zero = r.sections.find((x) => x.disclosed?.amount === 0)?.unit ?? null;
   const when = r.issued ? `${f.day(r.issued)}, ${r.issued.slice(11, 16)} UTC` : "";
@@ -148,7 +148,7 @@ export function ReceiptPaper({ r }: { r: Receipt }) {
             </div>
           </div>
           {r.old_as_of ? <p className="mb-1 text-center text-[12px] leading-snug text-accent">Against the figure of {f.day(r.old_as_of)}: {OLD_NOTE.charAt(0).toLowerCase() + OLD_NOTE.slice(1)}</p> : null}
-          {r.verdict !== "custody" && r.verdict !== "no_figure" && r.verdict !== "matches" ? <p className="text-[12px] leading-snug text-muted-foreground">{STATUS[r.verdict].note}</p> : null}
+          {r.verdict !== "custody" && r.verdict !== "no_figure" && r.verdict !== "matches" ? <p className="text-[12px] leading-snug text-muted-foreground">{r.left_since ? leftSinceNote(r.left_since) : STATUS[r.verdict].note}</p> : null}
           <p className="mt-2 text-center text-[12px] leading-snug text-muted-foreground">
             Every line is a public address. Open any of them and add it up yourself.
           </p>

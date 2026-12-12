@@ -21,14 +21,15 @@ export function ReadingTag({ r }: { r: WalletReading }) {
   );
 }
 
-/** A holder's wallets: Coingecko's wallet balances API is the reading, Solana RPC the check. */
-export function ReadTwice({ readings, within }: { readings: Reading[]; within: number }) {
+/** A holder's wallets and stake accounts: Coingecko's wallet balances API is the reading, Solana RPC the check. */
+export function ReadTwice({ readings, within, stake }: { readings: Reading[]; within: number; stake: { source?: "coingecko" | "rpc" }[] }) {
   if (!readings.length) return null;
   const read = readings.filter((r) => r.cg !== null);
   const differ = read.filter((r) => Math.abs(r.cg! - r.rpc) >= within);
   const missing = readings.length - read.length;
   const agree = read.length - differ.length;
   const all = read.length === 1 ? "its wallet" : `all ${read.length} wallets`;
+  const stakeCg = stake.filter((s) => s.source === "coingecko").length;
   return (
     <div className="border-b border-border px-4 py-2 text-[12px]">
       {read.length ? (
@@ -49,7 +50,12 @@ export function ReadTwice({ readings, within }: { readings: Reading[]; within: n
           {apart(r.rpc_at, r.cg_at!)}; RPC counts.
         </p>
       ))}
-      <p className="text-dim">Stake accounts are not wallet balances, so only Solana RPC reads them.</p>
+      {stake.length ? (
+        <p className="text-muted-foreground">
+          Solana RPC finds its {f.count(stake.length, "stake account")}.{" "}
+          {stakeCg ? `Coingecko reads the SOL in ${stakeCg < stake.length ? `${f.num(stakeCg)} of them` : stake.length === 1 ? "it" : "all of them"}, and RPC agrees.` : "It reads the SOL in them too."}
+        </p>
+      ) : null}
       {read.length ? <Credit kind="gt" className="pt-1" /> : null}
     </div>
   );

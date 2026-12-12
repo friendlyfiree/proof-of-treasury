@@ -55,14 +55,15 @@
           }
         },
         {
-          "text": "All 16 later deposits are whole multiples of the 10,000-share creation basket. With the one redemption they add up to 1.86M shares in mid-October, the count StockAnalysis reports.",
+          "text": "Every creation since then is a whole number of 10,000-share baskets, the latest a single one: 2,710.68 SOL on 9 Dec 2026. Net of redemptions they came to 1.86M shares in mid-October, the count StockAnalysis reported.",
+          "tx": "https://solscan.io/tx/3QCg15Ep7ybjpKGi2d5ZqH283JFC1D4TFzgNsQzRU4bL9sCRGQpRH2wSVt6gYmb9iwPGvDgBP18KqjkkW9nH6toE",
           "source": {
             "label": "StockAnalysis",
             "url": "https://stockanalysis.com/etf/msol/"
           }
         },
         {
-          "text": "The one redemption, 40,756.36 SOL on 5 Oct 2026, is 150,000 shares at 0.271709 SOL per share, the exact rate of the 1 Oct creation. Small amounts leave on each distribution pay date.",
+          "text": "The first redemption, 40,756.36 SOL on 5 Oct 2026, is 150,000 shares at 0.271709 SOL per share, the exact rate of the 1 Oct creation. Small amounts leave on each distribution pay date.",
           "tx": "https://solscan.io/tx/kv28zLnEfPr1RURYXG6MezU5iEDL4reuZFxUwvaz3PzxrPDgbPMjJGmCy4BcSNCLCsv5rhF6PjrBuMHTWgLvQfU",
           "source": {
             "label": "Distributions",
@@ -405,6 +406,14 @@
           }
         },
         {
+          "text": "Bitwise reported a $2.50M outflow for 8 Dec 2026. The next day 41,685.32 SOL left one of these accounts: $60.01 a SOL, against $59.89 at the New York close of the 8th.",
+          "tx": "https://solscan.io/tx/2ssxjPCuvRHZk4CPTpdm4KoA5RU4fEjELiMi47ohWxSfMwJN8KsxNpRqT4Wf57QzCqW2NmcwWeRaJoR67AxeirSd",
+          "source": {
+            "label": "Farside",
+            "url": "https://farside.co.uk/sol/"
+          }
+        },
+        {
           "text": "The validator 8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD carries the name Bitwise Onchain Solutions in its on-chain validator info.",
           "tx": "https://solscan.io/account/8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD"
         },
@@ -440,6 +449,14 @@
     "fidelity-fsol": {
       "summary": "Fidelity's Solana fund holds its SOL in stake accounts managed by nine authority wallets, each staking with one of three validators. About 99% of the stake on those validators sits under these wallets, and two hub wallets move SOL between them.",
       "points": [
+        {
+          "text": "Fidelity reported a $9.27M outflow for 8 Dec 2026. On 10 Dec 154,438.78 SOL left one of these wallets in one transaction: $60.02 a SOL, against $59.89 at the New York close of the 8th.",
+          "tx": "https://solscan.io/tx/24DaHxZEMoKiCWH5DBkLwSpBDoEVio6EdaTm4XM4V3LXn2jAR17JwBpmbZmmHFivvFQUjvUDi3vtSYopDwAAwKZY",
+          "source": {
+            "label": "Farside",
+            "url": "https://farside.co.uk/sol/"
+          }
+        },
         {
           "text": "The authority wallets were opened with 0.02 SOL each by the same four wallets. Two of those move SOL between the authorities, for example 172,401 SOL to one and 140,580 SOL to another."
         },

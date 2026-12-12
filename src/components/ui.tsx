@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import * as f from "@/lib/format";
-import { OLD_NOTE, STATUS, type Status, TONE_CLS, atLeast } from "@/lib/status";
+import { type LeftSince, OLD_NOTE, STATUS, type Status, TONE_CLS, atLeast, leftSinceNote, matchedOn } from "@/lib/status";
 
 /** Numbers always render in tabular monospace; the title carries the exact value (a share as a percentage with two decimals). */
 export function Num({ value, exact, children, className = "" }: { value: number | null | undefined; exact?: string; children: ReactNode; className?: string }) {
@@ -45,11 +45,14 @@ export function SolChange({ n }: { n: number | null | undefined }) {
  * unit: the coin, so a reported zero reads "Reports 0 SOL".
  * oldAsOf: the date of a disclosed figure older than a quarter, shown as its own tag next to the result.
  */
-export function CoverageBadge({ status, short = false, unit, oldAsOf }: { status: Status; short?: boolean; unit?: string; oldAsOf?: string | null }) {
+export function CoverageBadge({ status, short = false, unit, oldAsOf, leftSince }: { status: Status; short?: boolean; unit?: string; oldAsOf?: string | null; leftSince?: LeftSince | null }) {
   const s = STATUS[status];
   const badge = (
-    <span className={`inline-flex items-center border px-1.5 py-px text-[12px] font-medium uppercase tracking-wider whitespace-nowrap ${TONE_CLS[s.tone]}`} title={`${s.label}. ${s.note}`}>
-      {status === "zero" && unit ? `${s.label} ${unit}` : short ? s.short : s.label}
+    <span
+      className={`inline-flex items-center border px-1.5 py-px text-[12px] font-medium uppercase tracking-wider whitespace-nowrap ${TONE_CLS[leftSince ? "verified" : s.tone]}`}
+      title={leftSince ? leftSinceNote(leftSince) : `${s.label}. ${s.note}`}
+    >
+      {leftSince ? (short ? matchedOn(leftSince).replace(/ \d{4}$/, "") : matchedOn(leftSince)) : status === "zero" && unit ? `${s.label} ${unit}` : short ? s.short : s.label}
     </span>
   );
   if (!oldAsOf) return badge;
