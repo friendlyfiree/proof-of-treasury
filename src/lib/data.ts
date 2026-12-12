@@ -1078,7 +1078,7 @@ export function newsFor(...ids: (string | null | undefined)[]): News | null {
   const al = newsAliases();
   const alias = ids.map((i) => (i ? al?.holders[i] : undefined)).find(Boolean);
   if (!file || !alias) return null;
-  const items = pick(file.items, (t) => namesHolder(t, alias));
+  const items = pick(file.items, (t) => namesHolder(t, alias), al?.skip);
   return items.length ? { items, at: file.fetched_at } : null;
 }
 
@@ -1087,7 +1087,7 @@ export function etfNews(): News | null {
   const file = newsFile();
   const al = newsAliases();
   if (!file || !al) return null;
-  const items = pick(file.items, (t) => aboutSolanaFunds(t, al));
+  const items = pick(file.items, (t) => aboutSolanaFunds(t, al), al.skip);
   return items.length ? { items, at: file.fetched_at } : null;
 }
 

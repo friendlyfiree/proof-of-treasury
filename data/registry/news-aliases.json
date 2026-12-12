@@ -1,6 +1,7 @@
 {
-  "note": "Hand-written. A headline names a holder when it has one of its strong names (as written, capitals included), one of its tickers in capitals between word boundaries (with ticker_needs: also one of those words), a weak name (as written) next to one of its needs, or its fund issuer next to the word Solana. coins: the Coingecko news feeds read, solana always.",
+  "note": "Hand-written. A headline names a holder when it has one of its strong names (as written, capitals included), one of its tickers in capitals between word boundaries (with ticker_needs: also one of those words), a weak name (as written) next to one of its needs, or its fund issuer next to the word Solana. coins: the Coingecko news feeds read, solana always. skip: outlets whose links are left out, as their pages answer ordinary browsers with 'you have been blocked' (seen 12 Dec 2026).",
   "coins": ["solana", "bitcoin"],
+  "skip": ["COINTURK NEWS"],
   "holders": {
     "forward-industries": { "strong": ["Forward Industries"], "tickers": ["FWDI"] },
     "defi-dev": { "strong": ["DeFi Development", "DeFi Dev Corp"], "tickers": ["DFDV"] },
