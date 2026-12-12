@@ -1,8 +1,8 @@
 {
   "entity_id": "bitwise-bsol-eu",
   "name": "Bitwise Solana Staking ETP (Europe, DE000A4A59D2)",
-  "slot": 480138217,
-  "fetched_at": "2026-12-11T08:39:05.760Z",
+  "slot": 480336102,
+  "fetched_at": "2026-12-11T20:27:13.645Z",
   "address_kinds": {
     "stake_account": 20,
     "wallet": 2,
@@ -20,10 +20,10 @@
     "stake_accounts_via_authority": 1
   },
   "comparison": {
-    "disclosed_sol": 96256.47,
+    "disclosed_sol": 96264.29,
     "disclosed_as_of": "2026-12-11",
     "disclosed_source": "https://bitwiseinvestments.eu/products/bitwise-solana-staking-etp/",
-    "coverage": 1.0252
+    "coverage": 1.0251
   },
   "validators": [
     {
@@ -57,8 +57,8 @@
         "reason": null,
         "rpc_sol": 0.0071,
         "coingecko_sol": 0.0071,
-        "rpc_at": "2026-12-11T08:39:05.760Z",
-        "coingecko_at": "2026-12-11T08:39:21.276Z"
+        "rpc_at": "2026-12-11T20:27:13.645Z",
+        "coingecko_at": "2026-12-11T20:27:58.992Z"
       }
     },
     {
@@ -198,8 +198,8 @@
         "reason": null,
         "rpc_sol": 7.3261,
         "coingecko_sol": 7.3261,
-        "rpc_at": "2026-12-11T08:39:05.760Z",
-        "coingecko_at": "2026-12-11T08:39:23.471Z"
+        "rpc_at": "2026-12-11T20:27:13.645Z",
+        "coingecko_at": "2026-12-11T20:27:59.656Z"
       }
     },
     {
@@ -236,7 +236,9 @@
       "activation_epoch": "974",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 40940.8806
+      "sol": 40940.8806,
+      "source": "coingecko",
+      "coingecko_sol": 40940.8806
     },
     {
       "address": "BuCbb433L9ZbdaZSJxoJdeGCKdsWj2Jf38JCoZWBGheG",
@@ -249,7 +251,9 @@
       "activation_epoch": "970",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 26272.008
+      "sol": 26272.008,
+      "source": "coingecko",
+      "coingecko_sol": 26272.008
     },
     {
       "address": "HbtMuekNZTZV7LRAyKzrxAejo1Jpo9Sib9fxjuaKu2KJ",
@@ -262,7 +266,9 @@
       "activation_epoch": "1108",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 6861.8835
+      "sol": 6861.8835,
+      "source": "coingecko",
+      "coingecko_sol": 6861.8835
     },
     {
       "address": "5AdvJWGgvShnABAbMx84btnKVogUsDVLjcgREr7eKpKS",
@@ -275,7 +281,9 @@
       "activation_epoch": "1062",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 5636.4236
+      "sol": 5636.4236,
+      "source": "coingecko",
+      "coingecko_sol": 5636.4236
     },
     {
       "address": "4MLaxAbTqQd6irqepbGXUN1h915QFxn8dKa1rmPeGvbE",
@@ -288,7 +296,9 @@
       "activation_epoch": "1041",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 5335.4317
+      "sol": 5335.4317,
+      "source": "coingecko",
+      "coingecko_sol": 5335.4317
     },
     {
       "address": "ACPPujfbUzLtiVvtn1zPRB4kbkgJADf76LSmhuVp8FiS",
@@ -301,7 +311,9 @@
       "activation_epoch": "1058",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 4384.6795
+      "sol": 4384.6795,
+      "source": "coingecko",
+      "coingecko_sol": 4384.6795
     },
     {
       "address": "8WEQhPN4jtKB9PXCSWxvWkgbwhffNbNt8sc9HZhdhZv2",
@@ -314,7 +326,9 @@
       "activation_epoch": "967",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 3072.1567
+      "sol": 3072.1567,
+      "source": "coingecko",
+      "coingecko_sol": 3072.1567
     },
     {
       "address": "HoAjWjB58dNjwii7WBgsugkMn8VSezHbkkazMSsEQQK5",
@@ -327,7 +341,9 @@
       "activation_epoch": "998",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 2038.8621
+      "sol": 2038.8621,
+      "source": "coingecko",
+      "coingecko_sol": 2038.8621
     },
     {
       "address": "5TXSAAYEeUyhyXC3Tm8gjxtm7Sa9vmqBMu5Rt3SuPj9k",
@@ -340,7 +356,9 @@
       "activation_epoch": "988",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 860.801
+      "sol": 860.801,
+      "source": "coingecko",
+      "coingecko_sol": 860.801
     },
     {
       "address": "3sQQZAKrGp6YF1doBWHFgKLEbFMJQLdGBCJiBUHVChFT",
@@ -353,7 +371,9 @@
       "activation_epoch": "1052",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 751.87
+      "sol": 751.87,
+      "source": "coingecko",
+      "coingecko_sol": 751.87
     },
     {
       "address": "76Qd1kn1bZcXvk3tZoedSDPVxBLzqto61JMwieA5n5PS",
@@ -366,7 +386,9 @@
       "activation_epoch": "971",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 706.9413
+      "sol": 706.9413,
+      "source": "coingecko",
+      "coingecko_sol": 706.9413
     },
     {
       "address": "7PUtoiT83MMii4Py2RGede1joX2Q9V7mwAkKnGFKFLzj",
@@ -379,7 +401,9 @@
       "activation_epoch": "1031",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 593.4301
+      "sol": 593.4301,
+      "source": "coingecko",
+      "coingecko_sol": 593.4301
     },
     {
       "address": "DBL7bicFRBzJqpDjS5oVjVWkpTpMvk4Lx4YFzyr3kU6m",
@@ -392,7 +416,9 @@
       "activation_epoch": "1040",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 495.5683
+      "sol": 495.5683,
+      "source": "coingecko",
+      "coingecko_sol": 495.5683
     },
     {
       "address": "CuXy7kpBQtDiAVNQSeRRq1cNusCfEzbFwvJN1aY1a41h",
@@ -405,7 +431,9 @@
       "activation_epoch": "999",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 396.3086
+      "sol": 396.3086,
+      "source": "coingecko",
+      "coingecko_sol": 396.3086
     },
     {
       "address": "A4wJraoAtFvdGNjfd8YRPdttUrSLaphAYJJv3gBQzz1Z",
@@ -418,7 +446,9 @@
       "activation_epoch": "970",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 287.0156
+      "sol": 287.0156,
+      "source": "coingecko",
+      "coingecko_sol": 287.0156
     },
     {
       "address": "9Vgc3pzsaSA6NxnK84KavbfiY8Wm1p7rkRhRYG9SgXsY",
@@ -431,7 +461,9 @@
       "activation_epoch": "970",
       "deactivation_epoch": "978",
       "found_via": "registry",
-      "sol": 22.3867
+      "sol": 22.3867,
+      "source": "coingecko",
+      "coingecko_sol": 22.3867
     },
     {
       "address": "C42EdUtqQjns43TQGqkDXcAsacKjRCSyCf6TqgyVzJRs",
@@ -444,7 +476,9 @@
       "activation_epoch": "955",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 5.1696
+      "sol": 5.1696,
+      "source": "coingecko",
+      "coingecko_sol": 5.1696
     },
     {
       "address": "64fQshZPmu6WPWio3ngVMKYVZbnQxkG2veuysuQEGrR9",
@@ -457,7 +491,9 @@
       "activation_epoch": "960",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "registry",
-      "sol": 5.1575
+      "sol": 5.1575,
+      "source": "coingecko",
+      "coingecko_sol": 5.1575
     },
     {
       "address": "6si3yz2j61mt4u5uHxK3GFbWRY2bp4626ovoSFLgnkwM",
@@ -470,7 +506,9 @@
       "activation_epoch": "971",
       "deactivation_epoch": "979",
       "found_via": "registry",
-      "sol": 3.0311
+      "sol": 3.0311,
+      "source": "coingecko",
+      "coingecko_sol": 3.0311
     },
     {
       "address": "A6XXp5xCAaNBcNFQDUuYg8zGXE4FnDfXgp6UwiSuoWkV",
@@ -483,7 +521,9 @@
       "activation_epoch": "970",
       "deactivation_epoch": "974",
       "found_via": "registry",
-      "sol": 0.0441
+      "sol": 0.0441,
+      "source": "coingecko",
+      "coingecko_sol": 0.0441
     },
     {
       "address": "E4aLwp7ok3iG1fuKLstyshfeGkvYfpNo2bKAoKyF16Ab",
@@ -496,7 +536,9 @@
       "activation_epoch": "955",
       "deactivation_epoch": "959",
       "found_via": "registry",
-      "sol": 0.0023
+      "sol": 0.0023,
+      "source": "coingecko",
+      "coingecko_sol": 0.0023
     }
   ],
   "lst_holdings": [],

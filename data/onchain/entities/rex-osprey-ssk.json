@@ -1,8 +1,8 @@
 {
   "entity_id": "rex-osprey-ssk",
   "name": "REX-Osprey SOL + Staking ETF",
-  "slot": 480138217,
-  "fetched_at": "2026-12-11T08:39:05.760Z",
+  "slot": 480336102,
+  "fetched_at": "2026-12-11T20:27:13.645Z",
   "address_kinds": {
     "wallet": 1
   },
@@ -41,8 +41,8 @@
         "reason": null,
         "rpc_sol": 0.1024,
         "coingecko_sol": 0.1024,
-        "rpc_at": "2026-12-11T08:39:05.760Z",
-        "coingecko_at": "2026-12-11T08:40:34.910Z"
+        "rpc_at": "2026-12-11T20:27:13.645Z",
+        "coingecko_at": "2026-12-11T20:30:44.294Z"
       }
     }
   ],
@@ -58,7 +58,9 @@
       "activation_epoch": "1075",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 124725.8485
+      "sol": 124725.8485,
+      "source": "coingecko",
+      "coingecko_sol": 124725.8485
     },
     {
       "address": "ALv5AZ3EuUSZoeHiL1Cj8EuKQTjqtaTEz2edHcwKywH5",
@@ -71,7 +73,9 @@
       "activation_epoch": "1103",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 34874.6888
+      "sol": 34874.6888,
+      "source": "coingecko",
+      "coingecko_sol": 34874.6888
     },
     {
       "address": "n1SiPAyN6wfEmVRDCWd7c8eJHncUvaBheAF11CjJaye",
@@ -84,7 +88,9 @@
       "activation_epoch": "1077",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 8777.5061
+      "sol": 8777.5061,
+      "source": "coingecko",
+      "coingecko_sol": 8777.5061
     }
   ],
   "lst_holdings": [],

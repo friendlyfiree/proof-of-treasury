@@ -1,204 +1,17 @@
 {
   "note": "Validators that tracked entities delegate to. Names are self-published by each validator on-chain (Config program validator info).",
-  "fetched_at": "2026-12-11T09:16:33.900Z",
+  "fetched_at": "2026-12-11T21:13:36.583Z",
   "network_active_stake_sol": 412165877,
   "validators": {
-    "DgPHEon4S2ArZ5m1NaNNyCbhr8Gh2fsMN7vAjx71GGq9": {
+    "6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy": {
       "name": null,
       "website": null,
       "icon": null,
-      "identity": "FozQxWBfZFwrjbE8VWLxMv1dPw3bsKURTw5ufkZem189",
-      "ip": "198.244.253.205",
-      "country": "gb",
-      "commission": 0,
-      "activated_stake_sol": 349872,
-      "delinquent": false
-    },
-    "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H": {
-      "name": "Coinbase 04",
-      "website": "https://coinbase.com/staking",
-      "icon": "https://static-assets.coinbase.com/email/coinbase-logo-round.png",
-      "identity": "FNKgX9dYUhYQFRTM9bkeKoRpsyEtZGNMxbdQLDzfqB8a",
-      "ip": "64.130.42.137",
-      "country": "nl",
-      "commission": 8,
-      "activated_stake_sol": 3254958,
-      "delinquent": false
-    },
-    "3vwstewNgWAwN2uyuJduoZVVhmiwvAbwCxrjeJG6bASy": {
-      "name": "WIZE Validator",
-      "website": "https://x.com/SOL_Treasury_go",
-      "icon": "https://arweave.net/eVM4UhCyLj-8sIU3Rfx301GG0nC_uZCi6pOwCRQxdFw",
-      "identity": "MBVyz9s72WSfUmbr1S8fgHjDJQkPs1Q4Wxi6A2Mees9",
-      "ip": "84.32.186.47",
-      "country": "nl",
-      "commission": 5,
-      "activated_stake_sol": 174093,
-      "delinquent": false
-    },
-    "9J7aJMntadsYJP7ZAyXgpRsXqrZQfRMob3pfkiB4sv8a": {
-      "name": null,
-      "website": null,
-      "icon": null,
-      "identity": "5MAGJ3zShtXMMVXjZRoFqtFF7XhP8iLSyZrxdL7KpjcB",
-      "ip": "64.130.47.136",
-      "country": "de",
-      "commission": 3,
-      "activated_stake_sol": 21818,
-      "delinquent": false
-    },
-    "ANCVpxEySGWWLqqkVKw2xWYDE9UP4fmZWMCBr5t96jch": {
-      "name": "Anchorage Digital",
-      "website": "https://anchorage.com",
-      "icon": "https://pub-5239b43295344a898364236214e5464d.r2.dev/anc.png",
-      "identity": "ANC1u9sY36q3mi2MyVhtz71un8yLgTsFBUuyLcSPzKsk",
-      "ip": "70.40.185.181",
-      "country": "de",
-      "commission": 5,
-      "activated_stake_sol": 974808,
-      "delinquent": false
-    },
-    "8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD": {
-      "name": "Bitwise Onchain Solutions",
-      "website": "https://bitwiseinvestments.com",
-      "icon": "http://bitwiseinvestments.com/bitwise-full-square.png",
-      "identity": "E1r4Psq84tHfQ6aPTvvDka4U3u8zPVD7gEUrH25RdxHL",
-      "ip": "64.130.42.75",
-      "country": "nl",
-      "commission": 0,
-      "activated_stake_sol": 9966167,
-      "delinquent": false
-    },
-    "oRAnGeU5h8h2UkvbfnE5cjXnnAa4rBoaxmS4kbFymSe": {
-      "name": "Orangefin by SOL Strategies",
-      "website": "https://solstrategies.io",
-      "icon": "https://img.orangefin.ventures/orangefin_full_black.png",
-      "identity": "STKEsvUSpD38eDxkAJN6cENMYfjVxieajVpmVVkgd1t",
-      "ip": "79.127.227.22",
-      "country": "nl",
-      "commission": 0,
-      "activated_stake_sol": 596328,
-      "delinquent": false
-    },
-    "hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT": {
-      "name": "SOL Prime",
-      "website": "https://www.solanacompany.co/",
-      "icon": null,
-      "identity": "HSDTBsK77Ad1kPYAVbo6thcZqre5RzqoCFwQY7yEzDwF",
-      "ip": "67.213.123.243",
-      "country": "jp",
-      "commission": 5,
-      "activated_stake_sol": 1702788,
-      "delinquent": false
-    },
-    "2hK2uke7ssm7QuBzbrgxBs2aStmFmdKyC12yV2iwvvPm": {
-      "name": null,
-      "website": null,
-      "icon": null,
-      "identity": "BFmqBsaGjeYA7gHpReKmnVkRyhqiMmHoR9ttv1crWmzy",
-      "ip": "137.239.202.126",
-      "country": "gb",
-      "commission": 0,
-      "activated_stake_sol": 700080,
-      "delinquent": false
-    },
-    "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK": {
-      "name": "Coinbase 03",
-      "website": "https://coinbase.com/staking",
-      "icon": "https://static-assets.coinbase.com/email/coinbase-logo-round.png",
-      "identity": "9W3QTgBhkU4Bwg6cwnDJo6eGZ9BtZafSdu1Lo9JmWws7",
-      "ip": "64.130.42.49",
-      "country": "nl",
-      "commission": 8,
-      "activated_stake_sol": 1431998,
-      "delinquent": false
-    },
-    "AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF": {
-      "name": null,
-      "website": null,
-      "icon": null,
-      "identity": "8tjFeSApQ85ThoQXT28acfF2KUfQr3TvTdirSkzNnYC7",
-      "ip": "15.235.117.196",
-      "country": "ca",
-      "commission": 40,
-      "activated_stake_sol": 1026786,
-      "delinquent": false
-    },
-    "he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk": {
-      "name": "Helius",
-      "website": "https://helius.dev",
-      "icon": "https://helius-docs.s3.us-east-2.amazonaws.com/orange360x360.png",
-      "identity": "HEL1USMZKAL2odpNBj2oCjffnFGaYwmbGmyewGv1e2TU",
-      "ip": "64.130.57.215",
-      "country": "de",
-      "commission": 0,
-      "activated_stake_sol": 16336394,
-      "delinquent": false
-    },
-    "9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu": {
-      "name": null,
-      "website": null,
-      "icon": null,
-      "identity": "9UM8wQ8F5oMiRcP5YdqD6Lr4krpBWCD8LtgQYoisJd9i",
-      "ip": "64.130.63.148",
-      "country": "gb",
-      "commission": 2,
-      "activated_stake_sol": 3023663,
-      "delinquent": false
-    },
-    "HMV14UAuULSwqmZhsKHzaVkYAd94iWpEeURgbUegfQLc": {
-      "name": "Hello Moon",
-      "website": "https://www.hellomoon.io",
-      "icon": "https://pub-6c50d50992144bc39491e13600375136.r2.dev/hm.png",
-      "identity": "HM19KBHDJy93DYEJv4iFayMmCbJ1QVAk2EDG6XDgmnJS",
-      "ip": "70.40.185.183",
-      "country": "de",
-      "commission": 0,
-      "activated_stake_sol": 481019,
-      "delinquent": false
-    },
-    "4AUED4uj6nSTuANzaAUnGBPJQRmhpDYDwoWJNkoUUBBW": {
-      "name": "Anagram Staking",
-      "website": "https://stake.anagram.xyz",
-      "icon": "https://stake.anagram.xyz/ANAGRAM_LOGO.png",
-      "identity": "ana2y2YvQ3ZPMwm6qhnN3nJoUSiT3qx5Pvetkq9xcfY",
-      "ip": "45.32.145.112",
-      "country": "fr",
-      "commission": 0,
-      "activated_stake_sol": 1985226,
-      "delinquent": false
-    },
-    "8nshUCt7FvxGRphfmiqAr9wdkRMrktfuS7YMhaaP3oUV": {
-      "name": null,
-      "website": null,
-      "icon": null,
-      "identity": "CRNyGD7xNPThLjNviGdxoAiHpQXZKx3UeyCfrxnmTi8r",
-      "ip": "64.130.63.83",
-      "country": "gb",
-      "commission": 2,
-      "activated_stake_sol": 12340,
-      "delinquent": false
-    },
-    "Chorus6Kis8tFHA7AowrPMcRJk3LbApHTYpgSNXzY5KE": {
-      "name": "Bitwise Onchain Solutions 02",
-      "website": "https://onchain.bitwiseinvestments.com/",
-      "icon": "https://bitwiseinvestments.com/bitwise-full-square.png",
-      "identity": "ChorusmmK7i1AxXeiTtQgQZhQNiXYU84ULeaYF1EH15n",
-      "ip": "185.229.190.123",
-      "country": "nl",
-      "commission": 8,
-      "activated_stake_sol": 1696314,
-      "delinquent": false
-    },
-    "FdGcvmbpebUwYA3vSywnagsaC3Tq3pAVmcR6VoxVcdV9": {
-      "name": "GlobalStake [Bare Metal]",
-      "website": "https://globalstake.io",
-      "icon": "https://globalstake.io/wp-content/uploads/2023/12/GlobalStake_360x360.png",
-      "identity": "3XcUM13nesV2d9vq9C4ih2hR5qnbykFBLjifPcQwdf9z",
-      "ip": "165.254.143.124",
+      "identity": "VQwCCSfW3o5NDx7n5FBr9SoYiLXVgetstHvaWBvv2YH",
+      "ip": "86.54.153.251",
       "country": "us",
-      "commission": 5,
-      "activated_stake_sol": 223475,
+      "commission": 3,
+      "activated_stake_sol": 411674,
       "delinquent": false
     },
     "GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP": {
@@ -212,70 +25,15 @@
       "activated_stake_sol": 449503,
       "delinquent": false
     },
-    "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9": {
-      "name": "Coinbase 02",
-      "website": "https://coinbase.com/staking",
-      "icon": "https://static-assets.coinbase.com/email/coinbase-logo-round.png",
-      "identity": "CW9C7HBwAMgqNdXkNgFg9Ujr3edR2Ab9ymEuQnVacd1A",
-      "ip": "64.130.63.125",
-      "country": "gb",
-      "commission": 8,
-      "activated_stake_sol": 1324593,
-      "delinquent": false
-    },
-    "CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1": {
+    "AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF": {
       "name": null,
       "website": null,
       "icon": null,
-      "identity": "AgasPtDaFpC1b9Zuj2xG5CzppnnySEE6F59Yk9KszXzZ",
-      "ip": "141.95.45.24",
-      "country": "de",
-      "commission": 7,
-      "activated_stake_sol": 16316860,
-      "delinquent": false
-    },
-    "HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT": {
-      "name": null,
-      "website": null,
-      "icon": null,
-      "identity": "99rG5AhkVagxJ7y8NpMAmy1h1u9GhT3h1Cimu2X3cwaJ",
-      "ip": "64.130.61.107",
-      "country": "ie",
-      "commission": 8,
-      "activated_stake_sol": 138372,
-      "delinquent": false
-    },
-    "3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y": {
-      "name": null,
-      "website": null,
-      "icon": null,
-      "identity": "GhckNNaomdMgvpjXwXoPeNEma7HdRzqFRqmyAXzfizyR",
-      "ip": "57.129.144.117",
-      "country": "gb",
-      "commission": 3,
-      "activated_stake_sol": 891188,
-      "delinquent": false
-    },
-    "purPoSEsip98bLpbh4K7GKZYSdRmEJJKdxSvL6sg3uX": {
-      "name": null,
-      "website": null,
-      "icon": null,
-      "identity": "PuRposE4utktenW49N8DCtVzdVEwYrmsrroboEUram4",
-      "ip": "173.237.209.131",
-      "country": "us",
-      "commission": 5,
-      "activated_stake_sol": 308379,
-      "delinquent": false
-    },
-    "71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ": {
-      "name": null,
-      "website": null,
-      "icon": null,
-      "identity": "AMukCLCr52XxsEjXoDxKKxjNg4FpnsReXNaQx8aR6DJF",
-      "ip": "64.130.52.48",
-      "country": "nl",
-      "commission": 1,
-      "activated_stake_sol": 1091465,
+      "identity": "8tjFeSApQ85ThoQXT28acfF2KUfQr3TvTdirSkzNnYC7",
+      "ip": "72.251.3.179",
+      "country": "ca",
+      "commission": 40,
+      "activated_stake_sol": 1026786,
       "delinquent": false
     },
     "4PsiLMyoUQ7QRn1FFiFCvej4hsUTFzfvJnyN4bj1tmSN": {
@@ -289,15 +47,37 @@
       "activated_stake_sol": 269069,
       "delinquent": false
     },
-    "J5C5REtd4q6zCpMQYsZ3t9tijQkZbkqhCiZNjRJBbu75": {
+    "9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu": {
       "name": null,
       "website": null,
       "icon": null,
-      "identity": "Bi9vzmxLRWRNMsVh4ECBnitNZapUmQu3W8FZdJtfSZ8f",
-      "ip": "64.130.41.37",
-      "country": "de",
-      "commission": 0,
-      "activated_stake_sol": 354799,
+      "identity": "9UM8wQ8F5oMiRcP5YdqD6Lr4krpBWCD8LtgQYoisJd9i",
+      "ip": "64.130.63.148",
+      "country": "gb",
+      "commission": 2,
+      "activated_stake_sol": 3023663,
+      "delinquent": false
+    },
+    "71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ": {
+      "name": null,
+      "website": null,
+      "icon": null,
+      "identity": "AMukCLCr52XxsEjXoDxKKxjNg4FpnsReXNaQx8aR6DJF",
+      "ip": "64.130.52.48",
+      "country": "nl",
+      "commission": 1,
+      "activated_stake_sol": 1091465,
+      "delinquent": false
+    },
+    "FdGcvmbpebUwYA3vSywnagsaC3Tq3pAVmcR6VoxVcdV9": {
+      "name": "GlobalStake [Bare Metal]",
+      "website": "https://globalstake.io",
+      "icon": "https://globalstake.io/wp-content/uploads/2023/12/GlobalStake_360x360.png",
+      "identity": "3XcUM13nesV2d9vq9C4ih2hR5qnbykFBLjifPcQwdf9z",
+      "ip": "165.254.143.124",
+      "country": "us",
+      "commission": 5,
+      "activated_stake_sol": 223475,
       "delinquent": false
     },
     "FKBPfTuoqdF9yTmMJowTukend68EnyWXQXdc5Cxd5rSa": {
@@ -311,15 +91,235 @@
       "activated_stake_sol": 700119,
       "delinquent": false
     },
-    "6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy": {
+    "ANCVpxEySGWWLqqkVKw2xWYDE9UP4fmZWMCBr5t96jch": {
+      "name": "Anchorage Digital",
+      "website": "https://anchorage.com",
+      "icon": "https://pub-5239b43295344a898364236214e5464d.r2.dev/anc.png",
+      "identity": "ANC1u9sY36q3mi2MyVhtz71un8yLgTsFBUuyLcSPzKsk",
+      "ip": "70.40.185.181",
+      "country": "de",
+      "commission": 5,
+      "activated_stake_sol": 974808,
+      "delinquent": false
+    },
+    "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H": {
+      "name": "Coinbase 04",
+      "website": "https://coinbase.com/staking",
+      "icon": "https://static-assets.coinbase.com/email/coinbase-logo-round.png",
+      "identity": "FNKgX9dYUhYQFRTM9bkeKoRpsyEtZGNMxbdQLDzfqB8a",
+      "ip": "64.130.42.137",
+      "country": "nl",
+      "commission": 8,
+      "activated_stake_sol": 3254958,
+      "delinquent": false
+    },
+    "oRAnGeU5h8h2UkvbfnE5cjXnnAa4rBoaxmS4kbFymSe": {
+      "name": "Orangefin by SOL Strategies",
+      "website": "https://solstrategies.io",
+      "icon": "https://img.orangefin.ventures/orangefin_full_black.png",
+      "identity": "STKEsvUSpD38eDxkAJN6cENMYfjVxieajVpmVVkgd1t",
+      "ip": "79.127.227.22",
+      "country": "nl",
+      "commission": 0,
+      "activated_stake_sol": 596328,
+      "delinquent": false
+    },
+    "HMV14UAuULSwqmZhsKHzaVkYAd94iWpEeURgbUegfQLc": {
+      "name": "Hello Moon",
+      "website": "https://www.hellomoon.io",
+      "icon": "https://pub-6c50d50992144bc39491e13600375136.r2.dev/hm.png",
+      "identity": "HM19KBHDJy93DYEJv4iFayMmCbJ1QVAk2EDG6XDgmnJS",
+      "ip": "70.40.185.183",
+      "country": "de",
+      "commission": 0,
+      "activated_stake_sol": 481019,
+      "delinquent": false
+    },
+    "2hK2uke7ssm7QuBzbrgxBs2aStmFmdKyC12yV2iwvvPm": {
       "name": null,
       "website": null,
       "icon": null,
-      "identity": "VQwCCSfW3o5NDx7n5FBr9SoYiLXVgetstHvaWBvv2YH",
-      "ip": "86.54.153.251",
-      "country": "us",
+      "identity": "BFmqBsaGjeYA7gHpReKmnVkRyhqiMmHoR9ttv1crWmzy",
+      "ip": "63.254.163.92",
+      "country": "jp",
+      "commission": 0,
+      "activated_stake_sol": 700080,
+      "delinquent": false
+    },
+    "CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1": {
+      "name": "Figment",
+      "website": null,
+      "icon": "https://hosted-assets-container-pbmv.s3.ca-central-1.amazonaws.com/f.png",
+      "identity": "AgasPtDaFpC1b9Zuj2xG5CzppnnySEE6F59Yk9KszXzZ",
+      "ip": "141.95.45.24",
+      "country": "de",
+      "commission": 7,
+      "activated_stake_sol": 16316860,
+      "delinquent": false
+    },
+    "9J7aJMntadsYJP7ZAyXgpRsXqrZQfRMob3pfkiB4sv8a": {
+      "name": null,
+      "website": null,
+      "icon": null,
+      "identity": "5MAGJ3zShtXMMVXjZRoFqtFF7XhP8iLSyZrxdL7KpjcB",
+      "ip": "64.130.47.136",
+      "country": "de",
       "commission": 3,
-      "activated_stake_sol": 411674,
+      "activated_stake_sol": 21818,
+      "delinquent": false
+    },
+    "HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT": {
+      "name": null,
+      "website": null,
+      "icon": null,
+      "identity": "99rG5AhkVagxJ7y8NpMAmy1h1u9GhT3h1Cimu2X3cwaJ",
+      "ip": "64.130.61.107",
+      "country": "ie",
+      "commission": 8,
+      "activated_stake_sol": 138372,
+      "delinquent": false
+    },
+    "he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk": {
+      "name": "Helius",
+      "website": "https://helius.dev",
+      "icon": "https://helius-docs.s3.us-east-2.amazonaws.com/orange360x360.png",
+      "identity": "HEL1USMZKAL2odpNBj2oCjffnFGaYwmbGmyewGv1e2TU",
+      "ip": "64.130.57.134",
+      "country": "de",
+      "commission": 0,
+      "activated_stake_sol": 16336394,
+      "delinquent": false
+    },
+    "GqcuMuWq4gKeCuCrD8iAjXTozCET2EP6qJXmZDFsSTWK": {
+      "name": "Coinbase 03",
+      "website": "https://coinbase.com/staking",
+      "icon": "https://static-assets.coinbase.com/email/coinbase-logo-round.png",
+      "identity": "9W3QTgBhkU4Bwg6cwnDJo6eGZ9BtZafSdu1Lo9JmWws7",
+      "ip": "64.130.42.49",
+      "country": "nl",
+      "commission": 8,
+      "activated_stake_sol": 1431998,
+      "delinquent": false
+    },
+    "8GbwASqdpw4dVcwbWUxbHXMrjyQx2aKkoBR5H1GJF8iD": {
+      "name": "Bitwise Onchain Solutions",
+      "website": "https://bitwiseinvestments.com",
+      "icon": "http://bitwiseinvestments.com/bitwise-full-square.png",
+      "identity": "E1r4Psq84tHfQ6aPTvvDka4U3u8zPVD7gEUrH25RdxHL",
+      "ip": "64.130.42.75",
+      "country": "nl",
+      "commission": 0,
+      "activated_stake_sol": 9966167,
+      "delinquent": false
+    },
+    "hsdtGUwm6TeePfXWgHqLpiLEijvnz177fxHf61BfsLT": {
+      "name": "SOL Prime",
+      "website": "https://www.solanacompany.co/",
+      "icon": null,
+      "identity": "HSDTBsK77Ad1kPYAVbo6thcZqre5RzqoCFwQY7yEzDwF",
+      "ip": "67.213.123.243",
+      "country": "jp",
+      "commission": 5,
+      "activated_stake_sol": 1702788,
+      "delinquent": false
+    },
+    "3vwstewNgWAwN2uyuJduoZVVhmiwvAbwCxrjeJG6bASy": {
+      "name": "WIZE Validator",
+      "website": "https://x.com/SOL_Treasury_go",
+      "icon": "https://arweave.net/eVM4UhCyLj-8sIU3Rfx301GG0nC_uZCi6pOwCRQxdFw",
+      "identity": "MBVyz9s72WSfUmbr1S8fgHjDJQkPs1Q4Wxi6A2Mees9",
+      "ip": "84.32.186.47",
+      "country": "nl",
+      "commission": 5,
+      "activated_stake_sol": 174093,
+      "delinquent": false
+    },
+    "Chorus6Kis8tFHA7AowrPMcRJk3LbApHTYpgSNXzY5KE": {
+      "name": "Bitwise Onchain Solutions 02",
+      "website": "https://onchain.bitwiseinvestments.com/",
+      "icon": "https://bitwiseinvestments.com/bitwise-full-square.png",
+      "identity": "ChorusmmK7i1AxXeiTtQgQZhQNiXYU84ULeaYF1EH15n",
+      "ip": "185.229.190.123",
+      "country": "nl",
+      "commission": 8,
+      "activated_stake_sol": 1696314,
+      "delinquent": false
+    },
+    "J5C5REtd4q6zCpMQYsZ3t9tijQkZbkqhCiZNjRJBbu75": {
+      "name": null,
+      "website": null,
+      "icon": null,
+      "identity": "Bi9vzmxLRWRNMsVh4ECBnitNZapUmQu3W8FZdJtfSZ8f",
+      "ip": "64.130.41.37",
+      "country": "de",
+      "commission": 0,
+      "activated_stake_sol": 354799,
+      "delinquent": false
+    },
+    "8nshUCt7FvxGRphfmiqAr9wdkRMrktfuS7YMhaaP3oUV": {
+      "name": null,
+      "website": null,
+      "icon": null,
+      "identity": "CRNyGD7xNPThLjNviGdxoAiHpQXZKx3UeyCfrxnmTi8r",
+      "ip": "64.130.63.83",
+      "country": "gb",
+      "commission": 2,
+      "activated_stake_sol": 12340,
+      "delinquent": false
+    },
+    "3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y": {
+      "name": null,
+      "website": null,
+      "icon": null,
+      "identity": "GhckNNaomdMgvpjXwXoPeNEma7HdRzqFRqmyAXzfizyR",
+      "ip": "57.129.144.117",
+      "country": "gb",
+      "commission": 3,
+      "activated_stake_sol": 891188,
+      "delinquent": false
+    },
+    "4AUED4uj6nSTuANzaAUnGBPJQRmhpDYDwoWJNkoUUBBW": {
+      "name": "Anagram Staking",
+      "website": "https://stake.anagram.xyz",
+      "icon": "https://stake.anagram.xyz/ANAGRAM_LOGO.png",
+      "identity": "ana2y2YvQ3ZPMwm6qhnN3nJoUSiT3qx5Pvetkq9xcfY",
+      "ip": "45.32.145.112",
+      "country": "fr",
+      "commission": 0,
+      "activated_stake_sol": 1985226,
+      "delinquent": false
+    },
+    "DgPHEon4S2ArZ5m1NaNNyCbhr8Gh2fsMN7vAjx71GGq9": {
+      "name": null,
+      "website": null,
+      "icon": null,
+      "identity": "FozQxWBfZFwrjbE8VWLxMv1dPw3bsKURTw5ufkZem189",
+      "ip": "198.244.253.205",
+      "country": "gb",
+      "commission": 0,
+      "activated_stake_sol": 349872,
+      "delinquent": false
+    },
+    "purPoSEsip98bLpbh4K7GKZYSdRmEJJKdxSvL6sg3uX": {
+      "name": null,
+      "website": null,
+      "icon": null,
+      "identity": "PuRposE4utktenW49N8DCtVzdVEwYrmsrroboEUram4",
+      "ip": "173.237.209.131",
+      "country": "us",
+      "commission": 5,
+      "activated_stake_sol": 308379,
+      "delinquent": false
+    },
+    "6D2jqw9hyVCpppZexquxa74Fn33rJzzBx38T58VucHx9": {
+      "name": "Coinbase 02",
+      "website": "https://coinbase.com/staking",
+      "icon": "https://static-assets.coinbase.com/email/coinbase-logo-round.png",
+      "identity": "CW9C7HBwAMgqNdXkNgFg9Ujr3edR2Ab9ymEuQnVacd1A",
+      "ip": "64.130.63.125",
+      "country": "gb",
+      "commission": 8,
+      "activated_stake_sol": 1324593,
       "delinquent": false
     }
   }

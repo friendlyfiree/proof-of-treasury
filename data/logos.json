@@ -1,6 +1,6 @@
 {
   "note": "Company logos come from the website listed on each company's Coingecko profile, or from its Coingecko real-world asset entry where it has one (Powered by Coingecko API); coin logos from Coingecko /coins/markets; liquid staking token logos from GeckoTerminal token data; fund logos from the issuer's site; flags from flagcdn.com; validator logos from the icon or website each validator publishes in its on-chain validator info.",
-  "fetched_at": "2026-12-11T08:35:58.424Z",
+  "fetched_at": "2026-12-11T20:24:28.156Z",
   "logos": {
     "333d": {
       "file": "/logos/333d.png",
@@ -422,6 +422,21 @@
       "source": "coingecko_website",
       "from": "https://www.fitellcorp.com/"
     },
+    "flag-ae": {
+      "file": "/logos/flag-ae.png",
+      "source": "flag",
+      "from": "https://flagcdn.com"
+    },
+    "flag-bg": {
+      "file": "/logos/flag-bg.png",
+      "source": "flag",
+      "from": "https://flagcdn.com"
+    },
+    "flag-bt": {
+      "file": "/logos/flag-bt.png",
+      "source": "flag",
+      "from": "https://flagcdn.com"
+    },
     "flag-ca": {
       "file": "/logos/flag-ca.png",
       "source": "flag",
@@ -434,6 +449,11 @@
     },
     "flag-ch-de": {
       "file": "/logos/flag-ch-de.png",
+      "source": "flag",
+      "from": "https://flagcdn.com"
+    },
+    "flag-cn": {
+      "file": "/logos/flag-cn.png",
       "source": "flag",
       "from": "https://flagcdn.com"
     },
@@ -472,6 +492,11 @@
       "source": "flag",
       "from": "https://flagcdn.com"
     },
+    "flag-kp": {
+      "file": "/logos/flag-kp.png",
+      "source": "flag",
+      "from": "https://flagcdn.com"
+    },
     "flag-nl": {
       "file": "/logos/flag-nl.png",
       "source": "flag",
@@ -482,6 +507,11 @@
       "source": "flag",
       "from": "https://flagcdn.com"
     },
+    "flag-sv": {
+      "file": "/logos/flag-sv.png",
+      "source": "flag",
+      "from": "https://flagcdn.com"
+    },
     "flag-tw": {
       "file": "/logos/flag-tw.png",
       "source": "flag",
@@ -489,6 +519,11 @@
     },
     "flag-us": {
       "file": "/logos/flag-us.png",
+      "source": "flag",
+      "from": "https://flagcdn.com"
+    },
+    "flag-ve": {
+      "file": "/logos/flag-ve.png",
       "source": "flag",
       "from": "https://flagcdn.com"
     },
@@ -1296,11 +1331,6 @@
       "file": "/logos/validator-ANCVpxEySGWWLqqkVKw2xWYDE9UP4fmZWMCBr5t96jch.png",
       "source": "validator_info",
       "from": "https://anchorage.com"
-    },
-    "validator-CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1": {
-      "file": "/logos/validator-CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1.png",
-      "source": "validator_info",
-      "from": "https://hosted-assets-container-pbmv.s3.ca-central-1.amazonaws.com/f.png"
     },
     "validator-Chorus6Kis8tFHA7AowrPMcRJk3LbApHTYpgSNXzY5KE": {
       "file": "/logos/validator-Chorus6Kis8tFHA7AowrPMcRJk3LbApHTYpgSNXzY5KE.png",

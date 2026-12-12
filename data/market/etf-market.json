@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-12-11T08:37:19.704Z",
+  "fetched_at": "2026-12-11T20:25:49.664Z",
   "sosovalue": {
-    "read_at": "2026-12-11T08:37:20.072Z",
+    "read_at": "2026-12-11T20:25:50.043Z",
     "source": "POST https://openapi.sosovalue.com/openapi/v2/etf/currentEtfDataMetrics {\"type\":\"us-sol-spot\"}",
     "as_of": "2026-12-10",
     "total": {
@@ -9,7 +9,7 @@
       "daily_net_inflow": 6798476.999999999,
       "cum_net_inflow": 1491171012.529,
       "value_traded": 28246983.987,
-      "sol_held": 13953432.5809318,
+      "sol_held": 13953428.1190706,
       "share_of_sol_market_cap": 0.02348348
     },
     "funds": {
@@ -182,5 +182,106 @@
         "volume": 10776
       }
     }
+  },
+  "listings": {
+    "read_at": "2026-12-11T20:27:12.449Z",
+    "source": "https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol={symbol}",
+    "funds": {
+      "SSK": {
+        "day": "2026-12-10",
+        "price": 7.92,
+        "previous_close": 8.34,
+        "change": -0.42,
+        "change_pct": -0.050359999999999995,
+        "volume": 179984,
+        "symbol": "SSK",
+        "venue": null,
+        "currency": "USD"
+      },
+      "NCIQ": {
+        "day": "2026-12-10",
+        "price": 11.9741,
+        "previous_close": 12.5839,
+        "change": -0.6098,
+        "change_pct": -0.048459,
+        "volume": 187593,
+        "symbol": "NCIQ",
+        "venue": null,
+        "currency": "USD"
+      },
+      "ASOL": {
+        "day": "2026-12-11",
+        "price": 35.188,
+        "previous_close": 36.65,
+        "change": -1.462,
+        "change_pct": -0.039891,
+        "volume": 10963,
+        "symbol": "ASOL.DEX",
+        "venue": "Xetra",
+        "currency": "EUR"
+      },
+      "SOLQ": {
+        "day": "2026-12-10",
+        "price": 6.96,
+        "previous_close": 7.27,
+        "change": -0.31,
+        "change_pct": -0.042641,
+        "volume": 37417,
+        "symbol": "SOLQ.TRT",
+        "venue": "TSX",
+        "currency": "CAD"
+      },
+      "SOLL": {
+        "day": "2026-12-10",
+        "price": 4.44,
+        "previous_close": 4.65,
+        "change": -0.21,
+        "change_pct": -0.045161,
+        "volume": 7312,
+        "symbol": "SOLL.TRT",
+        "venue": "TSX",
+        "currency": "CAD"
+      },
+      "BSOL.DE": {
+        "day": "2026-12-11",
+        "price": 2.819,
+        "previous_close": 2.9356,
+        "change": -0.1166,
+        "change_pct": -0.039719000000000004,
+        "volume": 14393,
+        "symbol": "BSOL.DEX",
+        "venue": "Xetra",
+        "currency": "EUR"
+      },
+      "ESOL": {
+        "day": "2026-12-10",
+        "price": 4.963,
+        "previous_close": 5.1925,
+        "change": -0.2295,
+        "change_pct": -0.044198,
+        "volume": 10451,
+        "symbol": "ESOL.DEX",
+        "venue": "Xetra",
+        "currency": "EUR"
+      }
+    }
+  },
+  "quote_reads": {
+    "BSOL": "2026-12-11T08:39:04.584Z",
+    "GSOL": "2026-12-11T08:39:04.584Z",
+    "VSOL": "2026-12-11T08:39:04.584Z",
+    "FSOL": "2026-12-11T08:39:04.584Z",
+    "SOLC": "2026-12-11T08:39:04.584Z",
+    "TSOL": "2026-12-11T08:39:04.584Z",
+    "SOEZ": "2026-12-11T08:39:04.584Z",
+    "QSOL": "2026-12-11T08:39:04.584Z",
+    "MSOL": "2026-12-11T08:39:04.584Z",
+    "SSK": "2026-12-11T20:25:50.124Z",
+    "NCIQ": "2026-12-11T20:26:03.185Z",
+    "ASOL.DEX": "2026-12-11T20:26:17.290Z",
+    "SOLQ.TRT": "2026-12-11T20:26:31.290Z",
+    "SOLL.TRT": "2026-12-11T20:26:45.336Z",
+    "BSOL.DEX": "2026-12-11T20:26:59.394Z",
+    "ESOL.DEX": "2026-12-11T20:27:12.449Z"
   }
 }

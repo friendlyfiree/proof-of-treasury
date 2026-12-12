@@ -1,8 +1,8 @@
 {
   "entity_id": "mobcast-holdings-inc",
   "name": "WIZE (formerly Mobcast Holdings)",
-  "slot": 480138217,
-  "fetched_at": "2026-12-11T08:39:05.760Z",
+  "slot": 480336102,
+  "fetched_at": "2026-12-11T20:27:13.645Z",
   "address_kinds": {
     "wallet": 1
   },
@@ -36,8 +36,8 @@
         "reason": null,
         "rpc_sol": 3.3573,
         "coingecko_sol": 3.3573,
-        "rpc_at": "2026-12-11T08:39:05.760Z",
-        "coingecko_at": "2026-12-11T08:40:15.893Z"
+        "rpc_at": "2026-12-11T20:27:13.645Z",
+        "coingecko_at": "2026-12-11T20:30:11.175Z"
       }
     }
   ],
@@ -53,7 +53,9 @@
       "activation_epoch": "1011",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 67568.4539
+      "sol": 67568.4539,
+      "source": "coingecko",
+      "coingecko_sol": 67568.4539
     },
     {
       "address": "5WUHMMHvqyLH145qWfZetJQVxicWWTEKu8xruSBBsbXZ",
@@ -66,7 +68,9 @@
       "activation_epoch": "1102",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 4597.5017
+      "sol": 4597.5017,
+      "source": "coingecko",
+      "coingecko_sol": 4597.5017
     },
     {
       "address": "CddSd6qEkkyF6Bu9N3pbjbH16bmiXba67fyeDhuySqy9",
@@ -79,7 +83,9 @@
       "activation_epoch": "1070",
       "deactivation_epoch": "18446744073709551615",
       "found_via": "withdraw_authority",
-      "sol": 57.3177
+      "sol": 57.3177,
+      "source": "coingecko",
+      "coingecko_sol": 57.3177
     }
   ],
   "lst_holdings": [],
