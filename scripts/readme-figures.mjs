@@ -60,6 +60,8 @@ const flows = `If you are new to on-chain data, or just busy, start here. One bu
 
 const verify = `Type \`verify etfs\`, or press the button on the home page. Your browser re-reads all ${need(x.etfs.accounts, "accounts")} accounts of the ${x.etfs.checked} SOL ETFs in a few seconds, adds them up and stamps each fund whose total still matches our daily read. Every other holder has the same button on its own page, on Bitcoin, six EVM chains and Hyperliquid too.`;
 
+const readings = `Balances are read more than once. Coingecko's wallet API and a Solana node each read ${need(x.twice?.wallets, "wallets read twice")} wallets and ${need(x.twice?.stake, "stake accounts read twice")} stake accounts, and they agree on ${x.twice.agree} of ${x.twice.read}. Your browser can then read all ${x.etfs.accounts} accounts of the SOL ETFs again, live from Solana.`;
+
 const rows = [
   [`**${x.total.usd}** traced to ${x.total.addresses} addresses`, `Held by ${x.total.holders} funds, companies and governments on nine chains.`, `[Home](${SITE}/)`],
   [
@@ -86,7 +88,7 @@ ${rows.map((r) => `| ${r.join(" | ")} |`).join("\n")}`;
 const file = new URL("../README.md", import.meta.url);
 const before = readFileSync(file, "utf8");
 let after = before;
-for (const [name, text] of Object.entries({ problem, flows, verify, data })) {
+for (const [name, text] of Object.entries({ problem, flows, verify, data, readings })) {
   const re = new RegExp(`(<!-- figures:${name} -->\\n)[\\s\\S]*?(\\n<!-- /figures:${name} -->)`);
   if (!re.test(after)) throw new Error(`README.md has no <!-- figures:${name} --> block`);
   after = after.replace(re, (_, a, b) => `${a}${text}${b}`);
