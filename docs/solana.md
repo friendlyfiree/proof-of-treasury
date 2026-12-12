@@ -1,12 +1,14 @@
 # How Solana is used
 
-Solana RPC reads what Coingecko does not cover: stake accounts, stake pools, validators, the leader schedule, blocks, inflation rewards and the live slot. It also checks every wallet balance Coingecko reports. Any Solana mainnet RPC works (`SOLANA_RPC_URL`, else the public endpoint).
+Solana RPC finds the stake accounts each key controls and reads what Coingecko does not cover: their state and history, stake pools, validators, the leader schedule, blocks, inflation rewards and the live slot. It also checks every balance Coingecko reports. Any Solana mainnet RPC works (`SOLANA_RPC_URL`, else the public endpoint).
 
 ## Holdings
 
 - `getMultipleAccounts` classifies every attributed address (wallet, stake account, token account) and checks the wallet balances Coingecko reports.
 - `getProgramAccounts` on the Stake program, filtered by withdraw authority, finds the stake accounts each wallet controls, with their validator and state.
 - `getTokenAccountsByOwner` checks liquid staking token balances. A token whose market is too thin to price, such as Forward Industries' fwdSOL, is valued from its SPL stake pool account instead: SOL in the pool over tokens issued.
+
+- When a fund's last report is older than the site's daily snapshots, its balance on the report's date is worked back from the chain: today's total with every later move into or out of its addresses undone (`onchainThen` in `src/lib/data.ts`). Fidelity's FSOL is checked this way: its last SOL count is in a quarterly filing.
 
 ## Flows and entry prices
 
@@ -29,4 +31,4 @@ Solana RPC reads what Coingecko does not cover: stake accounts, stake pools, val
 
 ## Other chains
 
-Bitcoin and EVM chains get the same check for holders whose addresses are attributed there: confirmed BTC through the public Esplora API, ETH (with stETH, wstETH and WETH), USDT, USDC, AVAX, BNB, WLD and RAIN through public RPC nodes, and HYPE through the Hyperliquid API. VERIFY LIVE reads the same public endpoints straight from the browser, so no server of ours sits between you and the chain.
+Bitcoin and EVM chains get the same check for holders whose addresses are attributed there: confirmed BTC through the public Esplora API, ETH (with stETH, wstETH and WETH), USDT, USDC, AVAX, BNB, WLD and RAIN through public RPC nodes, AVAX staked on Avalanche's P-Chain through Avalanche's own API, and HYPE through the Hyperliquid API. On these chains VERIFY LIVE calls the public endpoints straight from the browser. On Solana it goes through the proxy above, because public Solana nodes refuse account reads that come from a browser.
