@@ -95,35 +95,28 @@ async function command(text) {
   await sleep(500);
   await page.keyboard.press("Enter");
 }
-/** Scrolls by px in a few steps: every step is a full frame, so there are not many. */
-async function scroll(px, steps = 5) {
-  for (let i = 0; i < steps; i++) {
-    await page.mouse.wheel(0, px / steps);
-    await sleep(120);
-  }
-}
 
-// 1. The home page: the total counts up and is re-priced at live Coingecko prices, the ETF map fills, Replay plays the
-// latest real moves oldest first, then the findings, the proof list and what the ETFs paid
+// 1. The home page, one action and no scrolling: Replay plays the latest real moves oldest first, and the tile of each
+// fund lights up as its move lands. It ends on the largest of them.
 if (wants("live-home")) {
-  await page.setViewportSize({ width: W, height: H });
-  await page.goto("about:blank");
+  await open("/", 860);
+  await page.mouse.move(at.x, at.y);
 }
 await record("live-home", async () => {
-  await page.goto(BASE, { waitUntil: "commit" });
-  await sleep(3200);
-  await scroll(300);
-  await click(page.getByRole("button", { name: /replay/i }));
-  await sleep(5200);
-  await page.locator("section[aria-label='How it works']").scrollIntoViewIfNeeded();
-  await page.evaluate(() => {
-    const y = document.querySelector("section[aria-label='How it works']").getBoundingClientRect().top;
-    window.scrollBy(0, y - 130);
+  await sleep(700);
+  await click(page.locator("#live").getByRole("button", { name: /replay/i }));
+  const usd = () => page.evaluate(() => {
+    const m = document.querySelector("#live li")?.innerText.match(/\$([\d.]+)([KMB]?)/);
+    return m ? Number(m[1]) * { "": 1, K: 1e3, M: 1e6, B: 1e9 }[m[2]] : 0;
   });
-  await sleep(2600);
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await sleep(1400);
-}, { fps: 6, hold: 2000 });
+  let top = 0;
+  for (const t0 = Date.now(); Date.now() - t0 < 6500; await sleep(60)) {
+    const v = await usd();
+    if (v > top) top = v;
+    if (v === top && v >= 3e6 && Date.now() - t0 > 3500) break;
+  }
+  await sleep(650);
+}, { fps: 8, hold: 2000, poster: 1000 });
 
 // 2. The flow card: the button over the ETF map opens it on 7 days; 24 hours, 30 days, then 7 days again with Fidelity's
 // row open on its largest transactions
