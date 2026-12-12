@@ -19,7 +19,6 @@ const signed = (n: number) => {
 export function FlowCardButton({ data }: { data: FlowCardData }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const t = data.total["7d"];
 
   const show = useCallback(() => {
     const d = ref.current;
@@ -55,8 +54,14 @@ export function FlowCardButton({ data }: { data: FlowCardData }) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-[14px] font-semibold text-accent group-hover:text-accent-foreground">Flow card: SOL in and out of {data.funds.length} SOL ETFs</span>
-          <span className="block font-sans text-[12px] text-muted-foreground group-hover:text-accent-foreground">
-            Last 7 days: <span className="tabular-nums">{signed(t.net)} SOL</span> net, read on Solana. 24H, 7D and 30D, ready to share.
+          <span className="flex flex-wrap gap-x-3 font-sans text-[12px] text-muted-foreground group-hover:text-accent-foreground">
+            <span>Net SOL, read on Solana:</span>
+            {(["24h", "7d", "30d"] as const).map((w) => (
+              <span key={w} className="whitespace-nowrap tabular-nums">
+                {w.toUpperCase()}{" "}
+                <span className={`font-semibold group-hover:text-accent-foreground ${data.total[w].net < 0 ? "text-negative" : "text-positive"}`}>{signed(data.total[w].net)}</span>
+              </span>
+            ))}
           </span>
         </span>
         <span className="hidden shrink-0 text-[12px] tracking-wider text-accent group-hover:text-accent-foreground sm:block">OPEN</span>
@@ -64,7 +69,7 @@ export function FlowCardButton({ data }: { data: FlowCardData }) {
       <dialog
         ref={ref}
         aria-label={`Flow card: SOL in and out of ${data.funds.length} SOL ETFs`}
-        className={`fc-dialog w-[min(920px,calc(100vw-16px))] ${open ? "fc-open" : ""}`}
+        className={`fc-dialog w-[min(880px,calc(100vw-16px))] ${open ? "fc-open" : ""}`}
         onClose={() => {
           setOpen(false);
           document.documentElement.style.overflow = "";

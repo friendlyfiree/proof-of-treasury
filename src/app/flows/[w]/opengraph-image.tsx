@@ -38,7 +38,13 @@ export default async function Image({ params }: { params: Promise<{ w: string }>
   const t = d.total[w];
   const funds = [...d.funds].sort((a, b) => b.w[w].net - a.w[w].net || b.sol - a.sol);
   const max = Math.max(1, ...funds.map((x) => Math.abs(x.w[w].net)));
-  const barMax = Math.max(1, ...t.bars.map(Math.abs));
+  // SOL in above the line and out below it, on one scale, as on the card
+  const PLOT = 84;
+  const [topIn, topOut] = [Math.max(0, ...t.ins), Math.max(0, ...t.outs)];
+  const px = (v: number) => (v ? Math.max(2, (v / Math.max(1, topIn + topOut)) * PLOT) : 0);
+  const short = (iso: string) => f.day(iso).replace(/ \d{4}$/, "");
+  // the list, its head and the total share the height of the card
+  const rowH = Math.min(34, Math.floor(460 / funds.length));
   const usd = Math.abs(t.usd) < 0.5 ? "$0" : `${t.usd > 0 ? "+" : ""}${f.usd(t.usd)}`;
 
   return new ImageResponse(
@@ -66,14 +72,19 @@ export default async function Image({ params }: { params: Promise<{ w: string }>
               <div style={{ display: "flex", color: DOWN }}>-{f.num(Math.round(t.out))} out</div>
               <div style={{ display: "flex", marginLeft: 10 }}>{f.count(t.moves, "move")}</div>
             </div>
-            <div style={{ display: "flex", height: 70, marginTop: 22, alignItems: "stretch" }}>
-              {t.bars.map((v, i) => (
+            <div style={{ display: "flex", height: PLOT + 1, marginTop: 20 }}>
+              {t.ins.map((v, i) => (
                 <div key={i} style={{ display: "flex", flexDirection: "column", flex: 1, marginRight: 2 }}>
-                  <div style={{ display: "flex", flex: 1, alignItems: "flex-end" }}>{v > 0 ? <div style={{ display: "flex", width: "100%", height: `${Math.max(4, (v / barMax) * 100)}%`, background: UP }} /> : null}</div>
-                  <div style={{ display: "flex", height: 1, background: "#2b313a" }} />
-                  <div style={{ display: "flex", flex: 1, alignItems: "flex-start" }}>{v < 0 ? <div style={{ display: "flex", width: "100%", height: `${Math.max(4, (-v / barMax) * 100)}%`, background: DOWN }} /> : null}</div>
+                  <div style={{ display: "flex", height: px(topIn), alignItems: "flex-end" }}>{v ? <div style={{ display: "flex", width: "100%", height: px(v), background: UP }} /> : null}</div>
+                  <div style={{ display: "flex", height: 1, background: "#4c535e" }} />
+                  <div style={{ display: "flex", alignItems: "flex-start" }}>{t.outs[i] ? <div style={{ display: "flex", width: "100%", height: px(t.outs[i]), background: DOWN }} /> : null}</div>
                 </div>
               ))}
+            </div>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 15, color: MUTED, marginTop: 6 }}>
+              <div style={{ display: "flex" }}>{short(t.from)}</div>
+              <div style={{ display: "flex" }}>in and out by {w === "24h" ? "hour" : "day"}</div>
+              <div style={{ display: "flex" }}>{short(t.to)}</div>
             </div>
             <div style={{ display: "flex", marginTop: "auto", flexDirection: "column" }}>
               <OgCredit color={MUTED} size={16} />
@@ -90,7 +101,7 @@ export default async function Image({ params }: { params: Promise<{ w: string }>
               const n = x.w[w];
               const share = Math.abs(n.net) / max;
               return (
-                <div key={x.id} style={{ display: "flex", alignItems: "center", height: 34, borderBottom: `1px solid ${BORDER}`, fontSize: 18 }}>
+                <div key={x.id} style={{ display: "flex", alignItems: "center", height: rowH, borderBottom: `1px solid ${BORDER}`, fontSize: 18 }}>
                   <div style={{ display: "flex", width: 110, color: ACCENT, fontWeight: 700 }}>{x.ticker}</div>
                   <div style={{ display: "flex", width: 96, justifyContent: "flex-end", fontSize: 16, color: x.quote ? (x.quote.change_pct > 0 ? UP : x.quote.change_pct < 0 ? DOWN : MUTED) : MUTED }}>
                     {x.quote ? `${x.quote.change_pct > 0 ? "+" : ""}${(x.quote.change_pct * 100).toFixed(2)}%` : "--"}

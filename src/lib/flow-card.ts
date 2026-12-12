@@ -1,17 +1,18 @@
 import "server-only";
 import { LISTED_IN } from "@/lib/brands";
-import { onchainEntity, read, rows, solPrice } from "@/lib/data";
+import { onchainEntity, read, rows } from "@/lib/data";
 import { shortAddress, shortName } from "@/lib/format";
 import { flagLogo, rowLogo } from "@/lib/logos";
 import { shareQuote } from "@/lib/market";
 import type { ShareQuote } from "@/lib/quote";
 import { atLeast } from "@/lib/status";
 
-// The flow card: the SOL that went into and out of the SOL ETFs whose addresses hold 98% or more of what they report,
-// over 24 hours, 7 days and 30 days. Read on Solana (data/onchain/flows.json): every transaction that touches a fund's
-// addresses is netted for that fund, so moves between its own wallets and stake accounts cancel out, and staking
-// (delegating, deactivating) is not a flow. Each move is valued at Coingecko's SOL price of its hour, and the moves that
-// Coingecko's on-chain wallet transfers also report are compared SOL for SOL.
+// The flow card: the SOL that went into and out of the SOL ETFs whose addresses hold 98% or more of what they report, or
+// held it on the date of the fund's last figure, over 24 hours, 7 days and 30 days. Read on Solana
+// (data/onchain/flows.json): every transaction that touches a fund's addresses is netted for that fund, so moves between
+// its own wallets and stake accounts cancel out, and staking (delegating, deactivating) is not a flow. Each move is valued
+// at Coingecko's SOL price of its hour, and the moves that Coingecko's on-chain wallet transfers also report are compared
+// SOL for SOL.
 
 export const FLOW_WINDOWS = ["24h", "7d", "30d"] as const;
 export type FlowWindow = (typeof FLOW_WINDOWS)[number];
@@ -21,6 +22,8 @@ const DAY = 24 * HOUR;
 const SPAN: Record<FlowWindow, number> = { "24h": DAY, "7d": 7 * DAY, "30d": 30 * DAY };
 /** one bar of the card's chart: an hour over 24 hours, a day over 7 and 30 days */
 const STEP: Record<FlowWindow, number> = { "24h": HOUR, "7d": DAY, "30d": DAY };
+/** points of the price line over the bars: one an hour, every 6 hours, every 12 hours */
+const PRICE_POINTS: Record<FlowWindow, number> = { "24h": 24, "7d": 28, "30d": 60 };
 const NATIVE = "11111111111111111111111111111111";
 
 /** one move of a fund: its transaction, time (ms), SOL (+ in, - out) and the other side's name when we have one */
@@ -44,11 +47,11 @@ export type FlowTotal = Flow & {
   out_usd: number;
   from: string;
   to: string;
-  /** net SOL of every bar, oldest first */
-  bars: number[];
-  /** Coingecko's SOL price at the start and the end of the window */
-  sol_from: number | null;
-  sol_to: number | null;
+  /** SOL in and out in every bar of the chart, oldest first */
+  ins: number[];
+  outs: number[];
+  /** Coingecko's SOL price over the window, evenly spaced */
+  prices: number[];
   /** moves Coingecko's on-chain wallet transfers also report, and how many of them show the same SOL */
   cg_seen: number;
   cg_same: number;
@@ -58,7 +61,6 @@ export type FlowCardData = {
   checked: number;
   funds: FlowCardFund[];
   total: Record<FlowWindow, FlowTotal>;
-  sol_usd: number | null;
 };
 
 type Ev = { sig: string; time: number; fund: string; type: string; sol: number; counterparty?: string; counterparty_label?: string; counterparty_fund?: string };
@@ -90,7 +92,7 @@ export function flowCard(): FlowCardData | null {
   const cg = read<{ transfers: CgT[] }>("coingecko/transfers.json")?.transfers ?? [];
   const now = Date.parse(file.fetched_at);
   const etfs = rows().filter((r) => r.kind === "etf" && r.registry_id && r.onchain_sol !== null && r.disclosed);
-  const traced = etfs.filter((r) => atLeast(r.coverage)).sort((a, b) => b.onchain_sol! - a.onchain_sol!);
+  const traced = etfs.filter((r) => atLeast(r.coverage) || r.left_since).sort((a, b) => b.onchain_sol! - a.onchain_sol!);
 
   // every address a fund holds today: a move to one of them, attributed after the move was read, is a move inside the fund
   const own = new Map(
@@ -134,7 +136,7 @@ export function flowCard(): FlowCardData | null {
   for (const win of FLOW_WINDOWS) {
     const from = now - SPAN[win];
     const n = Math.round(SPAN[win] / STEP[win]);
-    const t: FlowTotal = { ...empty(), in_usd: 0, out_usd: 0, from: new Date(from).toISOString(), to: file.fetched_at, bars: Array(n).fill(0), sol_from: priceAt(hourly, from), sol_to: priceAt(hourly, now), cg_seen: 0, cg_same: 0 };
+    const t: FlowTotal = { ...empty(), in_usd: 0, out_usd: 0, from: new Date(from).toISOString(), to: file.fetched_at, ins: Array(n).fill(0), outs: Array(n).fill(0), prices: [], cg_seen: 0, cg_same: 0 };
     for (const e of events) {
       if (e.time <= from || e.time > now) continue;
       const x = funds[at.get(e.fund)!].w[win];
@@ -146,13 +148,19 @@ export function flowCard(): FlowCardData | null {
       x.usd += e.type === "IN" ? usd : -usd;
       if (e.type === "IN") (x.in += e.sol), (t.in_usd += usd);
       else (x.out += e.sol), (t.out_usd += usd);
-      t.bars[Math.min(n - 1, Math.floor((e.time - from) / STEP[win]))] += signed;
+      const bar = Math.min(n - 1, Math.floor((e.time - from) / STEP[win]));
+      (e.type === "IN" ? t.ins : t.outs)[bar] += e.sol;
       const c = cgNet.get(`${e.fund}:${e.sig}`);
       if (c !== undefined) {
         t.cg_seen++;
         if (Math.abs(Math.abs(c) - e.sol) <= 0.01) t.cg_same++;
       }
     }
+    t.ins = t.ins.map(Math.round);
+    t.outs = t.outs.map(Math.round);
+    t.prices = Array.from({ length: PRICE_POINTS[win] + 1 }, (_, i) => priceAt(hourly, from + (i * SPAN[win]) / PRICE_POINTS[win]))
+      .filter((p) => p !== null)
+      .map((p) => Math.round(p * 100) / 100);
     for (const x of funds) {
       const y = x.w[win];
       y.top = y.top.sort((a, b) => Math.abs(b.sol) - Math.abs(a.sol)).slice(0, TOP);
@@ -165,5 +173,5 @@ export function flowCard(): FlowCardData | null {
     total[win] = t;
   }
 
-  return (cache = { read_at: file.fetched_at, checked: etfs.length, funds, total, sol_usd: solPrice()?.usd ?? null });
+  return (cache = { read_at: file.fetched_at, checked: etfs.length, funds, total });
 }
