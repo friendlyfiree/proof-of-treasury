@@ -100,10 +100,13 @@ async function fetchOne(src: EtfSource): Promise<Holding | null> {
   }
 }
 
+// 3iQ's unit count was once filed under the date of the page's returns table: no figure belongs to that day
+const MISDATED: Record<string, string> = { SOLQ: "2026-11-30" };
+
 function addToHistory(ticker: string, h: Holding): void {
   const file = `${OUT}/history/${ticker}.json`;
   const hist = readJson<HistoryFile>(file) ?? { ticker, points: [] };
-  const points = hist.points.filter((p) => p.as_of !== h.as_of);
+  const points = hist.points.filter((p) => p.as_of !== h.as_of && p.as_of !== MISDATED[ticker]);
   points.push({ as_of: h.as_of, sol_held: h.sol_held, source_url: h.source_url });
   points.sort((a, b) => a.as_of.localeCompare(b.as_of));
   writeJson(file, { ticker, points });
