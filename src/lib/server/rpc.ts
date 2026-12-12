@@ -1,8 +1,8 @@
 import "server-only";
 
 // Solana RPC from the server only, so keys never reach the browser. Tried in order: SOLANA_RPC_URL (or the older
-// key-only setting), the backup when SOLANA_RPC_BACKUP_URL is set, then the public mainnet endpoint, which is also all
-// a judge running locally without keys gets. The next one is tried only on 429, 5xx, 401, 403 or no answer.
+// key-only setting), the backup when SOLANA_RPC_BACKUP_URL is set, then the public mainnet endpoint, the only one a
+// copy of the site without keys uses. The next one is tried only on 429, 5xx, 401, 403 or no answer.
 const PUBLIC_RPC = "https://api.mainnet-beta.solana.com";
 
 function configured(): string[] {
