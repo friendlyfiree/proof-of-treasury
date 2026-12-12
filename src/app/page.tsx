@@ -7,8 +7,7 @@ import { GovernmentList, MethodBand, ProofBoard } from "@/components/overview/pr
 import { CountUp } from "@/components/terminal/count-up";
 import { LiveTotal, PriceStamp } from "@/components/terminal/live-total";
 import { Panel } from "@/components/terminal/panel";
-import { CoverageBar, ExtLink, RISK_NOTE, Risk, SolChange } from "@/components/ui";
-import { type Prices, simulate } from "@/lib/mnav";
+import { ExtLink, SolChange } from "@/components/ui";
 import { flowsData, latestPurchases, liveFeed, mnavData, onchainMeta, rows, solPrice, solShare, terminalStats, walletCredit } from "@/lib/data";
 import { LiveTransfers } from "@/components/live/live-transfers";
 import * as f from "@/lib/format";
@@ -27,7 +26,7 @@ import { BlockTape } from "@/components/staking/block-tape";
 import { TabbedPanel } from "@/components/terminal/tabbed-panel";
 import { tapeValidators } from "@/lib/tape";
 
-const td = "px-3 py-1.5 whitespace-nowrap";
+const td = "px-2 py-1.5 whitespace-nowrap first:pl-3 last:pr-3";
 const tdNum = `${td} text-right tabular-nums`;
 
 export default function Overview() {
@@ -42,8 +41,6 @@ export default function Overview() {
   const cost = entryCostProps();
   const md = mnavData();
   const withMnav = (md?.companies ?? []).filter((c) => c.m_nav !== null);
-  const px: Prices = Object.fromEntries(Object.entries(md?.prices ?? {}).map(([k, v]) => [k, v.usd]));
-  const riskById = new Map((md?.companies ?? []).map((c) => [c.id, simulate(c, px, px, { shocks: {}, beta: 1 })]));
   const belowOne = withMnav.filter((c) => c.m_nav! < 1).length;
   const fl = flowsData();
   const feed = liveFeed();
@@ -205,7 +202,7 @@ export default function Overview() {
           </Panel>
         </div>
 
-        <Panel code="MNAV" title="Treasury companies" meta={<Link href="/treasuries#cush" className="hover:text-foreground">Cushion &rarr;</Link>} credit="cg" source={["cg-treasury-entity", "cg-treasury-coin", "cg-simple-price"]} i={2}>
+        <Panel code="MNAV" title="Treasury companies" meta={<Link href="/treasuries#cush" className="hover:text-foreground">Cushion &rarr;</Link>} credit="cg" source={["cg-treasury-entity", "cg-treasury-coin", "cg-transactions", "cg-simple-price"]} i={2}>
           <Link href="/treasuries" className="block border-b border-border px-3 py-2 text-[12px] hover:bg-accent-soft">
             <span className="text-negative tabular-nums">{belowOne}</span>
             <span className="text-muted-foreground"> of {withMnav.length} crypto treasury companies trade below the crypto they hold (mNAV under 1). </span>
@@ -214,14 +211,14 @@ export default function Overview() {
           <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
             <thead>
-              <tr className="text-[12px] tracking-[0.12em] text-muted-foreground">
+              <tr className="text-[12px] tracking-[0.06em] text-muted-foreground">
                 <th className={`${td} text-left font-medium`}>CO.</th>
                 <th className={`${td} text-right font-medium`}>SOL</th>
+                <th className={`${td} text-right font-medium`} title="The newest purchase or sale on Coingecko's record: the reported SOL is as old as this. Amber once it is over a quarter old.">
+                  AS OF
+                </th>
                 <th className={`${td} text-right font-medium`}>VS COST</th>
                 <th className={`${td} text-right font-medium`}>mNAV</th>
-                <th className={`${td} text-right font-medium`} title={RISK_NOTE}>
-                  RISK
-                </th>
               </tr>
             </thead>
             <tbody>
@@ -237,11 +234,11 @@ export default function Overview() {
                       <span className="ml-1.5 hidden max-w-[16ch] truncate align-bottom text-[12px] text-muted-foreground 2xl:inline-block" title={r.name}>{f.shortName(r.name)}</span>
                     </td>
                     <td className={tdNum}>{f.sol(r.disclosed?.sol)}</td>
+                    <td className={`${tdNum} ${r.old ? "text-accent" : "text-muted-foreground"}`} title={r.disclosed?.as_of ? f.day(r.disclosed.as_of) : undefined}>
+                      {r.disclosed?.as_of ? f.day(r.disclosed.as_of).replace(/^\d+ /, "") : "--"}
+                    </td>
                     <td className={`${tdNum} ${vs === null ? "" : vs >= 0 ? "text-positive" : "text-negative"}`}>{f.pct(vs, { signed: true, decimals: 0 })}</td>
                     <td className={`${tdNum} ${r.m_nav !== null && r.m_nav < 1 ? "text-negative" : ""}`}>{f.ratio(r.m_nav)}</td>
-                    <td className={tdNum}>
-                      <Risk score={riskById.get(r.id)?.risk ?? null} partial={!!riskById.get(r.id) && Object.values(riskById.get(r.id)!.riskParts).includes(null)} />
-                    </td>
                   </tr>
                 );
               })}

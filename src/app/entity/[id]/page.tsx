@@ -6,7 +6,7 @@ import { PurchaseHistory } from "@/components/mnav/purchase-history";
 import { Panel } from "@/components/terminal/panel";
 import { Ago } from "@/components/terminal/ago";
 import { DisclosureAge } from "@/components/terminal/disclosure-age";
-import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Risk, Sol, SolChange, solscan } from "@/components/ui";
+import { CoverageBadge, CoverageBar, ExtLink, RISK_NOTE, Sol, SolChange, solscan } from "@/components/ui";
 import { ChainHolderPage, CoinTable, coinCredit } from "@/components/entity/chain-holder";
 import { WhyPanel } from "@/components/entity/why-panel";
 import { ReadTwice, ReadingTag } from "@/components/entity/read-twice";
@@ -163,7 +163,12 @@ export default async function EntityPage({ params }: Props) {
     ...(r.kind === "company"
       ? [
           { l: "SOL vs avg cost", s: ["cg-transactions", "cg-market-chart", "cg-simple-price"] as SourceId[], v: <span className={vsCost === null ? "" : vsCost >= 0 ? "text-positive" : "text-negative"}>{f.pct(vsCost, { signed: true, decimals: 0 })}</span>, note: `avg ${f.usd(r.avg_cost_usd, "detailed")}${r.cost_basis_estimated ? ", estimated" : ""}` },
-          { l: "Risk", s: ["cg-treasury-entity", "cg-simple-price"] as SourceId[], v: <Risk score={sim?.risk ?? null} partial={!!sim && Object.values(sim.riskParts).includes(null)} />, note: sim?.risk !== null && sim ? `${riskLevel(sim.risk)}, mNAV ${f.ratio(sim.mnav)}` : "no cost or mNAV" },
+          {
+            l: "mNAV",
+            s: ["cg-treasury-entity", "cg-simple-price"] as SourceId[],
+            v: <span className={sim?.mnav && sim.mnav < 1 ? "text-negative" : ""}>{f.ratio(sim?.mnav)}</span>,
+            note: sim?.mnav ? `trades ${sim.mnav < 1 ? "below" : "above"} the crypto it holds` : "none on Coingecko",
+          },
         ]
       : [
           { l: "Staked", s: ["rpc-program-accounts"] as SourceId[], v: f.pct(r.staked_share), note: "of on-chain SOL" },
