@@ -8,7 +8,7 @@ Built for Coingecko's Long Tail hackathon, Analytics track, starting 3 December 
 
 ![Proof of Treasury home page](docs/gifs/live-home.gif)
 
-*GIF 1, the home page. The total is re-priced with live Coingecko prices. Each SOL ETF is a tile, filled up to the share of its reported SOL that sits at its addresses, and Replay plays the latest transfers on the map. Further down: the proof list and the treasury companies.*
+*GIF 1, the home page. Every tile is a SOL ETF, filled up to the share of its reported SOL that we find at its addresses. Press Replay and the latest real transfers come in one by one, each lighting up its fund.*
 
 ## The problem
 
@@ -28,7 +28,7 @@ Underneath is a list we built by hand: the addresses of every holder we could tr
 ### Read the day's ETF flows in one click
 
 <!-- figures:flows -->
-If you are new to on-chain data, or just busy, start here. One button on the home page opens the SOL that went into and out of 14 ETFs over 24 hours, 7 days or 30 days, read from their addresses. Six of them are listed in Canada, Germany, Sweden and Switzerland and missing from the US tables. Open a fund to see its largest transactions. The card has its own link and a PNG, so the next post can be yours.
+If you are new to on-chain data, or just busy, start here. One button on the home page opens the SOL that went into and out of 14 ETFs over 24 hours, 7 days or 30 days, read from their addresses. Eight of them trade in the US. The other six are listed in Canada, Germany, Sweden and Switzerland, so the usual US tables leave them out. Open a fund to see its largest transactions. The card has its own link and a PNG, so the next post can be yours.
 <!-- /figures:flows -->
 
 ![The flow card](docs/gifs/flow-card.gif)
@@ -111,8 +111,8 @@ Coingecko is the first source for every figure it can give: what companies and g
 | `/onchain/networks/{network}/wallets/{address}/transfers` | the wallets' SOL and token moves, compared with our own reading move by move |
 | `/onchain/networks/solana/tokens/multi` | prices of liquid staking tokens |
 | `/onchain/networks/solana/tokens/{address}/top_holders` | where a company's wallets rank among the holders of its staking token |
-| `/rwas/{id}` | the on-chain price of tokenized treasury stocks |
-| `/news` | headlines that name a holder |
+| `/rwas/{id}` | the on-chain price of the tokenized shares of treasury companies |
+| `/news` | headlines about the SOL ETFs on the ETF page, and about a holder on its own page |
 
 The same client runs on a Pro or a free Demo key (`COINGECKO_API_PLAN`). More in [docs/coingecko.md](docs/coingecko.md). Other sources, credited where they show: issuer pages, SoSoValue (US daily flows and premium to NAV), Alpha Vantage (closing share prices), DB-IP (validator countries).
 

@@ -45,7 +45,8 @@ export default function Methodology() {
       <p id="news" className={P}>
         In the news: headlines from Coingecko&apos;s news for Solana and Bitcoin, read twice a day and kept for 30 days, title, link, source and
         time only. A headline shows on a holder&apos;s page when it names the holder by a hand-written alias: its full name, its ticker in
-        capitals, a weaker name only next to a word that pins it down, or a fund issuer next to Solana and a fund word. Headlines sit in their own
+        capitals, a weaker name only next to a word that pins it down, or a fund issuer next to Solana and a fund word. The ETF page also takes
+        headlines about the SOL ETFs as a group. At most three come from one outlet, and outlets whose pages turn visitors away are left out. Headlines sit in their own
         panel and never next to a figure, since a headline does not explain a number.
       </p>
       <p id="sources" className={P}>

@@ -28,6 +28,10 @@ const cases: [string, boolean, boolean][] = [
   ["ETF page: a SOL fund ticker", aboutSolanaFunds("GSOL sees record volume", aliases), true],
   ["issuer and Solana, not about a fund", aboutSolanaFunds("Fidelity adds LINK, AAVE, UNI to crypto platform, SBI launches Solana venture", aliases), false],
   ["ETF page: a bitcoin ETF", aboutSolanaFunds("Bitcoin ETF outflows continue", aliases), false],
+  ["ETF page: SOL ETFs, in the plural", aboutSolanaFunds("US spot SOL ETFs record total net inflow of $6.7985 million in a single day", aliases), true],
+  ["ETF page: Solana funds", aboutSolanaFunds("Bitcoin and Ether spot ETFs log inflows while Solana funds see outflows", aliases), true],
+  ["ETF page: a list of coins before ETFs", aboutSolanaFunds("Solana, XRP ETFs see inflows as bitcoin slips", aliases), true],
+  ["ETF page: ETFs and Solana in different parts", aboutSolanaFunds("Bitcoin ETFs Bleed, Ethereum, Solana, XRP Ride $40 Billion RWA Boom: Main Crypto News This Morning", aliases), false],
   ["no ticker inside a word", namesHolder("UPXIA token surges", aliases.holders.upexi), false],
 ];
 
