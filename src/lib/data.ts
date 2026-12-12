@@ -110,7 +110,8 @@ export type OnchainEntity = OnchainTotals & {
   validators: { voter: string; delegated_sol: number }[];
   /** reading: which reading counts for a wallet (Coingecko, checked by RPC), with both values; absent in older snapshots */
   wallets: { address: string; kind: string; sol: number; reading?: WalletReading }[];
-  stake_accounts: { address: string; sol: number; voter: string | null; status: string; withdrawer: string; found_via: string }[];
+  /** source: which reading of its SOL counts (Coingecko, checked by RPC); absent in older snapshots */
+  stake_accounts: { address: string; sol: number; voter: string | null; status: string; withdrawer: string; found_via: string; source?: "coingecko" | "rpc" }[];
   lst_holdings?: { token_account: string; owner: string; mint: string; symbol: string; amount: number; sol_per_token: number | null; sol: number | null; source?: "coingecko" | "rpc" }[];
   lst_valuation?: { fetched_at: string } | null;
 };
@@ -999,7 +1000,8 @@ export type SecondReading = {
   fetched_at: string;
   attribution: string;
   agree_within_sol: number;
-  summary: { wallets: number; read: number; agree: number; differ: number; skipped?: string };
+  /** the wallets, and the stake accounts whose SOL is read the same way */
+  summary: { wallets: number; read: number; agree: number; differ: number; stake_accounts?: number; stake_read?: number; stake_agree?: number; skipped?: string };
   wallets: Record<string, { id: string; rpc: number; cg: number | null; rpc_at: string; cg_at: string | null; used?: "coingecko" | "rpc"; agrees?: boolean }>;
 };
 export const secondReading = () => read<SecondReading>("coingecko/solana-wallets.json");

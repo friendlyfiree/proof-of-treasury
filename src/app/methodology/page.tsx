@@ -108,8 +108,9 @@ export default function Methodology() {
       <p id="read-twice" className={P}>
         Wallet balances come from Coingecko&apos;s on-chain wallet balances API: native SOL plus liquid staking tokens, each at the same SOL per
         token. Solana RPC reads every wallet too, as the check. Where Coingecko has no reading, or the two differ by 0.01 SOL or more (a millionth
-        of a token), the RPC reading counts, and each address on a holder&apos;s page names the reading it counts and why. Stake accounts are not
-        wallet balances, so only Solana RPC reads them.
+        of a token), the RPC reading counts, and each address on a holder&apos;s page names the reading it counts and why. The SOL in stake accounts
+        is read the same way: Solana RPC finds the accounts a fund&apos;s keys control and reads their stake state, Coingecko reads their balance,
+        and the RPC balance is the check.
       </p>
 
       <h2 className={H2}>Other chains and governments</h2>

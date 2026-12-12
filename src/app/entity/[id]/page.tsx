@@ -567,6 +567,7 @@ export default async function EntityPage({ params }: Props) {
                   .filter((w) => w.kind === "wallet")
                   .map((w) => ({ address: w.address, ...(twice?.wallets[w.address] ?? { rpc: w.sol, cg: null, rpc_at: oc.fetched_at, cg_at: null }) }))}
                 within={twice?.agree_within_sol ?? 0.01}
+                stake={oc.stake_accounts}
               />
               <details>
                 <summary className="cursor-pointer px-4 py-2 text-[12px] tracking-wider text-muted-foreground hover:text-foreground">ADDRESSES AND EVIDENCE</summary>
