@@ -2,7 +2,7 @@
 // own entity ids where Coingecko lists the holder. Built from the data files only.
 import { chainRows, holderTransfers, onchainEntity, read, rows, secondReading } from "@/lib/data";
 import { coinLabel } from "@/lib/mnav";
-import { type FeedStatus, STATUS, type Status, feedStatus } from "@/lib/status";
+import { type FeedStatus, STATUS, type Status, feedStatus, leftSinceNote } from "@/lib/status";
 
 export const SITE = "https://proof-of-treasury.vercel.app";
 const CG = "Powered by Coingecko API";
@@ -132,6 +132,7 @@ export function verifyEntries(): VerifyEntry[] {
           onchain: { amount: r.onchain_sol, read_at: solAt },
           coverage: r.coverage,
           ...statusFields(r.status, r.old, "SOL"),
+          ...(r.left_since ? { note: leftSinceNote(r.left_since) } : {}),
           ...(() => {
             const ht = r.registry_id ? holderTransfers(r.registry_id) : null;
             return ht
@@ -150,7 +151,7 @@ export function verifyEntries(): VerifyEntry[] {
           })(),
           reading: oc
             ? summarize(wallets, {
-                source: `${WALLET_API}, native SOL and liquid staking tokens of every attributed wallet; stake accounts are read through Solana RPC only`,
+                source: `${WALLET_API}, native SOL and liquid staking tokens of every attributed wallet; the SOL of its stake accounts is read the same way`,
                 check: "Solana RPC",
                 agree_within: second?.agree_within_sol ?? 0.01,
                 read_at: oc?.wallets.find((w) => w.reading?.coingecko_at)?.reading?.coingecko_at ?? null,

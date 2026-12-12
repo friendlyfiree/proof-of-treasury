@@ -17,7 +17,7 @@ import { fundChips } from "@/lib/fund-lots";
 import { entryCostProps } from "@/components/etf/cost-props";
 import { EtfMonitor, LiveOnchain, LiveOnchainNote } from "@/components/etf/etf-monitor";
 import { monitorRows } from "@/lib/etf-monitor";
-import { atLeast } from "@/lib/status";
+import { atLeast, leftSinceNote } from "@/lib/status";
 import { type Row, etfNews, etfStaking, insights, rows, solPrice, terminalStats, walletCredit } from "@/lib/data";
 import { NewsPanel } from "@/components/entity/news-panel";
 import { SOL_ONCHAIN, type SourceId } from "@/lib/sources";
@@ -55,7 +55,11 @@ function AsOf({ r, builtAt }: { r: Row; builtAt: number }) {
 
 /** What the coverage compares: the chain on the disclosure's own date when a snapshot of it exists. */
 const comparedWith = (r: Row) =>
-  r.compared_on && r.compared_sol !== null ? `Against ${f.sol(r.compared_sol)} SOL on-chain on ${f.day(r.compared_on)}, the first snapshot after the disclosure` : undefined;
+  r.left_since
+    ? leftSinceNote(r.left_since)
+    : r.compared_on && r.compared_sol !== null
+      ? `Against ${f.sol(r.compared_sol)} SOL on-chain on ${f.day(r.compared_on)}, the first snapshot after the disclosure`
+      : undefined;
 
 export const metadata: Metadata = {
   title: "ETFs",
@@ -183,7 +187,7 @@ export default function Etfs() {
                         </td>
                         <td className={tdNum}>{f.pct(r.staked_share, { decimals: 0 })}</td>
                         <td className={td}>
-                          <CoverageBadge status={r.status} short />
+                          <CoverageBadge status={r.status} short leftSince={r.left_since} />
                         </td>
                         <td className={`${td} text-right`}>{proof.has(r.id) ? <VerifyLink id={r.id} ticker={r.ticker ?? r.name} /> : <span className="text-dim">--</span>}</td>
                       </tr>

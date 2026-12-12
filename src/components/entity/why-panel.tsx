@@ -3,7 +3,7 @@ import { Panel } from "@/components/terminal/panel";
 import { CoverageBadge } from "@/components/ui";
 import type { CasePoint, DailyTest, HolderCase } from "@/lib/cases";
 import * as f from "@/lib/format";
-import type { Status } from "@/lib/status";
+import { type LeftSince, type Status, leftSinceNote } from "@/lib/status";
 
 /** Explorers a point may link to: these open a transaction or an account on its chain. */
 const EXPLORER = /^https:\/\/(solscan\.io|mempool\.space|etherscan\.io|arbiscan\.io|hyperevmscan\.io|explorer\.avax\.network)\//;
@@ -40,6 +40,7 @@ export function WhyPanel({
   note,
   unit,
   oldAsOf,
+  leftSince,
   i = 0,
 }: {
   id: string;
@@ -55,6 +56,8 @@ export function WhyPanel({
   unit?: string;
   /** the date of a disclosed figure more than a quarter old */
   oldAsOf?: string | null;
+  /** what the addresses held on the figure's date, when the SOL short of it today left later */
+  leftSince?: LeftSince | null;
   i?: number;
 }) {
   const rows = c.points.map((p) => ({ text: p.text, links: chips(p) }));
@@ -104,10 +107,12 @@ export function WhyPanel({
         <p className="text-[12px] uppercase tracking-[0.14em] text-muted-foreground">Re-tested every day</p>
         <ul className="mt-1.5 space-y-1.5 font-sans text-[13px]">
           <li className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            {note ? null : <CoverageBadge status={status} short unit={unit} oldAsOf={oldAsOf} />}
+            {note ? null : <CoverageBadge status={status} short unit={unit} oldAsOf={oldAsOf} leftSince={leftSince} />}
             <span className="text-muted-foreground">
               {note ??
-                (status === "zero"
+                (leftSince
+                  ? leftSinceNote(leftSince)
+                  : status === "zero"
                   ? `The latest disclosed figure${asOf ? `, for ${f.day(asOf)},` : ""} is 0${unit ? ` ${unit}` : ""}.`
                   : coverage === null
                   ? "No disclosed figure to compare with."

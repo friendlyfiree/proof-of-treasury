@@ -46,6 +46,7 @@ export default async function ReceiptPage({ params }: Props) {
   const r = receipt((await params).id);
   if (!r) notFound();
   const url = `${SITE}/receipt/${r.id}`;
+  const dated = r.old_as_of ?? (r.left_since ? r.sections[0].disclosed?.as_of : null);
   const chains = [...new Set(r.sections.map((s) => s.chain))];
   const why = holderCase(row(r.id)?.registry_id ?? r.id);
   const checks: LiveCheck[] = r.sections.flatMap((s) => (s.check ? [{ coin: s.coin, unit: s.unit, ...s.check, receipt: s.total }] : []));
@@ -63,7 +64,7 @@ export default async function ReceiptPage({ params }: Props) {
           {r.coverage !== null ? (
             <p className={`mt-6 text-[56px] leading-none font-medium tabular-nums sm:text-[72px] ${r.verdict === "matches" ? "text-verified" : r.verdict === "above" ? "text-link" : "text-partial"}`}>
               {f.pct(r.coverage)}
-              <span className="ml-3 align-middle font-sans text-[15px] tracking-normal text-muted-foreground">{r.old_as_of ? `of what it reported on ${f.day(r.old_as_of)}, found on-chain` : "of what it reports, found on-chain"}</span>
+              <span className="ml-3 align-middle font-sans text-[15px] tracking-normal text-muted-foreground">{dated ? `of what it reported on ${f.day(dated)}, found on-chain` : "of what it reports, found on-chain"}</span>
             </p>
           ) : null}
           {checks.length ? (

@@ -1,6 +1,6 @@
 import "server-only";
 import { shortAddress, shortName } from "./format";
-import { type Status, atLeast, isOld, statusOf } from "./status";
+import { type LeftSince, type Status, atLeast, isOld, statusOf } from "./status";
 import { coinLogo, logoOf, rowLogo, validatorLogo } from "./logos";
 import type { Transfer, TransferEntity } from "./transfers";
 import type { CreditKind } from "@/components/cg";
@@ -169,6 +169,8 @@ export type Row = {
   status: Status;
   /** the disclosed figure is more than 92 days older than our read: shown as a date tag next to the status */
   old: boolean;
+  /** set when what is short of the figure today left the addresses after its date: see onchainThen */
+  left_since: LeftSince | null;
   staked_share: number | null;
   avg_cost_usd: number | null;
   cost_basis_usd: number | null;
@@ -253,6 +255,20 @@ export function onchainAfter(registryId: string, asOf: string): { date: string; 
   return points.find((p) => p.date > day && p.date <= addDays(day, 2) && p.date > attributed) ?? null;
 }
 
+/**
+ * What a fund's addresses held the day after `asOf`, worked back from the chain: today's total with every later move into
+ * or out of them undone (a creation reaches the chain a day or so after the books). Staking rewards earned since stay in
+ * it. For the funds whose whole history pipeline/fetch-arrivals.ts reads.
+ */
+function onchainThen(registryId: string, asOf: string, today: number): { on: string; total_sol: number; net: number } | null {
+  const flows = read<{ funds: Record<string, { flows: [number, number, string][] }> }>("onchain/arrivals.json")?.funds[registryId]?.flows;
+  if (!flows || !asOf) return null;
+  const on = addDays(asOf.slice(0, 10), 1);
+  const from = Date.parse(addDays(on, 1)) / 1000;
+  const net = flows.reduce((a, [t, sol]) => (t >= from ? a + sol : a), 0);
+  return { on, total_sol: today - net, net };
+}
+
 export function onchainMeta(): { slot: number; fetched_at: string } | null {
   const s = read<OnchainSummary>("onchain/summary.json");
   return s ? { slot: s.slot, fetched_at: s.fetched_at } : null;
@@ -277,12 +293,15 @@ export function rows(): Row[] {
   const funds = read<{ funds: EtfFund[] }>("etf/holdings.json")?.funds ?? [];
   const out: Row[] = [];
 
-  const withChain = (base: Omit<Row, "onchain_sol" | "compared_sol" | "compared_on" | "coverage" | "status" | "old" | "staked_share">): Row => {
+  const withChain = (base: Omit<Row, "onchain_sol" | "compared_sol" | "compared_on" | "coverage" | "status" | "old" | "left_since" | "staked_share">): Row => {
     const oc = base.registry_id ? onchain.get(base.registry_id) : undefined;
     // a disclosure is compared with the chain on its own date, so a figure nobody updates keeps its coverage
     const after = oc && base.disclosed ? onchainAfter(base.registry_id!, base.disclosed.as_of) : null;
     const compared = after ? after.total_sol : oc ? oc.total_sol : null;
     const coverage = compared !== null && base.disclosed?.sol ? compared / base.disclosed.sol : null; // a disclosed 0 has no ratio
+    // a figure older than our snapshots, such as one from a quarterly report: the SOL short of it today may have left since
+    const then = oc && base.disclosed?.sol && !after && !atLeast(coverage) ? onchainThen(base.registry_id!, base.disclosed.as_of, oc.total_sol) : null;
+    const thenCoverage = then ? then.total_sol / base.disclosed!.sol : null;
     return {
       ...base,
       onchain_sol: oc ? oc.total_sol : null,
@@ -292,6 +311,7 @@ export function rows(): Row[] {
       // a figure with no attributed address yet is not checked on-chain; a disclosed 0 is a figure too
       status: !oc && base.disclosed?.sol ? "not_attributed" : base.disclosed?.sol === 0 ? "zero" : statusOf(coverage),
       old: isOld(base.disclosed?.as_of, summary?.fetched_at),
+      left_since: then && statusOf(thenCoverage) === "matches" ? { ...then, coverage: thenCoverage! } : null,
       staked_share: oc && oc.total_sol > 0 ? oc.staked_share : null,
     };
   };

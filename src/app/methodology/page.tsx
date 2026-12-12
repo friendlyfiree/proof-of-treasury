@@ -69,7 +69,9 @@ export default function Methodology() {
       <p className={P}>
         Coverage is on-chain SOL divided by disclosed SOL. A disclosed figure is compared with the chain on its own date: the first daily snapshot in
         the two days after its as-of date, taken once the holder&apos;s addresses were attributed. Without such a snapshot it is compared with
-        today&apos;s total, which is what the on-chain columns show. A fund figure is marked OLD once more than 3 US business days have passed since
+        today&apos;s total, which is what the on-chain columns show. When that total is short of an older fund figure, the balance of the figure&apos;s own
+        date is worked back from the chain: today&apos;s total with every later move into or out of the fund&apos;s addresses undone. If that balance
+        matches the figure, the status says so with its date (&ldquo;Matched 1 Oct 2026&rdquo;): the rest left after the report. A fund figure is marked OLD once more than 3 US business days have passed since
         its as-of date. Each holder gets one of these statuses. A low coverage means some custody wallets are not
         attributed yet. It is never a finding about the company or fund.
       </p>

@@ -21,6 +21,7 @@ import { OpenOnHash } from "@/components/entity/open-on-hash";
 import { NewsPanel } from "@/components/entity/news-panel";
 import { TokenizedShares } from "@/components/entity/tokenized-shares";
 import * as f from "@/lib/format";
+import { leftSinceNote } from "@/lib/status";
 import { STAKE_POOLS } from "@/lib/stake-pools";
 import { marketOf } from "@/lib/market";
 import { type Prices, coinLabel, riskLevel, simulate } from "@/lib/mnav";
@@ -153,7 +154,11 @@ export default async function EntityPage({ params }: Props) {
       l: "Coverage",
       s: [...disclosedSrc, ...chainSrc],
       v: <CoverageBar coverage={r.coverage} />,
-      note: r.compared_on && r.compared_sol !== null ? `against ${f.sol(r.compared_sol)} SOL on-chain on ${f.day(r.compared_on)}` : "on-chain / disclosed",
+      note: r.left_since
+        ? `${f.pct(r.left_since.coverage)} on ${f.day(r.left_since.on)}`
+        : r.compared_on && r.compared_sol !== null
+          ? `against ${f.sol(r.compared_sol)} SOL on-chain on ${f.day(r.compared_on)}`
+          : "on-chain / disclosed",
     },
     ...(r.kind === "company"
       ? [
@@ -207,7 +212,7 @@ export default async function EntityPage({ params }: Props) {
               JSON
             </a>
           ) : null}
-          <CoverageBadge status={r.status} unit="SOL" oldAsOf={r.old ? r.disclosed?.as_of : null} />
+          <CoverageBadge status={r.status} unit="SOL" oldAsOf={r.old ? r.disclosed?.as_of : null} leftSince={r.left_since} />
           <span className="border border-border-strong px-1.5 text-[12px] tracking-wider text-muted-foreground">{r.kind === "etf" ? "ETF / ETP" : "TREASURY CO."}</span>
           <span className="text-[12px] text-muted-foreground">{[r.issuer, r.country].filter(Boolean).join(", ")}</span>
           <span className="ml-auto flex items-center gap-3">
@@ -249,6 +254,10 @@ export default async function EntityPage({ params }: Props) {
           <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-muted-foreground">
             No addresses are attributed to this {r.kind === "etf" ? "fund" : "company"} yet, so its {f.sol(r.disclosed.sol)} SOL is not checked on-chain. It is not a finding about the {r.kind === "etf" ? "fund" : "company"}.
           </p>
+        ) : r.left_since && r.disclosed ? (
+          <p className="border-t border-border px-4 py-2 font-sans text-[12px] text-muted-foreground">
+            The last figure is from {f.day(r.disclosed.as_of)}. {leftSinceNote(r.left_since)}
+          </p>
         ) : gap !== null && gap > 0 ? (
           <p className="border-t border-border bg-partial-bg px-4 py-2 font-sans text-[12px]">
             About {f.sol(gap)} SOL of the disclosed figure is not yet found on-chain. Usually some custody wallets are not attributed yet; it is not a finding about the{" "}
@@ -280,7 +289,7 @@ export default async function EntityPage({ params }: Props) {
             )}
           </Panel>
 
-          {why ? <WhyPanel id={r.id} c={why} status={r.status} coverage={r.coverage} asOf={r.disclosed?.as_of ?? null} unit="SOL" oldAsOf={r.old ? (r.disclosed?.as_of ?? null) : null} test={dailyTest(fl)} verify={!!oc} i={1} /> : null}
+          {why ? <WhyPanel id={r.id} c={why} status={r.status} coverage={r.coverage} asOf={r.disclosed?.as_of ?? null} unit="SOL" oldAsOf={r.old ? (r.disclosed?.as_of ?? null) : null} leftSince={r.left_since} test={dailyTest(fl)} verify={!!oc} i={1} /> : null}
 
           {r.kind === "company" && c ? (
             <Panel code="BUYS" title="Every SOL purchase" meta={f.count(c.transactions.length, "filing")} credit="cg" source={["cg-transactions", "cg-market-chart"]} i={1}>
