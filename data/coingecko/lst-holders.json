@@ -2,12 +2,12 @@
   "attribution": "Powered by Coingecko API",
   "source": "/onchain/networks/solana/tokens/{mint}/top_holders?holders=20",
   "note": "Top 20 holders of each company's own liquid staking token. attributed: the address is one of that company's attributed wallets.",
-  "fetched_at": "2026-12-11T20:35:07.378Z",
+  "fetched_at": "2026-12-13T06:06:22.907Z",
   "tokens": {
     "cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm": {
       "symbol": "fwdSOL",
       "company": "forward-industries",
-      "last_updated_at": "2026-12-11T18:14:54.206Z",
+      "last_updated_at": "2026-12-12T21:19:22.027Z",
       "holders": [
         {
           "rank": 1,
@@ -47,14 +47,14 @@
         {
           "rank": 6,
           "address": "7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z",
-          "amount": 96.326132198,
+          "amount": 96.387884544,
           "percentage": 0.0025,
           "attributed": false
         },
         {
           "rank": 7,
           "address": "8JS6XsMPo2u3EyeeY3p2jvzHEhdUtCKgarHpJ3PAonyv",
-          "amount": 41.361219178,
+          "amount": 41.530061967,
           "percentage": 0.0011,
           "attributed": false
         },
@@ -95,62 +95,62 @@
         },
         {
           "rank": 13,
+          "address": "VzurNCf8yjJp1RmTuHU32wT1XbeGoJXJEqQAgYhEj32",
+          "amount": 0.933834432,
+          "percentage": 0,
+          "attributed": false
+        },
+        {
+          "rank": 14,
           "address": "BF4Ei4rMZ2DnpSUf6AAyt2aorUJNmLUa7s2mDaPSKScV",
           "amount": 0.903244,
           "percentage": 0,
           "attributed": false
         },
         {
-          "rank": 14,
+          "rank": 15,
           "address": "G23MGVm5hKEHewtT9VWN65pUtZE6DCaHhwtE6MKaUsk8",
           "amount": 0.820995201,
           "percentage": 0,
           "attributed": false
         },
         {
-          "rank": 15,
+          "rank": 16,
           "address": "Aromgh1TXEhQnmXE6W2y4NfVWDmvLGYGE5PZTtPH27cb",
           "amount": 0.818554764,
           "percentage": 0,
           "attributed": true
         },
         {
-          "rank": 16,
+          "rank": 17,
           "address": "5dPofa5NvGRy93rNGesu9bdKhwFeL4ZYdrGVe9PNPzAn",
           "amount": 0.777031099,
           "percentage": 0,
           "attributed": false
         },
         {
-          "rank": 17,
+          "rank": 18,
           "address": "3LL4epSr7xFXS3n9vWtVDC2nHTtSLRGFreJB2QEEWG4E",
           "amount": 0.695680915,
           "percentage": 0,
           "attributed": false
         },
         {
-          "rank": 18,
+          "rank": 19,
           "address": "2RxBJZPvA1i3GsKBQjjKJvPasgaVY1taT3SCtdu8GnNA",
           "amount": 0.525811064,
           "percentage": 0,
           "attributed": false
         },
         {
-          "rank": 19,
+          "rank": 20,
           "address": "ENRKRCMYJchSaHCunhnUT7GWYYKdkRxTvQ292Dekzgf",
           "amount": 0.509654671,
           "percentage": 0,
           "attributed": false
-        },
-        {
-          "rank": 20,
-          "address": "DYdH5veKodkmT1C6hrtknQVtn8kpo9ze8VocnCs8dXS2",
-          "amount": 0.232095406,
-          "percentage": 0,
-          "attributed": false
         }
       ],
-      "read_at": "2026-12-11T20:35:07.378Z"
+      "read_at": "2026-12-13T06:06:22.907Z"
     }
   }
 }

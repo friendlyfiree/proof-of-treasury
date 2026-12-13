@@ -1,6 +1,6 @@
 {
-  "note": "Transfers of attributed ETFs, treasury companies and governments over the last 30 days, worth 1000 USD or more at the current Coingecko price, netted per entity. Solana from fetch-flows.ts, Bitcoin through Esplora, Ethereum through Blockscout, Arbitrum through Coingecko, Avalanche through Routescan. Holder pages also keep older transfers, back 180 days. BNB and HYPE are not read yet.",
-  "fetched_at": "2026-12-11T09:16:32.644Z",
+  "note": "Transfers of attributed ETFs, treasury companies and governments over the last 30 days, worth 1000 USD or more at the current Coingecko price, netted per entity. Solana from fetch-flows.ts, Bitcoin through Esplora, Ethereum through Blockscout or Routescan, Arbitrum through Coingecko, Avalanche through Routescan. Holder pages also keep older transfers, back 180 days. BNB and HYPE are not read yet.",
+  "fetched_at": "2026-12-13T06:33:37.327Z",
   "window_days": 30,
   "history_days": 180,
   "entities": {
@@ -143,6 +143,11 @@
       "name": "DigitalX Bitcoin ETF",
       "ticker": "BTXX",
       "kind": "etf"
+    },
+    "bitcoin:el-salvador": {
+      "name": "El Salvador (Bitcoin Office)",
+      "ticker": "SLV",
+      "kind": "government"
     },
     "bitcoin:finnish-customs": {
       "name": "Finnish Customs (Tulli)",
@@ -328,12 +333,28 @@
   "hot": {
     "bitcoin": [
       {
-        "address": "36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3",
-        "id": "coinshares-bitc"
+        "address": "3KXKHH5hhiYkx9nfJdUxZL3ivrVSnQNfKz",
+        "id": "el-salvador"
+      },
+      {
+        "address": "37UswEdhZuHDyknPN9FfH73qkZNR2cqnso",
+        "id": "monochrome-ibtc"
       },
       {
         "address": "bc1qjaqq9rgtqashzyl268renwg6gzdmp0e7kxm0wh",
         "id": "hashdex-nciq"
+      },
+      {
+        "address": "3FRMghJN3VJaWKcDGt3R73235M1Y5kou94",
+        "id": "invesco-btic"
+      },
+      {
+        "address": "36X44rmLtk218sXACZ3gFpNMFENi6dQ2n3",
+        "id": "coinshares-bitc"
+      },
+      {
+        "address": "bc1qtfzkmtefrwpkdjceaw4tj6nlasrpd906grc24p",
+        "id": "virtune"
       },
       {
         "address": "bc1q66xhqh5hv4pff48dsp2z4e5ql05hpm2ahv993g",
@@ -342,22 +363,6 @@
       {
         "address": "1Bx46EnVyvXMeYYSTJ1MUrrskd4QAZQWMK",
         "id": "nxtassets"
-      },
-      {
-        "address": "3FRMghJN3VJaWKcDGt3R73235M1Y5kou94",
-        "id": "invesco-btic"
-      },
-      {
-        "address": "17ngBKGzc4opPiyMyg5kNzpgV9QmajrqfW",
-        "id": "nxtassets"
-      },
-      {
-        "address": "3DAHPC7B1JvD4hcR8GW63MzY3dMnNbmnCc",
-        "id": "xtrackers-xxbt"
-      },
-      {
-        "address": "bc1qsvzgp5z04p3h2ng5s7h9elkhzkpkqlftlxqcsz",
-        "id": "bitwise-bitw"
       }
     ],
     "ethereum": [
@@ -366,27 +371,19 @@
         "id": "3iq-ethq"
       },
       {
-        "address": "0x8ceb3a194731a9f9e592e093398afc430e825f3a",
-        "id": "bitwise-bitw"
-      },
-      {
-        "address": "0x2ae4c9eb368389662b4b0ce9b25be9a38c00b50e",
-        "id": "nxtassets"
-      },
-      {
         "address": "0xee34fcaa27e5f9b6aec5cc193ada26fd0389587a",
         "id": "3iq-qeth"
+      },
+      {
+        "address": "0xf7eb579ece18fce70150875ae3ea9439541e9268",
+        "id": "globalx-eeth"
+      },
+      {
+        "address": "0x5d933fc4294e4252edec1fe9387fcd93515d77fa",
+        "id": "virtune"
       }
     ],
     "solana": [
-      {
-        "address": "Gft3xmznZdiMeSDz9m6MpBZCs4Gghk6Vj5pm4HgcsuKb",
-        "id": "forward-industries"
-      },
-      {
-        "address": "3eihUhpydTLAb84pZYxHgYVh3NskWrdbMPkvsezw12v1",
-        "id": "forward-industries"
-      },
       {
         "address": "BsnXPFsKpXSoHq5LLg2MhEhiyLwbx8h6fbemsm6gKeuo",
         "id": "solana-company"
@@ -394,6 +391,14 @@
       {
         "address": "AMTdpu1npRe16Mkr9Wnz8uNyHN7oQ5xSzCcv4tt49zkK",
         "id": "solana-company"
+      },
+      {
+        "address": "4AAi1DZg79TpTMebPqP7TUU8ThNejv68vNMVYvnWiqqz",
+        "id": "fidelity-fsol"
+      },
+      {
+        "address": "7kHPSaTqbrhURaYPZ7Ku9Hq8kpJp8nuA9YS4416JDv2E",
+        "id": "fidelity-fsol"
       },
       {
         "address": "BdUMxPNuAHTSKcKrEGDfiBEQX19b7YYdVQpqY9HjXBPQ",
@@ -404,12 +409,12 @@
         "id": "3iq-solq"
       },
       {
-        "address": "2EPGwCS53Bow7zovaYgnV6j5VFMJpvNEYt326fnjJdvJ",
-        "id": "bitwise-bsol"
+        "address": "AP3cG5Vkt1KmffdPo46g7CZ8qXLB1pqrkRQnJipwQMRG",
+        "id": "purpose-soll"
       },
       {
-        "address": "46RKNrVdnTVtvFUpPUk4sW198tGVVMQ4G7HNz5xthcNf",
-        "id": "bitwise-bsol"
+        "address": "4t92ZhHzGbW2yqbkBXJRcpCCXP2zrb1m46BTD2w2658B",
+        "id": "purpose-soll"
       }
     ]
   },
@@ -481,6 +486,28 @@
       "digitalx-btxx": [
         "bc1q2g5sggtj0qrspnfnl5qfwz0zzfwcd8mutn0pd6",
         "bc1qnpc02m5wt8u2xdt9ecn8zmc3hfujyekypzy8jm"
+      ],
+      "el-salvador": [
+        "32ixEdVJWo3kmvJGMTZq5jAQVZZeuwnqzo",
+        "3Fh6QjPzfu2LWYxVYqRZ45QPTja1PrFmNC",
+        "38BSq1sUaGFxDVdqhCraRMg1Kgh4wpTbfG",
+        "3KzeoYiSFaRxPktmdoehuXRNmE1hZQM2Cp",
+        "3DrHiHzfAKnne3zn8pqJdxJQhRFtW1jnMG",
+        "33heTZ5DNKVeCDrknBvZnk95f7rzVYC6X4",
+        "38czTLv6ufGFjqLgiRdaQpDduErqszgfDX",
+        "32N6ugHCwxQ7esqSY6dwmanDx2onLHCdyp",
+        "3McfTktodPWHwigfg7e9pQti4wXYKP47LW",
+        "37jS98twXbuDHMVDvZCEaAyqBngD2XmKTr",
+        "3544w8kqR1SFKwysmidDz4LHrLJv58rP4o",
+        "39bEbJWGAYjpRvoJfDUEY4cQaFtJgDgdvH",
+        "38PKBmzVrmuiGnSMzSsLGXUXP61LCf1t9T",
+        "3Ky5QojgyfdfaQ7hoPQfio4BCLtavsPqsB",
+        "3QhNpAuMJjN6WJNWmHuZQHyBcTxrrWpS5g",
+        "3ExoWb4ZwU5F8rRHGfQdeqLtK2AgP4jjwt",
+        "3QUddmvT36K4edS9AsKGHydygM8MavXSbc",
+        "3ARCzX8kjALXjfnAhEbyfqXLiRUpNJJfa3",
+        "3KXKHH5hhiYkx9nfJdUxZL3ivrVSnQNfKz",
+        "359jBt2XuTdgk6YEz1WwhwMwrzTd7Qb3Gw"
       ],
       "finnish-customs": [
         "13KgBX9gPNj1XqQ3ySVm7ZsFjiyER3C8s6",
@@ -1313,8 +1340,8 @@
         "DcPcvK7hkrdXSYHuUM229sRHQU7AwtMwABieN2cyB4RM",
         "AkEMtHtG23fcNQf7WKEmaFNAD93HySPaVLEEKU8BW8Er",
         "93TzFVnVMRgzBiEXikfzSrmph9Yd9oZPwNxE549WMcdd",
-        "4Y5Z7VGgQtxS8QUg9j4TGyb8cCPtMxzicHxDqVTNDm7F",
         "124kV7GEaPKBA6MqLMJ2MzT1DZhGJoegkkofpPtQ6BhB",
+        "4Y5Z7VGgQtxS8QUg9j4TGyb8cCPtMxzicHxDqVTNDm7F",
         "CTE32w5EprZkmpXB8aDka6rcQqSKLszTjUDHbnEkZRR2",
         "5Xv4BnCNxx8t2WeHApfDAM9iYt5y8g86yk1MT28S7MVE",
         "76c6MtCsd4guCgTEQncGxX5enbHvAUnPSgH25Qppd9aJ",
@@ -1465,8 +1492,6 @@
         "BHvhgCxRhoGujTTGxBM3nmgcdTLy2hd6XmUJDhLnRnsZ",
         "J6hZvBgAodvXSpUpHS8RmU3q2957F93i4eC3fmpRjpVq",
         "7fxLL7cgdrLbF7UNPtxPfkNoqQRg2YgjDYer8Y8MpAL8",
-        "387dXXvkGun282fzQuuwG9AgHU2ugCmaLxvdqy1EPGsp",
-        "DgNp2ZrJ5oPeFTssbc6o4jrB65QbXZh9zeFLxTaDhLAT",
         "9RQHdxq4YHqNLHPsN1TcfJy9LcWsZmdadUM4GagQPamh",
         "HqQAzmktkKz5sBwK2sJgpbk6QzndYBcjXoSkAP5goaZB",
         "4ReQgH36S8dyDPFnMZPLPf1QLkCJYZd3tE9W4kJCFQdn",
@@ -1502,8 +1527,7 @@
         "9LFHpTytMPyGg16BgU9g7pAU6hBu1DcKwFFwvse92ke9",
         "BWxvNRdyxUNJuxqLnoLyJDiNTuLuTitPeijrrn22JSGw",
         "3957TCiFPCs4YDvBRcqpXuTvowqUeuUXMXeGUEmcaiwD",
-        "9foJxHTkxJLRAWjBTpU15U87GJQsvUiBfBbT76V3qpLe",
-        "8dpR81sFWay8TiWwQmj7yUjsUovQ1FTvgNyc3PJk1rfU"
+        "9foJxHTkxJLRAWjBTpU15U87GJQsvUiBfBbT76V3qpLe"
       ],
       "bitwise-bsol-eu": [
         "3sQQZAKrGp6YF1doBWHFgKLEbFMJQLdGBCJiBUHVChFT",
@@ -1835,6 +1859,7 @@
         "GHTannWL82uJQKryJ9TS679eu5T9jdwzbnxKpTjeAm3V",
         "DtFhhbrSMgq8xp1jQia8xg4nLsTCb8pXuuNqNSSVqK9e",
         "4vbuDatZXNZdu9DmLXpSG2WyNKYSn745R414FQ5H9UMn",
+        "4g2ruQi4m8Br2RcgeLDKdLv7ZGQS8hjKrT23NMj4b5jd",
         "8RG6MWoyRYQ3J926V8yHoSBGBtmsCcTXQ9th8RDNHnrT",
         "FJB6W7rR1BYqrZAt3kpczop8cpe2aSrXK71jgfWzMpe2",
         "4Jdr8ZVPiCJWs824aMYqX8A4hbFUPnuBiZvruM2eKpHT",
@@ -2215,6 +2240,7 @@
         "2RrQBUhBQYURpWMNno5k7vZXcWGMjvqTJW3oLKUcJsSY",
         "9fE7F9jNMfyon4etFUcmDVkvZkeVyPoS4eGs42AMFk64",
         "8zDUtGMv2LtUCKfbEsSUMvVLgJMzx3kroH9ZZML9ThfA",
+        "EEMsVkNRvY4YQeDkoCsxXGJTF9rrMTBect4F9GmGK8Nz",
         "Hn7wxEfUUd6Qe65R8zSUQpXTibEbLUTke2UAaZnwFDmu",
         "8PmdwFC9DyPThDyJVYtFxPYphU2eKoi9HcQu6sKu1zeU",
         "2p6FRuWcc8vPdBxChDbqXja9ZoRBmNe4XdUZSgtCD2pC",
@@ -2262,12 +2288,11 @@
         "AaxGGzJ5H83nGrQZQwewD1ZMsvNrwaeLFfwJNGy7pPJ7",
         "84bxGDswNyVMgXtbEjekeotQqj84np9jbjJBK9m5XBGU",
         "ie8XNQxJnPQRM6HpRXjQm8MFq6p7AQbtGpThdZRn8Q3",
-        "7NRDPLFzyD3DSoopEXWTyeCWwjbSqNXAioemmBD3DWqj",
-        "BGCjNNuRRRqiBMV6sZZTDdveJFbkJR3GkB2wHdaGkvkL",
         "BXgDEmULYGQjgBUvFdkw5E8B7xZYzq6HwvHK4RyuWmoe",
         "3QJXuZndndZm2tMtCfP8xmp6nAd5vWRfrLHFifJzuR26",
         "EEUsiLzYXVEy4aoF9iWJzq9WHVpBFQzGSxmbMmCLXnPe",
-        "EEMsVkNRvY4YQeDkoCsxXGJTF9rrMTBect4F9GmGK8Nz",
+        "7NRDPLFzyD3DSoopEXWTyeCWwjbSqNXAioemmBD3DWqj",
+        "BGCjNNuRRRqiBMV6sZZTDdveJFbkJR3GkB2wHdaGkvkL",
         "6SfoP4qo8pGTjngTg3XduzTF3FtqmacXGdP1gmRN4fqw",
         "xCNWtcPJ3Jj1AHm6uARWidNx6QtWtDUPaZEgUu6MzuT",
         "7YX2AYscAAWHgEhphdj7oDdsNyGbwsbEMYNTVrCib6jh"
@@ -2284,10 +2309,10 @@
         "j9Jorxst48rm8RMN5LpzVx8ocnV2c96s1ECEN1gT3vM",
         "CVni7ReBCi7WZMyK9BxnKoHCdLypqnVuchAu4a1nMLbq",
         "AVStYi4DaBtFZQtDe577PeimWFVKEGufymr861rFvfM9",
-        "GeyHxe2sji4bZt8Qr2hRPhFtfLK1LmS3nUK6rGdHXCRY",
         "3XCuTUDxwhd1fr61wn5Teze9A1GdiJGCxnKWgj4M2F8u",
         "3ZR5n5XZCmgooPcZpocwBdSGQ3EqW95x5BiMpA8n4No3",
         "CGtuNk16uKHcG1HQxCf3qs4HWECNjDWFHmKT2ZGHro7g",
+        "GeyHxe2sji4bZt8Qr2hRPhFtfLK1LmS3nUK6rGdHXCRY",
         "26J2K7vFHBwgf7zhVvpeVsDuurUtE2ETTpoUPhJs2wNi",
         "Eowvof8N32yNQKW5BjwDtkgP3u6vU8yyGFoNH7ok5XXJ",
         "68JaGNsoYuctGqYyFwxETHH8M7mdkruc2esTeC3SnYCr",
@@ -2362,8 +2387,7 @@
         "ExsA6jeb78QZzFWS2Kdagsxocibm1DmLuUCwDonyzbmQ",
         "FyhDMrqaJNU8fr41CiZuYvfV46fpe8AZzDQnYEoXTZBD",
         "H6KUuUXpbTEn5hARYgi6z22iwbQRxt2TTnoxLnQNjuSK",
-        "HAh8EA6m37iYsGKQGNWhR7SMycrM2Vj6SvRHQvURhK1o",
-        "2hgYTboou1NmbqzKnFV2THjjXL1JH5VhWiNJFEJrrTav"
+        "HAh8EA6m37iYsGKQGNWhR7SMycrM2Vj6SvRHQvURhK1o"
       ],
       "purpose-soll": [
         "2K1MT1xhVp7A2ytignCXWvc5VA8Z6VF38dWigxNQgenN",
@@ -3471,8 +3495,179 @@
       ]
     }
   },
-  "wst_rate": 1.251553555120478,
+  "wst_rate": 1.25171043330735,
   "events": [
+    {
+      "chain": "bitcoin",
+      "tx": "eefdf4a28019a1648bf4177dca7b1b2017c2659862469c225d6c2fa567cf9561",
+      "time": 1797139818000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "purpose-soll",
+      "type": "IN",
+      "amount": 608.26,
+      "time": 1797040478000,
+      "tx": "4YX1uqFQ9cVqjCyasdeyiie8jQ5j9sptCPC81BTAB4iiQTvRwRh3Vupz635NWLHjHAX1gXNPBuGJch9s9GQSQK5"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "fidelity-fsol",
+      "type": "IN",
+      "amount": 65.0589,
+      "time": 1797034888000,
+      "tx": "47CJkU4dpjtBG9gcoThGkeMVPFNaZSgrUQi8bQLc8ynkoDCZAT34tuMuaeRmS7FhGZJyKDNWn8HZPis4FzHo1b64"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "fidelity-fsol",
+      "type": "IN",
+      "amount": 204.6948,
+      "time": 1797034868000,
+      "tx": "5ogkyNL7iD8BXUPini3xbmK78UUJsnanNCjvuMGj9Mw1VMWMVHkQ9aDpxhHRKFn8j4PsUW4awboZmgeD3jqmSkc"
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "040b3b8d1ea5d20d1b53ddbbaf6c4f21c93febd232846389a5e2fdf55db1a34d",
+      "time": 1797030267000,
+      "id": "monochrome-ibtc",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 13.800939880000001
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "bc88dd3e4452eb513edf5f571a80271f5e8e5f6c327cf7fc87ecd12e8521b0d4",
+      "time": 1797030212000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "fidelity-fsol",
+      "type": "IN",
+      "amount": 59414,
+      "time": 1797029960000,
+      "tx": "2wJWYfGfjuCJpiwdykqLCvs8BfzKJ5WEiNhBuQBjFLYCMLBDuY298y3LgHGnjndEbuqWggowvrVC4J6ceGBGmwAN"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "grayscale-gsol",
+      "type": "IN",
+      "amount": 7799.99350922,
+      "time": 1797019612000,
+      "tx": "2oMp2jKBxJPbiTR6uz3xtoMcQY2oNPDUKwm6oQM8B7BY8cxbSTvyb1xevaps1ZxTyY4u5zKZEb4MT1aemoTEp3J4"
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "hashdex-nciq",
+      "type": "OUT",
+      "amount": 3786.000005,
+      "time": 1797016569000,
+      "tx": "5gHR9QjWLy8deYJCj8wEeYopTrxH7XR4xGsfXKud2sQpwLGweiD6XDhS9KWRTc4xvoJuM1gg3JVpTvVXVUJNZAA9"
+    },
+    {
+      "chain": "ethereum",
+      "tx": "0x86bdb193cf0fc7af8d119c9a59b83f1b7e9a813c2da3f6e92474ec54115be849",
+      "time": 1797011975000,
+      "id": "3iq-ethq",
+      "coin": "ethereum",
+      "type": "OUT",
+      "amount": 97.70951102000001
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "c9ff6f53270e7f7541e7cf78ece0f06843dcfff8409d9768185ccea9550e37d8",
+      "time": 1797009892000,
+      "id": "hashdex-nciq",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 118.76257
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "c95b64264550616fef4400e325a8e7b9356892657fd9260688eb7659d4ec54b1",
+      "time": 1797005972000,
+      "id": "invesco-btic",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 14.58216
+    },
+    {
+      "chain": "ethereum",
+      "tx": "0x8247fc61724f4bd440d3db4ed76ff5ac7e7b745a7823bd2ad61f8c587f27d3a7",
+      "time": 1797003323000,
+      "id": "hashdex-nciq",
+      "coin": "ethereum",
+      "type": "IN",
+      "amount": 606.410296
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "ab919056be6835d7ed57652a152960aa8d61e4a752df3d791e13142e38ffbd2e",
+      "time": 1797002903000,
+      "id": "coinshares-bitc",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 129.8521935
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "purpose-soll",
+      "type": "IN",
+      "amount": 4137.62,
+      "time": 1797000967000,
+      "tx": "5qHXavtj3CokvYUG2qQrfyNiu8LkGjyRVih5ftmhxQ5xWGtbr8zw1MkewxJxJ8fumQiwxchWJC5dKxPbaY5y4bRJ"
+    },
+    {
+      "chain": "ethereum",
+      "tx": "0x0643027e70a563386e0960c4c3d7c355e6d4a03f21d01e7d92780f6474967214",
+      "time": 1796997671000,
+      "id": "globalx-eeth",
+      "coin": "ethereum",
+      "type": "IN",
+      "amount": 192.38988044668147
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "21shares-tsol",
+      "type": "IN",
+      "amount": 20.038224577,
+      "time": 1796991665000,
+      "tx": "2M9TNZWuQRYg77YQXTRqDAQPPr8kRz5xae8fpeEujve7L3bJXP9U6mD8sthTmcUjqF4kUogrDiM9uuFktGgZUL3N"
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "31c1bc728c03f8de10a7d284952803d57d63ec81f68a0c965ad2e40ebb332931",
+      "time": 1796988988000,
+      "id": "virtune",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 14.94163129
+    },
+    {
+      "chain": "solana",
+      "coin": "solana",
+      "id": "21shares-asol",
+      "type": "IN",
+      "amount": 40133.75770728,
+      "time": 1796979662000,
+      "tx": "5V7wkx2uvMEmScXQpo4q9n7dQtMY1wXTijncVon9rtNxaWussViTxgn36ozDqcb35oARKhXPWMAWQeaT9jxCULjD"
+    },
     {
       "chain": "bitcoin",
       "tx": "1c3de589b94abcc647fcf3b838b59b3d88b473ba072adceb5f4316700f02da29",
@@ -3580,6 +3775,15 @@
       "amount": 13904.750188605,
       "time": 1796929622000,
       "tx": "2SqAWdgi64aFZaZwr18XXNBHgq7iiVxfEcKiG73iVdzaZ4pBBvLaiyYFFmjWcZqt2XWfqqpiMLGybu6ZWcRMnV3S"
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "495197022c694e2d21acc32f69e7d707045b53d35121b8de3e16a1f5381f7412",
+      "time": 1796928498000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
     },
     {
       "chain": "solana",
@@ -3850,6 +4054,15 @@
       "coin": "ethereum",
       "type": "OUT",
       "amount": 272.05825
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "e8873adc8cb0c550892a5c9f4baf9daec9da73ce3fc71742c05b46cd2a8383cc",
+      "time": 1796850150000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
     },
     {
       "chain": "ethereum",
@@ -4167,6 +4380,15 @@
       "tx": "3ETG8ZauxSnznheAShfBaMz3hD4P4t5rPBxtRyoXHSZbopknf4gLEC41pELm64W8xjAKcXWUKQf67XrqCg2toRV9"
     },
     {
+      "chain": "bitcoin",
+      "tx": "f0a718c935ccc0c1bcf3eeb2f70de107063e111635728c2e9b49a456be0f1b55",
+      "time": 1796766274000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
+    },
+    {
       "chain": "solana",
       "coin": "solana",
       "id": "forward-industries",
@@ -4455,6 +4677,15 @@
       "tx": "inxXm1qvfbCwuRqr9NgrWTSsGy9qYgzLANXZcUJsnWZ3ejucsT8HKLbckdGZmCiRLasP5ZiGudVQmBZPUsrjvqS"
     },
     {
+      "chain": "bitcoin",
+      "tx": "1916b369632b4a82011e4f204eca5fd40a9b32f6dd198814985c7b7dae5e1755",
+      "time": 1796674502000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
+    },
+    {
       "chain": "ethereum",
       "tx": "0x28df3f1f1bf4615d5575bdda9feb0e6f09a9cde25c7be1204a7e7afd4afef8ba",
       "time": 1796672603000,
@@ -4725,6 +4956,24 @@
       "tx": "4uGFb6qwik6thD1U8b3sUwdw7sNYuiBDdmtweBxuD4hd3RxTdnf5hmwwnkb7QGDwc9poRzZS8Zb1zw6SxuueLfBh"
     },
     {
+      "chain": "bitcoin",
+      "tx": "11134c4b497e85a33f49654240d83527e2bb94dc6cc98e35519cd74df8f4302a",
+      "time": 1796582235000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "4213f068f53cfbe45230d2fde8013b46eab7ed660edad85969b71c2bf9f038ba",
+      "time": 1796512746000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
+    },
+    {
       "chain": "solana",
       "coin": "solana",
       "id": "solana-company",
@@ -4795,6 +5044,15 @@
       "amount": 105.4000085,
       "time": 1796417624000,
       "tx": "5DW9iHm5MtsFecNP4NZy6BiXcenHSbvQKM1AJmptg87QYNEayHg3ozAiFtmZ9YcN7JCS5XxgF3PjwAiH6qZMyC5H"
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "02cbb32e972718163c41bedefe107d36803e7795ce9a5f713cd2ad0e431e84bb",
+      "time": 1796414853000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
     },
     {
       "chain": "solana",
@@ -5004,6 +5262,15 @@
       "tx": "4GsxQFPEL34j41eufLjZM4jW7R5obRd2N1MQPDJzzVGYz7vp1UqPSmxA6STdXBcirTyFSW7HvgNmFKzXFCWWmRYQ"
     },
     {
+      "chain": "bitcoin",
+      "tx": "45386018ae18fdde9822a7092c6c3fc2afead478184f14791ee7e4ee663dc5a5",
+      "time": 1796340963000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
+    },
+    {
       "chain": "solana",
       "coin": "solana",
       "id": "21shares-asol",
@@ -5155,6 +5422,15 @@
       "amount": 20781,
       "time": 1796248065000,
       "tx": "2yk9esuQzVHoiPchw7MeeYjXmH5LRGY5y5jvhYTbkYS11vjynyD1aAU23i6qyDRNj2rrsnyJWB8z7Cn7mYmsPq7Z"
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "1cb703a9851c7c89a8c4b2f07b4f42b30ce9e4502d9edce20e288d65c1d45e78",
+      "time": 1796247018000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
     },
     {
       "chain": "bitcoin",
@@ -5328,6 +5604,15 @@
       "tx": "GQu692HP6N4er9ZF5fNnFq1J8tH8c9WU2uapDp5QW2oEohZXHxGL3d5VLmtsmrERkWYcfchvPEWSsmVcmpBz1Gx"
     },
     {
+      "chain": "bitcoin",
+      "tx": "455e11f40177b550859757d20b156e7a2dace04315f7098321931722f6896d4b",
+      "time": 1796158238000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
+    },
+    {
       "chain": "solana",
       "coin": "solana",
       "id": "grayscale-gsol",
@@ -5472,15 +5757,6 @@
       "amount": 1.090172
     },
     {
-      "chain": "ethereum",
-      "tx": "0xc8146de302e66b19c5ea85b0bd25fee46f488cae46a6a32fdba9bbbb2e6edc52",
-      "time": 1796126951000,
-      "id": "virtune",
-      "coin": "ethereum",
-      "type": "OUT",
-      "amount": 6.155394
-    },
-    {
       "chain": "solana",
       "coin": "solana",
       "id": "virtune",
@@ -5587,6 +5863,15 @@
       "amount": 1943.75,
       "time": 1796082018000,
       "tx": "5poa1AvNpkRY8AsqAEu3m6Hyqxe4GHjjfxuwkJjTaJZU2jdarM5QApghYQYEc8uYkT1q9frrGbb3Er4GvRez2k3k"
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "a81a7bf61295eebdbac8ac18c69e557d1cff06b5a844fd42f8418c7894c58f9a",
+      "time": 1796077321000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
     },
     {
       "chain": "solana",
@@ -5743,6 +6028,15 @@
     },
     {
       "chain": "bitcoin",
+      "tx": "420155c75178cca5aca5c40f538a715592765cf9d35dda6298e2692a36736ce8",
+      "time": 1796000565000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
+    },
+    {
+      "chain": "bitcoin",
       "tx": "96c380ef03aa8c023b33868f82f233dc98399aff2e1a17f6b44bbd0f5b879028",
       "time": 1795933353000,
       "id": "monochrome-ibtc",
@@ -5758,6 +6052,15 @@
       "coin": "bitcoin",
       "type": "IN",
       "amount": 2.00511244
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "d9db448e87f5980ad1f53ad8f853fc687b9d2bf5de5d1d65928dfdb9b770d624",
+      "time": 1795930219000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
     },
     {
       "chain": "solana",
@@ -5785,6 +6088,15 @@
       "amount": 218569.277725385,
       "time": 1795813300000,
       "tx": "LzdLkyZLdsn1QkCydS9Vwj3DxVB1yaPnSzV53BTPS3CBx13Cys3NoBocAqu1eX3siX624DPxm8QrZvmHhveuMfE"
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "2fbc822f72b3c608ba9ed57d9d3208bf7cb90f59e18556b9f3cbbc896681fb95",
+      "time": 1795809804000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
     },
     {
       "chain": "solana",
@@ -5958,6 +6270,15 @@
       "amount": 5.205249
     },
     {
+      "chain": "bitcoin",
+      "tx": "8cd942f9bddfa4758b91147ad8eb36d454980303c5e31bb95716a80f960be06f",
+      "time": 1795729904000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
+    },
+    {
       "chain": "solana",
       "coin": "solana",
       "id": "solana-company",
@@ -6082,6 +6403,15 @@
       "coin": "bitcoin",
       "type": "OUT",
       "amount": 14.749411890000005
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "e20f2113529467b0837c0b73ac9fc154607e570bfc5dba787b15cd0124f93dde",
+      "time": 1795631598000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
     },
     {
       "chain": "solana",
@@ -6291,6 +6621,15 @@
       "tx": "3qPvQxJ3v957BJqvqpPhcVSVtZuSWNgznArW8ZNFwwmaVi8oT1dxNmJAriFPmY5Q9Non34asvST5bdq9o26ha5sQ"
     },
     {
+      "chain": "bitcoin",
+      "tx": "f7f1721793f696b590942eb9fe0550e23e52813290809ba057b00bc6b9df98ce",
+      "time": 1795558911000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
+    },
+    {
       "chain": "solana",
       "coin": "solana",
       "id": "3iq-solq",
@@ -6471,6 +6810,15 @@
       "amount": 9.6205603023
     },
     {
+      "chain": "bitcoin",
+      "tx": "302fea0fbbc6ce8f0294fd0b44c2f824d9df71b7f9311cf7a4027704fcb9d978",
+      "time": 1795446946000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
+    },
+    {
       "chain": "solana",
       "coin": "solana",
       "id": "grayscale-gsol",
@@ -6523,6 +6871,24 @@
       "coin": "ethereum",
       "type": "IN",
       "amount": 9.620560301000001
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "29150977bb8d28a8efa41aa99609f493c3ecdc39217e6daba60f10ad97caad4b",
+      "time": 1795393404000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "0477782dbfccc29371acb4395d07bee7c9b2e60d49069e784299ecb30cad6cd7",
+      "time": 1795310055000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
     },
     {
       "chain": "bitcoin",
@@ -6579,6 +6945,15 @@
       "tx": "5NsCNia2vJ6bsaQQf8Dr1z3WzkNw7EUcoM8qJSFAFLe6XH56FmpFabXpqk3tvq1u3cfnwEiS4qdpyW2q9NPwvnmT"
     },
     {
+      "chain": "bitcoin",
+      "tx": "b2c6fd7424223881ec974782b046add3ffd9996878c4eb9500497444eb8f93f2",
+      "time": 1795201011000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
+    },
+    {
       "chain": "solana",
       "coin": "solana",
       "id": "invesco-qsol",
@@ -6631,6 +7006,15 @@
       "coin": "bitcoin",
       "type": "IN",
       "amount": 2.5902553
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "e2249101caa7e9ebc6ece9cdb8919b0554470f05fd719b04c2498407ec5bdc9d",
+      "time": 1795127691000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
     },
     {
       "chain": "solana",
@@ -6757,6 +7141,15 @@
       "coin": "ethereum",
       "type": "IN",
       "amount": 9.621034802
+    },
+    {
+      "chain": "bitcoin",
+      "tx": "0faa4e697e758f4b334ba42fe0e7b443eefd43a2442c4a58eeb0674674e056be",
+      "time": 1795057215000,
+      "id": "el-salvador",
+      "coin": "bitcoin",
+      "type": "IN",
+      "amount": 1
     },
     {
       "chain": "solana",
@@ -7605,15 +7998,6 @@
       "amount": 1.4963868000000105
     },
     {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "forward-industries",
-      "type": "IN",
-      "amount": 17758.999989895,
-      "time": 1794549548000,
-      "tx": "3qpcbRiWPBhtig5dvEDBuHhvqqpxe24UqFnx4dGtECcAuSue4exML1ZHeyv42zfcYbfh5bX2Q2i2L4iy8PfoYSqi"
-    },
-    {
       "chain": "bitcoin",
       "tx": "4412bf2b459001d0f7a561e533f87709fdd54c21cef84c965c9a8b9eb09857c1",
       "time": 1794549020000,
@@ -7630,15 +8014,6 @@
       "coin": "tether",
       "type": "IN",
       "amount": 57039.115778
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "solana-company",
-      "type": "IN",
-      "amount": 23.08,
-      "time": 1794521875000,
-      "tx": "3Dfeuv7rkUoBVk2jDZMPLCyGJKuXCCPVZUqYGE14i2RntQtjLPL1j11ZgQBNj951Fkc2QCvT6vZ2DEcrQzjQ5fH6"
     },
     {
       "chain": "bitcoin",
@@ -7659,60 +8034,6 @@
       "amount": 0.9625632700000324
     },
     {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "21shares-tsol",
-      "type": "OUT",
-      "amount": 34141.6127953,
-      "time": 1794515402000,
-      "tx": "zJ8yZj8wyLuNwdBVgZ911YTJqat7T9VxHpPnQBo7F1Qd5dAHSpDxZ5NFt6xqNhozqiSmxQcGZGeX1QRnfACZ1pH"
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "21shares-tsol",
-      "type": "IN",
-      "amount": 5092.339034751,
-      "time": 1794511991000,
-      "tx": "2HCxba9Y4nN7o69sBGsFbd1x9cY14PjhKbWrAWWYoL2fg4dBzXPxZcgPiSydu4ZU4becvMQQExWdQW5Y15gebs5H"
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "21shares-tsol",
-      "type": "IN",
-      "amount": 3360.946786154,
-      "time": 1794511991000,
-      "tx": "5UYAshbkUikpVGYsbiq2m2HJiLojYRpvbei74nHZHtFEuw9wmkiZpzpBwMgfE2uRDm3KwMpjXkiCBtjo7q3RKraN"
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "21shares-tsol",
-      "type": "IN",
-      "amount": 5091.646406375,
-      "time": 1794511991000,
-      "tx": "38ygViyDx4frbEK9yw6KaxWiiDKbE9qQFXH71SjT1K3eMwsLWKf8aedZvGXEgt6JRczzcdY3bKxqAxJNHbAnG6zV"
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "21shares-tsol",
-      "type": "IN",
-      "amount": 7063.464772662,
-      "time": 1794511989000,
-      "tx": "Pw3NnNHGAHPnMjJwwnqJPwRBjeXKiY3TNkJMnVABAhjv8nvsNm9sK8BvfSUPZpBdoMQMN4H2EHW3FijF8F46Qrv"
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "fidelity-fsol",
-      "type": "OUT",
-      "amount": 8876.62338094,
-      "time": 1794511343000,
-      "tx": "5vdBs3fknjNXBSkua2uELGLaA9gaywEyAAQpdCGVuRy134ckXKMqmAtNgA9jHLbgfCQZgRT6xALCC4re5DvBgAyu"
-    },
-    {
       "chain": "bitcoin",
       "tx": "3689f86651010df93a5b4d38adcb0670f2646a716fb9965d7e68762c1bba673e",
       "time": 1794511094000,
@@ -7722,60 +8043,6 @@
       "amount": 4.3381575
     },
     {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "fidelity-fsol",
-      "type": "IN",
-      "amount": 217.2289,
-      "time": 1794508669000,
-      "tx": "4KM3gbdZRN79eHTQbhpxkWQJVpQixZRhcb33zcz3vWuev99k3ivH8ocF9CmYGs29YLRTzS5jzMxcqFbCgNPvQJUX"
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "21shares-tsol",
-      "type": "IN",
-      "amount": 5093.696778085,
-      "time": 1794506041000,
-      "tx": "44wAq3rDGRYypDSusRgA7aW14dnyuPSsGN6sRB9c58SJ5mpgdrvthWKb3mUqQUFB9PQcXiuwFixHmqTDUUS7uZAT"
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "forward-industries",
-      "type": "IN",
-      "amount": 93068.24316578,
-      "time": 1794502876000,
-      "tx": "4MbNdjA7kbS9dPgfXe5LZgXFSbJw5Up9kBF1z5rLgeLAdW9XLaNS3AdSGmQZGxHgbiD7FJGsDxjQy6tGmisGfmeG"
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "morgan-stanley-msol",
-      "type": "IN",
-      "amount": 72.56665265,
-      "time": 1794501897000,
-      "tx": "4J7W5yexPCYSc3rYWkeFPCdk54xoRyi3Z7fcWLaUn68npYZQdw8NVtii1xk7YT62yXoSYSCkpL2UYJ7PMJQfinL2"
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "bitwise-bsol-eu",
-      "type": "OUT",
-      "amount": 42729.37432524,
-      "time": 1794500121000,
-      "tx": "xRL4vxww3ZL8SZgTcxjmH7GmnUa5vnTyCnt2a6j7TUoq7uybWMyJtZD7qrbYFquibRp4UNYrGicdBuzymmmBPhB"
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "3iq-solq",
-      "type": "IN",
-      "amount": 20383.9,
-      "time": 1794498144000,
-      "tx": "65ToErmbBdLAhYWsqVnBdgT7AjkNkL2vSyzYkJpTQtMVNr5BU8ZbigJx45QFHDMEMP3FajrGCnyMtShgwXSRoZMu"
-    },
-    {
       "chain": "bitcoin",
       "tx": "c33921637e9843320300514476df390ac8a1e8ed1868f26d7cd85641607c047b",
       "time": 1794495315000,
@@ -7783,24 +8050,6 @@
       "coin": "bitcoin",
       "type": "IN",
       "amount": 10.5818251
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "morgan-stanley-msol",
-      "type": "OUT",
-      "amount": 150.000005,
-      "time": 1794493081000,
-      "tx": "3Bn4HyUrKC1CtzEJsyDALfYPYohbTza8miUL29rk27J2fxip8ABHAKtwWmws8uou5oNmMEwrE16sZ9fwiQWL9HNp"
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "bitwise-bsol",
-      "type": "OUT",
-      "amount": 2770.405573813,
-      "time": 1794489423000,
-      "tx": "5hjTFJKv1L6VMqCkxjVAs2WbA6aU4kmMdgYEAKJaX9ZKv6wW2DaQctyyR8w2uKsaws1snZszxAaKsqtZWnfCcceE"
     },
     {
       "chain": "bitcoin",
@@ -7830,15 +8079,6 @@
       "amount": 2.30876184
     },
     {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "bitwise-esol",
-      "type": "IN",
-      "amount": 4898.3917179,
-      "time": 1794473062000,
-      "tx": "2Gn7rQjKGJU3K2gLhEDUzGkzKwAtYRWXFcebcBU7oDzGe7bBLvk7h7J5YchETX6Wroe593f8yNmBgsteTNhDTVcL"
-    },
-    {
       "chain": "bitcoin",
       "tx": "69f23ec2fceaff25ddcc323a66381a00e81ca91d4f2c249860c3179ddb08af0e",
       "time": 1794464724000,
@@ -7846,15 +8086,6 @@
       "coin": "bitcoin",
       "type": "OUT",
       "amount": 2.992609499999986
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "21shares-tsol",
-      "type": "IN",
-      "amount": 595.03505192,
-      "time": 1794445141000,
-      "tx": "5J3jG3Gmpdk8fUQR8h7Hsh51gpcxNZWaBGgWzh29xinDeMJzCbtwXvjMDz8zFQCAZJ9zihFrrm6X17xihLXPgmJ5"
     },
     {
       "chain": "bitcoin",
@@ -7893,15 +8124,6 @@
       "amount": 0.962502430000086
     },
     {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "21shares-asol",
-      "type": "OUT",
-      "amount": 1670.4822148300002,
-      "time": 1794417061000,
-      "tx": "2H4W5N6eUFjmk6cbTUZLfbimJJZfBouXGqhvkWP6XsLY859BgYa6fKDW9KjoXPTKoGxjntABLYgYDRDLNBAgj5De"
-    },
-    {
       "chain": "bitcoin",
       "tx": "430703b97abe7417b92e3764daadb8f9288212113b441928f800014e4103b82a",
       "time": 1794410064000,
@@ -7909,42 +8131,6 @@
       "coin": "bitcoin",
       "type": "IN",
       "amount": 7.6959048
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "bitwise-bsol-eu",
-      "type": "IN",
-      "amount": 1068.15089673,
-      "time": 1794409049000,
-      "tx": "4uNb4g38g88b8ULncrkBcdyGssbQCjE5B8Laag11FZQb4Wom4yS6eLhTHuSBsW3xfKPzuvtZzwZTZrb5xEXNazXz"
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "bitwise-bsol",
-      "type": "OUT",
-      "amount": 785.072632993,
-      "time": 1794406622000,
-      "tx": "3uhXzj3xemD41uEGGuUtqbYyMF6G8SibSuNyo6vXKGox4JpP6UEm9sFoQTnf4qGZtCqYoDR4Fq2ihAovqyp9cTPL"
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "bitwise-bsol",
-      "type": "OUT",
-      "amount": 2769.995643401,
-      "time": 1794406562000,
-      "tx": "5v3UJCH1BGm1qyPGz3GsDQg7F98CajspZFiBrTVPaqwYWnV39R7yLQS3vr7JL1vFCs3p3w6g8Pg3xSKJnr9gi9wM"
-    },
-    {
-      "chain": "solana",
-      "coin": "solana",
-      "id": "virtune",
-      "type": "OUT",
-      "amount": 3580.6099286119997,
-      "time": 1794401101000,
-      "tx": "3qefVW9dZPBjNKRgDU7xdgTX4ySgb2U3ckjmzjqbifSjK11Vz7mN1MvmNsCesyRaAAqukdHpU2AXyJaJNVo7at1F"
     },
     {
       "chain": "bitcoin",
@@ -8460,6 +8646,15 @@
       "amount": 0.07947309999997287
     },
     {
+      "chain": "bitcoin",
+      "tx": "87cbe33b1e970e40290024eea7771ed4af3dd55346be890b0360463fc487722d",
+      "time": 1793624301000,
+      "id": "virtune",
+      "coin": "bitcoin",
+      "type": "OUT",
+      "amount": 0.02085530000000091
+    },
+    {
       "chain": "ethereum",
       "tx": "0x64c8bc38768b06a41fded56f9ec6bbb266629918201b160b62eb33e9a7ef7ea1",
       "time": 1793623583000,
@@ -8613,6 +8808,15 @@
       "amount": 14.583885
     },
     {
+      "chain": "ethereum",
+      "tx": "0xfc0e4d3707f3f73efcb43bb8d51ecd0ee5577985e21fdc054b71d521db167730",
+      "time": 1793218115000,
+      "id": "3iq-ethq",
+      "coin": "ethereum",
+      "type": "IN",
+      "amount": 0.6731463716498404
+    },
+    {
       "chain": "bitcoin",
       "tx": "092f4ef991da0605ca6cffdff73bdcfc849932d24b8a4114aa79c02746e7dc5e",
       "time": 1793178840000,
@@ -8740,15 +8944,6 @@
     },
     {
       "chain": "bitcoin",
-      "tx": "9d7d8a45a54c6682cf71d1ea18b09c53625897c8eb577f88c6a357721ca983a7",
-      "time": 1793018321000,
-      "id": "invesco-btic",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 6.0767
-    },
-    {
-      "chain": "bitcoin",
       "tx": "a0bc49f0342eff5b0bb3f1b7b847f60064588d1ae4d96fa9a5201a97e42b11d2",
       "time": 1793012185000,
       "id": "invesco-btic",
@@ -8782,15 +8977,6 @@
       "coin": "ethereum",
       "type": "OUT",
       "amount": 9.62535698
-    },
-    {
-      "chain": "bitcoin",
-      "tx": "fbeb1679155abe10b88aee3219fee41afad68034065ded2efe6feb594c6aa3a3",
-      "time": 1792756634000,
-      "id": "coinshares-bitc",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 3.8482564
     },
     {
       "chain": "bitcoin",
@@ -8866,30 +9052,12 @@
     },
     {
       "chain": "bitcoin",
-      "tx": "a1488f14b2a943a16104d4952252cbd8bcbeb9d7f9f700d7b1a4542d86d9c14a",
-      "time": 1792576976000,
-      "id": "virtune",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 3.48769067
-    },
-    {
-      "chain": "bitcoin",
       "tx": "d2578da45902f56749808a12276ddb00a9ea3185aee6da7f382fd21c357bfad9",
       "time": 1792575960000,
       "id": "ishares-ib1t",
       "coin": "bitcoin",
       "type": "IN",
       "amount": 54.8735
-    },
-    {
-      "chain": "avalanche",
-      "tx": "0xde0b188facd919d54ca28f2cd399586a5b072327f37a2148d47990af19dae2c1",
-      "time": 1792574662000,
-      "id": "virtune",
-      "coin": "avalanche-2",
-      "type": "IN",
-      "amount": 21260.35989466
     },
     {
       "chain": "bitcoin",
@@ -8965,24 +9133,6 @@
     },
     {
       "chain": "bitcoin",
-      "tx": "c29cdee455ccbf629325a22aa0637dbf41f1ed8f1418577376d50f456f5f0cbe",
-      "time": 1792400780000,
-      "id": "ishares-ib1t",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 109.747
-    },
-    {
-      "chain": "bitcoin",
-      "tx": "f5eb1b47134f37603109ec728b455855c6c792e720ffe6305022bdcc04a2dc85",
-      "time": 1792398135000,
-      "id": "ishares-ib1t",
-      "coin": "bitcoin",
-      "type": "OUT",
-      "amount": 49.8800821
-    },
-    {
-      "chain": "bitcoin",
       "tx": "5aa31357b3ad9fd1b5976f2651f028086fb22b21e59070c9b9d177a5c722e415",
       "time": 1792166630000,
       "id": "bitwise-bitw",
@@ -9034,15 +9184,6 @@
       "coin": "bitcoin",
       "type": "OUT",
       "amount": 0.9627525900000364
-    },
-    {
-      "chain": "bitcoin",
-      "tx": "0fd0511b7877ec5c05a91e2972cb813bbf33e08c4e6d113ab09d20948b2605b9",
-      "time": 1791929188000,
-      "id": "monochrome-ibtc",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 0.43143107
     },
     {
       "chain": "bitcoin",
@@ -9630,15 +9771,6 @@
       "amount": 1.9262776799998846
     },
     {
-      "chain": "bitcoin",
-      "tx": "c956ba174998627d1bdb2001e15b28bdae1ec7f30c965005c26bc7cd94008180",
-      "time": 1789395475000,
-      "id": "globalx-ebtc",
-      "coin": "bitcoin",
-      "type": "OUT",
-      "amount": 1.926321620000067
-    },
-    {
       "chain": "ethereum",
       "tx": "0x0ca52863a6c7ca877b9608bb663419171eff9a8e87649f0117f15915b34d42ac",
       "time": 1789371707000,
@@ -9937,15 +10069,6 @@
     },
     {
       "chain": "bitcoin",
-      "tx": "251ceb40baf0d153a65dc12005e2e1f2360eb5ee4b17ea2cea86af9143de1e0b",
-      "time": 1787753528000,
-      "id": "globalx-ebtc",
-      "coin": "bitcoin",
-      "type": "OUT",
-      "amount": 1.9265828799999554
-    },
-    {
-      "chain": "bitcoin",
       "tx": "dd2725c67c63c0db9c94e18164f3023908829d291c6a22648d5ebc7f74765e54",
       "time": 1787746343000,
       "id": "virtune-virbtc",
@@ -9961,15 +10084,6 @@
       "coin": "ethereum",
       "type": "IN",
       "amount": 1.93676334
-    },
-    {
-      "chain": "bitcoin",
-      "tx": "27b5581fcc8b43682a6cf63b656ccb0633ded796255ea50be9299b1cdb81beda",
-      "time": 1787601046000,
-      "id": "hashdex-nciq",
-      "coin": "bitcoin",
-      "type": "OUT",
-      "amount": 5.852895900000021
     },
     {
       "chain": "bitcoin",
@@ -10234,6 +10348,15 @@
     },
     {
       "chain": "ethereum",
+      "tx": "0x780f8b92cccc750b966dca1b0a19c1779986ebf3e3e3fb32caac27697a6c3d66",
+      "time": 1785267551000,
+      "id": "hashdex-nciq",
+      "coin": "ethereum",
+      "type": "OUT",
+      "amount": 2048
+    },
+    {
+      "chain": "ethereum",
       "tx": "0x44c0cad3d59f2e3bfd6c31a616973476e434538de2f13c717d9d35c8ce4ac4ce",
       "time": 1784911415000,
       "id": "eightco-holdings",
@@ -10386,6 +10509,15 @@
       "amount": 349.9998453
     },
     {
+      "chain": "avalanche",
+      "tx": "0x91b1b6cb8519939f15661de5628d503b9d9a7e00f491ce7ab7da1546e71da9e0",
+      "time": 1782326527000,
+      "id": "avalanche-treasury-corp",
+      "coin": "avalanche-2",
+      "type": "IN",
+      "amount": 1000
+    },
+    {
       "chain": "bitcoin",
       "tx": "752cee5d88e82d2fe2cff9749f433c12f4fd6700558f2f378b3a0ed6ee2622b1",
       "time": 1782126671000,
@@ -10420,15 +10552,6 @@
       "coin": "bitcoin",
       "type": "IN",
       "amount": 4.34265
-    },
-    {
-      "chain": "bitcoin",
-      "tx": "1be507fd0d3ed5f3eaf9e236a3965043ef8b47e3632686c8190a1f61713e65ea",
-      "time": 1781517011000,
-      "id": "xtrackers-xxbt",
-      "coin": "bitcoin",
-      "type": "IN",
-      "amount": 5.211288
     }
   ]
 }
