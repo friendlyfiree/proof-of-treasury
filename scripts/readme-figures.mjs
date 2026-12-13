@@ -65,7 +65,7 @@ const readings = `Balances are read more than once. Coingecko's wallet API and a
 const rows = [
   [`**${x.total.usd}** traced to ${x.total.addresses} addresses`, `Held by ${x.total.holders} funds, companies and governments on nine chains.`, `[Home](${SITE}/)`],
   [
-    `**${x.etfs.found} of the ${x.etfs.reported} SOL** the ETFs report is at their addresses`,
+    `**${x.etfs.found} SOL** at the ETFs' addresses, against the ${x.etfs.reported} they report`,
     [
       `${x.etfs.verified} of the ${x.etfs.checked} funds hold 98% or more of their figure.`,
       ...late.map((s) => `${s.ticker} reads ${s.coverage} because its figure is from ${s.figure_of}: its addresses held ${s.then.coverage} of it on ${s.then.on}.`),
@@ -74,7 +74,7 @@ const rows = [
     `[ETFs](${SITE}/etfs)`,
   ],
   [`**${fl.net} SOL** net in 7 days`, `${fl.funds} ETFs took in ${fl.in} SOL and paid out ${fl.out} (${fl.net_usd}). The largest: ${list(fl.largest.map((l) => `${l.ticker} ${l.net}`))}.`, `[Flow card](${SITE}/flows/7d)`],
-  [`The ETFs paid **${en.times} times** today's price`, `${en.avg} a SOL on average, against ${en.sol_now}: ${en.paper} on paper. Covers ${en.dated_sol} SOL, each lot dated on-chain and priced by Coingecko on the day it arrived.`, `[Entry prices](${SITE}/etfs#cost)`],
+  [`The ETFs' SOL arrived at **${en.times} times** today's price`, `An estimated ${en.avg} a SOL on average, against ${en.sol_now}: ${en.paper} on paper. Covers ${en.dated_sol} SOL, each lot dated on-chain and priced at Coingecko's SOL price on the day it arrived, which can differ from what was actually paid.`, `[Entry prices](${SITE}/etfs#cost)`],
   [`**${x.mnav.below_one} of ${x.mnav.with_mnav}** treasury companies trade below their crypto`, `Their mNAV on Coingecko is under 1.`, `[mNAV Lab](${SITE}/treasuries)`],
   ...(x.twice ? [[`Coingecko and Solana RPC agree on **${x.twice.agree} of ${x.twice.read}** balances`, `${x.twice.wallets} wallets and ${x.twice.stake} stake accounts on Solana, each read by both and compared to 0.01 SOL.`, `[How](${SITE}/methodology#read-twice)`]] : []),
   [`Three validators hold **${st.top3}** of the stake`, `Funds and companies stake ${st.sol} SOL with ${st.validators} validators, ${st.unnamed} of it with ones that publish no name.`, `[Staking](${SITE}/staking)`],

@@ -24,7 +24,7 @@ export const COMMANDS = [
 export const PANELS = [
   { cmd: "FILE", name: "Latest filings", href: "/#file" },
   { cmd: "MON", name: "SOL ETF monitor", href: "/etfs#mon" },
-  { cmd: "COST", name: "What the ETFs paid for their SOL", href: "/etfs#cost" },
+  { cmd: "COST", name: "ETF entry prices: SOL price on the day it arrived", href: "/etfs#cost" },
   { cmd: "CUST", name: "Custody concentration", href: "/etfs#cust" },
   { cmd: "XCH", name: "Crypto ETFs on their own chains", href: "/etfs#chains" },
   { cmd: "MKT", name: "US SOL ETFs on the market: closing prices, premium to NAV and the day's flows", href: "/etfs#mkt" },

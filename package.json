@@ -31,6 +31,7 @@
     "fetch:validators": "node pipeline/fetch-validators.ts",
     "fetch:rewards": "node pipeline/fetch-rewards.ts",
     "check:periods": "node pipeline/check-periods.ts",
+    "test:analytics": "node --import ./tests/resolve-ts.mjs --test tests/analytics.test.mjs",
     "refresh": "node pipeline/run-all.ts",
     "check:status": "node pipeline/check-status.ts",
     "check:registry": "node pipeline/check-registry.ts",

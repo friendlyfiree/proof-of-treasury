@@ -3,7 +3,7 @@
 // Writes data/onchain/evm.json (one row per entity and coin) and appends to data/onchain/evm-history.json.
 // Disclosed: Coingecko /public_treasury holdings (data/coingecko/mnav.json) for companies, issuer
 // figures copied by hand into data/etf/crosschain-manual.json ("<entity_id>:<coin>") for ETFs.
-// Not read yet: ETH staked on the beacon chain and AVAX staked on the P-Chain.
+// AVAX on the P-Chain is read for the addresses and validators listed in the registry. Not read yet: ETH staked on the beacon chain.
 import { existsSync, readdirSync } from "node:fs";
 import { fetchRetry } from "./lib/http.ts";
 import { isoDay, readJson, writeJson } from "./lib/io.ts";

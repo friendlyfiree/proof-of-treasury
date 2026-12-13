@@ -128,7 +128,7 @@ export default function Etfs() {
         <Panel
           id="cost"
           code="COST"
-          title="What the ETFs paid"
+          title="ETF entry prices"
           meta="Arrival price of the SOL they hold"
           credit="cg"
           source={["cg-market-chart", "rpc-history", "rpc-signatures", "rpc-transaction", "cg-simple-price"]}

@@ -138,7 +138,8 @@ if (!read) {
     const n = net.get(`${e.fund}:${e.sig}`);
     if (n === undefined) continue;
     both++;
-    if (Math.abs(Math.abs(n) - e.sol) > 0.01) differ.push(`${e.fund} ${e.sig.slice(0, 8)}: Coingecko ${Math.abs(n).toFixed(2)}, RPC ${e.sol.toFixed(2)}`);
+    const rpc = e.type === "IN" ? e.sol : -e.sol;
+    if (Math.abs(n - rpc) > 0.01) differ.push(`${e.fund} ${e.sig.slice(0, 8)}: Coingecko ${n.toFixed(2)}, RPC ${rpc.toFixed(2)}`);
   }
 
   writeJson(OUT, {

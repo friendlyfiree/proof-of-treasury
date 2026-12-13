@@ -73,6 +73,13 @@ export function VerifyCard({ rows, chips = false }: { rows: MonRow[]; chips?: bo
               "Every fund is exactly as in the daily read."
             )}
           </p>
+          <p className="font-sans text-[12px] text-dim">
+            This checks what the addresses hold, not whose they are. The evidence for each fund&apos;s addresses is on its page, as in{" "}
+            <Link href="/entity/fidelity-fsol#why" className="text-accent hover:underline">
+              Fidelity&apos;s case
+            </Link>
+            .
+          </p>
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

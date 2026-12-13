@@ -333,7 +333,7 @@
       ]
     },
     "hashdex-nciq": {
-      "summary": "Hashdex's crypto index ETF keeps its coins in one Coinbase Prime custody account: two Bitcoin vaults, an Ethereum vault with its staking addresses, and SOL stake accounts. They move together whenever the fund creates or redeems shares. The fund also uses BitGo and Fidelity Digital Asset Services, and its unstaked SOL is pooled at Coinbase, so part of its holdings is not at addresses of its own.",
+      "summary": "Hashdex's crypto index ETF keeps its coins in one Coinbase Prime custody account: two Bitcoin vaults, an Ethereum vault with its staking addresses, and SOL stake accounts. They move together whenever the fund creates or redeems shares. The fund also uses BitGo and Fidelity Digital Asset Services, and part of its SOL is not at addresses found so far. SOL held unstaked in a pooled Coinbase account is a likely reason, not a confirmed one.",
       "points": [
         {
           "text": "The BTC vault and the ETH vault were both first funded on 14 Feb 2025, the day the fund began trading.",
@@ -358,6 +358,10 @@
             "label": "8-K",
             "url": "https://www.sec.gov/Archives/edgar/data/2031069/000121390026081061/ea0298633-8k_hashdex.htm"
           }
+        },
+        {
+          "text": "Stake account 3Ts6r2Hw received 3,786 SOL straight from the fund's E9JNstwg stake account on 11 Dec 2026.",
+          "tx": "https://solscan.io/tx/5gHR9QjWLy8deYJCj8wEeYopTrxH7XR4xGsfXKud2sQpwLGweiD6XDhS9KWRTc4xvoJuM1gg3JVpTvVXVUJNZAA9"
         }
       ]
     },
@@ -473,14 +477,14 @@
       ]
     },
     "forward-industries": {
-      "summary": "Forward Industries holds part of its SOL as fwdSOL, its own liquid staking token. Most of the fwdSOL in existence sits in a few wallets linked through one wallet, Gft3xmznZdiMeSDz9m6MpBZCs4Gghk6Vj5pm4HgcsuKb, which also holds stake on Forward's validator. The rest of the disclosed figure is held with custodians or as collateral and is not attributed yet.",
+      "summary": "Forward Industries holds part of its SOL as fwdSOL, its own liquid staking token. On 5 Dec 2026 most of the fwdSOL in existence sat in a few wallets linked through one wallet, Gft3xmznZdiMeSDz9m6MpBZCs4Gghk6Vj5pm4HgcsuKb, which also held stake on Forward's validator. The rest of the disclosed figure is held with custodians or as collateral and is not attributed yet.",
       "points": [
         {
           "text": "On 5 Dec 2026 these wallets held 751,342 of the 925,393 fwdSOL in existence. The fwdSOL stake pool holds 1.061 SOL per token.",
           "tx": "https://solscan.io/account/2iZHumJq19hyCYkD3xFoZ6dbiFbJ5nqbwALMdJBYQsJa"
         },
         {
-          "text": "2.9M SOL sits in two stake accounts on Forward's validator 3JD3jMmnR6g88qff2WZ3cMHJRjJMUk9yVZtmYTYeFrXf whose withdraw authorities are Forward wallets. Both were deactivated in epoch 1105 and are still counted.",
+          "text": "On 5 Dec 2026, 2.9M SOL sat in two stake accounts on Forward's validator 3JD3jMmnR6g88qff2WZ3cMHJRjJMUk9yVZtmYTYeFrXf whose withdraw authorities are Forward wallets; both had been deactivated in epoch 1105 and have since been closed.",
           "tx": "https://solscan.io/account/FuukN5jwbU9nuZwoQMFpKppkP5DYP8XPy5VRQLpjV4Q7"
         },
         {
@@ -1429,7 +1433,7 @@
       ]
     },
     "rex-osprey-ssk": {
-      "summary": "The REX-Osprey fund's SOL at addresses of its own sits in three stake accounts under one authority wallet, all on one validator. They hold about a third of the SOL the fund reports; the rest is not attributed yet.",
+      "summary": "The REX-Osprey fund's SOL sits in stake accounts under ten authority wallets, linked through one hub wallet that funds them. Together they hold about the SOL the fund reports.",
       "points": [
         {
           "text": "REX-Osprey names Anchorage Digital as the fund's sole custodian and staking partner.",
@@ -1439,12 +1443,15 @@
           }
         },
         {
-          "text": "All three accounts have the same staker and withdraw authority and are delegated to one validator, where they are 75.3% of the stake.",
-          "tx": "https://solscan.io/account/FdGcvmbpebUwYA3vSywnagsaC3Tq3pAVmcR6VoxVcdV9"
+          "text": "The hub wallet funded six of the ten authorities directly, among them 8,737 SOL to Bn2VYv4o on 4 Nov 2026.",
+          "tx": "https://solscan.io/tx/2PMEtuYsSyVMhj4huKid6cs3hMvSokdoZgaPBuxuRxNCEtvmz5SQ4EAvUkkTg1ypSj9EmTN6DvB1JqhTPZ9BXLgw"
         },
         {
-          "text": "The largest account, 124,674 SOL, was opened on 2 Nov 2026; a 34,860 SOL account followed on 2 Dec 2026.",
-          "tx": "https://solscan.io/tx/kQSSmHCbjSfQND23WiqEenKoNKSe15W91bpqHei2ejouJvJfTfD6VEkNBa9KBvmY3GXxPTwtt3EWMbTCDXGTxJn",
+          "text": "On 15 Dec 2025 nine of the authorities sent their staking rewards back to the hub within nine minutes.",
+          "tx": "https://solscan.io/tx/4dyXoEUSabcWDaadugrNA81MaQoHjBbfm6NGk8gyoLHdyTbSesyyosjZ1Cwm4rCAKRxi5WHstiEEGsVwTf9EJyrP"
+        },
+        {
+          "text": "The fund's page listed 491,365 SOL held directly on 10 Dec 2026; the ten authorities' stake accounts held 491,571 SOL on 13 Dec 2026.",
           "source": {
             "label": "Fund page",
             "url": "https://www.rexshares.com/ssk/"
