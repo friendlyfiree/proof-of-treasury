@@ -448,7 +448,7 @@ function ResultChart({ lots, live, path, who }: { lots: Lot[]; live: number; pat
         </>
       ) : null}
       <div aria-live="polite" className="sr-only">
-        {h ? `${when(h)}: ${f.sol(h.sol, "detailed")} SOL, paid ${f.usd(h.cost)}, worth ${f.usd(h.value)}, result ${signedUsd(hr)}` : ""}
+        {h ? `${when(h)}: ${f.sol(h.sol, "detailed")} SOL, at entry ${f.usd(h.cost)}, worth ${f.usd(h.value)}, result ${signedUsd(hr)}` : ""}
       </div>
       {h ? (
         <div
@@ -458,7 +458,7 @@ function ResultChart({ lots, live, path, who }: { lots: Lot[]; live: number; pat
           <p className="text-muted-foreground">{when(h)}</p>
           <p className="mt-0.5 tabular-nums">{f.sol(h.sol, "detailed")} SOL</p>
           <p className="tabular-nums">
-            <span className="text-muted-foreground">paid</span> {f.usd(h.cost)} <span className="text-muted-foreground">worth</span> {f.usd(h.value)}
+            <span className="text-muted-foreground">at entry</span> {f.usd(h.cost)} <span className="text-muted-foreground">worth</span> {f.usd(h.value)}
           </p>
           <p className="tabular-nums">
             <span className="text-muted-foreground">result</span> <span className={tone(hr)}>{signedUsd(hr)}</span>{" "}
@@ -588,7 +588,7 @@ export function EntryCost(p: EntryCostProps) {
         <Kpi label="SOL now" value={f.usd(live, "detailed")} note="Live" />
         <Kpi label="Change" tone={tone(live - p.avg)} value={f.pct(live / p.avg - 1, { signed: true, decimals: 0 })} note="from the average entry" />
         <Kpi label="Paper result" tone={tone(paper)} value={signedUsd(paper)} note={`on ${f.sol(p.dated)} SOL with an arrival date, unrealized`} />
-        <Kpi label="Bought above today's price" value={underText} note="of that SOL, by its arrival price" />
+        <Kpi label="Arrived above today's price" value={underText} note="of that SOL, by its arrival price" />
         <Kpi label="With companies" tone={tone(combinedPaper)} value={signedUsd(combinedPaper)} note={`${f.count(p.companies.length, "company", "companies")} at Coingecko average cost added; entry ${f.usd(p.combined.avg_entry, "detailed")}`} />
       </div>
       <div className={`min-w-0 px-3 pt-2 pb-2 ${p.compact ? "" : "border-b border-border"}`}>

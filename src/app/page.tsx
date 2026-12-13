@@ -74,7 +74,7 @@ export default function Overview() {
   const findings = [
     ...(fc && week && week.moves
       ? [{ big: `${Math.round(week.net) > 0 ? "+" : ""}${f.sol(Math.round(week.net))} SOL`, source: ["rpc-signatures", "rpc-transaction", "registry", "cg-market-chart"] as SourceId[], cls: week.net < 0 ? "text-negative" : "text-positive", text: `net ${week.net < 0 ? "out of" : "into"} ${fc.funds.length} SOL ETFs in 7 days, read on Solana. Open the flow card.`, href: "/flows/7d" }]
-      : [{ big: `${millions(etfs.found)} of ${millions(etfs.reported)}`, source: [...SOL_ONCHAIN, "issuer"] as SourceId[], cls: "text-positive", text: `SOL that ${etfs.holders} SOL ETFs report sits at Solana addresses we can show you.`, href: "/etfs" }]),
+      : [{ big: `${millions(etfs.found)} vs ${millions(etfs.reported)}`, source: [...SOL_ONCHAIN, "issuer"] as SourceId[], cls: "text-positive", text: `SOL at Solana addresses we can show you, against what ${etfs.holders} SOL ETFs report.`, href: "/etfs" }]),
     { big: `${belowOne} of ${withMnav.length}`, source: ["cg-treasury-entity", "cg-simple-price"] as SourceId[], cls: "text-negative", text: "crypto treasury companies with an mNAV trade below the crypto they hold.", href: "/treasuries" },
     ...(move && Math.abs(move.net) >= 1
       ? [{ big: `${move.net < 0 ? "" : "+"}${f.sol(Math.abs(move.net))} SOL`, source: ["rpc-signatures", "rpc-transaction", "registry"] as SourceId[], cls: move.net < 0 ? "text-negative" : "text-positive", text: `${move.net < 0 ? "left" : "went into"} ${move.fund.name} wallets in 30 days.`, href: "/staking#flow" }]
@@ -103,9 +103,9 @@ export default function Overview() {
               <p data-source={dataSource(SOL_ONCHAIN, "issuer")} className="mt-4 max-w-xl font-sans text-[18px] leading-snug sm:text-[20px]">
                 <Logo src={sol} name="Solana" size={20} className="mr-2 -mt-1" />
                 <span className="text-positive tabular-nums">
-                  {millions(etfs.found)} of the {millions(etfs.reported)} SOL
+                  {millions(etfs.found)} SOL
                 </span>{" "}
-                that {etfs.holders} SOL ETFs report sits at their addresses, read at Solana slot <span className="tabular-nums">{f.num(slot)}</span>.
+                at the addresses of {etfs.holders} SOL ETFs, against the {millions(etfs.reported)} they report, read at Solana slot <span className="tabular-nums">{f.num(slot)}</span>.
               </p>
             ) : null}
             {/* the count and the companies, one click from the first screen: plain links, nothing is read until one is pressed */}
@@ -137,7 +137,7 @@ export default function Overview() {
                 summary: (
                   <>
                     <Logo src={sol} name="Solana" size={14} className="mr-1.5 -mt-0.5" />
-                    <span className="text-foreground tabular-nums">{f.sol(etfs.found)} SOL</span> found of the {f.sol(etfs.reported)} SOL that {etfs.holders} SOL ETFs report
+                    <span className="text-foreground tabular-nums">{f.sol(etfs.found)} SOL</span> found, against the {f.sol(etfs.reported)} SOL that {etfs.holders} SOL ETFs report
                   </>
                 ),
                 body: (
@@ -264,7 +264,7 @@ export default function Overview() {
         {cost ? (
           <Panel
             code="COST"
-            title="What the ETFs paid"
+            title="ETF entry prices"
             meta={
               <Link href="/etfs#cost" className="hover:text-foreground">
                 By fund and month &rarr;

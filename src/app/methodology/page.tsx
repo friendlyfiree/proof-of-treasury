@@ -165,7 +165,7 @@ export default function Methodology() {
         moment it is created for, or handed to, one of the fund&apos;s keys, so what it held for someone else before does not count. A stake account
         outside the fund&apos;s current set that the fund sends SOL to and that sends SOL back, such as an intake account for creations, counts as the
         fund&apos;s too. Arrivals are matched against later outflows, oldest out first, and what is left is priced at Coingecko&apos;s daily SOL price
-        for its arrival day (UTC). Staking rewards and MEV tips, which cost nothing, are left out, and so is Grayscale GSOL, a 2021 trust whose SOL
+        for its arrival day (UTC). This is an estimate: the price actually paid for the SOL can differ. Staking rewards and MEV tips, which cost nothing, are left out, and so is Grayscale GSOL, a 2021 trust whose SOL
         predates the ETF. Companies come in at the average cost Coingecko lists for them, and every result is unrealized: it moves with the live price.
       </p>
 

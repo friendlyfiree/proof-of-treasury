@@ -153,7 +153,7 @@ export function flowCard(): FlowCardData | null {
       const c = cgNet.get(`${e.fund}:${e.sig}`);
       if (c !== undefined) {
         t.cg_seen++;
-        if (Math.abs(Math.abs(c) - e.sol) <= 0.01) t.cg_same++;
+        if (Math.abs(c - signed) <= 0.01) t.cg_same++;
       }
     }
     t.ins = t.ins.map(Math.round);

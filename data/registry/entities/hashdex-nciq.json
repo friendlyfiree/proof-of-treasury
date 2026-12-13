@@ -153,6 +153,30 @@
         }
       ],
       "added": "2026-12-07"
+    },
+    {
+      "address": "2G5ktHg9gMtcCGzPfXgZSbjmdeeraRv8rGMcikU2AaJq",
+      "role": "stake_authority",
+      "custodian": null,
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Hashdex Nasdaq CME Crypto Index ETF by the project analyst through their own on-chain research: staker and withdraw authority of stake account 3Ts6r2Hw, which received 3,786 SOL straight from the fund's E9JNstwg on 11 Dec 2026, was funded in the same hour as the fund's CVni7R on 28 Jul 2026 and paid out within two minutes of the fund's 6R9bwgcD on 30 Nov 2026"
+        },
+        {
+          "type": "onchain",
+          "description": "3,786 SOL from E9JNstwg on 11 Dec 2026",
+          "url": "https://solscan.io/tx/5gHR9QjWLy8deYJCj8wEeYopTrxH7XR4xGsfXKud2sQpwLGweiD6XDhS9KWRTc4xvoJuM1gg3JVpTvVXVUJNZAA9"
+        },
+        {
+          "type": "onchain",
+          "description": "35,551 SOL in on 28 Jul 2026",
+          "url": "https://solscan.io/tx/5fjhhav1rpiZVYwJVQEgZjfimuzC5YzsweacV2WH5XCJ64J5Kr5PZkHAqKJr23qRXpE5avY6PZYD22jSVyEaaySY"
+        }
+      ],
+      "added": "2026-12-13"
     }
   ]
 }
