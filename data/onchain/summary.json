@@ -1,7 +1,7 @@
 {
   "note": "On-chain SOL held by registry wallets and the stake accounts they control, compared with disclosed holdings. A gap means not yet verified on-chain, not a finding about the entity.",
-  "slot": 480898815,
-  "fetched_at": "2026-12-13T05:58:29.860Z",
+  "slot": 481149561,
+  "fetched_at": "2026-12-13T20:55:57.458Z",
   "shared_stake_accounts": [],
   "entities": [
     {
@@ -254,23 +254,24 @@
       "name": "Hashdex Nasdaq CME Crypto Index ETF",
       "kind": "etf",
       "ticker": "NCIQ",
-      "wallet_sol": 0,
-      "stake_sol": 48609.7603,
+      "wallet_sol": 0.1931,
+      "stake_sol": 87545.7308,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 48609.7603,
-      "active_stake_sol": 45423.5659,
-      "staked_share": 0.9345,
-      "stake_accounts": 10,
-      "stake_accounts_via_authority": 0,
+      "total_sol": 87545.9239,
+      "active_stake_sol": 84359.1735,
+      "staked_share": 0.9636,
+      "stake_accounts": 11,
+      "stake_accounts_via_authority": 1,
       "address_kinds": {
-        "stake_account": 10
+        "stake_account": 10,
+        "wallet": 1
       },
       "comparison": {
         "disclosed_sol": 147026.48,
         "disclosed_as_of": "2026-12-11",
         "disclosed_source": "https://www.hashdex-etfs.com/nciq",
-        "coverage": 0.3306
+        "coverage": 0.5954
       }
     },
     {
@@ -372,23 +373,23 @@
       "name": "REX-Osprey SOL + Staking ETF",
       "kind": "etf",
       "ticker": "SSK",
-      "wallet_sol": 0.1024,
-      "stake_sol": 168422.7428,
+      "wallet_sol": 1.0022,
+      "stake_sol": 491571.1196,
       "lst_sol": 0,
       "lst_unvalued": [],
-      "total_sol": 168422.8453,
-      "active_stake_sol": 168412.2843,
-      "staked_share": 0.9999,
-      "stake_accounts": 3,
-      "stake_accounts_via_authority": 3,
+      "total_sol": 491572.1218,
+      "active_stake_sol": 491223.9426,
+      "staked_share": 0.9993,
+      "stake_accounts": 22,
+      "stake_accounts_via_authority": 22,
       "address_kinds": {
-        "wallet": 1
+        "wallet": 10
       },
       "comparison": {
-        "disclosed_sol": 490891,
-        "disclosed_as_of": "2026-12-03",
+        "disclosed_sol": 491365,
+        "disclosed_as_of": "2026-12-10",
         "disclosed_source": "https://www.rexshares.com/ssk/",
-        "coverage": 0.3431
+        "coverage": 1.0004
       }
     },
     {

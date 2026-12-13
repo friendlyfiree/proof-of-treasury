@@ -1,12 +1,12 @@
 {
   "attribution": "Powered by Coingecko API",
   "method": "SOL that entered each ETF's wallets and stake accounts from outside, matched against what left first in, first out, and priced at Coingecko's daily SOL price on the day it arrived (UTC). Moves between a fund's own accounts are not arrivals.",
-  "slot": 480898815,
+  "slot": 481149561,
   "price_through": "2026-12-13",
   "etf": {
-    "all_sol": 20390595.147,
-    "dated_sol": 17185640.3187,
-    "avg_entry": 117.9087,
+    "all_sol": 20752680.5871,
+    "dated_sol": 17523684.3102,
+    "avg_entry": 118.8733,
     "median_entry": 109.1773,
     "excluded": [
       {
@@ -16,7 +16,7 @@
       },
       {
         "reason": "staking rewards",
-        "sol": 1893349.2005,
+        "sol": 1917390.6491,
         "why": "SOL held now beyond the arrivals still held: rewards, which cost nothing, and any arrival not seen"
       }
     ],
@@ -50,6 +50,13 @@
         "avg_entry": 125.0416
       },
       {
+        "id": "rex-osprey-ssk",
+        "ticker": "SSK",
+        "held": 491572.1218,
+        "dated": 471207.0947,
+        "avg_entry": 147.1914
+      },
+      {
         "id": "morgan-stanley-msol",
         "ticker": "MSOL",
         "held": 449838.6798,
@@ -78,13 +85,6 @@
         "avg_entry": 100.9215
       },
       {
-        "id": "rex-osprey-ssk",
-        "ticker": "SSK",
-        "held": 168422.8453,
-        "dated": 167708.1459,
-        "avg_entry": 89.8058
-      },
-      {
         "id": "bitwise-esol",
         "ticker": "ESOL",
         "held": 148301.4973,
@@ -108,9 +108,9 @@
       {
         "id": "hashdex-nciq",
         "ticker": "NCIQ",
-        "held": 48609.7603,
-        "dated": 47667.0964,
-        "avg_entry": 98.7807
+        "held": 87545.9239,
+        "dated": 82212.1391,
+        "avg_entry": 87.2624
       },
       {
         "id": "21shares-tsol",
@@ -738,8 +738,9 @@
       {
         "date": "2025-08-29",
         "price": 214.3988,
-        "sol": 50086.4228,
+        "sol": 99411.6059,
         "funds": [
+          "SSK",
           "ASOL",
           "SOLQ"
         ]
@@ -782,8 +783,9 @@
       {
         "date": "2025-09-04",
         "price": 210.7382,
-        "sol": 22011.6681,
+        "sol": 59511.6681,
         "funds": [
+          "SSK",
           "ASOL",
           "SOLQ",
           "Virtune (all ETPs)",
@@ -1019,9 +1021,10 @@
       {
         "date": "2025-10-07",
         "price": 232.6334,
-        "sol": 58513.6526,
+        "sol": 102213.6526,
         "funds": [
           "ASOL",
+          "SSK",
           "Virtune (all ETPs)"
         ]
       },
@@ -1048,8 +1051,9 @@
       {
         "date": "2025-10-10",
         "price": 220.9534,
-        "sol": 18288.3082,
+        "sol": 49788.3082,
         "funds": [
+          "SSK",
           "ASOL",
           "Virtune (all ETPs)"
         ]
@@ -1073,9 +1077,10 @@
       {
         "date": "2025-10-14",
         "price": 208.6063,
-        "sol": 14941.9337,
+        "sol": 15105.4153,
         "funds": [
           "ASOL",
+          "SSK",
           "SOLQ"
         ]
       },
@@ -1095,6 +1100,14 @@
         "funds": [
           "ASOL",
           "Virtune (all ETPs)"
+        ]
+      },
+      {
+        "date": "2025-10-17",
+        "price": 184.6767,
+        "sol": 33700,
+        "funds": [
+          "SSK"
         ]
       },
       {
@@ -1309,8 +1322,9 @@
       {
         "date": "2025-11-18",
         "price": 130.8066,
-        "sol": 8233.6855,
+        "sol": 45548.4855,
         "funds": [
+          "SSK",
           "ASOL"
         ]
       },
@@ -1437,7 +1451,7 @@
       {
         "date": "2025-12-03",
         "price": 138.6722,
-        "sol": 223235.5327,
+        "sol": 221230.4375,
         "funds": [
           "BSOL",
           "NCIQ",
@@ -1689,8 +1703,9 @@
       {
         "date": "2025-12-30",
         "price": 123.1203,
-        "sol": 47.4187,
+        "sol": 12492.4187,
         "funds": [
+          "SSK",
           "BSOL",
           "ASOL"
         ]
@@ -1775,8 +1790,9 @@
       {
         "date": "2026-01-08",
         "price": 136.1985,
-        "sol": 16587.0694,
+        "sol": 39111.0694,
         "funds": [
+          "SSK",
           "BSOL",
           "SOLQ"
         ]
@@ -2889,10 +2905,11 @@
       {
         "date": "2026-05-07",
         "price": 89.1654,
-        "sol": 255760.7874,
+        "sol": 263110.2715,
         "funds": [
           "BSOL",
           "FSOL",
+          "SSK",
           "SOLQ",
           "SOLL",
           "ASOL"
@@ -3485,8 +3502,9 @@
       {
         "date": "2026-07-10",
         "price": 77.9922,
-        "sol": 3534.9131,
+        "sol": 15589.9131,
         "funds": [
+          "SSK",
           "VSOL",
           "ASOL",
           "BSOL",
@@ -3657,10 +3675,10 @@
       {
         "date": "2026-07-28",
         "price": 74.1431,
-        "sol": 18191.1026,
+        "sol": 53742.1026,
         "funds": [
-          "BSOL",
           "NCIQ",
+          "BSOL",
           "VSOL"
         ]
       },
@@ -3766,8 +3784,9 @@
       {
         "date": "2026-08-07",
         "price": 72.6305,
-        "sol": 219.4432,
+        "sol": 8381.4432,
         "funds": [
+          "SSK",
           "ASOL",
           "BSOL",
           "Virtune (all ETPs)"
@@ -4151,9 +4170,10 @@
       {
         "date": "2026-09-11",
         "price": 98.6313,
-        "sol": 9073.8682,
+        "sol": 16833.8682,
         "funds": [
           "FSOL",
+          "SSK",
           "BSOL",
           "ASOL",
           "VSOL",
@@ -4496,8 +4516,9 @@
       {
         "date": "2026-10-10",
         "price": 109.0743,
-        "sol": 126.7919,
+        "sol": 545.8501,
         "funds": [
+          "NCIQ",
           "BSOL",
           "ASOL"
         ]
@@ -4535,11 +4556,12 @@
       {
         "date": "2026-10-14",
         "price": 106.7489,
-        "sol": 5754.2647,
+        "sol": 6334.3444,
         "funds": [
           "SOLL",
           "SOLQ",
           "BSOL EU",
+          "NCIQ",
           "BSOL",
           "MSOL",
           "ASOL"
@@ -5194,7 +5216,7 @@
     }
   ],
   "combined": {
-    "sol": 22651414.9887,
-    "avg_entry": 130.6479
+    "sol": 22989458.9802,
+    "avg_entry": 131.1959
   }
 }
