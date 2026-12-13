@@ -78,7 +78,7 @@ async function cgStakeSol(address: string): Promise<{ sol: number; at: string } 
 }
 // stake accounts are many: a few at a time, and none asked after the budget, which leaves their RPC reading
 const CG_STAKE_WORKERS = 6;
-const CG_STAKE_BUDGET_MS = 8 * 60_000;
+const CG_STAKE_BUDGET_MS = 14 * 60_000;
 let cgStakeUntil = 0;
 const stakeCount = { read: 0, agree: 0, accounts: 0 };
 const differences: { entity: string; address: string; asset: string; rpc: number; coingecko: number }[] = [];

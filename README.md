@@ -114,6 +114,8 @@ Coingecko is the first source for every figure it can give: what companies and g
 | `/rwas/{id}` | the on-chain price of the tokenized shares of treasury companies |
 | `/news` | headlines about the SOL ETFs on the ETF page, and about a holder on its own page |
 
+The wallet transfers hold more than their documentation says. [The docs](https://docs.coingecko.com/reference/wallet-token-transfers) list native SOL as not supported yet, but the endpoint already returns it: on 12 December 2026 it gave us 614 native SOL transfers from the last 30 days, Fidelity's 154,439 SOL among them. We compare it with a Solana node all the same. 147 transactions reached us from both, and every amount matched. For stake accounts the endpoint returns nothing, so those moves come from RPC.
+
 The same client runs on a Pro or a free Demo key (`COINGECKO_API_PLAN`). More in [docs/coingecko.md](docs/coingecko.md). Other sources, credited where they show: issuer pages, SoSoValue (US daily flows and premium to NAV), Alpha Vantage (closing share prices), DB-IP (validator countries).
 
 Powered by [Coingecko API](https://www.coingecko.com/en/api?utm_source=proof-of-treasury&utm_medium=referral)
@@ -121,6 +123,10 @@ Powered by [Coingecko API](https://www.coingecko.com/en/api?utm_source=proof-of-
 ## How Solana is used
 
 A staking fund's SOL does not show up in a wallet balance. It sits in stake accounts, up to a few hundred per fund, so the work is to find every account a fund's keys control and follow it through splits, merges and handovers. Any Solana mainnet RPC works.
+
+<!-- figures:readings -->
+Balances are read more than once. Coingecko's wallet API and a Solana node each read 225 wallets and 1,568 stake accounts, and they agree on 1,793 of 1,793. Your browser can then read all 1,730 accounts of the SOL ETFs again, live from Solana.
+<!-- /figures:readings -->
 
 | RPC method | What the site does with it |
 | --- | --- |
