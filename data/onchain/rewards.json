@@ -1,8 +1,302 @@
 {
   "note": "Inflation rewards Solana paid to each holder's current stake accounts, per completed epoch. MEV tips are not included. rate: simple, a year, from the epoch's own length.",
   "source": "getInflationReward, getBlockTime of each epoch's first block",
-  "fetched_at": "2026-12-11T21:13:36.819Z",
+  "fetched_at": "2026-12-13T06:33:40.267Z",
   "epochs": [
+    {
+      "epoch": 1112,
+      "start": "2026-12-11T23:18:39.000Z",
+      "seconds": 92605,
+      "holders": {
+        "21shares-asol": {
+          "sol": 640.9937,
+          "stake": 4412084.304,
+          "accounts": 71,
+          "paid": 43,
+          "rate": 0.049508
+        },
+        "21shares-tsol": {
+          "sol": 6.7289,
+          "stake": 49979.6549,
+          "accounts": 19,
+          "paid": 12,
+          "rate": 0.04588
+        },
+        "3iq-solq": {
+          "sol": 90.7564,
+          "stake": 1019534.274,
+          "accounts": 43,
+          "paid": 6,
+          "rate": 0.030335
+        },
+        "bitwise-bsol-eu": {
+          "sol": 13.9606,
+          "stake": 98658.4775,
+          "accounts": 21,
+          "paid": 17,
+          "rate": 0.048221
+        },
+        "bitwise-bsol": {
+          "sol": 1489.7066,
+          "stake": 9841806.9498,
+          "accounts": 139,
+          "paid": 133,
+          "rate": 0.051582
+        },
+        "bitwise-esol": {
+          "sol": 0,
+          "stake": 0,
+          "accounts": 2,
+          "paid": 0,
+          "rate": null
+        },
+        "fidelity-fsol": {
+          "sol": 265.8614,
+          "stake": 1810302.4987,
+          "accounts": 107,
+          "paid": 93,
+          "rate": 0.050046
+        },
+        "forward-industries": {
+          "sol": 0,
+          "stake": 0,
+          "accounts": 1,
+          "paid": 0,
+          "rate": null
+        },
+        "franklin-soez": {
+          "sol": 19.1925,
+          "stake": 138412.9587,
+          "accounts": 14,
+          "paid": 11,
+          "rate": 0.047252
+        },
+        "grayscale-gsol": {
+          "sol": 190.4119,
+          "stake": 1311408.9405,
+          "accounts": 145,
+          "paid": 142,
+          "rate": 0.04948
+        },
+        "hashdex-nciq": {
+          "sol": 6.3299,
+          "stake": 45959.895,
+          "accounts": 10,
+          "paid": 4,
+          "rate": 0.046934
+        },
+        "invesco-qsol": {
+          "sol": 3.1948,
+          "stake": 23603.5421,
+          "accounts": 21,
+          "paid": 7,
+          "rate": 0.046124
+        },
+        "mobcast-holdings-inc": {
+          "sol": 8.9359,
+          "stake": 72233.8154,
+          "accounts": 3,
+          "paid": 3,
+          "rate": 0.042157
+        },
+        "morgan-stanley-msol": {
+          "sol": 67.5734,
+          "stake": 449767.8393,
+          "accounts": 9,
+          "paid": 9,
+          "rate": 0.051198
+        },
+        "purpose-soll": {
+          "sol": 29.0785,
+          "stake": 226088.0621,
+          "accounts": 9,
+          "paid": 8,
+          "rate": 0.043829
+        },
+        "rex-osprey-ssk": {
+          "sol": 20.902,
+          "stake": 168401.7583,
+          "accounts": 3,
+          "paid": 3,
+          "rate": 0.042297
+        },
+        "sharps-technology": {
+          "sol": 0,
+          "stake": 0,
+          "accounts": 2,
+          "paid": 0,
+          "rate": null
+        },
+        "solana-company": {
+          "sol": 156.4372,
+          "stake": 1067186.004,
+          "accounts": 31,
+          "paid": 18,
+          "rate": 0.049954
+        },
+        "vaneck-vsol": {
+          "sol": 24.5798,
+          "stake": 152469.4197,
+          "accounts": 816,
+          "paid": 585,
+          "rate": 0.054937
+        },
+        "virtune": {
+          "sol": 38.3474,
+          "stake": 272167.6885,
+          "accounts": 97,
+          "paid": 94,
+          "rate": 0.048014
+        }
+      }
+    },
+    {
+      "epoch": 1111,
+      "start": "2026-12-10T21:33:15.000Z",
+      "seconds": 92724,
+      "holders": {
+        "21shares-asol": {
+          "sol": 641.5629,
+          "stake": 4445945.7896,
+          "accounts": 71,
+          "paid": 44,
+          "rate": 0.049112
+        },
+        "21shares-tsol": {
+          "sol": 6.1659,
+          "stake": 49973.4417,
+          "accounts": 19,
+          "paid": 12,
+          "rate": 0.041993
+        },
+        "3iq-solq": {
+          "sol": 86.8707,
+          "stake": 1019446.2039,
+          "accounts": 43,
+          "paid": 6,
+          "rate": 0.029002
+        },
+        "bitwise-bsol-eu": {
+          "sol": 13.4494,
+          "stake": 98644.5877,
+          "accounts": 21,
+          "paid": 17,
+          "rate": 0.046402
+        },
+        "bitwise-bsol": {
+          "sol": 1481.9563,
+          "stake": 9840297.8941,
+          "accounts": 139,
+          "paid": 133,
+          "rate": 0.051255
+        },
+        "bitwise-esol": {
+          "sol": 0,
+          "stake": 0,
+          "accounts": 2,
+          "paid": 0,
+          "rate": null
+        },
+        "fidelity-fsol": {
+          "sol": 256.384,
+          "stake": 1750629.0581,
+          "accounts": 107,
+          "paid": 92,
+          "rate": 0.049844
+        },
+        "forward-industries": {
+          "sol": 0,
+          "stake": 0,
+          "accounts": 1,
+          "paid": 0,
+          "rate": null
+        },
+        "franklin-soez": {
+          "sol": 16.8012,
+          "stake": 138396.0858,
+          "accounts": 14,
+          "paid": 11,
+          "rate": 0.041317
+        },
+        "grayscale-gsol": {
+          "sol": 183.863,
+          "stake": 1303423.2504,
+          "accounts": 145,
+          "paid": 141,
+          "rate": 0.048009
+        },
+        "hashdex-nciq": {
+          "sol": 6.1629,
+          "stake": 45953.6995,
+          "accounts": 10,
+          "paid": 4,
+          "rate": 0.045643
+        },
+        "invesco-qsol": {
+          "sol": 3.0299,
+          "stake": 23600.4379,
+          "accounts": 21,
+          "paid": 7,
+          "rate": 0.043694
+        },
+        "mobcast-holdings-inc": {
+          "sol": 10.1808,
+          "stake": 72223.2733,
+          "accounts": 3,
+          "paid": 3,
+          "rate": 0.047975
+        },
+        "morgan-stanley-msol": {
+          "sol": 59.1352,
+          "stake": 449503.2969,
+          "accounts": 9,
+          "paid": 9,
+          "rate": 0.044774
+        },
+        "purpose-soll": {
+          "sol": 29.469,
+          "stake": 226058.044,
+          "accounts": 9,
+          "paid": 8,
+          "rate": 0.044367
+        },
+        "rex-osprey-ssk": {
+          "sol": 23.715,
+          "stake": 168378.0434,
+          "accounts": 3,
+          "paid": 3,
+          "rate": 0.047935
+        },
+        "sharps-technology": {
+          "sol": 0,
+          "stake": 0,
+          "accounts": 2,
+          "paid": 0,
+          "rate": null
+        },
+        "solana-company": {
+          "sol": 151.858,
+          "stake": 1067029.8308,
+          "accounts": 31,
+          "paid": 18,
+          "rate": 0.048437
+        },
+        "vaneck-vsol": {
+          "sol": 22.0176,
+          "stake": 152444.9289,
+          "accounts": 816,
+          "paid": 585,
+          "rate": 0.049155
+        },
+        "virtune": {
+          "sol": 36.5828,
+          "stake": 272130.7551,
+          "accounts": 97,
+          "paid": 94,
+          "rate": 0.045752
+        }
+      }
+    },
     {
       "epoch": 1110,
       "start": "2026-12-09T19:48:53.000Z",
@@ -1176,300 +1470,6 @@
           "accounts": 97,
           "paid": 94,
           "rate": 0.045114
-        }
-      }
-    },
-    {
-      "epoch": 1102,
-      "start": "2026-12-01T06:25:59.000Z",
-      "seconds": 92596,
-      "holders": {
-        "21shares-asol": {
-          "sol": 626.8381,
-          "stake": 4440248.1058,
-          "accounts": 71,
-          "paid": 45,
-          "rate": 0.048113
-        },
-        "21shares-tsol": {
-          "sol": 7.0907,
-          "stake": 49911.0001,
-          "accounts": 19,
-          "paid": 12,
-          "rate": 0.048418
-        },
-        "3iq-solq": {
-          "sol": 81.3876,
-          "stake": 981645.3648,
-          "accounts": 47,
-          "paid": 4,
-          "rate": 0.028256
-        },
-        "bitwise-bsol-eu": {
-          "sol": 12.2511,
-          "stake": 91672.065,
-          "accounts": 20,
-          "paid": 16,
-          "rate": 0.045546
-        },
-        "bitwise-bsol": {
-          "sol": 1469.5881,
-          "stake": 10021074.056,
-          "accounts": 139,
-          "paid": 138,
-          "rate": 0.04998
-        },
-        "bitwise-esol": {
-          "sol": 0,
-          "stake": 0,
-          "accounts": 2,
-          "paid": 0,
-          "rate": null
-        },
-        "fidelity-fsol": {
-          "sol": 277.7484,
-          "stake": 1881765.0842,
-          "accounts": 108,
-          "paid": 96,
-          "rate": 0.050303
-        },
-        "forward-industries": {
-          "sol": 0,
-          "stake": 0,
-          "accounts": 1,
-          "paid": 0,
-          "rate": null
-        },
-        "franklin-soez": {
-          "sol": 15.0179,
-          "stake": 138224.8757,
-          "accounts": 14,
-          "paid": 11,
-          "rate": 0.037028
-        },
-        "grayscale-gsol": {
-          "sol": 189.3399,
-          "stake": 1300332.1606,
-          "accounts": 145,
-          "paid": 141,
-          "rate": 0.049625
-        },
-        "hashdex-nciq": {
-          "sol": 5.4471,
-          "stake": 41385.8674,
-          "accounts": 9,
-          "paid": 3,
-          "rate": 0.044856
-        },
-        "invesco-qsol": {
-          "sol": 2.91,
-          "stake": 23573.1861,
-          "accounts": 21,
-          "paid": 7,
-          "rate": 0.042071
-        },
-        "mobcast-holdings-inc": {
-          "sol": 9.9938,
-          "stake": 67546.0669,
-          "accounts": 3,
-          "paid": 2,
-          "rate": 0.050425
-        },
-        "morgan-stanley-msol": {
-          "sol": 61.8015,
-          "stake": 447546.3635,
-          "accounts": 9,
-          "paid": 9,
-          "rate": 0.047062
-        },
-        "purpose-soll": {
-          "sol": 43.854,
-          "stake": 225754.9672,
-          "accounts": 9,
-          "paid": 8,
-          "rate": 0.066204
-        },
-        "rex-osprey-ssk": {
-          "sol": 18.9781,
-          "stake": 133339.1405,
-          "accounts": 3,
-          "paid": 2,
-          "rate": 0.048507
-        },
-        "sharps-technology": {
-          "sol": 0,
-          "stake": 0,
-          "accounts": 2,
-          "paid": 0,
-          "rate": null
-        },
-        "solana-company": {
-          "sol": 166.6134,
-          "stake": 1119353.0378,
-          "accounts": 30,
-          "paid": 15,
-          "rate": 0.050729
-        },
-        "vaneck-vsol": {
-          "sol": 22.2438,
-          "stake": 152227.7936,
-          "accounts": 816,
-          "paid": 585,
-          "rate": 0.0498
-        },
-        "virtune": {
-          "sol": 34.4038,
-          "stake": 259178.0613,
-          "accounts": 97,
-          "paid": 94,
-          "rate": 0.04524
-        }
-      }
-    },
-    {
-      "epoch": 1101,
-      "start": "2026-11-30T04:44:34.000Z",
-      "seconds": 92485,
-      "holders": {
-        "21shares-asol": {
-          "sol": 618.6065,
-          "stake": 4457959.5826,
-          "accounts": 71,
-          "paid": 46,
-          "rate": 0.047349
-        },
-        "21shares-tsol": {
-          "sol": 7.095,
-          "stake": 49903.8742,
-          "accounts": 19,
-          "paid": 12,
-          "rate": 0.048512
-        },
-        "3iq-solq": {
-          "sol": 84.6708,
-          "stake": 957559.3319,
-          "accounts": 47,
-          "paid": 3,
-          "rate": 0.030172
-        },
-        "bitwise-bsol-eu": {
-          "sol": 12.4513,
-          "stake": 91659.5982,
-          "accounts": 20,
-          "paid": 16,
-          "rate": 0.046352
-        },
-        "bitwise-bsol": {
-          "sol": 1448.8102,
-          "stake": 10019616.1523,
-          "accounts": 139,
-          "paid": 138,
-          "rate": 0.049339
-        },
-        "bitwise-esol": {
-          "sol": 0,
-          "stake": 0,
-          "accounts": 2,
-          "paid": 0,
-          "rate": null
-        },
-        "fidelity-fsol": {
-          "sol": 270.326,
-          "stake": 1883021.0191,
-          "accounts": 108,
-          "paid": 97,
-          "rate": 0.048985
-        },
-        "forward-industries": {
-          "sol": 0,
-          "stake": 0,
-          "accounts": 1,
-          "paid": 0,
-          "rate": null
-        },
-        "franklin-soez": {
-          "sol": 20.5545,
-          "stake": 138204.1173,
-          "accounts": 14,
-          "paid": 11,
-          "rate": 0.050748
-        },
-        "grayscale-gsol": {
-          "sol": 182.2542,
-          "stake": 1300148.0917,
-          "accounts": 145,
-          "paid": 141,
-          "rate": 0.047832
-        },
-        "hashdex-nciq": {
-          "sol": 5.5347,
-          "stake": 41380.3057,
-          "accounts": 9,
-          "paid": 3,
-          "rate": 0.045639
-        },
-        "invesco-qsol": {
-          "sol": 3.0144,
-          "stake": 23570.111,
-          "accounts": 21,
-          "paid": 7,
-          "rate": 0.043639
-        },
-        "mobcast-holdings-inc": {
-          "sol": 8.7016,
-          "stake": 67537.1119,
-          "accounts": 3,
-          "paid": 2,
-          "rate": 0.043963
-        },
-        "morgan-stanley-msol": {
-          "sol": 63.4968,
-          "stake": 447471.0266,
-          "accounts": 9,
-          "paid": 9,
-          "rate": 0.048419
-        },
-        "purpose-soll": {
-          "sol": 32.22,
-          "stake": 225720.7171,
-          "accounts": 9,
-          "paid": 8,
-          "rate": 0.048706
-        },
-        "rex-osprey-ssk": {
-          "sol": 16.5043,
-          "stake": 133322.378,
-          "accounts": 3,
-          "paid": 2,
-          "rate": 0.04224
-        },
-        "sharps-technology": {
-          "sol": 0,
-          "stake": 0,
-          "accounts": 2,
-          "paid": 0,
-          "rate": null
-        },
-        "solana-company": {
-          "sol": 161.4214,
-          "stake": 1131689.8484,
-          "accounts": 30,
-          "paid": 17,
-          "rate": 0.048671
-        },
-        "vaneck-vsol": {
-          "sol": 21.2659,
-          "stake": 152205.696,
-          "accounts": 816,
-          "paid": 585,
-          "rate": 0.047674
-        },
-        "virtune": {
-          "sol": 34.8841,
-          "stake": 259142.9464,
-          "accounts": 97,
-          "paid": 94,
-          "rate": 0.045933
         }
       }
     }
