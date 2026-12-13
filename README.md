@@ -10,6 +10,22 @@ Built for Coingecko's Long Tail hackathon, Analytics track, starting 3 December 
 
 *GIF 1, the home page. Every tile is a SOL ETF, filled up to the share of its reported SOL that we find at its addresses. Press Replay and the latest real transfers come in one by one, each lighting up its fund.*
 
+## Try it in a minute
+
+- **[Count the coins yourself](https://proof-of-treasury.vercel.app/etfs?verify=1#mon).** Your browser re-reads every account of the 16 SOL ETFs on Solana and adds them up, in about three seconds.
+- **[See where the SOL went](https://proof-of-treasury.vercel.app/flows/7d).** What went into and out of the ETFs in a week, on one card that is ready to post.
+- **[Ask why an address is Fidelity's](https://proof-of-treasury.vercel.app/entity/fidelity-fsol#why).** The fund reported $9.27M going out for 8 December. Two days later 154,439 SOL left its wallet: $60.02 a SOL, against a close of $59.89 on the 8th.
+- **[Move the price of SOL](https://proof-of-treasury.vercel.app/treasuries).** Treasury companies are here too. See which ones trade below the crypto they hold, and how that changes with the price.
+
+## Who it is for
+
+People who follow the money in these funds and companies and do not read block explorers.
+
+- **Fund investors** see whether the SOL a fund reports is at its addresses, and what that SOL cost on the day it arrived.
+- **Traders** see SOL going into and out of the ETFs over a day, a week or a month, with the six funds that the usual US tables leave out.
+- **Journalists** get figures they can quote. Press X and each one names its source, and every transfer links to its transaction.
+- **Analysts** get the addresses with the evidence for each, and a JSON feed to check their own numbers against.
+
 ## The problem
 
 <!-- figures:problem -->

@@ -108,8 +108,19 @@ export default function Overview() {
                 that {etfs.holders} SOL ETFs report sits at their addresses, read at Solana slot <span className="tabular-nums">{f.num(slot)}</span>.
               </p>
             ) : null}
+            {/* the count and the companies, one click from the first screen: plain links, nothing is read until one is pressed */}
+            <p className="mt-4 flex flex-wrap items-center gap-2 text-[12px] font-semibold tracking-wider">
+              <Link href="/etfs?verify=1#mon" prefetch={false} className="flex h-8 items-center border border-accent bg-accent px-3 text-accent-foreground hover:brightness-110">
+                &#9654; VERIFY {etfs.holders} SOL ETFS NOW
+              </Link>
+              {md ? (
+                <Link href="/treasuries" data-source={dataSource("cg-treasury-coin")} className="flex h-8 items-center border border-border-strong bg-panel-head px-3 text-foreground hover:border-accent hover:text-accent">
+                  {md.companies.length} TREASURY COMPANIES &rarr;
+                </Link>
+              ) : null}
+            </p>
             <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-muted-foreground">
-              Held by {map.holders} funds, companies and governments at {(feed?.addresses ?? stats.wallets).toLocaleString("en-US")} addresses we traced. Read on every chain
+              Held by {map.holders} funds, treasury companies and governments at {(feed?.addresses ?? stats.wallets).toLocaleString("en-US")} addresses we traced. Read on every chain
               each day, checked against what they disclose, and watched live. <PriceStamp at={md?.fetched_at ?? price?.at ?? null} />
             </p>
             {fd ? (
