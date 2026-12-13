@@ -44,7 +44,7 @@ Underneath is a list we built by hand: the addresses of every holder we could tr
 ### Read the day's ETF flows in one click
 
 <!-- figures:flows -->
-If you are new to on-chain data, or just busy, start here. One button on the home page opens the SOL that went into and out of 14 ETFs over 24 hours, 7 days or 30 days, read from their addresses. Eight of them trade in the US. The other six are listed in Canada, Germany, Sweden and Switzerland, so the usual US tables leave them out. Open a fund to see its largest transactions. The card has its own link and a PNG, so the next post can be yours.
+If you are new to on-chain data, or just busy, start here. One button on the home page opens the SOL that went into and out of 15 ETFs over 24 hours, 7 days or 30 days, read from their addresses. Nine of them trade in the US. The other six are listed in Canada, Germany, Sweden and Switzerland, so the usual US tables leave them out. Open a fund to see its largest transactions. The card has its own link and a PNG, so the next post can be yours.
 <!-- /figures:flows -->
 
 ![The flow card](docs/gifs/flow-card.gif)
@@ -54,7 +54,7 @@ If you are new to on-chain data, or just busy, start here. One button on the hom
 ### Count the coins yourself
 
 <!-- figures:verify -->
-Type `verify etfs`, or press the button on the home page. Your browser re-reads all 1,725 accounts of the 16 SOL ETFs in a few seconds, adds them up and stamps each fund whose total still matches our daily read. Every other holder has the same button on its own page, on Bitcoin, six EVM chains and Hyperliquid too.
+Type `verify etfs`, or press the button on the home page. Your browser re-reads all 1,755 accounts of the 16 SOL ETFs in a few seconds, adds them up and stamps each fund whose total still matches our daily read. Every other holder has the same button on its own page, on Bitcoin, six EVM chains and Hyperliquid too.
 <!-- /figures:verify -->
 
 ![verify etfs](docs/gifs/etf-monitor.gif)
@@ -90,17 +90,17 @@ A second test uses a company. We committed a Forward Industries wallet on [4 Dec
 ## What the data says
 
 <!-- figures:data -->
-The data in this repository, as of 13 Dec 2026, 06:33 UTC: balances at Solana slot 480,898,815, Coingecko prices of 05:54 UTC. `npm start` shows these figures. The live site reads everything again twice a day, so the links show newer ones.
+The data in this repository, as of 13 Dec 2026, 21:37 UTC: balances at Solana slot 481,149,561, Coingecko prices of 20:53 UTC. `npm start` shows these figures. The live site reads everything again twice a day, so the links show newer ones.
 
 | Finding | Behind it | Live |
 | --- | --- | --- |
-| **$6.4B** traced to 2,939 addresses | Held by 55 funds, companies and governments on nine chains. | [Home](https://proof-of-treasury.vercel.app/) |
-| **20.39M SOL** at the ETFs' addresses, against the 21.02M they report | 13 of the 16 funds hold 98% or more of their figure. FSOL reads 88% because its figure is from 30 Sep 2026: its addresses held 100.9% of it on 1 Oct 2026. NCIQ (33%) and SSK (34%) are not fully traced yet. | [ETFs](https://proof-of-treasury.vercel.app/etfs) |
-| **-204,833 SOL** net in 7 days | 14 ETFs took in 213,265 SOL and paid out 418,098 (-$12.3M). The largest: BSOL -194,087 and FSOL -94,597. | [Flow card](https://proof-of-treasury.vercel.app/flows/7d) |
-| The ETFs' SOL arrived at **2.0 times** today's price | An estimated $117.91 a SOL on average, against $58.12: -$1B on paper. Covers 17.19M SOL, each lot dated on-chain and priced at Coingecko's SOL price on the day it arrived, which can differ from what was actually paid. | [Entry prices](https://proof-of-treasury.vercel.app/etfs#cost) |
+| **$6.4B** traced to 2,969 addresses | Held by 55 funds, companies and governments on nine chains. | [Home](https://proof-of-treasury.vercel.app/) |
+| **20.75M SOL** at the ETFs' addresses, against the 21.02M they report | 14 of the 16 funds hold 98% or more of their figure. FSOL reads 88% because its figure is from 30 Sep 2026: its addresses held 100.9% of it on 1 Oct 2026. NCIQ (60%) is not fully traced yet. | [ETFs](https://proof-of-treasury.vercel.app/etfs) |
+| **-204,835 SOL** net in 7 days | 15 ETFs took in 213,264 SOL and paid out 418,098 (-$12.3M). The largest: BSOL -194,087 and FSOL -94,597. | [Flow card](https://proof-of-treasury.vercel.app/flows/7d) |
+| The ETFs' SOL arrived at **2.1 times** today's price | An estimated $118.87 a SOL on average, against $57.94: -$1.1B on paper. Covers 17.52M SOL, each lot dated on-chain and priced at Coingecko's SOL price on the day it arrived, which can differ from what was actually paid. | [Entry prices](https://proof-of-treasury.vercel.app/etfs#cost) |
 | **21 of 73** treasury companies trade below their crypto | Their mNAV on Coingecko is under 1. | [mNAV Lab](https://proof-of-treasury.vercel.app/treasuries) |
-| Coingecko and Solana RPC agree on **1,784 of 1,788** balances | 225 wallets and 1,563 stake accounts on Solana, each read by both and compared to 0.01 SOL. | [How](https://proof-of-treasury.vercel.app/methodology#read-twice) |
-| Three validators hold **65.5%** of the stake | Funds and companies stake 21.09M SOL with 29 validators, 44.1% of it with ones that publish no name. | [Staking](https://proof-of-treasury.vercel.app/staking) |
+| Coingecko and Solana RPC agree on **1,818 of 1,818** balances | 235 wallets and 1,583 stake accounts on Solana, each read by both and compared to 0.01 SOL. | [How](https://proof-of-treasury.vercel.app/methodology#read-twice) |
+| Three validators hold **64.4%** of the stake | Funds and companies stake 21.45M SOL with 32 validators, 43.4% of it with ones that publish no name. | [Staking](https://proof-of-treasury.vercel.app/staking) |
 <!-- /figures:data -->
 
 ## Beyond Solana
@@ -152,7 +152,7 @@ Powered by [Coingecko API](https://www.coingecko.com/en/api?utm_source=proof-of-
 A staking fund's SOL does not show up in a wallet balance. It sits in stake accounts, up to a few hundred per fund, so the work is to find every account a fund's keys control and follow it through splits, merges and handovers. Any Solana mainnet RPC works.
 
 <!-- figures:readings -->
-Balances are read more than once. Coingecko's wallet API and a Solana node each read 225 wallets and 1,563 stake accounts, and they agree on 1,784 of 1,788. Your browser can then read all 1,725 accounts of the SOL ETFs again, live from Solana.
+Balances are read more than once. Coingecko's wallet API and a Solana node each read 235 wallets and 1,583 stake accounts, and they agree on 1,818 of 1,818. Your browser can then read all 1,755 accounts of the SOL ETFs again, live from Solana.
 <!-- /figures:readings -->
 
 The four that differ in the [13 December morning snapshot](https://github.com/friendlyfiree/proof-of-treasury/blob/1d1df96/data/coingecko/solana-wallets.json) are VanEck stake accounts, 0.04 SOL apart each. A staking reward had reached the chain and Coingecko's copy had not caught up yet. Asked again the same morning, all four matched.

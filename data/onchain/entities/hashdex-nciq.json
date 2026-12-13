@@ -1,32 +1,33 @@
 {
   "entity_id": "hashdex-nciq",
   "name": "Hashdex Nasdaq CME Crypto Index ETF",
-  "slot": 480898815,
-  "fetched_at": "2026-12-13T05:58:29.860Z",
+  "slot": 481149561,
+  "fetched_at": "2026-12-13T20:55:57.458Z",
   "address_kinds": {
-    "stake_account": 10
+    "stake_account": 10,
+    "wallet": 1
   },
   "totals": {
-    "wallet_sol": 0,
-    "stake_sol": 48609.7603,
+    "wallet_sol": 0.1931,
+    "stake_sol": 87545.7308,
     "lst_sol": 0,
     "lst_unvalued": [],
-    "total_sol": 48609.7603,
-    "active_stake_sol": 45423.5659,
-    "staked_share": 0.9345,
-    "stake_accounts": 10,
-    "stake_accounts_via_authority": 0
+    "total_sol": 87545.9239,
+    "active_stake_sol": 84359.1735,
+    "staked_share": 0.9636,
+    "stake_accounts": 11,
+    "stake_accounts_via_authority": 1
   },
   "comparison": {
     "disclosed_sol": 147026.48,
     "disclosed_as_of": "2026-12-11",
     "disclosed_source": "https://www.hashdex-etfs.com/nciq",
-    "coverage": 0.3306
+    "coverage": 0.5954
   },
   "validators": [
     {
       "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
-      "delegated_sol": 45423.5659
+      "delegated_sol": 84359.1735
     }
   ],
   "wallets": [
@@ -99,9 +100,39 @@
       "owner_program": "Stake11111111111111111111111111111111111111",
       "lamports": 4519557673241,
       "sol": 4519.5577
+    },
+    {
+      "address": "2G5ktHg9gMtcCGzPfXgZSbjmdeeraRv8rGMcikU2AaJq",
+      "kind": "wallet",
+      "owner_program": "11111111111111111111111111111111",
+      "lamports": 193087360,
+      "sol": 0.1931,
+      "reading": {
+        "source": "coingecko",
+        "reason": null,
+        "rpc_sol": 0.1931,
+        "coingecko_sol": 0.1931,
+        "rpc_at": "2026-12-13T20:55:57.458Z",
+        "coingecko_at": "2026-12-13T20:58:29.011Z"
+      }
     }
   ],
   "stake_accounts": [
+    {
+      "address": "3Ts6r2HwJuY8w5p99YazeWPriu7cfsaqmTEXiTYrUkGV",
+      "lamports": 38935970479666,
+      "staker": "2G5ktHg9gMtcCGzPfXgZSbjmdeeraRv8rGMcikU2AaJq",
+      "withdrawer": "2G5ktHg9gMtcCGzPfXgZSbjmdeeraRv8rGMcikU2AaJq",
+      "voter": "AaVsZUEnrHUZoXC2oVgTY3GF5GGhzCTBGrjpBtuUWy1H",
+      "status": "active",
+      "delegated_lamports": 38935607627388,
+      "activation_epoch": "1009",
+      "deactivation_epoch": "18446744073709551615",
+      "found_via": "withdraw_authority",
+      "sol": 38935.9705,
+      "source": "coingecko",
+      "coingecko_sol": 38935.9705
+    },
     {
       "address": "j9Jorxst48rm8RMN5LpzVx8ocnV2c96s1ECEN1gT3vM",
       "lamports": 33196441862789,
