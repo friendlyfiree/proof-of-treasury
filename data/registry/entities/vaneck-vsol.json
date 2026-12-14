@@ -18,7 +18,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to VanEck Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to VanEck Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 816 of the fund's stake accounts; its stake accounts alone hold 82% of the fund's disclosed SOL"
+        },
+        {
+          "type": "onchain",
+          "description": "Staker and withdrawer of the fund's stake account 134T1q29",
+          "url": "https://solscan.io/account/134T1q291h8zybfEg76DMA4UL8Jt8SzDA3m6hFeVgnuN"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts hold 152,496 SOL, 82% of the fund's disclosed holdings",
+          "url": "https://solscan.io/account/2Jg2HvW3Sy7xc5ysEsyHyKSncviMNFM59tZHZtAB5oUv"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 186,233 SOL on 13 Dec 2026, against 185,989 SOL disclosed by the issuer as of 3 Dec 2026 (100.1%)",
+          "url": "https://www.vaneck.com/us/en/investments/solana-etf-vsol/holdings/"
         }
       ],
       "added": "2026-12-05"

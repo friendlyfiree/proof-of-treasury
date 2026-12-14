@@ -18,7 +18,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 7YX2AYsc (staker and withdrawer); delegated to validator 6XtfZoG7, which is staked almost only by this fund (95%); its key moved SOL directly with 1 other account of the fund; its key is linked to 1 other key of the fund through the shared counterparty CXKV2bcR"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 7YX2AYsc on 14 Feb 2024; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4EUBoXbvtiNdoGLoaBqh4DetPpYWAXs3sfLC3nVHe1LzFhGyis63ZNvKqTw2fvg4N89tA8gkAYskxhtvmY7tbR8Q"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 6XtfZoG7, whose active stake is 95% from this fund's accounts (390,227 of 411,792 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy"
+        },
+        {
+          "type": "onchain",
+          "description": "3,700 SOL from 2Gpekhiu to the fund's H96AhYp7 on 15 Sep 2025",
+          "url": "https://solscan.io/tx/uqBqTmLe1yuUrKG5bRtAtXxjRrVEgAwsaZpfv4t5v2htKqA2Tg1ibVDpES2THNHBtd98bntLgjTbqEBmyog818h"
+        },
+        {
+          "type": "onchain",
+          "description": "1,372 SOL from key 7YX2AYsc's accounts to CXKV2bcR on 16 Sep 2025; CXKV2bcR also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2mD8RC1GciCXG9ehazTkLoM4LYpYAVM5UDwsCUBJ9qiFtsJVsbA8z9hAutW2jdHt3m4La3ymjYpmeTLfw3nKF7FH"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -32,7 +57,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 6 other keys of the fund; its stake accounts sit on validator 6XtfZoG7, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account CQa92Nrs on 4 Dec 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/7ugobHh28e6GhRGjbeqPV2JARee7iPWrWjnh2uYZSB26hUCCLSf6V6Fm8GFWuzLJr9GFWGo7bafwSxiXXgPpjoX"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 3f892jCZ activated by the custodian on 4 Dec 2025 22:04 UTC together with 6 other keys of this fund",
+          "url": "https://solscan.io/tx/5BC1r57vSTfndyFcGG4GDpqcAPQ36NFvLK3HdVbfzEun9P93ynGBZg8o6oAdRcKLEJLiREozL9KRvKwSpCAbh2WR"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator 6XtfZoG7, whose active stake is 95% from this fund's accounts",
+          "url": "https://solscan.io/account/6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -46,7 +91,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key KTP6Qqjk (staker and withdrawer); delegated to validator 6XtfZoG7, which is staked almost only by this fund (95%); its key was activated together with 13 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key KTP6Qqjk on 4 Dec 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/55yEN7MzZnsMaWoFcCkMM8zypWLj5rXPk8Dppqnf8qReDdU8hVicsCfzANyWcWGv5xSnjty7iH2n6TzLknpZmNmM"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 6XtfZoG7, whose active stake is 95% from this fund's accounts (390,227 of 411,792 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy"
+        },
+        {
+          "type": "onchain",
+          "description": "Key KTP6Qqjk activated by the custodian on 4 Dec 2025 22:21 UTC together with 13 other keys of this fund",
+          "url": "https://solscan.io/tx/5kgQUprDedP4JiMmE6wjnJ5XpvxrvgAt3TvzL7r2GY2wjfbbiCmP1BBCeuCaMdpo9KkV7ZttxMNx3KRPZVe6BPJQ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -60,7 +125,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 13 other keys of the fund; is linked to 2 other keys of the fund through the shared counterparty DiJHu3T6; its stake accounts sit on validator 6XtfZoG7, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account FTAVPxZe on 4 Dec 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5X8oStUiNg6SbnGwbjL5oHs2rBoAiq2uK93MQWSE94Cj8y4uiJd4VG4s5y5QJNqknwYZJzvqML9NzUfCA5nFVpxW"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 6X1TmK7B activated by the custodian on 4 Dec 2025 22:21 UTC together with 13 other keys of this fund",
+          "url": "https://solscan.io/tx/22bsQQZfiiiynPasDrTzXntNmjUJL1S3nDkGE437A4uU1UWGi9HjtW5jTePb3dCdhMDGjGvXALNVQN2k8qto1ENn"
+        },
+        {
+          "type": "onchain",
+          "description": "14.45 SOL from key 6X1TmK7B's accounts to DiJHu3T6 on 31 Mar 2026; DiJHu3T6 also moved SOL with 2 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/3JBLtT8VWZvLTMmi4CuZvww1i9Ke5rpAuAztqY7pfC7dshzc2HcH4U6zmj9CyimgEXmwn6xypmLAM7STWE7mBnDt"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator 6XtfZoG7, whose active stake is 95% from this fund's accounts",
+          "url": "https://solscan.io/account/6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -74,7 +164,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 6SfoP4qo (staker and withdrawer); its key moved SOL directly with 2 other accounts of the fund; its key was activated together with 28 other keys of the fund; its key is linked to 7 other keys of the fund through the shared counterparty FLYMw1mZ"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 6SfoP4qo on 12 Sep 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4yFe9p6Ucbx35LdeWqPYJK6X8dxmNtdMjchettLdHUvt3KpvdrUyLb1YzDEkYYQ15Zdus4FaeVHT62zuL2fj785P"
+        },
+        {
+          "type": "onchain",
+          "description": "3,700 SOL from 6kJdwWij to the fund's GcydLEUt on 16 Sep 2025",
+          "url": "https://solscan.io/tx/PFhDGaRBgPfQ6bNGdu9rtvcKzR5wJUPX8HvVKzoc3pJMa9R2STWFfBdMrot7HKAkxKPjNz8faBw8xEt8z6Q1Eg9"
+        },
+        {
+          "type": "onchain",
+          "description": "3,700 SOL from 6kJdwWij to the fund's A76BTndq on 15 Sep 2025",
+          "url": "https://solscan.io/tx/57Th7gmSWF2RMZyrsKvk5TFyXJaSQtgyGfmr6LMFUFV3ftb1NMCc4KNmbiBT8soXrQB8j78L2fQJwkMkZ5WZ83xS"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 6SfoP4qo activated by the custodian on 12 Sep 2025 15:30 UTC together with 28 other keys of this fund",
+          "url": "https://solscan.io/tx/4PCPRbC9EcQPN1gQsPAWyeNK8NaEZdE1nGDcGeYmNFwCAFqCFXzxJXhdZbkHQ4HQgSje1Tht2VQfJjnmxNNFTfyt"
+        },
+        {
+          "type": "onchain",
+          "description": "168 SOL from key 6SfoP4qo's accounts to FLYMw1mZ on 29 Oct 2026; FLYMw1mZ also moved SOL with 7 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/3xWePahPx4wUuTkSfp4xVr9EAPtrdZ9UasDj9cscy9to5mqyphfvXQHhPPQZTbAqJ2Nm8CeSW9C6Np95MJEmUSmp"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -88,7 +208,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key AtztWvnV (staker and withdrawer); delegated to validator 3RGSTMXn, which is staked almost only by this fund (100%); its key was activated together with 33 other keys of the fund; its key is linked to 25 other keys of the fund through the shared counterparty HrVSQxLT"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key AtztWvnV on 24 Nov 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5aAYQ9Cem5LBYV57uE9dzh8GMG6fVp6czr275KCu8J73U2abVvoy3YTyUtncYdP9rMHZt18C7zkdNZdd4SDWDHH"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 3RGSTMXn, whose active stake is 100% from this fund's accounts (891,447 of 891,447 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y"
+        },
+        {
+          "type": "onchain",
+          "description": "Key AtztWvnV activated by the custodian on 24 Nov 2025 21:54 UTC together with 33 other keys of this fund",
+          "url": "https://solscan.io/tx/5Tt7H5xaV84eTei5YmrsKCCocruuGBgwezcrFeRjddnccY9ZNw6G8kRiFtsvGWwgbxZEj8nbFfhXgeUfPZZJYCVv"
+        },
+        {
+          "type": "onchain",
+          "description": "1,569 SOL from key AtztWvnV's accounts to HrVSQxLT on 29 Jan 2026; HrVSQxLT also moved SOL with 25 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/27PNBgbvmXFwTdVXNuFEhHmsf7rmzx63SpRLYRtoMWp2uY68ypWAzLp7tUUzbAUzVAUhsR7wytQ3iwEw2UB4xmjJ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -102,7 +247,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 6 other keys of the fund; its stake accounts sit on validator 6XtfZoG7, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account C1dxaPB3 on 4 Dec 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5TV2FRENu7nHvU3pcdH1zuW6icd9z46ztWLpHEvWsK8fSnWJ8LvH6GF8NZ2SKuq3VSkdA2nWoxCKhZxv7QwrLAAm"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 7hX1YXi1 activated by the custodian on 4 Dec 2025 22:02 UTC together with 6 other keys of this fund",
+          "url": "https://solscan.io/tx/2WbP9fzgxcdVZsYtwpJxESY6JtKFenaZkYWC7yfB2YuDX5yZ1ephwHoKcyMoTkVV9gTdaRsvQKhAHtWzgELapK7T"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator 6XtfZoG7, whose active stake is 95% from this fund's accounts",
+          "url": "https://solscan.io/account/6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -116,7 +281,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; its stake accounts sit on validator 3RGSTMXn, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account JB1hUV3N on 12 Nov 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3LjK9MYQdecqf4xP262jExdnCgCbCRAPPCK3zjpxzdKPb5tkFZev6JwmyXYwik53Yzh35X5odZnPQVJddvxSyr6Q"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator 3RGSTMXn, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -130,7 +310,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 8jGh5CT5 (staker and withdrawer); delegated to validator 3RGSTMXn, which is staked almost only by this fund (100%); its key was activated together with 33 other keys of the fund; its key is linked to 7 other keys of the fund through the shared counterparty FLYMw1mZ"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account whose staker and withdrawer is key 8jGh5CT5",
+          "url": "https://solscan.io/account/8DizJzQBEgZ46nnrtWm7EhMuQaGQuSoWU3TqV47S28GG"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 3RGSTMXn, whose active stake is 100% from this fund's accounts (891,447 of 891,447 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 8jGh5CT5 activated by the custodian on 24 Nov 2025 21:53 UTC together with 33 other keys of this fund",
+          "url": "https://solscan.io/tx/rLg7pZmMjtrQkspLqzqz7sqiLbj4GbAEJbsGXdubPuZnNW6YB1bri17o1NBbLt9Kr2WLN55mwkgvk51VqkAL3na"
+        },
+        {
+          "type": "onchain",
+          "description": "3,762 SOL from key 8jGh5CT5's accounts to FLYMw1mZ on 13 Mar 2026; FLYMw1mZ also moved SOL with 7 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/r7F6wQ56UUxedWEJoqpBH41Fqqj7B5xExbCb9k7o7fdBDXG5pddZvMymJoPqkRih2jJe3PzkhbRWFompjezTjwi"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -144,7 +349,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 33 other keys of the fund; is linked to 7 other keys of the fund through the shared counterparty FLYMw1mZ; its stake accounts sit on validator 3RGSTMXn, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 8DizJzQB on 14 Dec 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3UjiJdp76xekwPBSKf9dMStUbKW82wR4ozBf1jZNFkCGdBD7ohS2bdjrTDqaieCShajbqhfY53z9dhRk4BCaDFdU"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 8jGh5CT5 activated by the custodian on 24 Nov 2025 21:53 UTC together with 33 other keys of this fund",
+          "url": "https://solscan.io/tx/rLg7pZmMjtrQkspLqzqz7sqiLbj4GbAEJbsGXdubPuZnNW6YB1bri17o1NBbLt9Kr2WLN55mwkgvk51VqkAL3na"
+        },
+        {
+          "type": "onchain",
+          "description": "3,762 SOL from key 8jGh5CT5's accounts to FLYMw1mZ on 13 Mar 2026; FLYMw1mZ also moved SOL with 7 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/r7F6wQ56UUxedWEJoqpBH41Fqqj7B5xExbCb9k7o7fdBDXG5pddZvMymJoPqkRih2jJe3PzkhbRWFompjezTjwi"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator 3RGSTMXn, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -158,7 +388,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 33 other keys of the fund; is linked to 25 other keys of the fund through the shared counterparty HrVSQxLT; its stake accounts sit on validator 3RGSTMXn, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 7X5Q7wQc on 24 Nov 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5aAYQ9Cem5LBYV57uE9dzh8GMG6fVp6czr275KCu8J73U2abVvoy3YTyUtncYdP9rMHZt18C7zkdNZdd4SDWDHH"
+        },
+        {
+          "type": "onchain",
+          "description": "Key AtztWvnV activated by the custodian on 24 Nov 2025 21:54 UTC together with 33 other keys of this fund",
+          "url": "https://solscan.io/tx/5Tt7H5xaV84eTei5YmrsKCCocruuGBgwezcrFeRjddnccY9ZNw6G8kRiFtsvGWwgbxZEj8nbFfhXgeUfPZZJYCVv"
+        },
+        {
+          "type": "onchain",
+          "description": "1,569 SOL from key AtztWvnV's accounts to HrVSQxLT on 29 Jan 2026; HrVSQxLT also moved SOL with 25 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/27PNBgbvmXFwTdVXNuFEhHmsf7rmzx63SpRLYRtoMWp2uY68ypWAzLp7tUUzbAUzVAUhsR7wytQ3iwEw2UB4xmjJ"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator 3RGSTMXn, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -172,7 +427,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 7hX1YXi1 (staker and withdrawer); delegated to validator 6XtfZoG7, which is staked almost only by this fund (95%); its key was activated together with 6 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 7hX1YXi1 on 4 Dec 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5TV2FRENu7nHvU3pcdH1zuW6icd9z46ztWLpHEvWsK8fSnWJ8LvH6GF8NZ2SKuq3VSkdA2nWoxCKhZxv7QwrLAAm"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 6XtfZoG7, whose active stake is 95% from this fund's accounts (390,227 of 411,792 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 7hX1YXi1 activated by the custodian on 4 Dec 2025 22:02 UTC together with 6 other keys of this fund",
+          "url": "https://solscan.io/tx/2WbP9fzgxcdVZsYtwpJxESY6JtKFenaZkYWC7yfB2YuDX5yZ1ephwHoKcyMoTkVV9gTdaRsvQKhAHtWzgELapK7T"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -186,7 +461,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key CfGB2Ufb (staker and withdrawer); delegated to validator 3RGSTMXn, which is staked almost only by this fund (100%); its key was activated together with 23 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key CfGB2Ufb on 12 Nov 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3ADEoisz6dGifM4Q1oAoxfVcE6i4bfJcpVafb8BZNn3pv1wksGFGiTXLqfp9eNv1FvybBjmnJ8cm763LKcg4eyzc"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 3RGSTMXn, whose active stake is 100% from this fund's accounts (891,447 of 891,447 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y"
+        },
+        {
+          "type": "onchain",
+          "description": "Key CfGB2Ufb activated by the custodian on 12 Nov 2025 20:58 UTC together with 23 other keys of this fund",
+          "url": "https://solscan.io/tx/s4YUQjpoNdaKAeHUtCUEQ4h3dCC5W4sgU1EekQTAqYMGs7hdFoAzuF8XnXbi9kHuhpFKyb4hbcd1MKejqEZaWfE"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -200,7 +495,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 3f892jCZ (staker and withdrawer); delegated to validator 6XtfZoG7, which is staked almost only by this fund (95%); its key was activated together with 6 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 3f892jCZ on 4 Dec 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/7ugobHh28e6GhRGjbeqPV2JARee7iPWrWjnh2uYZSB26hUCCLSf6V6Fm8GFWuzLJr9GFWGo7bafwSxiXXgPpjoX"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 6XtfZoG7, whose active stake is 95% from this fund's accounts (390,227 of 411,792 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 3f892jCZ activated by the custodian on 4 Dec 2025 22:04 UTC together with 6 other keys of this fund",
+          "url": "https://solscan.io/tx/5BC1r57vSTfndyFcGG4GDpqcAPQ36NFvLK3HdVbfzEun9P93ynGBZg8o6oAdRcKLEJLiREozL9KRvKwSpCAbh2WR"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -214,7 +529,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 23 other keys of the fund; its stake accounts sit on validator 3RGSTMXn, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account CJarur5J on 12 Nov 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3ADEoisz6dGifM4Q1oAoxfVcE6i4bfJcpVafb8BZNn3pv1wksGFGiTXLqfp9eNv1FvybBjmnJ8cm763LKcg4eyzc"
+        },
+        {
+          "type": "onchain",
+          "description": "Key CfGB2Ufb activated by the custodian on 12 Nov 2025 20:58 UTC together with 23 other keys of this fund",
+          "url": "https://solscan.io/tx/s4YUQjpoNdaKAeHUtCUEQ4h3dCC5W4sgU1EekQTAqYMGs7hdFoAzuF8XnXbi9kHuhpFKyb4hbcd1MKejqEZaWfE"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator 3RGSTMXn, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -228,7 +563,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key s7DJn87P (staker and withdrawer); delegated to validator 3RGSTMXn, which is staked almost only by this fund (100%); its key was activated in a custodian batch that funded only this fund's keys; its key is linked to 25 other keys of the fund through the shared counterparty HrVSQxLT"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key s7DJn87P on 11 Nov 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3SnxHZhUZGPHZ8qyaF61cNEPSho6GtBrxHVrnHWzowmQi2Zi4We2RDdRMoYkqYJLbCVabwN6XsvxNDC3DZZDLZpr"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 3RGSTMXn, whose active stake is 100% from this fund's accounts (891,447 of 891,447 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y"
+        },
+        {
+          "type": "onchain",
+          "description": "Key s7DJn87P activated by the custodian on 10 Nov 2025 19:35 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/2nzNcZHdFEGTFEw1yUnxy4J49ocXwtpi12r9BbeWhhf13hgTf1Au7PzoeZDSnA1QXggoBPu5HBYMCBzHnqpVPTZM"
+        },
+        {
+          "type": "onchain",
+          "description": "1,409 SOL from key s7DJn87P's accounts to HrVSQxLT on 29 Jan 2026; HrVSQxLT also moved SOL with 25 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/3U8KmiaJPA7yXcbPM8L9VPQab4LTsN37ryZ6A4mu1GNDbLrHBmzsrT6JggzyJipLXQixTZMLnCcUg18JzwuLvSm"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -242,7 +602,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key G6WoukiM (staker and withdrawer); delegated to validator 3RGSTMXn, which is staked almost only by this fund (100%); its key was activated together with 33 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key G6WoukiM on 24 Nov 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5oqNnYzwzBsncZvvoPs9T7nzYMXjBespoBxa8ZYqFUS9bFveMdgEq42aXSdiCig9KF4DRhEo4XZoZq8fH9acSZXC"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 3RGSTMXn, whose active stake is 100% from this fund's accounts (891,447 of 891,447 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y"
+        },
+        {
+          "type": "onchain",
+          "description": "Key G6WoukiM activated by the custodian on 24 Nov 2025 21:50 UTC together with 33 other keys of this fund",
+          "url": "https://solscan.io/tx/39DBzRoK5tGzbEEYSGDb33L43g4niT9dbANHeii39YG5jGdXAwnopx93wL64RKHiqbR5N2kaQFynB6kanUJewoNo"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -256,7 +636,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 6X1TmK7B (staker and withdrawer); delegated to validator 6XtfZoG7, which is staked almost only by this fund (95%); its key was activated together with 13 other keys of the fund; its key is linked to 2 other keys of the fund through the shared counterparty DiJHu3T6"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 6X1TmK7B on 4 Dec 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5X8oStUiNg6SbnGwbjL5oHs2rBoAiq2uK93MQWSE94Cj8y4uiJd4VG4s5y5QJNqknwYZJzvqML9NzUfCA5nFVpxW"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 6XtfZoG7, whose active stake is 95% from this fund's accounts (390,227 of 411,792 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 6X1TmK7B activated by the custodian on 4 Dec 2025 22:21 UTC together with 13 other keys of this fund",
+          "url": "https://solscan.io/tx/22bsQQZfiiiynPasDrTzXntNmjUJL1S3nDkGE437A4uU1UWGi9HjtW5jTePb3dCdhMDGjGvXALNVQN2k8qto1ENn"
+        },
+        {
+          "type": "onchain",
+          "description": "14.45 SOL from key 6X1TmK7B's accounts to DiJHu3T6 on 31 Mar 2026; DiJHu3T6 also moved SOL with 2 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/3JBLtT8VWZvLTMmi4CuZvww1i9Ke5rpAuAztqY7pfC7dshzc2HcH4U6zmj9CyimgEXmwn6xypmLAM7STWE7mBnDt"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -270,7 +675,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 33 other keys of the fund; its stake accounts sit on validator 3RGSTMXn, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account EJYKhDAs on 24 Nov 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5oqNnYzwzBsncZvvoPs9T7nzYMXjBespoBxa8ZYqFUS9bFveMdgEq42aXSdiCig9KF4DRhEo4XZoZq8fH9acSZXC"
+        },
+        {
+          "type": "onchain",
+          "description": "Key G6WoukiM activated by the custodian on 24 Nov 2025 21:50 UTC together with 33 other keys of this fund",
+          "url": "https://solscan.io/tx/39DBzRoK5tGzbEEYSGDb33L43g4niT9dbANHeii39YG5jGdXAwnopx93wL64RKHiqbR5N2kaQFynB6kanUJewoNo"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator 3RGSTMXn, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -284,7 +709,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key xCNWtcPJ (staker and withdrawer); delegated to validator 3RGSTMXn, which is staked almost only by this fund (100%); its key moved SOL directly with 1 other account of the fund; its key was activated together with 28 other keys of the fund; its key is linked to 2 other keys of the fund through the shared counterparty BkV8HWEv"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key xCNWtcPJ on 12 Sep 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4kUoDhuW74FBF4k7fVb1UkKvsGNrzGZgjvLN7AuQSpFUhKwxQB8UrzYJp1u3kUK3uKJrEWBWCMmZAYzw9TnBx3uW"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 3RGSTMXn, whose active stake is 100% from this fund's accounts (891,447 of 891,447 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y"
+        },
+        {
+          "type": "onchain",
+          "description": "3,700 SOL from the fund's 6kJdwWij to GcydLEUt on 16 Sep 2025",
+          "url": "https://solscan.io/tx/PFhDGaRBgPfQ6bNGdu9rtvcKzR5wJUPX8HvVKzoc3pJMa9R2STWFfBdMrot7HKAkxKPjNz8faBw8xEt8z6Q1Eg9"
+        },
+        {
+          "type": "onchain",
+          "description": "Key xCNWtcPJ activated by the custodian on 12 Sep 2025 15:40 UTC together with 28 other keys of this fund",
+          "url": "https://solscan.io/tx/ArHU1k9ni61vVwHVU5GaJzmHnzMbLRrdrEUwX34BQNLV9Ku2Dr4RdCC5ENDtn6KXperTyYjMD2k9fbd7LbgxCBw"
+        },
+        {
+          "type": "onchain",
+          "description": "3,933 SOL from key xCNWtcPJ's accounts to BkV8HWEv on 13 Nov 2026; BkV8HWEv also moved SOL with 2 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2gfZjYQEVPgEfqVEDuLpTHRpF5QisnSni8wUY2uX5Z3NV2cSyPqfdXuVzJ6XqP9uAjiTqJsqxkEUffVLSs8ZC3fB"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -298,7 +753,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 7sh7WYsx (staker and withdrawer); delegated to validator 3RGSTMXn, which is staked almost only by this fund (100%)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 7sh7WYsx on 12 Nov 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3LjK9MYQdecqf4xP262jExdnCgCbCRAPPCK3zjpxzdKPb5tkFZev6JwmyXYwik53Yzh35X5odZnPQVJddvxSyr6Q"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 3RGSTMXn, whose active stake is 100% from this fund's accounts (891,447 of 891,447 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -312,7 +782,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 13 other keys of the fund; its stake accounts sit on validator 6XtfZoG7, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 5PrmmXUE on 4 Dec 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/55yEN7MzZnsMaWoFcCkMM8zypWLj5rXPk8Dppqnf8qReDdU8hVicsCfzANyWcWGv5xSnjty7iH2n6TzLknpZmNmM"
+        },
+        {
+          "type": "onchain",
+          "description": "Key KTP6Qqjk activated by the custodian on 4 Dec 2025 22:21 UTC together with 13 other keys of this fund",
+          "url": "https://solscan.io/tx/5kgQUprDedP4JiMmE6wjnJ5XpvxrvgAt3TvzL7r2GY2wjfbbiCmP1BBCeuCaMdpo9KkV7ZttxMNx3KRPZVe6BPJQ"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator 6XtfZoG7, whose active stake is 95% from this fund's accounts",
+          "url": "https://solscan.io/account/6XtfZoG7P9Hjmecg4Da8pqd9A4TzU4QynbwY94Z1ZLcy"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"
@@ -326,7 +816,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Grayscale Solana Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated in a custodian batch that funded only this fund's keys; is linked to 25 other keys of the fund through the shared counterparty HrVSQxLT; its stake accounts sit on validator 3RGSTMXn, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account CsTjP4G8 on 11 Nov 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3SnxHZhUZGPHZ8qyaF61cNEPSho6GtBrxHVrnHWzowmQi2Zi4We2RDdRMoYkqYJLbCVabwN6XsvxNDC3DZZDLZpr"
+        },
+        {
+          "type": "onchain",
+          "description": "Key s7DJn87P activated by the custodian on 10 Nov 2025 19:35 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/2nzNcZHdFEGTFEw1yUnxy4J49ocXwtpi12r9BbeWhhf13hgTf1Au7PzoeZDSnA1QXggoBPu5HBYMCBzHnqpVPTZM"
+        },
+        {
+          "type": "onchain",
+          "description": "1,409 SOL from key s7DJn87P's accounts to HrVSQxLT on 29 Jan 2026; HrVSQxLT also moved SOL with 25 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/3U8KmiaJPA7yXcbPM8L9VPQab4LTsN37ryZ6A4mu1GNDbLrHBmzsrT6JggzyJipLXQixTZMLnCcUg18JzwuLvSm"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator 3RGSTMXn, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/3RGSTMXnGoeXW1y7uWpcBmQvhBQU6Tc8stxY72SuhN8y"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,311,606 SOL on 13 Dec 2026, against 1,314,450 SOL disclosed by the issuer as of 2 Dec 2026 (99.8%)",
+          "url": "https://etfs.grayscale.com/gsol"
         }
       ],
       "added": "2026-12-03"

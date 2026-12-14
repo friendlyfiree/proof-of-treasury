@@ -24,6 +24,7 @@
     "fetch:arrivals": "node pipeline/fetch-arrivals.ts",
     "derive:underwater": "node pipeline/derive-underwater.ts",
     "check:entry-prices": "node scripts/check-entry-prices.mjs",
+    "derive:flow-check": "node pipeline/derive-flow-check.ts",
     "fetch:btc": "node pipeline/fetch-btc.ts",
     "fetch:evm": "node pipeline/fetch-evm.ts",
     "fetch:flows": "node pipeline/fetch-flows.ts",

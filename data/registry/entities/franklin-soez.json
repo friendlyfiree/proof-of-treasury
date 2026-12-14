@@ -18,7 +18,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: stake account controlled by key HGprS4SJ (staker and withdrawer); delegated to validator HZDt9b6A, which is staked almost only by this fund (100%); its key moved SOL directly with 3 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key HGprS4SJ on 25 Nov 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4BG8KyDUGjFdkJBEqrW3wS25HRPHjhKzC6JYaDPvwNKvZYRRU595N3yXdhRzAKr8KAEu7t826VTyMkyyJkv1PZb8"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts (138,408 of 138,408 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "onchain",
+          "description": "500 SOL from the fund's JAZFm6xo to 46fTxBfh on 11 Aug 2026",
+          "url": "https://solscan.io/tx/33nRnNzLUnCox76biaAvqhz2izDQAxeCL7JoAqe2AYo4qSCAtc4CzpoqZ197GuQY6ZMisF45WZZvgByhmJRx1mYV"
+        },
+        {
+          "type": "onchain",
+          "description": "400 SOL from 46fTxBfh to the fund's 9risfyKF on 15 May 2026",
+          "url": "https://solscan.io/tx/3CYMUSRkjDGAvQskm4kaWTv6aedD42Sj13LGJ2mvuSshqvYdzNH6nLTMowypH4TpUogwUGSe4cdeqrt3tvztamr5"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -32,7 +57,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; its stake accounts sit on validator HZDt9b6A, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account JAwr4eH6 on 20 Feb 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/ywSZke1945xEJMmQKv57Ki11A1x8Ub6N6ENAJq43TPpcXzFCGiqyQmwfaSgs14tofT1MSQRQasGrdaqDJz53TXi"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -46,7 +86,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund; its stake accounts sit on validator HZDt9b6A, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account Ch5fxFTw on 12 Dec 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/kkwxDhoMbAY1oN7njCAtJLEsss8WJjNWmb84mhCYcYExRWSDz2xkVzG5Pskf9rRYSHe4DbtjfgurhSyMD29QzQP"
+        },
+        {
+          "type": "onchain",
+          "description": "8,657 SOL from Ch5fxFTw to the fund's 9risfyKF on 13 Nov 2026",
+          "url": "https://solscan.io/tx/3D3mEpAk8oJdLSmYwMdrv4wSeHrJLSZaQMM3fsNesEMixLqvx1tC8pQCa11zCYLRGHbVKeaeoRNSE9Zum8Sg82zH"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -60,7 +120,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 7N2S4qYm on 8 Oct 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3nJfa8piiXb9yGxBeDS2iverQVh8W3zes9sA7psTGtN733yVAg5oDNbcEyo1aHpX4CKiZWQDhnyQjHG5iUaUzsLy"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 6ZvLU2Sq activated by the custodian on 8 Oct 2025 19:32 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/cDsFnSwdufr9mxkSVua3bC9GWqD2RWSxkvGWFp2iXLHMzP2gj1SCPMb4vyfhvj1DXEAu8ZAhpXi1RtvW3YUBpN8"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -74,7 +149,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 6ZvLU2Sq (staker and withdrawer); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 6ZvLU2Sq on 8 Oct 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3nJfa8piiXb9yGxBeDS2iverQVh8W3zes9sA7psTGtN733yVAg5oDNbcEyo1aHpX4CKiZWQDhnyQjHG5iUaUzsLy"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 6ZvLU2Sq activated by the custodian on 8 Oct 2025 19:32 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/cDsFnSwdufr9mxkSVua3bC9GWqD2RWSxkvGWFp2iXLHMzP2gj1SCPMb4vyfhvj1DXEAu8ZAhpXi1RtvW3YUBpN8"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -88,7 +178,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; its stake accounts sit on validator HZDt9b6A, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account CVS1Mkgr on 6 Feb 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5L5NFBRvXudUdr3fAmQ5g98fBGXN44mstDhwnwUw24xgTuzLLpvTfG9NtUTeC1GwspGjUbfFqrPXNQuqet23ajTT"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -102,7 +207,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: stake account controlled by key J1fGW4zr (staker and withdrawer); delegated to validator HZDt9b6A, which is staked almost only by this fund (100%)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key J1fGW4zr on 5 Jan 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2e6JiP7XRoTcCapihnwSwxDcoQ63izkoN9U7hqrUrh3qHB5pGYyqCZMWH6wtuh6bt2CKKa1dadkq6wZYL6bojScY"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts (138,408 of 138,408 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -116,7 +236,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; its stake accounts sit on validator HZDt9b6A, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account GxEqYWzY on 28 Jan 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4CeTKeZobmJ24wVWkV9Bxf1AVXYM868LGH4p8BCCJHLajeL6TYXj384MAZ6CEMHYmUiy5edrWKePJf5dop6LcJU5"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -130,7 +265,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; its stake accounts sit on validator HZDt9b6A, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account AEsGqKa1 on 19 Mar 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5Lpn2cJ7TSg5fDTqMC5bnTJ31N5AZDMHNkTVuMsuGwgGJZgEvMYbTKBXb68njeMX1HH1E9A4Rt26qfxqpQeYY75e"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -144,7 +294,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: moved SOL directly with 3 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "8,657 SOL from the fund's Ch5fxFTw to 9risfyKF on 13 Nov 2026",
+          "url": "https://solscan.io/tx/3D3mEpAk8oJdLSmYwMdrv4wSeHrJLSZaQMM3fsNesEMixLqvx1tC8pQCa11zCYLRGHbVKeaeoRNSE9Zum8Sg82zH"
+        },
+        {
+          "type": "onchain",
+          "description": "400 SOL from the fund's 46fTxBfh to 9risfyKF on 15 May 2026",
+          "url": "https://solscan.io/tx/3CYMUSRkjDGAvQskm4kaWTv6aedD42Sj13LGJ2mvuSshqvYdzNH6nLTMowypH4TpUogwUGSe4cdeqrt3tvztamr5"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -158,7 +323,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 9UGBhky6 (staker and withdrawer); delegated to validator HZDt9b6A, which is staked almost only by this fund (100%)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 9UGBhky6 on 19 Mar 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5Lpn2cJ7TSg5fDTqMC5bnTJ31N5AZDMHNkTVuMsuGwgGJZgEvMYbTKBXb68njeMX1HH1E9A4Rt26qfxqpQeYY75e"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts (138,408 of 138,408 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -172,7 +352,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund; its stake accounts sit on validator HZDt9b6A, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account CwwMnEzc on 13 Dec 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5c9CCz9Ewj8rvjFQEw2JyaPitz6BmZ9mk3vbVTzDn95R26XzzaZLHsohyPVzP9sU5wxexg11w4Yr8oD6vgofY28H"
+        },
+        {
+          "type": "onchain",
+          "description": "90.00 SOL from CwwMnEzc to the fund's 9risfyKF on 23 Mar 2026",
+          "url": "https://solscan.io/tx/3CNHggMMoHVLvWiYezX2i6VUtHvfTecE94iVqo7zuHJkECPyBaciWkJxSgKRjMiUFLaxXfCPhPCSEdvBMfyEHLRV"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -186,7 +386,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 7PmPfU5L (staker and withdrawer); delegated to validator HZDt9b6A, which is staked almost only by this fund (100%)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 7PmPfU5L on 6 Feb 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5L5NFBRvXudUdr3fAmQ5g98fBGXN44mstDhwnwUw24xgTuzLLpvTfG9NtUTeC1GwspGjUbfFqrPXNQuqet23ajTT"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts (138,408 of 138,408 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -200,7 +415,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: stake account controlled by key FQqxfUqU (staker and withdrawer); delegated to validator HZDt9b6A, which is staked almost only by this fund (100%); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key FQqxfUqU on 29 Jan 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2fzuNGV9zmNSEcTfg1ZC3CE1ZJvz4HNYSGodALU7vcWcDXY75MMCH2pm9YRPSqnapVnVvCQWkCZCjgE97wyptEHk"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts (138,408 of 138,408 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "onchain",
+          "description": "21.03 SOL from the fund's 46fTxBfh to CZvhyx9t on 29 Jan 2026",
+          "url": "https://solscan.io/tx/2RM2htyTAabiRPyqx2Qw9oohuUqNuzjGoNEFCr2YZqDomYsPzxaR5DHcFKYbQGpoTgMyw6aoeapBnG9Mm3BtY123"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -214,7 +449,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 62BD3g6o (staker and withdrawer); delegated to validator HZDt9b6A, which is staked almost only by this fund (100%); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 62BD3g6o on 12 Dec 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/kkwxDhoMbAY1oN7njCAtJLEsss8WJjNWmb84mhCYcYExRWSDz2xkVzG5Pskf9rRYSHe4DbtjfgurhSyMD29QzQP"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts (138,408 of 138,408 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "onchain",
+          "description": "8,657 SOL from Ch5fxFTw to the fund's 9risfyKF on 13 Nov 2026",
+          "url": "https://solscan.io/tx/3D3mEpAk8oJdLSmYwMdrv4wSeHrJLSZaQMM3fsNesEMixLqvx1tC8pQCa11zCYLRGHbVKeaeoRNSE9Zum8Sg82zH"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -228,7 +483,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: stake account controlled by key BVeJckyH (staker and withdrawer); delegated to validator HZDt9b6A, which is staked almost only by this fund (100%); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account whose staker and withdrawer is key BVeJckyH",
+          "url": "https://solscan.io/account/CwwMnEzctMhrjjC8NDwoCZCjxCoAEuKtZypGn7p1jYdc"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts (138,408 of 138,408 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "onchain",
+          "description": "90.00 SOL from CwwMnEzc to the fund's 9risfyKF on 23 Mar 2026",
+          "url": "https://solscan.io/tx/3CNHggMMoHVLvWiYezX2i6VUtHvfTecE94iVqo7zuHJkECPyBaciWkJxSgKRjMiUFLaxXfCPhPCSEdvBMfyEHLRV"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -242,7 +517,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: stake account controlled by key HK1daheU (staker and withdrawer); delegated to validator HZDt9b6A, which is staked almost only by this fund (100%)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key HK1daheU on 21 Jan 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5erSt8Eatkj6bLcjYaSSn2yv2aG8tGeydamDEdj7tyfxxmcsUqKTEfVQRUn1SJkMteFf6TRfCAyEz4gPWRjfVHi2"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts (138,408 of 138,408 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -256,7 +546,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: stake account controlled by key Hdi5wkx2 (staker and withdrawer); delegated to validator HZDt9b6A, which is staked almost only by this fund (100%); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key Hdi5wkx2 on 8 Oct 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2cJ6YgkXkdfLeXHja3yjhiKfDZXeY8V94NBS5iYBWQuto3pPmN9sNMmNdduNsMq4WPwhrFS8TEWVpQm1LG8UYMY6"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts (138,408 of 138,408 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "onchain",
+          "description": "Key Hdi5wkx2 activated by the custodian on 8 Oct 2025 19:32 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/5raQDAhJMxNvsJzFt8q9HsyAupZmhHc373Cny2Ffp8HcQtPvk9AN3PsvaaHF7MghhJfdwxMB1CZ8DrzkTTb9YCnj"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -270,7 +580,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: stake account controlled by key MCTVtQFz (staker and withdrawer); delegated to validator HZDt9b6A, which is staked almost only by this fund (100%)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key MCTVtQFz on 4 Mar 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4HdNMbUk9vKTB2N3LYVrfKz3bfVcbfSkJyY2i57wou7pTsJ6TDAiMJ4qWV36xA9H26s2DfPnmG62pj5w4jQE5KCu"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts (138,408 of 138,408 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -284,7 +609,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: stake account controlled by key M6g9KWwA (staker and withdrawer); delegated to validator HZDt9b6A, which is staked almost only by this fund (100%)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key M6g9KWwA on 24 Mar 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/usLCz1aH4wiBf693xk8yZGpVAAaDEutwHVKMVy21pYZVC9TFXd7oHQafRXxbLCn1adyVrCZxGfxNDVGcGfGBES4"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts (138,408 of 138,408 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -298,7 +638,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund; its stake accounts sit on validator HZDt9b6A, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account CZvhyx9t on 29 Jan 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2fzuNGV9zmNSEcTfg1ZC3CE1ZJvz4HNYSGodALU7vcWcDXY75MMCH2pm9YRPSqnapVnVvCQWkCZCjgE97wyptEHk"
+        },
+        {
+          "type": "onchain",
+          "description": "21.03 SOL from the fund's 46fTxBfh to CZvhyx9t on 29 Jan 2026",
+          "url": "https://solscan.io/tx/2RM2htyTAabiRPyqx2Qw9oohuUqNuzjGoNEFCr2YZqDomYsPzxaR5DHcFKYbQGpoTgMyw6aoeapBnG9Mm3BtY123"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -312,7 +672,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 8FR2r2uU (staker and withdrawer); delegated to validator HZDt9b6A, which is staked almost only by this fund (100%)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 8FR2r2uU on 28 Jan 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4CeTKeZobmJ24wVWkV9Bxf1AVXYM868LGH4p8BCCJHLajeL6TYXj384MAZ6CEMHYmUiy5edrWKePJf5dop6LcJU5"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts (138,408 of 138,408 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -326,7 +701,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 3 other accounts of the fund; its stake accounts sit on validator HZDt9b6A, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 46fTxBfh on 25 Nov 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4BG8KyDUGjFdkJBEqrW3wS25HRPHjhKzC6JYaDPvwNKvZYRRU595N3yXdhRzAKr8KAEu7t826VTyMkyyJkv1PZb8"
+        },
+        {
+          "type": "onchain",
+          "description": "500 SOL from the fund's JAZFm6xo to 46fTxBfh on 11 Aug 2026",
+          "url": "https://solscan.io/tx/33nRnNzLUnCox76biaAvqhz2izDQAxeCL7JoAqe2AYo4qSCAtc4CzpoqZ197GuQY6ZMisF45WZZvgByhmJRx1mYV"
+        },
+        {
+          "type": "onchain",
+          "description": "400 SOL from 46fTxBfh to the fund's 9risfyKF on 15 May 2026",
+          "url": "https://solscan.io/tx/3CYMUSRkjDGAvQskm4kaWTv6aedD42Sj13LGJ2mvuSshqvYdzNH6nLTMowypH4TpUogwUGSe4cdeqrt3tvztamr5"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -340,7 +740,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; its stake accounts sit on validator HZDt9b6A, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account DbeQv27E on 21 Jan 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5erSt8Eatkj6bLcjYaSSn2yv2aG8tGeydamDEdj7tyfxxmcsUqKTEfVQRUn1SJkMteFf6TRfCAyEz4gPWRjfVHi2"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -354,7 +769,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated in a custodian batch that funded only this fund's keys; its stake accounts sit on validator HZDt9b6A, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account Dr92BUzQ on 8 Oct 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2cJ6YgkXkdfLeXHja3yjhiKfDZXeY8V94NBS5iYBWQuto3pPmN9sNMmNdduNsMq4WPwhrFS8TEWVpQm1LG8UYMY6"
+        },
+        {
+          "type": "onchain",
+          "description": "Key Hdi5wkx2 activated by the custodian on 8 Oct 2025 19:32 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/5raQDAhJMxNvsJzFt8q9HsyAupZmhHc373Cny2Ffp8HcQtPvk9AN3PsvaaHF7MghhJfdwxMB1CZ8DrzkTTb9YCnj"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -368,7 +803,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; its stake accounts sit on validator HZDt9b6A, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 7kroi82c on 5 Jan 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2e6JiP7XRoTcCapihnwSwxDcoQ63izkoN9U7hqrUrh3qHB5pGYyqCZMWH6wtuh6bt2CKKa1dadkq6wZYL6bojScY"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -382,7 +832,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; opened by the fund's key HGprS4SJ and since closed; moved SOL directly with 3 other accounts of the fund; its stake accounts sit on validator HZDt9b6A, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 46fTxBfh on 25 Nov 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4BG8KyDUGjFdkJBEqrW3wS25HRPHjhKzC6JYaDPvwNKvZYRRU595N3yXdhRzAKr8KAEu7t826VTyMkyyJkv1PZb8"
+        },
+        {
+          "type": "onchain",
+          "description": "Funded by the fund's key HGprS4SJ on 8 May 2026; the account is closed today",
+          "url": "https://solscan.io/tx/42oc9ugnQ6WDXMp9TxmqoExzH413YzS9UDCCjFP7Dj4hbr8tdRQ29yKcLCQKXApkbN8gj8SGBCeXh1Cd7VV9XePj"
+        },
+        {
+          "type": "onchain",
+          "description": "500 SOL from the fund's JAZFm6xo to 46fTxBfh on 11 Aug 2026",
+          "url": "https://solscan.io/tx/33nRnNzLUnCox76biaAvqhz2izDQAxeCL7JoAqe2AYo4qSCAtc4CzpoqZ197GuQY6ZMisF45WZZvgByhmJRx1mYV"
+        },
+        {
+          "type": "onchain",
+          "description": "400 SOL from 46fTxBfh to the fund's 9risfyKF on 15 May 2026",
+          "url": "https://solscan.io/tx/3CYMUSRkjDGAvQskm4kaWTv6aedD42Sj13LGJ2mvuSshqvYdzNH6nLTMowypH4TpUogwUGSe4cdeqrt3tvztamr5"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -396,7 +876,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 4QfnSWMz (staker and withdrawer); delegated to validator HZDt9b6A, which is staked almost only by this fund (100%)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 4QfnSWMz on 20 Feb 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/ywSZke1945xEJMmQKv57Ki11A1x8Ub6N6ENAJq43TPpcXzFCGiqyQmwfaSgs14tofT1MSQRQasGrdaqDJz53TXi"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts (138,408 of 138,408 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -410,7 +905,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; its stake accounts sit on validator HZDt9b6A, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account F5pFATCV on 24 Mar 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/usLCz1aH4wiBf693xk8yZGpVAAaDEutwHVKMVy21pYZVC9TFXd7oHQafRXxbLCn1adyVrCZxGfxNDVGcGfGBES4"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"
@@ -424,7 +934,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Franklin Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; its stake accounts sit on validator HZDt9b6A, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account DwVG5c2L on 4 Mar 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4HdNMbUk9vKTB2N3LYVrfKz3bfVcbfSkJyY2i57wou7pTsJ6TDAiMJ4qWV36xA9H26s2DfPnmG62pj5w4jQE5KCu"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator HZDt9b6A, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/HZDt9b6AVva1cgbuHBRKQczfA5FGGwLh4a6wLRM6FSvT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 138,434 SOL on 13 Dec 2026, against 138,283 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47315/"
         }
       ],
       "added": "2026-12-03"

@@ -18,7 +18,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 8oMB7WWp (staker and withdrawer); its key moved SOL directly with 2 other accounts of the fund; its key is linked to 1 other key of the fund through the shared counterparty BHFiVFUt"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 8oMB7WWp on 9 Feb 2022; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3E6bWrFJTbJSKkW8nHbX8E2pPYGwXNSp5Tbxb3yTn4RUurCaaXmsZaT1VZoMvzB8G3VhzP4sv6vPpSB7Qftsw9oG"
+        },
+        {
+          "type": "onchain",
+          "description": "374 SOL from the fund's 6uSJegFx to 26TEhv6a on 8 Apr 2026",
+          "url": "https://solscan.io/tx/2gd2gn8imrzxhUaEthp3frpe63gB6nKMu1bGdBsrh7FPVFP3to4QZegMx87c7EJbXACsMCEKCxvBj6A2CwBWhNHX"
+        },
+        {
+          "type": "onchain",
+          "description": "374 SOL from 26TEhv6a to the fund's 5BKsmWyF on 22 Jul 2026",
+          "url": "https://solscan.io/tx/2Cua3htEeWz59zLS3PNJrnUgpMPhJNJbPkdm1NzjonEVEFJFnLarCzV5UGRAZxpzpFniY8CHwDLs7TGosPekK3Gu"
+        },
+        {
+          "type": "onchain",
+          "description": "1,246 SOL from key 8oMB7WWp's accounts to BHFiVFUt on 25 Mar 2026; BHFiVFUt also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2Y3AfvtaNXfP875b2mn9EKpidNPLCbRzEmrD3wTuGb6Des3W1HBnPKbr8jmf1CR3z7zRBCneeZGMrz666ac15eVw"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -32,7 +57,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key GYWta9PY (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key GYWta9PY on 19 Oct 2023; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3BJSHAJFkLN1DqYTiHMQTw3otqJiVZx5rJRWbh98NdVmHqxUZd3cjkasuLCe4VMjyd2CUnZgHptvEFFgTqep5AhB"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -46,7 +86,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 9czVESjN (staker and withdrawer); its key is linked to 5 other keys of the fund through the shared counterparty 837kBeBx"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened by key 9czVESjN on 17 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5uaKvcckhLG2hm27qfymRFrRtSJcW62gLHBU8maNFWqN6jkXdPuwtC2mQC8dKQdyNdASokrfQFgCFXFye1r7aYv1"
+        },
+        {
+          "type": "onchain",
+          "description": "7,100 SOL from 837kBeBx to key 9czVESjN's accounts on 26 Jun 2026; 837kBeBx also moved SOL with 5 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/grYfYtAhLmueEWxtHFuAd6qRbZU2LciXMZxF55ANryCZtbab34aSTCxALWoLpedqhpc6qggb2j9hqSLC9YhLbNc"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -60,7 +115,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key CkKEyGaR (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 3 other accounts of the fund; its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key CkKEyGaR on 24 Jun 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5E5o2zFVJppMaJ3rWDNjZpCm5X69uiAW7iPtiRSgytnaVLVFPVp6tFCwVmv5J5fMKkYKwx5UGBHn8CLrP3Bzhmi6"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "15,000 SOL from 2k4HhBwg to the fund's 9AKR2KZS on 3 Jun 2026",
+          "url": "https://solscan.io/tx/2Pb68uRAWjJ9ADbC1BpDkTX7AKESbwnG5y2N56DbVEWd5nGQKDYmJxXkFhhtRznFNcTUZqtmY7cHbotebvfKBMGW"
+        },
+        {
+          "type": "onchain",
+          "description": "14,001 SOL from the fund's HCEeTwwz to 2k4HhBwg on 17 Jul 2026",
+          "url": "https://solscan.io/tx/2vwvgEfYZWKsFRR4eHtFkvSbosrvc8GR48QveMvj6YJjSKMKvYaPNKX1Ca3SQeknkw8xxpdane7sF4BPXhL97DTg"
+        },
+        {
+          "type": "onchain",
+          "description": "Key CkKEyGaR first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/35M2WLiYbQkX2xRK41wBkGiEUzjFaFWCMzwXrnbkYXFu42Rs4BfLHxWH33cNXbbP8Z7TWnPQow6WXwXRik67VvsY"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -74,7 +159,42 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 3zLvFEhw (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 2 other accounts of the fund; its key was activated in a custodian batch that funded only this fund's keys; its key is linked to 7 other keys of the fund through the shared counterparty EZ7JioRV"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 3zLvFEhw on 12 Mar 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/49YT424sVwe4xxPKK9A5Vz4NKf6eNpfGuwFNKy64jBvBwmHh69j2hVTEDAbSRrr4GnkobhfmfrZcEdzxAvEhdtHv"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "141,423 SOL from 36Z4XfWE to the fund's FeQEtQmY on 25 Nov 2026",
+          "url": "https://solscan.io/tx/2eU7Y3fJyJdFPyBLfgxYxgFH88idx1LLKd8KLasxuwGFUtY3UGwKUjHeDSpdW1coJR5aagerTjCbkom1bKFmHSTV"
+        },
+        {
+          "type": "onchain",
+          "description": "141 SOL from the fund's As2iX1Kx to 36Z4XfWE on 27 Mar 2025",
+          "url": "https://solscan.io/tx/2yRFUjjYSX7Va8iCZuBkb8V9LPVHBtawyBQjkqLYvLu3GTs8qioKJ9oHWj4xhRdwRfFhV4unThjGpT8ECVzmj6XT"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 3zLvFEhw activated by the custodian on 12 Mar 2025 17:11 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/4zGTJgy25GYCv2BRYxSqbxLhJzjbfSPHia4mUAoHm4iVZs7SXt55uf1jVXuyfhdP7toUFTyP1b2hHCA3QZAaKJRx"
+        },
+        {
+          "type": "onchain",
+          "description": "35,969 SOL from key 3zLvFEhw's accounts to EZ7JioRV on 14 Jul 2025; EZ7JioRV also moved SOL with 7 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/33TtaxRxU27NjCZnfJPGwNoL89u8mZFQEAypCiNStr1iycXbTJ87TFVasJcKbaPADeDwxS6NCuke4JzkvbYMTq89"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -88,7 +208,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 8BZG5EMA (staker and withdrawer); delegated to validator 71nnaeTy, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 8BZG5EMA on 9 May 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/xUWjmecUp7zRZozsmMiroUFunkaDmDTncxLMZ6Y4iqXiaMt9RCLjBSZQeDvnbYcoRoAvYHKs2YwD8XqHe4SbNh1"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 71nnaeTy, whose active stake is 99% from this fund's accounts (1,085,717 of 1,091,780 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ"
+        },
+        {
+          "type": "onchain",
+          "description": "135,614 SOL from 3PKCUY2B to the fund's 9AKR2KZS on 18 Nov 2025",
+          "url": "https://solscan.io/tx/2Qtp8qpRhAn5DTppwj3kyUKUFxisVpexuQW869GFngJLYDHrJswUorX7unFgSWdpdJUn2JYDUbKnf4FG8rfaW66R"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -102,7 +242,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 3YaMbzCL (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 3YaMbzCL on 14 Jul 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/56x1redNaNCbzuJJcaV7qgB4BzLsHA9epXbej5qpNvmqfoLKChHcFDYvTsNWRpp7PSYwSJoq4ekyKqYvAuV5aQ78"
+        },
+        {
+          "type": "onchain",
+          "description": "10,000 SOL from the fund's 76zneZhc to 3wAwmaPJ on 19 Oct 2026",
+          "url": "https://solscan.io/tx/26BpmmNaR1dLzZ91i9F59dQaGYGYGDwVFyTXc6c7f4MW15ofTLPUatW9Le5YVgH3mhJpFfM1PXWszJUN5eu7uspT"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 3YaMbzCL first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/5cZtquWBd3YZSTKvT2PuvhT84XiycZweXSAZr5vy7Frz9s7voThVanUtUPaevR3fP2jUWN1uqmWv95MdGtRRbGJ2"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -116,7 +276,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 5HXEddbh (staker and withdrawer); delegated to validator 71nnaeTy, which is staked almost only by this fund (99%); its key was activated together with 1 other key of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 5HXEddbh on 14 Jul 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/fyATJJcXvhTxrEeefw7WMztRyPBe8u9M1msoDQfZqBp5wpdtLCnP6cvDMsvBMAcHc2PeoEUfaPNTMkNibzANGZx"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 71nnaeTy, whose active stake is 99% from this fund's accounts (1,085,717 of 1,091,780 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5HXEddbh activated by the custodian on 14 Jul 2025 13:46 UTC together with 1 other key of this fund",
+          "url": "https://solscan.io/tx/2jHwMLPa4gGKrk36AVdPSy83izoueKWVYhupwNRQ1GxiJG6J6hYHJ9VTRgxtoo5FTa2jSjqQFrgxJJ8XPU67oCPE"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -130,7 +310,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 444oHDm8 (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 1 other account of the fund; its key is linked to 10 other keys of the fund through the shared counterparty 7cCXmfAr"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 444oHDm8 on 27 Oct 2023; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/41bDSULmPjWb5yX772m4UEunhhMJNHp2ry9veDUxy59xLZcPpz1XtoQfrgJ3MnR34ZtAT9pYn74HsNK5CbfNFGav"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "183,329 SOL from the fund's 76zneZhc to 47wW6aah on 27 Oct 2023",
+          "url": "https://solscan.io/tx/2mWjjq7VtHQ1LztQvkeAXp5VZGxRDqzADq2vr3B5yBetT6GKnniQaQ63bjGLqijsecQmVtPbiB9tHJpSdwD1QCDp"
+        },
+        {
+          "type": "onchain",
+          "description": "641 SOL from key 444oHDm8's accounts to 7cCXmfAr on 23 Oct 2024; 7cCXmfAr also moved SOL with 10 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/3Jp3Nv1qFBxVhXns9W5QJBjEMjkLQsZmoVUPng2UQeGbzcoqo33jM9kvZgjWV4YKWWQHb3NWRivukB63Pp8BR9wi"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -144,7 +349,42 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key Fig5DFym (staker and withdrawer); delegated to validator 71nnaeTy, which is staked almost only by this fund (99%); its key moved SOL directly with 3 other accounts of the fund; its key is linked to 10 other keys of the fund through the shared counterparty 7cCXmfAr; its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key Fig5DFym on 24 Jun 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/46cdAWP9BVLKGqheGBsGfE2ZyjeHuCMyBExjdEKUmpak8P7RskxXQ44TZM5FgTraEjNYxpbgHiTezgaJg8TpL7bH"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 71nnaeTy, whose active stake is 99% from this fund's accounts (1,085,717 of 1,091,780 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ"
+        },
+        {
+          "type": "onchain",
+          "description": "16,514 SOL from the fund's 76zneZhc to 4MYULUXW on 30 Jan 2026",
+          "url": "https://solscan.io/tx/2a7EyXi2qzjxjNJbrEcc2v3RjuPFwhEeMXHWN46i3m3erUwVk8scTi5Zy3GZSAQkesV37iZyZaCpyLrYkpSp947v"
+        },
+        {
+          "type": "onchain",
+          "description": "171 SOL from 4MYULUXW to the fund's 9AKR2KZS on 2 Oct 2026",
+          "url": "https://solscan.io/tx/3Po13vvjF39ecLLio2MpgtnGHVhnUQQc9uPz2SMH9LvF1Vg7K1wxsh9UCXv5K7HExHpGmuj1GaAHWXPjZYz8qSKc"
+        },
+        {
+          "type": "onchain",
+          "description": "1,281 SOL from key Fig5DFym's accounts to 7cCXmfAr on 18 Oct 2024; 7cCXmfAr also moved SOL with 10 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/29E4EF1YavfvvJ6zgxUatyVHSkEdCQyqqaZs15CbMQFEMc5x8WMnTYYTtEb4gEd1sNbfDNMWaWuUKmsjkXQahVBh"
+        },
+        {
+          "type": "onchain",
+          "description": "Key Fig5DFym first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/4KqgyM7GFYDrGNjfDYz7AUgZX5bQ6J94C9LtnPaZeXE8d2h1trvZ71ZVryXEAsx6bDdiUMTWmtR2Z1p7rvGzG43R"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -158,7 +398,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 4tDVbVnw (staker and withdrawer); delegated to validator 71nnaeTy, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 4tDVbVnw on 15 Mar 2024; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3Z3yJoRbS6C4LpfKy4Tx5cUniLDDCxj1qnhuQpYB5rXV9dDn8hJYfj6tGuRvUmA3ZhHBQUQeVDZfPH1oPTdGo9bR"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 71nnaeTy, whose active stake is 99% from this fund's accounts (1,085,717 of 1,091,780 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ"
+        },
+        {
+          "type": "onchain",
+          "description": "15,194 SOL from the fund's H1Yvr4om to 4jRBZDPQ on 30 Nov 2026",
+          "url": "https://solscan.io/tx/3M11RoN55PE6k9rFG6uA8gGdfbCBqokWBawrhfHgaw8QDYhCsefKu54DWKGZ68XNKg5SJ1UPRHPHipVftAj8iDBy"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 4tDVbVnw activated by the custodian on 15 Mar 2024 15:15 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/52mkvrgXW8JBWDYn5ZiXgyctdfNRPLVWPWXe6mZ6SZnkCgxX5xjqT9uocTVX8aNJLvJJC4fAG9oj9vinA5Ga8ftM"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -172,7 +437,42 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key EPvJa7vx (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 2 other accounts of the fund; its key was activated in a custodian batch that funded only this fund's keys; its key is linked to 6 other keys of the fund through the shared counterparty G28H8Eji"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key EPvJa7vx on 15 Mar 2024; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5NyFJRicyAELK9R7B5d3Y2xFL6fNiWcePyAVhhxJeYquyskMVYXABMCJfbAFzU2Q6KVgtU9XyTeG1ZTcxnFrByqe"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "15,000 SOL from 4sLX7XWD to the fund's 9AKR2KZS on 21 Oct 2026",
+          "url": "https://solscan.io/tx/yjjrMPkW7q1LdSMFVyPjJdKCxrTn5KNidR2oidtwSXg9KNHnyU2ykMJ6C3YZo7YqvkN1R1VEDhDucTHdsG9b8wa"
+        },
+        {
+          "type": "onchain",
+          "description": "7,500 SOL from the fund's HCEeTwwz to 4sLX7XWD on 23 Oct 2026",
+          "url": "https://solscan.io/tx/2pZh5agNgmvjCBX667uEFpprsq12eus2k71jfdukJuLYknr4BXVsJSXCpReb2ciAeZwJLXJSHWnKkjYybJxARLBn"
+        },
+        {
+          "type": "onchain",
+          "description": "Key EPvJa7vx activated by the custodian on 15 Mar 2024 16:59 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/5fLJKebJyYNHLr9U4rnoaVxNPPQtfkjUSrxueeWZpgD5hLB6qYMjYSxuhp3cf3p4pnkyCjLmHEYeQN4Svyswvens"
+        },
+        {
+          "type": "onchain",
+          "description": "126 SOL from key EPvJa7vx's accounts to G28H8Eji on 15 Apr 2024; G28H8Eji also moved SOL with 6 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2iy93ggeyR5uModQV8czbwjBASXhuYdzJ1rcfjoEPNUKrNbfWWDg5szQ2Xac3S48dg5Qm9QBRuUMmdUTQ3CG3gZk"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -186,7 +486,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 38rGFp7S (staker and withdrawer); its key is linked to 5 other keys of the fund through the shared counterparty 837kBeBx"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened by key 38rGFp7S on 17 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3c8RFnkF4DyM9TCJUUc5qPmosfSkUXr1B8av97HsnSw5hTnjy1UMpEa3tL7T6TcmGhiXQcPdG6gx7uNCZvfj3Nzz"
+        },
+        {
+          "type": "onchain",
+          "description": "7,100 SOL from 837kBeBx to key 38rGFp7S's accounts on 26 Jun 2026; 837kBeBx also moved SOL with 5 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/53NWe1TXpFbQ1TiVnEv5coVRr8srsRAqFgMXaFjhYmUFXDBSzAT1WsJhi56UooN2YRxdHyExC5qa1gGggYA9Y8bZ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -200,7 +515,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key CTE32w5E (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 1 other account of the fund; its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key CTE32w5E on 14 Jul 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4KiP1GdEAHuf3DqCes8GkG672sedSz9y1tmHRUwzHzCbxXwzBxjDjvCLRMAuqwGUFdDoqVfHWpaxZB6M1nUi7z2f"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "57,167 SOL from the fund's 76zneZhc to 4x2cUZag on 24 Nov 2021",
+          "url": "https://solscan.io/tx/28yMAxAHeQBQqvphXVRSsPDpRnnSzTGFJwd1daMwwkDzLxULtCxgyXPoe1muXfJiTGmrRP229izGpnLw1Y4qJU9e"
+        },
+        {
+          "type": "onchain",
+          "description": "Key CTE32w5E first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/3wwr6LYnbuReGteSUh4WZbkidZVbEEYM2yz1QerX4w17C4muKXZh3XeLxGjmGP3vxiCfaLY8aq2phtxJGf5m52Jm"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -214,7 +554,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key CXZwTzwT (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key is linked to 1 other key of the fund through the shared counterparty BHFiVFUt"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key CXZwTzwT on 22 Jul 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/49T5nRZjEkdQjP6vMZcKyXCnLi3MdiTmDGkZmB74mqhU8EPqmyPAVALiuVVDj4asbmPViNVAqy1jG3qjAGCHc8x1"
+        },
+        {
+          "type": "onchain",
+          "description": "374 SOL from the fund's 26TEhv6a to 5BKsmWyF on 22 Jul 2026",
+          "url": "https://solscan.io/tx/2Cua3htEeWz59zLS3PNJrnUgpMPhJNJbPkdm1NzjonEVEFJFnLarCzV5UGRAZxpzpFniY8CHwDLs7TGosPekK3Gu"
+        },
+        {
+          "type": "onchain",
+          "description": "374 SOL from key CXZwTzwT's accounts to BHFiVFUt on 19 Aug 2026; BHFiVFUt also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/53jWSYQUpz31WTZrpDtRrAiHwBJAuvz5Gqddzf9zYeitxxfCHKfj8F2K6asqrkkZPb4Lk7QwA3HxpBi6oryhX7pZ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -228,7 +588,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key DoyWxKHm (staker and withdrawer); its key moved SOL directly with 2 other accounts of the fund; its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key DoyWxKHm on 26 Jul 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2KGEVPbHcsMqDg61UdDvdU5yfzXh5Uz5hNDGaWZ3qaavx8ns1ncXZHFvKCv2U9AHCdqQvw3f7rN5mJdwJRGAuCqC"
+        },
+        {
+          "type": "onchain",
+          "description": "2,159 SOL from 5LaNkg1d to the fund's 8wQ5krwm on 10 Dec 2025",
+          "url": "https://solscan.io/tx/3W3RmeRNja1i5JL9eRCDKqi13zw1PkJGJs5yV1LMWBH8nRQSnbiqFc9gCWxLnUuLAdSuDe6CSryDDJoqa946nY5C"
+        },
+        {
+          "type": "onchain",
+          "description": "93.50 SOL from the fund's 5YdodMdh to 5LaNkg1d on 28 Feb 2022",
+          "url": "https://solscan.io/tx/2iwdG5kTVpDcNrBYScvVhuTLdqavqM7fBaUYxDJqwzrGv87jDXcHBXKLeJy8Hw7wZxGdqDdvdhPzSMMRoqCuVd7a"
+        },
+        {
+          "type": "onchain",
+          "description": "Key DoyWxKHm first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/3YwmLCuzzF7mGG9mJCG5wHURRVGJWVVoNwQsx2jTcerRM73KF1qvcq3ZKNKkoeaHZu6uxx8RuJ3EkEibdmWrrpew"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -242,7 +627,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key uLrzqEpt (staker and withdrawer); its key moved SOL directly with 4 other accounts of the fund; its key is linked to 6 other keys of the fund through the shared counterparty G28H8Eji; its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key uLrzqEpt on 26 Jul 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5gigP1ZsMb7Sqj8mdUTth72HFZuEpQyN4QTz5LAvgQUWznDxMKohgCaQuWLak8EpqqcgfLQuC12PCQqN3iXwrF9u"
+        },
+        {
+          "type": "onchain",
+          "description": "3,310 SOL from the fund's 9jGCyfBL to 5YdodMdh on 1 Apr 2022",
+          "url": "https://solscan.io/tx/2tGq5G6W95zbii41uLceAMoH7hP38FoavgVXZUMRsX8gM7Zq6sA7PWUy918SgGHrgZLQGSSLxGMYijed4Em1sQyL"
+        },
+        {
+          "type": "onchain",
+          "description": "3,173 SOL from the fund's 76zneZhc to 5YdodMdh on 3 May 2022",
+          "url": "https://solscan.io/tx/32eD4Ce5mbWsYYn7bn91LszW1rvXktfr9cDaoQns5EE21owZLKd7g3xXrRC8ad1TdtWpd23Z3Dw9GsAZPvEJs474"
+        },
+        {
+          "type": "onchain",
+          "description": "15,515 SOL from key uLrzqEpt's accounts to G28H8Eji on 31 May 2022; G28H8Eji also moved SOL with 6 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2X63oWzpmTZzrcyi6PM2wq5nJkFU9Zy2du9JgnzjkwBhwBG6hycj4vBFpfRPpM2TxAyuZ7xurN5VRm14YRHB9mGK"
+        },
+        {
+          "type": "onchain",
+          "description": "Key uLrzqEpt first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/Z5bgFDDgKQLaHFTcbSobtgnPTR4jQk8pnYDiMFDWYc31yYwtMRQrsPfHtzR1cdMSTC2YPjL66MHuhyMrM1sRXVJ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -256,7 +671,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 9RhWgzmN (staker and withdrawer); delegated to validator 71nnaeTy, which is staked almost only by this fund (99%); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 9RhWgzmN on 16 Jul 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4v7XSXuwzFSJt29snhyDReEnUF88P6oYnVdZ3WY6fYHi6vc51EdvqWWhh8iUfr3Hdc5ZGrko6hW31VekeF8xUASK"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 71nnaeTy, whose active stake is 99% from this fund's accounts (1,085,717 of 1,091,780 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 9RhWgzmN activated by the custodian on 16 Jul 2025 14:14 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/3jtzmG2tFja7A9mrqdPptV5GyYWbaU4QR85KziNAJMMatkTVTEtzmk5cy3Xs99VfvNThyecE9WkGWMNqANBxheYd"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -270,7 +705,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 93TzFVnV (staker and withdrawer); delegated to validator 71nnaeTy, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 93TzFVnV on 23 Oct 2023; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2AQaHdRGS1H3hmJMaqjxcudAka3GbvsH9Y5m1Tugrk6ucaKGoXav9Tsp9bMJ9h517HH3ggK1pfToRwApVgG4K1TC"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 71nnaeTy, whose active stake is 99% from this fund's accounts (1,085,717 of 1,091,780 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ"
+        },
+        {
+          "type": "onchain",
+          "description": "161 SOL from 5uFu4n1m to the fund's 9AKR2KZS on 14 Oct 2026",
+          "url": "https://solscan.io/tx/2SRuUTxyuug5tv4UPtxWBzbFdyukZX9KR6hsPcCQF1ZZwNZSDaxHPxivFbQjJb3rHqyyA8dSuGYcnvo9FtR1QyuC"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -284,7 +739,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key EeFcjRJP (staker and withdrawer); its key was activated in a custodian batch that funded only this fund's keys; its key is linked to 10 other keys of the fund through the shared counterparty 7cCXmfAr"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key EeFcjRJP on 19 Feb 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/kg19grTiysq5X4P5ecjzDu7txzxeP1NSkVaPWq1QNpmBcmP8kENc6xVrWXQL5K1LLigLE1RNxcFCyzABdKcnyjd"
+        },
+        {
+          "type": "onchain",
+          "description": "Key EeFcjRJP activated by the custodian on 19 Feb 2025 14:12 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/4hk4Hn5Wjqcgsi35tbL3Gafomrmef95zXx412dDg6eEoFmDhAGqpHCAEEnfAoBCYQfwRa9BLGKmMZqz8GwbWDpRB"
+        },
+        {
+          "type": "onchain",
+          "description": "1,622 SOL from key EeFcjRJP's accounts to 7cCXmfAr on 28 Mar 2025; 7cCXmfAr also moved SOL with 10 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/24MtnDWCEmNbmQCHHvAxJY3PbmC13ATJ3DEm4vUTWs451ViJJ3ibby4q5pw63JxEXbo18r6cAmNeHtwg1Qor6tVh"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -298,7 +773,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 51KR6Q6T (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 4 other accounts of the fund; its key is linked to 10 other keys of the fund through the shared counterparty 7cCXmfAr"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 51KR6Q6T on 27 Jan 2022; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3MCcbEWpVEPrfM4HUqV92W9xkJQabC2WnDcV7AuVpivByQmBbdJwdVcyehfxbAQ89Lxg7p699iqmTYKUnx3VDKsC"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "730,684 SOL from the fund's 76zneZhc to 6Y7JiG5Q on 3 Oct 2023",
+          "url": "https://solscan.io/tx/1RnnwowMAMXqVyJLPBjH1ENzvwR3pD2bbnNRZ6ss1Tn7KdxLEwU5pdD5ZY4JFo337UMvKg88Z54VfiH2kw3z7Aa"
+        },
+        {
+          "type": "onchain",
+          "description": "200,000 SOL from 6Y7JiG5Q to the fund's D6rkVeAH on 23 Jul 2025",
+          "url": "https://solscan.io/tx/tT4CHKXqCB5jGUpNVkZVbYnC9J2mggXYezHBVNT6tP3hdP8kmFkB6cZVjTJk7BMfG5qSHmECkhj2WGeHMxZXJxP"
+        },
+        {
+          "type": "onchain",
+          "description": "3,190 SOL from key 51KR6Q6T's accounts to 7cCXmfAr on 16 Aug 2024; 7cCXmfAr also moved SOL with 10 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2d8sTtMP55wxYUWqJ3yu9gujiLduLd5kf2qXTqd6gcbfYQ4s5Su2sw3rfjgnzfoCPgzE5gZSajcwLJDYNG75NJr8"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -312,7 +817,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 2YwH8GZW (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key shares its first funder GYd8kWFy with 2 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened by key 2YwH8GZW on 17 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4PiCaYPhGVPDWX7UmMnTYzuXY9XYVYLryS72hofcYYuSDkvvoLDoiG7p19T931nYbhMDFxmrhj3Urbw7TVaL5a56"
+        },
+        {
+          "type": "onchain",
+          "description": "2,500 SOL from the fund's GYd8kWFy to 2YwH8GZW on 20 Jan 2026",
+          "url": "https://solscan.io/tx/2n4XXgQsFtVZmbBbdNYvjMoDKdBxN1rzA6RXDR3N4Z7Fe9YZAmn9Rhjr5Qy4ZmddM5dkNHSjKY92Cpw5RzC8Z8iw"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 2YwH8GZW first funded by GYd8kWFy, which funded 2 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/2n4XXgQsFtVZmbBbdNYvjMoDKdBxN1rzA6RXDR3N4Z7Fe9YZAmn9Rhjr5Qy4ZmddM5dkNHSjKY92Cpw5RzC8Z8iw"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -326,7 +851,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 5AkBfU7G (staker and withdrawer); delegated to validator 71nnaeTy, which is staked almost only by this fund (99%); its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 5AkBfU7G on 14 Jul 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5z8guFwQL3MuJNvU4BrWp9vwzvhswD5W94BmemtowpFPQXB6pxjTeHMF7Ge8CTHUdUkmS5NHLAyjhZwdFrzpxeZo"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 71nnaeTy, whose active stake is 99% from this fund's accounts (1,085,717 of 1,091,780 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5AkBfU7G first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/51Qx5DcmNhRGxQcbJZ6bjFebrdDpqS4fNMxPn7uyeYT4epyxufQfyRFvTXvwUXExEELL7TgsB6h6tjxTTEfqgkg7"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -340,7 +885,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 4CSqts3n (staker and withdrawer); its key moved SOL directly with 3 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 4CSqts3n on 10 Dec 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/235um8oWsFXec5aUEC1YZJBmpBbLPe2Ao73LjdGnvhj9cvPJMYt8MXQGSR98coqpuyNwqFPmHr3rjz2UgXfpXdGp"
+        },
+        {
+          "type": "onchain",
+          "description": "2,477 SOL from the fund's 9AKR2KZS to 6uSJegFx on 24 Aug 2026",
+          "url": "https://solscan.io/tx/2H1fBtZfWk6w8EQm49oTpqtsstqUe6woq85ZuhNJZi18XQ2W8bj8TJrGiEWPxfVo5EkuivEFZWNUn3UPwfQUgmn1"
+        },
+        {
+          "type": "onchain",
+          "description": "2,277 SOL from the fund's 5YdodMdh to 6uSJegFx on 9 Sep 2026",
+          "url": "https://solscan.io/tx/3ZWFgmx4x2mPaPfv8FXJfx3R5FkKqxsSG2gVJUPDTEeAeDGdngx9cBm9PJKDtyw4aLvzv91Qt13z7waRU4Agnbue"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -354,7 +919,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 6LErjhVP (staker and withdrawer); its key is linked to 5 other keys of the fund through the shared counterparty 837kBeBx"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened by key 6LErjhVP on 17 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/gqGmtM5exfmjowFHRcMmJCeTnGPpR3yZJtWsRDSJ5vik5BgnFvKYfpHKfqSHBQewmVze3o82Qmt6dXatjFUaom2"
+        },
+        {
+          "type": "onchain",
+          "description": "7,100 SOL from 837kBeBx to key 6LErjhVP's accounts on 26 Jun 2026; 837kBeBx also moved SOL with 5 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/3QEVy4PcS2vgCfiibRNqrMnVRPBgWNwEvre4g2muVrpRNY3kRtnp3WFQx6aZTw17pxVmwDjw8V4L2neGXXrHNLgT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -368,7 +948,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 5kVZNdB5 (staker and withdrawer); its key moved SOL directly with 19 other accounts of the fund; its key is linked to 10 other keys of the fund through the shared counterparty 7cCXmfAr; its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 5kVZNdB5 on 24 Jun 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/37sr8sA8KggJSw1W41CZejfL7cmw4rKnVow9qKo1BozUQ6XzjbbkDmJn3fwjPRuJ6Mc5L9q1Nm1658eyueehTAX7"
+        },
+        {
+          "type": "onchain",
+          "description": "730,684 SOL from 76zneZhc to the fund's 6Y7JiG5Q on 3 Oct 2023",
+          "url": "https://solscan.io/tx/1RnnwowMAMXqVyJLPBjH1ENzvwR3pD2bbnNRZ6ss1Tn7KdxLEwU5pdD5ZY4JFo337UMvKg88Z54VfiH2kw3z7Aa"
+        },
+        {
+          "type": "onchain",
+          "description": "403,636 SOL from 76zneZhc to the fund's As2iX1Kx on 10 Mar 2025",
+          "url": "https://solscan.io/tx/2U56fgZYhcBoQ5DRJd8iST7LjJEd9Rzb9FTZ4QSTQ4MkJiuCTwYj1avxoyZbkzKZGcEaNZF14RwLZXbLuNDZsAAd"
+        },
+        {
+          "type": "onchain",
+          "description": "2,570 SOL from key 5kVZNdB5's accounts to 7cCXmfAr on 6 Dec 2024; 7cCXmfAr also moved SOL with 10 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/yh2oQk23q9RsikuK9oaN6tvKbcysbN9a62tWAkGXCkRvZ43fxZDp8yAhpBHwa2EsbJdMhqHgozzd7Xx4qereW39"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5kVZNdB5 first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/2hT2BCNZBNbeUNkQfPoNj1W6wfz6AoGmWrPfKmCGm26i3GsmjcF9jmg2qG925mu2sk5NmX3NwcZX1WhWQkpUYuVv"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -382,7 +992,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 9M6zjLNs (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 5 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 9M6zjLNs on 18 Jan 2022; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/32QPEGnytzk72YT834SZHYSKi7c7Tga6SFphbbTViQos1ZKTZA1wJvrM1UbyWwNDQxg4ixwF3KuDgdE8PMUJVSYt"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "27,192 SOL from the fund's 76zneZhc to 7BwA9i49 on 9 Apr 2026",
+          "url": "https://solscan.io/tx/29RgFRKLmoQL2QncHmatmEUJ7iXG5v8iNMDaJR4C8A774UJsL3fQftmiTDQUq7ZGNniKo1PWzTKHjtTwP7oJGwD9"
+        },
+        {
+          "type": "onchain",
+          "description": "8,500 SOL from the fund's ABUa6rMq to 7BwA9i49 on 14 Jan 2023",
+          "url": "https://solscan.io/tx/3GpgnNNrtwTsWgaC821g4HVGLbXQ1CtNCQSkA5niJDfMdGipLVmsCRANfLZkh86V6vmV95H5y7YJFXkiUQiCR4Fd"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -396,7 +1031,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key ofBcVhRz (staker and withdrawer); delegated to validator 71nnaeTy, which is staked almost only by this fund (99%); its key moved SOL directly with 2 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key ofBcVhRz on 30 Sep 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2THqjqJk6rc5CwfvCRrGnJykGKie6qtWGzPGhDg9w3svHqKNuDgFE4uebnF4oJTgCFfbmxcABM5DNKHZWB6QJVuN"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 71nnaeTy, whose active stake is 99% from this fund's accounts (1,085,717 of 1,091,780 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ"
+        },
+        {
+          "type": "onchain",
+          "description": "120,000 SOL from the fund's 76zneZhc to 7UbNtzEY on 2 Oct 2025",
+          "url": "https://solscan.io/tx/3Jjs7Go7fcqCcs8SMrJHC5CHWAWtGCRix3G7Gnwzp6inc8jHQBqjRpSDW5jBgJGeBXFphyQ8HPr9zRLZsw2Jncym"
+        },
+        {
+          "type": "onchain",
+          "description": "20,000 SOL from the fund's 9jGCyfBL to 7UbNtzEY on 13 Nov 2026",
+          "url": "https://solscan.io/tx/3S3AJ5C21jASSyL5bZzcEVsccu6X5KkMsr7t2Fd2hvqr4k1T3J8sfHkkLHf7PPiZjPRGEY3dptSLSDRQkEUmBj1o"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -410,7 +1070,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 5Xv4BnCN (staker and withdrawer); delegated to validator 71nnaeTy, which is staked almost only by this fund (99%); its key moved SOL directly with 2 other accounts of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 5Xv4BnCN on 16 Jul 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3yYXiprVZnKxJ5vki8bPHSHjUckmA1F5XyC4KVWompqWHQ3b18jUToNai4AmoWbTcy8yF2R2WRDT8CQvEE1N5Sbg"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 71nnaeTy, whose active stake is 99% from this fund's accounts (1,085,717 of 1,091,780 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ"
+        },
+        {
+          "type": "onchain",
+          "description": "120,000 SOL from the fund's 76zneZhc to 7uDpjpD8 on 1 Aug 2025",
+          "url": "https://solscan.io/tx/2JUPSQch659pKzsVEcGuMyHbZ4x9ZsB7sWrW9ugTPHHirvP8wWPwjxRuy6JxeogGuezeJR4wYsnABGEDsjVSFA1C"
+        },
+        {
+          "type": "onchain",
+          "description": "244 SOL from 7uDpjpD8 to the fund's 9AKR2KZS on 7 Oct 2026",
+          "url": "https://solscan.io/tx/2fjnpyAkbhoWw8Srsa4rnKFAGewDguYR9eCiQtcWvWc2oq1D25Xe7mjQBuoqJkwAGMHDEdiLtmsQzJNp2xpaQxJb"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5Xv4BnCN activated by the custodian on 16 Jul 2025 14:13 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/2P4eRqwZt95kXYRUtPy6UFUyszw64DcKr2idTQsnbbkME1dQ68ndGpSUL5ESNqSgFpwjEMCk9wQhrhcZMwzhTnEM"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -424,7 +1114,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key DQUCynkS (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 1 other account of the fund; its key was activated together with 1 other key of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key DQUCynkS on 10 Dec 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4MZtXtEvzNjo773zxiv9Vpm5apqe54rXA8EFn5ECVvP6mrz6LmdNX6ts3U55uxTANrsQX4wK5rTjn2BFup6BPLG6"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "2,159 SOL from the fund's 5LaNkg1d to 8wQ5krwm on 10 Dec 2025",
+          "url": "https://solscan.io/tx/3W3RmeRNja1i5JL9eRCDKqi13zw1PkJGJs5yV1LMWBH8nRQSnbiqFc9gCWxLnUuLAdSuDe6CSryDDJoqa946nY5C"
+        },
+        {
+          "type": "onchain",
+          "description": "Key DQUCynkS activated by the custodian on 10 Dec 2025 00:21 UTC together with 1 other key of this fund",
+          "url": "https://solscan.io/tx/2t1YR6DZzrijjAHLP54wVGmFaSw1Q29DQrC3uBvTYXbWprcQ9dU9acDBmGPLLG8K6NnpWVcGUyZv9aP2FgWNYFEQ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -438,7 +1153,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key CfWhYWyo (staker and withdrawer); its key is linked to 5 other keys of the fund through the shared counterparty 837kBeBx"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened by key CfWhYWyo on 17 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4Jx51qnvFU67YTq6rj8zHHFYPbdPuHezc5TrkKSpWLwcWm4FD6BStbWJajkSP9Vg6Gk8ATgRwmzCTijeJedjbjbz"
+        },
+        {
+          "type": "onchain",
+          "description": "7,100 SOL from 837kBeBx to key CfWhYWyo's accounts on 26 Jun 2026; 837kBeBx also moved SOL with 5 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/nW8facWwPTjqYrzhfkbFJbuRdv7ituA3toTuAuNiKifsCzHm2iyL52S5BaT93H194tZkWzqzCkt8vNupRwmE2pt"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -452,7 +1182,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key D9KQEWMD (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 18 other accounts of the fund; its key is linked to 7 other keys of the fund through the shared counterparty EZ7JioRV"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key D9KQEWMD on 12 Nov 2024; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2V7seyfXkgC34thXeivk9E6gmQLQEqFo98vTZi2pLW6f5VRvrfBDXSCGZRSCQY3YAwwDFej9vSDXzzjKAcTsGjPp"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "300,000 SOL from the fund's 76zneZhc to 9AKR2KZS on 26 Sep 2025",
+          "url": "https://solscan.io/tx/2MYYu81FP9mPLFUVaV2t9TaKsbJHX2peYz3ND3ZbDymzouyZzqB9RNDK3Xb1mabxcuyzSoVzzfXVN3LvnJT1xyj9"
+        },
+        {
+          "type": "onchain",
+          "description": "135,614 SOL from the fund's 3PKCUY2B to 9AKR2KZS on 18 Nov 2025",
+          "url": "https://solscan.io/tx/2Qtp8qpRhAn5DTppwj3kyUKUFxisVpexuQW869GFngJLYDHrJswUorX7unFgSWdpdJUn2JYDUbKnf4FG8rfaW66R"
+        },
+        {
+          "type": "onchain",
+          "description": "9,908 SOL from key D9KQEWMD's accounts to EZ7JioRV on 23 Jan 2026; EZ7JioRV also moved SOL with 7 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/31tT3gcArAfc7U4XjeMwC4uTHtAFYRAqCvT76gWNhqmAMLXoqbUghYM5zXFMPG3X38fPtcVpmA2i9btzPRC2ZvtG"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -466,7 +1226,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 647FAoLY (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 2 other accounts of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 647FAoLY on 15 Mar 2024; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4zHEDjUR1PwFAptCEqRBo5Bn7nTL2V2iBDaQCNsWR9w1KrQk855z8SUX1XTU12Bf5kfjptYUqUXCTYfKAjBJvm6Z"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "40,000 SOL from the fund's HzFQoZqZ to 9ByBKFmy on 20 May 2025",
+          "url": "https://solscan.io/tx/3WdCMKMhuvBgFPpYeuPkt7QcqNcbhirYVV8mCcuH9fpX5h1NLjHGXbFmmnfhyjzVUikgVQzno5cwQYwuG6kVppWW"
+        },
+        {
+          "type": "onchain",
+          "description": "30,000 SOL from the fund's BJhazGin to 9ByBKFmy on 20 May 2025",
+          "url": "https://solscan.io/tx/219PqKhXzqtecJrvyZRfdxiPDuHfx5gGp57dsApiPGDLU2bgay25fMtCaDm6JaQ5gimWLR4FpowS13qySS37GfJY"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 647FAoLY activated by the custodian on 15 Mar 2024 15:15 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/4WR5WVtTqxUWNaZDutfLXCJXuEYQVCjpn99nJe8ymsQASzRTq6126Z7zuodBakYM1vJD5BvhbqadUDJNGTqq7CVz"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -480,7 +1270,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key C3hzpGjK (staker and withdrawer); delegated to validator 71nnaeTy, which is staked almost only by this fund (99%)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key C3hzpGjK on 25 Oct 2023; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5uBs27hfFKar6Uysj44qto4kF9wq3CtuT7YUPK5k5GDfSQdZMKgRAHCtax3gU5N1yKCR9AjwAmkkCqwQRL6grLQj"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 71nnaeTy, whose active stake is 99% from this fund's accounts (1,085,717 of 1,091,780 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -494,7 +1299,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key HBrAEYSU (staker and withdrawer); its key moved SOL directly with 7 other accounts of the fund; its key is linked to 7 other keys of the fund through the shared counterparty EZ7JioRV; its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key HBrAEYSU on 24 Jun 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/KFNJdssYbTDujsewBeyBX56WZanFvoMKUV3EuYhGLXh5y6GmDZcZLN7MevxdGtWmUyJsmiMXbjRWsKvehDd74sV"
+        },
+        {
+          "type": "onchain",
+          "description": "130,321 SOL from 9jGCyfBL to the fund's BJhazGin on 25 Mar 2025",
+          "url": "https://solscan.io/tx/21QknghyodEAZ1ehijjmPCHv1A19XeEEkPzKRLWEPS869PyeMumLvh9ytF9e7kfCRRDo9cZwr2aXCWnsyzFi8zLM"
+        },
+        {
+          "type": "onchain",
+          "description": "42,841 SOL from 9jGCyfBL to the fund's HCEeTwwz on 23 Dec 2025",
+          "url": "https://solscan.io/tx/2d86kwTwpTTZYXoL3uuSusYHZfaoFyCmHHKjP8gjB5pAtirR9Sacq9hsNveYvvo4ni5SsAvU85YEwXdsiFr8G32X"
+        },
+        {
+          "type": "onchain",
+          "description": "14,613 SOL from key HBrAEYSU's accounts to EZ7JioRV on 11 Apr 2025; EZ7JioRV also moved SOL with 7 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2nmJVnJ5FZG8p73SdGg1o1Bj5CQswEe6YeoedVfP5A7HHSVwT4r7jEbkCyLNWLWVZkYt89VpCafCaveLX8SeQCKg"
+        },
+        {
+          "type": "onchain",
+          "description": "Key HBrAEYSU first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/5iGKvzzPmEy8Jg1h7x1Ekq8GkBNppF11gABHMkizfKat9YK6uPRjNS3QD3jATDb4FKLM83fmpAQZnVbLKntRUUnx"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -508,7 +1343,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 4Y5Z7VGg (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 2 other accounts of the fund; its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 4Y5Z7VGg on 14 Jul 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4DpW4aLcA9zX2pogdYhZFdmoLyqkdwKZvBjv9wuUKqUHVeqnEYFF4WrP1G2bewLmCrqfE7ngZskKxDjitAPwD5D6"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "8,500 SOL from ABUa6rMq to the fund's 7BwA9i49 on 14 Jan 2023",
+          "url": "https://solscan.io/tx/3GpgnNNrtwTsWgaC821g4HVGLbXQ1CtNCQSkA5niJDfMdGipLVmsCRANfLZkh86V6vmV95H5y7YJFXkiUQiCR4Fd"
+        },
+        {
+          "type": "onchain",
+          "description": "74.23 SOL from ABUa6rMq to the fund's 9AKR2KZS on 14 Oct 2026",
+          "url": "https://solscan.io/tx/2A5WdYHXoTXh1FYNxoAWFbFMi5Ya1CL2QjijydbhVbexRy9dsJ3yqBCKxTmvFDMmAHa23aybGfrowY41ufRxZcvb"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 4Y5Z7VGg first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/2oswneR3C2gfpAXQM5AUYeEYNnPMoj5Ax5YAtXQBYFUWeNb2DgZYa32zdGtGaVhiZi5qdeAZLjD3WSpxcddHkWYy"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -522,7 +1387,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key GYd8kWFy (staker and withdrawer); its key moved SOL directly with 3 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened by key GYd8kWFy on 17 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3ykoZLXMfqWguQXCvmbe9N4mqnseRMU5nb3FocWJSMAzpXBoAPQ4NbwZ8E9beXHmrs4C1PQvxWCafL84e2Yv54oR"
+        },
+        {
+          "type": "onchain",
+          "description": "15,000 SOL from the fund's 76zneZhc to GYd8kWFy on 20 Jan 2026",
+          "url": "https://solscan.io/tx/3WpmG7NSExkLLJwHyMtYg6uDb8ctNUFDqmCtCAW1hoNedX2GgubDwMtL4oTFv2zrThDZeeqPwdjm74PwxKHyW9bh"
+        },
+        {
+          "type": "onchain",
+          "description": "2,500 SOL from GYd8kWFy to the fund's 2YwH8GZW on 20 Jan 2026",
+          "url": "https://solscan.io/tx/2n4XXgQsFtVZmbBbdNYvjMoDKdBxN1rzA6RXDR3N4Z7Fe9YZAmn9Rhjr5Qy4ZmddM5dkNHSjKY92Cpw5RzC8Z8iw"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -536,7 +1421,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 8dTm2Jzi (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 8dTm2Jzi on 14 Jul 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5vi4zKHNcj11ugquJVURJ7HNkDokLCxN36HfEwYWcA54q4z5p9aLPJ6FF2NV4SiVGgLzmTiiNCTkm657oD3zEHTJ"
+        },
+        {
+          "type": "onchain",
+          "description": "90,038 SOL from Aas6tNwb to the fund's 76zneZhc on 3 Jan 2022",
+          "url": "https://solscan.io/tx/scDP1fRUkyd9PGcjC4cDrGcS9sKsUJBMgfTnBjN8wcg9S53b7chDPkYQybVTUKPLxNfBt5sNP3LzqrkA7qb7dDq"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 8dTm2Jzi first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/4a4rpS9SPiSJKVeJXqQjsi7fZL5ZtNqc2zD38HBJcFvSs2nzRAqoLCdLqyFE4tRGCyLhQSGhry3T4Mh4T327e751"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -550,7 +1455,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 6hSL4RUZ (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 6hSL4RUZ on 21 Dec 2023; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/41xFFkCdWL4s9hVBJebKxkdYVbS8Xb3thjrqh4amLTAtR3vYAaFoM7aKcmT88LDh6SPm74R3mzAeDLnG8zsR9YgM"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 6hSL4RUZ activated by the custodian on 21 Dec 2023 18:44 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/4GLudQcdjo3Qf5wNoraCfi5VVVEgRuguELCohPrPqE2sYMUH7A3bxptuuzu4JKkbewbMYqvSQm4yUAR39rYJmMMT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -564,7 +1489,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key E1TzUmpx (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 1 other account of the fund; its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key E1TzUmpx on 14 Jul 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5gkJ7RA3ewSQpubwKk9ZGBBuEyYXWfNVGakYdfAUixuKaik8BxGPMCAMoViwj8qTM2vYbHS8RKVB7t3wqeDw2vQQ"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "21,295 SOL from the fund's 9jGCyfBL to Ah7avZNu on 20 Jul 2021",
+          "url": "https://solscan.io/tx/2ptEHy8imfLghUmSrrq1g3o6nfDiAfYSeB9iYRmt7nSPsma3uAx4V8QAtFdY7nDM2Cr1m1FgsGuX24uo5AfHJdQN"
+        },
+        {
+          "type": "onchain",
+          "description": "Key E1TzUmpx first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/wDXoFLbAAFoNsTKWYc92E22ubY1z1ArDwgySWEX1WYwsqihGUzjxzPWfoYTaT7QiKNANNn1168iYS8NmqgCLHpQ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -578,7 +1528,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 5hzjjMa6 (staker and withdrawer); its key was activated in a custodian batch that funded only this fund's keys; its key is linked to 10 other keys of the fund through the shared counterparty 7cCXmfAr"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 5hzjjMa6 on 15 Mar 2024; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3EjrZ1c5xPoCQmvYCUbDwoYgg8FNrPGv7SWtgWccahn4LM7H5y1xixsuctwNUUhPFVbBBf4oDVKmt2WKStn5BJ7Y"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5hzjjMa6 activated by the custodian on 15 Mar 2024 15:15 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/3gX1wtm5bQPadXQ1xaT7gnqcW9nHKh2FaTJaLSQq9i9z7J8Zc2vSJ8tZdSMCnQuAUUBEc2RZWt33yvbpo15ofRFf"
+        },
+        {
+          "type": "onchain",
+          "description": "3,833 SOL from key 5hzjjMa6's accounts to 7cCXmfAr on 10 Sep 2024; 7cCXmfAr also moved SOL with 10 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2DZnbLNUMQ9WftTUSPquuwUqhSAJ1zLofjXf3fyHdkSKxmWg4JZYScrAgm38mbESwi7pRJR7HJjta8aCa8tKnWfB"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -592,7 +1562,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 2GAt2rx1 (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 2GAt2rx1 on 14 Jul 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/48JBfKGz5vABUpGPsoxeLU8vgRocV1R7cngbpkhJJosTE1N3KyfqisarphYcj3sznA6Atd1pQjgRu2VH7JJV8GPu"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 2GAt2rx1 first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/59dnobL9YTy1fE5G9ygdNJaTXnVhbykpX1N4qeidfHjS8uwW6NGja83jQSqXYfJd5J5Fwx94xoHckQ5Np1W21JE9"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -606,7 +1596,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 82NcxQBn (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 3 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account whose staker and withdrawer is key 82NcxQBn",
+          "url": "https://solscan.io/account/As2iX1Kxt2RTZHHgrtV4vnPkxHzh8uv4ZaHsbuNBK9ph"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "403,636 SOL from the fund's 76zneZhc to As2iX1Kx on 10 Mar 2025",
+          "url": "https://solscan.io/tx/2U56fgZYhcBoQ5DRJd8iST7LjJEd9Rzb9FTZ4QSTQ4MkJiuCTwYj1avxoyZbkzKZGcEaNZF14RwLZXbLuNDZsAAd"
+        },
+        {
+          "type": "onchain",
+          "description": "141 SOL from As2iX1Kx to the fund's 36Z4XfWE on 27 Mar 2025",
+          "url": "https://solscan.io/tx/2yRFUjjYSX7Va8iCZuBkb8V9LPVHBtawyBQjkqLYvLu3GTs8qioKJ9oHWj4xhRdwRfFhV4unThjGpT8ECVzmj6XT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -620,7 +1635,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key E2Ry74s9 (staker and withdrawer); its key moved SOL directly with 2 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account whose staker and withdrawer is key E2Ry74s9",
+          "url": "https://solscan.io/account/BGN1TyMrTHQyJLBpF8iwv5aJhEnCP3CqoaDwD9iEeutm"
+        },
+        {
+          "type": "onchain",
+          "description": "1,142 SOL from BGN1TyMr to the fund's 9AKR2KZS on 17 Nov 2026",
+          "url": "https://solscan.io/tx/62n5VWpyiTce1XNS7soVGYwnp1NTLTV5NsMWnnzBUNRQL6GBJEVUkVPpSfCt8i4hxHrvwWMeocBH1aWGsm2ZqQ3q"
+        },
+        {
+          "type": "onchain",
+          "description": "1,042 SOL from the fund's 2k4HhBwg to BGN1TyMr on 9 Apr 2026",
+          "url": "https://solscan.io/tx/3Wo3ayoLojgtrKe1jbTU8ErKjcpqUwX54sayvMVHRFUCWgfzTZUaCoMejQioqMAcEnivNbxrq2yfsYoXpkRqXVzz"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -634,7 +1669,42 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 5kbyxQJV (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 4 other accounts of the fund; its key was activated in a custodian batch that funded only this fund's keys; its key is linked to 10 other keys of the fund through the shared counterparty 7cCXmfAr"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account whose staker and withdrawer is key 5kbyxQJV",
+          "url": "https://solscan.io/account/BJhazGinYA886BJrRmyW1AhEid7PVRkRSLq6pzQMSj48"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "130,321 SOL from the fund's 9jGCyfBL to BJhazGin on 25 Mar 2025",
+          "url": "https://solscan.io/tx/21QknghyodEAZ1ehijjmPCHv1A19XeEEkPzKRLWEPS869PyeMumLvh9ytF9e7kfCRRDo9cZwr2aXCWnsyzFi8zLM"
+        },
+        {
+          "type": "onchain",
+          "description": "53,511 SOL from the fund's 76zneZhc to BJhazGin on 27 Mar 2025",
+          "url": "https://solscan.io/tx/22d8QQsRrfNpZbpW57YrRidFPD7pm36JEpM4Vs8vnuJHfdj3A4zMVu7DdMoSoNtHjwRDdb5FrXxMKBPLYUtQYeeH"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5kbyxQJV activated by the custodian on 12 Mar 2025 17:11 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/43FEKvGmVjk3HyxEpUhsZYT3wp7EQHLa4Af75E25viPwZRAAeXhLG7PwB8iYJ36EvZepbBteEZXssp93mUfMaHkc"
+        },
+        {
+          "type": "onchain",
+          "description": "3,243 SOL from key 5kbyxQJV's accounts to 7cCXmfAr on 27 Mar 2025; 7cCXmfAr also moved SOL with 10 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/3FQiC2y1XLpykjUaLXhGDR4bwQQH9ABFrzG7K3fkxLFbR8K4RSCgdnVEmF3coDijPwKLbV2FgGizkwNkc2s7Avtz"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -648,7 +1718,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 5yYCmhxh (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 5yYCmhxh on 14 Jul 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/dAn1dbqi771rKRjkDANG5fdAs5kSNxGmZhrdDBXoMf8QryAdF3RZUjB2QQ5fMKYnm81SKhspbb3zNWGQepqNrbE"
+        },
+        {
+          "type": "onchain",
+          "description": "26,107 SOL from the fund's 9jGCyfBL to BRMXdi9s on 21 Aug 2021",
+          "url": "https://solscan.io/tx/3ajv9kbJHKWmaKfowH9t1p23iqBcRSUa2cPUVRcF4J1dHPEnMKYGuwuzSqcjbbC1DPMJAKAcC9asJXkFMs9mJdvM"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5yYCmhxh first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/26LfKEAud3r22bYhYMud9m8kzfBxdbt3orWdyTR9ggpweLU1jgqMoUJNvMXkphLL55fTeVAsMAzXRVuQJadxLMVt"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -662,7 +1752,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 76c6MtCs (staker and withdrawer); delegated to validator 71nnaeTy, which is staked almost only by this fund (99%); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 76c6MtCs on 19 Feb 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4dWvmR45apw6taJdXqxTYfVxk1mHiMckVHvkTGRVkZBdpsTR4GHdwRkJQnzHMmGHvp5owewpNHqU2CJAJU8un11V"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 71nnaeTy, whose active stake is 99% from this fund's accounts (1,085,717 of 1,091,780 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 76c6MtCs activated by the custodian on 19 Feb 2025 14:12 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/3q6xJiB4cWqkjpd4CLpU2uXXDgWSYZ2uthZuWZwoSP2xS4CEGKaWcfvxCH1qt9h97bPiVY89NeZD3Dem57iKbJzg"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -676,7 +1786,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 9ZogKwir (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key shares its first funder GYd8kWFy with 2 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened by key 9ZogKwir on 17 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3ytPnenDESPrquv5koBxjo4EkSLoafEV5i6VhsyX2vdCsBiG9Go2BpGTWpcd3yCvHyviSL5wje1amdVecykK6jSh"
+        },
+        {
+          "type": "onchain",
+          "description": "2,500 SOL from the fund's GYd8kWFy to 9ZogKwir on 20 Jan 2026",
+          "url": "https://solscan.io/tx/2xXz9FqoF59QcWVnWozpBPYhnqqDPJcbVbZiGrJJQxryCbEDf5JuEc7FaAkQzW8SP8RjGAADWVp9oZ6icvbEKi3j"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 9ZogKwir first funded by GYd8kWFy, which funded 2 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/2xXz9FqoF59QcWVnWozpBPYhnqqDPJcbVbZiGrJJQxryCbEDf5JuEc7FaAkQzW8SP8RjGAADWVp9oZ6icvbEKi3j"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -690,7 +1820,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 8X2Dr7Dq (staker and withdrawer); delegated to validator 71nnaeTy, which is staked almost only by this fund (99%); its key moved SOL directly with 2 other accounts of the fund; its key was activated together with 1 other key of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 8X2Dr7Dq on 14 Jul 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3SFKAJhahvKB8Xtp1gh3onD1UVMVAZP5hBRwfj5iZgpsgdim47g4j41AVxpbQWzW9Z5ZTDSw9Lk2ayb7WiDU2oLf"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 71nnaeTy, whose active stake is 99% from this fund's accounts (1,085,717 of 1,091,780 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ"
+        },
+        {
+          "type": "onchain",
+          "description": "22,478 SOL from the fund's HCEeTwwz to Bz7jSguL on 22 May 2026",
+          "url": "https://solscan.io/tx/2TuaBC4GHfUKJiRUUCfo1BJiN1G4AB3w6QyWq8jLzWbiBFfXzfsQwGC1hL2kJxe8SFUy7xqzu2wHUhkXxFDr3HJE"
+        },
+        {
+          "type": "onchain",
+          "description": "40.72 SOL from Bz7jSguL to the fund's 9AKR2KZS on 14 Oct 2026",
+          "url": "https://solscan.io/tx/23DEcon8bwxtXLk77Zs5QHAVCxLtaNAAbGfjGpGCfZGGBhHRU2mx7Sx4EW8cXHoAErPBZdwx3KBysU8Kd5M5BJ2N"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 8X2Dr7Dq activated by the custodian on 14 Jul 2025 13:46 UTC together with 1 other key of this fund",
+          "url": "https://solscan.io/tx/4ZzhN9YSn22hRGoF3QkTyDxX6Hg2zKyLGHYB3C2yDk5CaoiKVdY7jz6TfFU8Q7wZEydsgwGFhY45SGmWa14qNJum"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -704,7 +1864,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key DVz18F96 (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key DVz18F96 on 19 Feb 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4e7tAsf29VYu8GfwfDhtzjyNbMvYo3XN5FLvswEUhvQLomgmBjT5fvpetMz5uaD1RURST75FakJGSnMuJrSy5kC3"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "Key DVz18F96 activated by the custodian on 19 Feb 2025 14:12 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/3vttwXNmhDu6x47oxEQK3EFHqus2SncQBngiN2wUuWceon9BPGvTPYAwhyrCWyFfwt2DmD2sas881FS2FVVD1RsT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -718,7 +1898,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key E2nHBDAP (staker and withdrawer); its key shares its first funder GYd8kWFy with 2 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened by key E2nHBDAP on 17 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2DoQGuJiWCe13wJKLJBUCVicPtZDW2JxGgFxcZb2eo3WXuoPZGFzUjiJwCGzgsQN3N5NuXqA7AXEBG4CmNXjacs4"
+        },
+        {
+          "type": "onchain",
+          "description": "Key E2nHBDAP first funded by GYd8kWFy, which funded 2 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/kC8kYW5Asfct8E8bkuphurBpVTwtAAns4umorUjdz1vf3VotTUP6Dp6YbE2VskDrneqQzmSvLfrJ4todVim4TeZ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -732,7 +1927,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key G4qm7aSQ (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 2 other accounts of the fund; its key is linked to 7 other keys of the fund through the shared counterparty EZ7JioRV"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key G4qm7aSQ on 24 Oct 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/38thYrhTaR9Xr26r1rKBPfbBQx5Wvhv6siqV85t9RfNhr6cuLgC4uey597bTR4L7zKrAzQGyzyvmdDRVnA3Ggann"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "25,000 SOL from the fund's 76zneZhc to D1s9RiwC on 24 Oct 2025",
+          "url": "https://solscan.io/tx/121DgxGRsEgBg4PrJt6y3CkD3WXkeip6rffosXdz1RbqMjHA7bKFDYwUknaoxQ3j6U4wKSVbDPc6vViNfDUQ8w9s"
+        },
+        {
+          "type": "onchain",
+          "description": "17,000 SOL from D1s9RiwC to the fund's 9AKR2KZS on 4 Dec 2026",
+          "url": "https://solscan.io/tx/3VdMufVS5YAEBtF7yhgdVKfXRPpNtHWKRz5NWQyuHdE2af7o8R5MYt1grdmq2edzyuVMaCKR5kKW5BdokSXogwJW"
+        },
+        {
+          "type": "onchain",
+          "description": "19,733 SOL from key G4qm7aSQ's accounts to EZ7JioRV on 24 Oct 2025; EZ7JioRV also moved SOL with 7 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2iqbMuLP3ScDLqyoqvr5R76SWpzS5egDRh4JBdnzM4F6oZdGT2DVVukoYsufmPg2DGBkpraifkDfZAfuUBJLkeQV"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -746,7 +1971,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 2YYar69F (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 2YYar69F on 21 Jul 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/26eFnUeR7pCMJqsFLzStuZxzD5kcPjuaFpdk2noPTY4uSaEn8txopnBdg6K8u2VVhC8Vxr2agNoeYw5WmVnd8Y6F"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "200,000 SOL from the fund's 6Y7JiG5Q to D6rkVeAH on 23 Jul 2025",
+          "url": "https://solscan.io/tx/tT4CHKXqCB5jGUpNVkZVbYnC9J2mggXYezHBVNT6tP3hdP8kmFkB6cZVjTJk7BMfG5qSHmECkhj2WGeHMxZXJxP"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 2YYar69F activated by the custodian on 21 Jul 2025 17:23 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/4RUJF5WNP6DzKjxxAdP4UmW3fJcDdmiy45DTCTUPvDhZi6z4cg2F11gMRyPCovpbrPnvnkg8tFYshqyXSFtPPDjg"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -760,7 +2010,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key E7ot2Asw (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key E7ot2Asw on 24 Jun 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5gCVYMH6FG1Y7WjVVgdDqkiZrQU6GXR6zAxmQHY3SCsfvVPCRBwBYFGygbc6CpGpik2r7UPfxEJ72P2ShHgqH8Ye"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "Key E7ot2Asw first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/2QyZeDfDrdwzvqpgJXeXP4mmEKYh6Nyfx8wGiWE9hi4RDg1dM8CXp5gGYDX24rhdd3vAe2412iRMMMT17fcL7hTB"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -774,7 +2044,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key DZcKwctp (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 2 other accounts of the fund; its key is linked to 10 other keys of the fund through the shared counterparty 7cCXmfAr"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key DZcKwctp on 2 Aug 2024; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2uP2J4bL6wbjBVSZeBao5wXjhTncDuNBqUs3BuP691pgZKCQ49GxyG1yV3U8n7SjaYJBa9GFGAyk3AsZChmwE78t"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "371,834 SOL from the fund's 76zneZhc to Dc52PfQ9 on 2 Aug 2024",
+          "url": "https://solscan.io/tx/2ZoSTr7GpVsRtCk1zdaNVBLEszHrHTkwEpFgyceLLJP1ziwmZULF9jt8c1KwRdM1oBsoBgv8m2zddnpPJLwWf21j"
+        },
+        {
+          "type": "onchain",
+          "description": "2,853 SOL from Dc52PfQ9 to the fund's HzFQoZqZ on 13 Mar 2025",
+          "url": "https://solscan.io/tx/21wimBKmjnPMyWWcRh37YuMjWSUQ3wr37YkJK1ALThoYsCD1TtNUfn4Cfq4wDUdaeCbToY4Fx9qWiRK25YT8kFTB"
+        },
+        {
+          "type": "onchain",
+          "description": "1,617 SOL from key DZcKwctp's accounts to 7cCXmfAr on 18 Feb 2025; 7cCXmfAr also moved SOL with 10 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2cYaLKccPXmT1gqDcrYbBjVxv1kseMPDKy6NHiJWF548ZuA6yRZTcdrsFNj3xbPijF4MuTwDym5Q87BiRDZR4qnS"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -788,7 +2088,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 5JbxPVVV (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 5JbxPVVV on 21 Jul 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4rRwc6BFHP3oYqHm2FfSy4TQtbSRP9Nn4Z6FdTHhpWB5zMiLj3zAY9Vhg9tiBuBU9JPeeaM6FJ8jMX3wEa9mUC4T"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -802,7 +2117,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 5nZ6ufJU (staker and withdrawer); its key moved SOL directly with 2 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 5nZ6ufJU on 29 Nov 2023; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/36QFMbkBenCt9vaTSN6TDFivBZKyayXBKruLAcR4mCkWDJ7nwCsxueMb3g8VwG7vxmcvWQzqKB7m51aUaqSffXVB"
+        },
+        {
+          "type": "onchain",
+          "description": "10,729 SOL from the fund's 76zneZhc to EZ1n9bSZ on 1 Dec 2023",
+          "url": "https://solscan.io/tx/2aMkLW3Kxoi9nWF4ac5FbT38xmTTGyv9q8SvDQtsa3NvrfmCH5rqArqbxXnbNmhkNGtqMwxMZhumhJEKs5QQQDDu"
+        },
+        {
+          "type": "onchain",
+          "description": "10,000 SOL from EZ1n9bSZ to the fund's 9AKR2KZS on 28 Aug 2026",
+          "url": "https://solscan.io/tx/3ueh1XZaEWtekYUjRAW9ECjJqpSMW8vT2xEPACvF2wa1J9pMK4fS59yoitp4GymjEyQmMq6GVZdQSZKT5WNJ7PRR"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -816,7 +2151,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key AK6J3iAa (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key AK6J3iAa on 21 Jul 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5J5cCezJPHYW9dyYURrmbfXzMMEvLehjwFCucNhr2JFpHR9t8JxdgiqXB1o5U4SXUCDCnfYVQvyqmjawvnK7xHSY"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "311 SOL from Ex6kapY3 to the fund's 9AKR2KZS on 2 Oct 2026",
+          "url": "https://solscan.io/tx/3YvhTUXTbMAUs8ntDgPGC19aFDb8nEZiZwr4rGwJcApDJsitrcTkQj2xK3fuNxGLLkBvJvZbZQUZhTfUB2XgWbnM"
+        },
+        {
+          "type": "onchain",
+          "description": "Key AK6J3iAa activated by the custodian on 21 Jul 2025 17:23 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/FBuowtn8AyJbZwzZ49mws9gNJjWvnhQpcSPosJEM56P4HsnSUioSH8Ueq1yRqjWCygqf3LKhPgmjRgyCDef8fxX"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -830,7 +2190,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key CcuBQzbp (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key CcuBQzbp on 14 Jul 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4AaqsjMRkLEnpZCvh3j88R8t4yLXeQ7HaCA4xXrJLmABZNbFEsbH53PXwyk3ffS1nzrb59dmc4h2yvrq4Q8mBnSU"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "Key CcuBQzbp first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/5JSBdWFvzbTFt8LNZc8WRmTjGXLfBm8Xhmr4fm7Mp7LfM4UhshnpneNuE1ErNjzHe4p3wEsX3wKbUwuKW9Qw1KQ7"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -844,7 +2224,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key GnGREeRd (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key is linked to 10 other keys of the fund through the shared counterparty 7cCXmfAr"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key GnGREeRd on 17 Oct 2023; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/FvKDw1xVniFJPhXrQavbcaPsgdN6uo58BgQkicxppFewp6GPeoBGYB9Be7qwcnFUwmSaXp9JHhXxUgVNmZNZP1R"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "1,923 SOL from key GnGREeRd's accounts to 7cCXmfAr on 11 Nov 2024; 7cCXmfAr also moved SOL with 10 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2GR5cPoURopsToWUYruzvKNaZM1UG5QjRnykTP6Hm9DxDZKbiiVciKnsF515xsNvvPNRozS8YYtdt32pAad48Rcw"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -858,7 +2258,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key FhFoTPJx (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys; its key is linked to 7 other keys of the fund through the shared counterparty EZ7JioRV"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account whose staker and withdrawer is key FhFoTPJx",
+          "url": "https://solscan.io/account/FeQEtQmYptAzZKBRVh4qyZdH6VU8F4afkh9hrPUNZjz9"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "141,423 SOL from the fund's 36Z4XfWE to FeQEtQmY on 25 Nov 2026",
+          "url": "https://solscan.io/tx/2eU7Y3fJyJdFPyBLfgxYxgFH88idx1LLKd8KLasxuwGFUtY3UGwKUjHeDSpdW1coJR5aagerTjCbkom1bKFmHSTV"
+        },
+        {
+          "type": "onchain",
+          "description": "Key FhFoTPJx activated by the custodian on 21 Dec 2023 18:44 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/2jkXT4ggfkqcDsmzXuj9YDjA9CaqnF9Quih351xE95eK9ABZw87tsZEukU2EvuFocQ7XHeUorrGcSo9yoi6W7Mcq"
+        },
+        {
+          "type": "onchain",
+          "description": "13,370 SOL from key FhFoTPJx's accounts to EZ7JioRV on 25 Nov 2026; EZ7JioRV also moved SOL with 7 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/3XvMhNSMFdnUjTvfLVM2LY5JDNQX7YqhbUyfvEobugqyXu3SdeUEqvuizGKqe3pRif7CiqTiaCSYqomtswgKsrLA"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -872,7 +2302,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 5Pa6qi9J (staker and withdrawer); delegated to validator 71nnaeTy, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account whose staker and withdrawer is key 5Pa6qi9J",
+          "url": "https://solscan.io/account/Fk7GNWYhJTRB9aDPgwYmpxTm25Sp3vrNvp5D4gbADxvm"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 71nnaeTy, whose active stake is 99% from this fund's accounts (1,085,717 of 1,091,780 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/71nnaeTyVeA4pTozAPjRuQyMydQTZCrFUkz7Pzy5tiDJ"
+        },
+        {
+          "type": "onchain",
+          "description": "10,000 SOL from Fk7GNWYh to the fund's 9AKR2KZS on 2 Sep 2026",
+          "url": "https://solscan.io/tx/3FqH7hpGkWr5pSAanM5ASsSCn9LE2fB8i6fDRVZsa2L3pK6m7qZL1Tq3En2wQdcXgEqhqi4egiPBrV5eSY41vPaL"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5Pa6qi9J activated by the custodian on 19 Feb 2025 14:12 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/R86wAE85g7FZRKVyvQvG6fE75NFZEgcvK4NqbHRAqB6MMQnXwkdK3x85p3DcuF2uSHx3zNk2aorg6PCGoCnvY8X"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -886,7 +2341,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key DcPcvK7h (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key DcPcvK7h on 8 Sep 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2YFHcjuUiLMHpJL1ovjCPKCDMfEE8CNCqtnikHB6334RGbVdtYL1qEX2fCEit7hGsaA9oXooJGNamdMoxzj6FwDx"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "Key DcPcvK7h activated by the custodian on 8 Sep 2025 18:31 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/4fWeXTmv89FuYiA6XUdmyMzZ6BCy1XS2X5M73ZMQL1yh8gP5JEJLCeRdMG8P1r61S2zSA4ejyqWDy5SbLkoL6NKC"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -900,7 +2375,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key Dm847Bkf (staker and withdrawer); its key is linked to 5 other keys of the fund through the shared counterparty 837kBeBx"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened by key Dm847Bkf on 17 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/639ckffzJryHnBWBMUc7ErtUcQb3aSysKaZ3XYc9PpoSrnBaAeSgtfww6gEhqq4qvRhJNktPqZsorbzzKfX22fF8"
+        },
+        {
+          "type": "onchain",
+          "description": "7,100 SOL from 837kBeBx to key Dm847Bkf's accounts on 26 Jun 2026; 837kBeBx also moved SOL with 5 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/iV6MdSRYpgHmX1WPiCxtSo4uB9bG2HV7jwsR1bkZyvjJoR1FFf74GiqVGLWkng6aL2bEueQvcgxTrF5TAtguqf4"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -914,7 +2404,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 8muh4q3c (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 2 other accounts of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 8muh4q3c on 19 Feb 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2M3zWMk1CrSSdXGanuUBdUQDttWrVmW8d9XLB7DZX1RY7pockLUY7RXKodLahJYfoR9TBLNE99C2CFWLpXuaPjvX"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "15,194 SOL from H1Yvr4om to the fund's 4jRBZDPQ on 30 Nov 2026",
+          "url": "https://solscan.io/tx/3M11RoN55PE6k9rFG6uA8gGdfbCBqokWBawrhfHgaw8QDYhCsefKu54DWKGZ68XNKg5SJ1UPRHPHipVftAj8iDBy"
+        },
+        {
+          "type": "onchain",
+          "description": "1,991 SOL from H1Yvr4om to the fund's 9AKR2KZS on 3 Dec 2026",
+          "url": "https://solscan.io/tx/2sZAB6ED5zSFy6aR9yfttnAbqMQmk3tUJ6kGvwmh7LCh5BsRkVtECx7kFVgPH3NC7c4qxN21zUjGoPczspphv5eu"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 8muh4q3c activated by the custodian on 19 Feb 2025 14:12 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/4q8U6jxwz8NAxYAn6vm8EHVQ73zLUKfPw96yFx3t6eTuJNsWUs2L1eqEtaDsAoashhrAz99h8jtR6wk8EDDQ6947"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -928,7 +2448,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 124kV7GE (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 5 other accounts of the fund; its key was activated together with 1 other key of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 124kV7GE on 10 Dec 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/GErmBNbXHoQnkfdJuHDqWWkY6JYCpzzoiMNHz8ULTq1YaTLvyDqvFxqz2RhRUc6f7g7euWvfyxk4JETNVo7EJTM"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "42,841 SOL from the fund's 9jGCyfBL to HCEeTwwz on 23 Dec 2025",
+          "url": "https://solscan.io/tx/2d86kwTwpTTZYXoL3uuSusYHZfaoFyCmHHKjP8gjB5pAtirR9Sacq9hsNveYvvo4ni5SsAvU85YEwXdsiFr8G32X"
+        },
+        {
+          "type": "onchain",
+          "description": "22,478 SOL from HCEeTwwz to the fund's Bz7jSguL on 22 May 2026",
+          "url": "https://solscan.io/tx/2TuaBC4GHfUKJiRUUCfo1BJiN1G4AB3w6QyWq8jLzWbiBFfXzfsQwGC1hL2kJxe8SFUy7xqzu2wHUhkXxFDr3HJE"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 124kV7GE activated by the custodian on 10 Dec 2025 00:21 UTC together with 1 other key of this fund",
+          "url": "https://solscan.io/tx/6guL65fYB1AcGJqVaHEFtpH463vbUgtdp2x97shysB9ewyLeqbbCcuUBmubZkZz9QcXMTJkKMzes2b6LuWmj5RT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -942,7 +2492,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 8f3oWrmj (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key was activated in a custodian batch that funded only this fund's keys; its key is linked to 10 other keys of the fund through the shared counterparty 7cCXmfAr"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 8f3oWrmj on 15 Mar 2024; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3KHmZ3BcEhP1NZpgXqXCi7yE6WiA67PYSBeSJvNPGgStX8r7f57GK8ow7cjCTb5mx3kFm2wAdFU3QAeBy24GGVxv"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 8f3oWrmj activated by the custodian on 15 Mar 2024 16:58 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/5jmFqBdn3DvVJjZLnDDbWh4STLLFx2ZUVxuevdwP2348QuiatnMp5jpfEY1HCk1pvi6FPEwDV2vvmf5zMmEcCNzc"
+        },
+        {
+          "type": "onchain",
+          "description": "9,027 SOL from key 8f3oWrmj's accounts to 7cCXmfAr on 15 Jan 2025; 7cCXmfAr also moved SOL with 10 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/qoi3F2hgDJy8D9ZcU7Kp5RtNbfEf8L2ke4KKFqiQCiubuLim9HQjEAqtzUkXZveNBaTRvwm74nZnvfxoy2dVVbb"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -956,7 +2531,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 2G2p1pr8 (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 2G2p1pr8 on 8 Sep 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2CgHS2HKqvN9e3DxSE6RYjHDt3p3QT4cEFdoYasj1jfkxgq4zK6XPKrEnZ4gLGbESLx3ejwkTRWDTKMBDbS1s7w1"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 2G2p1pr8 activated by the custodian on 8 Sep 2025 18:31 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/9YjNQLFofRAmQWvXQ7xCHwkMZLfDGFLSbawgQvDQ6Yw4r1RK6YT5CcBmVMDJ8c6crPVdHMXEhZ36nLhs87ZubtB"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -970,7 +2565,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key 4hhSXwy2 (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 1 other account of the fund; its key shares its first funder 5oDbaNmA with 16 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 4hhSXwy2 on 14 Jul 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3qZAvwhfQzVXogqFKCusbCMcfLkZqcJA64k9nRsak9237J8TbqrAPNyCREPqFvp9vmfzQfF1MwZqShuspzFYfqT9"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "60,546 SOL from the fund's 76zneZhc to HjgdW39b on 11 Dec 2021",
+          "url": "https://solscan.io/tx/35U1LDAzo6Hnf9dcigUUrgfXm8VxCUQJV7Pb6vqYTHBVYQUf5gJ3VTqFoezMH3LXJpG86ibpmajzscfjKk1GXfBC"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 4hhSXwy2 first funded by 5oDbaNmA, which funded 16 other keys of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/5VkehqvnmjZKRa45AXEX4TfL4ss9FRKUgZsDwaRa35AFbnJgdtSYHen92TPwRehfxVLnk7xnfYPdC2kK3sTJ1nT5"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -984,7 +2604,42 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key AkEMtHtG (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 2 other accounts of the fund; its key was activated in a custodian batch that funded only this fund's keys; its key is linked to 10 other keys of the fund through the shared counterparty 7cCXmfAr"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key AkEMtHtG on 12 Mar 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2HoeyRoPr1esY23yeEdm5MPsxWNSyoqXnHdW9gVHs7r2ucHTG1b2uz9r7pBzkLXp2wePTntPYADy6BWhTPvoChvu"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "40,000 SOL from HzFQoZqZ to the fund's 9ByBKFmy on 20 May 2025",
+          "url": "https://solscan.io/tx/3WdCMKMhuvBgFPpYeuPkt7QcqNcbhirYVV8mCcuH9fpX5h1NLjHGXbFmmnfhyjzVUikgVQzno5cwQYwuG6kVppWW"
+        },
+        {
+          "type": "onchain",
+          "description": "2,853 SOL from the fund's Dc52PfQ9 to HzFQoZqZ on 13 Mar 2025",
+          "url": "https://solscan.io/tx/21wimBKmjnPMyWWcRh37YuMjWSUQ3wr37YkJK1ALThoYsCD1TtNUfn4Cfq4wDUdaeCbToY4Fx9qWiRK25YT8kFTB"
+        },
+        {
+          "type": "onchain",
+          "description": "Key AkEMtHtG activated by the custodian on 12 Mar 2025 17:11 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/5vJcDB7K7QPBV6uXRkR5khmjmZX8GUBdYnhAZ4AvHtT8v875K2hqdRcN21sPyfnDd1zc4uAud455eJrJXeNzRxjW"
+        },
+        {
+          "type": "onchain",
+          "description": "3,244 SOL from key AkEMtHtG's accounts to 7cCXmfAr on 1 Apr 2025; 7cCXmfAr also moved SOL with 10 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2hgaan8SHCjaTmP4rx2ve5qeNDAk7EvYjdg42BsMWxKMYTwQzYvrMN5Asud75TyGzhvehDpvz8nQGWUmVs8PM18L"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"
@@ -998,7 +2653,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to 21Shares Solana Staking ETP by the project analyst through their own on-chain research: stake account controlled by key J5WJ899S (staker and withdrawer); delegated to validator 9jToNMWC, which is staked almost only by this fund (96%); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key J5WJ899S on 24 Oct 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4gV8fzTcL9xrAvJm5F4NCBH5YaeJZ3dThXkYRu3yXeCZLv3YjzWWTu1sJp2Aoe7A6Z5dMW8M9GHzApuQXsstymUJ"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator 9jToNMWC, whose active stake is 96% from this fund's accounts (2,875,699 of 2,990,235 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/9jToNMWCLW1GeoLGPZNvEfuXE4AUwiRsrC1HMGmh3PTu"
+        },
+        {
+          "type": "onchain",
+          "description": "276,134 SOL from the fund's 76zneZhc to J4eetccw on 11 Nov 2025",
+          "url": "https://solscan.io/tx/2c84axGofESp97AeTtAj63ku7EJVab85sx7FkFB7WEeEoBjFnCBvzRMAMrqjC6UYBptxXw9QZN7NwLUKqHFHne5h"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 4,465,571 SOL on 13 Dec 2026, against 4,446,850 SOL disclosed by the issuer as of 11 Dec 2026 (100.4%)",
+          "url": "https://www.21shares.com/en-eu/product/asol"
         }
       ],
       "added": "2026-12-03"

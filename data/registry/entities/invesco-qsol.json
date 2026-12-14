@@ -18,7 +18,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 4QkvN3mr (staker and withdrawer); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 4QkvN3mr on 25 Mar 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5QfJQzMdkfPwWScxAmx4Pctd5oNMzhmamZV21bcNMy3oRMVv1rPSEsBX5c48jX5MZPSqRBpT3QDmQMpjWnHVLVWK"
+        },
+        {
+          "type": "onchain",
+          "description": "1,507 SOL from the fund's 28VTYgTN to 23DEBvxo on 7 Apr 2026",
+          "url": "https://solscan.io/tx/3b6QNdCZw2qmngM8NyF7riqboxqofEcGVZ35SfpkWRcWGUdRsfLPxWf7WL1Z5mMzztJhobZsfzSpijQ631M9Tc16"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -32,7 +47,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 5t37z7m2 (staker and withdrawer); its key moved SOL directly with 8 other accounts of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 5t37z7m2 on 16 Oct 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2eTtDzv3FEgV9nt8G3naGYuhm2SkrWDo5afGW8we29QMUbF97ym9Gb3xxWJkDptFuTJWUmSrXMytB8cLo7PsPCau"
+        },
+        {
+          "type": "onchain",
+          "description": "4,020 SOL from 28VTYgTN to the fund's 6DRyPeCC on 17 Mar 2026",
+          "url": "https://solscan.io/tx/2BMHwin9uXhE1RMQmcKs5nUF8kBFTzkuyVWZh1uRwPckS78cpCfcZUufNLHMGDqy1FBG3sWTYaDNL4fuFNgEfrWq"
+        },
+        {
+          "type": "onchain",
+          "description": "3,514 SOL from 28VTYgTN to the fund's 5CrCFpQ9 on 3 Mar 2026",
+          "url": "https://solscan.io/tx/2HQ82eJ6LH3wZBYXi2RXP3PuPqxxXoHjDz1v9gtTLZjvjibWbwhK789Zm9qJdaACmkhSeDHKhEiFUXSUTrveCjSB"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5t37z7m2 activated by the custodian on 16 Oct 2025 18:29 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/2i9kmb9ikrorAGuq2soZ8ohRdUxtyK8P9UucuA534jLqm2u7rwePviHxzxosRMEFragFMiuC7ciMSA3tNLrxWAgP"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -46,7 +86,17 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 3SYzAMbK on 19 Feb 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4PtEXwFFEtksyFBc84Z2CZ83HHNTDK3urUqyWWjj5Z3FoBw5zqvHMeDBWYsi5VzrqLi3wLoX3v57x6bS5cTdHpMZ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -60,7 +110,17 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 2HacnYoZ (staker and withdrawer)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 2HacnYoZ on 19 Feb 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4PtEXwFFEtksyFBc84Z2CZ83HHNTDK3urUqyWWjj5Z3FoBw5zqvHMeDBWYsi5VzrqLi3wLoX3v57x6bS5cTdHpMZ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -74,7 +134,17 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key E6fm1e7y (staker and withdrawer)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key E6fm1e7y on 21 Apr 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5ASaYjWE6pvHdMiWxHqmGv6d1jAkLP4Mu7CJiURg5vHiQwdLA9MGf8oQxK8kgz6rhE5WDF1fZFsRKtxguhEA1QTz"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -88,7 +158,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 8eZwSW1t on 11 Dec 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3suzGFKxXj72Q5BGPWf8jYtj5EYTUD6cMSJjZjqR1z3zFWbz7THkbUcpSyyx26JjbSft3S7nLyaoF4696gdNzHSk"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 3kN5Aq3e activated by the custodian on 11 Dec 2025 18:15 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/4Q3297bLPsDbVeGwfjsx3RoYDBNebvpNXddyWr5StWvkorQzh2XiMyvqkjYzSybaYDozbLpZSxTBzENwtjvkHhmR"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -102,7 +187,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key GvDdhq7h (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys; its key is linked to 1 other key of the fund through the shared counterparty DTTi6LMM"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key GvDdhq7h on 4 Mar 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/51mYFvqTT6SYJTPCxo128iHiQ2CeDUZ1aCujGT1dfHwwxWhHSc4facyLGnKZtKXvRRvossehfXyeuBe18YmB2Rcz"
+        },
+        {
+          "type": "onchain",
+          "description": "2,511 SOL from the fund's 28VTYgTN to 3mHPib3Z on 9 Mar 2026",
+          "url": "https://solscan.io/tx/2LmWUeF2idS29TUGEdqHefzmQNyNUwWjLWRbikyQ9dMHmMpvH4RHoe8fM8CcJfLDBcj3DzupjoGyqeCzxTeVZWTn"
+        },
+        {
+          "type": "onchain",
+          "description": "Key GvDdhq7h activated by the custodian on 4 Mar 2026 16:30 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/4o25ocdLHFYPGJHN8Qq4SfQn4ge2G2DEpCQ7zcdoUEUbYmWPXQWXwtXo4djaQFSBJVVkBsqvd1C3p7omLBd4K1sp"
+        },
+        {
+          "type": "onchain",
+          "description": "4,019 SOL from key GvDdhq7h's accounts to DTTi6LMM on 10 Jul 2026; DTTi6LMM also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/3UULwNz7zLfE2ASCPbkFe8JxHm9zutx6VcTRX67jnbyF9CNwfMMtveCt8noFQ6mtDvA11cirWwGBnr4B82C61Mrk"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -116,7 +226,17 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 4vL8VKMw on 7 Apr 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5zyArwXYpWAjQUngtkrFv4HDzKXBFZH7SLchWF24DNGKSM7DDB5scqyZe5EMwkhsHrGboxvx752xNGymyMcCGDVN"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -130,7 +250,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 3roKe6fD on 6 Mar 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/kSvDeH2b3AF5V8CjRGpBjzcFye7VJZSYNXKZMkGk872ffNPX4U3GFLWo8enCEp1hkdXDVDDhnn1DErawPYqjfQG"
+        },
+        {
+          "type": "onchain",
+          "description": "2,511 SOL from the fund's 28VTYgTN to 3roKe6fD on 9 Mar 2026",
+          "url": "https://solscan.io/tx/ygy6wfmjuhb2NtrfedzCHywDaBboeguKXNeAR3VtDhghhv7Zg1tuLjjqptokcsncBmH925JySRKhJ75NFGAQbMr"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -144,7 +279,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 3rXGHt9g (staker and withdrawer); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 3rXGHt9g on 6 Mar 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/kSvDeH2b3AF5V8CjRGpBjzcFye7VJZSYNXKZMkGk872ffNPX4U3GFLWo8enCEp1hkdXDVDDhnn1DErawPYqjfQG"
+        },
+        {
+          "type": "onchain",
+          "description": "2,511 SOL from the fund's 28VTYgTN to 3roKe6fD on 9 Mar 2026",
+          "url": "https://solscan.io/tx/ygy6wfmjuhb2NtrfedzCHywDaBboeguKXNeAR3VtDhghhv7Zg1tuLjjqptokcsncBmH925JySRKhJ75NFGAQbMr"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -158,7 +308,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key wKpBUCTW (staker and withdrawer); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key wKpBUCTW on 4 Feb 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5jAVKXxyyHkHjFEwohSt2fuG548swH9ZAoYYBvrQfJm1JpAj5zXVhDYXou2xCsKyhLZZ4gMKCcUhQx4TVMwof7on"
+        },
+        {
+          "type": "onchain",
+          "description": "Key wKpBUCTW activated by the custodian on 4 Feb 2026 15:55 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/58NEFbVwZxPiuPDFXENJPEQwcT52xvcRbngQ3ZmKUm9ggtAg8zRWyakKczBhMVxztgEbyd8ky122qDeBSjdQP2RU"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -172,7 +337,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 6DRyPeCC on 9 Mar 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/27skBReBkKKPEnYQ6NGB3Y47vYm565R27sC1i6Cwwwh1it6vuaf6unKCFSbHTi6zWUu2rJNisERCMVDCP8xa6Tic"
+        },
+        {
+          "type": "onchain",
+          "description": "4,020 SOL from the fund's 28VTYgTN to 6DRyPeCC on 17 Mar 2026",
+          "url": "https://solscan.io/tx/2BMHwin9uXhE1RMQmcKs5nUF8kBFTzkuyVWZh1uRwPckS78cpCfcZUufNLHMGDqy1FBG3sWTYaDNL4fuFNgEfrWq"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -186,7 +366,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 23DEBvxo on 25 Mar 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5QfJQzMdkfPwWScxAmx4Pctd5oNMzhmamZV21bcNMy3oRMVv1rPSEsBX5c48jX5MZPSqRBpT3QDmQMpjWnHVLVWK"
+        },
+        {
+          "type": "onchain",
+          "description": "1,507 SOL from the fund's 28VTYgTN to 23DEBvxo on 7 Apr 2026",
+          "url": "https://solscan.io/tx/3b6QNdCZw2qmngM8NyF7riqboxqofEcGVZ35SfpkWRcWGUdRsfLPxWf7WL1Z5mMzztJhobZsfzSpijQ631M9Tc16"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -200,7 +395,17 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 3nPESHSp (staker and withdrawer)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 3nPESHSp on 7 Apr 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5zyArwXYpWAjQUngtkrFv4HDzKXBFZH7SLchWF24DNGKSM7DDB5scqyZe5EMwkhsHrGboxvx752xNGymyMcCGDVN"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -214,7 +419,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key CnTozFoM (staker and withdrawer); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key CnTozFoM on 4 Feb 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5Wc1kbBWQLQcrQWLuzcsLRLSMDQf3RbV2uveSFeznCcjSUuhFTgTHiMLJZ6GEvoup5o3cYafkj7dL4QWovZzPJZW"
+        },
+        {
+          "type": "onchain",
+          "description": "3,514 SOL from the fund's 28VTYgTN to 5CrCFpQ9 on 3 Mar 2026",
+          "url": "https://solscan.io/tx/2HQ82eJ6LH3wZBYXi2RXP3PuPqxxXoHjDz1v9gtTLZjvjibWbwhK789Zm9qJdaACmkhSeDHKhEiFUXSUTrveCjSB"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -228,7 +448,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account AM3sWqWz on 16 Oct 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2iBVEuDoogi5EpQqR89tjjAmrsKEQidNc6vTpDD17ueCMbi56CodTi2fqTVkAF8TQf29xXGH2kfiTmnbeoUexXYA"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5hESP4JD activated by the custodian on 16 Oct 2025 18:29 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/4rvFQGJ99gWmWmSAUhWKzpaU5aEzxJso92UfeBLLj9Mr6hiaHjzVuZ9qzfWxaCTbeQLNp2D2WyKGQbc1pxdYnjG9"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -242,7 +477,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 8 other accounts of the fund; was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 28VTYgTN on 16 Oct 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2eTtDzv3FEgV9nt8G3naGYuhm2SkrWDo5afGW8we29QMUbF97ym9Gb3xxWJkDptFuTJWUmSrXMytB8cLo7PsPCau"
+        },
+        {
+          "type": "onchain",
+          "description": "4,020 SOL from 28VTYgTN to the fund's 6DRyPeCC on 17 Mar 2026",
+          "url": "https://solscan.io/tx/2BMHwin9uXhE1RMQmcKs5nUF8kBFTzkuyVWZh1uRwPckS78cpCfcZUufNLHMGDqy1FBG3sWTYaDNL4fuFNgEfrWq"
+        },
+        {
+          "type": "onchain",
+          "description": "3,514 SOL from 28VTYgTN to the fund's 5CrCFpQ9 on 3 Mar 2026",
+          "url": "https://solscan.io/tx/2HQ82eJ6LH3wZBYXi2RXP3PuPqxxXoHjDz1v9gtTLZjvjibWbwhK789Zm9qJdaACmkhSeDHKhEiFUXSUTrveCjSB"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5t37z7m2 activated by the custodian on 16 Oct 2025 18:29 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/2i9kmb9ikrorAGuq2soZ8ohRdUxtyK8P9UucuA534jLqm2u7rwePviHxzxosRMEFragFMiuC7ciMSA3tNLrxWAgP"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -256,7 +516,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 7gGK1Y3a (staker and withdrawer); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 7gGK1Y3a on 4 Feb 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4kVwS8xQWPShokvoKYv7B3WrUQVPutJtfpNCSTzGMsjRGy3Hry7dq6C7fYTYzHfWDaPTjBr45VLBxzbfxS3gXooC"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 7gGK1Y3a activated by the custodian on 4 Feb 2026 15:55 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/5f22cPqUNFds7hUfo8ttPWenPV1zqUtimATs5CqaXw8mxLSjBVz9UMfGQgeTXL8eQTKnbQp7czsYtxy3nxqB2qQB"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -270,7 +545,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 3vgZJBmE (staker and withdrawer); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 3vgZJBmE on 9 Mar 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/27skBReBkKKPEnYQ6NGB3Y47vYm565R27sC1i6Cwwwh1it6vuaf6unKCFSbHTi6zWUu2rJNisERCMVDCP8xa6Tic"
+        },
+        {
+          "type": "onchain",
+          "description": "4,020 SOL from the fund's 28VTYgTN to 6DRyPeCC on 17 Mar 2026",
+          "url": "https://solscan.io/tx/2BMHwin9uXhE1RMQmcKs5nUF8kBFTzkuyVWZh1uRwPckS78cpCfcZUufNLHMGDqy1FBG3sWTYaDNL4fuFNgEfrWq"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -284,7 +574,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account Ctttoa13 on 4 Mar 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3dWYonm7SCGzPWxJnMvSH8nHm4bMcks3mW9ysj4S1BvoPLYaZCREwzoHSNeKYDwbC4DbMMbbqt7FoXav6V2uuYvq"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 6Zh8XG2t activated by the custodian on 4 Mar 2026 16:30 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/4WtD3rgHjWZLkTTHD5vZwCK5QT1DZhQcpK9xVZPLHbmtiBXCVp5PDBnA7vJTDRCuKGidaVrEUDEyjyifwBLbgNZy"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -298,7 +603,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account D3dNb8XE on 11 Dec 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/amX7GwdTkeqVCMffH2f2e1SgegtxzBiR1q3NxGfyMFjwcbr2zbzbYBmYwqPFcegshrjztnrWrijTxr4TP2w4UdP"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 7MMgguEc activated by the custodian on 11 Dec 2025 20:25 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/FHyM5oB7zmBLKfAhcQRBvrtvHXzjWe3Wqv3yvToyyTscXy8rAk3MGF1RCs4zuHJYJJFLN3TSC7RkZfdQsSAt3xg"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -312,7 +632,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 68LMw8Ht on 4 Feb 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4kVwS8xQWPShokvoKYv7B3WrUQVPutJtfpNCSTzGMsjRGy3Hry7dq6C7fYTYzHfWDaPTjBr45VLBxzbfxS3gXooC"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 7gGK1Y3a activated by the custodian on 4 Feb 2026 15:55 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/5f22cPqUNFds7hUfo8ttPWenPV1zqUtimATs5CqaXw8mxLSjBVz9UMfGQgeTXL8eQTKnbQp7czsYtxy3nxqB2qQB"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -326,7 +661,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 3kN5Aq3e (staker and withdrawer); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 3kN5Aq3e on 11 Dec 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3suzGFKxXj72Q5BGPWf8jYtj5EYTUD6cMSJjZjqR1z3zFWbz7THkbUcpSyyx26JjbSft3S7nLyaoF4696gdNzHSk"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 3kN5Aq3e activated by the custodian on 11 Dec 2025 18:15 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/4Q3297bLPsDbVeGwfjsx3RoYDBNebvpNXddyWr5StWvkorQzh2XiMyvqkjYzSybaYDozbLpZSxTBzENwtjvkHhmR"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -340,7 +690,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key B84yoQuv (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key B84yoQuv on 4 Feb 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4KnxtD23Zo5H8Pwc1zo7YnX4Xm3R2ccjXVzpbzzbEPYcLy7d1Yfzgm4DMBMBrHE8UDFuX7FFFsWxNNeMQdNGhnDh"
+        },
+        {
+          "type": "onchain",
+          "description": "3,009 SOL from the fund's 28VTYgTN to 9HX67ydK on 12 Feb 2026",
+          "url": "https://solscan.io/tx/vFP5qwCsNg82mCcWgGRqc6o9S1CGsF7E9rdwhNUk8muKkjBKruQtVtyv89VFPpMeaeaex4MnQbS1z86fjY2WZEZ"
+        },
+        {
+          "type": "onchain",
+          "description": "Key B84yoQuv activated by the custodian on 4 Feb 2026 15:55 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/26TSMxXATaKoFAXVEdrvfcoRDu8fCf38cwKCxivcZsJ8wDgaR1YaBMrDMQAJYpxVooAKNhq8DTtRnZcviWk7LRS5"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -354,7 +724,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account DcH6QjQP on 11 Dec 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/66GiR66eWGJcAGxYJMxJFDKzxAy9cseuMM6ipC4REMQy3ZvEcX1zZc2G1sJ5hCkr3G2mxYH8UogVECLkodD8hs94"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 9ebVvXh7 activated by the custodian on 11 Dec 2025 20:25 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/2wQgJLA6XCjnyuAmYcB2ADP1j6dDe7aPGZDoApkYn1m6PbpwuaD4pdEmBUZTGTC8VZJFd2DwtWMFDfEF7LAftU3D"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -368,7 +753,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key JDXnkZL2 (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys; its key is linked to 1 other key of the fund through the shared counterparty DTTi6LMM"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key JDXnkZL2 on 11 Dec 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/QR4N7jTvXEub9rc6wqpDqLQ8ueJSExgFgGLYULVbZsQmzpxAJJ2vojeYCQe98AdZicF8H1LoqGQRyyBafZAdbTn"
+        },
+        {
+          "type": "onchain",
+          "description": "753 SOL from the fund's 28VTYgTN to AAGkH86B on 25 Mar 2026",
+          "url": "https://solscan.io/tx/3SHPUKLov4cydvS3MuRiDrwxfZmAnd968zXAB3GyDN8pMpqi5bcr7NwYsHSF3bGNv3sgfCBoN5m6Hd217gvSHxQm"
+        },
+        {
+          "type": "onchain",
+          "description": "Key JDXnkZL2 activated by the custodian on 11 Dec 2025 18:15 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/4fQPjeoguBRhZXi9AgULZmSrbvStfa5xCg5ZtiAiGyRdsqX2LBfhXv7at7JHmbLqeTv6cXShMHt3oEiR51a3cDcv"
+        },
+        {
+          "type": "onchain",
+          "description": "5,036 SOL from key JDXnkZL2's accounts to DTTi6LMM on 20 Aug 2026; DTTi6LMM also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2PryN2VvKHNqXDTixjkHPMSeReKUCha159r5JsWSa58D9HpcrjyCuCZ5vH25CG4PLAyvKFcqzzD3EHHLSnZDLbHa"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -382,7 +792,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 5hESP4JD (staker and withdrawer); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 5hESP4JD on 16 Oct 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2iBVEuDoogi5EpQqR89tjjAmrsKEQidNc6vTpDD17ueCMbi56CodTi2fqTVkAF8TQf29xXGH2kfiTmnbeoUexXYA"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5hESP4JD activated by the custodian on 16 Oct 2025 18:29 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/4rvFQGJ99gWmWmSAUhWKzpaU5aEzxJso92UfeBLLj9Mr6hiaHjzVuZ9qzfWxaCTbeQLNp2D2WyKGQbc1pxdYnjG9"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -396,7 +821,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund; was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 9HX67ydK on 4 Feb 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4KnxtD23Zo5H8Pwc1zo7YnX4Xm3R2ccjXVzpbzzbEPYcLy7d1Yfzgm4DMBMBrHE8UDFuX7FFFsWxNNeMQdNGhnDh"
+        },
+        {
+          "type": "onchain",
+          "description": "3,009 SOL from the fund's 28VTYgTN to 9HX67ydK on 12 Feb 2026",
+          "url": "https://solscan.io/tx/vFP5qwCsNg82mCcWgGRqc6o9S1CGsF7E9rdwhNUk8muKkjBKruQtVtyv89VFPpMeaeaex4MnQbS1z86fjY2WZEZ"
+        },
+        {
+          "type": "onchain",
+          "description": "Key B84yoQuv activated by the custodian on 4 Feb 2026 15:55 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/26TSMxXATaKoFAXVEdrvfcoRDu8fCf38cwKCxivcZsJ8wDgaR1YaBMrDMQAJYpxVooAKNhq8DTtRnZcviWk7LRS5"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -410,7 +855,17 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account HPKBn8bK on 3 Mar 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3yxqpjne95KQNYBfe1f4CQ5NP81567v5BEW98srreLfqUKDCK572YmXMg1Yg8GLDpi3njHZaYXQMHuB1o9DqZCE6"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -424,7 +879,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 5CrCFpQ9 on 4 Feb 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5Wc1kbBWQLQcrQWLuzcsLRLSMDQf3RbV2uveSFeznCcjSUuhFTgTHiMLJZ6GEvoup5o3cYafkj7dL4QWovZzPJZW"
+        },
+        {
+          "type": "onchain",
+          "description": "3,514 SOL from the fund's 28VTYgTN to 5CrCFpQ9 on 3 Mar 2026",
+          "url": "https://solscan.io/tx/2HQ82eJ6LH3wZBYXi2RXP3PuPqxxXoHjDz1v9gtTLZjvjibWbwhK789Zm9qJdaACmkhSeDHKhEiFUXSUTrveCjSB"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -438,7 +908,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 6Zh8XG2t (staker and withdrawer); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 6Zh8XG2t on 4 Mar 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3dWYonm7SCGzPWxJnMvSH8nHm4bMcks3mW9ysj4S1BvoPLYaZCREwzoHSNeKYDwbC4DbMMbbqt7FoXav6V2uuYvq"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 6Zh8XG2t activated by the custodian on 4 Mar 2026 16:30 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/4WtD3rgHjWZLkTTHD5vZwCK5QT1DZhQcpK9xVZPLHbmtiBXCVp5PDBnA7vJTDRCuKGidaVrEUDEyjyifwBLbgNZy"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -452,7 +937,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account HkEKPi9S on 7 Oct 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3L4H52QMPpfMtHtofDz6L279dWqmkRU4STRiYV4LZ4ELS5XTrCmUvWXMznNpBvt2vnA27yZa7nuVbCyhbCjwUTtw"
+        },
+        {
+          "type": "onchain",
+          "description": "752 SOL from the fund's 28VTYgTN to HkEKPi9S on 9 Oct 2026",
+          "url": "https://solscan.io/tx/2Z9yE2XmqQDewkLLMz8H8WBDXeLk5bcaMwqmHcyPy1i3ujFwXuCxXFSEE5NbVWGnhXT4oVQtjMKnKXEkN36xjZBZ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -466,7 +966,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 7MMgguEc (staker and withdrawer); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 7MMgguEc on 11 Dec 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/amX7GwdTkeqVCMffH2f2e1SgegtxzBiR1q3NxGfyMFjwcbr2zbzbYBmYwqPFcegshrjztnrWrijTxr4TP2w4UdP"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 7MMgguEc activated by the custodian on 11 Dec 2025 20:25 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/FHyM5oB7zmBLKfAhcQRBvrtvHXzjWe3Wqv3yvToyyTscXy8rAk3MGF1RCs4zuHJYJJFLN3TSC7RkZfdQsSAt3xg"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -480,7 +995,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 9ebVvXh7 (staker and withdrawer); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 9ebVvXh7 on 11 Dec 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/66GiR66eWGJcAGxYJMxJFDKzxAy9cseuMM6ipC4REMQy3ZvEcX1zZc2G1sJ5hCkr3G2mxYH8UogVECLkodD8hs94"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 9ebVvXh7 activated by the custodian on 11 Dec 2025 20:25 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/2wQgJLA6XCjnyuAmYcB2ADP1j6dDe7aPGZDoApkYn1m6PbpwuaD4pdEmBUZTGTC8VZJFd2DwtWMFDfEF7LAftU3D"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -494,7 +1024,17 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 3bm948RU on 21 Apr 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5ASaYjWE6pvHdMiWxHqmGv6d1jAkLP4Mu7CJiURg5vHiQwdLA9MGf8oQxK8kgz6rhE5WDF1fZFsRKtxguhEA1QTz"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -508,7 +1048,17 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account GADMeWWo on 17 Mar 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/bBcjLgKEf4RuiRFEANzM37PXD6fSfgvtaL8bTrJd65nseKGakL1meBRrxoPfPR6khfCeL29Xbep4KP1KV67eDza"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -522,7 +1072,17 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key EZtspnJR (staker and withdrawer)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key EZtspnJR on 17 Mar 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/bBcjLgKEf4RuiRFEANzM37PXD6fSfgvtaL8bTrJd65nseKGakL1meBRrxoPfPR6khfCeL29Xbep4KP1KV67eDza"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -536,7 +1096,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund; was activated in a custodian batch that funded only this fund's keys; is linked to 1 other key of the fund through the shared counterparty DTTi6LMM"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 3mHPib3Z on 4 Mar 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/51mYFvqTT6SYJTPCxo128iHiQ2CeDUZ1aCujGT1dfHwwxWhHSc4facyLGnKZtKXvRRvossehfXyeuBe18YmB2Rcz"
+        },
+        {
+          "type": "onchain",
+          "description": "2,511 SOL from the fund's 28VTYgTN to 3mHPib3Z on 9 Mar 2026",
+          "url": "https://solscan.io/tx/2LmWUeF2idS29TUGEdqHefzmQNyNUwWjLWRbikyQ9dMHmMpvH4RHoe8fM8CcJfLDBcj3DzupjoGyqeCzxTeVZWTn"
+        },
+        {
+          "type": "onchain",
+          "description": "Key GvDdhq7h activated by the custodian on 4 Mar 2026 16:30 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/4o25ocdLHFYPGJHN8Qq4SfQn4ge2G2DEpCQ7zcdoUEUbYmWPXQWXwtXo4djaQFSBJVVkBsqvd1C3p7omLBd4K1sp"
+        },
+        {
+          "type": "onchain",
+          "description": "4,019 SOL from key GvDdhq7h's accounts to DTTi6LMM on 10 Jul 2026; DTTi6LMM also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/3UULwNz7zLfE2ASCPbkFe8JxHm9zutx6VcTRX67jnbyF9CNwfMMtveCt8noFQ6mtDvA11cirWwGBnr4B82C61Mrk"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -550,7 +1135,17 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key Bf2uSScn (staker and withdrawer)"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key Bf2uSScn on 3 Mar 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3yxqpjne95KQNYBfe1f4CQ5NP81567v5BEW98srreLfqUKDCK572YmXMg1Yg8GLDpi3njHZaYXQMHuB1o9DqZCE6"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -564,7 +1159,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: stake account controlled by key D2uAgJ8b (staker and withdrawer); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key D2uAgJ8b on 7 Oct 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3L4H52QMPpfMtHtofDz6L279dWqmkRU4STRiYV4LZ4ELS5XTrCmUvWXMznNpBvt2vnA27yZa7nuVbCyhbCjwUTtw"
+        },
+        {
+          "type": "onchain",
+          "description": "752 SOL from the fund's 28VTYgTN to HkEKPi9S on 9 Oct 2026",
+          "url": "https://solscan.io/tx/2Z9yE2XmqQDewkLLMz8H8WBDXeLk5bcaMwqmHcyPy1i3ujFwXuCxXFSEE5NbVWGnhXT4oVQtjMKnKXEkN36xjZBZ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -578,7 +1188,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund; was activated in a custodian batch that funded only this fund's keys; is linked to 1 other key of the fund through the shared counterparty DTTi6LMM"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account AAGkH86B on 11 Dec 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/QR4N7jTvXEub9rc6wqpDqLQ8ueJSExgFgGLYULVbZsQmzpxAJJ2vojeYCQe98AdZicF8H1LoqGQRyyBafZAdbTn"
+        },
+        {
+          "type": "onchain",
+          "description": "753 SOL from the fund's 28VTYgTN to AAGkH86B on 25 Mar 2026",
+          "url": "https://solscan.io/tx/3SHPUKLov4cydvS3MuRiDrwxfZmAnd968zXAB3GyDN8pMpqi5bcr7NwYsHSF3bGNv3sgfCBoN5m6Hd217gvSHxQm"
+        },
+        {
+          "type": "onchain",
+          "description": "Key JDXnkZL2 activated by the custodian on 11 Dec 2025 18:15 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/4fQPjeoguBRhZXi9AgULZmSrbvStfa5xCg5ZtiAiGyRdsqX2LBfhXv7at7JHmbLqeTv6cXShMHt3oEiR51a3cDcv"
+        },
+        {
+          "type": "onchain",
+          "description": "5,036 SOL from key JDXnkZL2's accounts to DTTi6LMM on 20 Aug 2026; DTTi6LMM also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2PryN2VvKHNqXDTixjkHPMSeReKUCha159r5JsWSa58D9HpcrjyCuCZ5vH25CG4PLAyvKFcqzzD3EHHLSnZDLbHa"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"
@@ -592,7 +1227,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Invesco Galaxy Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 3sksoBVG on 4 Feb 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5jAVKXxyyHkHjFEwohSt2fuG548swH9ZAoYYBvrQfJm1JpAj5zXVhDYXou2xCsKyhLZZ4gMKCcUhQx4TVMwof7on"
+        },
+        {
+          "type": "onchain",
+          "description": "Key wKpBUCTW activated by the custodian on 4 Feb 2026 15:55 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/58NEFbVwZxPiuPDFXENJPEQwcT52xvcRbngQ3ZmKUm9ggtAg8zRWyakKczBhMVxztgEbyd8ky122qDeBSjdQP2RU"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 42,788 SOL on 13 Dec 2026, against 42,750 SOL disclosed by the issuer as of 2 Dec 2026 (100.1%)",
+          "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html"
         }
       ],
       "added": "2026-12-03"

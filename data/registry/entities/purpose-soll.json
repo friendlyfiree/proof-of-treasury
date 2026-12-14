@@ -18,7 +18,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: stake account controlled by key CBYPs6VU (staker and withdrawer); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key CBYPs6VU on 12 May 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/cLQNhG7WjVhW4ThU2d5FqbQGF41iRLFEoJNBJCioUHwoqaDAQnK3iMFdSY1UNGcaDZwc5grmFBmh77Pw4YZiVeh"
+        },
+        {
+          "type": "onchain",
+          "description": "Key CBYPs6VU activated by the custodian on 12 May 2026 17:25 UTC in a batch that funded only this fund's keys (4 keys)",
+          "url": "https://solscan.io/tx/3Wtc5uQ4G3c1wwHfpZvRpDo7wVuBM4S57W6nR1B7Dnq8DBwzJHCbHyXMLjCDnseKJiZHDLTXeqCnqp14vb8Wr5WN"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -32,7 +47,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 9ZFmkBCi (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 9ZFmkBCi on 12 May 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2GaYYQFAHY6ZacviHfFv6KsjSQR4vjHfpcEirjqS7vfbgMdT3xWcSopVKNMdei2SKxjKQvZWMVVjpk3hoC1F2srW"
+        },
+        {
+          "type": "onchain",
+          "description": "250 SOL from the fund's AP3cG5Vk to 3qLKHE1b on 26 Jun 2026",
+          "url": "https://solscan.io/tx/2VYLK2bVqJ7rEgtG12B5aFo4iuiXgSdfZ6zzm1Gvx1Ah3e4ibN4tqpYohY3AUJtWLTBJMPFGa6qLCRDZPY4uvZnt"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 9ZFmkBCi activated by the custodian on 12 May 2026 17:25 UTC in a batch that funded only this fund's keys (4 keys)",
+          "url": "https://solscan.io/tx/2BBqsboxfsUtZKssn6fbDXrnfSJcMq2bCo9yhG4ECtaYoT6XyFUBM339TbYtjtkUui1dDgjFFhk4BCJZVvj4PMTx"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -46,7 +81,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account BboD5774 on 26 Jun 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/46bfYyjtR2J2X7A3XhnhWJgkpP9cXi1Fv4iTJg6DYCefTQAmXrihBTpBbYj968oQkB5AstimmpvGJXS685LkfN1F"
+        },
+        {
+          "type": "onchain",
+          "description": "37,000 SOL from the fund's AP3cG5Vk to BboD5774 on 2 Jul 2026",
+          "url": "https://solscan.io/tx/2KkW84MUo1NoYKkvssz4889VjgN7uDCZQeub6KxNwZrNs7gnJimy3aCsMEik5c5zny5iLjsmVcgegBKN4zKSe6Nt"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -60,7 +110,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 8uzpfAeH (staker and withdrawer); its key was activated together with 2 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 8uzpfAeH on 2 Jul 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2pmTtupPDcm3iT9rc3MQDE6oSbjjbzDdnDDrTC8XD2t3ySFPhJEx8tZuDRjsYqP1BweWYK9nX5giqzX2texGmJfQ"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 8uzpfAeH activated by the custodian on 2 Jul 2026 16:07 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/4A79yDpkZaDnW4vk7AdCNm6gvzQkn1mGzMBQnwrVgZQtcEyBx155kBFrTjBmxd2BjMnjUuLQwnMJpunVa3dcXa5V"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -74,7 +139,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: stake account controlled by key EZNQKTfR (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key EZNQKTfR on 12 May 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2hazV6MzqGYcDDNG3gcyJfYHnrGoW1v5oQJWL71rB2gxWfYvkrLcW7T5emwS7sP3mzW5LASPWYMTt7m1rdYgLnwv"
+        },
+        {
+          "type": "onchain",
+          "description": "37,000 SOL from the fund's AP3cG5Vk to 4yEGoBB5 on 2 Jul 2026",
+          "url": "https://solscan.io/tx/39VtkycwAgRB2TLWPq5bYL2V3mCDekyufgtcNXFrzGR6SEr6jYs9dZHKmzq8jBQzhAFY8tP1VVLvky1neCZdAgCb"
+        },
+        {
+          "type": "onchain",
+          "description": "Key EZNQKTfR activated by the custodian on 12 May 2026 17:24 UTC in a batch that funded only this fund's keys (4 keys)",
+          "url": "https://solscan.io/tx/3aTo1xZAU6CJULebZgoUb6opCv4g3tKyEVUYWV7ezutwUk9U9FmQzxh45LzkF5GhbLEBgaoPFb6vcGUYTYrAzMnk"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -88,7 +173,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: stake account controlled by key EkwSpmK4 (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key was activated together with 2 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key EkwSpmK4 on 2 Jul 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/39YwmN8UugPnY9GHv5FXE8RRqNbnSfp4H7AEiuhwpszVAiJx5y3Pizu6MwEmQbaGMpSQ66RPQ8uDes2HL8S1tLRU"
+        },
+        {
+          "type": "onchain",
+          "description": "37,000 SOL from the fund's AP3cG5Vk to 5L5DBJFT on 2 Jul 2026",
+          "url": "https://solscan.io/tx/35H9vjToGPasbAwbpvdTxP1boe1XPyhsMMwFzPqRUfdmpn9MskNJRJTRXfsGkBYFcjZkCXJumbekg5HQREqEh3Br"
+        },
+        {
+          "type": "onchain",
+          "description": "Key EkwSpmK4 activated by the custodian on 2 Jul 2026 16:07 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/2GMFH7VBa3VanbmdKjA25XWvnpDEKn9csonYEoYFZManvFbobqaLgGhyBuLcveZBYKjkTNfddBVM5ZFaxcXg2pDQ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -102,7 +207,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: stake account controlled by key FQjN1uWx (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key FQjN1uWx on 12 May 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/33726yxzTQGCAG3i2pWGToNRzWxYwbTHQRw18xbRd7WQQ9TSEsZN2q4DFzvkis4KkHUzA6bZr46u4PH4xCs27abo"
+        },
+        {
+          "type": "onchain",
+          "description": "12,000 SOL from the fund's AP3cG5Vk to 7F4d57Sn on 2 Oct 2026",
+          "url": "https://solscan.io/tx/2Wo9arJUgCe2XSMNZ4FmxCpUMDu3TUpxjCNM1bZMy2tUKpZ14N3CdiDY9nU5dbJyitpXRjzqMaGR7thzkivFj2CF"
+        },
+        {
+          "type": "onchain",
+          "description": "Key FQjN1uWx activated by the custodian on 12 May 2026 17:25 UTC in a batch that funded only this fund's keys (4 keys)",
+          "url": "https://solscan.io/tx/32UHpPGdh1xma1Pg1pfKJHhEpzmwZZjN4FNfvq7vwYrdb1vgy5D9Zr5kWBiGLVYi7uwpVLrWaUfJbDas4qgTJCds"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -116,7 +241,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 2 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 4t92ZhHz on 2 Jul 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2pmTtupPDcm3iT9rc3MQDE6oSbjjbzDdnDDrTC8XD2t3ySFPhJEx8tZuDRjsYqP1BweWYK9nX5giqzX2texGmJfQ"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 8uzpfAeH activated by the custodian on 2 Jul 2026 16:07 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/4A79yDpkZaDnW4vk7AdCNm6gvzQkn1mGzMBQnwrVgZQtcEyBx155kBFrTjBmxd2BjMnjUuLQwnMJpunVa3dcXa5V"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -130,7 +270,17 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: shares its first funder HFWv1riX with 1 other key of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 9Kyb3Qsk first funded by HFWv1riX, which funded 1 other key of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/3GJxu1tMiH4uNDiXrWyKDmZrmR5UHabenSY15jbB21Mjn559NhunRPyPLXX9yC1HxTT6Lkss7piojr4sWFPN8kpk"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -144,7 +294,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund; was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 3qLKHE1b on 12 May 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2GaYYQFAHY6ZacviHfFv6KsjSQR4vjHfpcEirjqS7vfbgMdT3xWcSopVKNMdei2SKxjKQvZWMVVjpk3hoC1F2srW"
+        },
+        {
+          "type": "onchain",
+          "description": "250 SOL from the fund's AP3cG5Vk to 3qLKHE1b on 26 Jun 2026",
+          "url": "https://solscan.io/tx/2VYLK2bVqJ7rEgtG12B5aFo4iuiXgSdfZ6zzm1Gvx1Ah3e4ibN4tqpYohY3AUJtWLTBJMPFGa6qLCRDZPY4uvZnt"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 9ZFmkBCi activated by the custodian on 12 May 2026 17:25 UTC in a batch that funded only this fund's keys (4 keys)",
+          "url": "https://solscan.io/tx/2BBqsboxfsUtZKssn6fbDXrnfSJcMq2bCo9yhG4ECtaYoT6XyFUBM339TbYtjtkUui1dDgjFFhk4BCJZVvj4PMTx"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -158,7 +328,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: stake account controlled by key ESZcrtFa (staker and withdrawer); its key moved SOL directly with 7 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key ESZcrtFa on 18 Feb 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/Bu6Up9BpBiCJNyH7jhUNLthX2F4CB41fWnk3z8izYvYVBzaQKjTarXQeba8G4sdUuomQSp5HQqDAXxM2fkmJLTm"
+        },
+        {
+          "type": "onchain",
+          "description": "37,000 SOL from AP3cG5Vk to the fund's BboD5774 on 2 Jul 2026",
+          "url": "https://solscan.io/tx/2KkW84MUo1NoYKkvssz4889VjgN7uDCZQeub6KxNwZrNs7gnJimy3aCsMEik5c5zny5iLjsmVcgegBKN4zKSe6Nt"
+        },
+        {
+          "type": "onchain",
+          "description": "37,000 SOL from AP3cG5Vk to the fund's 5L5DBJFT on 2 Jul 2026",
+          "url": "https://solscan.io/tx/35H9vjToGPasbAwbpvdTxP1boe1XPyhsMMwFzPqRUfdmpn9MskNJRJTRXfsGkBYFcjZkCXJumbekg5HQREqEh3Br"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -172,7 +362,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: stake account controlled by key 4Mb3FVLf (staker and withdrawer); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 4Mb3FVLf on 26 Jun 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/46bfYyjtR2J2X7A3XhnhWJgkpP9cXi1Fv4iTJg6DYCefTQAmXrihBTpBbYj968oQkB5AstimmpvGJXS685LkfN1F"
+        },
+        {
+          "type": "onchain",
+          "description": "37,000 SOL from the fund's AP3cG5Vk to BboD5774 on 2 Jul 2026",
+          "url": "https://solscan.io/tx/2KkW84MUo1NoYKkvssz4889VjgN7uDCZQeub6KxNwZrNs7gnJimy3aCsMEik5c5zny5iLjsmVcgegBKN4zKSe6Nt"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -186,7 +391,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 2K1MT1xh on 12 May 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/cLQNhG7WjVhW4ThU2d5FqbQGF41iRLFEoJNBJCioUHwoqaDAQnK3iMFdSY1UNGcaDZwc5grmFBmh77Pw4YZiVeh"
+        },
+        {
+          "type": "onchain",
+          "description": "Key CBYPs6VU activated by the custodian on 12 May 2026 17:25 UTC in a batch that funded only this fund's keys (4 keys)",
+          "url": "https://solscan.io/tx/3Wtc5uQ4G3c1wwHfpZvRpDo7wVuBM4S57W6nR1B7Dnq8DBwzJHCbHyXMLjCDnseKJiZHDLTXeqCnqp14vb8Wr5WN"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -200,7 +420,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: moved SOL directly with 1 other account of the fund; shares its first funder HFWv1riX with 1 other key of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "21,600 SOL from Dwd5e6wW to the fund's AP3cG5Vk on 16 Mar 2026",
+          "url": "https://solscan.io/tx/2s6Jtzo9Ajuw3d2K55xn2qvUKoGUiieZXtPhrmFn9zW2guJVX2Dt37cpViUbx3C3bjKHBEM2BJ2KuqGE2C8vuCG3"
+        },
+        {
+          "type": "onchain",
+          "description": "Key Dwd5e6wW first funded by HFWv1riX, which funded 1 other key of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/4nFkWhPLxTfeyoPMAaBHwPYxsJGLRAbiTqHzihiff8sqogQsKxwsQ1YTaN8P7cNKbftswzB6U38sNtnvGhmL6FYR"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -214,7 +449,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 7 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account AP3cG5Vk on 18 Feb 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/Bu6Up9BpBiCJNyH7jhUNLthX2F4CB41fWnk3z8izYvYVBzaQKjTarXQeba8G4sdUuomQSp5HQqDAXxM2fkmJLTm"
+        },
+        {
+          "type": "onchain",
+          "description": "37,000 SOL from AP3cG5Vk to the fund's BboD5774 on 2 Jul 2026",
+          "url": "https://solscan.io/tx/2KkW84MUo1NoYKkvssz4889VjgN7uDCZQeub6KxNwZrNs7gnJimy3aCsMEik5c5zny5iLjsmVcgegBKN4zKSe6Nt"
+        },
+        {
+          "type": "onchain",
+          "description": "37,000 SOL from AP3cG5Vk to the fund's 5L5DBJFT on 2 Jul 2026",
+          "url": "https://solscan.io/tx/35H9vjToGPasbAwbpvdTxP1boe1XPyhsMMwFzPqRUfdmpn9MskNJRJTRXfsGkBYFcjZkCXJumbekg5HQREqEh3Br"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -228,7 +483,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund; was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 4yEGoBB5 on 12 May 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2hazV6MzqGYcDDNG3gcyJfYHnrGoW1v5oQJWL71rB2gxWfYvkrLcW7T5emwS7sP3mzW5LASPWYMTt7m1rdYgLnwv"
+        },
+        {
+          "type": "onchain",
+          "description": "37,000 SOL from the fund's AP3cG5Vk to 4yEGoBB5 on 2 Jul 2026",
+          "url": "https://solscan.io/tx/39VtkycwAgRB2TLWPq5bYL2V3mCDekyufgtcNXFrzGR6SEr6jYs9dZHKmzq8jBQzhAFY8tP1VVLvky1neCZdAgCb"
+        },
+        {
+          "type": "onchain",
+          "description": "Key EZNQKTfR activated by the custodian on 12 May 2026 17:24 UTC in a batch that funded only this fund's keys (4 keys)",
+          "url": "https://solscan.io/tx/3aTo1xZAU6CJULebZgoUb6opCv4g3tKyEVUYWV7ezutwUk9U9FmQzxh45LzkF5GhbLEBgaoPFb6vcGUYTYrAzMnk"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -242,7 +517,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund; was activated together with 2 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 5L5DBJFT on 2 Jul 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/39YwmN8UugPnY9GHv5FXE8RRqNbnSfp4H7AEiuhwpszVAiJx5y3Pizu6MwEmQbaGMpSQ66RPQ8uDes2HL8S1tLRU"
+        },
+        {
+          "type": "onchain",
+          "description": "37,000 SOL from the fund's AP3cG5Vk to 5L5DBJFT on 2 Jul 2026",
+          "url": "https://solscan.io/tx/35H9vjToGPasbAwbpvdTxP1boe1XPyhsMMwFzPqRUfdmpn9MskNJRJTRXfsGkBYFcjZkCXJumbekg5HQREqEh3Br"
+        },
+        {
+          "type": "onchain",
+          "description": "Key EkwSpmK4 activated by the custodian on 2 Jul 2026 16:07 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/2GMFH7VBa3VanbmdKjA25XWvnpDEKn9csonYEoYFZManvFbobqaLgGhyBuLcveZBYKjkTNfddBVM5ZFaxcXg2pDQ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -256,7 +551,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund; was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 7F4d57Sn on 12 May 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/33726yxzTQGCAG3i2pWGToNRzWxYwbTHQRw18xbRd7WQQ9TSEsZN2q4DFzvkis4KkHUzA6bZr46u4PH4xCs27abo"
+        },
+        {
+          "type": "onchain",
+          "description": "12,000 SOL from the fund's AP3cG5Vk to 7F4d57Sn on 2 Oct 2026",
+          "url": "https://solscan.io/tx/2Wo9arJUgCe2XSMNZ4FmxCpUMDu3TUpxjCNM1bZMy2tUKpZ14N3CdiDY9nU5dbJyitpXRjzqMaGR7thzkivFj2CF"
+        },
+        {
+          "type": "onchain",
+          "description": "Key FQjN1uWx activated by the custodian on 12 May 2026 17:25 UTC in a batch that funded only this fund's keys (4 keys)",
+          "url": "https://solscan.io/tx/32UHpPGdh1xma1Pg1pfKJHhEpzmwZZjN4FNfvq7vwYrdb1vgy5D9Zr5kWBiGLVYi7uwpVLrWaUfJbDas4qgTJCds"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -270,7 +585,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: stake account controlled by key HM8uBB6p (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key was activated together with 2 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key HM8uBB6p on 2 Jul 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3ThL1MzoPbmwP2KoUNmRVAavYRm23m2WPuqF5xdaL57uUS3oqHDXrKWrJbEAZN18CKPm1CZ1gBu1b3AC1kdZfpnE"
+        },
+        {
+          "type": "onchain",
+          "description": "37,000 SOL from the fund's AP3cG5Vk to H2und3KW on 2 Jul 2026",
+          "url": "https://solscan.io/tx/3cSFyZsa2tAUUXcCGDoXhkWmX2C9xjY5m3uNkPmoDXXyaCKtdPZy6ZUavnxrFvMN84QD3LFQ6r7kSu8Qo8HhN2iH"
+        },
+        {
+          "type": "onchain",
+          "description": "Key HM8uBB6p activated by the custodian on 2 Jul 2026 16:07 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/5WgLtFQoaGA3JXvbpyxmgLKtjMY7QukbppCsNPhRySeydadL86arxLLqaS838xyxBo1j5Z6VmrNstL6RG1Ffa9Pi"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"
@@ -284,7 +619,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to Purpose Solana ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund; was activated together with 2 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account H2und3KW on 2 Jul 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3ThL1MzoPbmwP2KoUNmRVAavYRm23m2WPuqF5xdaL57uUS3oqHDXrKWrJbEAZN18CKPm1CZ1gBu1b3AC1kdZfpnE"
+        },
+        {
+          "type": "onchain",
+          "description": "37,000 SOL from the fund's AP3cG5Vk to H2und3KW on 2 Jul 2026",
+          "url": "https://solscan.io/tx/3cSFyZsa2tAUUXcCGDoXhkWmX2C9xjY5m3uNkPmoDXXyaCKtdPZy6ZUavnxrFvMN84QD3LFQ6r7kSu8Qo8HhN2iH"
+        },
+        {
+          "type": "onchain",
+          "description": "Key HM8uBB6p activated by the custodian on 2 Jul 2026 16:07 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/5WgLtFQoaGA3JXvbpyxmgLKtjMY7QukbppCsNPhRySeydadL86arxLLqaS838xyxBo1j5Z6VmrNstL6RG1Ffa9Pi"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 280,235 SOL on 13 Dec 2026, against 272,049 SOL disclosed by the issuer as of 2 Dec 2026 (103.0%)",
+          "url": "https://www.purposeinvest.com/funds/purpose-solana-etf"
         }
       ],
       "added": "2026-12-03"

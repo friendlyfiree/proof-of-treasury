@@ -49,37 +49,36 @@ const opens = (n) => WORDS[Number(n)] ?? n;
 const late = x.etfs.short.filter((s) => s.then);
 const open = x.etfs.short.filter((s) => !s.then);
 
-const problem = `${opens(p.funds)} SOL ETFs and ETPs say they hold ${need(p.fund_sol, "fund SOL")} SOL, and ${need(p.companies, "companies")} public companies say they hold another ${need(p.company_sol, "company SOL")}. Together that is **${need(p.share_with_etfs, "share of SOL")} of all circulating SOL** (${need(p.as_of, "date")}), and by October the US funds alone had taken in a net $1.58B ([The Block](https://www.theblock.co/news/markets/2026-10-10-ether-etfs-extend-outflow-streak-to-nine-days-as-solana-funds-snap-record-14-week-inflow-run-418215)). Each of those figures is a number on a web page or in a filing. Try to check one and this is what you run into:
+const problem = `${opens(p.funds)} SOL ETFs and ETPs say they hold ${need(p.fund_sol, "fund SOL")} SOL, and ${need(p.companies, "companies")} public companies another ${need(p.company_sol, "company SOL")}: **${need(p.share_with_etfs, "share of SOL")} of all circulating SOL** (${need(p.as_of, "date")}), and by October the US funds alone had taken in a net $1.58B ([The Block](https://www.theblock.co/news/markets/2026-10-10-ether-etfs-extend-outflow-streak-to-nine-days-as-solana-funds-snap-record-14-week-inflow-run-418215)). Each figure is a number on a web page or in a filing, and hard to check:
 
-- Few say where the coins are. Strategy, the largest treasury company, calls publishing its addresses "a bad idea" ([The Block](https://www.theblock.co/post/355811/strategy-saylor-onchain-proof-of-reserves-bad-idea-security-threats-lack-of-liabilities)). Bitwise was the first of the ten US bitcoin ETF issuers to share one ([CoinDesk](https://www.coindesk.com/markets/2024/01/24/bitwise-becomes-first-spot-bitcoin-etf-provider-to-provide-wallet-address)), then took its public list of nearly 90 down and has an accounting firm confirm the balance instead ([CoinDesk](https://www.coindesk.com/business/2025/07/15/bitwise-adds-proof-of-reserves-for-bitcoin-ether-etfs)). The addresses of all ${p.funds} SOL funds here had to be traced.
-- The figures are old. For half of the ${p.companies} companies, the newest purchase or sale on Coingecko's record is at least ${need(p.half_days, "record age")} days old.${late.length ? ` ${late[0].issuer}'s fund page gives no SOL count at all; the last one is in a filing for ${late[0].figure_of}, and ${late[0].then.left} SOL net has left its addresses since.` : ""} The SEC and FINRA have asked some of these companies about unusual trading ahead of their purchase announcements ([The Block](https://www.theblock.co/post/372480/sec-finra-examine-trading-patterns-dats)).
-- ${opens(need(p.by_hand, "hand-copied funds"))} of the ${p.funds} fund pages turn scripts away, so their figure has to be copied by hand.
-- The day's flows usually arrive as somebody's post on X, in dollars and for the US funds only. [Farside's table](https://farside.co.uk/sol/), a common source, has seven. None of it shows the transaction.`;
+- **No addresses.** Strategy, the largest treasury company, calls publishing them "a bad idea" ([The Block](https://www.theblock.co/post/355811/strategy-saylor-onchain-proof-of-reserves-bad-idea-security-threats-lack-of-liabilities)). Bitwise, the first US bitcoin ETF issuer to share one ([CoinDesk](https://www.coindesk.com/markets/2024/01/24/bitwise-becomes-first-spot-bitcoin-etf-provider-to-provide-wallet-address)), later took its list of nearly 90 down for an accounting firm's confirmation ([CoinDesk](https://www.coindesk.com/business/2025/07/15/bitwise-adds-proof-of-reserves-for-bitcoin-ether-etfs)). All ${p.funds} SOL funds here had to be traced.
+- **Old figures.** For half of the ${p.companies} companies, Coingecko's newest recorded purchase or sale is at least ${need(p.half_days, "record age")} days old.${late.length ? ` ${late[0].issuer}'s fund page gives no SOL count; the last is in a filing for ${late[0].figure_of}, and ${late[0].then.left} SOL net has left its addresses since.` : ""}
+- **Copied by hand.** ${opens(need(p.by_hand, "hand-copied funds"))} of the ${p.funds} fund pages turn scripts away.
+- **Flows without transactions.** Daily flows arrive as posts on X, in dollars and for the US funds only. [Farside's table](https://farside.co.uk/sol/) has seven funds.`;
 
-const flows = `If you are new to on-chain data, or just busy, start here. One button on the home page opens the SOL that went into and out of ${fl.funds} ETFs over 24 hours, 7 days or 30 days, read from their addresses. ${opens(fl.funds - fl.abroad)} of them trade in the US. The other ${WORDS[fl.abroad].toLowerCase()} are listed in Canada, Germany, Sweden and Switzerland, so the usual US tables leave them out. Open a fund to see its largest transactions. The card has its own link and a PNG, so the next post can be yours.`;
+const flows = `One button on the home page opens the SOL that went into and out of ${fl.funds} ETFs over 24 hours, 7 days or 30 days, read from their addresses. ${opens(fl.funds - fl.abroad)} trade in the US; the other ${WORDS[fl.abroad].toLowerCase()} are listed in Canada, Germany, Sweden and Switzerland, so the usual US tables leave them out.`;
 
-const verify = `Type \`verify etfs\`, or press the button on the home page. Your browser re-reads all ${need(x.etfs.accounts, "accounts")} accounts of the ${x.etfs.checked} SOL ETFs in a few seconds, adds them up and stamps each fund whose total still matches our daily read. Every other holder has the same button on its own page, on Bitcoin, six EVM chains and Hyperliquid too.`;
+const verify = `Type \`verify etfs\` or press the button on the home page: your browser re-reads all ${need(x.etfs.accounts, "accounts")} accounts of the ${x.etfs.checked} SOL ETFs and stamps each fund whose total matches our daily read. Every other holder has the same button on its page.`;
 
-const readings = `Balances are read more than once. Coingecko's wallet API and a Solana node each read ${need(x.twice?.wallets, "wallets read twice")} wallets and ${need(x.twice?.stake, "stake accounts read twice")} stake accounts, and they agree on ${x.twice.agree} of ${x.twice.read}. Your browser can then read all ${x.etfs.accounts} accounts of the SOL ETFs again, live from Solana.`;
+const readings = `Coingecko's wallet API and a Solana node each read ${need(x.twice?.wallets, "wallets read twice")} wallets and ${need(x.twice?.stake, "stake accounts read twice")} stake accounts, and they agree on ${x.twice.agree} of ${x.twice.read}. Your browser can read all ${x.etfs.accounts} ETF accounts again, live from Solana.`;
 
 const rows = [
-  [`**${x.total.usd}** traced to ${x.total.addresses} addresses`, `Held by ${x.total.holders} funds, companies and governments on nine chains.`, `[Home](${SITE}/)`],
+  [`**${x.total.usd}** traced to ${x.total.addresses} addresses`, `${x.total.holders} funds, companies and governments on nine chains.`, `[Home](${SITE}/)`],
   [
-    `**${x.etfs.found} SOL** at the ETFs' addresses, against the ${x.etfs.reported} they report`,
+    `**${x.etfs.found} SOL** at the ETFs' addresses, against ${x.etfs.reported} reported`,
     [
-      `${x.etfs.verified} of the ${x.etfs.checked} funds hold 98% or more of their figure.`,
-      ...late.map((s) => `${s.ticker} reads ${s.coverage} because its figure is from ${s.figure_of}: its addresses held ${s.then.coverage} of it on ${s.then.on}.`),
+      `${x.etfs.verified} of ${x.etfs.checked} funds hold 98% or more of their figure.`,
+      ...late.map((s) => `${s.ticker} reads ${s.coverage}: its figure is from ${s.figure_of}, and its addresses held ${s.then.coverage} of it on ${s.then.on}.`),
       ...(open.length ? [`${list(open.map((s) => `${s.ticker} (${s.coverage})`))} ${open.length === 1 ? "is" : "are"} not fully traced yet.`] : []),
     ].join(" "),
     `[ETFs](${SITE}/etfs)`,
   ],
-  [`**${fl.net} SOL** net in 7 days`, `${fl.funds} ETFs took in ${fl.in} SOL and paid out ${fl.out} (${fl.net_usd}). The largest: ${list(fl.largest.map((l) => `${l.ticker} ${l.net}`))}.`, `[Flow card](${SITE}/flows/7d)`],
-  [`The ETFs' SOL arrived at **${en.times} times** today's price`, `An estimated ${en.avg} a SOL on average, against ${en.sol_now}: ${en.paper} on paper. Covers ${en.dated_sol} SOL, each lot dated on-chain and priced at Coingecko's SOL price on the day it arrived, which can differ from what was actually paid.`, `[Entry prices](${SITE}/etfs#cost)`],
-  [`**${x.mnav.below_one} of ${x.mnav.with_mnav}** treasury companies trade below their crypto`, `Their mNAV on Coingecko is under 1.`, `[mNAV Lab](${SITE}/treasuries)`],
-  ...(x.twice ? [[`Coingecko and Solana RPC agree on **${x.twice.agree} of ${x.twice.read}** balances`, `${x.twice.wallets} wallets and ${x.twice.stake} stake accounts on Solana, each read by both and compared to 0.01 SOL.`, `[How](${SITE}/methodology#read-twice)`]] : []),
-  [`Three validators hold **${st.top3}** of the stake`, `Funds and companies stake ${st.sol} SOL with ${st.validators} validators, ${st.unnamed} of it with ones that publish no name.`, `[Staking](${SITE}/staking)`],
+  [`**${fl.net} SOL** net in 7 days`, `${fl.funds} ETFs: ${fl.in} SOL in, ${fl.out} out (${fl.net_usd}). Largest: ${list(fl.largest.map((l) => `${l.ticker} ${l.net}`))}.`, `[Flow card](${SITE}/flows/7d)`],
+  [`The ETFs' SOL arrived at **${en.times} times** today's price`, `An estimated ${en.avg} a SOL against ${en.sol_now}: ${en.paper} on paper, over ${en.dated_sol} SOL. Each lot is dated on-chain and priced at Coingecko's SOL price on its day, which can differ from what was paid.`, `[Entry prices](${SITE}/etfs#cost)`],
+  [`**${x.mnav.below_one} of ${x.mnav.with_mnav}** treasury companies trade below their crypto`, `mNAV under 1 on Coingecko.`, `[mNAV Lab](${SITE}/treasuries), [Cushion](${SITE}/treasuries#cush)`],
+  [`Three validators hold **${st.top3}** of the stake`, `Funds and companies stake ${st.sol} SOL with ${st.validators} validators, ${st.unnamed} with ones that publish no name.`, `[Staking](${SITE}/staking)`],
 ];
-const data = `The data in this repository, as of ${need(x.read_at.snapshot, "snapshot time")}: balances at Solana slot ${need(x.read_at.slot, "slot")}, Coingecko prices of ${need(x.read_at.prices, "price time").replace(/^.*, /, "")}. \`npm start\` shows these figures. The live site reads everything again twice a day, so the links show newer ones.
+const data = `The data in this repository, as of ${need(x.read_at.snapshot, "snapshot time")}: Solana slot ${need(x.read_at.slot, "slot")}, Coingecko prices of ${need(x.read_at.prices, "price time").replace(/^.*, /, "")}. \`npm start\` shows these figures; the live site reads everything twice a day, so the links show newer ones.
 
 | Finding | Behind it | Live |
 | --- | --- | --- |

@@ -18,7 +18,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to REX-Osprey SOL + Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to REX-Osprey SOL + Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 3 of the fund's stake accounts; is linked to 5 other keys of the fund through the shared counterparty C8HT7t18"
+        },
+        {
+          "type": "onchain",
+          "description": "Staker and withdrawer of the fund's stake account ALv5AZ3E",
+          "url": "https://solscan.io/account/ALv5AZ3EuUSZoeHiL1Cj8EuKQTjqtaTEz2edHcwKywH5"
+        },
+        {
+          "type": "onchain",
+          "description": "8,737 SOL from C8HT7t18 to key Bn2VYv4o's accounts on 4 Nov 2026; C8HT7t18 also moved SOL with 5 other account groups of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2PMEtuYsSyVMhj4huKid6cs3hMvSokdoZgaPBuxuRxNCEtvmz5SQ4EAvUkkTg1ypSj9EmTN6DvB1JqhTPZ9BXLgw"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 491,572 SOL on 13 Dec 2026, against 491,365 SOL disclosed by the issuer as of 10 Dec 2026 (100.0%)",
+          "url": "https://www.rexshares.com/ssk/"
         }
       ],
       "added": "2026-12-05"

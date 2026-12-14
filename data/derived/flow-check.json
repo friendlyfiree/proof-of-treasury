@@ -1,0 +1,169 @@
+{
+  "note": "Each US fund's reported daily flow of at least 100000 USD, turned into SOL at Coingecko's price of the 4 pm New York close, against the fund's own transfers from that close to the end of business day 3 after it. Up to three transfers in the flow's direction may add up to it; within 2% is a match. A result is fixed once its window closes. Reproduce with: node pipeline/derive-flow-check.ts",
+  "updated_at": "2026-12-14T05:55:17.134Z",
+  "summary": {
+    "checked": 6,
+    "matched": 5,
+    "no_match": 1,
+    "waiting": 1,
+    "not_traced": 1
+  },
+  "checks": [
+    {
+      "day": "2026-12-08",
+      "ticker": "BSOL",
+      "id": "bitwise-bsol",
+      "flow_usd": -2501703.9,
+      "close_usd": 59.8903,
+      "expected_sol": -41771.437110851,
+      "addresses_since": "2026-12-04",
+      "txs": [
+        {
+          "tx": "2ssxjPCuvRHZk4CPTpdm4KoA5RU4fEjELiMi47ohWxSfMwJN8KsxNpRqT4Wf57QzCqW2NmcwWeRaJoR67AxeirSd",
+          "time": 1796847848000,
+          "sol": -41685.315638569
+        }
+      ],
+      "observed_sol": -41685.315638569,
+      "diff": -0.002061731131094535,
+      "status": "matched"
+    },
+    {
+      "day": "2026-12-08",
+      "ticker": "FSOL",
+      "id": "fidelity-fsol",
+      "flow_usd": -9269414.699999986,
+      "close_usd": 59.8903,
+      "expected_sol": -154773.22204096467,
+      "addresses_since": "2026-12-05",
+      "txs": [
+        {
+          "tx": "24DaHxZEMoKiCWH5DBkLwSpBDoEVio6EdaTm4XM4V3LXn2jAR17JwBpmbZmmHFivvFQUjvUDi3vtSYopDwAAwKZY",
+          "time": 1796925509000,
+          "sol": -154438.78174886
+        }
+      ],
+      "observed_sol": -154438.78174886,
+      "diff": -0.002160840794644403,
+      "status": "matched"
+    },
+    {
+      "day": "2026-12-08",
+      "ticker": "GSOL",
+      "id": "grayscale-gsol",
+      "flow_usd": -361936.00000000006,
+      "close_usd": 59.8903,
+      "expected_sol": -6043.315862501941,
+      "addresses_since": "2026-12-04",
+      "txs": [
+        {
+          "tx": "2dixtLZfNshFzSBZZp4cR5mdWMrtdAeuh6A2oMj7T5pcJdSWCYdWMdS3mtrEjEx6K5ivE7zS2VCf7vqioc1Z1T87",
+          "time": 1796911324000,
+          "sol": -3947.00428059
+        }
+      ],
+      "observed_sol": -3947.00428059,
+      "diff": -0.3468810218772953,
+      "status": "no_match"
+    },
+    {
+      "day": "2026-12-08",
+      "ticker": "MSOL",
+      "id": "morgan-stanley-msol",
+      "flow_usd": 162610.57,
+      "close_usd": 59.8903,
+      "expected_sol": 2715.140348270087,
+      "addresses_since": "2026-12-03",
+      "txs": [
+        {
+          "tx": "3QCg15Ep7ybjpKGi2d5ZqH283JFC1D4TFzgNsQzRU4bL9sCRGQpRH2wSVt6gYmb9iwPGvDgBP18KqjkkW9nH6toE",
+          "time": 1796834661000,
+          "sol": 2710.68471286
+        }
+      ],
+      "observed_sol": 2710.68471286,
+      "diff": -0.0016410331837636294,
+      "status": "matched"
+    },
+    {
+      "day": "2026-12-08",
+      "ticker": "SOLC",
+      "id": null,
+      "flow_usd": -244856.00000000003,
+      "close_usd": 59.8903,
+      "expected_sol": -4088.408306520422,
+      "addresses_since": null,
+      "txs": [],
+      "observed_sol": null,
+      "diff": null,
+      "status": "not_traced"
+    },
+    {
+      "day": "2026-12-09",
+      "ticker": "BSOL",
+      "id": "bitwise-bsol",
+      "flow_usd": -9393171.7,
+      "close_usd": 61.988,
+      "expected_sol": -151532.09814802863,
+      "addresses_since": "2026-12-04",
+      "txs": [
+        {
+          "tx": "2SqAWdgi64aFZaZwr18XXNBHgq7iiVxfEcKiG73iVdzaZ4pBBvLaiyYFFmjWcZqt2XWfqqpiMLGybu6ZWcRMnV3S",
+          "time": 1796929622000,
+          "sol": -13904.750188605
+        },
+        {
+          "tx": "4Qou1HBqeqkj4bR4taT4Cq7SzRmpvZg7jKfsLuwicZ9N5zThgBVy3cpkYbrLsLtaLjyXropoGmcNiFLVqu8tw8qf",
+          "time": 1796940842000,
+          "sol": -118429.341800599
+        },
+        {
+          "tx": "3RKzaQmjda26fizFFzQTEt6KtJ2wmiDGLTz1S7TXmD6E2dc5okLUHkU7uuWfAtLCk6e9LhpjeF21VLjm1CpJT6YM",
+          "time": 1796940842000,
+          "sol": -19586.346228086
+        }
+      ],
+      "observed_sol": -151920.43821729,
+      "diff": 0.0025627578183602395,
+      "status": "matched"
+    },
+    {
+      "day": "2026-12-10",
+      "ticker": "FSOL",
+      "id": "fidelity-fsol",
+      "flow_usd": 3507845,
+      "close_usd": 58.8559,
+      "expected_sol": 59600.56680808551,
+      "addresses_since": "2026-12-05",
+      "txs": [
+        {
+          "tx": "2wJWYfGfjuCJpiwdykqLCvs8BfzKJ5WEiNhBuQBjFLYCMLBDuY298y3LgHGnjndEbuqWggowvrVC4J6ceGBGmwAN",
+          "time": 1797029960000,
+          "sol": 59414
+        }
+      ],
+      "observed_sol": 59414,
+      "diff": -0.003130285802251831,
+      "status": "matched"
+    },
+    {
+      "day": "2026-12-10",
+      "ticker": "GSOL",
+      "id": "grayscale-gsol",
+      "flow_usd": 3290631.9999999995,
+      "close_usd": 58.8559,
+      "expected_sol": 55909.976739800084,
+      "addresses_since": "2026-12-04",
+      "txs": [
+        {
+          "tx": "2oMp2jKBxJPbiTR6uz3xtoMcQY2oNPDUKwm6oQM8B7BY8cxbSTvyb1xevaps1ZxTyY4u5zKZEb4MT1aemoTEp3J4",
+          "time": 1797019612000,
+          "sol": 7799.99350922
+        }
+      ],
+      "observed_sol": 7799.99350922,
+      "diff": -0.8604901313853079,
+      "status": "waiting"
+    }
+  ]
+}

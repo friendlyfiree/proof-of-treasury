@@ -18,7 +18,17 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to WIZE (formerly Mobcast Holdings) by the project analyst through their own on-chain research"
+          "description": "Attributed to WIZE (formerly Mobcast Holdings) by the project analyst through their own on-chain research: staker and withdrawer of 3 of the fund's stake accounts; its stake accounts sit on the issuer's own validator 3vwstewN"
+        },
+        {
+          "type": "onchain",
+          "description": "Staker and withdrawer of the fund's stake account 5WUHMMHv",
+          "url": "https://solscan.io/account/5WUHMMHvqyLH145qWfZetJQVxicWWTEKu8xruSBBsbXZ"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator 3vwstewN, named \"WIZE Validator\" in its on-chain validator info",
+          "url": "https://solscan.io/account/3vwstewNgWAwN2uyuJduoZVVhmiwvAbwCxrjeJG6bASy"
         }
       ],
       "added": "2026-12-05"

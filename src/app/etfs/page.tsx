@@ -18,7 +18,8 @@ import { entryCostProps } from "@/components/etf/cost-props";
 import { EtfMonitor, LiveOnchain, LiveOnchainNote } from "@/components/etf/etf-monitor";
 import { monitorRows } from "@/lib/etf-monitor";
 import { atLeast, leftSinceNote } from "@/lib/status";
-import { type Row, etfNews, etfStaking, insights, rows, solPrice, terminalStats, walletCredit } from "@/lib/data";
+import { FlowCheck, type FlowCheckFile } from "@/components/etf/flow-check";
+import { type Row, etfNews, etfStaking, insights, read, rows, solPrice, terminalStats, walletCredit } from "@/lib/data";
 import { NewsPanel } from "@/components/entity/news-panel";
 import { SOL_ONCHAIN, type SourceId } from "@/lib/sources";
 import * as f from "@/lib/format";
@@ -84,10 +85,13 @@ export default function Etfs() {
   const proof = new Set(receiptIds());
   const chains = chainTab("etf");
   const mkt = market();
+  const flowCheck = read<FlowCheckFile>("derived/flow-check.json");
 
   const disclosedTotal = all.reduce((a, r) => a + (r.disclosed?.sol ?? 0), 0);
   const onchainTotal = all.reduce((a, r) => a + (r.onchain_sol ?? 0), 0);
   const withBoth = all.filter((r) => r.disclosed && r.onchain_sol !== null);
+  // funds under 98%, each with the reason shown under the table
+  const short = etfs.filter((r) => r.disclosed && r.onchain_sol !== null && !atLeast(r.coverage));
   const found = withBoth.filter((r) => atLeast(r.coverage)).length;
 
   return (
@@ -194,6 +198,16 @@ export default function Etfs() {
                     ))}
                   </tbody>
                 </table>
+                {short.length ? (
+                  <ul className="flex flex-col gap-1 border-t border-border px-3 py-2 font-sans text-[12px] text-muted-foreground">
+                    {short.map((r) => (
+                      <li key={r.id}>
+                        <span className="text-foreground">{r.ticker ?? r.name}</span> is under 98%.{" "}
+                        {r.left_since ? leftSinceNote(r.left_since) : `${f.pct(r.coverage)} of its figure is traced to its addresses so far. The rest is not attributed yet.`}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
             ),
           },
@@ -320,6 +334,22 @@ export default function Etfs() {
         />
         <NewsPanel news={etfNews()} about="the SOL funds" i={4} />
       </div>
+
+      {/* every reported US flow looked for on chain, failures included */}
+      {flowCheck?.checks.length ? (
+        <Panel
+          id="flowcheck"
+          code="TEST"
+          title="Reported flows found on chain"
+          meta="US fund flows vs fund transfers"
+          credit="cg"
+          source={["soso-etf", "cg-market-chart", "rpc-transaction", "registry"]}
+          className="xl:col-span-12"
+          i={5}
+        >
+          <FlowCheck data={flowCheck} />
+        </Panel>
+      ) : null}
     </div>
   );
 }

@@ -81,6 +81,7 @@ const STEPS: Step[] = [
     gate: (_, a) => fresh("hourly SOL price", 1000 * (a<{ prices?: { solana?: [number, number][] } }>("data/coingecko/hourly.json")?.prices?.solana?.at(-1)?.[0] ?? 0)),
   },
   { name: "fetch:transfers", file: "fetch-transfers.ts", minutes: 20, out: "data/onchain/transfers.json" },
+  { name: "derive:flow-check", file: "derive-flow-check.ts", minutes: 2, out: "data/derived/flow-check.json" },
   {
     name: "fetch:validators", file: "fetch-validators.ts", minutes: 10, out: "data/onchain/validators.json",
     gate: (_, a) => {

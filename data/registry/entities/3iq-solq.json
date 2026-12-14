@@ -18,7 +18,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key HqQAzmkt (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key HqQAzmkt on 13 May 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5GYVtfZfHpu8S3hLDod41gZVWodN6aaL1LfXA2aoKHgGS1PYXo5vAgn843vJHLKgr1kuEWJ41dixPXTdegaLr3A1"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "26,205 SOL from 2QyfTvyF to the fund's 5YEsj29T on 21 Sep 2026",
+          "url": "https://solscan.io/tx/3KDzdLBH3ef2wGzGULqZECvzyShJkoRbB3Rm85J9n7e7XyB2f3sa7vETzFD2AurErjvaXzeUPwNTcQ2wyCqDEeda"
+        },
+        {
+          "type": "onchain",
+          "description": "Key HqQAzmkt activated by the custodian on 13 May 2025 21:42 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/SqH4u9uW555HrjAMjAhJtkkVtoMNJtyxqW5pRKNbFNHJ2JcJoHNGoAiZSwqYjB1MmBk1Mu7qNg2kNutAxJnk2eP"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -32,7 +57,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 4ReQgH36 (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 4ReQgH36 on 13 May 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5TbsEjZRUP6WpCKsjbuR5cHLibNaTrV1nU2wyvUymJCjPkLMaccergmEdETPnorMhNejYMrz342T9UxF6zXy5TR"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "13,000 SOL from the fund's 5YEsj29T to 2fMbzjYm on 12 Jan 2026",
+          "url": "https://solscan.io/tx/2VgFZK894tErGQ2QZofxsoRSjBeNkZwJ68pAaSVMYDHASuyUm7m7KBX8BurybkpN29Cry7oeR8LwmvxWf4iMigeW"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 4ReQgH36 activated by the custodian on 13 May 2025 21:42 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/5MBzbLU2wQ5B4avV6r9dcGGhP6z6S3i59vGzfycFi4QMaDSGVtq4MEdmeYfFb7b71VyhigbVnSdxyEp8A8GHsTNi"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -46,7 +96,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key EtCLjRK1 (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key EtCLjRK1 on 11 Aug 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5HtZE39Sx9Y1C7Rs3VVBqXybYoZwmgduEXw3fytLNJbXLA7tsDPSJutqQwL18TvLXdpLbKC6CChoSPcLbE2gN54u"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "20,000 SOL from the fund's 5YEsj29T to 2jt1qYJt on 28 Aug 2025",
+          "url": "https://solscan.io/tx/3TNB7BHnmCvGd2qAHwKB44FCxY9GBhKSB6C2dgEkjznF9RVeKPa268VWbVq7TT3jLZ7wfX3Rvv8DFiyomqTVmrZ6"
+        },
+        {
+          "type": "onchain",
+          "description": "Key EtCLjRK1 activated by the custodian on 11 Aug 2025 19:15 UTC in a batch that funded only this fund's keys (9 keys)",
+          "url": "https://solscan.io/tx/5YX4wP8DpzhBtJyFveFEmQPrmjFberhodkV39wKxAE13nMt1RBatdzadu1rtnVuNGm715oRSBDA1kXXZtLa9J9NW"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -60,7 +135,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key GM9iNyUB (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 3 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened by key GM9iNyUB on 14 Oct 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2xwsdWepCVJAaBhTG9sZQxvCXDtwEKW4Qp1FG2kRwEUcdLc3XuR2EBM1RtZztRM4qfjNk4NgG4gaY687Z989jaTC"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "956,610 SOL from the fund's 5YEsj29T to GM9iNyUB on 2 Oct 2026",
+          "url": "https://solscan.io/tx/3UKVPQykgBgJcUYX9aUREGiPRU3dipRUi9Q8KUk3JVLkgA1sQUXDvqVjhevefNPbsFrewxrtQtdBhEDx6kWy7AE5"
+        },
+        {
+          "type": "onchain",
+          "description": "20,000 SOL from GM9iNyUB to the fund's 58HQD6AM on 25 Sep 2026",
+          "url": "https://solscan.io/tx/2FZ1TaT7bhJ2z6TD4WKjt172Ags86LC1mwkBtuBy27m1tXVEkkXA5mHhWjuvcy6QMkJnafGAJ6mdXxYPvj4CqbhU"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -74,7 +174,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 3ggTCzdr (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 3ggTCzdr on 11 Aug 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5YcXQqkAYvGim1iimq8sgkpzdcwBbnpJWgdGQ64EyVnGMU1W1XBFdy1VpgvoGCL3PHoPNxhA34L7qVAj536QFztx"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 3ggTCzdr activated by the custodian on 11 Aug 2025 19:14 UTC in a batch that funded only this fund's keys (9 keys)",
+          "url": "https://solscan.io/tx/24uDdLns2E6qJz6tzwwFwoR5EV9qHhKn9e2FTv9G2YxqMh2U4vJ7wy3p4RnpXa62B4unjxbMWpo2VgGg7htVF352"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -88,7 +208,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key DrFqNQiM (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key DrFqNQiM on 28 Apr 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3ugBR9YmE4uNarYRCAt89wJe2ZrsjvWAAVGEmBmNoMFBb4DE2z5DGyHNUQJwDUooeyGjuSNPPmfAieGRHyxLygre"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "30,000 SOL from the fund's 5YEsj29T to 54s7ULtD on 30 Apr 2025",
+          "url": "https://solscan.io/tx/32mvRsX2ZPuAyMfMroZ9BgDt4Wj1d2bfy2NZwwCB34Cj6Riw1KGp98THAMVVin9dCgfb472pxo9V5F2QJ6WECFS2"
+        },
+        {
+          "type": "onchain",
+          "description": "Key DrFqNQiM activated by the custodian on 28 Apr 2025 19:25 UTC in a batch that funded only this fund's keys (4 keys)",
+          "url": "https://solscan.io/tx/5gTTxN4cvVE66w5FZyurW3qfqYNvZZv7dshuBjdmT3fVpqvh85Je2ciyMg2mY9dCTC1gm9eovUnTypnLqSFFSieL"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -102,7 +247,42 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 6 of the fund's stake accounts; opened by the fund's key GM9iNyUB and since closed; moved SOL directly with 3 other accounts of the fund; its stake accounts sit on validator AtvnDGvf, staked almost only by this fund; its stake accounts alone hold 99% of the fund's disclosed SOL"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 3VdP42bg on 14 Oct 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2xwsdWepCVJAaBhTG9sZQxvCXDtwEKW4Qp1FG2kRwEUcdLc3XuR2EBM1RtZztRM4qfjNk4NgG4gaY687Z989jaTC"
+        },
+        {
+          "type": "onchain",
+          "description": "Funded by the fund's key GM9iNyUB on 25 Sep 2026; the account is closed today",
+          "url": "https://solscan.io/tx/2FZ1TaT7bhJ2z6TD4WKjt172Ags86LC1mwkBtuBy27m1tXVEkkXA5mHhWjuvcy6QMkJnafGAJ6mdXxYPvj4CqbhU"
+        },
+        {
+          "type": "onchain",
+          "description": "956,610 SOL from the fund's 5YEsj29T to GM9iNyUB on 2 Oct 2026",
+          "url": "https://solscan.io/tx/3UKVPQykgBgJcUYX9aUREGiPRU3dipRUi9Q8KUk3JVLkgA1sQUXDvqVjhevefNPbsFrewxrtQtdBhEDx6kWy7AE5"
+        },
+        {
+          "type": "onchain",
+          "description": "20,000 SOL from GM9iNyUB to the fund's 58HQD6AM on 25 Sep 2026",
+          "url": "https://solscan.io/tx/2FZ1TaT7bhJ2z6TD4WKjt172Ags86LC1mwkBtuBy27m1tXVEkkXA5mHhWjuvcy6QMkJnafGAJ6mdXxYPvj4CqbhU"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts hold 1,019,627 SOL, 99% of the fund's disclosed holdings",
+          "url": "https://solscan.io/account/GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -116,7 +296,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key H6pc4TdU (staker and withdrawer); its key moved SOL directly with 33 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key H6pc4TdU on 13 Feb 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3ea8hAuRtypsyKarGZyELqrF6AwWUMYu1Ms5vDyeTbPqwkcgLEFuBJ99H6r9xJ84vewWuESUS6VZ1qiSCvLq3GzK"
+        },
+        {
+          "type": "onchain",
+          "description": "956,610 SOL from 5YEsj29T to the fund's GM9iNyUB on 2 Oct 2026",
+          "url": "https://solscan.io/tx/3UKVPQykgBgJcUYX9aUREGiPRU3dipRUi9Q8KUk3JVLkgA1sQUXDvqVjhevefNPbsFrewxrtQtdBhEDx6kWy7AE5"
+        },
+        {
+          "type": "onchain",
+          "description": "109,125 SOL from the fund's CM43C1q1 to 5YEsj29T on 1 Oct 2026",
+          "url": "https://solscan.io/tx/zQXBoQXJvoQdpwX4ZegzXNYCABhyr36jGJ43H4JhixREs9vx8P7kwLoFwnxryzaB3yPqJjArLnVGLdvv7Q8ozqk"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -130,7 +330,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key FBgd8QRq (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key FBgd8QRq on 11 Aug 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5kVMzYajvN616cLyDn2ErXc2wDg4tc9hdwZjDDwq2nYgJuiyry5Pp7a5RFiibUu8bAmJJsgNQXuuKjKmebX7Htvx"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "147 SOL from 5eurVVpe to the fund's 5YEsj29T on 9 Jan 2026",
+          "url": "https://solscan.io/tx/3Zmah7GCPpoHmXAJPh82BHr3TK2paPp616GAoBfeh5YhafPXSvKCDdmtWCxkayrjocf37DuxWTvFu91zZeCJs99U"
+        },
+        {
+          "type": "onchain",
+          "description": "Key FBgd8QRq activated by the custodian on 11 Aug 2025 19:15 UTC in a batch that funded only this fund's keys (9 keys)",
+          "url": "https://solscan.io/tx/4FXYeGJxGCXazn86q1PmLwwrEJfQPCZXV7GJETRAeaZbFGZMhmoKTCMp9drfH6U1isZ375sFkqGK5rvfezKJTrv7"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -144,7 +369,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key oZ5Kdzcp (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key oZ5Kdzcp on 13 May 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/WxDEeZ68Q9Uu62VcD75PujS54TC5BAU4dHN8dPAhX3wLVK3jBEWM3ZHL3GQC5KZytb7Bgn3QNW9v6rAjySRPD4Y"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "34,000 SOL from 6MwgWgus to the fund's 5YEsj29T on 5 Mar 2026",
+          "url": "https://solscan.io/tx/3DjCaAYk6A76TYKQiHZofKBW76nab5FUS3NZb668RySDxAKqtokZSC2tiXMFJcCz6RVwKRtLX31Pze8HdKYMdP1j"
+        },
+        {
+          "type": "onchain",
+          "description": "Key oZ5Kdzcp activated by the custodian on 13 May 2025 21:42 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/2fK9KQELWf7qW1WTjvbZmarFi8wuqydnUtq7bkmzuv5iqS61JB3erwFk6NWSPVDrdvncHF1Fir1zf1qi8V3harD1"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -158,7 +408,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key ESyYA5b6 (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated together with 2 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key ESyYA5b6 on 17 Apr 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3havL6R9B5yE5RAn4vMwpHDD63kCYq5P9jKKdx9odcAMYrGJPve91CgtfNAW4mRp1jZmRdw9bMTaQxV4PcdkJAYc"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "52.81 SOL from 6UHqYdKo to the fund's 5YEsj29T on 3 Jul 2026",
+          "url": "https://solscan.io/tx/3KjZMevkvdWfhDa1FVziEgQxSZyRn9iDrQLZ5hyBJ961vFbtEuYZQGQPhyo2wZuFncr9dzE62NP6gSWyPWyGaUDp"
+        },
+        {
+          "type": "onchain",
+          "description": "Key ESyYA5b6 activated by the custodian on 17 Apr 2025 15:43 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/4zpaNx9AWGq3DjRYDVB31SujD3fZct1Z85kvxqid35GaYDhwfSXr3P5fN2vNiXQKr7csYs6rMX5DiyCkB8LdkSNp"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -172,7 +447,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 9k1tuaGv (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 9k1tuaGv on 11 Aug 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2zA3WbsWTUb1hiZT23zkVL7XC9KMYVBDJTmQytMudFDLSQ35dR6AnSFahg3RemdJ7FgURnQve5z13NjPLSAzsxM3"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "10,000 SOL from the fund's 5YEsj29T to 7j9UT1yk on 25 Nov 2025",
+          "url": "https://solscan.io/tx/2qsKqvidp77w3T7SkKfT964sUUscx5VoKkGt773GwhGa3HwvU1SGtRA6idsAUbx1o2vohzgvr3eiooW1iHC8cXaM"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 9k1tuaGv activated by the custodian on 11 Aug 2025 19:16 UTC in a batch that funded only this fund's keys (9 keys)",
+          "url": "https://solscan.io/tx/YxmyEto1PH9R1gBp9tqmUKvR2ai7uypZDQ7uCcBSN3gCxNhAkikebauVB5Wp5Am9qVF8nNWyjGuBXJhSxKY5eD9"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -186,7 +486,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 4yUsjqDb (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 4yUsjqDb on 24 Jul 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4y9FQXKMe6z5fC7j9G7Jm6Xzas1YWFHNs9mM3zSVuXK8eCsqvWrFwKqZwFhUGQPuBWU214f7DAq8rjXfMqQmmUZ2"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "65,696 SOL from 7pK48fZr to the fund's 5YEsj29T on 1 Oct 2026",
+          "url": "https://solscan.io/tx/yzmFBHB3d4MemQfHSzfQ9jtDkAEeheyZ2PNicA1s5rYKmnk7HReSRXDtkQ8eQjJaVBpjCZWs6ReFeSvaBFhoEjz"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 4yUsjqDb activated by the custodian on 24 Jul 2025 19:42 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/Fw9856qGSdr11bZSKiWqno5JvMRJynJ8BCti37FQGceFh3HvK5jxrvBns58roDEW8kdnYUmHnfWq6QFyCBEzWQ3"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -200,7 +525,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key GRgZoLxj (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key GRgZoLxj on 21 Apr 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4hP31DbUPRthX1Z9tSYYazehkKBkqqx1ZTTSfRcZv9fGZNiRYKwZjsNhLaFSrdsgSbJaoHwohv5Gqd4B7rif5waS"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "15,052 SOL from 7vDo5MPT to the fund's 5YEsj29T on 1 Oct 2026",
+          "url": "https://solscan.io/tx/2cLBqfD47sKscpoL5DaCD58bBz3Cbwo87auf8XSJotd63X5fQn3Agw26HTCcnhaBcbs7KmCeoeL6nf8TZfrWbBLS"
+        },
+        {
+          "type": "onchain",
+          "description": "Key GRgZoLxj activated by the custodian on 21 Apr 2025 17:05 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/5EJrj179a45symENewK7srUN4JbmCbs59ZW1py6ufAb1PCtHXfRhStcRNcrRibhruGRB41ndPnTnHQYDa7Ynd3z5"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -214,7 +564,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key Xs7XxerD (staker and withdrawer); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key Xs7XxerD on 29 May 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2hs215rjGQz8Asmg9anmJsgpYPePYXRPKvQMTVKJ2jgBFejJegE81tbbX3UxUt7QKLjTzYEnqNJDt1k5mZxtCd48"
+        },
+        {
+          "type": "onchain",
+          "description": "32,000 SOL from 8A5BpzB8 to the fund's 5YEsj29T on 8 Oct 2025",
+          "url": "https://solscan.io/tx/xQXAWEJkQ2XYPXxEKkVAeia58j3GxYYojS7ouhEx7rgKZ9nMsACnozjt3fddR6wBuZUA7D9vmejYTtbwf3kU5fr"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -228,7 +593,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key H66BUv1v (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account whose staker and withdrawer is key H66BUv1v",
+          "url": "https://solscan.io/account/8NETuvN91cmyUeMSWQRWVdbcuegUJwUWoi9mtJz7vTkF"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "30,750 SOL from 8NETuvN9 to the fund's 5YEsj29T on 1 Oct 2026",
+          "url": "https://solscan.io/tx/27JhFRwsUqF98DCNdAP1khHFrfUTMi9XKxmoe1opgaqaabiELrbHtejbdCgLyBcHWeDaL4pmVRu9P4JDhQ5Krkz9"
+        },
+        {
+          "type": "onchain",
+          "description": "Key H66BUv1v activated by the custodian on 13 May 2025 21:42 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/58H2HgrgwjDjDKFFzLr6mN1FoRbULjmxLAfnRrUChoVD4EpfGDzoBKy7iQFr3kUBoknHHYvQvkh3B3vK4ugqptRn"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -242,7 +632,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 7iod8JA5 (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account whose staker and withdrawer is key 7iod8JA5",
+          "url": "https://solscan.io/account/9szNNCE3gg4A3pp23wu9NR7cFcwK2SqjfkpvTKKAL94T"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "63,615 SOL from 9szNNCE3 to the fund's 5YEsj29T on 1 Oct 2026",
+          "url": "https://solscan.io/tx/3KoGvvvU1mE9K859AxB3nvKqeL1RyQZXgCJjzETwtbA4ZDdsQCKSNbUCkYYc9cbd8eVSRwYydYxRdnzgf1W7db1d"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 7iod8JA5 activated by the custodian on 28 Apr 2025 19:24 UTC in a batch that funded only this fund's keys (4 keys)",
+          "url": "https://solscan.io/tx/5ZLbD6QDeDsmo1GaUGwseNuKNwyLHr7Ff1LXnZWwMUoXp651QduZqndKMzjAUVNNkEo3t359Rk2ceYEQLqFvJACJ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -256,7 +671,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key Es15mXZv (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated together with 2 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account whose staker and withdrawer is key Es15mXZv",
+          "url": "https://solscan.io/account/AXh5mfnhxBwV61Wh4FnDnNA1S28Xk5v73unkPEwmpFbH"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "21.00 SOL from AXh5mfnh to the fund's 5YEsj29T on 9 Jan 2026",
+          "url": "https://solscan.io/tx/2grsGcm2mf2X1ZNZeajysLGBYQCu7MU9h4BuM4mjnzxL6LmtD5o6G7h8kkMadXCg4nmZQ5wNfhEPEXsdLJs5Q1Ad"
+        },
+        {
+          "type": "onchain",
+          "description": "Key Es15mXZv activated by the custodian on 17 Apr 2025 15:43 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/4NfbeWE5zoST6yZzmBRfyjaryKFQmT2kEzoFXcamjez7ut3FPTca8iFnpybiU3Mtuck7b91Y7ey3k4swgf7UAFAn"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -270,7 +710,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 7KQCqWPH (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 7KQCqWPH on 11 Aug 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4B7FsRYhTcRjoQcnNQCC1kCfmaiXS4bXgkVrJbaDH5XSbFPL7LYJLjJgocAEXE6CBzzonEAsf7mV42KbGYYPur9t"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "13.63 SOL from AcSWNZeQ to the fund's 5YEsj29T on 3 Jul 2026",
+          "url": "https://solscan.io/tx/2Zgubtye71W5H1C8EqpL7kyHnKiKnYHapSPr8PPcUnwEcJeDyvdCajjKntNCM28u8f2yeCi7Wmr3RPYRpgyLoifE"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 7KQCqWPH activated by the custodian on 11 Aug 2025 19:15 UTC in a batch that funded only this fund's keys (9 keys)",
+          "url": "https://solscan.io/tx/4pukZgMqfsn7TdcXUc3hTiQKAc9QYMZdEk2SW8178KWeJXvUEDeGqeYN1ErkGSgHuWsqe7kb8LX1aBzkCm6Msyx3"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -284,7 +749,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 3rCw3nah (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 3rCw3nah on 11 Aug 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3PX7ep2jqcyKL7E2Xb1nFB95VwcNs2pzaVLDgw9AG93SwTC7HBHWYRkmuMFDFf4iJq7qRwYPC4Qmj3yeb8v9vzwT"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "31,000 SOL from the fund's 5YEsj29T to B2TGncb4 on 12 Sep 2025",
+          "url": "https://solscan.io/tx/3R7UytsYfixcPzaLrL4WHUCAppjADodbJV6xgQEPKbggfvr1kjM9DKzmeLwaUb6zCjY3s1ahDLxTaSeu9QNrzdr7"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 3rCw3nah activated by the custodian on 11 Aug 2025 19:14 UTC in a batch that funded only this fund's keys (9 keys)",
+          "url": "https://solscan.io/tx/21Kx57yAWKZnsu7GQTK2q3Y157VpViwthyN3RkCuQQQccC7ixTfdkc37wgWtxH3vU6uRLi4f9tc4M7GVKKJ6XYee"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -298,7 +788,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key ExY7poQF (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key ExY7poQF on 4 Apr 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5q9ZWn9AH18gvZ2LXYF8Ejs19kgJ3gFKqeG1uG4GG34Wc7Ph7oG1aeZWcqH53LsKTygenFNzQ8HwGeh4JXwYXNy7"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "82,343 SOL from BNNJNjNB to the fund's 5YEsj29T on 1 Oct 2026",
+          "url": "https://solscan.io/tx/2b5m4M5opWSMcbuNVfTveBpx69XVbGHKGixizxgBuBqWXNyzqavQBLDnsxEAkg8aYEUyAX8irRhtGt7uDrVGfRgx"
+        },
+        {
+          "type": "onchain",
+          "description": "Key ExY7poQF activated by the custodian on 4 Apr 2025 18:20 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/5VVHVm9jZZ5NRRxhNBUw56uhPoyuyQg5TehXA8TgX8vnQ2R12NmDbwpjF6i6ZXQgzsx1bbcFmBX4osAiJ8fxh7eQ"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -312,7 +827,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key GM9iNyUB (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 3 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened by key GM9iNyUB on 2 Oct 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2Jj2TDdeGVgX2sHPANqSa2CCjFibDLG1GekLrVqmwcaBHiiPZpzPXQsNtozXL1CCybHVH4ryt7MkUUShxEggtGia"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "956,610 SOL from the fund's 5YEsj29T to GM9iNyUB on 2 Oct 2026",
+          "url": "https://solscan.io/tx/3UKVPQykgBgJcUYX9aUREGiPRU3dipRUi9Q8KUk3JVLkgA1sQUXDvqVjhevefNPbsFrewxrtQtdBhEDx6kWy7AE5"
+        },
+        {
+          "type": "onchain",
+          "description": "20,000 SOL from GM9iNyUB to the fund's 58HQD6AM on 25 Sep 2026",
+          "url": "https://solscan.io/tx/2FZ1TaT7bhJ2z6TD4WKjt172Ags86LC1mwkBtuBy27m1tXVEkkXA5mHhWjuvcy6QMkJnafGAJ6mdXxYPvj4CqbhU"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -326,7 +866,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key UL9LrKUe (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key UL9LrKUe on 13 May 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5ytGPBGBoLemghiQRubSZajswvMcDAH2zhKpd2ucR5nvC8kHGe5iHcZkgVYXKt4kz7xvVmV7WU8YTFz6Fr2Cj3CX"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "109,125 SOL from CM43C1q1 to the fund's 5YEsj29T on 1 Oct 2026",
+          "url": "https://solscan.io/tx/zQXBoQXJvoQdpwX4ZegzXNYCABhyr36jGJ43H4JhixREs9vx8P7kwLoFwnxryzaB3yPqJjArLnVGLdvv7Q8ozqk"
+        },
+        {
+          "type": "onchain",
+          "description": "Key UL9LrKUe activated by the custodian on 13 May 2025 21:42 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/9Ci8Q8oKx1HCBL99unz72QwrsrGa29GwCwGyUWwnv8MRypYK4tpv8Kotw5EgXCkrQuAv9Ep5DicSbQMYxnYMRYs"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -340,7 +905,22 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 9RQHdxq4 (staker and withdrawer); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 9RQHdxq4 on 6 May 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/CcDudq8wMst3XDTGoK2Rf3uPaqN3gbfPw6wzxx8cj9SLgBCSpRTWFCaBTDvsimuCbZjUuu733xPYsmREcoJi744"
+        },
+        {
+          "type": "onchain",
+          "description": "1,997 SOL from the fund's 5YEsj29T to CPWTBpoV on 6 Aug 2025",
+          "url": "https://solscan.io/tx/3FrNzM4rtAc4tkBb41eqDYuPt5hFiLnu4PAPVdoJ1ioFDJmcACzw5mDutfbA175Y1sTUeroV32ux2FBFsAfruYeX"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -354,7 +934,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 9qhBq5Ao (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated together with 1 other key of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 9qhBq5Ao on 31 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3bpi5KeZ8itJy8KmKTfdndCsaJLSDSPSDwCyAmrmAkCwD2wZzWarFCRhsAqweLR8ypC43ZyEagNMi9fbuqB8WzWt"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "10,216 SOL from CTMckGRR to the fund's 5YEsj29T on 25 Sep 2026",
+          "url": "https://solscan.io/tx/2MRbwjdE5bjnzvJnGEAyJnRtDrhbWGBkHktmCpDb5kAkXLZByGrZzLFHY8jAyGmFmSAcpU4kJTbbdcbCPQA4foJx"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 9qhBq5Ao activated by the custodian on 31 Aug 2026 18:23 UTC together with 1 other key of this fund",
+          "url": "https://solscan.io/tx/3haN3dwzMuXLfNEJYHQUi54WrYoAxQMwokpv1qsdRJJjksUDEiu94CNn7KJhUBg1LSnWLsLiNfUjVXwWvKrbJ7Wx"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -368,7 +973,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 8dmKmGzD (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key was activated together with 1 other key of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 8dmKmGzD on 31 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5jJ8dd3aC18dgHzF67PcFKXfHRMmgjr4P22zG7ptEDdDtqkbukmfhwg6yu5XPDh1VcX3BXVDKFqzLcbsTQhT3Spk"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 8dmKmGzD activated by the custodian on 31 Aug 2026 18:23 UTC together with 1 other key of this fund",
+          "url": "https://solscan.io/tx/4Ww5AwZWZCdqCHLuu4zQJZq8tcAsZ5bamG2dMMuLZptk52oC8xUuEu4KN8FwBBeHfCdEewcacJTFfLNrXEBf4845"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -382,7 +1007,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key D344ksxm (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key D344ksxm on 11 Aug 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5aFtyCsrCvnynDPeTUn7v49hSHVrL8SauYmkd17MA6PpC8YxFUFrkbUJnxtnBo7TthQZj1ssZfoJVFQzFMDRK3qA"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "6.97 SOL from DUFheV2X to the fund's 5YEsj29T on 3 Jul 2026",
+          "url": "https://solscan.io/tx/2jtWPQid4Tzp9WxCx6ZnXAAQe25fWkNgQ8ZWjaFvbmMJGA2WsnHVXX22JZw5b1n7WNkGajLBWSBPXQf6r1ivY32x"
+        },
+        {
+          "type": "onchain",
+          "description": "Key D344ksxm activated by the custodian on 11 Aug 2025 19:16 UTC in a batch that funded only this fund's keys (9 keys)",
+          "url": "https://solscan.io/tx/5jWx4DkSwrgUBVtEGgzf5q6NWEmCn1hVsX8PTcVV2JKyNLnyF6a34vuHFT1gLoDNqA1haUNXfCjFJJPSANfVabfy"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -396,7 +1046,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 9SPpg9Un (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 9SPpg9Un on 11 Aug 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3TYpX8e8UbGNmQ61Vc1ctNDnnDs54AuDJ82Y7oS4vuduymAzCQR8ysE3oXnP1PsZMFtcJsdmzRFq1UxB83F8eXbk"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 9SPpg9Un activated by the custodian on 11 Aug 2025 19:17 UTC in a batch that funded only this fund's keys (9 keys)",
+          "url": "https://solscan.io/tx/oHN9oz9adxWB5nAXc7ieKAdEp6WYNKVoKKfG8p8ySy2wh3Rh3Xko2LugN3N3CfTiFgFykKhTpKRk4qbYFM3WuxY"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -410,7 +1080,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key GHpnQ6wn (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key was activated together with 2 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key GHpnQ6wn on 17 Apr 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3idHjbECTe1xy99caQ3WnVGoTsTUbii4nXAujKpru2LVjvVowbR9oksdM8Lssu7A1HwseV5MaZ3PjbtSeE1pVJxd"
+        },
+        {
+          "type": "onchain",
+          "description": "1,223 SOL from FK9ytyYD to the fund's 5YEsj29T on 24 Oct 2025",
+          "url": "https://solscan.io/tx/2386cYHtXqWA11ZCy7tHhucLrksQed6CVr19WMH6gKMr8FmpDkziMyC2pCtexCAWzcsDDupEe5VSDDtpBpQA3Kis"
+        },
+        {
+          "type": "onchain",
+          "description": "Key GHpnQ6wn activated by the custodian on 17 Apr 2025 15:43 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/5xKH3uA3kUQJH5tLHTzRCk6WWi6LjDtN7z2UngAZdA5cK484kXHWoC7nPVPDpqsaAkxCeiCKutaMqexAFMGf45nN"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -424,7 +1114,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 1PA8B2Eh (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 1PA8B2Eh on 24 Jul 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4T9sVSyXzkjatZhTZqLotV8ctiTQXENrdfTyCN5eSX6SaqoS3EHMNNkzTJ8Rka8kZPxj5qjiXzKPQ9mR29jy8vUT"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "18,000 SOL from FhHamXHA to the fund's 5YEsj29T on 7 Nov 2025",
+          "url": "https://solscan.io/tx/32ZV3M4djG5b7Vwu5VHhqfznxfCoPxX8Fc7864iPsCcM3yTPa2fEMAW8cnmADaS6GAsSvSyFjf3J1uXAm4dqFquH"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 1PA8B2Eh activated by the custodian on 24 Jul 2025 19:42 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/re9CMGJhq6cuivEPJqL95KwD1RNiSvzpdsVTgdHUSb81GWFPAoTkkCSYY4xQ4mf4UR33igipxuocS2g3ARSXW2y"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -438,7 +1153,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key GM9iNyUB (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 3 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened by key GM9iNyUB on 6 Oct 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2TpVttt7aNNmCXJk3cABSGjf6xNYr1zdarFhTtQM54ti3FstkoBBM6rsWEtmZr8u44h8KjCAVtjpGssy2i8p8zbd"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "956,610 SOL from the fund's 5YEsj29T to GM9iNyUB on 2 Oct 2026",
+          "url": "https://solscan.io/tx/3UKVPQykgBgJcUYX9aUREGiPRU3dipRUi9Q8KUk3JVLkgA1sQUXDvqVjhevefNPbsFrewxrtQtdBhEDx6kWy7AE5"
+        },
+        {
+          "type": "onchain",
+          "description": "20,000 SOL from GM9iNyUB to the fund's 58HQD6AM on 25 Sep 2026",
+          "url": "https://solscan.io/tx/2FZ1TaT7bhJ2z6TD4WKjt172Ags86LC1mwkBtuBy27m1tXVEkkXA5mHhWjuvcy6QMkJnafGAJ6mdXxYPvj4CqbhU"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -452,7 +1192,37 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 6 of the fund's stake accounts; moved SOL directly with 3 other accounts of the fund; its stake accounts sit on validator AtvnDGvf, staked almost only by this fund; its stake accounts alone hold 99% of the fund's disclosed SOL"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 3VdP42bg on 14 Oct 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2xwsdWepCVJAaBhTG9sZQxvCXDtwEKW4Qp1FG2kRwEUcdLc3XuR2EBM1RtZztRM4qfjNk4NgG4gaY687Z989jaTC"
+        },
+        {
+          "type": "onchain",
+          "description": "956,610 SOL from the fund's 5YEsj29T to GM9iNyUB on 2 Oct 2026",
+          "url": "https://solscan.io/tx/3UKVPQykgBgJcUYX9aUREGiPRU3dipRUi9Q8KUk3JVLkgA1sQUXDvqVjhevefNPbsFrewxrtQtdBhEDx6kWy7AE5"
+        },
+        {
+          "type": "onchain",
+          "description": "20,000 SOL from GM9iNyUB to the fund's 58HQD6AM on 25 Sep 2026",
+          "url": "https://solscan.io/tx/2FZ1TaT7bhJ2z6TD4WKjt172Ags86LC1mwkBtuBy27m1tXVEkkXA5mHhWjuvcy6QMkJnafGAJ6mdXxYPvj4CqbhU"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts hold 1,019,627 SOL, 99% of the fund's disclosed holdings",
+          "url": "https://solscan.io/account/GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -466,7 +1236,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 3jM3iyDL (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 3jM3iyDL on 4 Apr 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/XPA5Pcf3Ks8HC5E4ojzgbFsMTnN1wtdnC8ywzXN4ZmZKhSVk2MHBPF4f64bqPFyXZDbiVeBGgKyYmSF6hAiU8Ek"
+        },
+        {
+          "type": "onchain",
+          "description": "8,000 SOL from GdYZeg4D to the fund's 5YEsj29T on 8 Oct 2025",
+          "url": "https://solscan.io/tx/2UC1yySjXPiJXQDz7FqzHmy9vkhY3PLPMKgSqbiC5dFXYxm4uVJBz4J8yo9UWAeBoJoSXY9UM9FSUXVTAuGMEbzf"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 3jM3iyDL activated by the custodian on 4 Apr 2025 18:20 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/4YXdeXt7ZegKVYbVjjWBz2ATzEZnZZFa9JK9K4C3ntGpN3cAVZ6r4KFVVY3K5pErDGPEGv5eDKrVcDU4wJsPvahp"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -480,7 +1270,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 5GCGt4R9 (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 5GCGt4R9 on 22 Apr 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/27XhFG3qTR4VACEhuk7trxtMcZdfoiJP6jrTJr94Q6cxJ8rKCMCz9u3rjRCWrmvwXgBm7q2Hmp6wQHfep6eao9pi"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "50,000 SOL from the fund's 5YEsj29T to GpXJwakZ on 24 Apr 2025",
+          "url": "https://solscan.io/tx/3B4QgBGi6THYdk8TMu4aebUJkfmUpaXJpjrKLSfuLf5fhYX7axLLAK8Cr4Xsm6RubgF8EvhQwBv23MrfbNkPco3k"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -494,7 +1304,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 5ZXELBXt (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 5ZXELBXt on 24 Jul 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4B4NYuWzw5BxVPo25mUh5rnrGZc7eCrSUYJo3vma6pbhKjzC8BHpSLuMu6eExTaHQKVbWTfgd8BgTrfq41B53GjU"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "10.55 SOL from GyedPrMM to the fund's 5YEsj29T on 3 Oct 2025",
+          "url": "https://solscan.io/tx/3C9YXLPnkVBnGcbmWxzde5KTcP4DFMqyFP5AjMze8nGFR4751G6PunZPZ63dmwfp9q7ADqdenbhj7HrSRCHY5Ebp"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5ZXELBXt activated by the custodian on 24 Jul 2025 19:42 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/4hmyHEMxeGYNRGdUucjVqWKJVtrH2BpDY17R7uwGbKV1VMTvWBFDrzGYi8fz8iJqriYPScEaU6wMqTKNWDbpdUq9"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -508,7 +1343,42 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 6 of the fund's stake accounts; opened by the fund's key GM9iNyUB and since closed; moved SOL directly with 3 other accounts of the fund; its stake accounts sit on validator AtvnDGvf, staked almost only by this fund; its stake accounts alone hold 99% of the fund's disclosed SOL"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 3VdP42bg on 14 Oct 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2xwsdWepCVJAaBhTG9sZQxvCXDtwEKW4Qp1FG2kRwEUcdLc3XuR2EBM1RtZztRM4qfjNk4NgG4gaY687Z989jaTC"
+        },
+        {
+          "type": "onchain",
+          "description": "Funded by the fund's key GM9iNyUB on 5 Nov 2026; the account is closed today",
+          "url": "https://solscan.io/tx/2UxtiEXt9VHG6sitYKDD2VxhYYdYyTnJYrKSpahyUXgaUrJ5f6Cz9UqDD6wGCUXM1h7CNwtQzCWDUqi1eCcfJUA9"
+        },
+        {
+          "type": "onchain",
+          "description": "956,610 SOL from the fund's 5YEsj29T to GM9iNyUB on 2 Oct 2026",
+          "url": "https://solscan.io/tx/3UKVPQykgBgJcUYX9aUREGiPRU3dipRUi9Q8KUk3JVLkgA1sQUXDvqVjhevefNPbsFrewxrtQtdBhEDx6kWy7AE5"
+        },
+        {
+          "type": "onchain",
+          "description": "20,000 SOL from GM9iNyUB to the fund's 58HQD6AM on 25 Sep 2026",
+          "url": "https://solscan.io/tx/2FZ1TaT7bhJ2z6TD4WKjt172Ags86LC1mwkBtuBy27m1tXVEkkXA5mHhWjuvcy6QMkJnafGAJ6mdXxYPvj4CqbhU"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts hold 1,019,627 SOL, 99% of the fund's disclosed holdings",
+          "url": "https://solscan.io/account/GM9iNyUBUsyLp7LjvyaNoGUdHThWa6ERu7TaY84JAicL"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -522,7 +1392,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 33 other accounts of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 5YEsj29T on 13 Feb 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3ea8hAuRtypsyKarGZyELqrF6AwWUMYu1Ms5vDyeTbPqwkcgLEFuBJ99H6r9xJ84vewWuESUS6VZ1qiSCvLq3GzK"
+        },
+        {
+          "type": "onchain",
+          "description": "956,610 SOL from 5YEsj29T to the fund's GM9iNyUB on 2 Oct 2026",
+          "url": "https://solscan.io/tx/3UKVPQykgBgJcUYX9aUREGiPRU3dipRUi9Q8KUk3JVLkgA1sQUXDvqVjhevefNPbsFrewxrtQtdBhEDx6kWy7AE5"
+        },
+        {
+          "type": "onchain",
+          "description": "109,125 SOL from the fund's CM43C1q1 to 5YEsj29T on 1 Oct 2026",
+          "url": "https://solscan.io/tx/zQXBoQXJvoQdpwX4ZegzXNYCABhyr36jGJ43H4JhixREs9vx8P7kwLoFwnxryzaB3yPqJjArLnVGLdvv7Q8ozqk"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -536,7 +1426,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key C1M6to8x (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key C1M6to8x on 24 Jul 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/25AZvcQfFUe6HJLdqNUdwNnUc77rWjbU7njnN2o7n98qEwZRXZHqMBckk1FVkbTPu4nBYCqhruWsGdyEenVWVBhY"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "14.82 SOL from H7Zn1aD2 to the fund's 5YEsj29T on 8 Apr 2026",
+          "url": "https://solscan.io/tx/3X95Swu28Ve5xbMCZYeAuZ5vJywvVanEMsFm3cTTpEuty22JVy69cRBUfzaTb8S3sL9symetf8ULyZ2fKJQyCGcf"
+        },
+        {
+          "type": "onchain",
+          "description": "Key C1M6to8x activated by the custodian on 24 Jul 2025 19:42 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/2KTY3XPJsXTfnK1Y9bniKxRG5RMNbfCgepx2XudVZHAkyrXXbwRdrsvQ7MrmEzF8ngyJNwnWTYTtgUL4qpsQGDoi"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -550,7 +1465,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key FTQU2CMr (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key FTQU2CMr on 28 Apr 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5pQtyjvF5Pr9pKgduA1EckfdvcvZc8qofBMU4KLXU8mWS8jRD9F7qHeVVfxpr8GAcdqJTWgv1Spv2ZfpTdbmcxDb"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "13,349 SOL from HDRBnFnc to the fund's 5YEsj29T on 1 Oct 2026",
+          "url": "https://solscan.io/tx/2mTdb5DWxhnQvxVpKrsNwXarRHFTfqWmXpyzsDcHWJ7B93wa2PWpGz2QeGmGcVk66wNctEhEjg5xiEAv14gQtUay"
+        },
+        {
+          "type": "onchain",
+          "description": "Key FTQU2CMr activated by the custodian on 28 Apr 2025 19:24 UTC in a batch that funded only this fund's keys (4 keys)",
+          "url": "https://solscan.io/tx/4PDzvcwL8nxQzPjF4rqxU6ALdPfp2jYsJDPXEHBf58jQuu3hKjHY3EYoEjsWRTqbJWevcJwoRzDS71tz1aRTp9HE"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -564,7 +1504,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key qwuNdNV6 (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key qwuNdNV6 on 4 Apr 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/UTahj526GDiA8DzKRkH1f41B1sQWViChr2apCqV6mahQJjDFHZmCKoogTwBLS15kNHyR5wNonWcZnKSBpjhFm5y"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "9,879 SOL from HGoQxRuY to the fund's 5YEsj29T on 1 Oct 2026",
+          "url": "https://solscan.io/tx/22E1oKUxMYjT88MK9x4oNEuPRvPE1SzUHHDEPtk86iiHXRnKYEeUT59jNdn6Dy2qsGPGJrb86McrzMRiJsCw3Gs9"
+        },
+        {
+          "type": "onchain",
+          "description": "Key qwuNdNV6 activated by the custodian on 4 Apr 2025 18:20 UTC in a batch that funded only this fund's keys (3 keys)",
+          "url": "https://solscan.io/tx/Z5CSBFXRTHow22SfhQWcjufRqy5tzaUApxCyJWcJcPKYDcUYTAqaZ4ZfJyc5CgbPiZGnJU67mvVfkXufJMaG66J"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -578,7 +1543,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 9LFHpTyt (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 9LFHpTyt on 24 Jul 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/P6qMC3GJc52nfACLBCH8tjgCkPPWZPhSKko8qFGKwXvxJuipwfg3xBAGwPWgbv23V4Qh4NCSLNaQNEQ2yJDwFSQ"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "12,000 SOL from the fund's 5YEsj29T to HW5u9SDL on 7 Aug 2025",
+          "url": "https://solscan.io/tx/2wFEjntRvo88XjKySFnLAG9n3baodgxBSB4xGyNxip9JSJ9Xn6iH6o9vCnUcQXBWaZYacc2o89Ec2XEuW4LxTMoo"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 9LFHpTyt activated by the custodian on 24 Jul 2025 19:42 UTC in a batch that funded only this fund's keys (5 keys)",
+          "url": "https://solscan.io/tx/5mm71KevGJM61Hx5NiWRoW43Um3fPhTPB3kpmuUz123J3YYdsZsoGb1nenZ2QFpaVBe63vnaNtitBEvQbJw9dFqH"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -592,7 +1582,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key BWxvNRdy (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key BWxvNRdy on 11 Aug 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/48vp5ZkTkE9R7VG6ULVyAVYBEWso6Am15EVKcxx6gU1q6mqD8TVCrMacnTmb1FYpNt2zcA9Ye2hQJHxncL4D2SLr"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "Key BWxvNRdy activated by the custodian on 11 Aug 2025 19:16 UTC in a batch that funded only this fund's keys (9 keys)",
+          "url": "https://solscan.io/tx/23Y4AbdUfLKJUMsPHTLi4wGrKFQSE2JZJsLQ9eJsX5wZEZLhExjKwiNnAJiy6pHDht5NGG7Wqb447eQyXQeGZEQq"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -606,7 +1616,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 3957TCiF (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 3957TCiF on 21 Apr 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2FnazVnXPbNLia1s61HEVNAb2obvx6NzUsBY4dwAxYpa7Hcjw6UdBswLDTbEJU7vdbPp8XT3WhqBPT3vmcrV9YQN"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "56,600 SOL from Hpytpmz1 to the fund's 5YEsj29T on 1 Oct 2026",
+          "url": "https://solscan.io/tx/28uaB7CSrnFsgiSscL36eCXrUfXCj2qBXwn4NmCRPkJDe9suxUXBbsjpDnV8zkD5u1smGAYNgoPoRLnwCE5HZkSS"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 3957TCiF activated by the custodian on 21 Apr 2025 17:05 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/5Uys8aXZPgRsp8d24nc18dd4dRF5GUUjUZeGHNUKv95SSYJCJoYF7zLwQsCT1AyTWMX13Ej9cfMDE2q66kK111ob"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
@@ -620,7 +1655,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research"
+          "description": "Attributed to 3iQ Solana Staking ETF by the project analyst through their own on-chain research: stake account controlled by key 9foJxHTk (staker and withdrawer); delegated to validator AtvnDGvf, which is staked almost only by this fund (99%); its key moved SOL directly with 1 other account of the fund; its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 9foJxHTk on 28 Apr 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3e9DtaCQi1WJoZGuXpACMvLtzFJ5hZQYzooKnf6MWHGFccGQ7ud4GW88p1Nn6gMKcNiSpeVod6JJZm7KmCZtjseZ"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator AtvnDGvf, whose active stake is 99% from this fund's accounts (1,019,511 of 1,026,965 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/AtvnDGvf7Dd4AUA7iihx3hV8598skHejZTn2YTNV6AMF"
+        },
+        {
+          "type": "onchain",
+          "description": "13,000 SOL from the fund's 5YEsj29T to yvTwJ6D7 on 19 Dec 2025",
+          "url": "https://solscan.io/tx/2iMY1dkiNG3LTndbGfQcPAfT8684rnoSRoHbez4of43xmkxytvDefMUEdHFqYbvGBp1oHLZniC5z5ckK26UG33Ss"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 9foJxHTk activated by the custodian on 28 Apr 2025 19:24 UTC in a batch that funded only this fund's keys (4 keys)",
+          "url": "https://solscan.io/tx/JQUgYdp1P46CZifgWE5pCB3JXpfm4LEguuaMHPGbN2gcQ4jPRzDqn1TZ36vTDtWKnQtgtA2BPhizir5Akd38mXT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 1,027,815 SOL on 13 Dec 2026, against 1,027,632 SOL disclosed by the issuer as of 11 Dec 2026 (100.0%)",
+          "url": "https://www.3iq.io/our-funds/3iq-solana-staking-etf"
         }
       ],
       "added": "2026-12-03"
