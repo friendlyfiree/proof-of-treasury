@@ -108,6 +108,14 @@ export default function Methodology() {
         the SOL the fund bought or sold. These are reported figures: the SOL moving in the funds&apos; own wallets is read on Solana and shown on the
         staking tab.
       </p>
+      <p id="flow-control" className={P}>
+        The flow check on the ETF page looks for each US fund&apos;s reported flow in that fund&apos;s own transfers. As a control, the 8 December
+        flows were also looked for in every other traced fund&apos;s transfers, with the same rule. Three of the four funds matched at their own
+        addresses; one of the twelve other pairings matched as well: Fidelity&apos;s outflow came within 1.84% of three Bitwise transfers, the
+        ones that settled Bitwise&apos;s own 9 December flow. A size match alone does not show who owns a wallet; it holds weight together with
+        addresses committed before the flow. This is one day, run after the results were known, so it gives no error rate.{" "}
+        <code>node scripts/flow-control.mjs</code> runs it again on the committed data.
+      </p>
       <p id="read-twice" className={P}>
         Wallet balances come from Coingecko&apos;s on-chain wallet balances API: native SOL plus liquid staking tokens, each at the same SOL per
         token. Solana RPC reads every wallet too, as the check. Where Coingecko has no reading, or the two differ by 0.01 SOL or more (a millionth
