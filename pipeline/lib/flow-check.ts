@@ -2,6 +2,10 @@
 // price of the 4 pm New York close, is looked for among the fund's own transfers up to the third business day after it.
 // Pure functions, so tests/analytics.test.mjs can run them on fixed inputs.
 
+import { BUSINESS_DAYS, SETTLE_MS, finalAt, windowEnd } from "../../src/lib/flow-window.ts";
+
+export { BUSINESS_DAYS, SETTLE_MS, finalAt, windowEnd };
+
 export type Transfer = { id: string; type: "IN" | "OUT"; amount: number; time: number; tx: string };
 export type Status = "matched" | "no_match" | "waiting" | "not_traced";
 export type Check = {
@@ -19,28 +23,15 @@ export type Check = {
   /** the day the last of the fund's current addresses entered the registry */
   addresses_since: string | null;
   status: Status;
-  /** end of the window in ms; a result is final after it */
+  /** end of the window in ms: transfers after it do not count */
   window_end?: number;
+  /** when the result is fixed, in ms: two days after the window, so a transfer that reached our data late still counts */
+  final_at?: number;
 };
 
 export const TOLERANCE = 0.02;
-export const BUSINESS_DAYS = 3;
 export const MIN_FLOW_USD = 100_000;
 const MAX_LEGS = 3;
-const DAY = 86_400_000;
-
-/** End of the window, in ms: the end of the UTC day that is `n` business days after `day` (weekends skipped). */
-export function windowEnd(day: string, n = BUSINESS_DAYS): number {
-  let t = Date.parse(`${day}T00:00:00Z`);
-  let left = n;
-  while (left > 0) {
-    t += DAY;
-    const wd = new Date(t).getUTCDay();
-    if (wd !== 0 && wd !== 6) left--;
-  }
-  return t + DAY - 1;
-}
-
 /** The indexes of the set of up to three transfers whose sum is closest to `target`; fewer transfers win a tie. */
 export function closest(cands: { sol: number }[], target: number): number[] {
   let best: number[] = [];
@@ -65,7 +56,7 @@ export function closest(cands: { sol: number }[], target: number): number[] {
 
 /**
  * Checks every reported flow of at least MIN_FLOW_USD. Days are taken oldest first, and a transfer that made up one
- * match is not used for another. `previous` results whose window had closed are kept as they were.
+ * match is not used for another. `previous` results past their final_at are kept as they were.
  */
 export function checkFlows(input: {
   days: Record<string, Record<string, { flow: number | null }>>;
@@ -80,7 +71,7 @@ export function checkFlows(input: {
   previous?: Check[];
 }): Check[] {
   const kept = new Map<string, Check>();
-  for (const c of input.previous ?? []) if (c.status !== "waiting" && windowEnd(c.day) < input.now) kept.set(`${c.day}:${c.ticker}`, c);
+  for (const c of input.previous ?? []) if (c.status !== "waiting" && finalAt(c.day) < input.now) kept.set(`${c.day}:${c.ticker}`, c);
   const used = new Set<string>();
   for (const c of kept.values()) if (c.status === "matched") for (const t of c.txs) used.add(`${c.id}:${t.tx}`);
 
@@ -91,7 +82,7 @@ export function checkFlows(input: {
       if (flow === null || flow === undefined || Math.abs(flow) < MIN_FLOW_USD) continue;
       const old = kept.get(`${day}:${ticker}`);
       if (old) {
-        out.push({ ...old, window_end: old.window_end ?? windowEnd(day) });
+        out.push({ ...old, window_end: old.window_end ?? windowEnd(day), final_at: old.final_at ?? finalAt(day) });
         continue;
       }
       const close = input.closeOn(day);
@@ -100,7 +91,7 @@ export function checkFlows(input: {
       const expected = flow / close;
       const base = { day, ticker, id, flow_usd: flow, close_usd: close, expected_sol: expected, addresses_since: id ? input.addressesSince[id] ?? null : null };
       if (!id) {
-        out.push({ ...base, txs: [], observed_sol: null, diff: null, status: "not_traced", window_end: windowEnd(day) });
+        out.push({ ...base, txs: [], observed_sol: null, diff: null, status: "not_traced", window_end: windowEnd(day), final_at: finalAt(day) });
         continue;
       }
       const from = input.closeAt ? input.closeAt(day) : Date.parse(`${day}T20:00:00Z`);
@@ -114,10 +105,12 @@ export function checkFlows(input: {
       const pick = closest(cands, expected).map((i) => cands[i]);
       const observed = pick.length ? pick.reduce((a, t) => a + t.sol, 0) : null;
       const diff = observed === null ? null : observed / expected - 1;
-      const ok = diff !== null && Math.abs(diff) <= TOLERANCE;
-      const status: Status = ok ? "matched" : to >= input.now ? "waiting" : "no_match";
+      // compared on the SOL amounts, not on the ratio, so a gap of exactly 2% is a match despite rounding
+      const ok = observed !== null && Math.abs(observed - expected) <= TOLERANCE * Math.abs(expected) * (1 + 1e-12);
+      // a miss stays open until final_at: our transfer data can be a day behind the chain
+      const status: Status = ok ? "matched" : finalAt(day) >= input.now ? "waiting" : "no_match";
       if (ok) for (const t of pick) used.add(`${id}:${t.tx}`);
-      out.push({ ...base, txs: pick, observed_sol: observed, diff, status, window_end: to });
+      out.push({ ...base, txs: pick, observed_sol: observed, diff, status, window_end: to, final_at: finalAt(day) });
     }
   }
   return out;

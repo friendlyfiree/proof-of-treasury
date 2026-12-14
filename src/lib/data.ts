@@ -518,6 +518,8 @@ export type FlowRow = {
   disclosed_change: number | null;
   onchain_sol: number | null;
   onchain_change: number | null;
+  /** addresses that entered the registry that day: part of the change is SOL we started reading, not SOL that moved */
+  added_addresses: number;
 };
 
 /** One row per day with the issuer's figure and the on-chain total, newest first. */
@@ -527,6 +529,9 @@ export function flows(r: Row): FlowRow[] {
   const days = new Map<string, { d: number | null; o: number | null }>();
   for (const p of etf?.points ?? []) days.set(p.as_of, { d: p.sol_held, o: days.get(p.as_of)?.o ?? null });
   for (const p of chain?.points ?? []) days.set(p.date, { d: days.get(p.date)?.d ?? null, o: p.total_sol });
+
+  const added = new Map<string, number>();
+  for (const w of r.registry_id ? (registryEntity(r.registry_id)?.wallets ?? []) : []) if (w.added) added.set(w.added.slice(0, 10), (added.get(w.added.slice(0, 10)) ?? 0) + 1);
 
   const out: FlowRow[] = [];
   let lastD: number | null = null;
@@ -539,6 +544,8 @@ export function flows(r: Row): FlowRow[] {
       disclosed_change: d !== null && lastD !== null ? d - lastD : null,
       onchain_sol: o,
       onchain_change: o !== null && lastO !== null ? o - lastO : null,
+      // the first snapshot holds every address, so only a later one can have grown by new ones
+      added_addresses: lastO !== null ? (added.get(day) ?? 0) : 0,
     });
     if (d !== null) lastD = d;
     if (o !== null) lastO = o;

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ExtLink } from "@/components/ui";
 import * as f from "@/lib/format";
+import { finalAt } from "@/lib/flow-window";
 
 /** One row of data/derived/flow-check.json, written by pipeline/derive-flow-check.ts */
 export type Check = {
@@ -14,8 +15,10 @@ export type Check = {
   diff: number | null;
   addresses_since: string | null;
   status: "matched" | "no_match" | "waiting" | "not_traced";
-  /** end of the window in ms; the result is final after it */
+  /** end of the window in ms */
   window_end?: number;
+  /** when the result is fixed, in ms */
+  final_at?: number;
 };
 
 export type FlowCheckFile = {
@@ -42,9 +45,9 @@ export function FlowCheck({ data }: { data: FlowCheckFile }) {
   const s = data.summary;
   // a match counts as made in advance only when every address the fund has now was in the registry before the flow day
   const early = data.checks.filter((c) => c.status === "matched" && c.addresses_since !== null && c.addresses_since < c.day).length;
-  // a match inside its window is shown, but it is final only once the window closes
+  // a match is shown at once, but it is final only at final_at; a file written before that field existed falls back to the day
   const at = Date.parse(data.updated_at);
-  const open = (c: Check) => c.window_end !== undefined && c.window_end >= at;
+  const open = (c: Check) => (c.final_at ?? finalAt(c.day)) >= at;
   const openMatches = data.checks.filter((c) => c.status === "matched" && open(c)).length;
   const list = [...data.checks].sort((a, b) => b.day.localeCompare(a.day) || Math.abs(b.flow_usd) - Math.abs(a.flow_usd));
   return (
@@ -55,9 +58,9 @@ export function FlowCheck({ data }: { data: FlowCheckFile }) {
         </span>{" "}
         reported flows were found on chain within 2%
         {s.matched ? (early === s.matched ? ", all at addresses committed before the flow day." : `, ${early} of them at addresses committed before the flow day.`) : "."}
-        {openMatches ? ` ${openMatches} of the matches ${openMatches === 1 ? "is" : "are"} still inside ${openMatches === 1 ? "its" : "their"} window, so not yet final.` : ""}
-        {s.waiting ? ` ${f.count(s.waiting, "flow")} still inside its three business days.` : ""} Each flow, as SoSoValue publishes it for the fund, is turned into SOL at Coingecko&apos;s 4 pm New York close
-        and looked for in the fund&apos;s own transfers up to the third business day after it. A result is fixed once that window closes, and failures stay listed.{" "}
+        {openMatches ? ` ${openMatches} of the matches ${openMatches === 1 ? "is" : "are"} not final yet.` : ""}
+        {s.waiting ? ` ${f.count(s.waiting, "flow")} still waiting for a result.` : ""} Each flow, as SoSoValue publishes it for the fund, is turned into SOL at Coingecko&apos;s 4 pm New York close
+        and looked for in the fund&apos;s own transfers up to the third business day after it. A result is fixed two days after that window closes, so a transfer that reached our data late still counts, and failures stay listed.{" "}
         <a href="/flow-check.json" className="text-accent hover:underline">Data</a>
       </p>
       <div className="max-h-[420px] overflow-auto">

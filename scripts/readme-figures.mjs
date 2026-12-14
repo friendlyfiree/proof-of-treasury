@@ -74,7 +74,7 @@ const rows = [
     `[ETFs](${SITE}/etfs)`,
   ],
   [`**${fl.net} SOL** net in 7 days`, `${fl.funds} ETFs: ${fl.in} SOL in, ${fl.out} out (${fl.net_usd}). Largest: ${list(fl.largest.map((l) => `${l.ticker} ${l.net}`))}.`, `[Flow card](${SITE}/flows/7d)`],
-  [`The ETFs' SOL arrived at **${en.times} times** today's price`, `An estimated ${en.avg} a SOL against ${en.sol_now}: ${en.paper} on paper, over ${en.dated_sol} SOL. Each lot is dated on-chain and priced at Coingecko's SOL price on its day, which can differ from what was paid.`, `[Entry prices](${SITE}/etfs#cost)`],
+  [`The ETFs' SOL arrived at **${en.times} times** the price of the latest snapshot`, `An estimated ${en.avg} a SOL against ${en.sol_now}: ${en.paper} on paper, over ${en.dated_sol} SOL. Each lot is dated on-chain and priced at Coingecko's SOL price on its day, which can differ from what was paid.`, `[Entry prices](${SITE}/etfs#cost)`],
   [`**${x.mnav.below_one} of ${x.mnav.with_mnav}** treasury companies trade below their crypto`, `mNAV under 1 on Coingecko.`, `[mNAV Lab](${SITE}/treasuries), [Cushion](${SITE}/treasuries#cush)`],
   [`Three validators hold **${st.top3}** of the stake`, `Funds and companies stake ${st.sol} SOL with ${st.validators} validators, ${st.unnamed} with ones that publish no name.`, `[Staking](${SITE}/staking)`],
 ];

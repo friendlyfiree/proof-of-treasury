@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { Credit } from "@/components/cg";
 import { Logo } from "@/components/logo";
@@ -290,7 +291,7 @@ export function FlowCardBody({ data, win, onWin, actions, titleId, onClose }: { 
           </span>
         </div>
         <p className="mt-1 font-sans text-[12px] leading-4 text-muted-foreground">
-          {SPAN[win]} to {stamp(t.to)}, read on Solana. The funds whose addresses held at least 98% of the SOL in their last report, on the report&apos;s date.
+          {SPAN[win]} to {stamp(t.to)}, read on Solana. The funds whose addresses held at least 98% of the SOL in their last report, compared on the first daily snapshot after the report or, without one, the latest; each fund&apos;s page shows the date.
         </p>
       </header>
 
@@ -402,6 +403,7 @@ function Share({ data, win }: { data: FlowCardData; win: FlowWindow }) {
 /** The card on its own page: the window from the address, switched in place. */
 export function FlowCardPage({ data, initial }: { data: FlowCardData; initial: FlowWindow }) {
   const [win, setWin] = useState(initial);
+  const router = useRouter();
   return (
     <div className="fc-open mx-auto w-full max-w-[880px]">
       <FlowCardBody
@@ -409,7 +411,8 @@ export function FlowCardPage({ data, initial }: { data: FlowCardData; initial: F
         win={win}
         onWin={(w) => {
           setWin(w);
-          window.history.replaceState(null, "", `/flows/${w}`);
+          // a route change, so the tab title and the path above the card follow the window
+          router.replace(`/flows/${w}`, { scroll: false });
         }}
         actions={<Share data={data} win={win} />}
       />
