@@ -110,6 +110,8 @@ export default async function EntityPage({ params }: Props) {
   const mq = r.kind === "etf" ? marketOf(r.id) : null;
   // the 30-day transfer list: Coingecko's wallet transfers, and Solana RPC for the moves it does not show
   const ht = r.registry_id ? holderTransfers(r.registry_id) : null;
+  // a holder with no plain wallet: every transfer row comes from Solana RPC
+  const stakeOnly = !!oc && !oc.wallets.some((w) => w.kind === "wallet");
   // on-chain balance over the flow window, rebuilt backwards from today's balance and each IN or OUT
   const rebuilt: [number, number][] = [];
   if (oc && tx.length && fd) {
@@ -362,7 +364,7 @@ export default async function EntityPage({ params }: Props) {
                           {f.sol(e.amount, "detailed")} {e.symbol}
                         </span>
                         <span className="ml-auto min-w-0 truncate text-muted-foreground">{e.c ? (e.k === "MOVE" || e.k === "REDEEM" || e.k === "MINT" ? e.c : `${e.k === "IN" || e.k === "UNSTAKE" ? "from" : "to"} ${e.c}`) : ""}</span>
-                        <span className="w-[70px] shrink-0 text-right text-[12px] text-dim" title={e.src === "coingecko" ? "Coingecko wallet transfers" : "Solana RPC: not in Coingecko's transfers, such as a stake account move or one newer than its last run"}>
+                        <span className="w-[70px] shrink-0 text-right text-[12px] text-dim" title={e.src === "coingecko" ? "Coingecko wallet transfers" : "Solana RPC: a move into or out of a stake account, which Coingecko's wallet transfers do not cover, or one newer than its last update"}>
                           {e.src === "coingecko" ? "Coingecko" : "Solana RPC"}
                         </span>
                       </a>
@@ -374,7 +376,11 @@ export default async function EntityPage({ params }: Props) {
               )}
               <p className="border-t border-border px-3 py-1.5 font-sans text-[12px] text-dim">
                 IN and OUT are coins reaching or leaving the wallets attributed to this {r.kind === "etf" ? "fund" : "company"}, MOVE is between two of them, REDEEM a liquid staking token handed back to its pool for SOL; 1 SOL or more.
-                {ht?.total ? ` Coingecko read ${ht.coingecko} of ${f.count(ht.total, "transfer")} (last 30 days); the rest come from Solana RPC.` : ""}
+                {ht?.total
+                  ? stakeOnly
+                    ? ` ${r.ticker ?? r.name} keeps its SOL in stake accounts only, and Coingecko's wallet transfers cover wallets, so all ${f.count(ht.total, "transfer")} (last 30 days) come from Solana RPC.`
+                    : ` Coingecko read ${ht.coingecko} of ${f.count(ht.total, "transfer")} (last 30 days). The rest come from Solana RPC: moves into or out of stake accounts, which Coingecko's wallet transfers do not cover, and moves newer than its last update.`
+                  : ""}
               </p>
             </Panel>
           ) : null}

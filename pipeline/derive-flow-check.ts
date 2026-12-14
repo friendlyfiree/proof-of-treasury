@@ -43,7 +43,7 @@ function closeOn(day: string): number | null {
 const checks = checkFlows({ days, idOf, addressesSince, closeOn, closeAt, transfers, now: Date.now(), previous });
 const count = (s: Check["status"]) => checks.filter((c) => c.status === s).length;
 writeJson(OUT, {
-  note: `Each US fund's reported daily flow of at least ${MIN_FLOW_USD} USD, turned into SOL at Coingecko's price of the 4 pm New York close, against the fund's own transfers from that close to the end of business day ${BUSINESS_DAYS} after it. Up to three transfers in the flow's direction may add up to it; within ${TOLERANCE * 100}% is a match. A result is fixed once its window closes. Reproduce with: node pipeline/derive-flow-check.ts`,
+  note: `Each US fund's daily flow of at least ${MIN_FLOW_USD} USD as SoSoValue publishes it, turned into SOL at Coingecko's price of the 4 pm New York close, against the fund's own transfers from that close to the end of business day ${BUSINESS_DAYS} after it. Up to three transfers in the flow's direction may add up to it; within ${TOLERANCE * 100}% is a match. A result is fixed once its window closes. Reproduce with: node pipeline/derive-flow-check.ts`,
   updated_at: new Date().toISOString(),
   summary: { checked: count("matched") + count("no_match"), matched: count("matched"), no_match: count("no_match"), waiting: count("waiting"), not_traced: count("not_traced") },
   checks,
