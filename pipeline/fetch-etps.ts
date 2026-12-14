@@ -3,6 +3,7 @@
 // it with what the attributed addresses hold. A source that fails keeps its last value, marked stale.
 import { readJson, writeJson } from "./lib/io.ts";
 import { ETP_SOURCES, type EtpSource } from "./lib/etp-sources.ts";
+import { isharesBitcoin } from "./lib/ishares.ts";
 
 const OUT = "data/etf/crosschain-issuer.json";
 const UA = "Mozilla/5.0 (compatible; proof-of-treasury; +https://github.com/friendlyfiree/proof-of-treasury)";
@@ -53,17 +54,8 @@ async function read(src: EtpSource): Promise<Omit<Entry, "method">> {
       if (!table || !amount) throw new Error(`holdings table not found (layout changed?)`);
       return { amount, as_of: longDate(table[1]), source_url: src.page_url };
     }
-    case "ishares": {
-      // "Series Value as of 02/Dec/2026 USD 1,227,201,105 ... Index Level as of 02/Dec/2026 USD 59,396.63"
-      const t = text(await page(one));
-      const series = t.match(/Series Value as of (\d{2})\/(\w{3})\/(\d{4}) USD ([\d,.]+)/);
-      const index = t.match(/Index Level as of \d{2}\/\w{3}\/\d{4} USD ([\d,.]+)/);
-      const value = num(series?.[4]);
-      const level = num(index?.[1]);
-      if (!series || !value || !level) throw new Error("series value or index level not found (layout changed?)");
-      const month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].indexOf(series[2]) + 1;
-      return { amount: value / level, as_of: `${series[3]}-${String(month).padStart(2, "0")}-${series[1]}`, source_url: src.page_url, note: "series value divided by the index level (CME CF Bitcoin Reference Rate), both from the issuer's page" };
-    }
+    case "ishares":
+      return { ...isharesBitcoin(text(await page(one))), source_url: src.page_url, note: "series value divided by the index level (CME CF Bitcoin Reference Rate), both from the issuer's page" };
     case "bitwise_index": {
       // "Holdings Data as of: 12/02/2026 ... Bitcoin Bitcoin BTC $59,667.66 -1.36% $1.20T $389,484,135.18 77.07% ..."
       const t = text(await page(one));
