@@ -14,6 +14,8 @@ export type Check = {
   diff: number | null;
   addresses_since: string | null;
   status: "matched" | "no_match" | "waiting" | "not_traced";
+  /** end of the window in ms; the result is final after it */
+  window_end?: number;
 };
 
 export type FlowCheckFile = {
@@ -22,7 +24,7 @@ export type FlowCheckFile = {
   checks: Check[];
 };
 
-const th = "h-7 px-2 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
+const th = "sticky top-0 bg-card h-7 px-2 text-left text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground whitespace-nowrap";
 const thNum = `${th} text-right`;
 const td = "px-2 py-1.5 align-middle whitespace-nowrap";
 const tdNum = `${td} text-right tabular-nums`;
@@ -40,6 +42,10 @@ export function FlowCheck({ data }: { data: FlowCheckFile }) {
   const s = data.summary;
   // a match counts as made in advance only when every address the fund has now was in the registry before the flow day
   const early = data.checks.filter((c) => c.status === "matched" && c.addresses_since !== null && c.addresses_since < c.day).length;
+  // a match inside its window is shown, but it is final only once the window closes
+  const at = Date.parse(data.updated_at);
+  const open = (c: Check) => c.window_end !== undefined && c.window_end >= at;
+  const openMatches = data.checks.filter((c) => c.status === "matched" && open(c)).length;
   const list = [...data.checks].sort((a, b) => b.day.localeCompare(a.day) || Math.abs(b.flow_usd) - Math.abs(a.flow_usd));
   return (
     <div className="flex flex-col">
@@ -49,11 +55,12 @@ export function FlowCheck({ data }: { data: FlowCheckFile }) {
         </span>{" "}
         reported flows were found on chain within 2%
         {s.matched ? (early === s.matched ? ", all at addresses committed before the flow day." : `, ${early} of them at addresses committed before the flow day.`) : "."}
+        {openMatches ? ` ${openMatches} of the matches ${openMatches === 1 ? "is" : "are"} still inside ${openMatches === 1 ? "its" : "their"} window, so not yet final.` : ""}
         {s.waiting ? ` ${f.count(s.waiting, "flow")} still inside its three business days.` : ""} Each flow is turned into SOL at Coingecko&apos;s 4 pm New York close
         and looked for in the fund&apos;s own transfers up to the third business day after it. A result is fixed once that window closes, and failures stay listed.{" "}
-        <ExtLink href="https://github.com/friendlyfiree/proof-of-treasury/blob/main/data/derived/flow-check.json">Data</ExtLink>
+        <a href="/flow-check.json" className="text-accent hover:underline">Data</a>
       </p>
-      <div className="overflow-x-auto">
+      <div className="max-h-[420px] overflow-auto">
         <table className="w-full text-[12px]">
           <thead>
             <tr>
@@ -94,7 +101,10 @@ export function FlowCheck({ data }: { data: FlowCheckFile }) {
                       ))
                     : "--"}
                 </td>
-                <td className={`${td} font-semibold ${LABEL[c.status].tone}`}>{LABEL[c.status].text}</td>
+                <td className={`${td} font-semibold ${LABEL[c.status].tone}`}>
+                  {LABEL[c.status].text}
+                  {c.status === "matched" && open(c) ? <span className="font-normal text-dim"> (open)</span> : null}
+                </td>
               </tr>
             ))}
           </tbody>

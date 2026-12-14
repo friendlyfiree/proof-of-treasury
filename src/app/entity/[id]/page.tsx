@@ -585,15 +585,27 @@ export default async function EntityPage({ params }: Props) {
                           <span className="ml-auto tabular-nums">{f.sol(w.sol)}</span>
                         </div>
                         {ev ? (
-                          <p className="text-[12px] text-muted-foreground">
-                            {ev.label_status === "manual_verified" ? "Analyst verified" : "Found by heuristic"}, {f.pct(ev.confidence, { decimals: 0 })}
-                            {ev.evidence.slice(0, 2).map((e, i) => (
-                              <span key={i}>
-                                {", "}
-                                {e.url ? <ExtLink href={e.url}>{e.description}</ExtLink> : e.description}
-                              </span>
-                            ))}
-                          </p>
+                          <>
+                            <p className="text-[12px] text-muted-foreground">
+                              {ev.label_status === "manual_verified" ? "Analyst verified" : "Found by heuristic"}, {f.pct(ev.confidence, { decimals: 0 })}
+                              {ev.evidence.slice(0, 2).map((e, i) => (
+                                <span key={i}>
+                                  {", "}
+                                  {e.url ? <ExtLink href={e.url}>{e.description}</ExtLink> : e.description}
+                                </span>
+                              ))}
+                            </p>
+                            {ev.evidence.length > 2 ? (
+                              <details className="text-[12px] text-muted-foreground">
+                                <summary className="cursor-pointer text-dim hover:text-foreground">{ev.evidence.length - 2} more evidence</summary>
+                                <ul className="flex flex-col gap-0.5 pl-3">
+                                  {ev.evidence.slice(2).map((e, i) => (
+                                    <li key={i}>{e.url ? <ExtLink href={e.url}>{e.description}</ExtLink> : e.description}</li>
+                                  ))}
+                                </ul>
+                              </details>
+                            ) : null}
+                          </>
                         ) : null}
                       </li>
                     );

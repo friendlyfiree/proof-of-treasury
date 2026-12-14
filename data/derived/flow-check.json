@@ -1,6 +1,6 @@
 {
   "note": "Each US fund's reported daily flow of at least 100000 USD, turned into SOL at Coingecko's price of the 4 pm New York close, against the fund's own transfers from that close to the end of business day 3 after it. Up to three transfers in the flow's direction may add up to it; within 2% is a match. A result is fixed once its window closes. Reproduce with: node pipeline/derive-flow-check.ts",
-  "updated_at": "2026-12-14T05:55:17.134Z",
+  "updated_at": "2026-12-14T07:04:28.718Z",
   "summary": {
     "checked": 6,
     "matched": 5,
@@ -26,7 +26,8 @@
       ],
       "observed_sol": -41685.315638569,
       "diff": -0.002061731131094535,
-      "status": "matched"
+      "status": "matched",
+      "window_end": 1797033599999
     },
     {
       "day": "2026-12-08",
@@ -45,7 +46,8 @@
       ],
       "observed_sol": -154438.78174886,
       "diff": -0.002160840794644403,
-      "status": "matched"
+      "status": "matched",
+      "window_end": 1797033599999
     },
     {
       "day": "2026-12-08",
@@ -64,7 +66,8 @@
       ],
       "observed_sol": -3947.00428059,
       "diff": -0.3468810218772953,
-      "status": "no_match"
+      "status": "no_match",
+      "window_end": 1797033599999
     },
     {
       "day": "2026-12-08",
@@ -83,7 +86,8 @@
       ],
       "observed_sol": 2710.68471286,
       "diff": -0.0016410331837636294,
-      "status": "matched"
+      "status": "matched",
+      "window_end": 1797033599999
     },
     {
       "day": "2026-12-08",
@@ -96,7 +100,8 @@
       "txs": [],
       "observed_sol": null,
       "diff": null,
-      "status": "not_traced"
+      "status": "not_traced",
+      "window_end": 1797033599999
     },
     {
       "day": "2026-12-09",
@@ -125,7 +130,8 @@
       ],
       "observed_sol": -151920.43821729,
       "diff": 0.0025627578183602395,
-      "status": "matched"
+      "status": "matched",
+      "window_end": 1797292799999
     },
     {
       "day": "2026-12-10",
@@ -144,7 +150,8 @@
       ],
       "observed_sol": 59414,
       "diff": -0.003130285802251831,
-      "status": "matched"
+      "status": "matched",
+      "window_end": 1797379199999
     },
     {
       "day": "2026-12-10",
@@ -163,7 +170,8 @@
       ],
       "observed_sol": 7799.99350922,
       "diff": -0.8604901313853079,
-      "status": "waiting"
+      "status": "waiting",
+      "window_end": 1797379199999
     }
   ]
 }
