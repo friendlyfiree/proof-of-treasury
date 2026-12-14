@@ -127,7 +127,7 @@ Coingecko is the first source for every figure it can give: reported holdings, t
 | `/rwas/{id}` | the on-chain price of treasury companies' tokenized shares |
 | `/news` | headlines about the ETFs and each holder |
 
-The wallet transfers already return native SOL, which [the docs](https://docs.coingecko.com/reference/wallet-token-transfers) list as not supported yet: 595 transfers in the [13 December 2026 morning snapshot](https://github.com/friendlyfiree/proof-of-treasury/blob/1d1df96/data/coingecko/transfers.json), Fidelity's 154,439 SOL among them. All 143 that a Solana node also reported matched in direction and amount, to 0.01 SOL. Stake accounts return nothing, so their moves come from RPC.
+The wallet transfers already return native SOL, which [the docs](https://docs.coingecko.com/reference/wallet-token-transfers) list as not supported yet: 595 transfers in the [13 December 2026 morning snapshot](https://github.com/friendlyfiree/proof-of-treasury/blob/1d1df96/data/coingecko/transfers.json), Fidelity's 154,439 SOL among them. All 143 that a Solana node also reported matched in direction and amount, to 0.01 SOL. For stake accounts they show only plain SOL transfers, such as 1 lamport sent to many addresses at once, and not the stake account's creation, deposits or withdrawals, so those moves come from RPC.
 
 The client runs on a Pro or a free Demo key (`COINGECKO_API_PLAN`); more in [docs/coingecko.md](docs/coingecko.md). Other sources, credited where they show: issuer pages, SoSoValue (US daily flows and premium to NAV), Alpha Vantage (closing share prices), DB-IP (validator countries).
 
