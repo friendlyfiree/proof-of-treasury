@@ -3353,6 +3353,208 @@
         }
       ],
       "added": "2026-12-04"
+    },
+    {
+      "address": "G8m76RR5C6LFiRUYb8JRsRjFarVVyJY8vFhXFBnMPkwY",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Grayscale Solana Trust ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet AsJ5ERo6zn1pPUhVJrqkBAtyvnKMjhkG6JuT61nDChBY) delegated to 9J7aJMntadsYJP7ZAyXgpRsXqrZQfRMob3pfkiB4sv8a, one of the fund's three validators. It was deactivated one minute after the fund's stake account B6KSGmhaJfm4JiV6fmW7P3XiyRy3DhmwB1iWmT35NFAk on 8 December 2026, and both were withdrawn two seconds apart on 10 December to the same settlement wallet, which passed the combined 6,045.32 SOL to Coinbase Prime: the fund's reported redemption of 8 December, 6,043.3 SOL at the 4 pm close."
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/G8m76RR5C6LFiRUYb8JRsRjFarVVyJY8vFhXFBnMPkwY"
+        },
+        {
+          "type": "onchain",
+          "description": "Deactivated on 8 Dec 2026, one minute after the fund's stake account B6KSGmha",
+          "url": "https://solscan.io/tx/2gpHJ7d2uHr1rro6KwygowBzMqXftSo67xjFTg5FkiRS783EkCjNTCK34KvpVzz3JYHZin5LuUrNGK2WEzZX9YkH"
+        },
+        {
+          "type": "onchain",
+          "description": "Withdrew 2,098.31 SOL on 10 Dec 2026 to the settlement wallet HrVSQxLT, two seconds before the fund's B6KSGmha sent 3,947.00 SOL there",
+          "url": "https://solscan.io/tx/2j9P4HaZapCN6tJUzqw7QksPrABFqEwSw4ch3CFnRottQtaA7cYq4eTX9UFFwyRddUUyT8LvK2PihXCnLbrnut2H"
+        },
+        {
+          "type": "onchain",
+          "description": "The settlement wallet passed the combined 6,045.32 SOL to Coinbase Prime two minutes later",
+          "url": "https://solscan.io/tx/5Z5etbutG5uFXr6Noqzj2KPChmijcBm6CK6mgAyTGJ9K3XvG46NweJr3m92akZRbFAv5CwKUqgZLXebKTGtuaTnY"
+        }
+      ],
+      "added": "2026-12-14"
+    },
+    {
+      "address": "F2yhRzyjESdnS328jNCQPu74AuPrxqrH8JAGHzH1LeRL",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Grayscale Solana Trust ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet BX8wV2AqSyVMc8AZq47dnpj28rczPx3Zn2wp4MHmQpCH) delegated to 9J7aJMntadsYJP7ZAyXgpRsXqrZQfRMob3pfkiB4sv8a, one of the fund's three validators. Coinbase Prime funded it within the same minute on 11 December 2026 as the fund's stake account B6KSGmhaJfm4JiV6fmW7P3XiyRy3DhmwB1iWmT35NFAk: eight accounts, 55,934.26 SOL in all, the fund's reported creation of 10 December, 55,910.0 SOL at the 4 pm close."
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/F2yhRzyjESdnS328jNCQPu74AuPrxqrH8JAGHzH1LeRL"
+        },
+        {
+          "type": "onchain",
+          "description": "Received 7,799.99 SOL from Coinbase Prime on 11 Dec 2026, in the same minute as the fund's stake account B6KSGmha",
+          "url": "https://solscan.io/tx/K8QdDvuTb5DrAYDd9p4qhpgsYfvUnrPVKgPacgbcZ3cwuxQfa88ANzLbP7GS3vP9txQL1MrFFQkXzSKHSnk3ztK"
+        }
+      ],
+      "added": "2026-12-14"
+    },
+    {
+      "address": "6d4sYSHaJRzkpnAxUk384Nh5HnQA9zbg5wCkNiqBNLJh",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Grayscale Solana Trust ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet 5CdojgTcmYQXr2C631ekUPrs2528tr4Rh8FVPotWdENM) delegated to 9J7aJMntadsYJP7ZAyXgpRsXqrZQfRMob3pfkiB4sv8a, one of the fund's three validators. Coinbase Prime funded it within the same minute on 11 December 2026 as the fund's stake account B6KSGmhaJfm4JiV6fmW7P3XiyRy3DhmwB1iWmT35NFAk: eight accounts, 55,934.26 SOL in all, the fund's reported creation of 10 December, 55,910.0 SOL at the 4 pm close."
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/6d4sYSHaJRzkpnAxUk384Nh5HnQA9zbg5wCkNiqBNLJh"
+        },
+        {
+          "type": "onchain",
+          "description": "Received 7,799.99 SOL from Coinbase Prime on 11 Dec 2026, in the same minute as the fund's stake account B6KSGmha",
+          "url": "https://solscan.io/tx/EvM53TNt4Ruj2yJ8uR5nXtHvFvXhnf2x8GE1CSHa55Mf62qZ82okT1zj7c1GRPighcoL6sR2UjJwgt1bo1Fo9di"
+        }
+      ],
+      "added": "2026-12-14"
+    },
+    {
+      "address": "GmYqBb3HkRc4ANpBitRTSKuanZQq3R9xvC4qSUuT5ykL",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Grayscale Solana Trust ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet GWBs4LT53PswvLzdToQmTiaWm2oNkbtQx6cdKcfXeX3k) delegated to 9J7aJMntadsYJP7ZAyXgpRsXqrZQfRMob3pfkiB4sv8a, one of the fund's three validators. Coinbase Prime funded it within the same minute on 11 December 2026 as the fund's stake account B6KSGmhaJfm4JiV6fmW7P3XiyRy3DhmwB1iWmT35NFAk: eight accounts, 55,934.26 SOL in all, the fund's reported creation of 10 December, 55,910.0 SOL at the 4 pm close."
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/GmYqBb3HkRc4ANpBitRTSKuanZQq3R9xvC4qSUuT5ykL"
+        },
+        {
+          "type": "onchain",
+          "description": "Received 7,799.99 SOL from Coinbase Prime on 11 Dec 2026, in the same minute as the fund's stake account B6KSGmha",
+          "url": "https://solscan.io/tx/67SfuuZufheg1kVwovXPjBQqqCSarFuopSCDRaGpP3x5SE2HNsTwu16MYCZLooTm84PV4bj5yjz7UFcCEeDUC2Q6"
+        }
+      ],
+      "added": "2026-12-14"
+    },
+    {
+      "address": "4C8LJ3pegKNZYu56CDihUMNkqzufZ2wo1jnCMgA7C6pF",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Grayscale Solana Trust ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet G5NJ3HLRbcMpaf2tArd4ojcTym74s5nY6qVstTV7RUmT) delegated to 9J7aJMntadsYJP7ZAyXgpRsXqrZQfRMob3pfkiB4sv8a, one of the fund's three validators. Coinbase Prime funded it within the same minute on 11 December 2026 as the fund's stake account B6KSGmhaJfm4JiV6fmW7P3XiyRy3DhmwB1iWmT35NFAk: eight accounts, 55,934.26 SOL in all, the fund's reported creation of 10 December, 55,910.0 SOL at the 4 pm close."
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/4C8LJ3pegKNZYu56CDihUMNkqzufZ2wo1jnCMgA7C6pF"
+        },
+        {
+          "type": "onchain",
+          "description": "Received 7,799.99 SOL from Coinbase Prime on 11 Dec 2026, in the same minute as the fund's stake account B6KSGmha",
+          "url": "https://solscan.io/tx/57eZMATEC1v2U6P571S6oA1ECXiFBM9ur3fhXjgmTGUQBz1S4iQvyMqPfziXAhVUyAVbSL2U4fECneiYCU8ghpvY"
+        }
+      ],
+      "added": "2026-12-14"
+    },
+    {
+      "address": "AvFNmchSrB2LMRat3c2zX5Wxx8Vx7tue4J7jT6QBR7Do",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Grayscale Solana Trust ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet BXTNk5iQ8ocVFzQt8PBvYmeE19ZzAnyDAsAXtWcfxVtX) delegated to 9J7aJMntadsYJP7ZAyXgpRsXqrZQfRMob3pfkiB4sv8a, one of the fund's three validators. Coinbase Prime funded it within the same minute on 11 December 2026 as the fund's stake account B6KSGmhaJfm4JiV6fmW7P3XiyRy3DhmwB1iWmT35NFAk: eight accounts, 55,934.26 SOL in all, the fund's reported creation of 10 December, 55,910.0 SOL at the 4 pm close."
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/AvFNmchSrB2LMRat3c2zX5Wxx8Vx7tue4J7jT6QBR7Do"
+        },
+        {
+          "type": "onchain",
+          "description": "Received 7,799.99 SOL from Coinbase Prime on 11 Dec 2026, in the same minute as the fund's stake account B6KSGmha",
+          "url": "https://solscan.io/tx/39FMB5Q8eGvLU8BqN21cd86TntRoJhUMYBcvLuTSvaASfFGeMbqVFFMhUt8KKbLXH5Qjqrx4Hzdww22cQCbPWeBf"
+        }
+      ],
+      "added": "2026-12-14"
+    },
+    {
+      "address": "BhKdPTxvDv61LRqcp22AVC8ELkRcDhdDtLsAcbvonPAc",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Grayscale Solana Trust ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet 3sKTxyyTZRvnrrQXh2LcLYKwhXmxnYmDMGktdMMU6eWH) delegated to 9J7aJMntadsYJP7ZAyXgpRsXqrZQfRMob3pfkiB4sv8a, one of the fund's three validators. Coinbase Prime funded it within the same minute on 11 December 2026 as the fund's stake account B6KSGmhaJfm4JiV6fmW7P3XiyRy3DhmwB1iWmT35NFAk: eight accounts, 55,934.26 SOL in all, the fund's reported creation of 10 December, 55,910.0 SOL at the 4 pm close."
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/BhKdPTxvDv61LRqcp22AVC8ELkRcDhdDtLsAcbvonPAc"
+        },
+        {
+          "type": "onchain",
+          "description": "Received 7,799.99 SOL from Coinbase Prime on 11 Dec 2026, in the same minute as the fund's stake account B6KSGmha",
+          "url": "https://solscan.io/tx/2ow93CdWKkZRSaNJXqWmncjgxh4aSthuGCrgn33JdaXNRiYK3w179nn5bL7VTywh12CcV9ANSY88aAhNNW9WswA8"
+        }
+      ],
+      "added": "2026-12-14"
+    },
+    {
+      "address": "7msJ7ZLM5d6pahBuUxEUc8pJf3Gt8zqeUzF6kn6jtFxE",
+      "role": "custody",
+      "custodian": "Coinbase Custody",
+      "label_status": "manual_verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "analyst_note",
+          "description": "Attributed to Grayscale Solana Trust ETF by the project analyst through their own on-chain research: Coinbase Custody stake account (seed \"0\" from its own base wallet BvxniYYVceXPSTc72UupB9mJ914rSCuDG6nChyB1gcP3) delegated to 9J7aJMntadsYJP7ZAyXgpRsXqrZQfRMob3pfkiB4sv8a, one of the fund's three validators. Coinbase Prime funded it within the same minute on 11 December 2026 as the fund's stake account B6KSGmhaJfm4JiV6fmW7P3XiyRy3DhmwB1iWmT35NFAk: eight accounts, 55,934.26 SOL in all, the fund's reported creation of 10 December, 55,910.0 SOL at the 4 pm close."
+        },
+        {
+          "type": "onchain",
+          "description": "Account on Solscan",
+          "url": "https://solscan.io/account/7msJ7ZLM5d6pahBuUxEUc8pJf3Gt8zqeUzF6kn6jtFxE"
+        },
+        {
+          "type": "onchain",
+          "description": "Received 1,334.31 SOL from Coinbase Prime on 11 Dec 2026, in the same minute as the fund's stake account B6KSGmha",
+          "url": "https://solscan.io/tx/UNYeBjJ1yEm4A6ALH8cskwGXgxtjBZ5jiNxSXv2VGQixZFHb1DewLHzH3aHWdLBUmMiJrptkAZZb2G189mUqRBq"
+        }
+      ],
+      "added": "2026-12-14"
     }
   ]
 }
