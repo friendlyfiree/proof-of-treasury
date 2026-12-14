@@ -46,8 +46,13 @@ type CgWallet = { sol: number; tokens: Map<string, number>; at: string };
 type Balance = { token_type: string; address: string; balance: string | null; balance_raw: string; decimals: number };
 
 let cgOff: string | null = coingeckoPlan === "demo" ? "Coingecko wallet balances need a paid plan" : null;
+// one time budget for every Coingecko reading of the step, wallets and stake accounts together: after it none is asked,
+// which leaves their RPC reading, so a slow day at Coingecko cannot stop the step at its time limit
+const CG_BUDGET_MS = 12 * 60_000;
+const cgUntil = Date.now() + CG_BUDGET_MS;
+const cgLeft = () => Date.now() < cgUntil;
 async function cgWallet(address: string): Promise<CgWallet | null> {
-  if (cgOff) return null;
+  if (cgOff || !cgLeft()) return null;
   try {
     const { body, fetched_at } = await cg<{ data: { attributes: { balances: Balance[] } } }>(`/onchain/wallets/${address}/balances`, { networks: "solana" }, CG_TTL);
     const out: CgWallet = { sol: 0, tokens: new Map(), at: fetched_at };
@@ -65,7 +70,7 @@ async function cgWallet(address: string): Promise<CgWallet | null> {
 }
 /** A stake account's SOL from Coingecko's wallet balances API (the native balance only), or null. */
 async function cgStakeSol(address: string): Promise<{ sol: number; at: string } | null> {
-  if (cgOff) return null;
+  if (cgOff || !cgLeft()) return null;
   try {
     const { body, fetched_at } = await cg<{ data: { attributes: { balances: Balance[] } } }>(`/onchain/wallets/${address}/balances`, { networks: "solana" }, CG_TTL);
     let n = 0;
@@ -76,10 +81,8 @@ async function cgStakeSol(address: string): Promise<{ sol: number; at: string } 
     return null;
   }
 }
-// stake accounts are many: a few at a time, and none asked after the budget, which leaves their RPC reading
+// stake accounts are many: a few at a time
 const CG_STAKE_WORKERS = 6;
-const CG_STAKE_BUDGET_MS = 14 * 60_000;
-let cgStakeUntil = 0;
 const stakeCount = { read: 0, agree: 0, accounts: 0 };
 const differences: { entity: string; address: string; asset: string; rpc: number; coingecko: number }[] = [];
 type Reading = {
@@ -204,12 +207,11 @@ async function main(): Promise<void> {
     const stakeList = [...stakes.values()];
     const stakeRead = new Map<string, { sol: number; source: Source; cg: number | null }>();
     const queue = [...stakeList];
-    if (!cgStakeUntil && queue.length) cgStakeUntil = Date.now() + CG_STAKE_BUDGET_MS;
     await Promise.all(
       Array.from({ length: CG_STAKE_WORKERS }, async () => {
         for (let s = queue.shift(); s; s = queue.shift()) {
           const rpcSol = sol(s.lamports);
-          const c = Date.now() < cgStakeUntil ? await cgStakeSol(s.address) : null;
+          const c = await cgStakeSol(s.address);
           const agrees = c !== null && Math.abs(c.sol - rpcSol) <= AGREE_SOL;
           if (c) stakeCount.read++;
           if (agrees) stakeCount.agree++;
@@ -299,7 +301,7 @@ async function main(): Promise<void> {
     summary: { wallets: both.length, read: read.length, agree, differ: read.length - agree, stake_accounts: stakeCount.accounts, stake_read: stakeCount.read, stake_agree: stakeCount.agree, ...(cgOff ? { skipped: cgOff } : {}) },
     wallets: Object.fromEntries(both),
   });
-  stepNote("coingecko_wallets", cgOff ? `skipped: ${cgOff}` : { wallets: both.length, read: read.length, agree, stake_accounts: stakeCount.accounts, stake_read: stakeCount.read, stake_agree: stakeCount.agree });
+  stepNote("coingecko_wallets", cgOff ? `skipped: ${cgOff}` : { wallets: both.length, read: read.length, agree, stake_accounts: stakeCount.accounts, stake_read: stakeCount.read, stake_agree: stakeCount.agree, ...(cgLeft() ? {} : { budget_used: true }) });
   if (differences.length) stepNote("reading_differences", differences.slice(0, 50));
   console.log(`${both.length} Solana wallets: Coingecko read ${read.length}, ${agree} agree with RPC${cgOff ? ` (${cgOff})` : ""}. ${stakeCount.accounts} stake accounts: Coingecko read ${stakeCount.read}, ${stakeCount.agree} agree.`);
   for (const d of differences) console.log(`  ${d.entity} ${d.address} ${d.asset}: RPC ${d.rpc}, Coingecko ${d.coingecko}`);
