@@ -1,6 +1,6 @@
 // Records the README GIFs from a running site: npm run build && npm start, then node scripts/record-gifs.mjs
 // BASE picks another site (BASE=https://proof-of-treasury.vercel.app); names pick scenes (node scripts/record-gifs.mjs flow-card).
-// Frames are screenshots; sharp joins them into a GIF. Each GIF opens on its last frame, so a still of it shows the result.
+// Frames are screenshots; sharp joins them into a GIF. Each GIF opens on its last frame, so a still of it shows the result; the home page opens on its headline.
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright-core";
 import sharp from "sharp";
@@ -54,7 +54,8 @@ async function click(locator, { press = true } = {}) {
  * Screenshots the page while run() plays, then writes a looping GIF with each frame shown as long as it was on screen.
  * poster (ms) opens the GIF on its last frame for that long, so a viewer who sees only the first frame sees the result.
  */
-async function record(name, run, { fps = 8, width = 1000, hold = 2500, poster = 1500 } = {}) {
+// width = W keeps every frame at the size it was captured: a resize blurs the 12 px text
+async function record(name, run, { fps = 8, width = W, hold = 2500, poster = 1500 } = {}) {
   if (only.length && !only.includes(name)) return;
   const frames = [];
   let on = true;
@@ -77,7 +78,7 @@ async function record(name, run, { fps = 8, width = 1000, hold = 2500, poster = 
     small.unshift(small.at(-1));
     delay.unshift(poster);
   }
-  await sharp(small, { join: { animated: true } }).gif({ delay, loop: 0, colours: 96, effort: 8, dither: 0 }).toFile(`${OUT}/${name}.gif`);
+  await sharp(small, { join: { animated: true } }).gif({ delay, loop: 0, colours: 160, effort: 9, dither: 0 }).toFile(`${OUT}/${name}.gif`);
   console.log(`${name}.gif: ${small.length} frames, ${(delay.reduce((a, b) => a + b, 0) / 1000).toFixed(1)} s`);
 }
 
@@ -96,8 +97,9 @@ async function command(text) {
   await page.keyboard.press("Enter");
 }
 
-// 1. The home page, one action and no scrolling: Replay plays the latest real moves oldest first, and the tile of each
-// fund lights up as its move lands. It ends on the largest of them.
+// 1. The home page: Replay plays the latest real moves oldest first, and the tile of each fund lights up as its move
+// lands, up to the largest of them. Then the page moves down to the list, which shows the ETFs', the treasury companies'
+// and the governments' moves, 1.5 s each.
 if (wants("live-home")) {
   await open("/", 860);
   await page.mouse.move(at.x, at.y);
@@ -116,7 +118,15 @@ await record("live-home", async () => {
     if (v === top && v >= 3e6 && Date.now() - t0 > 3500) break;
   }
   await sleep(650);
-}, { fps: 8, hold: 2000, poster: 1000 });
+  for (let i = 0; i < 15; i++) {
+    await page.evaluate(() => scrollBy({ top: 22, behavior: "instant" }));
+    await sleep(40);
+  }
+  for (const tab of ["ETFs", "Treasuries", "Governments"]) {
+    await click(page.locator("#live").getByRole("button", { name: tab, exact: true }));
+    await sleep(1500);
+  }
+}, { fps: 8, hold: 400, poster: 0 });
 
 // 2. The flow card: the button over the ETF map opens it on 7 days; 24 hours, 30 days, then 7 days again with Fidelity's
 // row open on its largest transactions
@@ -134,7 +144,7 @@ await record("flow-card", async () => {
   await sleep(1800);
   await click(card.getByRole("button", { name: /moves? of FSOL/i }));
   await sleep(1800);
-}, { hold: 3000 });
+}, { fps: 6, hold: 3000 });
 
 // 3. VERIFY ETFS: the ETF page opens and the browser re-reads every account of the SOL ETFs, one cell per account
 if (wants("etf-monitor")) await open();
@@ -166,5 +176,18 @@ await record("why-these-addresses", async () => {
   await click(page.locator("#why a", { hasText: "tx" }).first(), { press: false });
   await sleep(1400);
 });
+
+// 5. A still, not a GIF: the flow check panel at twice the pixels, so every figure in it stays sharp in the README
+if (wants("flow-check")) {
+  const still = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2, colorScheme: "dark" });
+  await still.goto(BASE + "/etfs", { waitUntil: "load" });
+  const panel = still.locator("#flowcheck");
+  await panel.waitFor({ timeout: 30_000 });
+  await panel.scrollIntoViewIfNeeded();
+  await sleep(2500);
+  await panel.screenshot({ path: "docs/flow-check.png" });
+  console.log("flow-check.png");
+  await still.close();
+}
 
 await browser.close();

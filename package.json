@@ -46,6 +46,7 @@
     "fetch:hourly": "node pipeline/fetch-hourly.ts",
     "check:site": "node scripts/check-site.mjs",
     "check:fresh": "node scripts/check-fresh.mjs",
+    "check:flow-control": "node scripts/flow-control.mjs",
     "readme": "node scripts/readme-figures.mjs"
   },
   "devDependencies": {

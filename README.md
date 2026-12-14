@@ -12,7 +12,7 @@ For fund investors, traders, journalists and analysts who do not read block expl
 
 ![Proof of Treasury home page](docs/gifs/live-home.gif)
 
-*GIF 1, the home page: each tile is a SOL ETF, filled to the share of its reported SOL found at its addresses. Replay brings in the latest real transfers.*
+*GIF 1, the home page: each tile is a SOL ETF, filled to the share of its reported SOL found at its addresses. Replay brings in the latest real transfers, then the list shows the moves of the ETFs, the treasury companies and the governments.*
 
 ## Try it in a minute
 
@@ -47,7 +47,9 @@ The three prices land within three cents of each other and near Coingecko's New 
 
 A company passes too. On 7 December [636,000 SOL left](https://solscan.io/tx/92dSRzj6TeDMvirLKzk3bNrdSXEHc3k44WyMrAAYDyfBPh6KbFvM8UsLrNssjAMbgBzYdk2HDcSTYx6iLQKFJMh) a Forward Industries wallet we committed on [4 December](https://github.com/friendlyfiree/proof-of-treasury/commit/fe1a653). Forward's [8-K](https://www.sec.gov/Archives/edgar/data/38264/000168316826009393/forward_8k.htm) reports a loan of about $31.6 million drawn from FalconX that day, secured by 636,000 SOL. The filing does not name the receiving wallet.
 
-[The full test](docs/evidence.md) adds Grayscale's and Canary's flows and Fidelity's settlement terms.
+[The full test](docs/evidence.md) adds Grayscale's and Canary's flows, Fidelity's settlement terms and a control: the same flows run against the other funds' transfers matched in one pairing of twelve (`node scripts/flow-control.mjs`).
+
+The site now runs this test on every reported US flow and keeps the results, failures included: [see them below](#see-reported-flows-found-on-chain).
 
 ## What the data says
 
@@ -82,17 +84,19 @@ One button on the home page opens the SOL that went into and out of 15 ETFs (all
 Type `verify etfs` or press the button on the home page: your browser re-reads all 1,755 accounts of the 16 SOL ETFs and stamps each fund whose total matches our daily read. Every other holder has the same button on its page.
 <!-- /figures:verify -->
 
-![verify etfs](docs/gifs/etf-monitor.gif)
-
-*GIF 3, `verify etfs`: each fund's bar fills as your browser reads its accounts.*
-
 ### Ask why an address belongs to a fund
 
 Type `why msol`. Morgan Stanley's first deposit, 13,537.5 SOL on 28 July 2026 ([transaction](https://solscan.io/tx/5AQ9zZ8E2kZPrqv9RuDQ4HQxu4oMUT3PmmZfXB3zZm6xLwt2fUUZtCpRjANhk17GAeyjykGcZBPnV6NsECBBkys2)), is the $1M seed in its [prospectus](https://www.sec.gov/Archives/edgar/data/2103547/000110465926086351/tm2534148-9_424b3.htm): 50,000 shares at $20. Later creations arrive in baskets of 10,000 shares. Every traced holder has a case like this.
 
 ![why msol](docs/gifs/why-these-addresses.gif)
 
-*GIF 4, `why msol`: the fund's case, then the X key labels each figure with its Coingecko endpoint or Solana RPC method.*
+*GIF 3, `why msol`: the fund's case, then the X key labels each figure with its Coingecko endpoint or Solana RPC method.*
+
+### See reported flows found on chain
+
+![Reported flows found on chain](docs/flow-check.png)
+
+*The flow check on the ETF page: each reported flow, its SOL at Coingecko's close, and whether the fund's own transfers match it.*
 
 ### Beyond Solana
 
