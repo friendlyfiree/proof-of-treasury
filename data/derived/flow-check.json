@@ -1,5 +1,5 @@
 {
-  "note": "Each US fund's reported daily flow of at least 100000 USD, turned into SOL at Coingecko's price of the 4 pm New York close, against the fund's own transfers from that close to the end of business day 3 after it. Up to three transfers in the flow's direction may add up to it; within 2% is a match. A result is fixed once its window closes. Reproduce with: node pipeline/derive-flow-check.ts",
+  "note": "Each US fund's daily flow of at least 100000 USD as SoSoValue publishes it, turned into SOL at Coingecko's price of the 4 pm New York close, against the fund's own transfers from that close to the end of business day 3 after it. Up to three transfers in the flow's direction may add up to it; within 2% is a match. A result is fixed once its window closes. Reproduce with: node pipeline/derive-flow-check.ts",
   "updated_at": "2026-12-14T07:04:28.718Z",
   "summary": {
     "checked": 6,

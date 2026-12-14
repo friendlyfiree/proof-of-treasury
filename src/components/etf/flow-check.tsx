@@ -56,7 +56,7 @@ export function FlowCheck({ data }: { data: FlowCheckFile }) {
         reported flows were found on chain within 2%
         {s.matched ? (early === s.matched ? ", all at addresses committed before the flow day." : `, ${early} of them at addresses committed before the flow day.`) : "."}
         {openMatches ? ` ${openMatches} of the matches ${openMatches === 1 ? "is" : "are"} still inside ${openMatches === 1 ? "its" : "their"} window, so not yet final.` : ""}
-        {s.waiting ? ` ${f.count(s.waiting, "flow")} still inside its three business days.` : ""} Each flow is turned into SOL at Coingecko&apos;s 4 pm New York close
+        {s.waiting ? ` ${f.count(s.waiting, "flow")} still inside its three business days.` : ""} Each flow, as SoSoValue publishes it for the fund, is turned into SOL at Coingecko&apos;s 4 pm New York close
         and looked for in the fund&apos;s own transfers up to the third business day after it. A result is fixed once that window closes, and failures stay listed.{" "}
         <a href="/flow-check.json" className="text-accent hover:underline">Data</a>
       </p>
@@ -66,7 +66,7 @@ export function FlowCheck({ data }: { data: FlowCheckFile }) {
             <tr>
               <th className={th}>Flow day</th>
               <th className={th}>Fund</th>
-              <th className={thNum}>Reported</th>
+              <th className={thNum} title="Daily net flow as SoSoValue publishes it">Reported</th>
               <th className={thNum}>Expected SOL</th>
               <th className={thNum}>On chain</th>
               <th className={thNum}>Diff</th>
