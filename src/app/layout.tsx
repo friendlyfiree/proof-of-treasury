@@ -123,7 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <footer className="border-t border-border bg-card text-[12px] tracking-wider text-muted-foreground">
             <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-5 gap-y-1 px-3 py-2 sm:px-4">
               <CgText className="inline-flex min-h-6 items-center tracking-normal" />
-              <span>ISSUER WEBSITES AND SOLANA MAINNET</span>
+              <span>ISSUER WEBSITES AND SOLANA MAINNET VIA HELIUS RPC</span>
               <span className="tabular-nums" data-source="cg-treasury-coin cg-entities">
                 TREASURY SNAPSHOT {utc(stats.treasury_at)}
                 {stats.treasury_at && <Age t={Date.parse(stats.treasury_at)} />}
