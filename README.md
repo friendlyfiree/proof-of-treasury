@@ -15,6 +15,7 @@ Built for Coingecko's Long Tail hackathon, Analytics track, starting 3 December 
 - **[Count the coins yourself](https://proof-of-treasury.vercel.app/etfs?verify=1#mon).** Your browser re-reads every account of the 16 SOL ETFs on Solana in about three seconds.
 - **[See where the SOL went](https://proof-of-treasury.vercel.app/flows/7d).** A week of ETF flows on one card, ready to post.
 - **[Ask why an address is Fidelity's](https://proof-of-treasury.vercel.app/entity/fidelity-fsol#why).** The fund reported $9.27M going out for 8 December. Two days later 154,439 SOL left its wallet: $60.02 a SOL, against a close of $59.89 on the 8th. [Bitwise and Morgan Stanley match too](#are-the-addresses-right), at addresses published days before.
+- **[See reported flows found on chain](https://proof-of-treasury.vercel.app/etfs#flowcheck).** Each US fund's reported dollar flow is turned into SOL at Coingecko's close and looked for in the fund's own transfers. Matches, failures and open results are all listed.
 - **[Check the treasury companies](https://proof-of-treasury.vercel.app/treasuries).** Their SOL is checked at their addresses too, next to the mNAV Lab.
 
 For fund investors, traders, journalists and analysts who do not read block explorers. Free, with no account and no wallet.

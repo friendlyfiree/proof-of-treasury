@@ -28,15 +28,19 @@ for (const r of regs) {
 }
 
 /** Coingecko's SOL price at 4 pm in New York (21:00 UTC in winter, 20:00 in summer), within half an hour. */
-function closeOn(day: string): number | null {
+function closeAt(day: string): number {
   const zone = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", timeZoneName: "short" }).formatToParts(new Date(`${day}T17:00:00Z`)).find((p) => p.type === "timeZoneName")?.value;
-  const t = Date.parse(`${day}T${zone === "EDT" ? "20" : "21"}:00:00Z`) / 1000;
+  return Date.parse(`${day}T${zone === "EDT" ? "20" : "21"}:00:00Z`);
+}
+
+function closeOn(day: string): number | null {
+  const t = closeAt(day) / 1000;
   let best: [number, number] | null = null;
   for (const p of hourly) if (Math.abs(p[0] - t) <= 1800 && (!best || Math.abs(p[0] - t) < Math.abs(best[0] - t))) best = p;
   return best ? best[1] : null;
 }
 
-const checks = checkFlows({ days, idOf, addressesSince, closeOn, transfers, now: Date.now(), previous });
+const checks = checkFlows({ days, idOf, addressesSince, closeOn, closeAt, transfers, now: Date.now(), previous });
 const count = (s: Check["status"]) => checks.filter((c) => c.status === s).length;
 writeJson(OUT, {
   note: `Each US fund's reported daily flow of at least ${MIN_FLOW_USD} USD, turned into SOL at Coingecko's price of the 4 pm New York close, against the fund's own transfers from that close to the end of business day ${BUSINESS_DAYS} after it. Up to three transfers in the flow's direction may add up to it; within ${TOLERANCE * 100}% is a match. A result is fixed once its window closes. Reproduce with: node pipeline/derive-flow-check.ts`,

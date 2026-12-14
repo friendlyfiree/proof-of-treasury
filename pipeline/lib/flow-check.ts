@@ -19,6 +19,8 @@ export type Check = {
   /** the day the last of the fund's current addresses entered the registry */
   addresses_since: string | null;
   status: Status;
+  /** end of the window in ms; a result is final after it */
+  window_end?: number;
 };
 
 export const TOLERANCE = 0.02;
@@ -71,6 +73,8 @@ export function checkFlows(input: {
   idOf: Record<string, string>;
   addressesSince: Record<string, string>;
   closeOn: (day: string) => number | null;
+  /** the 4 pm New York close of `day`, in ms; the transfer window opens there */
+  closeAt?: (day: string) => number;
   transfers: Transfer[];
   now: number;
   previous?: Check[];
@@ -87,7 +91,7 @@ export function checkFlows(input: {
       if (flow === null || flow === undefined || Math.abs(flow) < MIN_FLOW_USD) continue;
       const old = kept.get(`${day}:${ticker}`);
       if (old) {
-        out.push(old);
+        out.push({ ...old, window_end: old.window_end ?? windowEnd(day) });
         continue;
       }
       const close = input.closeOn(day);
@@ -96,10 +100,10 @@ export function checkFlows(input: {
       const expected = flow / close;
       const base = { day, ticker, id, flow_usd: flow, close_usd: close, expected_sol: expected, addresses_since: id ? input.addressesSince[id] ?? null : null };
       if (!id) {
-        out.push({ ...base, txs: [], observed_sol: null, diff: null, status: "not_traced" });
+        out.push({ ...base, txs: [], observed_sol: null, diff: null, status: "not_traced", window_end: windowEnd(day) });
         continue;
       }
-      const from = Date.parse(`${day}T20:00:00Z`);
+      const from = input.closeAt ? input.closeAt(day) : Date.parse(`${day}T20:00:00Z`);
       const to = windowEnd(day);
       const dir = flow > 0 ? "IN" : "OUT";
       const cands = input.transfers
@@ -113,7 +117,7 @@ export function checkFlows(input: {
       const ok = diff !== null && Math.abs(diff) <= TOLERANCE;
       const status: Status = ok ? "matched" : to >= input.now ? "waiting" : "no_match";
       if (ok) for (const t of pick) used.add(`${id}:${t.tx}`);
-      out.push({ ...base, txs: pick, observed_sol: observed, diff, status });
+      out.push({ ...base, txs: pick, observed_sol: observed, diff, status, window_end: to });
     }
   }
   return out;
