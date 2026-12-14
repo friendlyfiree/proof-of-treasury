@@ -7,7 +7,7 @@ import { pct, ratio } from "../src/lib/format.ts";
 import { valueTx } from "../pipeline/lib/price-check.ts";
 import { parseStake } from "../pipeline/lib/solana.ts";
 import { validateEntity } from "../pipeline/lib/registry.ts";
-import { checkFlows, finalAt, windowEnd } from "../pipeline/lib/flow-check.ts";
+import { BATCH_GAP_MS, checkFlows, finalAt, windowEnd } from "../pipeline/lib/flow-check.ts";
 
 test("coverage status: 98% to 102% matches, a missing figure is never a match or a zero", () => {
   assert.equal(statusOf(null), "no_figure");
@@ -171,4 +171,27 @@ test("flow check: exactly 2% is a match, a late transfer still counts before fin
   assert.deepEqual(checkFlows({ ...base, transfers: both, now: finalAt(day) + 86_400_000, previous: fixed }), fixed);
   // 25 December is not a business day: Wednesday 23 December closes on Tuesday 29 December
   assert.equal(new Date(windowEnd("2026-12-23")).toISOString(), "2026-12-29T23:59:59.999Z");
+});
+
+test("flow check: a basket settled as a batch of stake accounts counts as one leg", () => {
+  const day = "2026-12-10";
+  const base = { days: { [day]: { G: { flow: 3_300_000 } } }, idOf: { G: "g" }, addressesSince: { g: "2026-12-01" }, closeOn: () => 60, closeAt: () => Date.parse(`${day}T21:00:00Z`) };
+  const t0 = Date.parse("2026-12-11T20:06:00Z");
+  // 55,000 SOL in eight transfers within one minute: more than three legs one by one, one leg as a batch
+  const batch = Array.from({ length: 8 }, (_, i) => ({ id: "g", type: "IN", amount: i < 7 ? 7000 : 6000, time: t0 + i * 5000, tx: `b${i}` }));
+  const out = checkFlows({ ...base, transfers: batch, now: finalAt(day) + 1 })[0];
+  assert.equal(out.status, "matched");
+  assert.equal(out.txs.length, 8);
+  assert.equal(out.observed_sol, 55_000);
+  // transfers further apart than the batch gap are separate legs, so eight of them still cannot add up
+  const apart = batch.map((t, i) => ({ ...t, time: t0 + i * (BATCH_GAP_MS + 60_000) }));
+  assert.equal(checkFlows({ ...base, transfers: apart, now: finalAt(day) + 1 })[0].status, "no_match");
+  // a batch and one of its own transfers are never added together
+  const two = [
+    { id: "g", type: "IN", amount: 30_000, time: t0, tx: "x" },
+    { id: "g", type: "IN", amount: 25_000, time: t0 + 1000, tx: "y" },
+  ];
+  const pair = checkFlows({ ...base, days: { [day]: { G: { flow: 6_600_000 } } }, transfers: two, now: finalAt(day) + 1 })[0];
+  assert.equal(pair.status, "no_match");
+  assert.equal(pair.observed_sol, 55_000);
 });

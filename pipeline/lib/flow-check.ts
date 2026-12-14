@@ -32,12 +32,17 @@ export type Check = {
 export const TOLERANCE = 0.02;
 export const MIN_FLOW_USD = 100_000;
 const MAX_LEGS = 3;
-/** The indexes of the set of up to three transfers whose sum is closest to `target`; fewer transfers win a tie. */
-export function closest(cands: { sol: number }[], target: number): number[] {
+/** Transfers in one direction that follow each other within this gap are one batch: a custodian settles a basket as several stake accounts at once. */
+export const BATCH_GAP_MS = 10 * 60_000;
+/** The indexes of the set of up to three legs whose sum is closest to `target`; fewer legs win a tie. A leg is one transfer or one batch. */
+export function closest(cands: { sol: number; txs?: { tx: string }[] }[], target: number): number[] {
   let best: number[] = [];
   let bestGap = Infinity;
   const n = cands.length;
   const tryIt = (idx: number[]) => {
+    // a set that counts one transfer twice, alone and inside its batch, is not a real sum
+    const ids = idx.flatMap((i) => (cands[i].txs ?? []).map((t) => t.tx));
+    if (new Set(ids).size !== ids.length) return;
     const gap = Math.abs(idx.reduce((a, i) => a + cands[i].sol, 0) - target);
     if (gap < bestGap - 1e-9 || (Math.abs(gap - bestGap) <= 1e-9 && idx.length < best.length)) {
       bestGap = gap;
@@ -97,12 +102,26 @@ export function checkFlows(input: {
       const from = input.closeAt ? input.closeAt(day) : Date.parse(`${day}T20:00:00Z`);
       const to = windowEnd(day);
       const dir = flow > 0 ? "IN" : "OUT";
-      const cands = input.transfers
+      const single = input.transfers
         .filter((t) => t.id === id && t.type === dir && t.time > from && t.time <= to && !used.has(`${id}:${t.tx}`))
         .map((t) => ({ tx: t.tx, time: t.time, sol: (dir === "IN" ? 1 : -1) * t.amount }))
         .filter((t) => Math.abs(t.sol) >= Math.max(10, 0.01 * Math.abs(expected)))
         .sort((a, b) => a.time - b.time);
-      const pick = closest(cands, expected).map((i) => cands[i]);
+      // each transfer is a leg, and so is each run of two or more that follow each other within BATCH_GAP_MS
+      const legs = single.map((t) => [t]);
+      let run: typeof single = [];
+      for (const t of single) {
+        if (run.length && t.time - run[run.length - 1].time > BATCH_GAP_MS) {
+          if (run.length > 1) legs.push(run);
+          run = [];
+        }
+        run.push(t);
+      }
+      if (run.length > 1) legs.push(run);
+      const cands = legs.map((l) => ({ txs: l, sol: l.reduce((a, t) => a + t.sol, 0) }));
+      const pick = closest(cands, expected)
+        .flatMap((i) => cands[i].txs)
+        .sort((a, b) => a.time - b.time);
       const observed = pick.length ? pick.reduce((a, t) => a + t.sol, 0) : null;
       const diff = observed === null ? null : observed / expected - 1;
       // compared on the SOL amounts, not on the ratio, so a gap of exactly 2% is a match despite rounding

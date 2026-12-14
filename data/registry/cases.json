@@ -2,7 +2,7 @@
   "note": "Why each holder's addresses are attributed to it: a short summary of the project analyst's research and the checks behind it, with links to the transactions and filings. The site re-tests every attribution against the disclosed figure each day.",
   "cases": {
     "grayscale-gsol": {
-      "summary": "Grayscale's fund keeps its SOL in 264 Coinbase Custody stake accounts on three validators. Apart from dust, all stake on two of them is in these accounts. The third, hosted by Galaxy, also carries the Invesco Galaxy fund's accounts, which are counted under that fund.",
+      "summary": "Grayscale's fund keeps its SOL in Coinbase Custody stake accounts on three validators. Apart from dust, all stake on two of them is in these accounts. The third, hosted by Galaxy, also carries the Invesco Galaxy fund's accounts, which are counted under that fund.",
       "points": [
         {
           "text": "Grayscale reports the fund's SOL as fully staked, with Coinbase Custody as custodian: 1,752,504.17 SOL on 24 Oct 2026. These accounts held 1,752,182 SOL that day.",
@@ -101,7 +101,7 @@
       ]
     },
     "franklin-soez": {
-      "summary": "Franklin Templeton's fund holds its SOL in 11 Coinbase Custody stake accounts on one dedicated validator. The SOL for every creation first lands at the fund's own deposit address, which also receives its monthly staking income.",
+      "summary": "Franklin Templeton's fund holds its SOL in Coinbase Custody stake accounts on one dedicated validator. The SOL for every creation first lands at the fund's own deposit address, which also receives its monthly staking income.",
       "points": [
         {
           "text": "Seed: exactly 17,000 SOL on 26 Nov 2025, the 100,000 shares for 17,000 SOL the 10-Q reports, bought the day before.",
@@ -204,7 +204,7 @@
       ]
     },
     "21shares-tsol": {
-      "summary": "21Shares' US staking ETF holds its SOL mainly in 12 Coinbase Custody stake accounts on three validators, plus the fund's intake, routing and reward accounts. The holdings reconcile with its filings at every reporting date checked.",
+      "summary": "21Shares' US staking ETF holds its SOL mainly in Coinbase Custody stake accounts on three validators, plus the fund's intake, routing and reward accounts. The holdings reconcile with its filings at every reporting date checked.",
       "points": [
         {
           "text": "Seed: the 1 Oct 2025 seed of 20,000 shares for $439,859 arrived that day as 2,000.00 SOL, 0.1 SOL per share.",
@@ -273,7 +273,7 @@
       ]
     },
     "bitwise-bsol-eu": {
-      "summary": "Bitwise Europe's Solana staking ETP holds its SOL in one BitGo custody wallet and the 23 stake accounts it controls, all on Bitwise's own validator, Bitwise Onchain Solutions 02. The administrator's weekly balance report matches the chain within a few SOL.",
+      "summary": "Bitwise Europe's Solana staking ETP holds its SOL in one BitGo custody wallet and the stake accounts it controls, all on Bitwise's own validator, Bitwise Onchain Solutions 02. The administrator's weekly balance report matches the chain within a few SOL.",
       "points": [
         {
           "text": "Weekly balance report: 178,032.76 SOL of collateral on 12 Nov 2026 against 178,035.26 SOL on-chain that day, and 219,504.09 against 219,504.83 SOL on 5 Nov.",
@@ -727,7 +727,7 @@
           }
         },
         {
-          "text": "These addresses hold 96.2% to 96.8% of the reported BTC at every date checked, for example 15,041.78 of 15,642 BTC on 30 Jun 2026, and grow in step with it.",
+          "text": "At every reporting date checked up to 30 Jun 2026, these addresses held 96.2% to 96.8% of the reported BTC, for example 15,041.78 of 15,642 BTC on 30 Jun 2026, and grew in step with it. The share has fallen since, so part of the newer BTC sits at addresses not traced yet.",
           "source": {
             "label": "Interim report 2026",
             "url": "https://www.ishares.com/gls-download/literature/semi-annual-report/isharesdigitalassetsag-interim26-en.pdf"
