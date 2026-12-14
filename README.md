@@ -8,7 +8,7 @@ Treasury trackers repeat the figures that holders disclose. This site checks tho
 
 [Live site](https://proof-of-treasury.vercel.app) · [Demo video, 2:51](https://youtu.be/6RI_Yqixpok) · [On X](https://x.com/aksusarya_eth/status/2131997615667728625) · [Methodology](https://proof-of-treasury.vercel.app/methodology) · [JSON feed](https://proof-of-treasury.vercel.app/api/verify)
 
-For fund investors, traders, journalists and analysts who do not read block explorers. Free, with no account and no wallet. Built for Coingecko's Long Tail hackathon, Analytics track, from a first commit on 3 December 2026.
+For SOL holders, fund investors, traders, journalists and analysts. No block explorer needed. Free, with no account and no wallet. Built for Coingecko's Long Tail hackathon, Analytics track, from a first commit on 3 December 2026.
 
 ![Proof of Treasury home page](docs/gifs/live-home.gif)
 
