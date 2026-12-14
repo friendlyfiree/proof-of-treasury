@@ -27,6 +27,8 @@ export type VerifyHolding = {
   coin: string;
   reported: { amount: number; as_of: string | null; source: string; source_url: string | null; provider?: string } | null;
   onchain: { amount: number | null; read_at: string | null };
+  /** the on-chain figure that coverage divides by, with its date: it can differ from onchain.amount, which is the latest reading */
+  comparison?: { amount: number; as_of: string | null; method: string } | null;
   /** the share of the reported figure found at the attributed addresses */
   coverage: number | null;
   /** null for governments: their figure covers all known holdings, so the addresses are compared with it only in part */
@@ -130,6 +132,15 @@ export function verifyEntries(): VerifyEntry[] {
               }
             : null,
           onchain: { amount: r.onchain_sol, read_at: solAt },
+          // the on-chain figure coverage divides by: the first daily snapshot within 2 days after the report, else the latest reading
+          comparison:
+            r.compared_sol === null
+              ? null
+              : {
+                  amount: r.compared_sol,
+                  as_of: r.compared_on ?? solAt,
+                  method: r.compared_on ? "first daily snapshot within 2 days after the reported date" : "latest reading",
+                },
           coverage: r.coverage,
           ...statusFields(r.status, r.old, "SOL"),
           ...(r.left_since ? { note: leftSinceNote(r.left_since) } : {}),

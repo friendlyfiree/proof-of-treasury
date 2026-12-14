@@ -7,7 +7,7 @@ import { pct, ratio } from "../src/lib/format.ts";
 import { valueTx } from "../pipeline/lib/price-check.ts";
 import { parseStake } from "../pipeline/lib/solana.ts";
 import { validateEntity } from "../pipeline/lib/registry.ts";
-import { checkFlows, windowEnd } from "../pipeline/lib/flow-check.ts";
+import { checkFlows, finalAt, windowEnd } from "../pipeline/lib/flow-check.ts";
 
 test("coverage status: 98% to 102% matches, a missing figure is never a match or a zero", () => {
   assert.equal(statusOf(null), "no_figure");
@@ -144,4 +144,31 @@ test("flow check: a reported flow is matched by the fund's own transfers, failur
   });
   assert.equal(twice[0].status, "matched");
   assert.equal(twice[1].status, "no_match");
+});
+
+test("flow check: exactly 2% is a match, a late transfer still counts before final_at", () => {
+  const day = "2026-12-08";
+  const base = { days: { [day]: { X: { flow: 200_000 } } }, idOf: { X: "x" }, addressesSince: { x: "2026-12-01" }, closeOn: () => 100, closeAt: () => Date.parse(`${day}T21:00:00Z`) };
+  const t0 = Date.parse(`${day}T22:00:00Z`);
+  const end = windowEnd(day);
+  const one = (amount, type = "IN") => [{ id: "x", type, amount, time: t0, tx: "t" }];
+  for (const [a, want] of [[1960, "matched"], [2040, "matched"], [1959.999, "no_match"], [2040.001, "no_match"]]) {
+    assert.equal(checkFlows({ ...base, transfers: one(a), now: finalAt(day) + 1 })[0].status, want, `IN ${a}`);
+    const out = { ...base, days: { [day]: { X: { flow: -200_000 } } } };
+    assert.equal(checkFlows({ ...out, transfers: one(a, "OUT"), now: finalAt(day) + 1 })[0].status, want, `OUT ${a}`);
+  }
+  // the window has closed but our data had nothing yet: still open, and a transfer that arrives late is matched
+  const empty = checkFlows({ ...base, transfers: [], now: end + 1 });
+  assert.equal(empty[0].status, "waiting");
+  const late = [{ id: "x", type: "IN", amount: 2000, time: end - 1000, tx: "late" }];
+  assert.equal(checkFlows({ ...base, transfers: late, now: end + 86_400_000, previous: empty })[0].status, "matched");
+  // a closer transfer inside the window replaces an earlier match until final_at
+  const early = checkFlows({ ...base, transfers: one(1980), now: t0 + 1000 });
+  const both = [...one(1980), { id: "x", type: "IN", amount: 2000, time: end - 1000, tx: "better" }];
+  assert.equal(checkFlows({ ...base, transfers: both, now: end + 3_600_000, previous: early })[0].observed_sol, 2000);
+  // the same input gives the same result with or without the stored file once it is final
+  const fixed = checkFlows({ ...base, transfers: both, now: finalAt(day) + 1 });
+  assert.deepEqual(checkFlows({ ...base, transfers: both, now: finalAt(day) + 86_400_000, previous: fixed }), fixed);
+  // 25 December is not a business day: Wednesday 23 December closes on Tuesday 29 December
+  assert.equal(new Date(windowEnd("2026-12-23")).toISOString(), "2026-12-29T23:59:59.999Z");
 });
