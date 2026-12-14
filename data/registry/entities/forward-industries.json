@@ -132,7 +132,17 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Forward Industries by the project analyst through their own on-chain research"
+          "description": "Attributed to Forward Industries by the project analyst through their own on-chain research: moved SOL directly with 1 other account of the fund; shares its first funder 5nfpsKkm with 1 other key of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "750,258 SOL from Aromgh1T to the fund's 3eihUhpy on 5 Dec 2026",
+          "url": "https://solscan.io/tx/3Q6egmxGBmt59kcL5Jan2zcjjD5SXxwbhpqWsdQTXCv7URDdXwrdh8aqF7UNW5cmSgnoouZzuBFG75YKyhCT67JL"
+        },
+        {
+          "type": "onchain",
+          "description": "Key Aromgh1T first funded by 5nfpsKkm, which funded 1 other key of this fund and no other attributed key",
+          "url": "https://solscan.io/tx/662CT2JHPAW1h4x5FF4ZeXkrhNMpP3gC4ED4Raqg2hfNLJKkraEakSk9dfq4ztQH8W6BQsP2HRgCY6UXakBcvn8Z"
         }
       ],
       "added": "2026-12-05"

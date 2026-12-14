@@ -67,10 +67,10 @@ export function VerifyCard({ rows, chips = false }: { rows: MonRow[]; chips?: bo
             <span className="tabular-nums">{f.num(s.slot ?? 0)}</span> in {((s.ms ?? 0) / 1000).toFixed(1)} s.{" "}
             {moved.length ? (
               <>
-                {same} {same === 1 ? "fund is" : "funds are"} exactly as in the daily read; {list(moved)} moved SOL since then (in amber, each fund&apos;s page shows where).
+                {same} {same === 1 ? "fund is" : "funds are"} within 0.5% of the daily read; {list(moved)} moved SOL since then (in amber, each fund&apos;s page shows where).
               </>
             ) : (
-              "Every fund is exactly as in the daily read."
+              "Every fund is within 0.5% of the daily read."
             )}
           </p>
           <p className="font-sans text-[12px] text-dim">

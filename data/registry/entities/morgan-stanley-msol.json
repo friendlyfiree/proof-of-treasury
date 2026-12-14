@@ -18,7 +18,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: stake account controlled by key 7sTJWGn7 (staker and withdrawer); delegated to validator GMeW3doR, which is staked almost only by this fund (100%); its key was activated together with 3 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 7sTJWGn7 on 4 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2yiNt8xWAKmHAHwfJF1Y7ALqh5ezHwGQx2jzQEx8TSM3zBn9mpCdnscah69FmqgKrpdP7TV8QMpAa3QhDwafWCZq"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts (449,828 of 449,830 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 7sTJWGn7 activated by the custodian on 4 Aug 2026 13:40 UTC together with 3 other keys of this fund",
+          "url": "https://solscan.io/tx/4V5Gi1v6fimTyMb7C6NNWjvGe92m9EHYYda9VTbZVxfJbDYHEKxAqwYuDKkVGSG9LrxAhznsE9BKCZCgWYw9DBKq"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -32,7 +52,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: stake account controlled by key FyhDMrqa (staker and withdrawer); delegated to validator GMeW3doR, which is staked almost only by this fund (100%); its key was activated together with 2 other keys of the fund; its key is linked to 1 other key of the fund through the shared counterparty F3edAWf7"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account whose staker and withdrawer is key FyhDMrqa",
+          "url": "https://solscan.io/account/2xnBsSaPD6y6fYrpspjgy913rFWp9tv8NeYrds1Sk4RZ"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts (449,828 of 449,830 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "onchain",
+          "description": "Key FyhDMrqa activated by the custodian on 26 Jun 2026 22:44 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/3BDFxVnc5QiJyHim7x7rVc4DXpvALqvS81YABQTs6ahBENJcCfEbNAXUFTVnqo1Dw5KjQfmJ5u7LFTQFLWhUHTsW"
+        },
+        {
+          "type": "onchain",
+          "description": "929 SOL from key FyhDMrqa's accounts to F3edAWf7 on 4 Sep 2026; F3edAWf7 also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2zXfwgiyDcX4KjKvRvpkkzCZJWYvyeAELzP6fwwwyrNre4VjsTyQYLByRPGXjP4jYLAaSebXcFy8rh8tUKL3G8jr"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -46,7 +91,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated in a custodian batch that funded only this fund's keys; its stake accounts sit on validator GMeW3doR, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account HAh8EA6m on 26 Jun 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/HTXC76KR9bED7g3wVvYHtDddWtKMLsdofA1mdQd1QnapAAfiQrzTJyKfQXGJviFq4aGdPJ8BegeT9aPtKJKvkgZ"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 4didfG8L activated by the custodian on 26 Jun 2026 20:26 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/HkCezA4wcsN8a4GNwZbwTPzR5AzVexRpdX2HfhASNYn7kWKem7swVcGf6yNCwQg2zsPb27HsGiqTQnfoVMLLEGb"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -60,7 +125,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 2 other keys of the fund; its stake accounts sit on validator GMeW3doR, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 7bp8AtUv on 26 Jun 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/FqFc9avrGUT8sjcot3L31Wv7pcMxyZT1TmToAgfu13VDUGwMXAmMquCwrZkQS9e22KN1oP54f4dmr4ERMZgyQH4"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5pMYZV1T activated by the custodian on 26 Jun 2026 22:46 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/4aeZfDLHUnBRcZbMxBgZQrRFqhNjjG2A7vs2i3ie8LyKZnq7J3NwggPqkAFJ1PwFaC4ZNi5UhPEzZMh5mGu6PvCT"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -74,7 +159,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 3 other keys of the fund; its stake accounts sit on validator GMeW3doR, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 939pKouP on 4 Aug 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3U6iwteNfkMHCh1ZTbu5ffPxD156qV1u7dJt9F18qdWXxyv3rjhkRP3JDCMa8nm28RxDoQbW8npkHjPBbcg95SUf"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 62ZagDpA activated by the custodian on 4 Aug 2026 13:34 UTC together with 3 other keys of this fund",
+          "url": "https://solscan.io/tx/2yPFfQYUu8uRyv4gkaaYa1rALQQbpzTi2DzzHToMpvcfFXkwj8qBLxQqCCgxa5kugYwbc5Z8k1UtpqmnVQrpx4HD"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -88,7 +193,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: stake account controlled by key 8df4ECuo (staker and withdrawer); delegated to validator GMeW3doR, which is staked almost only by this fund (100%); its key was activated together with 3 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 8df4ECuo on 4 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2vBiQ9GZeFEvY7SYpGfHHayaSWmFR7vpSZPHxfNjQt1nB6E3ASJZZMkBGDTdMf27QoJjpJsrLF91Ms6kRwNrUq75"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts (449,828 of 449,830 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 8df4ECuo activated by the custodian on 4 Aug 2026 13:34 UTC together with 3 other keys of this fund",
+          "url": "https://solscan.io/tx/4eySDTKVmFGCkCtXA2zjQoF78A2Fjug9aA4Zq6DTDk6Un1sfXsC77ki91eHNquomMsbr5rLsgEqqZgbYUp7jDuKa"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -102,7 +227,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: stake account controlled by key 5pMYZV1T (staker and withdrawer); delegated to validator GMeW3doR, which is staked almost only by this fund (100%); its key was activated together with 2 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 5pMYZV1T on 26 Jun 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/FqFc9avrGUT8sjcot3L31Wv7pcMxyZT1TmToAgfu13VDUGwMXAmMquCwrZkQS9e22KN1oP54f4dmr4ERMZgyQH4"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts (449,828 of 449,830 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 5pMYZV1T activated by the custodian on 26 Jun 2026 22:46 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/4aeZfDLHUnBRcZbMxBgZQrRFqhNjjG2A7vs2i3ie8LyKZnq7J3NwggPqkAFJ1PwFaC4ZNi5UhPEzZMh5mGu6PvCT"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -116,7 +261,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 2 other keys of the fund; is linked to 1 other key of the fund through the shared counterparty F3edAWf7; its stake accounts sit on validator GMeW3doR, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 9TtddXUq on 26 Jun 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4d8pqCRJr4R7DA8ioukVUgmeZ5Ng28e3UhyCdfXjjEwJeKtZKiYwspG7HM5sHfevQo73wsewuveCX4CfFgyspwhZ"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 7mFgSiRU activated by the custodian on 26 Jun 2026 22:46 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/4njj2SZTaN4sTd9Gp2PtrSiW1PqMDWtU2zHbVJmuUiiV7Z8ub6EcNR3UHqe7HdF89L4jZX9SKgxby5Fto5P4Bz7m"
+        },
+        {
+          "type": "onchain",
+          "description": "1,548 SOL from key 7mFgSiRU's accounts to F3edAWf7 on 19 Nov 2026; F3edAWf7 also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2Sw95ajdPk6NJUMDdX6LubXqjLFrT3zoQP2xTEDeTE3FVdp8wsR7FrWLTuanrxRGNF3AfRAN88UZNTRveqLWUAZc"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -130,7 +300,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 3 other keys of the fund; its stake accounts sit on validator GMeW3doR, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 2sPZFJeN on 4 Aug 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2yiNt8xWAKmHAHwfJF1Y7ALqh5ezHwGQx2jzQEx8TSM3zBn9mpCdnscah69FmqgKrpdP7TV8QMpAa3QhDwafWCZq"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 7sTJWGn7 activated by the custodian on 4 Aug 2026 13:40 UTC together with 3 other keys of this fund",
+          "url": "https://solscan.io/tx/4V5Gi1v6fimTyMb7C6NNWjvGe92m9EHYYda9VTbZVxfJbDYHEKxAqwYuDKkVGSG9LrxAhznsE9BKCZCgWYw9DBKq"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -144,7 +334,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 3 other keys of the fund; its stake accounts sit on validator GMeW3doR, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 6U2c7GWr on 4 Aug 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2vBiQ9GZeFEvY7SYpGfHHayaSWmFR7vpSZPHxfNjQt1nB6E3ASJZZMkBGDTdMf27QoJjpJsrLF91Ms6kRwNrUq75"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 8df4ECuo activated by the custodian on 4 Aug 2026 13:34 UTC together with 3 other keys of this fund",
+          "url": "https://solscan.io/tx/4eySDTKVmFGCkCtXA2zjQoF78A2Fjug9aA4Zq6DTDk6Un1sfXsC77ki91eHNquomMsbr5rLsgEqqZgbYUp7jDuKa"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -158,7 +368,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: stake account controlled by key 62ZagDpA (staker and withdrawer); delegated to validator GMeW3doR, which is staked almost only by this fund (100%); its key was activated together with 3 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 62ZagDpA on 4 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/3U6iwteNfkMHCh1ZTbu5ffPxD156qV1u7dJt9F18qdWXxyv3rjhkRP3JDCMa8nm28RxDoQbW8npkHjPBbcg95SUf"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts (449,828 of 449,830 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 62ZagDpA activated by the custodian on 4 Aug 2026 13:34 UTC together with 3 other keys of this fund",
+          "url": "https://solscan.io/tx/2yPFfQYUu8uRyv4gkaaYa1rALQQbpzTi2DzzHToMpvcfFXkwj8qBLxQqCCgxa5kugYwbc5Z8k1UtpqmnVQrpx4HD"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -172,7 +402,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: stake account controlled by key 7mFgSiRU (staker and withdrawer); delegated to validator GMeW3doR, which is staked almost only by this fund (100%); its key was activated together with 2 other keys of the fund; its key is linked to 1 other key of the fund through the shared counterparty F3edAWf7"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 7mFgSiRU on 26 Jun 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4d8pqCRJr4R7DA8ioukVUgmeZ5Ng28e3UhyCdfXjjEwJeKtZKiYwspG7HM5sHfevQo73wsewuveCX4CfFgyspwhZ"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts (449,828 of 449,830 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 7mFgSiRU activated by the custodian on 26 Jun 2026 22:46 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/4njj2SZTaN4sTd9Gp2PtrSiW1PqMDWtU2zHbVJmuUiiV7Z8ub6EcNR3UHqe7HdF89L4jZX9SKgxby5Fto5P4Bz7m"
+        },
+        {
+          "type": "onchain",
+          "description": "1,548 SOL from key 7mFgSiRU's accounts to F3edAWf7 on 19 Nov 2026; F3edAWf7 also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2Sw95ajdPk6NJUMDdX6LubXqjLFrT3zoQP2xTEDeTE3FVdp8wsR7FrWLTuanrxRGNF3AfRAN88UZNTRveqLWUAZc"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -186,7 +441,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: stake account controlled by key ExsA6jeb (staker and withdrawer); delegated to validator GMeW3doR, which is staked almost only by this fund (100%); its key was activated together with 3 other keys of the fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key ExsA6jeb on 4 Aug 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5CRLuV57PbjPVYJeY9XXHtRu6xdAoqA72GR5VgrSJzzFWxETTBRjP4by1zSaZ7GLrCfgLnqjhQHVRrs3DK9p1RrS"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts (449,828 of 449,830 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "onchain",
+          "description": "Key ExsA6jeb activated by the custodian on 4 Aug 2026 13:34 UTC together with 3 other keys of this fund",
+          "url": "https://solscan.io/tx/4KDKxzH2mQFQNXKHA8cyHJkbWz4KWUKMnB9LTR6dEserKoDMewLXH74K3ui1w6pDwsxiEvgsRvuM5wccu4qMZMvv"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -200,7 +475,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: stake account controlled by key H6KUuUXp (staker and withdrawer); delegated to validator GMeW3doR, which is staked almost only by this fund (100%); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key H6KUuUXp on 26 Jun 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5cGTJFSDJTWwo929PJeW4jEUH4FUVVF8VPkfjZ4mw4yKjMS2ykuGKVP21sMC28xmZpMv1KnRWaCUWUP1oCsd9JPe"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts (449,828 of 449,830 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "onchain",
+          "description": "Key H6KUuUXp activated by the custodian on 26 Jun 2026 20:26 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/5KeZmqwHobsZFrFxKyaXqv8VZF2WcQR34PUhet85T27MspfC3sScNxuJpkfxeUkfcxRvy66dL93SPvvpGAFSmEFU"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -214,7 +509,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 3 other keys of the fund; its stake accounts sit on validator GMeW3doR, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 9eebzT2A on 4 Aug 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5CRLuV57PbjPVYJeY9XXHtRu6xdAoqA72GR5VgrSJzzFWxETTBRjP4by1zSaZ7GLrCfgLnqjhQHVRrs3DK9p1RrS"
+        },
+        {
+          "type": "onchain",
+          "description": "Key ExsA6jeb activated by the custodian on 4 Aug 2026 13:34 UTC together with 3 other keys of this fund",
+          "url": "https://solscan.io/tx/4KDKxzH2mQFQNXKHA8cyHJkbWz4KWUKMnB9LTR6dEserKoDMewLXH74K3ui1w6pDwsxiEvgsRvuM5wccu4qMZMvv"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -228,7 +543,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated together with 2 other keys of the fund; is linked to 1 other key of the fund through the shared counterparty F3edAWf7; its stake accounts sit on validator GMeW3doR, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account 2xnBsSaP on 13 Dec 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/AFP2XfWDCdr5RbFP8e3ez8vh5edjDMX3ySMo2q8wWycQNyNZ4FXQAndZMFpvArAYQ1jj3moG8Lrv3QwJv2g3YxW"
+        },
+        {
+          "type": "onchain",
+          "description": "Key FyhDMrqa activated by the custodian on 26 Jun 2026 22:44 UTC together with 2 other keys of this fund",
+          "url": "https://solscan.io/tx/3BDFxVnc5QiJyHim7x7rVc4DXpvALqvS81YABQTs6ahBENJcCfEbNAXUFTVnqo1Dw5KjQfmJ5u7LFTQFLWhUHTsW"
+        },
+        {
+          "type": "onchain",
+          "description": "929 SOL from key FyhDMrqa's accounts to F3edAWf7 on 4 Sep 2026; F3edAWf7 also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/2zXfwgiyDcX4KjKvRvpkkzCZJWYvyeAELzP6fwwwyrNre4VjsTyQYLByRPGXjP4jYLAaSebXcFy8rh8tUKL3G8jr"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -242,7 +582,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; was activated in a custodian batch that funded only this fund's keys; its stake accounts sit on validator GMeW3doR, staked almost only by this fund"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account EWRQGARS on 26 Jun 2026 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/5cGTJFSDJTWwo929PJeW4jEUH4FUVVF8VPkfjZ4mw4yKjMS2ykuGKVP21sMC28xmZpMv1KnRWaCUWUP1oCsd9JPe"
+        },
+        {
+          "type": "onchain",
+          "description": "Key H6KUuUXp activated by the custodian on 26 Jun 2026 20:26 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/5KeZmqwHobsZFrFxKyaXqv8VZF2WcQR34PUhet85T27MspfC3sScNxuJpkfxeUkfcxRvy66dL93SPvvpGAFSmEFU"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts are delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"
@@ -256,7 +616,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research"
+          "description": "Attributed to Morgan Stanley Solana Trust by the project analyst through their own on-chain research: stake account controlled by key 4didfG8L (staker and withdrawer); delegated to validator GMeW3doR, which is staked almost only by this fund (100%); its key was activated in a custodian batch that funded only this fund's keys"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 4didfG8L on 26 Jun 2026; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/HTXC76KR9bED7g3wVvYHtDddWtKMLsdofA1mdQd1QnapAAfiQrzTJyKfQXGJviFq4aGdPJ8BegeT9aPtKJKvkgZ"
+        },
+        {
+          "type": "onchain",
+          "description": "Delegated to validator GMeW3doR, whose active stake is 100% from this fund's accounts (449,828 of 449,830 SOL on 13 Dec 2026)",
+          "url": "https://solscan.io/account/GMeW3doRSeroW6e7gEMLb2Ne8MfmeLzKSBs4XcWtkdBP"
+        },
+        {
+          "type": "onchain",
+          "description": "Key 4didfG8L activated by the custodian on 26 Jun 2026 20:26 UTC in a batch that funded only this fund's keys (2 keys)",
+          "url": "https://solscan.io/tx/HkCezA4wcsN8a4GNwZbwTPzR5AzVexRpdX2HfhASNYn7kWKem7swVcGf6yNCwQg2zsPb27HsGiqTQnfoVMLLEGb"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 449,839 SOL on 13 Dec 2026, against 447,021 SOL disclosed by the issuer as of 2 Dec 2026 (100.6%)",
+          "url": "https://www.morganstanley.com/im/en-us/individual-investor/products/etfs/digital-assets/morgan-stanley-solana-trust.html"
         }
       ],
       "added": "2026-12-03"

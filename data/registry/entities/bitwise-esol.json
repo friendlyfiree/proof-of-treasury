@@ -18,7 +18,32 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Bitwise Physical Solana ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to Bitwise Physical Solana ETP by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund; is linked to 1 other key of the fund through the shared counterparty 3aFjsWrc; its stake accounts alone hold 101% of the fund's disclosed SOL"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account WBBwDtv3 on 11 Dec 2025 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2L8rqotVi7wPmzpiYTw81oYnZSJtbFmFaDrMuQjjSGMespte3KAWkjnFhqSk523g2kxcLKnHPM4VZvkoEbA2awoo"
+        },
+        {
+          "type": "onchain",
+          "description": "136,296 SOL from the fund's Ag44TCVU to WBBwDtv3 on 11 Dec 2025",
+          "url": "https://solscan.io/tx/2JkKtma2XBxNTt9RwY1ARaUgzn76VyevJQrLBSxJpn7Y5iUpJci1y7b9mM9L1z5trCu2bzXjV27MSHgeNLJUtr3a"
+        },
+        {
+          "type": "onchain",
+          "description": "6,395 SOL from key 6TN5nwnv's accounts to 3aFjsWrc on 3 Jul 2026; 3aFjsWrc also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/4q3ecGnwnm2pDEJ7JSMCzbxMyq7WEwGS4RuYQRzBZRZVG1GqwiGd2b29htkmG3n91wUicKBdKHRKGqYP8m1M1rG5"
+        },
+        {
+          "type": "onchain",
+          "description": "Its stake accounts hold 148,301 SOL, 101% of the fund's disclosed holdings",
+          "url": "https://solscan.io/account/6TN5nwnvgFKKrxdHzFSp9VP3xsbFUpX6np63mThP11bk"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 148,301 SOL on 13 Dec 2026, against 146,947 SOL disclosed by the issuer as of 13 Dec 2026 (100.9%)",
+          "url": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/"
         }
       ],
       "added": "2026-12-03"
@@ -32,7 +57,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Bitwise Physical Solana ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to Bitwise Physical Solana ETP by the project analyst through their own on-chain research: stake account controlled by key FrpzcDvz (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key is linked to 1 other key of the fund through the shared counterparty 3aFjsWrc"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key FrpzcDvz on 30 Nov 2021; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4P5qTFYVbD4uSpodVD4M1AZ1Su8CuuQQbUkLwtuCCsMVL7fpkdiHe4HW7RjbVa8bDpcisrrzANUtfRvmQRAAbVcq"
+        },
+        {
+          "type": "onchain",
+          "description": "136,296 SOL from Ag44TCVU to the fund's WBBwDtv3 on 11 Dec 2025",
+          "url": "https://solscan.io/tx/2JkKtma2XBxNTt9RwY1ARaUgzn76VyevJQrLBSxJpn7Y5iUpJci1y7b9mM9L1z5trCu2bzXjV27MSHgeNLJUtr3a"
+        },
+        {
+          "type": "onchain",
+          "description": "3,747 SOL from key FrpzcDvz's accounts to 3aFjsWrc on 28 Mar 2025; 3aFjsWrc also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/3NKYW5sLDve1kKX9sZngCefoh2oNvccpTsWxNfh7BQ8G2mRnGrpeuALJhhvnyEkkxbfYPrYWdSfi8wdwrLr4j54g"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 148,301 SOL on 13 Dec 2026, against 146,947 SOL disclosed by the issuer as of 13 Dec 2026 (100.9%)",
+          "url": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/"
         }
       ],
       "added": "2026-12-03"
@@ -46,7 +91,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Bitwise Physical Solana ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to Bitwise Physical Solana ETP by the project analyst through their own on-chain research: staker and withdrawer of 1 of the fund's stake accounts; moved SOL directly with 1 other account of the fund; is linked to 1 other key of the fund through the shared counterparty 3aFjsWrc"
+        },
+        {
+          "type": "onchain",
+          "description": "Opened the fund's stake account Ag44TCVU on 30 Nov 2021 and is its staker and withdrawer",
+          "url": "https://solscan.io/tx/4P5qTFYVbD4uSpodVD4M1AZ1Su8CuuQQbUkLwtuCCsMVL7fpkdiHe4HW7RjbVa8bDpcisrrzANUtfRvmQRAAbVcq"
+        },
+        {
+          "type": "onchain",
+          "description": "136,296 SOL from Ag44TCVU to the fund's WBBwDtv3 on 11 Dec 2025",
+          "url": "https://solscan.io/tx/2JkKtma2XBxNTt9RwY1ARaUgzn76VyevJQrLBSxJpn7Y5iUpJci1y7b9mM9L1z5trCu2bzXjV27MSHgeNLJUtr3a"
+        },
+        {
+          "type": "onchain",
+          "description": "3,747 SOL from key FrpzcDvz's accounts to 3aFjsWrc on 28 Mar 2025; 3aFjsWrc also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/3NKYW5sLDve1kKX9sZngCefoh2oNvccpTsWxNfh7BQ8G2mRnGrpeuALJhhvnyEkkxbfYPrYWdSfi8wdwrLr4j54g"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 148,301 SOL on 13 Dec 2026, against 146,947 SOL disclosed by the issuer as of 13 Dec 2026 (100.9%)",
+          "url": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/"
         }
       ],
       "added": "2026-12-03"
@@ -60,7 +125,27 @@
       "evidence": [
         {
           "type": "analyst_note",
-          "description": "Attributed to Bitwise Physical Solana ETP by the project analyst through their own on-chain research"
+          "description": "Attributed to Bitwise Physical Solana ETP by the project analyst through their own on-chain research: stake account controlled by key 6TN5nwnv (staker and withdrawer); its key moved SOL directly with 1 other account of the fund; its key is linked to 1 other key of the fund through the shared counterparty 3aFjsWrc"
+        },
+        {
+          "type": "onchain",
+          "description": "Stake account opened with a seed from key 6TN5nwnv on 11 Dec 2025; that key is its staker and withdrawer",
+          "url": "https://solscan.io/tx/2L8rqotVi7wPmzpiYTw81oYnZSJtbFmFaDrMuQjjSGMespte3KAWkjnFhqSk523g2kxcLKnHPM4VZvkoEbA2awoo"
+        },
+        {
+          "type": "onchain",
+          "description": "136,296 SOL from the fund's Ag44TCVU to WBBwDtv3 on 11 Dec 2025",
+          "url": "https://solscan.io/tx/2JkKtma2XBxNTt9RwY1ARaUgzn76VyevJQrLBSxJpn7Y5iUpJci1y7b9mM9L1z5trCu2bzXjV27MSHgeNLJUtr3a"
+        },
+        {
+          "type": "onchain",
+          "description": "6,395 SOL from key 6TN5nwnv's accounts to 3aFjsWrc on 3 Jul 2026; 3aFjsWrc also moved SOL with 1 other account group of this fund and with no other entity tracked here",
+          "url": "https://solscan.io/tx/4q3ecGnwnm2pDEJ7JSMCzbxMyq7WEwGS4RuYQRzBZRZVG1GqwiGd2b29htkmG3n91wUicKBdKHRKGqYP8m1M1rG5"
+        },
+        {
+          "type": "issuer",
+          "description": "The fund's attributed accounts held 148,301 SOL on 13 Dec 2026, against 146,947 SOL disclosed by the issuer as of 13 Dec 2026 (100.9%)",
+          "url": "https://bitwiseinvestments.eu/products/bitwise-physical-solana-etp/"
         }
       ],
       "added": "2026-12-03"
