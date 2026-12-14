@@ -22,6 +22,13 @@ const HASHES = {
 const DAY = "2026-12-08";
 const NOW = Date.parse("2026-12-14T12:00:00Z");
 
+try {
+  execFileSync("git", ["cat-file", "-e", `${REVISION}^{tree}`], { stdio: "ignore" });
+} catch {
+  console.error(`flow-control needs full git history to read ${REVISION.slice(0, 7)}: run git fetch --unshallow (a ZIP download has no history; use git clone).`);
+  process.exit(1);
+}
+
 const dir = mkdtempSync(join(tmpdir(), "flow-control-"));
 try {
   const tar = execFileSync("git", ["archive", REVISION, ...Object.keys(HASHES)], { maxBuffer: 1 << 30 });
