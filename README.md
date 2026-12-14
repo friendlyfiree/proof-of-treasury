@@ -3,7 +3,7 @@
 **SOL ETFs and treasury companies say how much crypto they hold. This site finds the coins on-chain, puts the two numbers side by side, and lets your own browser redo the count.**
 
 <!-- figures:intro -->
-Treasury trackers repeat the figures that holders disclose. This site checks those figures against the chain, at addresses we traced ourselves, for 16 SOL ETFs as well as the companies. Of the 21.02M SOL that the ETFs report, 20.75M sits at those addresses, each published with its evidence and the date it entered git. Coingecko's API supplies the reported holdings, the SOL price on the day each lot arrived and a first balance reading of every wallet, and a Solana node checks each reading.
+Treasury trackers repeat the figures that holders disclose. This site checks those figures against the chain, at addresses we traced ourselves, for 16 SOL ETFs as well as the companies. Of the 21.02M SOL that the ETFs report, 20.75M sits at those addresses, each published with its evidence and the date it entered git. Coingecko's API supplies the companies' reported holdings, the SOL price on the day each lot arrived and a first balance reading of every wallet, and a Solana node checks each reading.
 <!-- /figures:intro -->
 
 [Live site](https://proof-of-treasury.vercel.app) · [Demo video, 2:51](https://youtu.be/6RI_Yqixpok) · [On X](https://x.com/aksusarya_eth/status/2131997615667728625) · [Methodology](https://proof-of-treasury.vercel.app/methodology) · [JSON feed](https://proof-of-treasury.vercel.app/api/verify)

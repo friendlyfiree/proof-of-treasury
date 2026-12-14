@@ -1,6 +1,6 @@
 # How Coingecko API is used
 
-Coingecko first: every figure the Coingecko API can give comes from it. It supplies what each holder reports, the prices, and the first on-chain reading of the attributed Solana wallets and stake accounts and of the EVM wallets it covers. RPC nodes check those readings, and Solana RPC reads what Coingecko does not cover: which stake accounts a key controls, their state and history, stake pools, validators and blocks ([docs/solana.md](solana.md)). The endpoint table is in the [README](../README.md#how-coingecko-api-is-used).
+Coingecko first: every figure the Coingecko API can give comes from it. It supplies what each company and government reports (the ETF figures come from the issuers' own pages), the prices, and the first on-chain reading of the attributed Solana wallets and stake accounts and of the EVM wallets it covers. RPC nodes check those readings, and Solana RPC reads what Coingecko does not cover: which stake accounts a key controls, their state and history, stake pools, validators and blocks ([docs/solana.md](solana.md)). The endpoint table is in the [README](../README.md#how-coingecko-api-is-used).
 
 ## Four uses that go further than reading a list
 
