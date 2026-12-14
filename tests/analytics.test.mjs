@@ -8,6 +8,7 @@ import { valueTx } from "../pipeline/lib/price-check.ts";
 import { parseStake } from "../pipeline/lib/solana.ts";
 import { validateEntity } from "../pipeline/lib/registry.ts";
 import { BATCH_GAP_MS, checkFlows, finalAt, windowEnd } from "../pipeline/lib/flow-check.ts";
+import { isharesBitcoin } from "../pipeline/lib/ishares.ts";
 
 test("coverage status: 98% to 102% matches, a missing figure is never a match or a zero", () => {
   assert.equal(statusOf(null), "no_figure");
@@ -194,4 +195,16 @@ test("flow check: a basket settled as a batch of stake accounts counts as one le
   const pair = checkFlows({ ...base, days: { [day]: { G: { flow: 6_600_000 } } }, transfers: two, now: finalAt(day) + 1 })[0];
   assert.equal(pair.status, "no_match");
   assert.equal(pair.observed_sol, 55_000);
+});
+
+test("iShares page: a series value in full or shortened to millions gives the same bitcoin, an unknown unit is refused", () => {
+  const page = (value) => `Key Facts Series Value as of 11/Dec/2026 USD ${value} Base Currency USD Index Level as of 11/Dec/2026 USD 46,219.86 Standard Deviation`;
+  const full = isharesBitcoin(page("1,078,000,000"));
+  assert.equal(full.as_of, "2026-12-11");
+  assert.equal(Math.round(full.amount), 23_323);
+  assert.deepEqual(isharesBitcoin(page("1,078 M")), full);
+  assert.deepEqual(isharesBitcoin(page("1.078 B")), full);
+  // without its unit the value would read as 1,078 dollars: refused, so the last figure is kept
+  assert.throws(() => isharesBitcoin(page("1,078 Mio")), /too small/);
+  assert.throws(() => isharesBitcoin("Key Facts"), /not found/);
 });
