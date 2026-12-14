@@ -410,7 +410,7 @@ export default async function EntityPage({ params }: Props) {
                         <td className={tdNum}>
                           <SolChange n={x.onchain_change} />
                           {x.added_addresses ? (
-                            <span className="block font-sans text-[11px] text-dim">Tracking expanded by {f.count(x.added_addresses, "address", "addresses")}</span>
+                            <span className="block font-sans text-[12px] text-dim">Tracking expanded by {f.count(x.added_addresses, "address", "addresses")}</span>
                           ) : null}
                         </td>
                       </tr>
